@@ -202,7 +202,7 @@ const boat =
 
 export function showAtlas(
   box,
-  { site, aboard, select, sail, board, resume, action },
+  { site, aboard, select, sail, board, resume, action, country },
 ) {
   const body = document.createElement("div");
   body.className = "atlasBody";
@@ -210,19 +210,11 @@ export function showAtlas(
   body.innerHTML =
     '<div id="atlas"><div id="zones"></div></div><div id="regional"><div class="placeHead"></div><div id="destinations"></div><div class="regionFoot"></div></div>';
   const map = body.querySelector("#zones");
-  const switcher = document.createElement("div");
-  switcher.className = "country";
-  switcher.setAttribute("role", "group");
-  switcher.setAttribute("aria-label", "Country");
-  map.before(switcher);
-  const countries = ["Thailand", "Mexico"].map((name, i) => {
-    const button = document.createElement("button");
-    button.textContent = name;
+  const countries = [...box.querySelectorAll(".country button")];
+  countries.forEach((button, i) => {
     button.onclick = () => {
       if (button.getAttribute("aria-pressed") !== "true") display(i === 1);
     };
-    switcher.append(button);
-    return button;
   });
   const dest = body.querySelector("#destinations"),
     head = body.querySelector(".placeHead");
@@ -296,9 +288,11 @@ export function showAtlas(
     action(aboard ? "Back to boat" : "Resume dive", resume, "back", footer);
   }
   function display(mexico) {
-    countries.forEach((button, i) =>
-      button.setAttribute("aria-pressed", String(Boolean(i) === mexico)),
-    );
+    countries.forEach((button, i) => {
+      const current = Boolean(i) === mexico;
+      button.setAttribute("aria-pressed", String(current));
+      button.classList.toggle("selected", current);
+    });
     const sea = drawMap(mexico);
     sea.id = "coastline";
     map.replaceChildren(sea);
@@ -350,7 +344,7 @@ export function showAtlas(
       visit(lastThai);
     }
   }
-  display(active === baja);
+  display(country ? country === "Mexico" : active === baja);
 }
 
 function linkHighlight(pin, row, property) {

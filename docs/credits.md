@@ -19,3 +19,7 @@ The [Thailand ecosystem assessment](https://www.besnet.world/wp-content/uploads/
 ## Distribution notices
 
 The package includes the license texts for [Three.js](licenses/three.txt), [Manrope](licenses/manrope.txt), [Barlow](licenses/barlow.txt) and [Barlow Condensed](licenses/barlow-condensed.txt). The single-file build embeds the notices as well.
+
+### Seabed detail maps
+
+The four additional 1024 × 1024 tiles in [assets/textures](../assets/textures/) are original procedural textures. Each encodes erosion, cavities and grain rather than photographed colours. The surface shader blends granite veins, karst, rubble or volcanic tuff with the existing base materials according to the site profile. The [authoring script](../scripts/bake-habitats.js) uses Sharp 0.35 to write JPEGs. Only regenerating those tiles requires Sharp. Both game builds use the checked-in files.

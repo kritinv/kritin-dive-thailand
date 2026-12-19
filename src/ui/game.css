@@ -469,7 +469,7 @@ kbd {
 }
 @media (hover: hover) {
   #panel:not(.atlas, .pauseView) button:not(.primary):hover {
-    background: #88d9ef15;
+    color: var(--accent);
   }
 }
 #panel button,
@@ -975,13 +975,87 @@ kbd {
     #000f1cab
   );
 }
+#panel.wildlife {
+  width: min(100%, 780px);
+  padding: clamp(18px, 3vw, 36px);
+  background: #091e29;
+  border: var(--line);
+  border-radius: 16px;
+  box-shadow: 0 22px 66px #00132066;
+}
+#panel.wildlife h1 {
+  margin: 4px 0 18px;
+}
+#panel.wildlife h2 {
+  font-size: 17px;
+  margin: 26px 0 12px;
+}
+#panel .finder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#fishSearch {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  font: 500 16px var(--ui);
+  padding: 11px 14px;
+  border: var(--line);
+  border-radius: 8px;
+  color-scheme: dark;
+  background: #112f3c;
+}
+#fishSearch:focus-visible {
+  outline: 2px solid var(--accent);
+}
+#fishSearch::placeholder,
+#foundCount {
+  color: var(--muted);
+}
+#foundCount {
+  font-size: 13px;
+  white-space: nowrap;
+}
+#sightingStatus:not(:empty) {
+  padding-bottom: 20px;
+  color: #ffda9a;
+}
 #panel .microGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  column-gap: 32px;
 }
 #panel .microGrid button {
-  font-size: 18px;
+  font-size: 14px;
+  justify-content: space-between;
+  min-height: 54px;
+}
+#panel .microGrid em {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 3px;
+}
+#panel .microGrid svg {
+  color: #89b2b9;
+  flex: none;
+}
+#panel .microGrid button[hidden] {
+  display: none;
+}
+@media (max-width: 480px) {
+  #panel .finder {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #panel .finder input {
+    flex-basis: 100%;
+  }
+  #panel.wildlife p.note {
+    margin-top: 5px;
+  }
 }
 @media (max-width: 830px) {
   #helm {
@@ -1257,42 +1331,24 @@ kbd {
 #panel.atlas button.atlasClose:active {
   background: #24525d;
 }
-#atlas .country {
-  position: absolute;
-  z-index: 5;
-  top: 16px;
-  left: 16px;
-  background: #041c28eb;
-  padding: 4px;
-  border: var(--rim);
-  border-radius: 11px;
+#panel.atlas .country {
   display: flex;
-  gap: 3px;
-  box-shadow: 0 4px 15px #00192138;
+  gap: inherit;
 }
 #panel.atlas .country button {
-  color: #c7e1e8;
-  font-size: 13px;
-  line-height: 1;
-  font-weight: 660;
-  min-height: 31px;
-  padding: 0 15px;
-  border-radius: 7px;
+  justify-content: center;
 }
-#panel.atlas .country button[aria-pressed="true"] {
-  background: #22535e;
-  color: white;
+#panel.atlas .mapNav button.selected {
+  font-weight: 730;
+  box-shadow: inset 0 -2px var(--accent);
 }
-@media (max-width: 880px) {
-  #atlas .country {
-    top: 7px;
-    left: 8px;
-    padding: 3px;
+@media (max-width: 710px) {
+  #panel.atlas .country {
+    display: contents;
   }
-  #panel.atlas .country button {
-    font-size: 11px;
-    min-height: 27px;
-    padding: 0 10px;
+  #panel.atlas .mapNav button {
+    justify-content: center;
+    min-width: 27%;
   }
 }
 .atlasBody {
@@ -1730,7 +1786,6 @@ kbd {
     color: white;
     box-shadow: inset 0 -2px #638589;
   }
-  #panel.atlas .country button[aria-pressed="false"]:hover,
   #panel.atlas .regionFoot button:not(.back):hover,
   #panel.atlas button.atlasClose:hover,
   #panel.atlas .sail:hover {
@@ -1742,9 +1797,13 @@ kbd {
     background: var(--accent-hover);
     color: var(--ink);
   }
-  #panel.atlas .siteName:hover:before,
-  .siteRow.previewing .siteName:before {
-    background: #b4e4ee10;
+  #panel.atlas .siteName:hover strong,
+  .siteRow.previewing .siteName strong {
+    color: var(--accent);
+  }
+  #panel.atlas .siteName:hover img,
+  .siteRow.previewing .siteName img {
+    filter: brightness(1.18);
   }
   #panel.atlas .siteName:hover > svg {
     color: var(--accent);
@@ -1812,12 +1871,6 @@ kbd {
     grid-template-columns: minmax(0, 1fr) minmax(315px, 0.9fr);
   }
 }
-@media (max-aspect-ratio: 6/5) and (min-width: 711px) {
-  #zones {
-    height: auto;
-    width: 100%;
-  }
-}
 @media (max-width: 710px) {
   #panel.atlas {
     height: 96dvh;
@@ -1851,7 +1904,7 @@ kbd {
     touch-action: pan-y;
   }
   #zones {
-    width: min(100%, 390px);
+    width: 100%;
     height: 100%;
   }
   .pin span {
@@ -2289,14 +2342,20 @@ kbd {
   padding-inline: 14px;
 }
 #panel #list button:focus-visible:not(.primary),
-#panel.pauseView button:focus-visible:not(.primary),
-#panel.pauseView button:not(.primary):active,
 #panel #list button:not(.primary):active {
   background: #1b4551;
   color: white;
 }
 @media (hover: hover) {
-  #panel.pauseView button:hover:not(.primary),
+  #panel.pauseView button:hover:not(.primary) {
+    background: transparent;
+    color: var(--accent-hover);
+    box-shadow: none;
+  }
+  #panel.pauseView button:hover:not(.primary) svg {
+    color: var(--accent-hover);
+    filter: drop-shadow(0 0 5px #65e9cf55);
+  }
   #panel #list button:not(.primary):hover {
     color: white;
     background: #153945;
@@ -2307,17 +2366,26 @@ kbd {
     color: var(--accent-hover);
   }
   #panel.pauseView button:hover kbd {
-    color: var(--accent-hover);
-    border-color: #8ef3d880;
-    background: #163038;
+    color: #062329;
+    border-color: var(--accent);
+    background: var(--accent);
   }
+}
+#panel.pauseView button:focus-visible:not(.primary) {
+  background: transparent;
+  color: var(--accent-hover);
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+#panel.pauseView button:not(.primary):active {
+  color: var(--accent);
 }
 #panel.pauseView button svg {
   width: 19px;
   height: 19px;
   flex: none;
   stroke-width: 1.7;
-  color: var(--accent);
+  color: #87b8bf;
 }
 #panel.pauseView kbd {
   margin-left: auto;

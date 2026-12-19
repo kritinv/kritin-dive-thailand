@@ -652,6 +652,13 @@ export function siteSources({ sites, texts, scope, coverage }) {
         "",
         `In Showcase at 100% density the [inventory](../../wildlife.md#${slug(area)}) counts **${swimmers} swimmers**, **${macro} macro animals** and **${reef} reef placements** across the scene. The most common swimmer is ${leader.toLowerCase()} and the leading reef category is ${form.toLowerCase()}. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. ${record.kind === "guide" ? "Guide descriptions" : "Footage"} cannot establish local abundance, precise geometry or a typical day's visibility.`,
       );
+      if (area !== "Baja California Sur")
+        page.push(
+          "",
+          "See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site " +
+            site.index +
+            ". Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).",
+        );
       const { fish, forms } = wildlife(texts, area, site);
       if (area !== "Baja California Sur" && (fish.length || forms.length))
         page.push(

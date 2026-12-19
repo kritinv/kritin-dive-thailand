@@ -2,7 +2,7 @@
 
 Founded by **Kritin** · [Play on Vercel](https://kritin-dive-thailand.vercel.app/) · [GitHub Pages mirror](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 48 site records](docs/sites/README.md)
 
-Explore **48 dives** across eight Thai regions and Baja California Sur. Press **M → Mexico** to reach Los Islotes, El Bajo and El Cantil. In Baja, press **Z** for nearby wildlife views or **6** for the featured animal when present. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Space** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
+Explore **48 dives** across eight Thai regions and Baja California Sur. Press **M → Mexico** to reach Los Islotes, El Bajo and El Cantil. Press **Z** to search the current site by common name or scientific name where available. Select a subject for a close-up and press **Z** again to return to a wide view. In Baja, press **6** for the featured animal when present. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Space** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
 
 In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for sea fans or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight.
 
@@ -78,7 +78,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Region map and local chart | M and T |
 | Return to entry or visit the highlight | 0 and 6 |
 | Visit landmarks | 1–5 or select a numbered marker on the chart |
-| Macro view, torch, photo and dive log | Z, L, C and J |
+| Wildlife, torch, photo and dive log | Z, L, C and J |
 | Hide instruments or pause | H and Esc |
 
 The player is scaled to 1.65 m from crown to heel, with fins beyond that length. In neutral trim, breathing moves the body up and down over a 5.7-second cycle. Adjust buoyancy drift to simulate a slow rise or descent. [Typical fish density](docs/fish-density.md) varies by site between 50% and 80% of a particularly busy day. **F** lets you change it. Changing sites restores full schools. A shared position may carry an explicit override. Photos and dive logs stay in browser storage.
@@ -112,7 +112,9 @@ Push to `main` to publish. [GitHub Actions](.github/workflows/publish.yml) runs 
 
 See [Baja sites and animals](docs/baja.md) and [seven additional Thai reef fish](docs/thai-additions.md) for references and modeling limits.
 
-Individual [fish](src/marine/fish/species/), [macro animals](src/marine/macro/species/), [other marine animals](src/marine/animals/) and [reef growth forms](src/marine/reef/forms/) are organized by model. Related animals share anatomy builders and movement code. Sizes are in metres. Model names describe a visual identification, which can be broader than a biological species.
+The [profile register](docs/wildlife.md#profile-register) lists placements for an additional 120 Thai fish profiles and 25 coral growth profiles. The fish draw on [wrasse, parrotfish and grouper records](docs/labrids.md), [disc-shaped reef fish](docs/disc-fish.md) and [reef schools](docs/reef-schools.md). All 45 Thai scenes use the expanded surface library. Site assignments use regional habitat evidence and do not establish local abundance.
+
+Individual [fish](src/marine/fish/), [macro animals](src/marine/macro/species/), [other marine animals](src/marine/animals/) and [reef growth forms](src/marine/reef/forms/) are organized by model. Related animals share anatomy builders and movement code. Sizes are in metres. Model names describe a visual identification, which can be broader than a biological species.
 
 ## Project layout
 

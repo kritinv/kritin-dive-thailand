@@ -414,7 +414,7 @@ async function buildScene(next, fromBoat, shared) {
   coral = createCoral(scene, site, floor, generator(648));
   await stage("Placing marine life", 50);
   const animalStart = scene.children.length;
-  marine = createMarineLife(scene, site, floor);
+  marine = createMarineLife(scene, site, floor, collide);
   site.boat = mooring(site, floor, collide);
   extras = createExtras(scene, site, floor);
   bajaAnimals =
@@ -1387,7 +1387,7 @@ function teleport(i) {
   );
 }
 
-function menu(which) {
+function menu(which, country) {
   if (loading) return;
   if (!scene) return;
   syncAddress();
@@ -1415,21 +1415,24 @@ function menu(which) {
     const nav = document.createElement("div");
     nav.className = "mapNav";
     box.append(nav);
-    for (const [key, label] of [
-      ["sites", "Regions"],
-      ["map", "Local chart"],
-    ]) {
-      action(
-        label,
-        () => {
-          if (which !== key) menu(key);
-        },
-        which === key ? "selected" : "",
-        nav,
-      );
-      if (which === key)
-        nav.lastElementChild.setAttribute("aria-current", "page");
+    const countries = document.createElement("div");
+    countries.className = "country";
+    countries.setAttribute("role", "group");
+    countries.setAttribute("aria-label", "Dive regions by country");
+    nav.append(countries);
+    for (const name of ["Thailand", "Mexico"]) {
+      action(name, () => menu("sites", name), "", countries);
     }
+    action(
+      "Local chart",
+      () => {
+        if (which !== "map") menu("map");
+      },
+      which === "map" ? "selected" : "",
+      nav,
+    );
+    if (which === "map")
+      nav.lastElementChild.setAttribute("aria-current", "page");
   }
   if (which === "map" || which === "sites") {
     box.className = "wide atlas";
@@ -1547,8 +1550,7 @@ function menu(which) {
       $("list"),
     );
     action(
-      (bajaAnimals ? "Wildlife" : "Macro life") +
-        ' <span class="detail">Z</span>',
+      "Wildlife" + ' <span class="detail">Z</span>',
       () => menu("macro"),
       "",
       $("list"),
@@ -1568,9 +1570,25 @@ function menu(which) {
     linkChart($("chart"), $("list"), markers, teleport);
     return;
   } else if (which === "macro") {
+    box.classList.add("wildlife");
     box.innerHTML =
-      header(bajaAnimals ? "Wildlife" : "Macro life") +
-      '<p>Jump to a close view. Press Z again to return to your normal field of view.</p><div class="microGrid" id="microGrid"></div>';
+      header("Wildlife") +
+      '<div class="finder"><input type="search" id="fishSearch" placeholder="Find wildlife at this site" aria-label="Search wildlife by common or scientific name" autocomplete="off" spellcheck="false"><span id="foundCount" role="status"></span></div><p class="note">Choose a close-up. Press Z to widen the view.</p><div id="sightingStatus" role="alert"></div><div id="reefGrid" class="microGrid"></div><h2 id="otherLife">Macro life and visitors</h2><div class="microGrid" id="microGrid"></div>';
+    function focusVisitor([label, x, d, z, yaw, tilt, angle = 63]) {
+      leaveHelm();
+      setView(false);
+      zoom(true, angle);
+      surfaceMode = false;
+      diver.set(x, -d, z);
+      collide(diver);
+      heading = yaw;
+      pitch = tilt;
+      swimmer.reset(heading);
+      destination = null;
+      resume();
+      active = true;
+      notify(label, 1.8);
+    }
     // Moving subjects are located again at selection time. The diver can
     // swim away immediately, just as after using a fixed chart landmark.
     function wildlifeView(locate, drifting = false) {
@@ -1579,22 +1597,7 @@ function menu(which) {
       const detail = drifting ? "Drifting" : view[2].toFixed(1) + " m";
       action(
         view[0] + '<span class="detail">' + detail + "</span>",
-        () => {
-          const [label, x, d, z, yaw, tilt] = locate() ?? view;
-          leaveHelm();
-          setView(false);
-          zoom(true, 63);
-          surfaceMode = false;
-          diver.set(x, -d, z);
-          collide(diver);
-          heading = yaw;
-          pitch = tilt;
-          swimmer.reset(heading);
-          destination = null;
-          resume();
-          active = true;
-          notify(label, 1.8);
-        },
+        () => focusVisitor(locate() ?? view),
         "",
         $("microGrid"),
       );
@@ -1631,9 +1634,69 @@ function menu(which) {
         $("microGrid"),
       );
     }
+    const roster = marine.residents(settings.fish / 100);
+    for (const fish of roster) {
+      const name =
+        "<span>" +
+        fish.name +
+        (fish.scientificName ? "<em>" + fish.scientificName + "</em>" : "") +
+        "</span>";
+      action(
+        name +
+          '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
+        () => {
+          const pose = marine.view(
+            fish.name,
+            fishTime,
+            camera,
+            diver,
+            current,
+            settings.fish / 100,
+          );
+          if (pose) focusVisitor(pose);
+          else {
+            $("sightingStatus").textContent =
+              fish.name +
+              " is behind cover. Resume the dive for a few seconds and try again.";
+            $("sightingStatus").scrollIntoView({ block: "nearest" });
+          }
+        },
+        "",
+        $("reefGrid"),
+      );
+    }
+    const search = $("fishSearch");
+    const entries = [...box.querySelectorAll(".microGrid button")];
+    const normalize = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+    function filter() {
+      const query = normalize(search.value);
+      let count = 0;
+      for (const item of entries) {
+        item.hidden = !normalize(item.textContent).includes(query);
+        if (!item.hidden) count++;
+      }
+      $("otherLife").hidden =
+        !$("microGrid").querySelector("button:not([hidden])") ||
+        !$("reefGrid").querySelector("button:not([hidden])");
+      $("foundCount").textContent =
+        count + " " + (count === 1 ? "subject" : "subjects");
+      $("sightingStatus").textContent =
+        query && !count ? "No matches at this site." : "";
+    }
+    search.oninput = filter;
+    search.onkeydown = (e) => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        const matches = entries.filter((item) => !item.hidden);
+        if (matches.length === 1) matches[0].click();
+        else matches[0]?.focus();
+      }
+    };
+    filter();
     action("Back to map", () => menu("map"));
   } else if (which === "sites") {
     showAtlas(box, {
+      country,
       site,
       aboard,
       select: start,
@@ -1846,6 +1909,7 @@ $("audio").onclick = () => {
 
 window.onkeydown = (e) => {
   if (loading) return;
+  if (e.target.type === "search" && !["Escape", "Tab"].includes(e.code)) return;
   if (e.target.tagName === "SELECT" && !["Escape", "KeyF"].includes(e.code))
     return;
   if (
@@ -1878,7 +1942,9 @@ window.onkeydown = (e) => {
   // navigation inside the visible controls and leave Enter/Space native.
   if (e.code === "Tab" && panel) {
     const items = [
-      ...$("overlay").querySelectorAll("button:not(:disabled),a[href]"),
+      ...$("overlay").querySelectorAll(
+        "button:not(:disabled),a[href],input[type=search]",
+      ),
     ].filter((el) => el.getClientRects().length);
     if (items.length) {
       const i = items.indexOf(document.activeElement);

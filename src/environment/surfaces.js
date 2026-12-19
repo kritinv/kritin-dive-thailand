@@ -1,3 +1,7 @@
+import veins from "../../assets/textures/granite-veins.jpg";
+import karst from "../../assets/textures/limestone-karst.jpg";
+import tuff from "../../assets/textures/volcanic-tuff.jpg";
+import chips from "../../assets/textures/reef-rubble.jpg";
 import * as T from "three";
 import { reefProfile } from "../marine/reef/reef-profiles.js";
 import rockUrl from "../../assets/textures/rock.jpg";
@@ -10,7 +14,7 @@ import { generator } from "./terrain.js";
 // narrow to pinches and split off shorter hairlines. The three channels
 // hold cut depth, light occlusion and the exposed lip independently.
 function fractureMap() {
-  const n = 512;
+  const n = 1024;
   const random = generator(69471);
   const profile = new Float32Array(n * n);
   const depth = new Float32Array(n * n);
@@ -46,7 +50,7 @@ function fractureMap() {
             x,
             y,
             heading + (random() < 0.5 ? 1 : -1) * (0.58 + random()),
-            12 + random() * 78,
+            19 + random() * 143,
             width * 0.43,
             true,
           );
@@ -55,17 +59,17 @@ function fractureMap() {
       y += Math.sin(heading) + (random() - 0.5) * 1.4;
     }
   }
-  for (let i = 0; i < 42; i++)
+  for (let i = 0; i < 71; i++)
     joint(
       random() * n,
       random() * n,
       random() * Math.PI * 2,
-      45 + random() ** 2 * 244,
-      3.4 + random() ** 2 * 10,
+      76 + random() ** 2 * 426,
+      4.8 + random() ** 2 * 17,
       false,
     );
   // Small pockets left by boring organisms cluster on patches of stone.
-  for (let i = 0; i < 210; i++) {
+  for (let i = 0; i < 670; i++) {
     const x = random() * n,
       y = random() * n;
     for (let j = 0; j < 8; j++)
@@ -97,20 +101,29 @@ function fractureMap() {
 export async function loadSurfaces(progress) {
   const loader = new T.TextureLoader();
   let ready = 0;
-  const files = [rockUrl, sandUrl, normalUrl, corallineUrl];
-  const [rock, sand, normal, coralline] = await Promise.all(
+  const files = [
+    rockUrl,
+    sandUrl,
+    normalUrl,
+    corallineUrl,
+    veins,
+    karst,
+    tuff,
+    chips,
+  ];
+  const [rock, sand, normal, coralline, ...strata] = await Promise.all(
     files.map(async (url) => {
       const texture = await loader.loadAsync(url);
       progress?.(++ready, files.length);
       return texture;
     }),
   );
-  for (const map of [rock, sand, normal, coralline]) {
+  for (const map of [rock, sand, normal, coralline, ...strata]) {
     map.wrapS = map.wrapT = T.RepeatWrapping;
     map.anisotropy = 4;
   }
   coralline.wrapS = coralline.wrapT = T.MirroredRepeatWrapping;
-  return { rock, sand, normal, coralline, fractures: fractureMap() };
+  return { rock, sand, normal, coralline, strata, fractures: fractureMap() };
 }
 
 // Project onto the three principal planes. The same rock stays continuous
@@ -123,6 +136,19 @@ export function cover(material, images, ground = false, index) {
     shader.uniforms.bareStone = { value: pigment(bed.stone) };
     shader.uniforms.crustTone = { value: pigment(bed.crust) };
     shader.uniforms.sediment = { value: pigment(bed.sand) };
+    const type =
+      index === 45 || index === 46
+        ? 2
+        : ["rubble", "grit", "silt", "terrace", "garden", "thicket"].includes(
+              bed.bed,
+            )
+          ? 3
+          : ["limestone", "shaded", "rose", "amber", "red", "violet"].includes(
+                bed.bed,
+              )
+            ? 1
+            : 0;
+    shader.uniforms.stratum = { value: images.strata[type] };
     shader.uniforms.reefCover = { value: bed.cover };
     shader.uniforms.stonePhoto = { value: images.rock };
     shader.uniforms.stoneNormal = { value: images.normal };
@@ -150,6 +176,7 @@ export function cover(material, images, ground = false, index) {
       uniform vec3 crustTone;
       uniform vec3 sediment;
       uniform float reefCover;
+      uniform sampler2D stratum;
       uniform sampler2D stonePhoto;
       uniform sampler2D stoneNormal;
       uniform sampler2D reefCrust;
@@ -219,11 +246,15 @@ export function cover(material, images, ground = false, index) {
         planes/=dot(planes,vec3(1.));
         vec3 faultPos=diveWorld+.14*sin(diveWorld.yzx*.84+diveWorld.zxy*1.21);
         vec3 cuts=reefDetail(stoneCuts,faultPos*.19,rockDx*.19,rockDy*.19,planes);
+        // Single extra sampler per material. Red gives local height, green
+        // holds pits and occlusion, blue carries fine mineral variation.
+        vec3 mineral=reefDetail(stratum,faultPos*.63,rockDx*.63,rockDy*.63,planes)-.5;
+        diffuseColor.rgb*=max(.38,1.+cutFade*(mineral.r*.83-mineral.g*.55+.48*mineral.b));
         float lip=cuts.b*smoothstep(.22,.65,stone.r+.2*coat.b);
         float shade=cuts.g*cutFade;
         diffuseColor.rgb*=mix(vec3(1.),vec3(.13,.18,.21),shade);
         diffuseColor.rgb*=vec3(1.)+lip*cutFade*vec3(.31,.28,.21);
-        relief=cutFade*(.0028*lip-.041*cuts.r);
+        relief=cutFade*(.0028*lip-.041*cuts.r+.009*mineral.r-.004*mineral.g);
         // High light and shade contrast in pitted limestone. Keep exposed
         // stone on the less colonized faces of the reef.
         float band=coat.b*.34+coat.r*.38+stone.g*.29;

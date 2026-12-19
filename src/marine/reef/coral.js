@@ -1,3 +1,4 @@
+import { coralSpecies } from "./coral-species.js";
 import { montipora } from "./forms/montipora-shelves.js";
 import { galaxea } from "./forms/galaxea.js";
 import {
@@ -676,7 +677,7 @@ function tissue(shader, kind) {
     `,
     }[kind] ?? "";
   const varyings =
-    "varying float colonySeed; varying float polypLight;\n" +
+    "varying float colonySeed; varying float colonyScale; varying float polypLight;\n" +
     (upright ? "varying vec3 sideProjection;\n" : "") +
     (reliefPattern ? "varying vec3 coralLocal;\n" : "");
   shader.vertexShader =
@@ -695,6 +696,7 @@ function tissue(shader, kind) {
       `
           : ""
       }
+      colonyScale=length(instanceMatrix[0].xyz);
       polypLight=color.g;
       colonySeed=fract(dot(instanceMatrix[3].xz,vec2(.781,.493)));
       float stretch=colonySeed-.5;
@@ -767,20 +769,42 @@ function tissue(shader, kind) {
           "sponge",
         ].includes(kind)
           ? `
-      vec2 polyPos=phaseUv*${{ massive: "27.", porites: "57.", sheet: "21.", soft: "27.", sponge: "23.", pavona: "26.", lobes: "32.", acropora: "37." }[kind]};
+      // Scale the cell field along with the actual colony in metres. The
+      // smallest cups should only resolve through the macro lens.
+      vec2 growUV=phaseUv*clamp(colonyScale,.4,3.3);
+      vec2 polyPos=growUV*${{ massive: "65.", porites: "415.", sheet: "97.", soft: "51.", sponge: "48.", pavona: "105.", lobes: "85.", acropora: "104." }[kind]};
+      vec4 weather=texture2D(map,mat2(.469,-.863,.863,.469)*growUV*1.41+.076*speck.rb);
+      float wear=weather.g+.19*weather.r+.23*clouds.b;
+      ${
+        ["porites", "massive", "sheet", "lobes"].includes(kind)
+          ? `
+      // Irregular fine ridges and mineral flecks on the outer tissue.
+      vec4 grainLayer=texture2D(map,4.69*growUV+.033*weather.gb);
+      float grit=grainLayer.g-.41+.51*(grainLayer.r-.51);
+      diffuseColor.rgb*=max(.46,1.+1.07*grit);
+      tissueHeight+=.26*grit;
+      `
+          : ""
+      }
+      float edgeStain=smoothstep(.49,.73,wear);
+      float age=1.-smoothstep(.007,.042,abs(wear-.565));
+      float reliefFade=1.-smoothstep(.012,.048,max(length(dFdx(growUV)),length(dFdy(growUV))));
+      diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.691,.762,.79),vec3(1.23,1.11,1.07),edgeStain)+age*.076,reliefFade);
+      tissueHeight+=reliefFade*(.35*(weather.g-.45)+.173*(edgeStain-.5)+.065*age);
       float footprint=max(length(dFdx(polyPos)),length(dFdy(polyPos)));
       float resolve=1.-smoothstep(.23,.59,footprint);
       if(resolve>0.){
-        polyPos+=.148*sin(polyPos.yx*1.43+colonySeed*6.28)+.066*sin(polyPos*.68);
+        polyPos+=.31*sin(polyPos.yx*.58+colonySeed*6.28)+.29*sin(polyPos*.27);
         polyPos.x+=.5*mod(floor(polyPos.y),2.);
-        vec2 unit=fract(polyPos)-.5;
+        float variance=fract(52.982*fract(dot(floor(polyPos),vec2(.06711056,.00583715))))-.5;
+        vec2 unit=fract(polyPos)-.5+vec2(variance,.49*sin(46.*variance))*.137;
         float dist=length(unit);
-        float rad=.31+.084*fleck;
+        float rad=.26+.088*fleck+.122*variance;
         float edge=.051+.42*footprint;
         float rim=1.-smoothstep(.019,edge+.058,abs(dist-rad));
         float pupil=1.-smoothstep(.044,.166+edge,dist);
         float septa=cos(atan(unit.y,unit.x+.00001)*${kind === "soft" ? "8." : "12."})*(1.-smoothstep(.021,.123,footprint));
-        float cup=(rim*(.69+.33*septa)-pupil)*resolve;
+        float cup=(rim*(.61+.38*septa)-pupil)*resolve*(.46+.49*edgeStain);
         tissueHeight+=.26*cup;
         diffuseColor.rgb*=1.+.48*cup;
         diffuseColor.rgb+=${kind === "soft" ? "vec3(.26,.12,.061)" : "vec3(.077,.085,.065)"}*resolve*rim;
@@ -942,6 +966,11 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         // Pressure across the sheet twists its free edges in opposite
         // directions. Use the existing twig texture to round the branches.
         bend += `
+          float fanSeed=fract(dot(instanceMatrix[3].xz,vec2(.37,.917)))*6.283;
+          float spread=sin(fanSeed)*.146;
+          transformed.x+=spread*position.x*uv.y;
+          transformed.y+=uv.y*(.078*cos(fanSeed+position.x*3.7)+.05*spread);
+          transformed.z+=uv.y*uv.y*(.083*sin(fanSeed+uv.x*17.4)+.11*spread);
           transformed.z+=uv.y*position.x*(.044*flow.z+.023*force*sin(phase*1.31+position.x*4.));
         `;
         shader.fragmentShader = shader.fragmentShader
@@ -949,7 +978,12 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
             "#include <map_fragment>",
             `
             #include <map_fragment>
-            float twig=sampledDiffuseColor.r*sampledDiffuseColor.a;
+            // Preserve the fine branch network as its alpha mipmaps blend.
+            float clarity=1.-smoothstep(.0015,.008,max(length(dFdx(vMapUv)),length(dFdy(vMapUv))));
+            float branch=sampledDiffuseColor.r;
+            float twig=branch*sampledDiffuseColor.a;
+            diffuseColor.rgb*=.62+.59*branch+.17*clarity;
+            diffuseColor.rgb*=mix(vec3(.73,.61,.59),vec3(1.08,1.12,1.18),smoothstep(.03,.57,vMapUv.y));
             vec2 twigSlope=vec2(dFdx(twig),dFdy(twig));
           `,
           )
@@ -992,6 +1026,15 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
 // Render variants remain in the nine original ecological categories.
 // A separate deterministic stream preserves all stone and colony locations.
 function growthForms(site, colonies) {
+  const variety = generator(7374 + site.index);
+  const guilds = new Map(
+    [2, 4, 8].map((kind) => [
+      kind,
+      coralSpecies.filter(
+        (form) => form.category === kind && form.sites.includes(site.index),
+      ),
+    ]),
+  );
   const types = species.map(([grow]) => grow);
   const forest = site.index === 38 || site.index === 39;
   const local = regionalForms(site);
@@ -1043,6 +1086,22 @@ function growthForms(site, colonies) {
         0.52 * Math.sin(0.48 * p.z - 0.39 * p.x);
       if (id === 4 && stand > 0.47) variant = montipora;
       if (id === 8 && stand < -0.99) variant = galaxea;
+    }
+    const candidates = guilds.get(id);
+    if (
+      candidates?.length &&
+      p.y > -24 &&
+      variety() < (forest ? 0.19 : 0.35) + patch * 0.42
+    ) {
+      const mix =
+        variety() * 0.72 +
+        0.28 * (0.5 + 0.5 * Math.sin(0.39 * p.x + 0.27 * p.z));
+      variant =
+        candidates[
+          Math.min(candidates.length - 1, Math.floor(mix * candidates.length))
+        ];
+      colony.tint.lerp(new THREE.Color(variant.tint), 0.47);
+      colony.scientificName = variant.scientificName;
     }
     if (!variant) continue;
     if (tints.has(variant)) colony.tint.lerp(tints.get(variant), 0.22);
@@ -1112,7 +1171,7 @@ export function createCoral(scene, site, floor, random) {
   });
   const fan = material.clone();
   fan.map = fanTexture(site.index);
-  fan.alphaTest = site.index === 0 ? 0.29 : 0.36;
+  fan.alphaTest = site.index === 0 ? 0.44 : 0.39;
   // Warm, pale tissue catches light even when seen from the shaded side.
   if (site.index === 0) fan.color.setRGB(3.1, 2.25, 1.98);
   if (site.index === 18) fan.color.setRGB(1.86, 1.88, 1.87);
@@ -1175,6 +1234,16 @@ export function createCoral(scene, site, floor, random) {
   addCurrent(materials.get(seaWhip), seconds, flow, "whip");
   addCurrent(materials.get(softCoral), seconds, flow, "soft");
   addCurrent(materials.get(boulderCoral), seconds, flow, "massive");
+  for (const form of coralSpecies) {
+    if (!types.includes(form)) continue;
+    const base =
+      form.category === 2
+        ? staghorn
+        : form.category === 4
+          ? plateCoral
+          : boulderCoral;
+    materials.set(form, materials.get(base) ?? material);
+  }
   const budgets = [1340, 240, 56];
   const batches = budgets.map((capacity, detail) =>
     types.map((grow) => {
@@ -1193,6 +1262,7 @@ export function createCoral(scene, site, floor, random) {
       );
       if (grow === montipora) mesh.userData.growthForm = "Montipora shelves";
       if (grow === galaxea) mesh.userData.growthForm = "Galaxea cups";
+      if (grow.scientificName) mesh.userData.growthForm = grow.scientificName;
       if (grow === mushroom) mesh.userData.growthForm = "Mushroom disk";
       if (grow === cabbage) mesh.userData.growthForm = "Cabbage coral";
       if (grow === cauliflower) mesh.userData.growthForm = "Cauliflower bush";

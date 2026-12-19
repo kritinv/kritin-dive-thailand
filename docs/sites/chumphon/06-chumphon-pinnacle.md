@@ -63,7 +63,9 @@ Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Roc
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **80%** of a very busy day in this scene. Two films show dense banks passing the wall, and the operator reports successive schools.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,266 swimmers**, **59 macro animals** and **7,077 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,342 swimmers**, **59 macro animals** and **7,077 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 6. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

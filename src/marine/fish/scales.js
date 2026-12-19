@@ -56,7 +56,13 @@ const scaleRows = `
   float relief=plates*rowMask;
   float variation=scaleNoise(skinPos.xy*vec2(30.,85.));
   float flecks=scaleNoise(skinPos.xy*vec2(127.,253.))*fine;
-  float opal=.23*lip-.34*seam+.126*pigment;
+  // Fine growth rings on the outer field of each plate, with small
+  // perforations tracing the sensory canal. Fade before subpixel shimmer.
+  float resolved=1.-smoothstep(.00085,.0038,footprint);
+  float annulus=cos(24.8*u+16.*v*v+pigment)*resolved;
+  float pore=1.-smoothstep(.035,.083+aa,abs(u-.43));
+  float canal=(1.-smoothstep(.0011,.0036+footprint,abs(lateral)))*pore;
+  float opal=.23*lip-.34*seam+.126*pigment+.065*annulus-.58*canal;
   diffuseColor.rgb*=1.+relief*opal+.14*detail*variation+.073*flecks;
   diffuseColor.rgb+=relief*lip*vec3(.014,.029,.031);
   specularStrength*=1.+relief*(1.26*lip-.57*seam+.37*pigment);
@@ -75,7 +81,7 @@ const scaleRows = `
   diffuseColor.rgb*=1.-.25*cover*operculum;
   diffuseColor.rgb+=opalescence*fleckLight*luster*(.22+.78*silver)*detail;
   float ripple=.081*sin(6.283*u)+.147*(seam-lip);
-  slopeX=relief*ripple;
+  slopeX=relief*(ripple+.041*annulus-.066*canal);
   slopeY=relief*(.181*v+.137*v*ripple);
 `;
 
@@ -89,7 +95,9 @@ const finRays = `
   float radius=length(root);
   float rib=pow(.5+.5*cos(theta*55.+radius*6.),7.);
   float web=scaleNoise(vec2(radius*76.,theta*25.));
+  float joints=1.-smoothstep(.02,.118+footprint*9.,abs(fract(radius*109.+theta*.8)-.5));
   float soft=.5+.5*sin(radius*194.);
+  rib*=1.-.46*joints*(1.-smoothstep(.0005,.004,footprint));
   float visibleRays=detail*smoothstep(.023,.096,radius)*(1.-smoothstep(.002,.013,footprint));
   diffuseColor.rgb*=1.+visibleRays*(.309*rib+.162*web+.043*soft-.163);
   diffuseColor.rgb+=visibleRays*vec3(.006,.019,.021)*(1.-rib);

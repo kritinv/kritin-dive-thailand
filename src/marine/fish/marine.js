@@ -369,7 +369,7 @@ function writePose(out, i, position, size, bank, yaw, pitch) {
   out[i + 15] = 1;
 }
 
-export function createMarineLife(scene, site, floor) {
+export function createMarineLife(scene, site, floor, collide) {
   const pacific = site.sea === "Gulf of California";
   const random = generator(431 + site.index);
   const [sx, depth, sz] = site.spawn;
@@ -2008,54 +2008,67 @@ export function createMarineLife(scene, site, floor) {
     }
   }
 
-  return function update(
+  // Include only schools for which a clear habitat was actually found.
+  // Encounter counts can change during a dive as conditions are edited.
+  const residentsHere = schools
+    .filter(({ species }) => species.reefRange)
+    .sort((a, b) => a.species.name.localeCompare(b.species.name, "en"));
+  function countAt({ fish, visit }, density) {
+    return Math.round((visit?.count() ?? fish.length) * density);
+  }
+
+  function update(
     time,
     camera,
     swimmer = camera.position,
     flow,
     density = 1,
     trailing = false,
+    focus = null,
   ) {
-    clock.value = time;
-    chaseCamera.value = trailing;
+    if (!focus) {
+      clock.value = time;
+      chaseCamera.value = trailing;
+      tendAnemones?.(swimmer, density);
+    }
     const eye = camera.position;
     // Compensate for the narrower field of view of the macro lens.
     const zoom = Math.max(
       1,
       (camera.projectionMatrix?.elements[5] ?? 1) * 0.5543,
     );
-    tendAnemones?.(swimmer, density);
-    if (camera.isCamera)
+    if (!focus && camera.isCamera)
       frustum.setFromProjectionMatrix(
         projection.multiplyMatrices(
           camera.projectionMatrix,
           camera.matrixWorldInverse,
         ),
       );
-    for (const {
-      visit,
-      motion,
-      cadence,
-      feeding,
-      variation,
-      mesh,
-      batches,
-      track,
-      fish,
-      lane,
-      speed,
-      delay,
-      spread,
-      large,
-      species,
-      length,
-      companions,
-      spine,
-      effort,
-      habitat,
-      hunting,
-    } of schools) {
-      const count = Math.round((visit?.count() ?? fish.length) * density);
+    for (const group of focus ? [focus] : schools) {
+      const {
+        visit,
+        motion,
+        cadence,
+        feeding,
+        variation,
+        mesh,
+        batches,
+        track,
+        fish,
+        lane,
+        speed,
+        delay,
+        spread,
+        large,
+        species,
+        length,
+        companions,
+        spine,
+        effort,
+        habitat,
+        hunting,
+      } = group;
+      const count = countAt(group, density);
       mesh.count = count;
       if (batches) {
         batches.close.visible = batches.middle.visible = false;
@@ -2077,13 +2090,14 @@ export function createMarineLife(scene, site, floor) {
       const distance = bounds.center.distanceTo(eye);
       const near = distance - bounds.radius;
       mesh.visible =
+        !!focus ||
         large ||
         (near < min(2 / (site.fog || 0.042), length * 167) &&
           (!camera.isCamera || frustum.intersectsSphere(bounds)));
       if (!mesh.visible || count === 0) continue;
       const geo = mesh.geometry;
       const { detail, medium } = geo.userData;
-      const lod = near / (length * zoom);
+      const lod = focus ? 0 : near / (length * zoom);
       const schooling = species.schooling;
       const closeRange = (schooling ? 10 : 15) * zoom;
       const middleRange = (schooling ? 32 : 41) * zoom;
@@ -2274,7 +2288,7 @@ export function createMarineLife(scene, site, floor) {
         let target = mesh;
         let slot = i;
         if (batches) {
-          const d2 = position.distanceToSquared(eye);
+          const d2 = focus ? 0 : position.distanceToSquared(eye);
           target =
             d2 < (size * closeRange) ** 2
               ? batches.close
@@ -2400,5 +2414,95 @@ export function createMarineLife(scene, site, floor) {
         mesh.instanceMatrix.needsUpdate = true;
       }
     }
+  }
+
+  update.residents = (density = 1) =>
+    residentsHere
+      .filter((group) => countAt(group, density) > 0)
+      .map((group) => group.species);
+
+  // A menu selection may be on the other side of the map. Advance just
+  // that school, bypassing distance and frustum culling for this sample.
+  update.view = (name, time, camera, swimmer, flow, density = 1) => {
+    const group = residentsHere.find(
+      (entry) => entry.species.name === name && countAt(entry, density) > 0,
+    );
+    if (!group) return null;
+    update(time, camera, swimmer, flow, density, false, group);
+    const mesh = group.batches?.close ?? group.mesh;
+    const pose = new THREE.Matrix4();
+    const subject = new THREE.Vector3();
+    const forward = new THREE.Vector3();
+    const lens = new THREE.Vector3();
+    const probe = new THREE.Vector3();
+    const test = new THREE.Vector3();
+    function clear() {
+      const steps = Math.ceil(lens.distanceTo(subject) / 0.28);
+      for (let j = 0; j < steps; j++) {
+        probe.lerpVectors(lens, subject, j / steps);
+        if (probe.y < floor(probe.x, probe.z) + 0.12) return false;
+        if (collide) {
+          test.copy(probe);
+          collide(test);
+          // Only the camera needs the full 48 cm diver radius. The line
+          // of sight can graze the rock beside a grazing fish.
+          const allowance = j ? 0.31 : 0.0001;
+          if (test.distanceToSquared(probe) > allowance ** 2) return false;
+        }
+      }
+      return true;
+    }
+    for (let i = 0; i < mesh.count; i++) {
+      mesh.getMatrixAt(i, pose);
+      subject.setFromMatrixPosition(pose);
+      forward.setFromMatrixColumn(pose, 0);
+      const size = forward.length();
+      forward.y = 0;
+      forward.normalize();
+      // The first local axis points at the snout. Position the lens off
+      // either flank, outside the diver avoidance radius. Raise the view
+      // or try a quarter turn if the near side is backed by rock.
+      const range = 1.91 + 0.5 * size;
+      for (const [offset, rise] of [
+        [0, 0.21],
+        [0.36, 0.43],
+        [-0.36, 0.61],
+        [0, 1.23],
+        [0.69, 1.46],
+        [1.24, 0.26],
+        [-1.24, 0.26],
+      ]) {
+        for (const side of [1, -1]) {
+          const across = range * side;
+          lens.set(
+            subject.x - forward.z * across + forward.x * offset,
+            subject.y + rise,
+            subject.z + forward.x * across + forward.z * offset,
+          );
+          if (hypot(lens.x, lens.z) > site.radius - 0.5) continue;
+          lens.y = max(
+            lens.y,
+            floor(lens.x, lens.z) + 1.14,
+            bottom(lens.x, lens.z) + 0.85,
+          );
+          if (lens.y > -0.87 || lens.y - subject.y > 2.4 || !clear()) continue;
+          const dx = subject.x - lens.x,
+            dz = subject.z - lens.z;
+          const radius = max(size * 1.45, Math.abs(group.speed) * 0.91);
+          const angle = 2 * Math.atan2(radius, lens.distanceTo(subject));
+          return [
+            name,
+            lens.x,
+            -lens.y,
+            lens.z,
+            Math.atan2(dx, -dz),
+            Math.atan2(subject.y - lens.y, hypot(dx, dz)),
+            THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(angle), 8.4, 48),
+          ];
+        }
+      }
+    }
+    return null;
   };
+  return update;
 }

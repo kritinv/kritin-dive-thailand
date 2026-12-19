@@ -37,9 +37,14 @@ function colonyMesh(grow, detail, siteIndex = -1) {
       const [x, y, z, light] = vertex((TAU * i) / count);
       positions.push(x, y, z);
       if (grow === anemone) uv.push(x + 0.32 * y, z - 0.08 * y);
-      else if (grow === plateCoral)
+      else if (grow === plateCoral || grow.category === 4)
         uv.push(2.35 * x + 0.4 * y, 2.35 * z - 0.7 * y);
-      else if (grow === boulderCoral || grow === lobes || grow === leather)
+      else if (
+        grow.category === 8 ||
+        grow === boulderCoral ||
+        grow === lobes ||
+        grow === leather
+      )
         uv.push(x + 0.26 * y, z - 0.35 * y);
       else uv.push(2.3 * x + z, 2.3 * y + 1.7 * z);
       // Pigment shifts from the dark, warm foot to cooler pale growing tips.

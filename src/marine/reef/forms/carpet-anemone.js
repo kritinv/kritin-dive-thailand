@@ -6,7 +6,7 @@ import { TAU, point } from "../colony-math.js";
 // minute occlusion and ivory tips into two channels of a seamless texture
 // so the whole summit remains textured far beyond the individual strands.
 export function carpetTexture() {
-  const n = 512,
+  const n = 1024,
     data = new Uint8Array(n * n * 4);
   const random = generator(713);
   for (let i = 0; i < data.length; i += 4) {
@@ -22,24 +22,24 @@ export function carpetTexture() {
         data[k + 1] = ivory * (1 - d);
       }
   }
-  for (let i = 0; i < 6500; i++) {
+  for (let i = 0; i < 8100; i++) {
     const x = random() * n,
       y = random() * n;
-    const radius = 1.1 + random() * 1.25;
+    const radius = 1.95 + random() * 2.44;
     const angle =
       Math.sin((TAU * y) / n) * 1.27 +
       Math.sin((TAU * x * 3) / n) * 0.83 +
       random() * 1.15;
     const bend = random() * 1.6 - 0.8;
-    const length = 10 + random() * 18;
+    const length = 20 + random() * 36;
     const brightness = 62 + random() * 99;
     const tip = 100 + random() * 150;
-    for (let j = 0; j <= 16; j++) {
-      const t = j / 16,
+    for (let j = 0; j <= 32; j++) {
+      const t = j / 32,
         a = angle + bend * Math.sin(t * 3.1);
       const u = x + Math.cos(a) * t * length,
         v = y + Math.sin(a) * t * length;
-      if (j === 16) dab(u, v, radius * 1.12, 224, tip);
+      if (j === 32) dab(u, v, radius * 1.12, 224, tip);
       else dab(u, v, radius, brightness * (0.42 + t * 0.58), 0);
     }
   }
@@ -105,7 +105,7 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
   const random = generator(4300 + 59 * site);
   // Golden-angle spacing keeps tips dense without visible rings. Lower
   // levels reuse the same first strands to avoid popping during a transition.
-  const count = [14, 71, 355][detail],
+  const count = [16, 86, 416][detail],
     steps = [2, 3, 9][detail];
   for (let i = 0; i < count; i++) {
     const a = i * 2.39996 + 0.19 * random();
@@ -125,12 +125,18 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
     for (let j = 0; j <= steps + 1; j++) {
       const tip = j > steps;
       const t = Math.min(j / steps, 1);
-      const bend = 0.036 * t * Math.sin(t * 4.86 + curl);
+      const bend =
+        (0.036 + 0.009 * bulb) *
+        t *
+        Math.sin(t * (trailing ? 5.76 : 4.86) + curl);
       const spread = 1 + (0.18 + 0.065 * Math.cos(curl)) * t;
       const px =
         x * spread + Math.cos(curl) * bend + 0.028 * Math.sin(t * Math.PI);
       const pz =
-        z * spread + Math.sin(curl) * bend + 0.029 * t * Math.cos(4 * t + curl);
+        z * spread +
+        Math.sin(curl) * bend +
+        0.029 * t * Math.cos(4 * t + curl) +
+        0.012 * t * t * Math.sin(7 * t + curl);
       const y =
         surface(a, r) - 0.037 + h * t + (tip ? w * (1.16 + bulb * 0.48) : 0);
       const swell = bulbous

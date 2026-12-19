@@ -111,12 +111,7 @@ export function showPause(
         board,
       );
       button("surface", "Surface", "B", jumpToBoat);
-      button(
-        "macro",
-        site.sea === "Gulf of California" ? "Wildlife" : "Macro life",
-        "Z",
-        () => menu("macro"),
-      );
+      button("macro", "Wildlife", "Z", () => menu("macro"));
       button("conditions", "Conditions", "F", conditions);
       const copy = button("share", "Copy dive link", "Y", async () => {
         if (await share())

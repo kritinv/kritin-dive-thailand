@@ -58,7 +58,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The tower can hold large schools outside, while the filmed passages have few visible fish.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **34,498 swimmers**, **18 macro animals** and **1,008 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **34,536 swimmers**, **18 macro animals** and **1,008 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 10. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

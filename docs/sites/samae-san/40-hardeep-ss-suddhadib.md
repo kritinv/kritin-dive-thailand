@@ -60,7 +60,9 @@ The gallery informs the hull layout. Interior connections and the five-stop sequ
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The mast and hold attract groups, while filmed close-ups show few fish in heavy haze.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **11,385 swimmers**, **34 macro animals** and **94 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **11,423 swimmers**, **34 macro animals** and **94 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 40. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

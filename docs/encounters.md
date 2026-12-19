@@ -2,7 +2,7 @@
 
 Every site starts in **Showcase** with [fish density](fish-density.md) at **100%**. This enables all animal groups assigned to the scene at once, including rare visitors. Actual dives can have far fewer animals. Use **Z** to see which close-ups are available.
 
-Press **F** and select **Seasonal** to vary encounters. The month selector starts on the current month in Thailand. A new dive draws its own visitors. A busy resident school can still be present when no jellyfish, sharks or turtles turn up. The fish slider changes the size of the groups that appear.
+Press **F** and select **Seasonal** to vary encounters. The month selector uses the local month in Thailand or Baja California Sur. A new dive draws its own visitors. A busy resident school can still be present when no jellyfish, sharks or turtles turn up. The fish slider changes the size of the groups that appear.
 
 The [model](../src/marine/encounters.js) starts with the animals assigned to the selected site. Presence is a draw for the whole group, with separate draws for individual moray shelters. Some smaller reef groups and macro subjects vary too. Sharks, rays and tuna use their own swimming routes. The large pelagic visitors start at different points on those routes. Remoras only appear with their host. A draw stays fixed when you turn, open the map, teleport or change graphics quality. A shared link preserves the draw on the same build.
 

@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 48 scenes. The repository cites **470 distinct links** after combining repeated YouTube timestamps for the same film. **53 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 48 scenes. The repository cites **595 distinct links** after combining repeated YouTube timestamps for the same film. **53 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -70,9 +70,15 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [animaldiversity.org](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [anyflip.com](https://anyflip.com/wrgwc/cfvs/basic) | See source notes | [Fish reports and indexed captions](fish.md) · [Regional reef fishes](reef-fish.md) |
 | [aquarium.org](https://aquarium.org/animals/sarcophyton-coral/) | See source notes | [Macro and reef evidence](reef.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/axilspot-hogfish-bodianus-axillaris-bennett-1831/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/bigeye-trevally-caranx-sexfasciatus-quoy-gaimard-1825/) | See source notes | [Seasonal wildlife model](encounters.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/blacktip-rockcod-epinephelus-fasciatus-forsskal-1775/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/blue-spotted-rockcod-cephalopholis-cyanostigma-valenciennes-1828/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/dogtooth-tuna-gymnosarda-unicolor-ruppell-1838/) | See source notes | [Tuna and large visitors](tuna.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/greenblotch-parrotfish-scarus-quoyi/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/pink-belly-wrasse-halichoeres-margaritaceus-valenciennes-1838/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/rainbow-runner-elagatis-bipinnulata-quoy-gaimard-1825/) | See source notes | [Fish reports and indexed captions](fish.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/redbreast-maori-wrasse-cheilinus-fasciatus/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/regal-demoiselle-neopomacentrus-cyanomos/) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/spotted-rabbitfish-siganus-punctatus/) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
 | [bajadiving.com](https://bajadiving.com/isla-espiritu-santo/) | See source notes | [Baja California Sur site notes](baja.md) |
@@ -87,10 +93,12 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [changdiving.com](https://changdiving.com/en/posts/marine-life-koh-chang/marine-life-green-sea-turtle/) | See source notes | [Wildlife notes](sattakut.md) |
 | [changdiving.com](https://changdiving.com/en/posts/straight-talk/htms-chang-wreck-penetration/) | See source notes | [Wreck notes](wrecks.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2021/09/ONEP_V04.pdf#page=192) | See source notes | [Tuna and large visitors](tuna.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=14) | See source notes | [Macro and reef evidence](reef.md) |
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/cabo_pulmo/biodiversidad.php) | See source notes | [Baja California Sur site notes](baja.md) |
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/islasgc/BCS/ARCHIVOS/INSULARIO/pnaes0709.pdf#page=2) | See source notes | [Baja California Sur site notes](baja.md) · [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L6) |
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/ramsar/docs/sitios/FIR_RAMSAR/Baja_California_Sur/Parque%20Nacional%20Cabo%20Pulmo/Mexico%20Parque%20Nacional%20Cabo%20Pulmo%20RIS%20S%202008.pdf#page=9) | See source notes | [Baja California Sur site notes](baja.md) · [bottlenose-dolphin.js](../src/marine/baja/bottlenose-dolphin.js#L5) |
 | [conservationdiver.com](https://conservationdiver.com/moorings/) | Code reference | [entries.js](../src/sites/entries.js#L23) |
+| [coralreefs.org](https://coralreefs.org/wp-content/uploads/2022/06/Reef_Encounter_51_lores.pdf#page=68) | See source notes | [Macro and reef evidence](reef.md) |
 | [cortezclub.com](https://cortezclub.com/dive-sites/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L169) · [baja.js](../src/sites/baja.js#L159) |
 | [dgd.xmu.edu.cn](https://dgd.xmu.edu.cn/Fish.asp?id=41) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [divehappy.com](https://divehappy.com/diving-htms-chang-and-alahambra-rock-march-2021/) | See source notes | [Typical school sizes](fish-density.md) · [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L5) |
@@ -114,16 +122,41 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [doris.ffessm.fr](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [en.seaslug.world](https://en.seaslug.world/locations/1444) | See source notes | [Macro and reef evidence](reef.md) |
 | [escholarship.org](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Visibility guide](visibility.md) · [baja.js](../src/sites/baja.js#L161) |
+| [fishbase.org](https://fishbase.org/summary/4746) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [whitefreckled-surgeonfish.js](../src/marine/fish/disc/whitefreckled-surgeonfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1022) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [ringtail-surgeonfish.js](../src/marine/fish/disc/ringtail-surgeonfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1025) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [whitespotted-surgeonfish.js](../src/marine/fish/disc/whitespotted-surgeonfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/1635) | See source notes | [Reef school records](reef-schools.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/1654) | See source notes | [Seasonal wildlife model](encounters.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1888) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [vermiculated-spinefoot.js](../src/marine/fish/disc/vermiculated-spinefoot.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1928) | See source notes | [Inventory reference](wildlife.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1931) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/212) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/215) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2192) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [striated-surgeonfish.js](../src/marine/fish/disc/striated-surgeonfish.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2204) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2208) | See source notes | [Tuna and large visitors](tuna.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2209) | See source notes | [Tuna and large visitors](tuna.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/2210) | See source notes | [Tuna and large visitors](tuna.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/229) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/2291) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/231) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2341) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2347) | See source notes | [Regional reef fishes](reef-fish.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2377) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [bennetts-butterflyfish.js](../src/marine/fish/disc/bennetts-butterflyfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2378) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [speckled-butterflyfish.js](../src/marine/fish/disc/speckled-butterflyfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/238) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2380) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [saddle-butterflyfish.js](../src/marine/fish/disc/saddle-butterflyfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2388) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [scrawled-butterflyfish.js](../src/marine/fish/disc/scrawled-butterflyfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/2399) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [dotted-butterflyfish.js](../src/marine/fish/disc/dotted-butterflyfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2402) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [chevron-butterflyfish.js](../src/marine/fish/disc/chevron-butterflyfish.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2410) | See source notes | [Fish reports and indexed captions](fish.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/244) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/245) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/263) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/279) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/284) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/285) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/2961) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/306) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/348) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/359) | See source notes | [Regional reef fishes](reef-fish.md) |
@@ -132,16 +165,29 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/421) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4273) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/429) | See source notes | [Regional reef fishes](reef-fish.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4415) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/4500) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4518) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4519) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4658) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4665) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4733) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/4833) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [madagascar-butterflyfish.js](../src/marine/fish/disc/madagascar-butterflyfish.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4835) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4954) | See source notes | [Regional reef fishes](reef-fish.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4958) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [lieutenant-surgeonfish.js](../src/marine/fish/disc/lieutenant-surgeonfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/5024) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/5198) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/542) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/5548) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/5549) | See source notes | [Regional reef fishes](reef-fish.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/556) | See source notes | [Reef school records](reef-schools.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/654) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [bluegirdled-angelfish.js](../src/marine/fish/disc/bluegirdled-angelfish.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/656) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/658) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/723) | See source notes | [Tuna and large visitors](tuna.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/926) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/931) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishider.org](https://fishider.org/en/guide/osteichthyes/serranidae) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishlab.faculty.ucdavis.edu](https://fishlab.faculty.ucdavis.edu/wp-content/uploads/sites/397/2017/07/Wainwright-et-al-2002.pdf) | See source notes | [Bony fish motion](fin-motion.md) |
 | [fontsource.org](https://fontsource.org/fonts/barlow) | See source notes | [Credits and research](credits.md) |
@@ -163,7 +209,7 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/chumphon-pinnacle/) | See source notes | [Geography notes](geography.md) |
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L123) |
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/white-rock/) | Code reference | [gulf.js](../src/sites/gulf.js#L56) |
-| [jomtiendivecenter.com](https://jomtiendivecenter.com/hardeep-wreck/) | Code reference | [coral.js](../src/marine/reef/coral.js#L52) |
+| [jomtiendivecenter.com](https://jomtiendivecenter.com/hardeep-wreck/) | Code reference | [coral.js](../src/marine/reef/coral.js#L53) |
 | [kohtaothailand.com](https://kohtaothailand.com/beaches/hin-wong-bay/) | See source notes | [Coast and surface references](coast.md) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/green-rock/) | Code reference | [gulf.js](../src/sites/gulf.js#L106) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/htms-sattakut/) | Code reference | [entries.js](../src/sites/entries.js#L93) |
@@ -174,6 +220,7 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [kritin-dive-thailand.vercel.app](https://kritin-dive-thailand.vercel.app/) | Code reference | [share.js](../src/controls/share.js#L19) |
 | [ksaliveaboard.com](https://ksaliveaboard.com/divesite/east-of-eden/) | See source notes | [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L250) · [routes.js](../src/sites/routes.js#L227) |
 | [lantadiver.com](https://lantadiver.com/diving-in-thailand/dive-sites-koh-lanta/diving-koh-haa/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L254) |
+| [lifg.australian.museum](https://lifg.australian.museum/Group.html?groupId=s6c0Kodg&hierarchyId=PVWrQCLG) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [link.springer.com](https://link.springer.com/article/10.1007/s00227-023-04314-0) | See source notes | [Baja California Sur site notes](baja.md) · [munks-pygmy-devil-ray.js](../src/marine/baja/munks-pygmy-devil-ray.js#L6) |
 | [localdivers-koh-chang.com](https://localdivers-koh-chang.com/dive-sites/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L312) |
 | [luna-diving-thailand.com](https://luna-diving-thailand.com/dive-sites/similan-islands/boulder-city/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L235) |
@@ -238,7 +285,7 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [thai-scuba.com](https://thai-scuba.com/wp/project/nudibranchs/) | See source notes | [Macro and reef evidence](reef.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/sea-stars/) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L455) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/shark-point-gallery/) | See source notes | [Andaman site audit](andaman-audit.md) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Wreck notes](wrecks.md) · [coral.js](../src/marine/reef/coral.js#L51) · [outer-gulf.js](../src/sites/outer-gulf.js#L29) · [routes.js](../src/sites/routes.js#L364) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Wreck notes](wrecks.md) · [coral.js](../src/marine/reef/coral.js#L52) · [outer-gulf.js](../src/sites/outer-gulf.js#L29) · [routes.js](../src/sites/routes.js#L364) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-resurrection/) | See source notes | [Credits and research](credits.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/wp-content/uploads/2015/07/19.jpg) | See source notes | [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L531) |
 | [thai-scuba.com](https://thai-scuba.com/wp/wp-content/uploads/2015/07/20.jpg) | See source notes | [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L532) |
@@ -260,6 +307,7 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [acdcdivingphuket.com](https://www.acdcdivingphuket.com/en/koh-doc-mai) | Code reference | [andaman.js](../src/sites/andaman.js#L152) |
 | [adventureclubthailand.com](https://www.adventureclubthailand.com/bida-nok-and-bida-nai-dive-sites/) | Code reference | [andaman.js](../src/sites/andaman.js#L58) |
 | [adventureclubthailand.com](https://www.adventureclubthailand.com/shark-point-phuket/) | See source notes | [Wildlife notes](sattakut.md) · [entries.js](../src/sites/entries.js#L74) |
+| [ais.unwater.org](https://www.ais.unwater.org/ais/aiscm/getprojectdoc.php?docid=3513#page=97) | See source notes | [Macro and reef evidence](reef.md) |
 | [aquariumofpacific.org](https://www.aquariumofpacific.org/onlinelearningcenter/species/pacific_cleaner_shrimp) | See source notes | [Shrimp references](shrimp.md) |
 | [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) | See source notes | [Chumphon reef notes](chumphon.md) · [Island and patrol boat wildlife](new-fish.md) · [chumphon.js](../src/sites/chumphon.js#L68) |
 | [atmec.org](https://www.atmec.org/articles/our-sea-turtle-project-update-2024) | See source notes | [Tuna and large visitors](tuna.md) |
@@ -324,7 +372,19 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [divetheworldthailand.com](https://www.divetheworldthailand.com/similan-islands-diving-sites.php) | Code reference | [sea-fan.js](../src/marine/reef/forms/sea-fan.js#L7) |
 | [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2017%20Vol.74%20Phuping%20Sucharitakul%2033%2044.pdf#page=4) | See source notes | [Jellyfish references](jellyfish.md) |
 | [dreamteamdivers.com](https://www.dreamteamdivers.com/dive-sites/t94%26t95) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [Samae San reef and wreck notes](samae-san.md) · [Tuna and large visitors](tuna.md) |
+| [fao.org](https://www.fao.org/4/ad468e/AD468eLD.pdf#page=5) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishbase.org](https://www.fishbase.org/FieldGuide/FieldGuideSummary.php?GenusName=Cephalopholis&SpeciesName=microprion&print=&sps=) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishbase.org](https://www.fishbase.org/FieldGuide/FieldGuideSummary.php?GenusName=Chaetodon&SpeciesName=oxycephalus&print=&sps=) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [spotnape-butterflyfish.js](../src/marine/fish/disc/spotnape-butterflyfish.js#L5) |
+| [fishbase.org](https://www.fishbase.org/summary/7794) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [yellowhead-butterflyfish.js](../src/marine/fish/disc/yellowhead-butterflyfish.js#L5) |
+| [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=144&genusname=Apolemichthys&speciesname=xanthurus) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [indian-yellowtail-angelfish.js](../src/marine/fish/disc/indian-yellowtail-angelfish.js#L5) |
 | [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=316&genusname=Siganus&speciesname=punctatus) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
+| [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=344&genusname=Siganus&speciesname=canaliculatus) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [white-spotted-rabbitfish.js](../src/marine/fish/disc/white-spotted-rabbitfish.js#L5) |
+| [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=360&genusname=Centropyge&speciesname=eibli) | See source notes | [Disc-shaped reef fishes](disc-fish.md) |
+| [fishbase.se](https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=360&genusname=Centropyge&speciesname=flavipectoralis) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [yellowfin-angelfish.js](../src/marine/fish/disc/yellowfin-angelfish.js#L5) |
+| [fishbase.se](https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Diproctacanthus&SpeciesName=xanthurus&print=&sps=) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishbase.se](https://www.fishbase.se/summary/7345) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishbase.se](https://www.fishbase.se/summary/Halichoeres-bicolor) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishbase.se](https://www.fishbase.se/summary/SpeciesSummary.php?id=4889&lang=french) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/feature-story/it-seal-or-sea-lion) | Code reference | [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L4) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/s3/2023-09/hawaiian-green-sea-turtle-4x9-brochure-PIRO.pdf#page=5) | See source notes | [Wildlife notes](sattakut.md) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/species/california-sea-lion) | See source notes | [Baja California Sur site notes](baja.md) · [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L3) |
@@ -351,12 +411,74 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L213) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/) | See source notes | [Shrimp references](shrimp.md) · [entries.js](../src/sites/entries.js#L36) |
 | [islandtravelkohtao.com](https://www.islandtravelkohtao.com/diving-courses-learning/koh-tao-marine-life) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L600) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/01.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [roundspot-surgeonfish.js](../src/marine/fish/disc/roundspot-surgeonfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/04.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [elongate-surgeonfish.js](../src/marine/fish/disc/elongate-surgeonfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/06.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [night-surgeonfish.js](../src/marine/fish/disc/night-surgeonfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/09.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [twospot-bristletooth.js](../src/marine/fish/disc/twospot-bristletooth.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/11.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [squaretail-bristletooth.js](../src/marine/fish/disc/squaretail-bristletooth.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/12.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [elegant-unicornfish.js](../src/marine/fish/disc/elegant-unicornfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/13.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [sleek-unicornfish.js](../src/marine/fish/disc/sleek-unicornfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/14.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [oneknife-unicornfish.js](../src/marine/fish/disc/oneknife-unicornfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/apogonidae/top.html) | See source notes | [Reef school records](reef-schools.md) · [five-lined-cardinalfish.js](../src/marine/fish/reef-schools/five-lined-cardinalfish.js#L4) · [large-toothed-cardinalfish.js](../src/marine/fish/reef-schools/large-toothed-cardinalfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/balistidae/08.html) | See source notes | [Reef school records](reef-schools.md) · [wedge-tail-triggerfish.js](../src/marine/fish/reef-schools/wedge-tail-triggerfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/balistidae/09.html) | See source notes | [Reef school records](reef-schools.md) · [halfmoon-triggerfish.js](../src/marine/fish/reef-schools/halfmoon-triggerfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/caesionidae/03.html) | See source notes | [Reef school records](reef-schools.md) · [variable-lined-fusilier.js](../src/marine/fish/reef-schools/variable-lined-fusilier.js#L4) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/caesionidae/04.html) | See source notes | [Bony fish motion](fin-motion.md) · [yellowback-fusilier.js](../src/marine/fish/species/yellowback-fusilier.js#L2) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/caesionidae/09.html) | See source notes | [Reef school records](reef-schools.md) · [onestripe-fusilier.js](../src/marine/fish/reef-schools/onestripe-fusilier.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/chaetodontidae/04.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [indian-vagabond-butterflyfish.js](../src/marine/fish/disc/indian-vagabond-butterflyfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/chaetodontidae/06.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [peppered-butterflyfish.js](../src/marine/fish/disc/peppered-butterflyfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/chaetodontidae/07.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [indian-teardrop-butterflyfish.js](../src/marine/fish/disc/indian-teardrop-butterflyfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/chaetodontidae/08.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [kleins-butterflyfish.js](../src/marine/fish/disc/kleins-butterflyfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/chaetodontidae/11.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [blackback-butterflyfish.js](../src/marine/fish/disc/blackback-butterflyfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/chaetodontidae/14.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [latticed-butterflyfish.js](../src/marine/fish/disc/latticed-butterflyfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/chaetodontidae/15.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [triangle-butterflyfish.js](../src/marine/fish/disc/triangle-butterflyfish.js#L5) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/ephippidae/03.html) | See source notes | [Tuna and large visitors](tuna.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/haemulidae/01.html) | See source notes | [Reef school records](reef-schools.md) · [painted-sweetlips.js](../src/marine/fish/reef-schools/painted-sweetlips.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/haemulidae/03.html) | See source notes | [Reef school records](reef-schools.md) · [brown-sweetlips.js](../src/marine/fish/reef-schools/brown-sweetlips.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/haemulidae/04.html) | See source notes | [Reef school records](reef-schools.md) · [large-spotted-sweetlips.js](../src/marine/fish/reef-schools/large-spotted-sweetlips.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/holocentridae/03.html) | See source notes | [Reef school records](reef-schools.md) · [sammara-squirrelfish.js](../src/marine/fish/reef-schools/sammara-squirrelfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/holocentridae/05.html) | See source notes | [Reef school records](reef-schools.md) · [silverspot-squirrelfish.js](../src/marine/fish/reef-schools/silverspot-squirrelfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/holocentridae/08.html) | See source notes | [Reef school records](reef-schools.md) · [redcoat-squirrelfish.js](../src/marine/fish/reef-schools/redcoat-squirrelfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/holocentridae/09.html) | See source notes | [Reef school records](reef-schools.md) · [pink-squirrelfish.js](../src/marine/fish/reef-schools/pink-squirrelfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/04.html) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/12.html) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/15.html) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/03.html) | See source notes | [Reef school records](reef-schools.md) · [bengal-snapper.js](../src/marine/fish/reef-schools/bengal-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/05.html) | See source notes | [Reef school records](reef-schools.md) · [two-spot-red-snapper.js](../src/marine/fish/reef-schools/two-spot-red-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/06.html) | See source notes | [Reef school records](reef-schools.md) · [checkered-snapper.js](../src/marine/fish/reef-schools/checkered-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/08.html) | See source notes | [Reef school records](reef-schools.md) · [dory-snapper.js](../src/marine/fish/reef-schools/dory-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/14.html) | See source notes | [Reef school records](reef-schools.md) · [madras-snapper.js](../src/marine/fish/reef-schools/madras-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/16.html) | See source notes | [Reef school records](reef-schools.md) · [onespot-snapper.js](../src/marine/fish/reef-schools/onespot-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/18.html) | See source notes | [Reef school records](reef-schools.md) · [russells-snapper.js](../src/marine/fish/reef-schools/russells-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/19.html) | See source notes | [Reef school records](reef-schools.md) · [emperor-red-snapper.js](../src/marine/fish/reef-schools/emperor-red-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/20.html) | See source notes | [Reef school records](reef-schools.md) · [brownstripe-snapper.js](../src/marine/fish/reef-schools/brownstripe-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/top.html) | See source notes | [Reef school records](reef-schools.md) · [blacktail-snapper.js](../src/marine/fish/reef-schools/blacktail-snapper.js#L4) · [five-lined-snapper.js](../src/marine/fish/reef-schools/five-lined-snapper.js#L4) · [two-spot-banded-snapper.js](../src/marine/fish/reef-schools/two-spot-banded-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/mullidae/02.html) | See source notes | [Reef school records](reef-schools.md) · [dash-dot-goatfish.js](../src/marine/fish/reef-schools/dash-dot-goatfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/mullidae/top.html) | See source notes | [Reef school records](reef-schools.md) · [freckled-goatfish.js](../src/marine/fish/reef-schools/freckled-goatfish.js#L4) · [yellowfin-goatfish.js](../src/marine/fish/reef-schools/yellowfin-goatfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/01.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [threespot-angelfish.js](../src/marine/fish/disc/threespot-angelfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/04.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [multispine-angelfish.js](../src/marine/fish/disc/multispine-angelfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/07.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [koran-angelfish.js](../src/marine/fish/disc/koran-angelfish.js#L5) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/02.html) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/03.html) | See source notes | [Reef school records](reef-schools.md) · [blackspot-sergeant.js](../src/marine/fish/reef-schools/blackspot-sergeant.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/05.html) | See source notes | [Reef school records](reef-schools.md) · [golden-damselfish.js](../src/marine/fish/reef-schools/golden-damselfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/06.html) | See source notes | [Reef school records](reef-schools.md) · [indian-damselfish.js](../src/marine/fish/reef-schools/indian-damselfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/07.html) | See source notes | [Reef school records](reef-schools.md) · [whitebelly-damselfish.js](../src/marine/fish/reef-schools/whitebelly-damselfish.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/13.html) | See source notes | [Reef school records](reef-schools.md) · [blackaxil-chromis.js](../src/marine/fish/reef-schools/blackaxil-chromis.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/14.html) | See source notes | [Reef school records](reef-schools.md) · [smoky-chromis.js](../src/marine/fish/reef-schools/smoky-chromis.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/20.html) | See source notes | [Reef school records](reef-schools.md) · [twospot-demoiselle.js](../src/marine/fish/reef-schools/twospot-demoiselle.js#L4) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/30.html) | See source notes | [Regional reef fishes](reef-fish.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/32.html) | See source notes | [Reef school records](reef-schools.md) · [blackbar-damsel.js](../src/marine/fish/reef-schools/blackbar-damsel.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/33.html) | See source notes | [Reef school records](reef-schools.md) · [jewel-damsel.js](../src/marine/fish/reef-schools/jewel-damsel.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/38.html) | See source notes | [Reef school records](reef-schools.md) · [whitetail-damsel.js](../src/marine/fish/reef-schools/whitetail-damsel.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/42.html) | See source notes | [Reef school records](reef-schools.md) · [sapphire-damsel.js](../src/marine/fish/reef-schools/sapphire-damsel.js#L4) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/top.html) | See source notes | [Inventory reference](wildlife.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scaridae/15.html) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/siganidae/04.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [magnificent-foxface.js](../src/marine/fish/disc/magnificent-foxface.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/siganidae/05.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [blackeye-rabbitfish.js](../src/marine/fish/disc/blackeye-rabbitfish.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/siganidae/06.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [brownspotted-spinefoot.js](../src/marine/fish/disc/brownspotted-spinefoot.js#L5) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/introduction1.html) | See source notes | [Reef school records](reef-schools.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Libong/data/p028_01b.html) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Libong/data/p029_01b.html) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/anemone-reef/) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman.js](../src/sites/andaman.js#L108) · [entries.js](../src/sites/entries.js#L128) |
 | [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/king-cruiser-wreck/) | Code reference | [entries.js](../src/sites/entries.js#L80) |
 | [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/koh-doc-mai/) | Code reference | [andaman.js](../src/sites/andaman.js#L151) |
@@ -365,7 +487,9 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L261) |
 | [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/phi-phi-islands-diving/koh-bida-nai/) | See source notes | [Andaman site audit](andaman-audit.md) · [Island and patrol boat wildlife](new-fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [landmarks.js](../src/sites/landmarks.js#L326) |
 | [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/the-racha-islands/racha-noi-south-tip/) | See source notes | [Macro and reef evidence](reef.md) |
+| [marinespecies.org](https://www.marinespecies.org/aphia.php?id=219895&p=taxdetails) | See source notes | [Reef school records](reef-schools.md) |
 | [marinespecies.org](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207312) | See source notes | [Macro and reef evidence](reef.md) |
+| [marinespecies.org](https://www.marinespecies.org/aphia.php?p=taxlist&tName=Siganus) | See source notes | [Disc-shaped reef fishes](disc-fish.md) |
 | [mcsuk.org](https://www.mcsuk.org/ocean-learning/wildlife-a-z/harlequin-shrimp/) | See source notes | [Shrimp references](shrimp.md) |
 | [mdpi.com](https://www.mdpi.com/2226-4310/3/3/20) | See source notes | [Manta movement](manta-motion.md) |
 | [mrc.gov.mv](https://www.mrc.gov.mv/assets/Uploads/fishes-of-the-maldives.pdf#page=255) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
@@ -414,14 +538,15 @@ The game has 48 scenes. The repository cites **470 distinct links** after combin
 | [picture-worl.org](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-81-cephalopholis-boenak-bloch-1790.html) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [private-scuba.com](https://www.private-scuba.com/destinations/asia/thailand/koh-tao/htms-sattakut.html) | See source notes | [gulf observations](references-gulf.md) · [entries.js](../src/sites/entries.js#L92) |
 | [reef.org](https://www.reef.org/sites/default/files/2018CIPthailand.pdf) | See source notes | [Credits and research](credits.md) |
-| [researchgate.net](https://www.researchgate.net/publication/266171833_The_fishes_of_southwestern_Thailand_the_Andaman_Sea_-_a_review_of_research_and_a_provisional_checklist_of_species) | See source notes | [Fish reports and indexed captions](fish.md) · [Regional reef fishes](reef-fish.md) · [Thai fish identification and occurrence](thai-additions.md) |
-| [researchgate.net](https://www.researchgate.net/publication/281309349_An_update_to_the_list_of_coral_reef_fishes_from_Koh_Tao_Gulf_of_Thailand) | See source notes | [Fish reports and indexed captions](fish.md) · [Regional reef fishes](reef-fish.md) · [Thai fish identification and occurrence](thai-additions.md) · [Tuna and large visitors](tuna.md) · [Inventory reference](wildlife.md) |
+| [researchgate.net](https://www.researchgate.net/publication/266171833_The_fishes_of_southwestern_Thailand_the_Andaman_Sea_-_a_review_of_research_and_a_provisional_checklist_of_species) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [Fish reports and indexed captions](fish.md) · [Wrasses, parrotfish and groupers](labrids.md) · [Regional reef fishes](reef-fish.md) · [Thai fish identification and occurrence](thai-additions.md) |
+| [researchgate.net](https://www.researchgate.net/publication/281309349_An_update_to_the_list_of_coral_reef_fishes_from_Koh_Tao_Gulf_of_Thailand) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [Fish reports and indexed captions](fish.md) · [Wrasses, parrotfish and groupers](labrids.md) · [Regional reef fishes](reef-fish.md) · [Reef school records](reef-schools.md) · [Thai fish identification and occurrence](thai-additions.md) · [Tuna and large visitors](tuna.md) · [Inventory reference](wildlife.md) · [indian-goatfish.js](../src/marine/fish/reef-schools/indian-goatfish.js#L4) |
 | [researchgate.net](https://www.researchgate.net/publication/338006140_REEF_FISH_COMMUNITY_COMPOSITION_IN_MU_KO_CHUMPHON_AND_MU_KO_ANG_THONG_NATIONAL_PARKS_WESTERN_GULF_OF_THAILAND) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [saireecottagediving.com](https://www.saireecottagediving.com/chumphon-pinnacle-thailand/) | See source notes | [Credits and research](credits.md) · [Typical school sizes](fish-density.md) |
 | [saireecottagediving.com](https://www.saireecottagediving.com/cleaner-shrimpunderwater-photography-koh-tao-paddys-blog-6/) | See source notes | [Shrimp references](shrimp.md) |
 | [scesap.org](https://www.scesap.org/ce_archive/ce2017/scott2017a.pdf#page=10) | See source notes | [Macro and reef evidence](reef.md) |
 | [sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S0272771424003809) | See source notes | [Jellyfish references](jellyfish.md) |
 | [sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S0964569117310414) | See source notes | [Seasonal wildlife model](encounters.md) |
+| [scssap.org](https://www.scssap.org/library/publications/900-tha-tda-v20251222-2/file#page=299) | See source notes | [Macro and reef evidence](reef.md) |
 | [scubabirds.com](https://www.scubabirds.com/news/dive-sites-of-koh-tao-green-rock.html) | See source notes | [Shrimp references](shrimp.md) |
 | [scubacat.com](https://www.scubacat.com/en/eco_portal/dive_sites/phi_phi/Koh_Bidah_Nok.php) | See source notes | [Andaman site audit](andaman-audit.md) |
 | [scubacat.com](https://www.scubacat.com/fr/eco_portal/dive_sites/similans/Boulder_City.php) | Code reference | [entries.js](../src/sites/entries.js#L145) |

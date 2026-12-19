@@ -1,3 +1,7 @@
+import { discResidents } from "../src/marine/fish/disc/index.js";
+import { reefSchools } from "../src/marine/fish/reef-schools/index.js";
+import { labrids } from "../src/marine/fish/labrids/index.js";
+import { coralSpecies } from "../src/marine/reef/coral-species.js";
 import { mooring } from "../src/environment/ocean.js";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -80,7 +84,7 @@ function census(site) {
   const namedSince = (start) =>
     scene.children.slice(start).filter((m) => m.isInstancedMesh && m.name);
   const start = scene.children.length;
-  const marine = createMarineLife(scene, site, floor);
+  const marine = createMarineLife(scene, site, floor, collide);
   site.boat = mooring(site, floor, collide);
   const extras = createExtras(scene, site, floor);
   const jellies = createJellies(scene, site, floor);
@@ -140,6 +144,9 @@ function census(site) {
     shortcuts,
     nearby,
     capacity,
+    corals: new Set(
+      scene.userData.colonies.map((c) => c.scientificName).filter(Boolean),
+    ),
     subject,
   };
 }
@@ -162,6 +169,31 @@ function report(results) {
     ...localSites.map(() => anemonefish),
   ]);
   paragraph("# Wildlife by dive site");
+  const thailand = results.filter((s) => s.id < 45);
+  const regionalFish = new Set(
+    [...labels(thailand, "swimmers"), anemonefish].filter(
+      (n) => !/turtle|krait|jellyfish|sea nettle/i.test(n),
+    ),
+  );
+  const additions = [...labrids, ...discResidents, ...reefSchools];
+  const placedCorals = new Set(results.flatMap((s) => [...s.corals]));
+  const missingFish = additions.filter((f) => !regionalFish.has(f.name));
+  const missingCoral = coralSpecies.filter(
+    (f) => !placedCorals.has(f.scientificName),
+  );
+  assert.deepEqual(
+    missingFish.map((f) => f.name),
+    [],
+    "Unplaced Thai fish",
+  );
+  assert.deepEqual(
+    missingCoral.map((f) => f.scientificName),
+    [],
+    "Unplaced coral profiles",
+  );
+  paragraph(
+    `The Thai sites have **${regionalFish.size} swimming fish profiles** across all regions in Showcase at full density. This includes the anemonefish pool, juvenile stages and broad labels. The comparable count before this expansion was 107. See the [profile register](#profile-register) for modeled placements.`,
+  );
   paragraph(
     `Across ${results.length} playable scenes, the game uses **${animalNames.size} animal labels**. These include ${swimmerNames.length} labels for swimming animal groups, ${macroNames.length} macro labels and a separate pool for ${anemonefish.toLowerCase()} at ${localSites.length} sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.`,
   );
@@ -283,6 +315,32 @@ function report(results) {
     "Orange and blue-green bands with a dark spot at the tail base",
   ]);
   lines.push("");
+  paragraph("## Profile register");
+  paragraph(
+    "These are model placements for the latest expansion. Each number is a site ID in the game. Local occurrence and abundance are estimates. See [wrasses](labrids.md), [disc-shaped fish](disc-fish.md), [reef schools](reef-schools.md) and [coral growth](reef.md) for the regional references.",
+  );
+  header(["Fish profile", "Scientific name", "Thai site IDs"]);
+  for (const f of additions)
+    row([
+      f.name,
+      f.scientificName,
+      thailand
+        .filter((s) => s.swimmers.has(f.name))
+        .map((s) => s.id)
+        .join(", "),
+    ]);
+  paragraph("");
+  header(["Coral profile", "Growth form", "Thai site IDs"]);
+  for (const f of coralSpecies)
+    row([
+      f.scientificName,
+      forms[f.category],
+      thailand
+        .filter((s) => s.corals.has(f.scientificName))
+        .map((s) => s.id)
+        .join(", "),
+    ]);
+  paragraph("");
   paragraph("## Reproduce this report");
   paragraph(
     `From the game directory, run \`${command}\` to regenerate this file or \`${command} --check\` to compare it with a fresh run. The script builds terrain with stones, landmarks (seed 911), reef patches (seed 648), marine life, extra animals and macro subjects. It reads the named instance batches and the reef placement list before camera filtering. Level-of-detail meshes and contact shadows are excluded.`,

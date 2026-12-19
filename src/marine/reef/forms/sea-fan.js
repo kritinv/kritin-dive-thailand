@@ -30,20 +30,28 @@ export function fanTexture(siteIndex) {
   const peach = siteIndex === 0;
   const width = 768,
     height = 512;
-  const pixels = new Uint8Array(width * height * 4);
+  // Branch coordinates share the same 768 × 512 frame as the skeleton.
+  // Supersample the fine twigs and polyps without changing the branch paths.
+  const w = width * 2,
+    h = height * 2;
+  const pixels = new Uint8Array(w * h * 4);
+  const grain = generator(318 + (siteIndex ?? 0));
   const { seed, ribs } = habit(siteIndex);
   const random = generator(55 + (siteIndex ?? 0) * 3083);
   const bud = generator(449);
   // Bake individual polyps on the outer twigs without changing the seeded
   // branch paths. Each has a pale raised lip and a darker feeding opening.
   function polyp(x, y, r) {
+    x *= 2;
+    y *= 2;
+    r *= 2;
     for (let j = Math.floor(y - r); j <= y + r; j++) {
-      if (j < 0 || j >= height) continue;
+      if (j < 0 || j >= h) continue;
       for (let i = Math.floor(x - r); i <= x + r; i++) {
-        if (i < 0 || i >= width) continue;
+        if (i < 0 || i >= w) continue;
         const d = ((i - x) ** 2 + (j - y) ** 2) / (r * r);
         if (d > 1) continue;
-        const p = (i + j * width) * 4;
+        const p = (i + j * w) * 4;
         const rim = 1 - Math.abs(d - 0.42);
         pixels[p] = 108 + 145 * rim;
         pixels[p + 1] = 65 + 161 * rim;
@@ -56,24 +64,24 @@ export function fanTexture(siteIndex) {
     const [x, y] = a,
       dx = b[0] - x,
       dy = b[1] - y;
-    const steps = Math.ceil(Math.hypot(dx, dy));
+    const steps = Math.ceil(1.5 * Math.hypot(dx, dy));
     for (let k = 0; k < steps; k++) {
-      const cx = x + (dx * k) / steps,
-        cy = y + (dy * k) / steps;
-      const r = radius * (0.84 + 0.38 * random());
+      const cx = 2 * (x + (dx * k) / steps),
+        cy = 2 * (y + (dy * k) / steps);
+      const r = radius * (1.61 + 0.52 * grain());
       for (let j = Math.floor(cy - r); j <= cy + r; j++) {
-        if (j < 0 || j >= height) continue;
+        if (j < 0 || j >= h) continue;
         for (let i = Math.floor(cx - r); i <= cx + r; i++) {
-          if (i < 0 || i >= width) continue;
+          if (i < 0 || i >= w) continue;
           const d = ((i - cx) ** 2 + (j - cy) ** 2) / (r * r);
           if (d > 1) continue;
-          const n = (j * width + i) * 4;
+          const n = (j * w + i) * 4;
           const c = Math.min(
             255,
-            (1 - d * 0.68) * brightness + random() * (spotted ? 5 : 32),
+            (1 - d * 0.68) * brightness + grain() * (spotted ? 5 : 32),
           );
           pixels[n] = c;
-          pixels[n + 1] = c * (spotted ? 0.91 : 0.72 + random() * 0.28);
+          pixels[n + 1] = c * (spotted ? 0.91 : 0.72 + grain() * 0.28);
           pixels[n + 2] = c * (spotted ? 1 : peach ? 0.93 : 0.78);
           pixels[n + 3] = 255;
         }
@@ -145,14 +153,14 @@ export function fanTexture(siteIndex) {
   }
   // Preserve open gaps between branchlets. Colour the clear texels so
   // a distant mip level averages the local pigment instead of black.
-  for (let y = 0; y < height; y++) {
-    const edge = 16 + 8 * Math.cos(0.12 * y) + 5 * Math.sin(0.38 * y);
-    for (let x = 0; x < width; x++) {
-      const n = (y * width + x) * 4;
+  for (let y = 0; y < h; y++) {
+    const edge = 32 + 16 * Math.cos(0.06 * y) + 10 * Math.sin(0.19 * y);
+    for (let x = 0; x < w; x++) {
+      const n = (y * w + x) * 4;
       if (
         x < edge ||
-        x > width - 32 + edge ||
-        y > height - 12 - 9 * Math.cos(x * 0.13)
+        x > w - 64 + edge ||
+        y > h - 24 - 18 * Math.cos(x * 0.065)
       )
         pixels[n + 3] = 0;
       if (!pixels[n + 3]) {
@@ -162,7 +170,7 @@ export function fanTexture(siteIndex) {
       }
     }
   }
-  const texture = new THREE.DataTexture(pixels, width, height);
+  const texture = new THREE.DataTexture(pixels, w, h);
   texture.magFilter = THREE.LinearFilter;
   texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.generateMipmaps = true;

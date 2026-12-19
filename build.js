@@ -56,6 +56,7 @@ const bundle = await build({
   ],
   minify: true,
   write: false,
+  metafile: web,
   target: "es2020",
 });
 const main = bundle.outputFiles.find((f) => f.path.endsWith(".js"));
@@ -94,8 +95,21 @@ if (web) {
       /<script>\s*\/\* CODE \*\/\s*<\/script>/,
       '<script src="' + code + '"></script>',
     );
-  if (result.includes("/* CODE */") || photos.length !== 4)
-    throw new Error("Hosted game assets missing");
+  if (result.includes("/* CODE */") || !result.includes(code))
+    throw new Error("Hosted game script missing");
+  for (const file of readdirSync("assets/textures").filter((name) =>
+    name.endsWith(".jpg"),
+  )) {
+    const input = "assets/textures/" + file;
+    if (
+      !photos.some((photo) => {
+        const output =
+          bundle.metafile.outputs["web/assets/" + photo.path.split("/").at(-1)];
+        return output && Object.hasOwn(output.inputs, input);
+      })
+    )
+      throw new Error("Missing hosted texture: " + input);
+  }
 } else {
   result = result.replace("/* CODE */", () =>
     main.text.replace(/<\/script/gi, "<\\/script"),

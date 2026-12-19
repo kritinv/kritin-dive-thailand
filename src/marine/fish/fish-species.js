@@ -1,3 +1,6 @@
+import { discResidents } from "./disc/index.js";
+import { reefSchools } from "./reef-schools/index.js";
+import { labrids } from "./labrids/index.js";
 import { kingAngel } from "./species/king-angelfish.js";
 import { finescale } from "./species/finescale-triggerfish.js";
 import { leopardGrouper } from "./species/leopard-grouper.js";
@@ -186,6 +189,9 @@ const residents = [
   kingAngel,
   finescale,
   leopardGrouper,
+  ...labrids,
+  ...discResidents,
+  ...reefSchools,
 ];
 residents.forEach((species, style) => {
   species.style = style;
@@ -220,7 +226,15 @@ const markings = `
   }
 `;
 
-const residentPaint = `
+// Limit shader branches to one group of markings per draw. The same
+// material program can be reused across dives regardless of site order.
+const bankSize = 32;
+const bankOf = (species) => Math.floor(species.style / bankSize);
+const programs = new Map();
+function residentPaint(species) {
+  const bank = bankOf(species);
+  if (programs.has(bank)) return programs.get(bank);
+  const paint = `
   uniform int reefSpecies;
   float freckles(vec2 pixel,float radius){
     pixel.x+=.5*floor(pixel.y);
@@ -234,11 +248,18 @@ const residentPaint = `
     vec3 ink=vec3(.039,.061,.086),azure=vec3(.063,.499,.958);
     vec3 color=ivory;
     switch(reefSpecies){
-      ${residents.map((fish) => `case ${fish.style}:{${fish.paint} break;}`).join("\n")}
+      ${residents
+        .slice(bank * bankSize, (bank + 1) * bankSize)
+        .map((fish) => `case ${fish.style}:{${fish.paint} break;}`)
+        .join("\n")}
     }
     return color;
   }
 `;
+
+  programs.set(bank, paint);
+  return paint;
+}
 
 // A travelling bend passes down the spine. Adjust normals with the derivative
 // of the displacement so specular highlights turn with the caudal fin.
@@ -250,7 +271,7 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
       species.period > 2 ? 0x263138 : residentFish ? 0x48564c : 0x8299a2,
   });
   material.customProgramCacheKey = () =>
-    residentFish ? "reef-fish" : species.name;
+    residentFish ? "reef-fish-" + bankOf(species) : species.name;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.swimTime = clock;
     shader.uniforms.chaseCamera = chaseCamera;
@@ -328,7 +349,7 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
     shader.fragmentShader =
       "flat varying float lensCoverage;\n" +
       markings +
-      (residentFish ? residentPaint : "") +
+      (residentFish ? residentPaint(species) : "") +
       shader.fragmentShader.replace(
         "#include <color_fragment>",
         `
