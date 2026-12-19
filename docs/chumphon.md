@@ -16,4 +16,6 @@ The game gives Ran Ped stepped hard coral terraces on the southern approach, san
 
 The model separates the island and offshore pinnacle with a channel. The entrance opens into a wider chamber between two rock shoulders. The suggested chart route crosses the opening at 13 m game depth. The crest and sand sill are positioned for gameplay. [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) describes abundant anemones and hard coral with 3–10 m visibility. FreedomDIVE gives a broader 5–15 m range and depths to 30 m for the pair. The game starts at 10 m visibility with a simulated seabed extending to 24 m.
 
+The [Thai account of the two islands](https://www.freedomdive.com/th/dive_location/ranped-rankai) describes sponges, rock walls, underwater ledges and hard coral. The model places sponges, fans and small coral plates on uneven limestone shelves at the two mouths of the cave. The shape of the individual shelves, the patches of encrusting growth and the placement of each colony are illustrative.
+
 The paired-site account lists snappers, fusiliers, boxfish and scorpionfish. Species and numbers on one particular dive remain uncertain. A regional report cannot establish which individual fish will be seen in either scene.

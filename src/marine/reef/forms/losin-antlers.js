@@ -39,7 +39,7 @@ export function antlers(detail, ring, branch) {
     const tip = point(x, height, z);
     const shade = 0.98 + random() * 0.5;
     const width = [0.055, 0.036, 0.03][detail];
-    branch(
+    const stem = branch(
       base,
       tip,
       width,
@@ -54,12 +54,13 @@ export function antlers(detail, ring, branch) {
       const len = 0.121 + random() * 0.138;
       const dx = Math.cos(turn) * len * 0.73,
         dz = Math.sin(turn) * len * 0.73;
-      const start = base.clone().lerp(tip, 0.84 - 0.112 * j);
+      const at = 0.84 - 0.112 * j;
+      const start = stem ? stem(at) : base.clone().lerp(tip, at);
       const end = start
         .clone()
         .add(point(dx + 0.095 * x, len * 1.36, dz + 0.095 * z));
       if (j >= [i % 3 === 0 ? 1 : 0, 2, 5][detail]) continue;
-      branch(
+      const twig = branch(
         start,
         end,
         width * 0.72,
@@ -71,17 +72,30 @@ export function antlers(detail, ring, branch) {
       );
       if (detail !== 2) continue;
       for (const s of forkSides) {
-        const p = start.clone().lerp(end, s < 0 ? 0.36 : 0.61);
+        // Vary terminal fork density without consuming the shared scaffold's
+        // random sequence. Leave some lower twigs with only one daughter.
+        if (j >= 2 && s * Math.sin(4.29 * i + 8.97 * j) > 0.55) continue;
+        const noise = Math.sin(9.37 * i + 3.54 * j + s);
+        const p = twig((s < 0 ? 0.36 : 0.61) + 0.109 * noise);
         const q = p
           .clone()
           .add(
             point(
-              dz * s * 0.61 + 0.034 * x,
-              0.073 + len * 0.29,
-              -dx * s * 0.61 + 0.03 * z,
+              dz * s * (0.61 + 0.16 * noise) + 0.034 * x,
+              0.073 + len * 0.29 + 0.049 * noise,
+              -dx * s * (0.61 - 0.14 * noise) + 0.03 * z,
             ),
           );
-        branch(p, q, 0.013, 0.007, 0.88, shade * 2.42, 3, true);
+        branch(
+          p,
+          q,
+          0.013,
+          0.007 + 0.0017 * noise,
+          0.88,
+          shade * (2.15 + 0.29 * noise),
+          3,
+          true,
+        );
       }
     }
   }

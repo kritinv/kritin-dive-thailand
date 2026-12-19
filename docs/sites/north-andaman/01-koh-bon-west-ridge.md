@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **26 m**. The guide gives **20–30 m*
 
 [Diver Atlas](https://www.diveratlas.com/sites/koh-bon-west-ridge)
 
-[Tuna and large visitors](../../tuna.md#1--koh-bon-west-ridge) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#1--koh-bon-west-ridge) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
 
 Additional references from the site notes
 
@@ -46,7 +46,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/01-koh-bon-west-ridge.jpg) · Use **6** for **West ridge shoal**. The limestone wall gives way to a long submerged ridge. Look for giant mantas gliding above the cleaning station to the west.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **17,107 swimmers**, **34 macro animals** and **6,335 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,166 swimmers**, **34 macro animals** and **6,335 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

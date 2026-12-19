@@ -18,13 +18,14 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **10–40 m*
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) · Lower part of the range. [Big Blue](https://www.bigbluediving.com/koh-tao-dive-sites/chumphon-pinnacle-dive-site/) gives a narrower 15–30 m range. [Diving in Thailand](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/chumphon-pinnacle/) reports 10–15 m in plankton blooms.
 
-[Jellyfish observations](../../jellyfish.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Location notes](../../geography.md#6--chumphon-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Location notes](../../geography.md#6--chumphon-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
 - [Chumphon Pinnacle](https://www.saireecottagediving.com/chumphon-pinnacle-thailand/)
 - [Fat Fish Movies’ two-animal sighting](https://www.youtube.com/watch?v=WVFfVrm6slk)
 - [another Chumphon Pinnacle recording](https://www.youtube.com/watch?v=lQhb9P0o5B0)
+- [Six years of Koh Tao records](https://www.sciencedirect.com/science/article/abs/pii/S0272771424003809)
 - [Western Pacific field guide](https://ioc-westpac.org/wp-content/uploads/2022/09/Field-Guide-to-the-Jellyfish-of-Western-Pacific.pdf#page=140)
 - [Sucharitakul and colleagues](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2017%20Vol.74%20Phuping%20Sucharitakul%2033%2044.pdf#page=4)
 - [Thailand Liveaboards](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/chumphon-pinnacle/)
@@ -58,7 +59,7 @@ Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Roc
 
 [Game preview](../../../assets/previews/06-chumphon-pinnacle.jpg) · Use **6** for **Scad wall**. Swim north over the anemone gardens, then circle back along the western face to find the shoals at Barracuda Rock.
 
-At full density the [inventory](../../wildlife.md#chumphon) counts **60,202 swimmers**, **74 macro animals** and **7,005 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,254 swimmers**, **74 macro animals** and **7,005 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

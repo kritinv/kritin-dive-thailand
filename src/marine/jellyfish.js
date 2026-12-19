@@ -1,14 +1,13 @@
 import * as T from "three";
-
 import { anatomy } from "./animals/shared/medusa.js";
 import { vertex, fragment } from "./animals/shared/medusa-shader.js";
 import { boxJellyfish } from "./animals/box-jellyfish.js";
 import { cyaneaJellyfish } from "./animals/cyanea-jellyfish.js";
 import { seaNettle } from "./animals/sea-nettle.js";
 import { whiteSpottedJellyfish } from "./animals/white-spotted-jellyfish.js";
+
 // Local sightings inform the choice of form. See docs/jellyfish.md for the
 // distinction between a site observation and a regional anatomical reference.
-
 const species = [
   boxJellyfish,
   cyaneaJellyfish,
@@ -16,6 +15,7 @@ const species = [
   whiteSpottedJellyfish,
 ];
 const { sin, cos, PI } = Math;
+
 export function createJellies(scene, site, floor) {
   const model = species.find((s) => s.sightings[site.index]);
   if (!model) {
@@ -26,6 +26,7 @@ export function createJellies(scene, site, floor) {
 
   const local = model.sightings[site.index];
   const { name, pulse, focus, offset, reach } = model;
+  const visit = site.encounters?.group(name, local.length, "jelly");
   const uniforms = {
     time: { value: 0 },
     density: { value: site.fog },
@@ -64,7 +65,7 @@ export function createJellies(scene, site, floor) {
     previous = time;
     uniforms.time.value = time;
     uniforms.density.value = scene.fog?.density ?? site.fog ?? 0.06;
-    mesh.count = Math.round(local.length * T.MathUtils.clamp(density, 0, 1));
+    mesh.count = density > 0 ? (visit?.count() ?? local.length) : 0;
     flow.x = T.MathUtils.damp(flow.x, current?.x || 0, 1.15, dt);
     flow.y = T.MathUtils.damp(flow.y, current?.z || 0, 1.15, dt);
     // Keep this encounter in the same patch of water. A slow return flow
@@ -108,7 +109,7 @@ export function createJellies(scene, site, floor) {
   // A close, slightly upward view leaves room below the rim for the arms.
   // Capture on demand as the perspective follows the actual animal's drift.
   update.view = () => {
-    if (!mesh.count) return null;
+    if (visit ? !visit.count() : !mesh.count) return null;
     const width = local[0][3],
       distance = width * focus;
     const x = target.x - Math.sin(heading) * distance,

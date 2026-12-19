@@ -578,7 +578,8 @@ function tissue(shader, kind) {
       lobes: "mix(cups.b,cups.g,.17)",
       sheet: "mix(cups.r,cups.g,.34)",
       sponge: "mix(cups.a,fine.a,.43)",
-      soft: "mix(cups.r,cups.a,.27)",
+      soft: "mix(cups.r,cups.a,.22)",
+      acropora: "mix(cups.r,fine.r,.18)",
       whip: "mix(cups.r,cups.a,.5)",
     }[kind] ?? "cups.r";
   const frequency =
@@ -590,13 +591,27 @@ function tissue(shader, kind) {
       lobes: 1.47,
       sheet: 1.21,
       sponge: 2.41,
-      soft: 2.45,
+      soft: 4.34,
+      acropora: 8.6,
+      stone: 5.14,
       whip: 2.71,
     }[kind] ?? 1.95;
   const reliefPattern =
     kind === "mushroom" ? radialSepta : kind === "dome" ? domeCups : "";
   const features =
     {
+      acropora: `
+      float lip=smoothstep(.59,.9,cups.r);
+      diffuseColor.rgb*=vec3(1.)+vec3(.26,.32,.4)*lip;
+      `,
+      sponge: `
+      float pit=1.-smoothstep(.18,.42,cups.a);
+      tissueHeight-=pit*.19;
+      diffuseColor.rgb*=vec3(1.)-vec3(.28,.38,.4)*pit;
+      `,
+      soft: `
+      diffuseColor.rgb+=vec3(.12,.115,.085)*smoothstep(.59,.93,cups.r);
+      `,
       platygyra: `
       vec3 valley=vec3(.67,1.38,1.04), wall=vec3(1.26,.92,.71);
       diffuseColor.rgb*=mix(valley,wall,smoothstep(.24,.69,cups.b));
@@ -648,7 +663,7 @@ function tissue(shader, kind) {
       vec3 tx=dFdx(-vViewPosition),ty=dFdy(-vViewPosition);
       vec3 by=cross(ty,normal),bx=cross(normal,tx);
       float detT=dot(tx,by);
-      float relief=.0035*tissueHeight+.0004*fine.a;
+      float relief=${kind === "acropora" || kind === "stone" ? ".00155" : ".0035"}*tissueHeight+.0004*fine.a;
       vec3 slope=dFdx(relief)*by+dFdy(relief)*bx;
       normal=normalize(normal-sign(detT)*slope/max(1.e-8,abs(detT)));
     `,
@@ -693,12 +708,16 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
           float wave=phase+position.x*5.+position.z*6.-s*2.2;
           vec3 sway=vec3(.048*sin(wave)+.027*cos(seed+wave*1.67),0.,
             .038*cos(wave*.86)+.024*sin(seed*2.-wave*1.42));
+          // The base barely bends. Flow leads the distal tips with a small
+          // delay and short tentacles bow instead of stretching downstream.
           vec3 disp=flow*(.21+.105*sin(wave))+sway*(.12+sqrt(force));
-          offset=disp*s*(.42+.58*s);
-          offset.y-=min(.07,dot(offset,offset)*1.88);
+          disp*=inversesqrt(1.+25.*dot(disp,disp));
+          offset=disp*s*(.28+.72*s);
+          offset.y-=dot(offset,offset)*2.85;
           vec3 eye=((cameraPosition-instanceMatrix[3].xyz)*axes)/scale2-position-offset;
           vec3 tangent=normalize(strand.xyz+offset*5.);
-          vec3 across=normalize(cross(tangent,eye));
+          vec3 across=cross(tangent,eye);
+          across*=inversesqrt(max(1.e-10,dot(across,across)));
           offset+=across*strand.w;
           objectNormal=normalize(cross(across,tangent)+across*rim*.85+vec3(0.,.42,0.));
         }
@@ -722,8 +741,12 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         #include <color_fragment>
         if(filament>.5){
           vec3 tip=${lavender ? "vec3(1.48,1.12,2.22)" : "vec3(1.84,1.55,1.21)"};
-          diffuseColor.rgb=mix(diffuseColor.rgb,tip,smoothstep(.82,.996,vMapUv.x)*.67);
-          diffuseColor.rgb*=1.12-.59*rim*rim;
+          float cap=smoothstep(.79,.994,vMapUv.x);
+          float glint=max(0.,1.-abs(rim+.34)*3.7);
+          float tipTint=.52+.23*fract(vMapUv.y*7.83);
+          diffuseColor.rgb=mix(diffuseColor.rgb,tip,cap*tipTint);
+          diffuseColor.rgb*=1.09-.48*rim*rim+.1*(fibers.r-.38);
+          diffuseColor.rgb+=tip*(.018+.09*cap)*glint*glint;
         } else {
           diffuseColor.rgb+=vec3(.5,.53,.42)*fibers.g*smoothstep(.21,1.,vColor.g*5.);
         }
@@ -738,7 +761,8 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         #include <color_fragment>
         float tip=smoothstep(.53,1.55,vColor.g);
         diffuseColor.rgb *= vec3(1.31,1.13,.96);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.82,1.59,1.31),tip*.76);
+        vec3 growingEdge=mix(vec3(1.52,1.45,1.32),vec3(1.92,1.58,1.23),colonySeed);
+        diffuseColor.rgb=mix(diffuseColor.rgb,growingEdge*(.67+.57*tissueHeight),tip*.7);
         `,
       );
     } else if (kind === "whip" || kind === "soft" || kind === "fan") {
@@ -751,6 +775,29 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
           flow*(.29+.11*sin(arc))+
           vec3(.068*sin(arc),-.012*force,.032*cos(arc*.8))*(.55+force));
         `;
+      if (kind === "fan") {
+        // Pressure across the sheet twists its free edges in opposite
+        // directions. Use the existing twig texture to round the branches.
+        bend += `
+          transformed.z+=uv.y*position.x*(.044*flow.z+.023*force*sin(phase*1.31+position.x*4.));
+        `;
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            "#include <map_fragment>",
+            `
+            #include <map_fragment>
+            float twig=sampledDiffuseColor.r*sampledDiffuseColor.a;
+            vec2 twigSlope=vec2(dFdx(twig),dFdy(twig));
+          `,
+          )
+          .replace(
+            "#include <normal_fragment_maps>",
+            `
+            #include <normal_fragment_maps>
+            normal=normalize(normal-vec3(clamp(twigSlope,vec2(-.34),vec2(.34)),0.));
+          `,
+          );
+      }
     }
     shader.vertexShader =
       "attribute float coverage; varying float reefCoverage; uniform float reefTime; uniform vec3 reefFlow;\n" +

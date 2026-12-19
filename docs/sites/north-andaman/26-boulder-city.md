@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **20–30 m*
 
 [Phuket Dive Center](https://luna-diving-thailand.com/dive-sites/similan-islands/boulder-city/)
 
-[Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
 
 The scene code also cites [similandivecenter.com](https://similandivecenter.com/info/dive-sites/similan-islands/boulder-city/) · [similandivingtours.com](https://www.similandivingtours.com/dive-sites/similan-islands/boulder-city).
 
@@ -48,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/26-boulder-city.jpg) · Use **6** for **Glassfish crevice**. Three groups of submerged granite blocks rise from open sand. Enter from the north and cross the broad channels toward the deeper southern towers.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **16,396 swimmers**, **120 macro animals** and **1,553 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **16,444 swimmers**, **120 macro animals** and **1,553 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

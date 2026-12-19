@@ -77,8 +77,24 @@ export function anemone(detail, ring, branch, tentacle) {
   layer(1, -0.055, 0.44);
   if (detail) layer(0.98, 0.004, 0.83);
   layer(0.71, 0, 1.09);
-  if (detail === 2) layer(0.39, 0, 0.97);
-  ring(sides, last, () => [0, 0.163, 0, 0.36], true);
+  if (detail === 2) {
+    layer(0.39, 0, 0.97);
+    // The tentacle-free centre folds back into a slit. Offset the rim so
+    // it follows the oral disc instead of floating above the depression.
+    for (const [r, height, light] of [
+      [0.13, 0.202, 0.65],
+      [0.093, 0.211, 1.25],
+      [0.074, 0.192, 0.34],
+    ]) {
+      last = ring(sides, last, (a) => [
+        Math.cos(a) * r * 0.48,
+        height + fold(a) * r * 0.58,
+        Math.sin(a) * r * 0.14 + 0.003 * Math.cos(2 * a),
+        light,
+      ]);
+    }
+  }
+  ring(sides, last, () => [0, 0.163, 0, 0.19], true);
   const random = generator(4300);
   // Golden-angle spacing keeps tips dense without visible rings. Lower
   // levels reuse the same first strands to avoid popping during a transition.
@@ -101,7 +117,7 @@ export function anemone(detail, ring, branch, tentacle) {
       const tip = j > steps;
       const t = Math.min(j / steps, 1);
       const bend = 0.036 * t * Math.sin(t * 4.86 + curl);
-      const spread = 1 + 0.214 * t;
+      const spread = 1 + (0.18 + 0.065 * Math.cos(curl)) * t;
       const px =
         x * spread + Math.cos(curl) * bend + 0.028 * Math.sin(t * Math.PI);
       const pz =
@@ -113,7 +129,7 @@ export function anemone(detail, ring, branch, tentacle) {
         p: point(px, y, pz),
         t: tip ? 1 : 0.955 * t,
         radius:
-          w * (tip ? 0.32 : 1.22 - 0.48 * Math.sin(t * 2.85) + 0.58 * swell),
+          w * (tip ? 0.16 : 1.22 - 0.48 * Math.sin(t * 2.85) + 0.58 * swell),
         light: shade * (0.29 + 0.87 * t + 0.49 * t * t),
       });
     }

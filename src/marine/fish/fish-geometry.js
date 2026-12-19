@@ -544,6 +544,8 @@ function tailFin(loft, span, notch) {
 // Vary the forehead, protruding snout, fin sweep and caudal notch by family.
 function discFish(family, height) {
   const schooling = family === "schoolingBanner";
+  const kite = family === "ocellate",
+    sail = family === "scopas";
   const banner = family === "banner" || schooling,
     copper = family === "copper";
   const tang = family === "tang",
@@ -606,8 +608,18 @@ function discFish(family, height) {
         [h * 0.64, 0.245, -0.306, 0.017],
         [h * 0.89, 0.228, -0.276, 0.013],
         [h * 1.03, 0.143, -0.264, 0.01],
-        [h * 1.118, 0.039, angel ? -0.366 : -0.217, 0.007],
-        [h * 1.145, -0.083, angel ? -0.39 : -0.155, 0.002],
+        [
+          h * (kite ? 1.33 : sail ? 1.31 : 1.118),
+          kite ? 0.103 : 0.039,
+          angel ? -0.366 : kite ? -0.061 : -0.217,
+          0.007,
+        ],
+        [
+          h * (kite ? 1.597 : sail ? 1.397 : 1.145),
+          kite ? 0.058 : -0.083,
+          angel ? -0.39 : kite ? 0.027 : -0.155,
+          0.002,
+        ],
       ],
       "y",
       8,
@@ -615,12 +627,12 @@ function discFish(family, height) {
     loft(
       [
         [
-          -h * (schooling ? 1.17 : 1.088),
+          -h * (schooling ? 1.17 : sail ? 1.33 : 1.088),
           angel ? -0.218 : schooling ? -0.194 : -0.088,
           angel ? -0.36 : schooling ? -0.227 : -0.151,
           0.002,
         ],
-        [-h * 1.04, -0.034, angel ? -0.298 : -0.195, 0.006],
+        [-h * (sail ? 1.217 : 1.04), -0.034, angel ? -0.298 : -0.195, 0.006],
         [-h * 0.819, 0.079, -0.269, 0.013],
         [-h * 0.52, 0.108, -0.303, 0.015],
         [-h * 0.24, 0.11, -0.265, 0.018],
@@ -1173,7 +1185,7 @@ function trevally(loft, paired, giant = false) {
         [0.477, 0.021, -0.047, 0.032],
         [0.5, -0.003, -0.024, 0.017],
       ];
-  loft(body, "x", 12);
+  loft(body, "x", 16);
   loft(
     [
       [-0.181, -0.492, -0.5, 0.001],
@@ -1189,7 +1201,8 @@ function trevally(loft, paired, giant = false) {
     [
       [0.045, 0.088, -0.309, 0.008],
       [0.131, 0.06, -0.15, 0.007],
-      [0.206, 0.003, -0.062, 0.004],
+      [0.17, 0.031, -0.075, 0.006],
+      [0.206, 0.003, -0.057, 0.004],
       [0.241, -0.036, -0.048, 0.001],
     ],
     "y",
@@ -1206,9 +1219,11 @@ function trevally(loft, paired, giant = false) {
   );
   paired([
     [0.055, 0.257, 0.164, 0.032, -0.05],
-    [0.116, 0.187, 0.098, 0.026, -0.077],
-    [0.161, 0.054, 0.019, 0.011, -0.073],
-    [0.181, -0.085, -0.09, 0.002, -0.042],
+    [0.086, 0.227, 0.127, 0.03, -0.057],
+    [0.116, 0.176, 0.079, 0.019, -0.068],
+    [0.138, 0.123, 0.049, 0.011, -0.065],
+    [0.161, 0.043, 0.012, 0.006, -0.049],
+    [0.181, -0.085, -0.09, 0.002, -0.024],
   ]);
 }
 

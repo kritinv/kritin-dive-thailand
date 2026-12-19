@@ -20,7 +20,7 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**
 
 [Local Divers Koh Chang](https://localdivers-koh-chang.com/dive-sites/)
 
-[Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#34--hin-luk-bat) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
+[Regional reef fishes](../../reef-fish.md#10-34-35--koh-chang) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#34--hin-luk-bat) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
 
 The scene code also cites [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites.html) · [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang).
 
@@ -50,7 +50,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/34-hin-luk-bat.jpg) · Use **6** for **Blue ledge**. Circle the exposed rock and its ring of coral. Narrow cuts between the great boulders lead out through the anemones to the sand.
 
-At full density the [inventory](../../wildlife.md#koh-chang) counts **15,420 swimmers**, **53 macro animals** and **9,772 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **15,467 swimmers**, **53 macro animals** and **9,772 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

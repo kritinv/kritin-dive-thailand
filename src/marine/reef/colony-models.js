@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { generator } from "../../environment/terrain.js";
 import { TAU, up, point } from "./colony-math.js";
+import { acroporaBranch } from "./acropora-branch.js";
 import { softCoral } from "./forms/soft-coral.js";
 import { fanTexture, seaFan } from "./forms/sea-fan.js";
 import { staghorn } from "./forms/staghorn-coral.js";
@@ -20,6 +21,7 @@ import { urchin } from "./forms/long-spined-urchin.js";
 // Build one shared mesh per species and detail level. Rings may flare, fold
 // back inwards (the inside of a sponge) or follow a branching skeleton.
 function colonyMesh(grow, detail) {
+  const axial = grow === staghorn || grow === antlers || grow === tableAcropora;
   const positions = [],
     colors = [],
     uv = [],
@@ -62,6 +64,8 @@ function colonyMesh(grow, detail) {
   }
 
   function branch(a, b, base, tip, shade, light, sides = 3, rounded = false) {
+    if (detail === 2 && axial)
+      return acroporaBranch(ring, a, b, base, tip, shade, light);
     const axis = b.clone().sub(a).normalize();
     const right = point(0, 0, 0)
       .crossVectors(axis, Math.abs(axis.z) < 0.9 ? point(0, 0, 1) : up)
@@ -85,22 +89,17 @@ function colonyMesh(grow, detail) {
     section(a, base, shade);
     const length = a.distanceTo(b);
     if (detail === 2 && length > 0.13) {
-      // Keep the axes close to the daughter branch attachment points.
-      const bend = grow === antlers ? Math.min(length, 0.155) : length;
       const middle = a
         .clone()
         .lerp(b, 0.49)
-        .addScaledVector(right, Math.sin(b.x * 47 + b.y * 7) * bend * 0.128)
-        .addScaledVector(front, Math.cos(b.z * 33) * bend * 0.108);
-      const radius = (base + tip) * (grow === antlers ? 0.49 : 0.59);
+        .addScaledVector(right, Math.sin(b.x * 47 + b.y * 7) * length * 0.128)
+        .addScaledVector(front, Math.cos(b.z * 33) * length * 0.108);
+      const radius = (base + tip) * 0.59;
       section(middle, radius, shade * 0.58 + light * 0.42);
     }
     section(b, tip, light);
     if (rounded) {
-      if (
-        detail === 2 &&
-        (grow === softCoral || (grow === antlers && tip > 0.01))
-      )
+      if (detail === 2 && grow === softCoral)
         section(
           b.clone().addScaledVector(axis, tip * 0.69),
           tip * 0.76,
@@ -188,7 +187,8 @@ function bakeRelief(size) {
         }
       const radius = Math.sqrt(nearest),
         t = radius / scale;
-      const polyp = Math.exp(-((t - 0.26) ** 2) * 52);
+      const spokes = Math.cos(12 * theta);
+      const polyp = Math.exp(-((t - 0.26 - 0.017 * spokes) ** 2) * 64);
       const ridge = Math.exp(-12 * (Math.sqrt(second) - radius));
       const grooves = Math.cos(
         9 * u +
@@ -199,9 +199,7 @@ function bakeRelief(size) {
       );
       const p = (i + j * size) * 4;
       pixels[p] = byte(
-        0.52 +
-          polyp * (0.34 + 0.115 * Math.cos(12 * theta)) -
-          0.38 * Math.exp(-112 * t * t),
+        0.52 + polyp * (0.32 + 0.155 * spokes) - 0.44 * Math.exp(-89 * t * t),
       );
       pixels[p + 1] = byte(
         0.29 +
@@ -223,7 +221,9 @@ function bakeRelief(size) {
 }
 
 function polypTexture() {
-  const size = 256;
+  // Resolve both the crests and gaps of the fine radial septa before the
+  // mip chain filters them. The RGBA tile is shared across all growth forms.
+  const size = 512;
   reliefPixels ??= bakeRelief(size);
   const texture = new THREE.DataTexture(reliefPixels, size, size);
   texture.magFilter = THREE.LinearFilter;

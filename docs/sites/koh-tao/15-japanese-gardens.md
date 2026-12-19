@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **18 m**. The guide gives **2–20 m**
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) · Clear day. The operator gives 10 m as the average.
 
-[Fish and habitat evidence](../../new-fish.md#15--japanese-gardens) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Fish and habitat evidence](../../new-fish.md#15--japanese-gardens) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -48,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/15-japanese-gardens.jpg) · Use **6** for **Overlapping plates**. East of the Nang Yuan sandbar, shallow coral heads stand like islands in pale sand. Follow the winding gaps to the deeper eastern fringe.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **12,736 swimmers**, **86 macro animals** and **10,202 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **12,789 swimmers**, **86 macro animals** and **10,202 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

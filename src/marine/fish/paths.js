@@ -173,7 +173,9 @@ function lookup(nodes, length, width) {
     sections,
     span: length / sections,
     sample(angle) {
-      const frame = ((((angle / TAU) % 1) + 1) % 1) * n;
+      // Fractional turns wrap in either direction without two remainders.
+      const turn = angle / TAU;
+      const frame = (turn - Math.floor(turn)) * n;
       const i = min(n - 1, Math.floor(frame)),
         t = frame - i;
       const a = nodes[i],

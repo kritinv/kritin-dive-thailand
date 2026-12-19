@@ -1,4 +1,66 @@
 import * as T from "three";
+import { generator } from "../../environment/terrain.js";
+
+// Low, patchy colonies around ledges. The dark throat and calcified rim
+// share a single profile, so the apertures stay open from every angle.
+function shellBed(decor, random, base, side, count, width = 0.24) {
+  const calcite = [0xefe1ae, 0xcdb992, 0x978169, 0xaea47a];
+  const orientation = side ? (-side * Math.PI) / 2 : 0;
+  const axis = new T.Vector3(0, 0, 1);
+  const reach = side ? 0.12 : 0.38;
+  // A mottled patch of film connects each colony to the steel underneath.
+  const stain = new T.CircleGeometry(1, 14);
+  const points = stain.attributes.position;
+  for (let j = 1; j < points.count; j++) {
+    const f = 0.42 + 0.41 * random();
+    points.setXYZ(j, points.getX(j) * width * f, points.getY(j) * reach * f, 0);
+  }
+  points.setXYZ(15, points.getX(1), points.getY(1), 0);
+  stain
+    .rotateX(-Math.PI / 2)
+    .rotateZ(orientation)
+    .translate(base.x, base.y, base.z);
+  decor.add(stain, (c, x, y, z) =>
+    c
+      .setHex(0x76613b)
+      .multiplyScalar(0.81 + 0.3 * Math.cos(x * 45 + y * 23 + z * 75)),
+  );
+  for (let i = 0; i < count; i++) {
+    const r = 0.009 + 0.026 * random() ** 1.8;
+    const clam = i % 4 === 0;
+    const shell = clam
+      ? new T.IcosahedronGeometry(r * 1.34, 0).scale(0.79, 0.68, 1.61)
+      : new T.LatheGeometry(
+          [
+            new T.Vector2(r * 1.25, -r * 0.19),
+            new T.Vector2(r * 0.68, r * 0.88),
+            new T.Vector2(r * 0.37, r * 0.84),
+            new T.Vector2(r * 0.21, r * 0.35),
+          ],
+          5,
+        );
+    const tint = calcite[Math.floor(random() * calcite.length)];
+    const center = base
+      .clone()
+      .add(
+        new T.Vector3(
+          (random() - 0.5) * width,
+          0,
+          (random() - 0.5) * reach,
+        ).applyAxisAngle(axis, orientation),
+      );
+    shell
+      .rotateY(random() * Math.PI)
+      .rotateZ(orientation)
+      .translate(center.x, center.y, center.z);
+    decor.add(shell, (c, x, y, z) => {
+      const h = (side ? (x - center.x) * side : y - center.y) / r;
+      c.setHex(clam ? 0x746649 : tint).multiplyScalar(
+        Math.max(0.12, 0.45 + h * 1.7),
+      );
+    });
+  }
+}
 
 // The two patrol vessels use a common plan. Local Y=0 is the main deck.
 // Only large structure enters the collider. Pipes, rails and shells stay decorative.
@@ -12,6 +74,7 @@ export function twinShips(ctx, floor, { tube, sponge }) {
     rust = 0x916349,
     chalk = 0xe1debf;
   for (const origin of [-15, 15]) {
+    const patina = generator(9441 + origin);
     const v = (x, y, z) => new T.Vector3(origin + x, deck + y, z);
     function block(x, y, z, w, h, d, color = bulkhead, batch = solid) {
       const geo = new T.BoxGeometry(w, h, d);
@@ -74,6 +137,75 @@ export function twinShips(ctx, floor, { tube, sponge }) {
       ]) {
         block(x, 0.45, (a + b) / 2, 0.14, 0.9, b - a);
         for (let z = a; z < b; z += 1.35) block(x, 1.59, z, 0.14, 1.42, 0.13);
+        const mid = (a + b) * 0.5;
+        // Window sill, rain channel, deck weld and raised panel joints.
+        trim(s * 1.92, 0.91, mid, 0.12, 0.035, b - a, iron);
+        trim(s * 1.94, 2.085, mid, 0.14, 0.045, b - a, rust);
+        trim(s * 1.92, 0.047, mid, 0.09, 0.087, b - a, iron);
+        for (let z = a + 0.4; z < b - 0.12; z += 0.68) {
+          trim(s * 1.921, 0.47, z, 0.017, 0.82, 0.021, hull);
+          for (const y of [0.15, 0.79, 2.21]) {
+            pipe([s * 1.92, y, z], [s * 1.949, y, z], 0.028, rust, 0.019);
+            const stain = 0.054 + patina() * 0.09;
+            trim(s * 1.923, y - stain * 0.5, z, 0.01, stain, 0.027, 0x915639);
+          }
+        }
+        // Small clams on the ledges and sanded deck, separated by bare paint.
+        for (const [z, edge] of [
+          [a + 0.27, a],
+          [b - 0.34, b],
+        ]) {
+          shellBed(decor, patina, v(s * 1.92, 0.9285, z), 0, 9, 0.076);
+          shellBed(decor, patina, v(s * 2.15, 0.001, z), 0, 12);
+          shellBed(decor, patina, v(s * 1.941, 0.44, edge), s, 6, 0.15);
+          shellBed(decor, patina, v(s * 1.921, 2.21, z), s, 7, 0.16);
+        }
+      }
+      for (const z of [-0.25, 2.25]) {
+        // Rounded coaming strips and grabs sit outside the open hatchway.
+        const jamb = z < 0 ? z - 0.14 : z + 0.14;
+        pipe([s * 1.96, 0.08, z], [s * 1.96, 2.32, z], 0.039, iron);
+        for (const h of [0.12, 0.71, 1.49, 2.02, 2.26])
+          pipe([s * 1.96, h, z], [s * 1.96, h + 0.073, z], 0.055, rust);
+        for (const h of [1.15, 1.73])
+          pipe([s * 1.94, h, z], [s * 2.08, h, z], 0.026, iron);
+        pipe([s * 2.08, 1.15, z], [s * 2.08, 1.73, z], 0.024, chalk);
+        trim(s * 1.94, 2.23, jamb, 0.039, 0.19, 0.29, iron);
+        for (const dz of [-0.095, 0.095])
+          pipe(
+            [s * 1.95, 2.23, jamb + dz],
+            [s * 1.98, 2.23, jamb + dz],
+            0.027,
+            rail,
+          );
+      }
+      // Service pipe, flanges and a wheel on one side of each doorway.
+      const station = origin * s < 0 ? -0.81 : 2.84;
+      pipe([s * 2.02, 0, station], [s * 2.02, 0.78, station], 0.061, iron);
+      pipe([s * 2.02, 0.78, station], [s * 1.91, 0.78, station], 0.061, iron);
+      for (const h of [0.05, 0.32, 0.55, 0.66])
+        pipe(
+          [s * 2.02, h, station],
+          [s * 2.02, h + 0.036, station],
+          0.094,
+          rust,
+        );
+      pipe([s * 2.02, 0.46, station], [s * 2.23, 0.46, station], 0.045, iron);
+      const wheel = v(2.21 * s, 0.46, station);
+      decor.add(
+        new T.TorusGeometry(0.171, 0.021, 5, 20)
+          .rotateY(Math.PI / 2)
+          .translate(wheel.x, wheel.y, wheel.z),
+        0xbd4a25,
+      );
+      for (let i = 0; i < 5; i++) {
+        const a = i * Math.PI * 0.4;
+        pipe(
+          [s * 2.21, 0.46, station],
+          [s * 2.21, 0.46 + 0.17 * Math.cos(a), station + 0.17 * Math.sin(a)],
+          0.014,
+          rust,
+        );
       }
       block(x, 2.23, 0, 0.14, 0.29, 12);
       for (const z of [-6, -0.25, 2.25, 6]) block(x, 1.15, z, 0.18, 2.3, 0.16);
@@ -148,6 +280,14 @@ export function twinShips(ctx, floor, { tube, sponge }) {
         if (z % 2 === 0) pipe(rim(z, 0), rim(z, 0.78), 0.036);
         for (const y of [0.39, 0.78]) pipe(rim(z, y), rim(z + 1, y), 0.022);
         pipe(rim(z, -0.13), rim(z + 1, -0.13), 0.073, iron);
+        if (z % 2 === 0 && Math.abs(z) <= 6) {
+          pipe(rim(z, 0), rim(z, 0.1), 0.068, iron);
+          for (const h of [0.39, 0.78]) {
+            pipe(rim(z - 0.081, h), rim(z + 0.081, h), 0.038, rust);
+            pipe(rim(z, h - 0.072), rim(z, h), 0.044, iron);
+          }
+          shellBed(decor, patina, v(s * 2.62, 0.001, z + 0.17), 0, 8);
+        }
       }
       for (const z of [-12, -8, 9, 15]) {
         const x = s * (beam(z) - 0.54);
@@ -176,6 +316,35 @@ export function twinShips(ctx, floor, { tube, sponge }) {
     }
     for (const z of [-6, 6]) block(0, 2.24, z, 3.8, 0.24, 0.15);
     block(0, 2.44, 0, 4.11, 0.16, 12.35, hull);
+    for (const s of [-1, 1]) {
+      for (let z = -6; z <= 6; z += 2)
+        pipe([s * 1.97, 2.51, z], [s * 1.97, 3.08, z], 0.025, iron);
+      for (const h of [2.79, 3.08])
+        pipe([s * 1.97, h, -6], [s * 1.97, h, 6], 0.02, rail);
+      for (let i = 0; i < 4; i++)
+        shellBed(
+          decor,
+          patina,
+          v(s * (1.1 + patina() * 0.67), 2.521, patina() * 11 - 5.5),
+          0,
+          6,
+        );
+      // Small ribbed access covers below the doorway. Stand proud of the
+      // deck by a few centimetres, leaving the swim-through clear.
+      trim(0.98 * s, 0.018, 1, 1.59, 0.036, 1.28, iron);
+      trim(0.98 * s, 0.038, 1, 1.45, 0.008, 1.15, hull);
+      for (let j = -5; j <= 5; j++)
+        trim(0.98 * s + j * 0.12, 0.047, 1, 0.037, 0.012, 1.06, 0x565951);
+      for (const z of [0.41, 1.59]) {
+        for (const u of [0.31, 0.85, 1.58])
+          drum(s * u, 0.044, z, 0.026, 0.015, rust);
+      }
+      for (const z of [0.38, 1.62]) {
+        pipe([s * 1.1, 2.22, z], [s * 1.1, 2.36, z], 0.029, iron);
+        pipe([s * 1.1, 2.22, z], [s * 1.67, 2.22, z], 0.029, rust);
+      }
+      pipe([s * 1.1, 2.22, 0.38], [s * 1.1, 2.22, 1.62], 0.037, iron);
+    }
     for (let z = -5.6; z < 6; z += 1.4) trim(0, 2.31, z, 3.65, 0.1, 0.09, iron);
     // Skylight coaming, louvred casing, ladder, and sparse mast fittings.
     block(0, 0.3, 8.4, 2.32, 0.6, 2.2, hull);

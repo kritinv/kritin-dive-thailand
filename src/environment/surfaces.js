@@ -2,6 +2,95 @@ import * as T from "three";
 import rockUrl from "../../assets/textures/rock.jpg";
 import sandUrl from "../../assets/textures/sand.jpg";
 import normalUrl from "../../assets/textures/rock-normal.jpg";
+import { generator } from "./terrain.js";
+
+// Bake a periodic height field once. Long joints change bearing in steps,
+// narrow to pinches and split off shorter hairlines. The three channels
+// hold cut depth, light occlusion and the exposed lip independently.
+function fractureMap() {
+  const n = 512;
+  const random = generator(69471);
+  const profile = new Float32Array(n * n);
+  const depth = new Float32Array(n * n);
+  function cut(x, y, radius, strength) {
+    const inv = 1 / (radius * radius);
+    for (let j = Math.ceil(y - radius); j <= y + radius; j++) {
+      const row = (j & (n - 1)) * n;
+      for (let i = Math.ceil(x - radius); i <= x + radius; i++) {
+        const k = row + (i & (n - 1));
+        const f = 1 - ((i - x) ** 2 + (j - y) ** 2) * inv;
+        if (f <= 0) continue;
+        profile[k] = Math.max(profile[k], f);
+        depth[k] = Math.max(depth[k], f * f * strength);
+      }
+    }
+  }
+  function joint(x, y, bearing, length, width, branch) {
+    let heading = bearing;
+    let opening = 0.8;
+    for (let i = 0; i < length; i++) {
+      if (random() < 0.12) heading = bearing + (random() - 0.5) * 1.68;
+      const t = i / length;
+      opening = Math.min(
+        1.28,
+        Math.max(0.24, opening + (random() - 0.5) * 0.22),
+      );
+      const end = Math.min(1, (1 - t) * 6, branch ? 1 : t * 6);
+      const radius = width * opening * end;
+      if (radius > 0.45) {
+        cut(x, y, radius, Math.min(1, radius * 0.12) * end);
+        if (!branch && random() < 0.015)
+          joint(
+            x,
+            y,
+            heading + (random() < 0.5 ? 1 : -1) * (0.58 + random()),
+            12 + random() * 78,
+            width * 0.43,
+            true,
+          );
+      }
+      x += Math.cos(heading) + (random() - 0.5) * 1.4;
+      y += Math.sin(heading) + (random() - 0.5) * 1.4;
+    }
+  }
+  for (let i = 0; i < 42; i++)
+    joint(
+      random() * n,
+      random() * n,
+      random() * Math.PI * 2,
+      45 + random() ** 2 * 244,
+      3.4 + random() ** 2 * 10,
+      false,
+    );
+  // Small pockets left by boring organisms cluster on patches of stone.
+  for (let i = 0; i < 210; i++) {
+    const x = random() * n,
+      y = random() * n;
+    for (let j = 0; j < 8; j++)
+      cut(
+        x + random() * 19,
+        y + random() * 11,
+        1.1 + random() ** 2 * 2.5,
+        0.05 + random() * 0.18,
+      );
+  }
+  const bytes = new Uint8Array(n * n * 4);
+  for (let i = 0; i < profile.length; i++) {
+    const f = profile[i],
+      d = depth[i];
+    bytes[4 * i] = 255 * d;
+    bytes[4 * i + 1] = 255 * Math.min(1, d * (0.45 + 1.15 * f ** 5));
+    bytes[4 * i + 2] = 255 * Math.max(0, 1 - Math.abs(f - 0.32) * 3.13);
+    bytes[4 * i + 3] = 255;
+  }
+  const map = new T.DataTexture(bytes, n, n);
+  map.wrapS = map.wrapT = T.RepeatWrapping;
+  map.magFilter = T.LinearFilter;
+  map.minFilter = T.LinearMipmapLinearFilter;
+  map.generateMipmaps = true;
+  map.needsUpdate = true;
+  return map;
+}
 
 export async function loadSurfaces() {
   const loader = new T.TextureLoader();
@@ -12,7 +101,7 @@ export async function loadSurfaces() {
     map.wrapS = map.wrapT = T.RepeatWrapping;
     map.anisotropy = 4;
   }
-  return { rock, sand, normal };
+  return { rock, sand, normal, fractures: fractureMap() };
 }
 
 // Project onto the three principal planes. The same rock stays continuous
@@ -22,6 +111,7 @@ export function cover(material, images, ground = false) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.stonePhoto = { value: images.rock };
     shader.uniforms.stoneNormal = { value: images.normal };
+    shader.uniforms.stoneCuts = { value: images.fractures };
     shader.uniforms.sandPhoto = { value: images.sand };
     if (ground) {
       shader.vertexShader =
@@ -35,6 +125,7 @@ export function cover(material, images, ground = false) {
       `
       uniform sampler2D stonePhoto;
       uniform sampler2D stoneNormal;
+      uniform sampler2D stoneCuts;
       uniform sampler2D sandPhoto;
       ${ground ? "varying float stoneFactor;" : ""}
       // Explicit gradients keep mip selection stable inside the close-up
@@ -73,9 +164,24 @@ export function cover(material, images, ground = false) {
       // Macro photographs of the ground can span only a few centimetres.
       // A second projection brings out mineral seams, coralline patches and
       // fragments of shell. Vary the orientation between the two scales.
-      float closeFade=1.-smoothstep(.82,2.15,length(vViewPosition));
+      float viewRange=length(vViewPosition);
+      float closeFade=1.-smoothstep(.82,2.15,viewRange);
+      float cutFade=blend*(1.-smoothstep(6.,17.,viewRange));
       vec3 rockDx=dFdx(diveWorld), rockDy=dFdy(diveWorld);
       float relief=0.;
+      if(cutFade>0.){
+        // Stagger joints across adjacent outcrops. Sharper plane weights
+        // keep one connected seam across a slope instead of crossed lines.
+        vec3 planes=mixWeights*mixWeights;
+        planes/=dot(planes,vec3(1.));
+        vec3 faultPos=diveWorld+.14*sin(diveWorld.yzx*.84+diveWorld.zxy*1.21);
+        vec3 cuts=reefDetail(stoneCuts,faultPos*.19,rockDx*.19,rockDy*.19,planes);
+        float lip=cuts.b*smoothstep(.22,.65,stone.r+.2*coat.b);
+        float shade=cuts.g*cutFade;
+        diffuseColor.rgb*=mix(vec3(1.),vec3(.13,.18,.21),shade);
+        diffuseColor.rgb*=vec3(1.)+lip*cutFade*vec3(.31,.28,.21);
+        relief=cutFade*(.0028*lip-.041*cuts.r);
+      }
       if(closeFade>0.){
         vec3 crystal=reefDetail(stonePhoto,diveWorld.zxy*5.8,rockDx.zxy*5.8,rockDy.zxy*5.8,mixWeights.zxy);
         vec3 grains=reefDetail(sandPhoto,diveWorld.yzx*14.3,rockDx.yzx*14.3,rockDy.yzx*14.3,mixWeights.yzx);
@@ -87,17 +193,17 @@ export function cover(material, images, ground = false) {
         rockDetail*=mix(vec3(1.),vec3(1.18,.89,.96),crust);
         vec3 sandDetail=vec3(1.+1.51*grit+.41*mineral)+shell*vec3(.18,.15,.12);
         diffuseColor.rgb*=mix(vec3(1.),clamp(mix(sandDetail,rockDetail,blend),.49,1.61),closeFade);
-        relief=closeFade*(mix(.00012,.00058,blend)*mineral+
+        relief+=closeFade*(mix(.00012,.00058,blend)*mineral+
                          mix(.00036,.00014,blend)*grit+.000056*shell+.000076*crust);
       }
       // The same pits and flecks catch the light. Compute the derivative
       // before branching so distant rock skips the tangent reconstruction.
       vec2 ridges=vec2(dFdx(relief),dFdy(relief));
-      if(closeFade>0.){
+      if(closeFade+cutFade>0.){
         vec3 tx=cross(rockDy,axis), ty=cross(axis,rockDx);
         float area=dot(rockDx,tx);
         vec3 perturb=(tx*ridges.x+ty*ridges.y)*sign(area)/max(1.e-12,abs(area));
-        normal=normalize(normal-mat3(viewMatrix)*clamp(perturb,vec3(-.34),vec3(.34)));
+        normal=normalize(normal-mat3(viewMatrix)*clamp(perturb,vec3(-.59),vec3(.59)));
       }
     `,
       );

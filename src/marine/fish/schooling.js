@@ -10,10 +10,17 @@ export function formSchool(fish, radius, spread, speed, cadence, seed, ribbon) {
   const rng = generator(
     Math.imul(81371, Math.round(fish[0].phase * 673 + seed * 729)),
   );
-  const ordered = fish.slice().sort((a, b) => a.along - b.along);
-  for (const [index, f] of fish.entries()) {
-    Object.assign(f, {
+  // Allocate each moving body in its final shape. Extending 60,000
+  // records one property at a time spills the steering fields out of line.
+  for (let index = 0; index < fish.length; index++) {
+    const f = fish[index];
+    fish[index] = {
       index,
+      size: f.size,
+      phase: f.phase,
+      along: f.along,
+      side: f.side,
+      up: f.up,
       alongM: f.along * radius,
       sway: 0,
       heave: 0,
@@ -33,8 +40,9 @@ export function formSchool(fish, radius, spread, speed, cadence, seed, ribbon) {
       dip: 0,
       thrust: 0,
       until: -Infinity,
-    });
+    };
   }
+  const ordered = fish.slice().sort((a, b) => a.along - b.along);
   const margin =
     spread > 0 ? min(0.44, 0.25 * spread) : min(0.21, 0.24 * fish[0].size);
   return {
@@ -75,14 +83,19 @@ function decide(group, time, count) {
       weight = 0;
     const space = 0.78 * f.size + 0.036;
     const reach = space * 4 + 0.12;
-    for (let j = max(i - 6, 0); j < min(i + 7, ordered.length); j++) {
+    const reach2 = reach * reach;
+    const right = f.side + f.sway;
+    const above = f.up + f.heave;
+    const ahead = f.alongM + f.surge;
+    const end = min(i + 7, ordered.length);
+    for (let j = max(i - 6, 0); j < end; j++) {
       const o = ordered[j];
       if (o === f || o.index >= count) continue;
-      const ds = f.side + f.sway - o.side - o.sway;
-      const dy = f.up + f.heave - o.up - o.heave;
-      const dx = f.alongM + f.surge - o.alongM - o.surge;
+      const ds = right - o.side - o.sway;
+      const dy = above - o.up - o.heave;
+      const dx = ahead - o.alongM - o.surge;
       const d2 = ds * ds + dy * dy + dx * dx;
-      if (d2 > reach * reach) continue;
+      if (d2 > reach2) continue;
       const d = sqrt(d2) + 1e-6;
       const w = 1 - d / reach;
       const k = (d < space ? (2.85 * (space - d)) / d : -0.072) * w;
@@ -125,6 +138,7 @@ export function steerSchool(group, time, count) {
   const response = 2.4 + 1.93 * group.cadence;
   const blend = 1 - exp(-dt * response * 1.93);
   const drag = exp(-dt * 3.16);
+  const scatterDrag = exp(-dt * 1.18);
   const cruise = group.speed * 0.57;
   for (let i = 0; i < count; i++) {
     const f = group.fish[i];
@@ -132,8 +146,8 @@ export function steerSchool(group, time, count) {
     // making an ordinary turn in the same direction as its neighbour.
     const maxSpeed = cruise * (1 + 1.21 * f.alarm);
     f.alarm *= drag;
-    f.scatterSide *= exp(-dt * 1.18);
-    f.scatterUp *= exp(-dt * 1.18);
+    f.scatterSide *= scatterDrag;
+    f.scatterUp *= scatterDrag;
     f.vSide +=
       (clamp(response * (f.targetSide - f.sway), maxSpeed) - f.vSide) * blend;
     f.vUp +=

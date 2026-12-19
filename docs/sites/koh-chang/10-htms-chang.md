@@ -20,7 +20,7 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–20 m**
 
 [Local Divers Koh Chang](https://localdivers-koh-chang.com/dive-sites/) · The HTMS Chang section covers the wreck. [Chang Diving](https://changdiving.com/en/dive-sites/htms-chang-wreck/) describes a clearer 15–25 m day.
 
-[Wreck details](../../wrecks.md#10--htms-chang) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#10--htms-chang) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
+[Wreck details](../../wrecks.md#10--htms-chang) · [Regional reef fishes](../../reef-fish.md#10-34-35--koh-chang) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#10--htms-chang) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
 
 Additional references from the site notes
 
@@ -56,7 +56,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/10-htms-chang.jpg) · Use **6** for **Tower shoal**. Follow the mast down to the conning station. Cross the tank deck toward the bow doors and circle back along the encrusted hull.
 
-At full density the [inventory](../../wildlife.md#koh-chang) counts **34,471 swimmers**, **18 macro animals** and **34 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **34,498 swimmers**, **18 macro animals** and **34 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

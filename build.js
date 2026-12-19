@@ -1,16 +1,31 @@
+import { createHash } from "node:crypto";
 import { sites } from "./src/sites/sites.js";
 import { build } from "esbuild";
 import { readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 
+// Offline play keeps one HTML file. Hosted builds use content-addressed
+// assets so the browser can skip unchanged photos, previews and JS.
+const web = process.argv.includes("--web");
+const out = web ? "web" : "dist";
+mkdirSync(out, { recursive: true });
+if (web) mkdirSync(out + "/assets", { recursive: true });
+function asset(name, bytes) {
+  const key = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+  const path = "assets/" + key + "-" + name;
+  writeFileSync(out + "/" + path, bytes);
+  return "./" + path;
+}
 const previews = Object.fromEntries(
   readdirSync("assets/previews")
     .filter((p) => /^\d+-[a-z0-9-]+\.jpg$/.test(p))
     .map((p) => [
       parseInt(p, 10),
-      "data:image/jpeg;base64," +
-        readFileSync("assets/previews/" + p).toString("base64"),
+      web
+        ? asset(p, readFileSync("assets/previews/" + p))
+        : "data:image/jpeg;base64," +
+          readFileSync("assets/previews/" + p).toString("base64"),
     ]),
 );
 for (const site of sites) {
@@ -20,7 +35,10 @@ for (const site of sites) {
 const bundle = await build({
   entryPoints: ["src/game.js"],
   bundle: true,
-  loader: { ".jpg": "dataurl", ".txt": "text" },
+  loader: { ".jpg": web ? "file" : "dataurl", ".txt": "text" },
+  outdir: out,
+  assetNames: "assets/[name]-[hash]",
+  entryNames: "[name]-[hash]",
   plugins: [
     {
       name: "previews",
@@ -40,6 +58,9 @@ const bundle = await build({
   write: false,
   target: "es2020",
 });
+const main = bundle.outputFiles.find((f) => f.path.endsWith(".js"));
+const photos = bundle.outputFiles.filter((f) => f.path.endsWith(".jpg"));
+if (web) for (const file of photos) writeFileSync(file.path, file.contents);
 const read = (file) => readFileSync(file, "utf8");
 const font = (path) =>
   readFileSync("node_modules/" + path + ".woff2").toString("base64");
@@ -51,7 +72,7 @@ const licenses = [
 ]
   .map((name) => read("node_modules/" + name + "/LICENSE"))
   .join("\n");
-const result = read("index.html")
+let result = read("index.html")
   .replace("/* STYLE */", () => read("src/ui/game.css"))
   .replace(
     "CONDENSED_FONT",
@@ -66,9 +87,28 @@ const result = read("index.html")
   .replace(
     "BODY_FONT",
     font("@fontsource/barlow/files/barlow-latin-500-normal"),
-  )
-  .replace("/* CODE */", () =>
-    bundle.outputFiles[0].text.replace(/<\/script/gi, "<\\/script"),
   );
-mkdirSync("dist", { recursive: true });
-writeFileSync("dist/index.html", result + "\n<!--\n" + licenses + "\n-->");
+if (web) {
+  const code = asset("game.js", main.contents);
+  const preload = photos
+    .map(
+      (f) =>
+        '<link rel="preload" as="image" href="./assets/' +
+        f.path.split("/").at(-1) +
+        '">',
+    )
+    .join("\n");
+  result = result
+    .replace("</head>", preload + "\n</head>")
+    .replace(
+      /<script>\s*\/\* CODE \*\/\s*<\/script>/,
+      '<script src="' + code + '"></script>',
+    );
+  if (result.includes("/* CODE */") || photos.length !== 3)
+    throw new Error("Hosted game assets missing");
+} else {
+  result = result.replace("/* CODE */", () =>
+    main.text.replace(/<\/script/gi, "<\\/script"),
+  );
+}
+writeFileSync(out + "/index.html", result + "\n<!--\n" + licenses + "\n-->");

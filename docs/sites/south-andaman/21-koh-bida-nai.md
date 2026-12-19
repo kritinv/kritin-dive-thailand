@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20+ m*
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nai/)
 
-[Fish and habitat evidence](../../new-fish.md#21--koh-bida-nai) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Wildlife notes](../../sattakut.md#21--koh-bida-nai) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Fish and habitat evidence](../../new-fish.md#21--koh-bida-nai) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Wildlife notes](../../sattakut.md#21--koh-bida-nai) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
 
 The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/) · [adventureclubthailand.com](https://www.adventureclubthailand.com/bida-nok-and-bida-nai-dive-sites/).
 
@@ -48,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/21-koh-bida-nai.jpg) · Use **6** for **Southwest arch**. Trace the island wall from the west to the northeast. Beyond the sandy gap off the southeast corner, Fantasy Reef rises above the deeper shelf.
 
-At full density the [inventory](../../wildlife.md#south-andaman) counts **13,820 swimmers**, **61 macro animals** and **9,181 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,879 swimmers**, **61 macro animals** and **9,181 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

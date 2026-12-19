@@ -1,14 +1,22 @@
 # Kritin Dive Thailand
 
-Founded by **Kritin** · [Play on GitHub Pages](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 45 site records](docs/sites/README.md)
+Founded by **Kritin** · [Play on Vercel](https://kritin-dive-thailand.vercel.app/) · [GitHub Pages mirror](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 45 site records](docs/sites/README.md)
 
-Explore **45 dive sites** in eight Thai regions. Every dive starts aboard **Kritin’s Fin & Tonic**. Press **Space** for a giant stride. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
+Explore **45 dive sites** in eight Thai regions. Each new site starts aboard **Kritin’s Fin & Tonic**. Press **Space** for a giant stride. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
 
 In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for sea fans or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight.
 
-[HTMS Sattakut](https://kritinv.github.io/kritin-dive-thailand/?site=HTMS%20Sattakut) has a busy stern, yellow fusilier schools and groupers in two rooms. Press **0** for a wide wreck view and **7** or **8** for the two interiors. [The boat guide](docs/boats.md) explains the crew, movement, docking and shortcuts.
+[HTMS Sattakut](https://kritinv.github.io/kritin-dive-thailand/?site=HTMS%20Sattakut) has a busy stern, yellow fusilier schools and two rooms where groupers can shelter. Press **0** for a wide wreck view and **7** or **8** for the two interiors. [The boat guide](docs/boats.md) explains the crew, movement, docking and shortcuts.
 
 ![Chumphon Pinnacle](assets/previews/06-chumphon-pinnacle.jpg) ![Hardeep](assets/previews/40-hardeep-ss-suddhadib.jpg)
+
+## Share a dive
+
+Press **Y** or choose **Copy dive link** in the pause menu. The link opens at your current spot with the same site, conditions, wildlife draw and camera direction. On a boat, it restores the mooring and deck view with the engine stopped. A link with only a site name starts on the boat. Try the [Losin staghorn forest](https://kritin-dive-thailand.vercel.app/?site=Losin+South&x=-11&depth=6.87&z=7&yaw=0&pitch=-0.35&view=first).
+
+Coordinates are game metres east (x), south (z) and below sea level (depth). They are unrelated to GPS or charted moorings. Heading and pitch are in radians. Links resume play with a new tank and timer. They do not replay the exact motion of the mask, current, guide or individual animals. Obstructed or invalid positions can return you to the deck. The site name and local position are visible in the URL.
+
+Press **F** to choose a month. [Seasonal wildlife](docs/encounters.md) keeps resident schools busy and varies the visitors. **Showcase** enables every group assigned to that site. **High** and **Ultra** add contact shadows and finer texture contrast. Performance mode bypasses the extra rendering pass.
 
 ## Run locally
 
@@ -30,7 +38,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 
 ## Try Hardeep
 
-[Start on deck by the bow](http://127.0.0.1:4179/?site=Hardeep%20%C2%B7%20SS%20Suddhadib) in third person. The descent rope leads to a steamer on its starboard side. Press **2** to look into the Cathedral, **7** to look up the line, **8** for the two wartime remnants or **9** for the ray. **Z** opens the macro subjects, including nudibranchs on the upper steel. The lamp starts on at this wreck.
+[Start on deck by the bow](http://127.0.0.1:4179/?site=Hardeep%20%C2%B7%20SS%20Suddhadib) in third person. The descent rope leads to a steamer on its starboard side. Press **2** to look into the Cathedral, **7** to look up the line, **8** for the two wartime remnants or **9** for a sandy ray habitat. **Z** opens the macro subjects, including nudibranchs on the upper steel. The lamp starts on at this wreck.
 
 ## Controls
 
@@ -50,7 +58,8 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Flood and clear the mask | U or Mask, then U or Clear to drain it |
 | Hardeep descent line, wartime remnants and ray | 7, 8 and 9 |
 | Change speed | R cycles 1×, 2×, 4× and 8×. Shift gives a temporary boost |
-| Set density, water clarity, current, buoyancy and light | F |
+| Share this spot | Y or Copy dive link |
+| Set wildlife, month, density, water clarity, current, buoyancy and light | F |
 | Region map and local chart | M and T |
 | Return to entry or visit the highlight | 0 and 6 |
 | Visit landmarks | 1–5 or select a numbered marker on the chart |
@@ -63,7 +72,7 @@ The diver and guide use the same motion and fin-stroke functions. A water push t
 
 ## What the scenes represent
 
-The game uses metre-scale procedural geometry with reconstructed viewpoints. Fish schools steer within paths shaped around reefs and wrecks. Neighbours influence speed and spacing and react to nearby divers. A school may revisit a route. Larger encounters and their arrival times are staged. The two Losin entries represent different sectors of one reef.
+The game uses metre-scale procedural geometry with reconstructed viewpoints. Fish schools steer within paths shaped around reefs and wrecks. Neighbours influence speed and spacing and react to nearby divers. A school may revisit a route. The chance and timing of larger encounters are simulated. The two Losin entries represent different sectors of one reef.
 
 Water conditions, animal numbers, growth forms and local charts are estimates. The terrain, wreck interiors, shorelines and boat passages are approximations. Camera colour grading, lighting, tides and season all affect the references. **This is a game. Never use it for dive planning, wreck navigation or training.**
 
@@ -71,14 +80,14 @@ Water conditions, animal numbers, growth forms and local charts are estimates. T
 - [Wildlife inventory and site previews](docs/wildlife.md) maps each animal label, reef category and featured viewpoint to the scenes. Run `npm run inventory` after changing habitats or placement and `npm run check:inventory` to verify the committed report.
 - [Sites 0–19](docs/references-gulf.md), [sites 20–29](docs/references-andaman.md) [sites 30–40](docs/references-outer-gulf.md) and [sites 41–44](docs/references-additions.md) include footage observations, timestamps and location uncertainties.
 - The [source index](docs/sources.md) groups film samples, visibility presets and links by site. The [review queue](docs/review-queue.md) records pending leads. Run `npm run sources` after changing sources and `npm run check:sources` to verify the index.
-- [Hardeep](docs/hardeep.md), [fish](docs/fish.md), [reef growth and nudibranchs](docs/reef.md) and [water visibility](docs/visibility.md) explain which model choices have supporting evidence.
+- [Hardeep](docs/hardeep.md), [fish](docs/fish.md), [regional reef fish records](docs/reef-fish.md), [reef growth and nudibranchs](docs/reef.md) and [water visibility](docs/visibility.md) explain which model choices have supporting evidence.
 - [Research and asset credits](docs/credits.md) covers external sources, models and licenses.
 
 ## Publishing
 
-Push to `main` to publish. [GitHub Actions](.github/workflows/publish.yml) runs the gameplay tests, checks the wildlife inventory and source records, builds the single-file game and publishes `dist` to GitHub Pages. Pull requests run the checks without publishing. The [Vercel configuration](vercel.json) runs the same checks before building and serves only `dist`.
+Push to `main` to publish. [GitHub Actions](.github/workflows/publish.yml) runs the gameplay tests, checks the wildlife inventory and source records, builds the offline and hosted versions and publishes `web` to GitHub Pages. Pull requests run the checks without publishing. The [Vercel configuration](vercel.json) runs the same checks before building and serves only `web`. Run `npm run build:web` to create this version locally. Content-addressed images and code can stay in the browser cache across dives and deployments. The map loads preview images on demand.
 
-[Regulator audio](docs/sound.md), [shrimp](docs/shrimp.md), [tuna and visiting sharks](docs/tuna.md) and [jellyfish](docs/jellyfish.md) have dedicated modeling notes. At Chumphon Pinnacle, Sail Rock, Laem Thian and both Losin sites, press **Z** to look for a passing jellyfish.
+[Regulator audio](docs/sound.md), [shrimp](docs/shrimp.md), [tuna and visiting sharks](docs/tuna.md) and [jellyfish](docs/jellyfish.md) have dedicated modeling notes. At Chumphon Pinnacle, Sail Rock, Laem Thian and both Losin sites, press **Z** to look for a passing jellyfish when one is present.
 
 ## Models
 

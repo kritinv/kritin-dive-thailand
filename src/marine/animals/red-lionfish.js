@@ -5,7 +5,9 @@ import {
   pocket,
   hullPatrol,
 } from "./shared/lionfish.js";
+
 const { sin, cos } = Math;
+
 export const redLionfish = {
   name: "Red lionfish",
   build: lionfish,
@@ -15,7 +17,7 @@ export const redLionfish = {
     if (site.index === 10) return [hullPatrol(8.7, 1)];
     if (site.index === 11) return [hullPatrol(4.9, -1)];
     if ([6, 7, 12, 14, 16, 18, 31, 34, 36, 38].includes(site.index))
-      return [pocket(site, floor, anchors)];
+      return [pocket(site, floor, anchors, 0.337)];
     const lions = [];
     if (site.index === 44) {
       // T95 cabin. Fan the pectorals while keeping the silhouette in

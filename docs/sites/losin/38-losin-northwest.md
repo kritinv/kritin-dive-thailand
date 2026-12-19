@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **25 m**. The guide gives **20–30 m*
 
 [Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Island estimate. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/losin) gives a lower island range of 10–20 m.
 
-[Jellyfish observations](../../jellyfish.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#38--losin-northwest) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+[Regional reef fishes](../../reef-fish.md#38-39--losin) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#38--losin-northwest) · [Coast and surface landmarks](../../coast.md#38-39--losin)
 
 Additional references from the site notes
 
@@ -55,7 +55,7 @@ The survey describes habitats in different reef sectors. The northwest stop orde
 
 [Game preview](../../../assets/previews/38-losin-northwest.jpg) · Use **6** for **Acropora shelf**. On the northwest side of Losin, table corals spread across a wide shelf. Follow the western ridges from the central rock to the outer fan gardens.
 
-At full density the [inventory](../../wildlife.md#losin) counts **19,234 swimmers**, **59 macro animals** and **17,548 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **19,277 swimmers**, **59 macro animals** and **17,548 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **15 m**. The guide gives **5–15 m**
 
 [Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/)
 
-[Fish and habitat evidence](../../new-fish.md#14--green-rock) · [Shrimp observations](../../shrimp.md#14--green-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Fish and habitat evidence](../../new-fish.md#14--green-rock) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Shrimp observations](../../shrimp.md#14--green-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -51,7 +51,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/14-green-rock.jpg) · Use **6** for **Granite crown**. Granite blocks form narrow gullies off Koh Nang Yuan. Look north for the sandy triggerfish nesting area and northwest for the deeper Blue Rock.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **14,182 swimmers**, **70 macro animals** and **3,974 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,251 swimmers**, **70 macro animals** and **3,974 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

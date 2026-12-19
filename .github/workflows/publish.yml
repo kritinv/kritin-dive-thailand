@@ -24,10 +24,11 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run verify
       - run: npm run build
+      - run: npm run build:web
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: dist
+          path: web
   publish:
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

@@ -518,6 +518,7 @@ export function createMacro(scene, site, floor) {
   const time = { value: 0 };
   const material = skin(time);
   const batches = [];
+  const residents = new Map();
   for (const [type, items] of animals) {
     if (!items.length) continue;
     if (!models.has(type)) models.set(type, anatomy(type.build));
@@ -528,20 +529,32 @@ export function createMacro(scene, site, floor) {
     mesh.setColorAt(0, new T.Color());
     mesh.instanceColor.setUsage(T.DynamicDrawUsage);
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
-    batches.push({ mesh, items, type });
+    const visit = site.encounters?.group(type.name, items.length, "macro");
+    if (visit) residents.set(type.name, visit);
+    batches.push({ mesh, items, type, visit });
     scene.add(mesh);
   }
   const shadows = contactShadows(scene, batches);
   const matrix = new T.Matrix4();
   const previous = vec(Infinity, Infinity, Infinity);
+  let key;
   function update(seconds, camera) {
     time.value = seconds;
-    if (previous.distanceToSquared(camera.position) < 0.01) return;
+    if (
+      previous.distanceToSquared(camera.position) < 0.01 &&
+      key === site.encounters?.key
+    )
+      return;
+    key = site.encounters?.key;
     previous.copy(camera.position);
     shadows.castShadow = false;
     shadows.count = 0;
-    for (const { mesh, items, footprint } of batches) {
+    for (const { mesh, items, footprint, visit } of batches) {
       mesh.count = 0;
+      if (visit && !visit.present()) {
+        mesh.visible = false;
+        continue;
+      }
       for (const item of items) {
         if (item.position.distanceToSquared(previous) > item.range) continue;
         mesh.setMatrixAt(mesh.count, item.matrix);
@@ -560,6 +573,9 @@ export function createMacro(scene, site, floor) {
     shadows.visible = shadows.count > 0;
     shadows.instanceMatrix.needsUpdate = shadows.visible;
   }
-  update.points = points;
+  Object.defineProperty(update, "points", {
+    get: () =>
+      points.filter(([name]) => residents.get(name)?.present() ?? true),
+  });
   return update;
 }

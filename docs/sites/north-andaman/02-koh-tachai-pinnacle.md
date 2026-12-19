@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **20–40+ m
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/)
 
-[Tuna and large visitors](../../tuna.md#2--koh-tachai-pinnacle) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2--koh-tachai-pinnacle) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
 
 Additional references from the site notes
 
@@ -51,7 +51,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/02-koh-tachai-pinnacle.jpg) · Use **6** for **Pale staghorn**. Cross the sandy saddle between twin granite peaks. The shallower southern dome is ringed by boulders, sea fans and hunting trevally.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **17,116 swimmers**, **60 macro animals** and **4,755 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,175 swimmers**, **60 macro animals** and **4,755 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

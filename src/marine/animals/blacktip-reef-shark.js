@@ -1,4 +1,5 @@
 import { route } from "./shared/routes.js";
+
 function blacktip(loft, pair) {
   loft(0, "x", [
     [-0.327, 0.013, -0.012, 0.005],
@@ -105,6 +106,10 @@ export const blacktipShark = {
     if (![16, 17, 20, 21, 31, 38, 39].includes(site.index)) return [];
     const n = site.index === 17 ? 3 : site.index === 16 ? 1 : 2;
 
-    return Array.from({ length: n }, (_, i) => route(site, floor, false, i));
+    return Array.from({ length: n }, (_, ordinal) => {
+      const size =
+        site.index === 17 ? 0.82 - 0.14 * ordinal : 1.47 - 0.17 * ordinal;
+      return route(site, floor, { ordinal, size });
+    });
   },
 };

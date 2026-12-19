@@ -157,10 +157,10 @@ function report(results) {
   ]);
   paragraph("# Wildlife by dive site");
   paragraph(
-    `Across ${results.length} playable scenes, the game uses **${animalNames.size} animal labels**. These include ${swimmerNames.length} labels for fixed populations, ${macroNames.length} macro labels and a separate pool for ${anemonefish.toLowerCase()} at ${localSites.length} sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.`,
+    `Across ${results.length} playable scenes, the game uses **${animalNames.size} animal labels**. These include ${swimmerNames.length} labels for swimming animal groups, ${macroNames.length} macro labels and a separate pool for ${anemonefish.toLowerCase()} at ${localSites.length} sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.`,
   );
   paragraph(
-    `The scenes contain **${sum("swimmers")} swimmers**, **${sum("closeups")} macro animals** and **${sum("reef")} reef placements**. These sums count each scene independently, including both Losin sectors. They describe a simulated busy day at 100% fish density. A diver sees only a portion of each scene at once.`,
+    `The scenes contain **${sum("swimmers")} swimmers**, **${sum("closeups")} macro animals** and **${sum("reef")} reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.`,
   );
   const hulls = results.filter((s) => s.hullGrowth > 0);
   paragraph(
@@ -168,7 +168,7 @@ function report(results) {
   );
   paragraph("## Compare sites");
   paragraph(
-    "IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyfish with fixed population sizes. The leading swimmer and reef form have the most instances in their respective groups. The photo column gives one subject selected at the entry position in a standardized camera test.",
+    "IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyfish in Showcase. The leading swimmer and reef form have the most instances in their respective groups. The photo column gives one subject selected at the entry position in a standardized camera test.",
   );
   header([
     "ID",

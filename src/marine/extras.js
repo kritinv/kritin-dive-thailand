@@ -9,6 +9,7 @@ import { giantMoray } from "./animals/giant-moray.js";
 import { whiteEyedMoray } from "./animals/white-eyed-moray.js";
 import { devilFirefish } from "./animals/devil-firefish.js";
 import { redLionfish } from "./animals/red-lionfish.js";
+
 // Register in stable draw order to retain the same photo and inventory picks.
 const species = [
   ribbontailRay,
@@ -24,12 +25,12 @@ const species = [
 
 const TAU = 2 * Math.PI;
 const { sin, cos } = Math;
+
 export function createExtras(scene, site, floor) {
   const groups = [];
   const pose = new THREE.Object3D();
 
   const [sx, depth, sz] = site.spawn;
-
   const h = (site.heading * TAU) / 360;
   const near = [sx + 4.5 * sin(h), depth + 2, sz - 4.5 * cos(h)];
   const anchors = [near, ...site.points.map((point) => point.slice(1))];
@@ -38,17 +39,35 @@ export function createExtras(scene, site, floor) {
     const motions = model.motions(site, floor, anchors).filter(Boolean);
     if (!motions.length) continue;
     const mesh = animal(scene, model, motions.length);
-    groups.push({ mesh, motions });
+    groups.push({
+      mesh,
+      motions,
+      visit: site.encounters?.group(model.name, motions.length, "other"),
+    });
   }
-  return function update(time, camera) {
-    for (const { mesh, motions } of groups) {
+  return function update(time, camera, density = 1) {
+    for (const { mesh, motions, visit } of groups) {
       const gesture = mesh.geometry.attributes.gesture;
-      for (let i = 0; i < motions.length; i++) {
-        motions[i](pose, time, camera.position, gesture, i);
+      const perShelter = /moray/i.test(mesh.name);
+      const capacity = perShelter
+        ? motions.length
+        : (visit?.count() ?? motions.length);
+      let active = 0;
+      for (let i = 0; i < capacity; i++) {
+        if (perShelter && visit && !visit.present(i)) continue;
+        motions[i](
+          pose,
+          time + (visit?.offset ?? 0),
+          camera.position,
+          gesture,
+          active,
+        );
         pose.updateMatrix();
-        mesh.setMatrixAt(i, pose.matrix);
+        mesh.setMatrixAt(active++, pose.matrix);
       }
-      mesh.instanceMatrix.needsUpdate = true;
+      mesh.count = Math.round(active * density);
+      mesh.visible = mesh.count > 0;
+      mesh.instanceMatrix.needsUpdate = mesh.visible;
       gesture.needsUpdate = true;
     }
   };

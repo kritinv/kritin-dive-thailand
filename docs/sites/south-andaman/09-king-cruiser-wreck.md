@@ -24,7 +24,7 @@ The [game preset](../../visibility.md) is **11 m**. The guide gives **5–20 m**
 
 [Phuket 101](https://www.phuket101.net/the-king-cruiser-wreck/)
 
-[Wreck details](../../wrecks.md#9--king-cruiser) · [Wildlife notes](../../sattakut.md#9--king-cruiser-wreck) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Wreck details](../../wrecks.md#9--king-cruiser) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#9--king-cruiser-wreck) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
 
 Additional references from the site notes
 
@@ -57,7 +57,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/09-king-cruiser-wreck.jpg) · Use **6** for **Broken rails**. Circle the stern and follow the broken deck toward the bridge. This game imagines the interior of the collapsed ferry and its schools of snapper.
 
-At full density the [inventory](../../wildlife.md#south-andaman) counts **18,996 swimmers**, **22 macro animals** and **114 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **19,014 swimmers**, **22 macro animals** and **114 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

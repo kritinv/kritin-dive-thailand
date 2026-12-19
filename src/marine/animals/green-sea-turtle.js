@@ -1,5 +1,7 @@
 import { route } from "./shared/routes.js";
+
 import { turtle, turtleStroke, turtlePaint } from "./shared/turtle.js";
+
 export const greenTurtle = {
   name: "Green sea turtle",
   megafauna: true,
@@ -23,8 +25,8 @@ export const greenTurtle = {
     bill: ".094*(x-.434)",
   }),
   motions(site, floor) {
-    return [35, 38, 39, 43].includes(site.index)
-      ? [route(site, floor, true, 1)]
+    return [13, 16, 17, 18, 35, 38, 39, 43].includes(site.index)
+      ? [route(site, floor, { turtle: true, ordinal: 1, size: 1.083 })]
       : [];
   },
 };

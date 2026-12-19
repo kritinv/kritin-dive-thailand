@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **5–20+ m*
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nok/)
 
-[Wildlife notes](../../sattakut.md#20--koh-bida-nok) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#20--koh-bida-nok) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
 
 Additional references from the site notes
 
@@ -52,7 +52,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/20-koh-bida-nok.jpg) · Use **6** for **Butterflyfish ledge**. Leave the sheltered southern bay for the long finger of reef on the west side. Follow the limestone wall north, then round the island to the shallow eastern plateau.
 
-At full density the [inventory](../../wildlife.md#south-andaman) counts **13,655 swimmers**, **77 macro animals** and **8,294 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,714 swimmers**, **77 macro animals** and **8,294 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

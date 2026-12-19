@@ -1,6 +1,7 @@
 import { wheelhouse, propWash } from "./helm.js";
 import { weatherEquipment } from "../environment/materials.js";
 import * as T from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { generator } from "../environment/terrain.js";
 
 const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -21,6 +22,10 @@ const sides = [-1, 1];
 // through the open rails, and falls off underneath the cylinder racks.
 function finishDeck(material) {
   const finish = material.onBeforeCompile;
+  const steelRGB = new T.Color(metal)
+    .toArray()
+    .map((c) => c.toFixed(4))
+    .join(",");
   material.customProgramCacheKey = () => "teak-and-enamel";
   material.onBeforeCompile = (shader, renderer) => {
     finish(shader, renderer);
@@ -37,13 +42,39 @@ function finishDeck(material) {
         float hatch=length(max(abs(deckP.xz-vec2(0.,3.63))-vec2(.83,.73),vec2(0.)));
         float contact=1.-smoothstep(.01,.16,hatch);
         float ambient=1.-aisle*planks*(.41*shade+.23*contact);
+        // The rail reflects a broad sky band above the horizon, warm timber
+        // inboard and blue water outboard. Blur the band at a distance.
+        float footprint=length(fwidth(deckP));
+        if(distance(diffuseColor.rgb,vec3(${steelRGB}))<.008){
+          vec3 ray=reflect(-normalize(vViewPosition),normal);
+          float elevation=inverseTransformDirection(ray,viewMatrix).y;
+          float water=smoothstep(1.96,2.52,edge);
+          vec3 below=mix(vec3(.29,.218,.16),vec3(.068,.24,.307),water);
+          vec3 above=mix(vec3(.79,.91,.98),vec3(.28,.54,.76),max(0.,elevation));
+          float blur=.11+min(.64,footprint*3.);
+          vec3 sheen=mix(below,above,smoothstep(-blur,blur,elevation));
+          diffuseColor.rgb=mix(diffuseColor.rgb,sheen,.7);
+        }
+        // The cross-laid tread at the stern is often wet near the ladder.
+        float platform=smoothstep(7.48,7.59,deckP.z)*(1.-smoothstep(1.2,1.24,deckP.y));
+        if(platform>.01){
+          vec2 stem=vec2(edge-.43,deckP.z-8.36);
+          float apron=length(stem);
+          float wet=platform*smoothstep(7.96,8.87,deckP.z)
+                    *(1.-smoothstep(.43,1.25,edge+.36*stipple(deckP*8.)));
+          ambient*=1.-.43*platform*(1.-smoothstep(.08,.24,apron));
+          diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.59,.67,.74),wet);
+          float glancing=1.-abs(dot(normal,normalize(vViewPosition)));
+          diffuseColor.rgb+=vec3(.049,.097,.128)*wet*glancing*glancing;
+        }
         // Salt spray wears pale streaks into long lengths of varnished teak.
         if(timber>.01){
-          float fine=1.-smoothstep(.002,.022,length(fwidth(deckP)));
-          float warp=.024*sin(deckP.z*2.3+4.*sin(deckP.x*5.9));
-          float wood=sin(367.*deckP.x+7.*sin(deckP.x*18.+warp*13.)+5.*sin(deckP.z*1.95));
-          float rub=stipple(deckP*vec3(57.,5.,2.6));
-          float wash=stipple(deckP*vec3(6.,3.,.92));
+          float fine=1.-smoothstep(.002,.022,footprint);
+          vec3 board=mix(deckP,deckP.zyx,platform);
+          float warp=.024*sin(board.z*2.3+4.*sin(board.x*5.9));
+          float wood=sin(367.*board.x+7.*sin(board.x*18.+warp*13.)+5.*sin(board.z*1.95));
+          float rub=stipple(board*vec3(57.,5.,2.6));
+          float wash=stipple(board*vec3(6.,3.,.92));
           diffuseColor.rgb*=1.+timber*(.15*wash+.24*rub+.088*wood*fine);
           diffuseColor.rgb+=vec3(.041,.032,.022)*timber*smoothstep(.1,.45,wash+rub);
         }
@@ -394,17 +425,18 @@ function hull(boat, { add, rod, line, box, oval, ring }) {
       rows.map((row) => row[span + s * 5]),
       n,
     );
+    // Terminate the side rails at the boarding gate instead of continuing
+    // through the port gangway. A separate rail returns around starboard.
+    const railRun = gunwale.filter(([, , z]) => z <= 7.6);
     for (const h of [0.39, 0.82]) {
       line(
         h > 0.5 ? white : metal,
         0.026,
-        gunwale.slice(0, -5).map(([x, y, z]) => [x, y + h, z]),
+        railRun.map(([x, y, z]) => [x, y + h, z]),
         n,
       );
     }
-    for (const [x, y, z] of gunwale
-      .slice(0, -5)
-      .filter((_, i) => i % 3 === 0)) {
+    for (const [x, y, z] of railRun.filter((_, i) => i % 3 === 0)) {
       rod(metal, 0.023, [x, y, z], [x, y + 0.82, z]);
       rod(navy, 0.043, [x, y, z], [x, y + 0.081, z]);
     }
@@ -424,13 +456,65 @@ function hull(boat, { add, rod, line, box, oval, ring }) {
         oval(navy, fx, h - 0.43 + offset, z, 0.102, 0.113, 0.102);
       ring(black, fx, h - 0.043, z, 0.044, 0.016, PI / 2);
     }
+    // Follow actual hull sections for the rubbing strake and paired bilge
+    // runners. Stop the runners clear of the shaft support aft.
+    for (const [row, start, end, r, paint] of [
+      [span - 1, 3, n, 0.03, 0x3d4954],
+      [7, 14, 42, 0.029, 0x682d24],
+      [4, 15, 36, 0.056, 0x73362c],
+    ]) {
+      const points = rows
+        .slice(start, end + 1)
+        .map((frame) => frame[span + s * row]);
+      line(paint, r, points, points.length - 1);
+      if (row === span - 1) {
+        line(
+          metal,
+          0.009,
+          points.map(([x, y, z]) => [x + 0.028 * s, y + 0.008, z]),
+          points.length - 1,
+        );
+      }
+    }
+    // Oval scuppers and a flanged surround. Rotate them as the hull narrows.
     for (const i of [14, 17, 21, 25, 29, 33, 37, 41, 45, 49]) {
-      const [x, y, z] = pos(i, s * (span - 2));
-      oval(0x222329, x, y + 0.085, z, 0.056, 0.047, 0.118);
+      const j = s * (span - 1);
+      const [x, y, z] = pos(i, j);
+      const [u, , v] = pos(i - 1, j),
+        [a, , b] = pos(i + 1, j);
+      const yaw = Math.atan2(a - u, b - v);
+      const cx = x - 0.017 * s * cos(yaw),
+        cz = z + 0.017 * s * sin(yaw);
+      oval(0x787976, cx, y - 0.073, cz, 0.031, 0.056, 0.126, yaw);
+      oval(
+        0x151c22,
+        cx + s * 0.014 * cos(yaw),
+        y - 0.073,
+        cz - s * 0.014 * sin(yaw),
+        0.028,
+        0.039,
+        0.101,
+        yaw,
+      );
     }
   }
   // Floral garlands on the prow.
   rod(wood, 0.067, [0, 2.15, -8.88], [0, 3.29, -9]);
+  for (const s of sides) {
+    const stem = [12, 11, 10, 9, 8, 7, 6, 5, 4].map((j) => pos(0, j * s));
+    line(0x653925, 0.038, stem, 16);
+    rod(0xae8848, 0.017, [s * 0.42, 2.777, -8.63], [s * 0.419, 2.943, -8.613]);
+    // The forward cleats sit on pads that follow the sloping foredeck.
+    box(navy, s * 0.746, 1.806, -7.59, 0.27, 0.041, 0.464, 0.216);
+    for (const k of sides)
+      rod(
+        metal,
+        0.037,
+        [s * 0.746, 1.776, -7.59 + k * 0.089],
+        [s * 0.746, 1.94, -7.59 + k * 0.089],
+      );
+    rod(metal, 0.029, [s * 0.746, 1.94, -7.804], [s * 0.746, 1.94, -7.376]);
+  }
   for (let i = 0; i < 26; i++) {
     const a = (i * PI) / 25;
     oval(
@@ -528,6 +612,263 @@ function propulsion(boat, { rod, box, oval, ring }) {
   };
 }
 
+// All fittings remain in the static boat mesh. The centre of the platform
+// stays open for a finned stride, with the port boarding gate just forward.
+function sternDetails({ add, box, rod, line, ring }) {
+  const steel = 0x77959f,
+    rubber = 0x243a44,
+    rope = 0xe5d6b2;
+  function collar(x, z, y, r) {
+    rod(rubber, r, [x, y, z], [x, y + 0.009, z], r, 14);
+    rod(metal, r * 0.93, [x, y + 0.009, z], [x, y + 0.031, z], r * 0.77, 14);
+    for (let i = 0; i < 4; i++) {
+      const u = x + r * 0.62 * cos(i * PI * 0.5),
+        v = z + r * 0.62 * sin(i * PI * 0.5);
+      rod(steel, 0.009, [u, y + 0.03, v], [u, y + 0.039, v], 0.009, 6);
+    }
+  }
+  for (const s of sides) {
+    // Curved returns on the quarter rails. The starboard one faces the
+    // stair, the port one carries the recovery ring clear of the ladder.
+    const end = s > 0 ? 1.02 : -1.24;
+    const outside = s * 2.1;
+    line(
+      metal,
+      0.032,
+      [
+        [end, 1.176, 8.81],
+        [end, 1.756, 8.81],
+        [end + 0.028 * s, 1.91, 8.81],
+        [end + 0.126 * s, 1.981, 8.81],
+        [outside - 0.105 * s, 1.99, 8.81],
+        [outside - 0.018 * s, 1.954, 8.81],
+        [outside, 1.88, 8.81],
+        [outside, 1.174, 8.81],
+      ],
+      32,
+    );
+    rod(metal, 0.022, [end, 1.55, 8.81], [outside, 1.55, 8.81]);
+    for (const x of [end, outside]) {
+      collar(x, 8.81, 1.175, 0.061);
+      rod(steel, 0.038, [x, 1.211, 8.81], [x, 1.315, 8.81]);
+      rod(steel, 0.036, [x, 1.517, 8.81], [x, 1.585, 8.81]);
+    }
+    // A fluted rubber grip and bright ferrules wrap the boarding ladder.
+    collar(0.43 * s, 8.36, 1.175, 0.109);
+    const grip = new T.CatmullRomCurve3([
+      V(0.43 * s, 1.756, 8.98),
+      V(0.43 * s, 1.83, 8.74),
+      V(0.43 * s, 1.792, 8.48),
+    ]);
+    for (let i = 0; i <= 14; i++) {
+      const p = grip.getPointAt(i / 14),
+        q = grip.getTangentAt(i / 14);
+      const cap = i === 0 || i === 14;
+      rod(
+        cap ? metal : rubber,
+        cap ? 0.052 : 0.047,
+        p.clone().addScaledVector(q, -0.005).toArray(),
+        p.addScaledVector(q, cap ? 0.016 : 0.003).toArray(),
+        0.048,
+        10,
+      );
+    }
+    // Flush tread inserts. Leave end grain and the fasteners visible.
+    for (let i = 4; i < 9; i++) {
+      const z = 7.58 + 0.157 * i;
+      const x = 0.81 * s;
+      box(rubber, x, 1.177, z, 0.312, 0.007, 0.081);
+      for (let j = -1; j <= 1; j++)
+        box(0x354d59, x, 1.182, z + j * 0.022, 0.296, 0.004, 0.009);
+      for (const u of [1.192, 1.982]) {
+        rod(0x855636, 0.018, [s * u, 1.174, z], [s * u, 1.179, z]);
+        rod(steel, 0.011, [s * u, 1.178, z], [s * u, 1.181, z], 0.011, 6);
+      }
+    }
+    // Rub rail, recessed drain grilles and towing eyes on the transom.
+    const x = 1.69 * s;
+    box(navy, x, 0.638, 8.831, 0.432, 0.192, 0.033);
+    box(black, x, 0.638, 8.852, 0.381, 0.148, 0.022);
+    for (let j = -1; j <= 1; j++)
+      box(steel, x, 0.638 + j * 0.044, 8.862, 0.36, 0.016, 0.03, 0.34);
+    box(steel, 1.094 * s, 0.71, 8.84, 0.166, 0.178, 0.049);
+    ring(metal, 1.094 * s, 0.71, 8.917, 0.063, 0.015, PI / 2);
+    for (const u of sides)
+      rod(
+        black,
+        0.011,
+        [1.094 * s + 0.059 * u, 0.71, 8.864],
+        [1.094 * s + 0.059 * u, 0.71, 8.875],
+      );
+    box(navy, s * 1.365, 1.139, 8.903, 1.49, 0.095, 0.038);
+    box(teal, s * 1.365, 1.147, 8.925, 1.48, 0.03, 0.01);
+    for (let i = 0; i < 7; i++)
+      rod(
+        metal,
+        0.011,
+        [s * (0.696 + 0.22 * i), 1.117, 8.92],
+        [s * (0.696 + 0.22 * i), 1.117, 8.934],
+        0.011,
+        6,
+      );
+  }
+  box(black, 0, 0.964, 8.913, 4.24, 0.079, 0.064);
+  rod(steel, 0.013, [-2.114, 0.968, 8.947], [2.114, 0.968, 8.947]);
+  // A removable port ring with four reflective wraps and a loose grab line.
+  const x = -1.676,
+    y = 1.819,
+    z = 8.704,
+    r = 0.304;
+  ring(orange, x, y, z, r, 0.082);
+  const cord = [];
+  for (let i = 0; i <= 48; i++) {
+    const a = (i * PI) / 24 + PI * 0.25;
+    const reach = 0.387 + 0.05 * sin(2 * (a - PI * 0.25)) ** 2;
+    cord.push([x + reach * cos(a), y + reach * sin(a), z - 0.012]);
+  }
+  line(rope, 0.011, cord, 60);
+  for (let i = 0; i < 4; i++) {
+    const a = PI * 0.25 + i * PI * 0.5;
+    add(
+      new T.TorusGeometry(r, 0.084, 10, 7, 0.323)
+        .rotateZ(a - 0.1615)
+        .translate(x, y, z),
+      white,
+    );
+    const u = x + 0.365 * cos(a),
+      v = y + 0.365 * sin(a);
+    rod(
+      navy,
+      0.016,
+      [u, v, z],
+      [x + 0.398 * cos(a), y + 0.398 * sin(a), z - 0.012],
+    );
+  }
+  for (const u of sides)
+    line(navy, 0.018, [
+      [x + u * 0.244, y + 0.216, z - 0.052],
+      [x + u * 0.253, y + 0.236, z + 0.044],
+      [x + u * 0.252, 2.017, 8.837],
+      [x + u * 0.253, 1.964, 8.832],
+    ]);
+  // Foot plates and collars at each stair tread.
+  for (const s of sides) {
+    const u = 1.48 + s * 0.457;
+    collar(u, 7.899, 1.184, 0.078);
+    for (let i = 1; i <= 10; i++) {
+      const h = 1.29 + i * 0.249;
+      rod(
+        steel,
+        0.039,
+        [u, h - 0.053, 7.94 - (h - 1.103) * 0.251],
+        [u, h + 0.012, 7.94 - (h - 0.988) * 0.251],
+      );
+    }
+  }
+}
+
+// Bowed stainless frames carry sewn blue canvas over the upper benches.
+// Slight sag between the ribs breaks up the highlight across the roof.
+function sunDeck({ add, rod, box, line, oval }) {
+  const height = (x, z) =>
+    5.858 +
+    0.17 * (1 - (x / 2.33) ** 2) -
+    0.045 * sin(((z + 0.42) * PI) / 1.465) ** 2;
+  const canvas = new T.PlaneGeometry(4.66, 5.86, 16, 32)
+    .rotateX(-PI / 2)
+    .translate(0, 0, 2.51);
+  const p = canvas.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i),
+      z = p.getZ(i);
+    p.setY(i, height(x, z));
+  }
+  canvas.computeVertexNormals();
+  add(canvas, sea);
+  for (let i = 0; i < 5; i++) {
+    const z = -0.42 + 1.465 * i;
+    const rib = Array.from({ length: 9 }, (_, j) => {
+      const x = ((j - 4) * 2.33) / 4;
+      return [x, height(x, z) - 0.017, z];
+    });
+    line(i === 0 || i === 4 ? white : metal, 0.031, rib, 16);
+    if (i > 0 && i < 4) {
+      for (const s of sides)
+        rod(metal, 0.018, [s * 2.216, 5.548, z], [s * 1.783, 5.89, z]);
+    }
+  }
+  for (const s of sides) {
+    const x = s * 2.33;
+    const hem = Array.from({ length: 17 }, (_, j) => {
+      const z = -0.42 + (5.86 * j) / 16;
+      return [x, height(x, z), z];
+    });
+    line(white, 0.023, hem, 32);
+    rod(metal, 0.024, [s * 2.22, 5.8, -0.42], [s * 2.22, 5.8, 5.44]);
+    // Shaped seat pads, piped leading edges and a louvred locker face.
+    for (let j = 0; j < 6; j++) {
+      const z = 0.09 + j * 0.915;
+      add(
+        new RoundedBoxGeometry(0.82, 0.129, 0.905, 1, 0.053).translate(
+          s * 1.77,
+          4.318,
+          z,
+        ),
+        sea,
+      );
+      add(
+        new RoundedBoxGeometry(0.154, 0.54, 0.905, 1, 0.059)
+          .rotateZ(-s * 0.094)
+          .translate(s * 2.124, 4.494, z),
+        teal,
+      );
+      rod(
+        0x91d7db,
+        0.008,
+        [1.36 * s, 4.318, z - 0.421],
+        [1.36 * s, 4.318, z + 0.421],
+      );
+    }
+    box(navy, 1.77 * s, 4.02, 5.15, 0.64, 0.336, 0.024);
+    for (let j = 0; j < 5; j++)
+      box(white, 1.77 * s, 3.899 + j * 0.061, 5.169, 0.614, 0.049, 0.041, 0.29);
+  }
+  // A rounded liferaft canister in a cradle outboard of the aft rail.
+  const x = -1.46,
+    z = 7.412;
+  add(
+    new RoundedBoxGeometry(1.38, 0.512, 0.563, 2, 0.217).translate(x, 4.132, z),
+    white,
+  );
+  add(
+    new RoundedBoxGeometry(1.401, 0.042, 0.586, 1, 0.02).translate(x, 4.128, z),
+    metal,
+  );
+  for (const side of sides) {
+    const u = x + 0.396 * side;
+    rod(metal, 0.033, [u, 3.847, 7.1], [u, 3.847, 7.705]);
+    rod(metal, 0.03, [u, 3.847, 7.685], [u, 4.12, 7.104]);
+    line(
+      navy,
+      0.029,
+      [
+        [u, 3.837, 7.13],
+        [u, 4.227, 7.126],
+        [u, 4.385, 7.278],
+        [u, 4.397, 7.545],
+        [u, 4.236, 7.699],
+        [u, 3.82, 7.693],
+      ],
+      24,
+    );
+    box(0x526773, u, 4.046, 7.71, 0.083, 0.063, 0.021);
+    oval(metal, u, 4.049, 7.721, 0.022, 0.022, 0.013);
+  }
+  box(orange, x, 4.129, 7.714, 0.468, 0.118, 0.022);
+  for (const s of sides)
+    box(white, x + 0.147 * s, 4.13, 7.727, 0.043, 0.114, 0.007);
+}
+
 function deckGear({ add, rod, oval, ring, box, rail, line }) {
   // Swim platform, sturdy boarding ladder and twin handholds.
   box(navy, 0, 1.025, 8.2, 4.3, 0.17, 1.43);
@@ -575,7 +916,7 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
         [x, y, 9.205 - y * 0.102],
         [x, y + 0.087, 9.197 - y * 0.102],
       );
-    if (s > 0) rail([s * 2.47, 1.18, 7.59], [s * 2.1, 1.08, 8.81]);
+    if (s > 0) rail([2.55, 1.2, 7.6], [2.1, 1.18, 8.81]);
   }
   for (let i = 0; i < 8; i++) {
     const y = -1.17 + i * 0.304,
@@ -746,11 +1087,8 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
       rod(metal, 0.019, [s * 2.269, 2.925, z], [s * 2.269, 3.535, z - 0.692]);
     }
     rail([s * 2.39, 3.78, -4.83], [s * 2.39, 3.78, 7.1]);
-    rail([s * 2.39, 3.78, 7.1], [s * 0.7, 3.78, 7.1]);
     box(white, s * 1.77, 4.02, 2.38, 0.78, 0.49, 5.52);
-    box(sea, s * 1.77, 4.313, 2.38, 0.82, 0.123, 5.49);
-    box(teal, s * 2.14, 4.49, 2.38, 0.149, 0.54, 5.48);
-    for (const z of [0.28, 2.98, 5.24])
+    for (const z of [0.28, 1.045, 2.51, 3.975, 5.24])
       rod(metal, 0.043, [s * 2.22, 3.77, z], [s * 2.22, 5.86, z]);
     rod(white, 0.029, [s * 1.47, 6.04, -3.42], [s * 1.5, 7.23, -3.39]);
     oval(
@@ -763,9 +1101,10 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
       0.106,
     );
   }
-  box(sea, 0, 5.85, 2.51, 4.65, 0.104, 5.86);
-  box(white, 0, 5.784, 2.51, 4.68, 0.037, 5.86);
-  for (const s of sides) box(white, s * 2.313, 5.771, 2.51, 0.032, 0.194, 5.86);
+  // The opening lines up with the top of the stairs on the starboard quarter.
+  rail([-2.39, 3.78, 7.1], [1.022, 3.78, 7.1]);
+  rail([1.938, 3.78, 7.1], [2.39, 3.78, 7.1]);
+  sunDeck({ add, rod, box, line, oval });
   for (const z of [1.02, 3.48]) {
     rod(white, 0.066, [0, 3.78, z], [0, 4.63, z]);
     box(wood, 0, 4.62, z, 1.04, 0.09, 1.78);
@@ -1016,6 +1355,7 @@ export function createBoat(scene, site) {
   hull(boat, builder);
   const spin = propulsion(boat, builder);
   deckGear(builder);
+  sternDetails(builder);
   crew(builder, 1.58, 3.78, 5.89, 0.27, teal);
   crew(builder, -1.52, 3.78, 6.57, -0.88, orange);
   const controls = wheelhouse(boat, builder, fittings, site),

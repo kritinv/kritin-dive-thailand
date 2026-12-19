@@ -162,8 +162,10 @@ export function createFloor(site) {
       }
     }
     geometry.dispose();
-    const range = 105;
-    floor.cull = (position) => {
+    floor.cull = (position, visibility = 50) => {
+      // At three visibility lengths less than 0.06% of the surface colour
+      // reaches the eye. Keep a full shadow frustum and exposed coastline.
+      const range = Math.min(105, Math.max(37, 3.15 * visibility));
       for (const mesh of patches)
         mesh.visible =
           mesh.geometry.boundingBox.distanceToPoint(position) < range ||

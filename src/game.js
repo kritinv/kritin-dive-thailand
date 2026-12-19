@@ -1,3 +1,5 @@
+import { readPosition, positionURL, copyPosition } from "./controls/share.js";
+import { createOptics, displayMaterials } from "./environment/optics.js";
 import { entries } from "./sites/entries.js";
 import { createDeck } from "./boats/deck.js";
 import { createExpedition } from "./divers/expedition.js";
@@ -8,6 +10,7 @@ import { specials, extraViews } from "./sites/views.js";
 import { showAtlas } from "./ui/atlas.js";
 import { createNavigation, region, regions } from "./controls/navigation.js";
 import { createCoast } from "./environment/coast.js";
+import { createEncounters } from "./marine/encounters.js";
 import { createJellies } from "./marine/jellyfish.js";
 import { createMacro } from "./marine/macro.js";
 import { createBoat } from "./boats/boat.js";
@@ -51,6 +54,7 @@ try {
     "Enable WebGL 2 in your browser to play Kritin Dive Thailand.";
   throw error;
 }
+const drawScene = createOptics(renderer);
 let surfaces;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -267,7 +271,8 @@ function dispose() {
   for (const item of assets) item.dispose();
 }
 
-function start(next, fromBoat) {
+let encounterSeed = 0;
+function start(next, fromBoat, shared = null) {
   if (scene) {
     save();
     dispose();
@@ -278,12 +283,20 @@ function start(next, fromBoat) {
   zoom(false);
   surfaceMode = false;
   worldTime = 0;
+  const last = settings;
   settings = defaults(next);
+  if (last) {
+    settings.showcase = last.showcase;
+    settings.month = last.month;
+  }
+  if (shared) Object.assign(settings, shared.options);
   multiplier = 1;
   $("rate").textContent = "1×";
   lit = next.index === 40;
   $("light").setAttribute("aria-pressed", lit);
   site = { ...next };
+  encounterSeed = shared?.seed ?? Math.floor(Math.random() * 4294967296);
+  site.encounters = createEncounters(site, settings, generator(encounterSeed));
   drift.setScalar(0);
   conditionControls($("conditions"), site, settings);
   $("done").onclick = toggleConditions;
@@ -316,7 +329,7 @@ function start(next, fromBoat) {
     .slice(animalStart)
     .filter((o) => o.isInstancedMesh && o.name);
   for (const mesh of animals) {
-    mesh.userData.population = mesh.count;
+    mesh.visible = false;
     enhanceFish(mesh.material);
   }
   jellies = createJellies(scene, site, floor);
@@ -328,6 +341,7 @@ function start(next, fromBoat) {
   party = createExpedition(scene, site, floor, collide, nav);
   divers = createDivers(scene, site, floor, collide);
   water = createWater(scene, site, renderer);
+  displayMaterials(scene);
   chart = makeChart(site, floor, specials[site.index]);
   found = new Set();
   heading = (site.heading * Math.PI) / 180;
@@ -348,7 +362,9 @@ function start(next, fromBoat) {
   $("notice").style.opacity = 0;
   noticeUntil = 0;
   $("notice").textContent = "";
+  if (shared?.boat) nav.restoreMoorage(...shared.boat);
   board();
+  if (shared) restorePlace(shared);
   if (fromBoat) {
     deck.atWheel();
     deck.external = true;
@@ -356,9 +372,103 @@ function start(next, fromBoat) {
     notify("Arriving at " + site.name);
   }
   frame(0);
+  syncAddress();
   $("loading").hidden = true;
 }
 
+function restorePlace(saved) {
+  preferredThird = saved.third;
+  setView(preferredThird);
+  lit = saved.light;
+  $("light").setAttribute("aria-pressed", String(lit));
+  if (saved.fishTime != null) fishTime = saved.fishTime;
+  if (saved.deck) {
+    const [x, z, yaw, tilt] = saved.deck;
+    if (saved.helm) {
+      deck.atWheel();
+      deck.engine = false;
+      if (Array.isArray(saved.helm)) {
+        deck.external = true;
+        [orbit, lookDown] = saved.helm;
+      }
+    } else if ((x >= -0.96 && z >= -2.3 && z <= 8.68) || nav.docked) {
+      deck.x = x;
+      deck.z = z;
+      deck.update(0.01, 0, 0, 0, nav.docked);
+    }
+    deck.yaw = yaw;
+    deck.pitch = tilt;
+    return;
+  }
+  const { x, z, depth } = saved;
+  const bed = floor(x, z);
+  if (
+    !Number.isFinite(bed) ||
+    bed > -0.54 ||
+    site.coastBlocked(x, z, 0.5) ||
+    -depth < bed + 0.35 ||
+    (depth < 2 && nav.underHull(x, z))
+  ) {
+    notify("Shared spot obstructed · Starting on deck");
+    return;
+  }
+  probe.set(x, Math.max(-depth, bed + 0.68), z);
+  testPos.copy(probe);
+  collide(probe);
+  if (testPos.distanceToSquared(probe) > 0.36) {
+    notify("Shared spot obstructed · Starting on deck");
+    return;
+  }
+  leaveHelm();
+  diver.copy(probe);
+  heading = saved.heading;
+  pitch = saved.pitch;
+  if (saved.macro) {
+    setView(false);
+    zoom(true, saved.macro);
+  }
+  surfaceMode = diver.y > 0;
+  swimmer.reset(heading);
+  maxDepth = Math.max(0, -diver.y);
+  active = true;
+  notify("Shared spot · " + site.name, 2);
+}
+let lastAddress = -1;
+function syncAddress() {
+  if (!site || !nav || !deck) return "";
+  const link = positionURL(location.href, {
+    site,
+    settings,
+    seed: encounterSeed,
+    pos: diver,
+    boat: [...site.boat, nav.yaw],
+    deck: aboard || jumping ? deck : null,
+    heading,
+    pitch,
+    macro: macroMode ? macroAngle : 0,
+    third: thirdPerson,
+    light: lit,
+    orbit,
+    lookDown,
+    fishTime,
+  });
+  if (
+    (location.protocol === "https:" || location.protocol === "http:") &&
+    location.href !== link
+  ) {
+    try {
+      history.replaceState(null, "", link);
+    } catch {}
+  }
+  lastAddress = worldTime;
+  return link;
+}
+async function shareSpot() {
+  const copied = await copyPosition(syncAddress());
+  if (copied) notify("Dive link copied", 2.5);
+  return copied;
+}
+$("share").onclick = shareSpot;
 function notify(text, seconds = 3.5) {
   $("notice").textContent = text;
   $("notice").style.opacity = 1;
@@ -469,7 +579,10 @@ function updateDive(dt) {
 
 function updateLens() {
   camera.fov = macroMode
-    ? Math.min(56, macroAngle / Math.min(camera.aspect, 1))
+    ? Math.min(
+        macroAngle > 52 ? 67 : 56,
+        macroAngle / Math.min(camera.aspect, 1),
+      )
     : camera.aspect < 1
       ? 70
       : 58;
@@ -496,6 +609,7 @@ function board() {
   deck.yaw = Math.PI;
   deck.pitch = -0.29;
   if (elapsed > 0) deck.climb = 1.32;
+  for (const mesh of animals) mesh.visible = false;
   vessel = scene.getObjectByName("Dive boat");
   $("depth").textContent = "0.0";
   $("depthPad").hidden = false;
@@ -586,7 +700,6 @@ function advanceParty(dt) {
     }
     swimmer.reset(heading);
   }
-  showLeadDistance();
 }
 function sail(kind, next) {
   if (!aboard) board();
@@ -797,9 +910,9 @@ function drive(dt) {
 }
 function anglesAndWater() {
   scene.userData.updateWreck?.(worldTime, current);
-  floor.cull(camera.position);
+  floor.cull(camera.position, settings.visibility);
   water(worldTime, camera, lit, settings, drift);
-  renderer.render(scene, camera);
+  drawScene(scene, camera, quality);
 }
 function frame(dt) {
   if (audible) sound.mix(aboard || diver.y > 0, aboard ? deck.rpm : 0, elapsed);
@@ -832,6 +945,8 @@ function frame(dt) {
   const steps = Math.max(1, Math.ceil(dt * 64));
   for (let step = 0; step < steps && !panel; step++) move(dt / steps);
   worldTime += dt;
+  party.positions[1].copy(diver);
+  showLeadDistance();
   camera.position.copy(diver);
   if (surfaceMode) camera.position.y += 0.033 * Math.sin(1.1 * elapsed);
   if (surfaceMode !== diver.y > 0) {
@@ -852,9 +967,41 @@ function frame(dt) {
   if (showPlayer && !jumping) {
     // Walk the camera arm back until the first obstruction to avoid seeing through walls.
     const chase = clamp(pitch, -1.05, 1.01);
+    let lookAhead = 0.65;
     safeCam
       .set(0, 1.06, 3.21)
       .applyEuler(new T.Euler(chase, -heading, 0, "YXZ"));
+    // The stern leaves too little room for fins and a straight camera
+    // arm. Swing out toward starboard until the whole diver clears the hull.
+    const c = Math.cos(nav.yaw),
+      s = Math.sin(nav.yaw);
+    const aft = (diver.z - site.boat[1]) * c - (diver.x - site.boat[0]) * s;
+    const across = (diver.x - site.boat[0]) * c + (diver.z - site.boat[1]) * s;
+    if (aft > 9.58 && aft < 13.5 && diver.y > -4.2 && Math.abs(across) < 5) {
+      const sternward = safeCam.z * c - safeCam.x * s;
+      const margin = Math.max(0.02, aft - 9.92);
+      if (sternward < -margin) {
+        const blend =
+          T.MathUtils.smoothstep(diver.y, -4.2, -2) *
+          (1 - T.MathUtils.smoothstep(Math.abs(across), 2.5, 5));
+        const radius = Math.hypot(safeCam.x, safeCam.z);
+        const offset = Math.sqrt(
+          Math.max(0, radius * radius - margin * margin),
+        );
+        const port = safeCam.x * c + safeCam.z * s;
+        // Cross the centreline continuously when the view turns. The
+        // correction vanishes at either tangent of the stern clearance arc.
+        const edge = Math.max(0.001, offset);
+        const cross = T.MathUtils.smoothstep(port / edge, -0.83, -0.04);
+        const slide = T.MathUtils.lerp(-offset, offset, cross);
+        const projection = T.MathUtils.lerp(port, slide, blend);
+        const along = T.MathUtils.lerp(sternward, -margin, blend);
+        const sideView = Math.abs(projection) / Math.max(0.01, radius);
+        lookAhead -= 1.22 * blend * sideView * sideView;
+        safeCam.x = projection * c - along * s;
+        safeCam.z = projection * s + along * c;
+      }
+    }
     if (!surfaceMode) safeCam.y = Math.min(safeCam.y, -diver.y - 0.13);
     else safeCam.y = Math.max(0.78, safeCam.y);
     for (let i = 1; i <= 19; i++) {
@@ -877,7 +1024,7 @@ function frame(dt) {
         .copy(diver)
         .addScaledVector(
           testPos.set(Math.sin(swimmer.heading), 0, -Math.cos(swimmer.heading)),
-          0.65,
+          lookAhead,
         );
       probe.y += 0.11;
       camera.lookAt(probe);
@@ -891,17 +1038,18 @@ function frame(dt) {
       s = Math.sin(nav.yaw);
     const turn = T.MathUtils.smoothstep(t, 0, 0.52);
     const sink = T.MathUtils.smoothstep(t, 0.47, 1.19);
-    const offset = 1.42 * turn * (1 - sink);
-    const behind = T.MathUtils.lerp(2.43, 1.13, turn);
+    const offset = T.MathUtils.lerp(1.42 * turn, 2.64, sink);
+    const focus = T.MathUtils.lerp(0.68, -0.32, sink);
+    const behind = T.MathUtils.lerp(2.43, 1.43, turn);
     camera.position.set(
       diver.x + c * offset + s * behind,
-      T.MathUtils.lerp(3.01, -0.42, sink) + 0.2 * Math.sin(5 * t),
+      T.MathUtils.lerp(3.01, -0.13, sink) + 0.2 * Math.sin(5 * t) * (1 - sink),
       diver.z + s * offset - c * behind,
     );
     camera.lookAt(
       testPos
         .copy(diver)
-        .add(safeCam.set(-s * 0.68, -0.96 * (1 - sink) - 0.12, c * 0.68)),
+        .add(safeCam.set(-s * focus, -1.07 * (1 - sink) + 0.11, c * focus)),
     );
     showPlayer = true;
   }
@@ -933,20 +1081,15 @@ function frame(dt) {
     camera,
   );
   scene.userData.updateWreck?.(worldTime, current);
-  floor.cull(camera.position);
+  floor.cull(camera.position, settings.visibility);
   water(worldTime, camera, lit, settings, drift);
   coral(camera, elapsed, current);
   fishTime += dt * (active || fishTime > 3.6 ? 1 : 0.62);
   marine(fishTime, camera, diver, current, settings.fish / 100);
-  extras(fishTime, camera);
+  extras(fishTime, camera, settings.fish / 100);
   jellies(elapsed, camera, current, settings.fish / 100);
   macro(elapsed, camera);
-  for (const mesh of animals) {
-    const n = mesh.userData.population;
-    if (mesh.geometry.attributes.beat) continue;
-    else mesh.count = Math.round((n * settings.fish) / 100);
-  }
-  renderer.render(scene, camera);
+  drawScene(scene, camera, quality);
   $("depth").textContent = Math.max(0, -diver.y).toFixed(1);
   $("time").textContent = clock(elapsed);
   $("air").textContent = Math.ceil(air);
@@ -1040,6 +1183,7 @@ function teleport(i) {
 
 function menu(which) {
   if (!scene) return;
+  syncAddress();
   release();
   panel = which;
   $("overlay").hidden = false;
@@ -1208,6 +1352,9 @@ function menu(which) {
       header("Macro life") +
       '<p>Jump to a close view. Press Z again to return to your normal field of view.</p><div class="microGrid" id="microGrid"></div>';
     const jelly = settings.fish > 0 && jellies.view();
+    if (!jelly && !macro.points.length)
+      $("microGrid").textContent =
+        "No close-ups marked on this dive. Try Showcase in conditions.";
     if (jelly)
       action(
         jelly[0] + '<span class="detail">Drifting</span>',
@@ -1215,12 +1362,12 @@ function menu(which) {
           const [label, x, d, z, yaw, tilt] = jellies.view() ?? jelly;
           leaveHelm();
           setView(false);
-          zoom(true, 56);
+          zoom(true, 63);
           surfaceMode = false;
           diver.set(x, -d, z);
           collide(diver);
           heading = yaw;
-          pitch = tilt + 0.055;
+          pitch = tilt;
           swimmer.reset(heading);
           destination = null;
           resume();
@@ -1322,7 +1469,7 @@ function menu(which) {
     detail(site);
   } else {
     $("close").hidden = true;
-    renderer.render(scene, camera);
+    drawScene(scene, camera, quality);
     const capture = document.createElement("canvas");
     capture.width = 960;
     capture.height = 320;
@@ -1356,6 +1503,7 @@ function menu(which) {
         resume();
         toggleConditions();
       },
+      share: shareSpot,
       restart: () => start(site),
       resume,
     });
@@ -1392,7 +1540,7 @@ $("overlay").onclick = (e) => {
   if (e.target === $("overlay") && air > 0) resume();
 };
 function photo() {
-  renderer.render(scene, camera);
+  drawScene(scene, camera, quality);
   const subject = aboard || surfaceMode ? null : identify(scene, camera);
   takePhoto(site, view, subject);
   save();
@@ -1459,6 +1607,8 @@ $("audio").onclick = () => {
 };
 
 window.onkeydown = (e) => {
+  if (e.target.tagName === "SELECT" && !["Escape", "KeyF"].includes(e.code))
+    return;
   if (
     !scene ||
     (e.ctrlKey && e.code !== "ControlLeft") ||
@@ -1468,6 +1618,10 @@ window.onkeydown = (e) => {
     return;
   if (e.code === "Escape" && !$("conditions").hidden) {
     toggleConditions();
+    return;
+  }
+  if (e.code === "KeyY" && !e.repeat) {
+    shareSpot();
     return;
   }
   if (e.code === "KeyB" && !e.repeat && air > 0) {
@@ -1624,6 +1778,7 @@ for (const control of document.querySelectorAll("[data-key]")) {
 let previous = 0;
 function tick(time) {
   if (!panel) frame(previous ? clamp((time - previous) / 1000, 0, 0.24) : 0);
+  if (!panel && !jumping && worldTime - lastAddress > 1.5) syncAddress();
   previous = time;
   requestAnimationFrame(tick);
 }
@@ -1633,10 +1788,10 @@ loadSurfaces()
     const entry = new URLSearchParams(location.search);
     const skip = entry.get("scene");
     const destinationSite = sites.find((s) => s.name === entry.get("site"));
-    start(
+    const initial =
       destinationSite ??
-        (skip === "chang" ? sites.find((s) => s.index === 10) : sites[0]),
-    );
+      (skip === "chang" ? sites.find((s) => s.index === 10) : sites[0]);
+    start(initial, null, readPosition(entry, initial));
     if (skip === "regions") menu("sites");
     requestAnimationFrame(tick);
   })

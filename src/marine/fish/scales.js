@@ -60,6 +60,20 @@ const scaleRows = `
   diffuseColor.rgb*=1.+relief*opal+.14*detail*variation+.073*flecks;
   diffuseColor.rgb+=relief*lip*vec3(.014,.029,.031);
   specularStrength*=1.+relief*(1.26*lip-.57*seam+.37*pigment);
+  // Reflections along a school change across a turn as the overlapping
+  // scale rows tip toward the overhead light. Strongest on silver flanks.
+  vec3 viewToEye=normalize(vViewPosition);
+  vec3 skyLight=normalize(mat3(viewMatrix)*vec3(.12,1.,.27));
+  float incidence=dot(reflect(-viewToEye,normal),skyLight);
+  float luster=smoothstep(-.06,.94,incidence+.09*pigment);
+  float silver=smoothstep(.035,.38,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)));
+  vec3 opalescence=mix(vec3(.043,.099,.156),vec3(.195,.247,.224),luster);
+  float fleckLight=1.+.34*variation+.32*lip-.25*seam;
+  float gillArc=abs(skinPos.x - .23 - skinPos.y*skinPos.y*2.1);
+  float cover=1.-smoothstep(.001,.004+footprint,gillArc);
+  float operculum=detail*(1.-smoothstep(.02,.07,abs(skinPos.y+.012)));
+  diffuseColor.rgb*=1.-.25*cover*operculum;
+  diffuseColor.rgb+=opalescence*fleckLight*luster*(.22+.78*silver)*detail;
   float ripple=.081*sin(6.283*u)+.147*(seam-lip);
   slopeX=relief*ripple;
   slopeY=relief*(.181*v+.137*v*ripple);
@@ -142,7 +156,10 @@ export function enhanceFish(material) {
     const source = shader.fragmentShader;
     const extra = source.includes("varying vec3 coordinates;");
     if (!extra && !source.includes("varying vec3 skinPoint;")) return;
-    const bony = `if(sectionId>.5 || skinPos.x<-.34){${finRays}}else{${scaleRows}}`;
+    const body = /trevally/i.test(name)
+      ? scaleRows.replace("float operculum=detail", "float operculum=0.")
+      : scaleRows;
+    const bony = `if(sectionId>.5 || skinPos.x<-.34){${finRays}}else{${body}}`;
     const pattern = /shark|manta ray|ribbontail/i.test(name)
       ? sharkSkin
       : /dogtooth tuna/i.test(name)

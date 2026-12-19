@@ -1,6 +1,6 @@
 # Ran Ped
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 41](../../../src/sites/chumphon.js#L11)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 41](../../../src/sites/chumphon.js#L12)
 
 ## Observed on film
 
@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **9 m**. The guide gives **3–10 m**.
 
 [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai) quotes 5–15 m across the two islands.
 
-[Fish and habitat evidence](../../new-fish.md#41--ran-ped) · [Reef and passage notes](../../chumphon.md#41--ran-ped) · [Coast and surface landmarks](../../coast.md#41-42--ran-ped-and-ran-gai)
+[Fish and habitat evidence](../../new-fish.md#41--ran-ped) · [Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Reef and passage notes](../../chumphon.md#41--ran-ped) · [Coast and surface landmarks](../../coast.md#41-42--ran-ped-and-ran-gai)
 
 Additional references from the site notes
 
@@ -32,7 +32,7 @@ Additional references from the site notes
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/chumphon.js#L151) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Entry data](../../../src/sites/chumphon.js#L152) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
 
 ## Chart route
 
@@ -46,13 +46,13 @@ Visit the shaded limestone recess and sea fans, then turn back across the southe
 
 The hard coral and fan habitats are reported. The recess position and circuit are illustrative. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/chumphon.js#L135) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Route data](../../../src/sites/chumphon.js#L136) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
 
 ## In the simulation
 
 [Game preview](../../../assets/previews/41-ran-ped.jpg) · Use **6** for **Sea fan gallery**. Follow the hard coral terraces around the limestone islet. Below the eastern lip, a shaded recess opens beside a wall of spreading sea fans.
 
-At full density the [inventory](../../wildlife.md#chumphon) counts **23,076 swimmers**, **77 macro animals** and **7,871 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **23,121 swimmers**, **77 macro animals** and **7,871 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

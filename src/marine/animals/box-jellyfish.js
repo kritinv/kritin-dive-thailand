@@ -10,7 +10,6 @@ export const boxJellyfish = {
   offset: 1.12,
 
   // East, depth at bell margin, south and bell width, all in metres.
-
   sightings: {
     6: [
       [5.2, 8.8, 25.6, 0.132],
@@ -77,14 +76,15 @@ export const boxJellyfish = {
       });
     },
   },
-  threadPaint: `        color=mix(vec3(.991,.699,.76),pearl,bands);
-`,
-  stalkPaint: `        color=vec3(.87,.965,1.);
-        opacity*=.54;
-`,
+  threadPaint: `color=mix(vec3(.991,.699,.76),pearl,bands);`,
+  stalkPaint: `
+    color=vec3(.87,.965,1.);
+    opacity*=.54;
+  `,
 
-  bellPaint: `        structure=.25*margin+.28*pow(abs(sin(angle*2.)),29.)+.06*seam;
-        color=vec3(.743,.954,1.);
-        opacity=.081;
-`,
+  bellPaint: `
+    structure=.25*margin+.28*pow(abs(sin(angle*2.)),29.)+.06*seam;
+    color=vec3(.743,.954,1.);
+    opacity=.081;
+  `,
 };

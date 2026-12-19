@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **13 m**. The guide gives **5–15 m**
 
 [FreedomDIVE](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) · Rayong regional estimate. The guide lists Koh Talu among the sites covered.
 
-[Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#33--koh-talu) · [Coast and surface landmarks](../../coast.md#32-33--rayong)
+[Regional reef fishes](../../reef-fish.md#32-33--rayong) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#33--koh-talu) · [Coast and surface landmarks](../../coast.md#32-33--rayong)
 
 The scene code also cites [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) · [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8).
 
@@ -44,7 +44,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/33-koh-talu.jpg) · Use **6** for **Shallow shoal**. The rocks of Hin Saphan form a north–south line below the western cliffs. Round the cape to the sandy terraces on the sheltered side of the island.
 
-At full density the [inventory](../../wildlife.md#rayong) counts **13,650 swimmers**, **74 macro animals** and **10,702 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#rayong) counts **13,672 swimmers**, **74 macro animals** and **10,702 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

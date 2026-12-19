@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**
 
 [Indepth Dive Centre](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/) · The operator associates 5 m with strong current and 20 m with calm water. [Phuket 101](https://www.phuket101.net/koh-dok-mai/) gives 3–10 m.
 
-[Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
 
 The scene code also cites [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/koh-doc-mai/) · [acdcdivingphuket.com](https://www.acdcdivingphuket.com/en/koh-doc-mai).
 
@@ -44,7 +44,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/23-koh-dok-mai.jpg) · Use **6** for **Whip coral wall**. A tall limestone island divides two very different reefs. The eastern face falls almost vertically to sand, while the west side descends in a series of coral ledges.
 
-At full density the [inventory](../../wildlife.md#south-andaman) counts **9,906 swimmers**, **93 macro animals** and **9,460 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **9,942 swimmers**, **93 macro animals** and **9,460 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

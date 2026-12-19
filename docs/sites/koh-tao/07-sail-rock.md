@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **17 m**. The guide gives **10–40 m*
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/)
 
-[Jellyfish observations](../../jellyfish.md#7--sail-rock) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#7--sail-rock) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -47,7 +47,7 @@ The guide describes both directions through the chimney. This circuit uses the u
 
 [Game preview](../../../assets/previews/07-sail-rock.jpg) · Use **6** for **Barracuda pass**. Look for the lower entrance on the northwest wall. The chimney opens onto a window midway up, with a second exit in the shallows.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **18,860 swimmers**, **62 macro animals** and **3,178 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **18,916 swimmers**, **62 macro animals** and **3,178 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -10,7 +10,6 @@ export const whiteSpottedJellyfish = {
   offset: 0.38,
 
   // East, depth at bell margin, south and bell width, all in metres.
-
   sightings: { 38: [[6.6, 5.23, 24.96, 0.348]] },
 
   viewAngles: { 38: 90 },
@@ -42,17 +41,17 @@ export const whiteSpottedJellyfish = {
     },
   },
 
-  bellPaint: `        // Equal-area polar projection avoids pinching the spots at the apex.
-        vec2 q=vec2(cos(angle),sin(angle))*sin(t*.84)*15.;
-        vec2 id=floor(q);
-        vec2 jitter=vec2(randomCell(id),randomCell(id+27.1))-.5;
-        float r=length(fract(q)-.5-jitter*.56);
-        float blur=clamp(fwidth(r),.014,.15);
-        float spots=1.-smoothstep(.135-blur,.15+blur,r);
-        color=mix(vec3(.63,.481,.275),vec3(.91,.776,.536),t);
-        color=mix(color,pearl,spots);
-        opacity=.36+.54*spots;
-`,
-  armPaint: `        color=mix(vec3(.493,.303,.146),vec3(.933,.783,.543),striae*.46+grain*.42);
-`,
+  bellPaint: `
+    // Equal-area polar projection avoids pinching the spots at the apex.
+    vec2 q=vec2(cos(angle),sin(angle))*sin(t*.84)*15.;
+    vec2 id=floor(q);
+    vec2 jitter=vec2(randomCell(id),randomCell(id+27.1))-.5;
+    float r=length(fract(q)-.5-jitter*.56);
+    float blur=clamp(fwidth(r),.014,.15);
+    float spots=1.-smoothstep(.135-blur,.15+blur,r);
+    color=mix(vec3(.63,.481,.275),vec3(.91,.776,.536),t);
+    color=mix(color,pearl,spots);
+    opacity=.36+.54*spots;
+  `,
+  armPaint: `color=mix(vec3(.493,.303,.146),vec3(.933,.783,.543),striae*.46+grain*.42);`,
 };

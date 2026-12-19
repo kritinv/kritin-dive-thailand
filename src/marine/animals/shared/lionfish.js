@@ -88,9 +88,9 @@ export const lionPaint = `
   }
 `;
 
-export function pocket(site, floor, anchors) {
+export function pocket(site, floor, anchors, size) {
   const anchor = anchors[site.index === 6 ? 5 : 1 + ((site.index * 37) % 5)];
-  return ledge(site, floor, anchor, false, 11);
+  return ledge(site, floor, anchor, { ordinal: 11, size });
 }
 export function hullPatrol(halfWidth, sign) {
   return (body, t, eye, gesture, i) => {

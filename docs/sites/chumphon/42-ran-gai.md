@@ -1,6 +1,6 @@
 # Ran Gai
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 42](../../../src/sites/chumphon.js#L70)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 42](../../../src/sites/chumphon.js#L71)
 
 ## Observed on film
 
@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **3–10 m**
 
 [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · Also within the [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai) 5–15 m range. The small difference from Ran Ped is a game setting.
 
-[Fish and habitat evidence](../../new-fish.md#42--ran-gai) · [Reef and passage notes](../../chumphon.md#42--ran-gai) · [Coast and surface landmarks](../../coast.md#41-42--ran-ped-and-ran-gai)
+[Fish and habitat evidence](../../new-fish.md#42--ran-gai) · [Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Reef and passage notes](../../chumphon.md#42--ran-gai) · [Coast and surface landmarks](../../coast.md#41-42--ran-ped-and-ran-gai)
 
 Additional references from the site notes
 
@@ -29,7 +29,7 @@ Additional references from the site notes
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/chumphon.js#L151) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Entry data](../../../src/sites/chumphon.js#L152) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
 
 ## Chart route
 
@@ -43,13 +43,13 @@ Look through the heart from the south, then follow the northern opening around t
 
 The illuminated passage is described off Ran Gai. Its compass alignment and stop sequence are illustrative. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/chumphon.js#L135) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Route data](../../../src/sites/chumphon.js#L136) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
 
 ## In the simulation
 
 [Game preview](../../../assets/previews/42-ran-gai.jpg) · Use **6** for **Heart of the Sea**. A split pinnacle stands offshore from the island. Look for the heart-shaped opening between the two shoulders, then return over the anemone beds.
 
-At full density the [inventory](../../wildlife.md#chumphon) counts **24,268 swimmers**, **86 macro animals** and **11,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **24,313 swimmers**, **86 macro animals** and **11,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

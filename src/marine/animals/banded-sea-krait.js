@@ -1,4 +1,5 @@
 import { swimLane } from "../fish/paths.js";
+
 const { sin, cos, max } = Math;
 // Laterally flattened paddle, cylindrical trunk and small blunt head.
 function seaKrait(loft) {

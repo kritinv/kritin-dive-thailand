@@ -1,62 +1,62 @@
 # Wildlife by dive site
 
-Across 45 playable scenes, the game uses **114 animal labels**. These include 90 labels for fixed populations, 23 macro labels and a separate pool for pink anemonefish at 35 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
+Across 45 playable scenes, the game uses **130 animal labels**. These include 106 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 35 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
 
-The scenes contain **762,167 swimmers**, **3,663 macro animals** and **353,693 reef placements**. These sums count each scene independently, including both Losin sectors. They describe a simulated busy day at 100% fish density. A diver sees only a portion of each scene at once.
+The scenes contain **764,334 swimmers**, **3,663 macro animals** and **353,693 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
 
 Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib. The reef column counts seabed colonies separately. Additional modeled fittings and hand-placed growth on wrecks are excluded.
 
 ## Compare sites
 
-IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyfish with fixed population sizes. The leading swimmer and reef form have the most instances in their respective groups. The photo column gives one subject selected at the entry position in a standardized camera test.
+IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyfish in Showcase. The leading swimmer and reef form have the most instances in their respective groups. The photo column gives one subject selected at the entry position in a standardized camera test.
 
 | ID | Site | Highlight · 6 | Swimmers | Macro | Reef | Leading swimmer | Leading reef form | Photo subject |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | [Richelieu Rock](../assets/previews/00-richelieu-rock.jpg) | Soft coral garden | 24,162 | 71 | 9,499 | Glassfish | Soft coral | Whale shark |
-| 1 | [Koh Bon West Ridge](../assets/previews/01-koh-bon-west-ridge.jpg) | West ridge shoal | 17,107 | 34 | 6,335 | Glassfish | Plate or table coral | Oceanic manta ray |
-| 2 | [Koh Tachai Pinnacle](../assets/previews/02-koh-tachai-pinnacle.jpg) | Pale staghorn | 17,116 | 60 | 4,755 | Glassfish | Branching coral | Oceanic manta ray |
-| 3 | [Elephant Head Rock](../assets/previews/03-elephant-head-rock.jpg) | Granite cleft | 10,167 | 36 | 1,595 | Glassfish | Plate or table coral | Yellowback fusilier |
-| 4 | [Hin Daeng](../assets/previews/04-hin-daeng.jpg) | Crimson overhang | 14,308 | 62 | 8,418 | Glassfish | Soft coral | Oceanic manta ray |
-| 5 | [Hin Muang](../assets/previews/05-hin-muang.jpg) | Violet shelves | 13,538 | 33 | 5,242 | Glassfish | Soft coral | Oceanic manta ray |
-| 6 | [Chumphon Pinnacle](../assets/previews/06-chumphon-pinnacle.jpg) | Scad wall | 60,202 | 74 | 7,005 | Yellowstripe scad | Anemone | Yellowspotted trevally |
-| 7 | [Sail Rock](../assets/previews/07-sail-rock.jpg) | Barracuda pass | 18,860 | 62 | 3,178 | Glassfish | Anemone | Whale shark |
-| 8 | [Shark Point](../assets/previews/08-shark-point.jpg) | Sponge slope | 17,787 | 37 | 3,311 | Glassfish | Soft coral | Hawksbill turtle |
-| 9 | [King Cruiser Wreck](../assets/previews/09-king-cruiser-wreck.jpg) | Broken rails | 18,996 | 22 | 114 | Glassfish | Soft coral | Bluestripe snapper |
-| 10 | [HTMS Chang](../assets/previews/10-htms-chang.jpg) | Tower shoal | 34,471 | 18 | 34 | Glassfish | Sea urchin | Pinnate batfish |
-| 11 | [HTMS Sattakut](../assets/previews/11-htms-sattakut.jpg) | Bow battery | 25,000 | 44 | 1,132 | Glassfish | Branching coral | Bluestripe snapper |
-| 12 | [Southwest Pinnacle](../assets/previews/12-southwest-pinnacle.jpg) | Summit anemones | 18,727 | 81 | 6,880 | Glassfish | Anemone | Whale shark |
-| 13 | [White Rock](../assets/previews/13-white-rock.jpg) | Brain coral slope | 14,205 | 88 | 9,048 | Glassfish | Branching coral | Bluestripe snapper |
-| 14 | [Green Rock](../assets/previews/14-green-rock.jpg) | Granite crown | 14,182 | 70 | 3,974 | Glassfish | Sea urchin | Yellowtail barracuda |
-| 15 | [Japanese Gardens](../assets/previews/15-japanese-gardens.jpg) | Overlapping plates | 12,736 | 86 | 10,202 | Glassfish | Plate or table coral | Longfin batfish |
-| 16 | [Shark Island](../assets/previews/16-shark-island.jpg) | Sand pocket | 13,228 | 76 | 7,735 | Glassfish | Soft coral | Blacktip reef shark |
-| 17 | [Aow Leuk](../assets/previews/17-aow-leuk.jpg) | Rubble edge | 9,521 | 139 | 8,568 | Glassfish | Branching coral | Glassfish |
-| 18 | [Hin Wong Pinnacle](../assets/previews/18-hin-wong-pinnacle.jpg) | Fan and whips | 13,422 | 100 | 7,758 | Glassfish | Soft coral | Scissortail fusilier |
-| 19 | [Laem Thian](../assets/previews/19-laem-thian.jpg) | Bannerfish gully | 12,205 | 140 | 4,155 | Glassfish | Plate or table coral | Banded sea krait |
-| 20 | [Koh Bida Nok](../assets/previews/20-koh-bida-nok.jpg) | Butterflyfish ledge | 13,655 | 77 | 8,294 | Glassfish | Plate or table coral | Leopard shark |
-| 21 | [Koh Bida Nai](../assets/previews/21-koh-bida-nai.jpg) | Southwest arch | 13,820 | 61 | 9,181 | Glassfish | Plate or table coral | Hawksbill turtle |
-| 22 | [Anemone Reef](../assets/previews/22-anemone-reef.jpg) | Sea fan outcrop | 14,997 | 41 | 7,319 | Glassfish | Anemone | Orbicular batfish |
-| 23 | [Koh Dok Mai](../assets/previews/23-koh-dok-mai.jpg) | Whip coral wall | 9,906 | 93 | 9,460 | Glassfish | Plate or table coral | Blacktail angelfish |
-| 24 | [Christmas Point](../assets/previews/24-christmas-point.jpg) | Anemone terrace | 12,892 | 125 | 4,334 | Glassfish | Soft coral | Orbicular batfish |
-| 25 | [East of Eden](../assets/previews/25-east-of-eden.jpg) | Pale tip garden | 14,984 | 121 | 19,734 | Glassfish | Branching coral | Threadfin butterflyfish |
-| 26 | [Boulder City](../assets/previews/26-boulder-city.jpg) | Glassfish crevice | 16,396 | 120 | 1,553 | Glassfish | Sea urchin | Bigeye trevally |
-| 27 | [Racha Noi South Tip](../assets/previews/27-racha-noi-south-tip.jpg) | Silver pass | 15,186 | 100 | 4,571 | Glassfish | Soft coral | Hawksbill turtle |
-| 28 | [Koh Haa Lagoon](../assets/previews/28-koh-haa-lagoon.jpg) | Lagoon fan | 13,129 | 153 | 11,134 | Glassfish | Soft coral | Hawksbill turtle |
-| 29 | [Lak Siam](../assets/previews/29-lak-siam.jpg) | Shallow garden | 13,675 | 215 | 22,838 | Glassfish | Branching coral | Yellowback fusilier |
-| 30 | [Shark Fin Rock](../assets/previews/30-shark-fin-rock.jpg) | Olive shelves | 13,395 | 134 | 14,332 | Glassfish | Anemone | Longfin bannerfish |
-| 31 | [Koh Chan South Point](../assets/previews/31-koh-chan-south-point.jpg) | Sponge slope | 12,387 | 128 | 7,771 | Glassfish | Soft coral | Blacktip reef shark |
-| 32 | [Hin Phloeng](../assets/previews/32-hin-phloeng.jpg) | Fire Rock crest | 16,485 | 95 | 9,870 | Glassfish | Anemone | Whale shark |
-| 33 | [Koh Talu](../assets/previews/33-koh-talu.jpg) | Shallow shoal | 13,650 | 74 | 10,702 | Glassfish | Branching coral | Orbicular batfish |
-| 34 | [Hin Luk Bat](../assets/previews/34-hin-luk-bat.jpg) | Blue ledge | 15,420 | 53 | 9,772 | Glassfish | Plate or table coral | Hawksbill turtle |
-| 35 | [Hin Raab South](../assets/previews/35-hin-raab-south.jpg) | Ruffled slope | 14,417 | 107 | 14,304 | Glassfish | Soft coral | Bluestripe snapper |
-| 36 | [Koh Ngam Yai](../assets/previews/36-koh-ngam-yai.jpg) | Yellowtail channel | 14,912 | 66 | 7,891 | Glassfish | Branching coral | Hawksbill turtle |
-| 37 | [Hin Pae](../assets/previews/37-hin-pae.jpg) | Trevally ridge | 17,648 | 86 | 9,986 | Glassfish | Soft coral | Whale shark |
-| 38 | [Losin Northwest](../assets/previews/38-losin-northwest.jpg) | Acropora shelf | 19,234 | 59 | 17,548 | Glassfish | Branching coral | Green sea turtle |
-| 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 17,879 | 84 | 17,715 | Glassfish | Branching coral | Blue-ringed angelfish |
-| 40 | [Hardeep · SS Suddhadib](../assets/previews/40-hardeep-ss-suddhadib.jpg) | Foremast | 11,343 | 34 | 94 | Glassfish | Tube sponge | — |
-| 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Sea fan gallery | 23,076 | 77 | 7,871 | Glassfish | Anemone | Bluebarred parrotfish |
-| 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 24,268 | 86 | 11,689 | Glassfish | Anemone | Bluebarred parrotfish |
-| 43 | [Koh Rong Nang](../assets/previews/43-koh-rong-nang.jpg) | Nudirock garden | 14,986 | 99 | 6,636 | Glassfish | Sea urchin | Green sea turtle |
-| 44 | [Twin Ships · T94 & T95](../assets/previews/44-twin-ships-t94-t95.jpg) | T94 windows | 14,487 | 42 | 156 | Glassfish | Plate or table coral | Brown-marbled grouper |
+| 0 | [Richelieu Rock](../assets/previews/00-richelieu-rock.jpg) | Soft coral garden | 24,183 | 71 | 9,499 | Glassfish | Soft coral | Whale shark |
+| 1 | [Koh Bon West Ridge](../assets/previews/01-koh-bon-west-ridge.jpg) | West ridge shoal | 17,166 | 34 | 6,335 | Glassfish | Plate or table coral | Oceanic manta ray |
+| 2 | [Koh Tachai Pinnacle](../assets/previews/02-koh-tachai-pinnacle.jpg) | Pale staghorn | 17,175 | 60 | 4,755 | Glassfish | Branching coral | Oceanic manta ray |
+| 3 | [Elephant Head Rock](../assets/previews/03-elephant-head-rock.jpg) | Granite cleft | 10,206 | 36 | 1,595 | Glassfish | Plate or table coral | Yellowback fusilier |
+| 4 | [Hin Daeng](../assets/previews/04-hin-daeng.jpg) | Crimson overhang | 14,334 | 62 | 8,418 | Glassfish | Soft coral | Oceanic manta ray |
+| 5 | [Hin Muang](../assets/previews/05-hin-muang.jpg) | Violet shelves | 13,564 | 33 | 5,242 | Glassfish | Soft coral | Oceanic manta ray |
+| 6 | [Chumphon Pinnacle](../assets/previews/06-chumphon-pinnacle.jpg) | Scad wall | 60,254 | 74 | 7,005 | Yellowstripe scad | Anemone | Yellowspotted trevally |
+| 7 | [Sail Rock](../assets/previews/07-sail-rock.jpg) | Barracuda pass | 18,916 | 62 | 3,178 | Glassfish | Anemone | Whale shark |
+| 8 | [Shark Point](../assets/previews/08-shark-point.jpg) | Sponge slope | 17,833 | 37 | 3,311 | Glassfish | Soft coral | Hawksbill turtle |
+| 9 | [King Cruiser Wreck](../assets/previews/09-king-cruiser-wreck.jpg) | Broken rails | 19,014 | 22 | 114 | Glassfish | Soft coral | Bluestripe snapper |
+| 10 | [HTMS Chang](../assets/previews/10-htms-chang.jpg) | Tower shoal | 34,498 | 18 | 34 | Glassfish | Sea urchin | Pinnate batfish |
+| 11 | [HTMS Sattakut](../assets/previews/11-htms-sattakut.jpg) | Bow battery | 25,058 | 44 | 1,132 | Glassfish | Branching coral | Bluestripe snapper |
+| 12 | [Southwest Pinnacle](../assets/previews/12-southwest-pinnacle.jpg) | Summit anemones | 18,792 | 81 | 6,880 | Glassfish | Anemone | Whale shark |
+| 13 | [White Rock](../assets/previews/13-white-rock.jpg) | Brain coral slope | 14,279 | 88 | 9,048 | Glassfish | Branching coral | Bluestripe snapper |
+| 14 | [Green Rock](../assets/previews/14-green-rock.jpg) | Granite crown | 14,251 | 70 | 3,974 | Glassfish | Sea urchin | Yellowtail barracuda |
+| 15 | [Japanese Gardens](../assets/previews/15-japanese-gardens.jpg) | Overlapping plates | 12,789 | 86 | 10,202 | Glassfish | Plate or table coral | Longfin batfish |
+| 16 | [Shark Island](../assets/previews/16-shark-island.jpg) | Sand pocket | 13,302 | 76 | 7,735 | Glassfish | Soft coral | Blacktip reef shark |
+| 17 | [Aow Leuk](../assets/previews/17-aow-leuk.jpg) | Rubble edge | 9,577 | 139 | 8,568 | Glassfish | Branching coral | Glassfish |
+| 18 | [Hin Wong Pinnacle](../assets/previews/18-hin-wong-pinnacle.jpg) | Fan and whips | 13,496 | 100 | 7,758 | Glassfish | Soft coral | Scissortail fusilier |
+| 19 | [Laem Thian](../assets/previews/19-laem-thian.jpg) | Bannerfish gully | 12,278 | 140 | 4,155 | Glassfish | Plate or table coral | Banded sea krait |
+| 20 | [Koh Bida Nok](../assets/previews/20-koh-bida-nok.jpg) | Butterflyfish ledge | 13,714 | 77 | 8,294 | Glassfish | Plate or table coral | Leopard shark |
+| 21 | [Koh Bida Nai](../assets/previews/21-koh-bida-nai.jpg) | Southwest arch | 13,879 | 61 | 9,181 | Glassfish | Plate or table coral | Hawksbill turtle |
+| 22 | [Anemone Reef](../assets/previews/22-anemone-reef.jpg) | Sea fan outcrop | 15,052 | 41 | 7,319 | Glassfish | Anemone | Orbicular batfish |
+| 23 | [Koh Dok Mai](../assets/previews/23-koh-dok-mai.jpg) | Whip coral wall | 9,942 | 93 | 9,460 | Glassfish | Plate or table coral | Blacktail angelfish |
+| 24 | [Christmas Point](../assets/previews/24-christmas-point.jpg) | Anemone terrace | 12,933 | 125 | 4,334 | Glassfish | Soft coral | Orbicular batfish |
+| 25 | [East of Eden](../assets/previews/25-east-of-eden.jpg) | Pale tip garden | 15,025 | 121 | 19,734 | Glassfish | Branching coral | Threadfin butterflyfish |
+| 26 | [Boulder City](../assets/previews/26-boulder-city.jpg) | Glassfish crevice | 16,444 | 120 | 1,553 | Glassfish | Sea urchin | Bigeye trevally |
+| 27 | [Racha Noi South Tip](../assets/previews/27-racha-noi-south-tip.jpg) | Silver pass | 15,243 | 100 | 4,571 | Glassfish | Soft coral | Hawksbill turtle |
+| 28 | [Koh Haa Lagoon](../assets/previews/28-koh-haa-lagoon.jpg) | Lagoon fan | 13,169 | 153 | 11,134 | Glassfish | Soft coral | Hawksbill turtle |
+| 29 | [Lak Siam](../assets/previews/29-lak-siam.jpg) | Shallow garden | 13,713 | 215 | 22,838 | Glassfish | Branching coral | Yellowback fusilier |
+| 30 | [Shark Fin Rock](../assets/previews/30-shark-fin-rock.jpg) | Olive shelves | 13,455 | 134 | 14,332 | Glassfish | Anemone | Longfin bannerfish |
+| 31 | [Koh Chan South Point](../assets/previews/31-koh-chan-south-point.jpg) | Sponge slope | 12,447 | 128 | 7,771 | Glassfish | Soft coral | Blacktip reef shark |
+| 32 | [Hin Phloeng](../assets/previews/32-hin-phloeng.jpg) | Fire Rock crest | 16,507 | 95 | 9,870 | Glassfish | Anemone | Whale shark |
+| 33 | [Koh Talu](../assets/previews/33-koh-talu.jpg) | Shallow shoal | 13,672 | 74 | 10,702 | Glassfish | Branching coral | Orbicular batfish |
+| 34 | [Hin Luk Bat](../assets/previews/34-hin-luk-bat.jpg) | Blue ledge | 15,467 | 53 | 9,772 | Glassfish | Plate or table coral | Hawksbill turtle |
+| 35 | [Hin Raab South](../assets/previews/35-hin-raab-south.jpg) | Ruffled slope | 14,464 | 107 | 14,304 | Glassfish | Soft coral | Bluestripe snapper |
+| 36 | [Koh Ngam Yai](../assets/previews/36-koh-ngam-yai.jpg) | Yellowtail channel | 14,957 | 66 | 7,891 | Glassfish | Branching coral | Hawksbill turtle |
+| 37 | [Hin Pae](../assets/previews/37-hin-pae.jpg) | Trevally ridge | 17,693 | 86 | 9,986 | Glassfish | Soft coral | Whale shark |
+| 38 | [Losin Northwest](../assets/previews/38-losin-northwest.jpg) | Acropora shelf | 19,277 | 59 | 17,548 | Glassfish | Branching coral | Green sea turtle |
+| 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 17,922 | 84 | 17,715 | Glassfish | Branching coral | Blue-ringed angelfish |
+| 40 | [Hardeep · SS Suddhadib](../assets/previews/40-hardeep-ss-suddhadib.jpg) | Foremast | 11,385 | 34 | 94 | Glassfish | Tube sponge | — |
+| 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Sea fan gallery | 23,121 | 77 | 7,871 | Glassfish | Anemone | Bluebarred parrotfish |
+| 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 24,313 | 86 | 11,689 | Glassfish | Anemone | Bluebarred parrotfish |
+| 43 | [Koh Rong Nang](../assets/previews/43-koh-rong-nang.jpg) | Nudirock garden | 15,046 | 99 | 6,636 | Glassfish | Sea urchin | Green sea turtle |
+| 44 | [Twin Ships · T94 & T95](../assets/previews/44-twin-ships-t94-t95.jpg) | T94 windows | 14,529 | 42 | 156 | Glassfish | Plate or table coral | Yellowtail fusilier |
 
 ## How to read the counts
 
@@ -70,7 +70,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 30 · Shark Fin Rock | 31 · Koh Chan South Point | 40 · Hardeep · SS Suddhadib | 43 · Koh Rong Nang | 44 · Twin Ships · T94 & T95 |
 | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **13,395** | **12,387** | **11,343** | **14,986** | **14,487** |
+| **Swimmers** | **13,455** | **12,447** | **11,385** | **15,046** | **14,529** |
+| Bengal sergeant | 13 | 13 | 13 | 13 | 13 |
 | Bigeye snapper | 29 | — | — | 612 | — |
 | Bigeye trevally | 406 | 684 | 906 | 290 | 1,258 |
 | Blackspot tuskfish | 4 | 4 | 4 | — | — |
@@ -96,8 +97,13 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Longfin bannerfish | 25 | 28 | 27 | 25 | 30 |
 | Longfin batfish | — | — | 37 | — | 68 |
 | Moon wrasse | 15 | 11 | 11 | 13 | 17 |
+| Neon damsel | 11 | 11 | 11 | 11 | 11 |
+| Ocellate butterflyfish | 2 | 2 | — | 2 | — |
+| Pastel-green wrasse | 2 | 2 | — | 2 | — |
 | Pinnate batfish | 64 | — | — | — | — |
 | Red lionfish | — | 1 | 1 | — | 1 |
+| Regal demoiselle | 18 | 18 | 18 | 18 | 18 |
+| Reticulate dascyllus | 14 | 14 | — | 14 | — |
 | Schooling bannerfish | — | — | — | 350 | — |
 | Scissortail fusilier | 464 | 898 | 464 | 232 | 464 |
 | Scissortail sergeant | — | 77 | 102 | — | 93 |
@@ -140,7 +146,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 32 · Hin Phloeng | 33 · Koh Talu |
 | --- | --- | --- |
-| **Swimmers** | **16,485** | **13,650** |
+| **Swimmers** | **16,507** | **13,672** |
+| Bengal sergeant | 13 | 13 |
 | Bigeye trevally | 1,120 | 174 |
 | Blue-green chromis | 2,153 | 1,761 |
 | Blue-ringed angelfish | 12 | 8 |
@@ -154,6 +161,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Hawksbill turtle | — | 1 |
 | Indo-Pacific sergeant | — | 72 |
 | Java rabbitfish | 119 | 55 |
+| Lemon damsel | 9 | 9 |
 | Lined butterflyfish | 10 | 8 |
 | Longfin bannerfish | 39 | 27 |
 | Moon wrasse | 16 | 18 |
@@ -201,7 +209,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 10 · HTMS Chang | 34 · Hin Luk Bat | 35 · Hin Raab South |
 | --- | --- | --- | --- |
-| **Swimmers** | **34,471** | **15,420** | **14,417** |
+| **Swimmers** | **34,498** | **15,467** | **14,464** |
+| Bengal sergeant | 13 | 13 | 13 |
 | Bigeye snapper | 5,981 | — | 33 |
 | Bigeye trevally | 1,749 | 290 | 348 |
 | Blue-green chromis | 1,326 | 2,358 | 1,224 |
@@ -220,13 +229,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Hawksbill turtle | 1 | 1 | — |
 | Java rabbitfish | 117 | 87 | 77 |
 | Juvenile pinnate batfish | — | — | 1 |
+| Lemon damsel | — | 9 | 9 |
 | Lined butterflyfish | 10 | 10 | 8 |
 | Longfin bannerfish | 28 | 32 | 27 |
 | Longfin batfish | 8 | — | — |
 | Moon wrasse | 17 | 15 | 13 |
+| Neon damsel | — | 11 | 11 |
 | Pinnate batfish | 170 | 76 | — |
 | Red lionfish | 1 | 1 | — |
 | Remora | — | 3 | — |
+| Reticulate dascyllus | 14 | 14 | 14 |
 | Scissortail fusilier | 2,214 | 1,344 | 464 |
 | Scissortail sergeant | — | — | 81 |
 | Threadfin butterflyfish | 99 | 99 | 702 |
@@ -269,7 +281,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 6 · Chumphon Pinnacle | 36 · Koh Ngam Yai | 37 · Hin Pae | 41 · Ran Ped | 42 · Ran Gai |
 | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **60,202** | **14,912** | **17,648** | **23,076** | **24,268** |
+| **Swimmers** | **60,254** | **14,957** | **17,693** | **23,121** | **24,313** |
+| Bengal sergeant | — | 13 | 13 | 13 | 13 |
 | Bigeye snapper | — | — | — | 1,626 | — |
 | Bigeye trevally | 2,908 | 1,024 | 1,488 | 232 | 1,222 |
 | Blue-green chromis | 1,357 | 1,377 | 1,581 | 1,938 | 1,632 |
@@ -292,13 +305,17 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Honeycomb grouper | 4 | — | — | — | — |
 | Indo-Pacific sergeant | — | — | — | 86 | — |
 | Java rabbitfish | 66 | 89 | 126 | 73 | 77 |
+| Lemon damsel | 9 | — | — | — | — |
 | Lined butterflyfish | 8 | 10 | 12 | 8 | 12 |
 | Longfin bannerfish | 43 | 34 | 43 | 32 | 30 |
 | Longfin batfish | 48 | — | — | — | — |
 | Moon wrasse | 15 | 16 | 19 | 15 | 20 |
+| Neon damsel | 11 | — | — | — | — |
 | Orbicular batfish | 7 | — | — | — | — |
 | Red lionfish | 1 | 1 | — | — | — |
+| Regal demoiselle | 18 | 18 | 18 | 18 | 18 |
 | Remora | 3 | — | 3 | 3 | — |
+| Reticulate dascyllus | 14 | 14 | 14 | 14 | 14 |
 | Scissortail fusilier | 3,212 | 1,018 | 406 | 348 | 290 |
 | Threadfin butterflyfish | 107 | 828 | 81 | 99 | 72 |
 | Threespot dascyllus | 33 | — | — | 41 | 46 |
@@ -347,8 +364,9 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 7 · Sail Rock | 11 · HTMS Sattakut | 12 · Southwest Pinnacle | 13 · White Rock | 14 · Green Rock | 15 · Japanese Gardens |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **18,860** | **25,000** | **18,727** | **14,205** | **14,182** | **12,736** |
+| **Swimmers** | **18,916** | **25,058** | **18,792** | **14,279** | **14,251** | **12,789** |
 | Banded sea krait | — | — | — | — | 1 | 1 |
+| Bengal sergeant | 13 | 13 | 13 | 13 | 13 | 13 |
 | Bigeye snapper | — | 2,460 | — | — | — | — |
 | Bigeye trevally | 1,592 | 1,224 | 1,392 | 406 | 348 | 232 |
 | Blue-green chromis | 1,683 | 1,135 | 1,903 | 1,326 | 1,224 | 1,529 |
@@ -365,20 +383,29 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Double-barred rabbitfish | — | — | — | 8 | — | 8 |
 | Eight-banded butterflyfish | — | — | — | — | — | 8 |
 | Glassfish | 9,666 | 6,408 | 9,996 | 8,050 | 7,494 | 7,216 |
+| Green sea turtle | — | — | — | 1 | — | — |
 | Harlequin sweetlips | 4 | 4 | 4 | 4 | 3 | 4 |
 | Hawksbill turtle | — | 1 | — | 1 | — | — |
 | Honeycomb grouper | — | — | 4 | 4 | 4 | — |
 | Indo-Pacific sergeant | — | — | — | — | — | 42 |
 | Java rabbitfish | 82 | 85 | 66 | 69 | 60 | 63 |
+| Juvenile black damselfish | — | — | — | 2 | 2 | 2 |
 | Juvenile pinnate batfish | — | — | — | — | — | 1 |
+| Juvenile scarface damsel | — | — | — | 2 | — | 2 |
+| Lemon damsel | — | — | 9 | 9 | 9 | 9 |
 | Lined butterflyfish | 8 | 8 | 6 | 8 | 6 | 8 |
 | Longfin bannerfish | 27 | 32 | 27 | 26 | 21 | 25 |
 | Longfin batfish | 168 | 17 | 18 | 73 | — | 4 |
 | Moon wrasse | 15 | 13 | 13 | 13 | 12 | 9 |
+| Neon damsel | 11 | 11 | 11 | 11 | 11 | 11 |
+| Ocellate butterflyfish | — | 2 | — | 2 | — | — |
 | Orbicular batfish | 9 | 5 | — | — | — | — |
+| Pastel-green wrasse | — | — | — | 2 | 2 | 2 |
 | Rainbow runner | — | — | 21 | — | — | — |
 | Red lionfish | 1 | 1 | 1 | — | 1 | — |
+| Regal demoiselle | 18 | 18 | 18 | 18 | 18 | — |
 | Remora | 3 | — | 3 | — | — | — |
+| Reticulate dascyllus | 14 | 14 | 14 | 14 | 14 | 14 |
 | Scissortail fusilier | 926 | 464 | 1,280 | 464 | 1,072 | 232 |
 | Scissortail sergeant | 68 | 77 | — | — | — | — |
 | Tailspot wrasse | — | — | — | 12 | — | 9 |
@@ -427,8 +454,9 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 16 · Shark Island | 17 · Aow Leuk | 18 · Hin Wong Pinnacle | 19 · Laem Thian |
 | --- | --- | --- | --- | --- |
-| **Swimmers** | **13,228** | **9,521** | **13,422** | **12,205** |
+| **Swimmers** | **13,302** | **9,577** | **13,496** | **12,278** |
 | Banded sea krait | — | — | 1 | 1 |
+| Bengal sergeant | 13 | 13 | 13 | 13 |
 | Bigeye trevally | 728 | — | 522 | 406 |
 | Blacktip reef shark | 1 | 3 | — | — |
 | Blue-green chromis | 1,224 | 1,251 | 1,173 | 1,122 |
@@ -444,18 +472,27 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Double-barred rabbitfish | — | 6 | — | — |
 | Eight-banded butterflyfish | — | 6 | — | 8 |
 | Glassfish | 7,494 | 5,278 | 7,216 | 6,938 |
+| Green sea turtle | 1 | 1 | 1 | — |
 | Harlequin sweetlips | 4 | 4 | 3 | 4 |
 | Hawksbill turtle | 1 | 1 | 1 | — |
 | Honeycomb grouper | 4 | 4 | 4 | 4 |
 | Indo-Pacific sergeant | — | 53 | — | — |
 | Java rabbitfish | 66 | 56 | 76 | 79 |
+| Juvenile black damselfish | 2 | 2 | 2 | 2 |
 | Juvenile pinnate batfish | — | 1 | — | — |
+| Juvenile scarface damsel | 2 | 2 | 2 | 2 |
+| Lemon damsel | 9 | 9 | 9 | 9 |
 | Lined butterflyfish | 6 | 4 | 8 | 8 |
 | Longfin bannerfish | 26 | 21 | 16 | 22 |
 | Longfin batfish | 67 | — | 45 | — |
 | Moon wrasse | 13 | 14 | 11 | 12 |
+| Neon damsel | 11 | 11 | 11 | 11 |
+| Ocellate butterflyfish | 2 | 2 | 2 | 2 |
+| Pastel-green wrasse | 2 | 2 | 2 | 2 |
 | Pinnate batfish | — | — | — | 81 |
 | Red lionfish | 1 | — | 1 | — |
+| Regal demoiselle | 18 | — | 18 | 18 |
+| Reticulate dascyllus | 14 | 14 | 14 | 14 |
 | Scissortail fusilier | 406 | 258 | 1,154 | 232 |
 | Scissortail sergeant | — | — | — | 85 |
 | Sea nettle | — | — | — | 1 |
@@ -506,7 +543,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 38 · Losin Northwest | 39 · Losin South |
 | --- | --- | --- |
-| **Swimmers** | **19,234** | **17,879** |
+| **Swimmers** | **19,277** | **17,922** |
 | Bigeye trevally | 1,333 | 1,529 |
 | Blacktip reef shark | 2 | 2 |
 | Blue-green chromis | 2,094 | 2,043 |
@@ -521,6 +558,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Green sea turtle | 1 | 1 |
 | Harlequin sweetlips | 7 | 8 |
 | Java rabbitfish | 129 | 160 |
+| Juvenile scarface damsel | 2 | 2 |
+| Lemon damsel | 9 | 9 |
 | Lined butterflyfish | 14 | 16 |
 | Longfin bannerfish | 46 | 52 |
 | Longfin batfish | 7 | — |
@@ -529,7 +568,9 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Orbicular batfish | — | 63 |
 | Rainbow runner | 29 | 30 |
 | Red lionfish | 1 | — |
+| Regal demoiselle | 18 | 18 |
 | Remora | 3 | 3 |
+| Reticulate dascyllus | 14 | 14 |
 | Scissortail fusilier | 1,358 | 464 |
 | Sea nettle | — | 1 |
 | Threadfin butterflyfish | 99 | 99 |
@@ -570,18 +611,22 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 0 · Richelieu Rock | 1 · Koh Bon West Ridge | 2 · Koh Tachai Pinnacle | 3 · Elephant Head Rock | 24 · Christmas Point | 25 · East of Eden |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **24,162** | **17,107** | **17,116** | **10,167** | **12,892** | **14,984** |
+| **Swimmers** | **24,183** | **17,166** | **17,175** | **10,206** | **12,933** | **15,025** |
+| Allen’s damsel | — | 10 | 10 | 10 | 10 | 10 |
 | Andaman butterflyfish | 4 | 4 | 4 | 2 | 4 | 6 |
 | Bigeye trevally | 1,494 | 1,648 | 1,591 | 481 | 960 | 348 |
 | Black pyramid butterflyfish | 91 | — | 102 | — | — | — |
 | Blacktail angelfish | 6 | 6 | 4 | — | 6 | 6 |
+| Blackwedged butterflyfish | — | 2 | 2 | 2 | 2 | 2 |
 | Blue triggerfish | 1 | — | 1 | — | 1 | 1 |
 | Blue-green chromis | 1,734 | 1,581 | 1,574 | 1,016 | 1,249 | 1,785 |
 | Blue-ringed angelfish | 4 | 6 | — | — | — | — |
 | Bluestreak cleaner wrasse | 4 | 4 | 4 | 4 | 6 | 4 |
 | Bluestripe snapper | 1,947 | 395 | 524 | 813 | 431 | 1,199 |
+| Brown tang | — | 3 | 3 | 3 | 3 | 3 |
 | Checkerboard wrasse | 4 | — | — | 6 | 4 | 4 |
 | Chevron barracuda | 175 | 144 | 1,437 | — | 720 | 144 |
+| Cloudy dascyllus | — | 10 | 10 | 10 | 10 | 10 |
 | Clown triggerfish | — | — | 1 | — | 1 | — |
 | Convict surgeonfish | — | — | — | — | — | 26 |
 | Copperband butterflyfish | 4 | 4 | 4 | 8 | 2 | 4 |
@@ -595,11 +640,14 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Hawksbill turtle | — | — | — | — | 1 | 1 |
 | Humphead wrasse | — | — | 1 | — | — | 1 |
 | Indian triggerfish | — | 19 | 14 | 14 | 18 | 18 |
+| Juvenile scarface damsel | — | 2 | 2 | — | 2 | 2 |
+| Lemon damsel | — | 9 | 9 | 9 | 9 | 9 |
 | Leopard shark | — | — | — | 1 | — | — |
 | Lined butterflyfish | 4 | 4 | 4 | 6 | 4 | 4 |
 | Lined surgeonfish | — | — | 6 | — | 9 | 10 |
 | Longfin bannerfish | 14 | 15 | 13 | 16 | 16 | 8 |
 | Longfin batfish | — | — | 13 | — | — | — |
+| Melon butterflyfish | — | 2 | 2 | 2 | 2 | 2 |
 | Moon wrasse | 6 | 7 | 7 | 6 | 7 | 6 |
 | Moorish idol | — | 4 | 4 | — | 4 | 4 |
 | Oceanic manta ray | — | 1 | 1 | — | — | — |
@@ -608,9 +656,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Oriental sweetlips | 7 | 6 | 7 | 12 | 8 | 6 |
 | Peacock grouper | 3 | 3 | — | 3 | 3 | 3 |
 | Powderblue surgeonfish | 16 | 18 | 18 | 31 | 29 | 19 |
+| Raccoon butterflyfish | 2 | 2 | 2 | 2 | 2 | 2 |
 | Rainbow runner | — | 14 | — | — | — | — |
 | Redlip parrotfish | 6 | 4 | 5 | 6 | 3 | 9 |
 | Redtooth triggerfish | 39 | 37 | 25 | — | 35 | — |
+| Regal angelfish | 1 | 1 | 1 | 1 | 1 | 1 |
+| Regal demoiselle | 18 | 18 | 18 | — | — | — |
 | Remora | 3 | — | — | — | — | — |
 | Schooling bannerfish | — | — | — | — | — | 18 |
 | Scissortail fusilier | 1,922 | 1,048 | 1,046 | 669 | 1,014 | 232 |
@@ -656,16 +707,20 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 26 · Boulder City |
 | --- | --- |
-| **Swimmers** | **16,396** |
+| **Swimmers** | **16,444** |
+| Allen’s damsel | 10 |
 | Andaman butterflyfish | 6 |
 | Bigeye trevally | 1,212 |
 | Black pyramid butterflyfish | 100 |
 | Blacktail angelfish | 6 |
+| Blackwedged butterflyfish | 2 |
 | Blue-green chromis | 1,173 |
 | Blue-ringed angelfish | 6 |
 | Bluestreak cleaner wrasse | 6 |
 | Bluestripe snapper | 431 |
+| Brown tang | 3 |
 | Chevron barracuda | 1,110 |
+| Cloudy dascyllus | 10 |
 | Clown triggerfish | 1 |
 | Copperband butterflyfish | 6 |
 | Coral hind | 3 |
@@ -675,6 +730,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Leopard shark | 1 |
 | Lined butterflyfish | 6 |
 | Longfin bannerfish | 20 |
+| Melon butterflyfish | 2 |
 | Moon wrasse | 11 |
 | Moorish idol | 6 |
 | Orange-lined triggerfish | 3 |
@@ -682,8 +738,11 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Oriental sweetlips | 9 |
 | Peacock grouper | 3 |
 | Powderblue surgeonfish | 27 |
+| Raccoon butterflyfish | 2 |
 | Redlip parrotfish | 9 |
 | Redtooth triggerfish | 41 |
+| Regal angelfish | 1 |
+| Regal demoiselle | 18 |
 | Schooling bannerfish | 18 |
 | Scissortail fusilier | 1,130 |
 | Threadfin butterflyfish | 99 |
@@ -719,7 +778,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 4 · Hin Daeng | 5 · Hin Muang | 8 · Shark Point | 9 · King Cruiser Wreck | 20 · Koh Bida Nok | 21 · Koh Bida Nai |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **14,308** | **13,538** | **17,787** | **18,996** | **13,655** | **13,820** |
+| **Swimmers** | **14,334** | **13,564** | **17,833** | **19,014** | **13,714** | **13,879** |
+| Allen’s damsel | — | — | 10 | — | 10 | 10 |
 | Andaman butterflyfish | 4 | 4 | 4 | — | 4 | 2 |
 | Banded sea krait | — | — | — | — | — | 1 |
 | Bigeye snapper | — | — | 942 | — | — | 22 |
@@ -727,13 +787,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Black pyramid butterflyfish | 93 | 87 | — | — | — | — |
 | Blacktail angelfish | — | 6 | — | — | — | — |
 | Blacktip reef shark | — | — | — | — | 2 | 2 |
+| Blackwedged butterflyfish | 2 | 2 | 2 | — | 2 | 2 |
 | Blue-green chromis | 1,122 | 1,020 | 1,479 | 918 | 1,224 | 1,311 |
 | Blue-ringed angelfish | 6 | 6 | — | 10 | — | — |
 | Bluestreak cleaner wrasse | 4 | 6 | 6 | — | 4 | 6 |
 | Bluestripe snapper | 941 | 431 | 1,643 | 1,527 | 1,625 | 1,217 |
+| Brown tang | 3 | 3 | 3 | — | 3 | 3 |
 | Brown-marbled grouper | — | 1 | — | 1 | — | — |
 | Checkerboard wrasse | — | — | 4 | — | 4 | 6 |
 | Chevron barracuda | 238 | 726 | 284 | 1,046 | 108 | 180 |
+| Cloudy dascyllus | — | — | 10 | — | 10 | 10 |
 | Convict surgeonfish | — | — | 25 | — | 23 | 36 |
 | Copperband butterflyfish | 4 | 4 | 6 | 10 | 2 | 6 |
 | Coral hind | 2 | 3 | — | — | 2 | — |
@@ -746,9 +809,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Hawksbill turtle | — | — | 1 | — | 1 | 1 |
 | Honeycomb grouper | — | — | 3 | — | — | 3 |
 | Indian triggerfish | — | — | — | — | 22 | — |
+| Juvenile scarface damsel | — | — | — | — | 2 | 2 |
+| Lemon damsel | — | — | — | — | 9 | 9 |
 | Leopard shark | — | — | 1 | — | 1 | 1 |
 | Lined butterflyfish | 4 | 6 | 4 | 10 | — | 4 |
 | Longfin bannerfish | 11 | 14 | 14 | 31 | 12 | 13 |
+| Melon butterflyfish | — | — | — | — | 2 | 2 |
 | Moon wrasse | 6 | 6 | 7 | 18 | 6 | 5 |
 | Moorish idol | 4 | 4 | 4 | — | 4 | 6 |
 | Oceanic manta ray | 1 | 1 | — | — | — | — |
@@ -759,8 +825,11 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Picasso triggerfish | — | — | 3 | — | 3 | 3 |
 | Pinnate batfish | — | 13 | — | — | — | — |
 | Powderblue surgeonfish | 20 | 17 | 18 | — | 7 | 18 |
+| Raccoon butterflyfish | 2 | 2 | 2 | — | 2 | 2 |
 | Redlip parrotfish | 9 | 6 | 6 | — | 9 | 10 |
 | Redtooth triggerfish | 39 | 31 | — | — | — | — |
+| Regal angelfish | 1 | 1 | 1 | — | 1 | 1 |
+| Regal demoiselle | 18 | 18 | 18 | 18 | 18 | 18 |
 | Scissortail fusilier | 974 | 974 | 464 | 1,400 | 348 | 406 |
 | Sixline wrasse | 4 | 6 | 4 | — | 4 | 6 |
 | Threadfin butterflyfish | 108 | 99 | 99 | 106 | 83 | 693 |
@@ -805,17 +874,21 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 22 · Anemone Reef | 23 · Koh Dok Mai | 27 · Racha Noi South Tip | 28 · Koh Haa Lagoon | 29 · Lak Siam |
 | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **14,997** | **9,906** | **15,186** | **13,129** | **13,675** |
+| **Swimmers** | **15,052** | **9,942** | **15,243** | **13,169** | **13,713** |
+| Allen’s damsel | 10 | 10 | 10 | 10 | 10 |
 | Andaman butterflyfish | 4 | — | 2 | 6 | 6 |
 | Bigeye trevally | 406 | 290 | 1,242 | 116 | 290 |
 | Black pyramid butterflyfish | — | 87 | 70 | — | — |
 | Blacktail angelfish | — | 2 | — | — | — |
+| Blackwedged butterflyfish | 2 | 2 | 2 | 2 | — |
 | Blue-green chromis | 1,418 | 969 | 1,326 | 1,775 | 1,710 |
 | Blue-ringed angelfish | 6 | 6 | 6 | — | — |
 | Bluestreak cleaner wrasse | 6 | 6 | 4 | 6 | 6 |
 | Bluestripe snapper | 1,427 | 797 | 359 | 1,049 | 1,007 |
+| Brown tang | 3 | 3 | 3 | 3 | 3 |
 | Checkerboard wrasse | — | — | — | 6 | 6 |
 | Chevron barracuda | 216 | 72 | 828 | — | 108 |
+| Cloudy dascyllus | 10 | — | 10 | 10 | 10 |
 | Convict surgeonfish | — | — | — | 31 | 37 |
 | Copperband butterflyfish | 6 | 4 | 4 | 6 | 4 |
 | Coral hind | — | 3 | 2 | — | — |
@@ -829,10 +902,13 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Honeycomb grouper | 3 | — | — | 3 | 3 |
 | Indian triggerfish | — | — | 20 | — | — |
 | Indo-Pacific sergeant | — | — | — | 38 | 41 |
+| Juvenile scarface damsel | — | — | — | 2 | 2 |
+| Lemon damsel | 9 | — | 9 | 9 | 9 |
 | Leopard shark | 1 | — | — | — | — |
 | Lined butterflyfish | 6 | 4 | 4 | 6 | 4 |
 | Lined surgeonfish | — | — | 9 | — | — |
 | Longfin bannerfish | 21 | 12 | 14 | 22 | 17 |
+| Melon butterflyfish | — | — | 2 | 2 | 2 |
 | Moon wrasse | 11 | 6 | 6 | 9 | 10 |
 | Moorish idol | — | 4 | 4 | 6 | 6 |
 | Oceanic manta ray | — | — | 1 | — | — |
@@ -842,8 +918,11 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Peacock grouper | — | 3 | 2 | — | 3 |
 | Picasso triggerfish | — | — | — | 3 | 3 |
 | Powderblue surgeonfish | 24 | 16 | 26 | 17 | 18 |
+| Raccoon butterflyfish | 2 | 2 | 2 | 2 | 2 |
 | Redlip parrotfish | 10 | 2 | 4 | 10 | 10 |
 | Redtooth triggerfish | — | 40 | 39 | — | — |
+| Regal angelfish | 1 | 1 | 1 | — | — |
+| Regal demoiselle | 18 | 18 | 18 | — | — |
 | Scissortail fusilier | 1,076 | 348 | 527 | 116 | 232 |
 | Sixline wrasse | 6 | 4 | — | 6 | 6 |
 | Threadfin butterflyfish | 99 | 99 | 99 | 690 | 693 |

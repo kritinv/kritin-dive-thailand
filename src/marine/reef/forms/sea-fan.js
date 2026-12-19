@@ -10,6 +10,25 @@ export function fanTexture(siteIndex) {
     height = 512;
   const pixels = new Uint8Array(width * height * 4);
   const random = generator(55);
+  const bud = generator(449);
+  // Bake individual polyps on the outer twigs without changing the seeded
+  // branch paths. Each has a pale raised lip and a darker feeding opening.
+  function polyp(x, y, r) {
+    for (let j = Math.floor(y - r); j <= y + r; j++) {
+      if (j < 0 || j >= height) continue;
+      for (let i = Math.floor(x - r); i <= x + r; i++) {
+        if (i < 0 || i >= width) continue;
+        const d = ((i - x) ** 2 + (j - y) ** 2) / (r * r);
+        if (d > 1) continue;
+        const p = (i + j * width) * 4;
+        const rim = 1 - Math.abs(d - 0.42);
+        pixels[p] = 108 + 145 * rim;
+        pixels[p + 1] = 65 + 161 * rim;
+        pixels[p + 2] = 61 + 136 * rim;
+        pixels[p + 3] = 255;
+      }
+    }
+  }
   function stroke(a, b, radius, brightness) {
     const [x, y] = a,
       dx = b[0] - x,
@@ -57,6 +76,14 @@ export function fanTexture(siteIndex) {
         const x = q[0] + side * r * Math.cos(heading);
         const y = q[1] - side * r * Math.sin(heading);
         stroke([x, y], [x, y + 1], 1.75 + random() * 1.55, 245);
+      }
+      if (!spotted && level === 2 && bud() < 0.29) {
+        const reach = (bud() < 0.5 ? -1 : 1) * (0.74 * r + 0.34);
+        polyp(
+          q[0] + Math.cos(heading) * reach,
+          q[1] - Math.sin(heading) * reach,
+          1.2 + bud() * 1.2,
+        );
       }
       if (level < 2 && k % 3 === 1) {
         const side = random() < 0.5 ? -1 : 1;

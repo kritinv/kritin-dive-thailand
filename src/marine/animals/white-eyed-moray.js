@@ -1,6 +1,9 @@
 import * as THREE from "three";
+
 import { moray, morayStroke, morayPaint, crevices } from "./shared/moray.js";
+
 const { hypot, sin } = Math;
+
 export const whiteEyedMoray = {
   name: "White-eyed moray",
   build: moray,
@@ -12,7 +15,7 @@ export const whiteEyedMoray = {
 `),
   motions(site, floor, anchors) {
     if (site.sea === "Andaman Sea") return [];
-    const eels = crevices(site, floor, anchors);
+    const eels = crevices(site, floor, anchors, 0.78);
     if (site.index === 44) {
       // A moray noses out from under the equipment locker aft in T95.
       eels.push((body, t, eye, gesture, i) => {

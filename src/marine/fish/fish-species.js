@@ -78,6 +78,23 @@ import { yellowBoxfish } from "./species/yellow-boxfish.js";
 import { yellowLongnoseButterflyfish } from "./species/yellow-longnose-butterflyfish.js";
 import { schoolingBanner } from "./species/schooling-bannerfish.js";
 
+import { bengalSergeant } from "./species/bengal-sergeant.js";
+import { lemonDamsel } from "./species/lemon-damsel.js";
+import { neonDamsel } from "./species/neon-damsel.js";
+import { reticulateDascyllus } from "./species/reticulate-dascyllus.js";
+import { regalDemoiselle } from "./species/regal-demoiselle.js";
+import { juvenileBlackDamselfish } from "./species/juvenile-black-damselfish.js";
+import { juvenileScarfaceDamsel } from "./species/juvenile-scarface-damsel.js";
+import { pastelGreenWrasse } from "./species/pastel-green-wrasse.js";
+import { ocellateButterflyfish } from "./species/ocellate-butterflyfish.js";
+import { raccoonButterflyfish } from "./species/raccoon-butterflyfish.js";
+import { blackwedgedButterflyfish } from "./species/blackwedged-butterflyfish.js";
+import { melonButterflyfish } from "./species/melon-butterflyfish.js";
+import { regalAngelfish } from "./species/regal-angelfish.js";
+import { brownTang } from "./species/brown-tang.js";
+import { allensDamsel } from "./species/allens-damsel.js";
+import { cloudyDascyllus } from "./species/cloudy-dascyllus.js";
+
 // The array order fixes the reef shader branches and seeded resident pools.
 // Assign IDs here so module import order can never change which paint a fish uses.
 const residents = [
@@ -131,6 +148,22 @@ const residents = [
   yellowBoxfish,
   yellowLongnoseButterflyfish,
   schoolingBanner,
+  bengalSergeant,
+  lemonDamsel,
+  neonDamsel,
+  reticulateDascyllus,
+  regalDemoiselle,
+  juvenileBlackDamselfish,
+  juvenileScarfaceDamsel,
+  pastelGreenWrasse,
+  ocellateButterflyfish,
+  raccoonButterflyfish,
+  blackwedgedButterflyfish,
+  melonButterflyfish,
+  regalAngelfish,
+  brownTang,
+  allensDamsel,
+  cloudyDascyllus,
 ];
 residents.forEach((species, style) => {
   species.style = style;
@@ -233,8 +266,28 @@ function skin(species, clock) {
       objectNormal.x-=slope*objectNormal.z;
       vec3 displacement=vec3(1.86*sway*sway,0.,sway);
     `;
-    const fins = species.batfish
+    const fins = [jack, spottedTrevally, giantTrevally].includes(species)
       ? `
+      // Fold the paired pectoral fins during the power stroke and flare
+      // them in the glide. The posterior tip trails the root of the fin.
+      if(section>1.5){
+        float tip=smoothstep(.07,.186,abs(position.z));
+        float lift=phase*.68-2.3*tip;
+        float flare=.043*cos(lift)+.034*sin(burst);
+        displacement.z+=sign(position.z)*tip*flare;
+        displacement.y+=tip*(.035+.038*sin(lift));
+        displacement.x+=tip*.34*flare;
+        objectNormal.y+=tip*.17*sin(lift);
+      }else if(section>.5&&position.x>-.26){
+        float tip=smoothstep(.129,.233,abs(position.y));
+        displacement.z+=tip*.012*sin(phase+position.x*10.);
+      }else if(section<.5){
+        float gill=smoothstep(.174,.26,position.x)*(1.-smoothstep(.26,.345,position.x));
+        displacement.z+=position.z*gill*(.029+.029*sin(phase*.92));
+      }
+    `
+      : species.batfish
+        ? `
       // Small pectoral strokes hold station. Taller juvenile fins send a
       // travelling wave out to their soft tips independently of the tail.
       displacement*=.38;
@@ -250,8 +303,8 @@ function skin(species, clock) {
         displacement.x+=span*.028*cos(waveFin);
       }
     `
-      : residentFish
-        ? `
+        : residentFish
+          ? `
       // Oar-like pectoral strokes and a travelling ripple along opposed
       // dorsal and anal fins. Triggers hold the trunk almost rigid.
       displacement*=finMotion;
@@ -271,7 +324,7 @@ function skin(species, clock) {
         }
       }
     `
-        : "";
+          : "";
     shader.vertexShader =
       `
       ${residentFish ? "uniform float finMotion;" : ""}

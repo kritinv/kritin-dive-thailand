@@ -1,5 +1,7 @@
 import { route } from "./shared/routes.js";
+
 import { turtle, turtleStroke, turtlePaint } from "./shared/turtle.js";
+
 export const hawksbillTurtle = {
   name: "Hawksbill turtle",
   megafauna: true,
@@ -27,7 +29,7 @@ export const hawksbillTurtle = {
     return [
       8, 10, 11, 13, 16, 17, 18, 20, 21, 24, 25, 27, 28, 29, 31, 33, 34, 36,
     ].includes(site.index)
-      ? [route(site, floor, true, 0)]
+      ? [route(site, floor, { turtle: true, ordinal: 0, size: 0.96 })]
       : [];
   },
 };

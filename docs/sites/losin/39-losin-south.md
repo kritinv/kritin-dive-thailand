@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **23 m**. The guide gives **20–30 m*
 
 [Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Same island evidence as the northwest sector. The difference of 2 m is a design choice.
 
-[Jellyfish observations](../../jellyfish.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#39--losin-south) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+[Regional reef fishes](../../reef-fish.md#38-39--losin) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#39--losin-south) · [Coast and surface landmarks](../../coast.md#38-39--losin)
 
 Additional references from the site notes
 
@@ -55,7 +55,7 @@ The survey describes habitats in different reef sectors. The southern stop order
 
 [Game preview](../../../assets/previews/39-losin-south.jpg) · Use **6** for **Staghorn forest**. Approach Losin from the south across fields of branching coral. Beyond the broad plateau, low rocky fingers descend into open water on the southwest slope.
 
-At full density the [inventory](../../wildlife.md#losin) counts **17,879 swimmers**, **84 macro animals** and **17,715 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **17,922 swimmers**, **84 macro animals** and **17,715 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

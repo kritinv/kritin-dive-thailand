@@ -2218,3 +2218,46 @@ kbd {
     bottom: auto;
   }
 }
+
+#conditions .encounterControls {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  column-gap: 10px;
+  padding-bottom: 4px;
+}
+#conditions .encounterControls label {
+  color: #bcd9e1;
+  margin: 0;
+  min-width: 0;
+  font:
+    600 12px Manrope,
+    sans-serif;
+}
+#conditions select {
+  display: block;
+  font:
+    700 13px Manrope,
+    sans-serif;
+  width: 100%;
+  padding: 7px 4px;
+  margin-top: 5px;
+  background: #102f3b;
+  color: #a2eddb;
+  border: 1px solid #71d9c64d;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#conditions select:disabled {
+  opacity: 0.5;
+}
+
+@media (max-width: 964px) {
+  nav #share {
+    display: none;
+  }
+}
+@media (min-width: 965px) and (max-width: 1120px) {
+  #game #compass {
+    width: 205px;
+  }
+}

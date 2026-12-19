@@ -165,6 +165,7 @@ function addAnemonefish(scene, clock, floor) {
       }
     }
     mesh.count = Math.round(mesh.count * density);
+    mesh.visible = mesh.count > 0;
     mesh.instanceMatrix.needsUpdate = true;
   };
 }
@@ -281,7 +282,9 @@ function reefResidents(site) {
           amberTrigger,
         ];
   const wreck = [9, 10, 11, 40, 44].includes(site.index);
-  const regional = residents.filter((fish) => fish.sites?.includes(site.index));
+  const regional = residents.filter(
+    (fish) => !fish.reefRange && fish.sites?.includes(site.index),
+  );
   const local = regional.filter((fish) => !fish.scarce);
   const pool = [
     ...new Set([
@@ -302,12 +305,45 @@ function reefResidents(site) {
   return plan.slice(0, groups);
 }
 
+// Write the YZX rotation, uniform scale and translation straight into
+// the instanced buffer. This skips an Euler-to-quaternion conversion,
+// Object3D update and Matrix4 copy for every member of a shoal.
+function writePose(out, i, position, size, bank, yaw, pitch) {
+  const a = cos(bank),
+    b = sin(bank);
+  const c = cos(yaw),
+    d = sin(yaw);
+  const e = cos(pitch),
+    f = sin(pitch);
+  const ac = a * c,
+    ad = a * d,
+    bc = b * c,
+    bd = b * d;
+  out[i] = size * c * e;
+  out[i + 1] = size * f;
+  out[i + 2] = -size * d * e;
+  out[i + 3] = 0;
+  out[i + 4] = size * (bd - ac * f);
+  out[i + 5] = size * a * e;
+  out[i + 6] = size * (ad * f + bc);
+  out[i + 7] = 0;
+  out[i + 8] = size * (bc * f + ad);
+  out[i + 9] = -size * b * e;
+  out[i + 10] = size * (ac - bd * f);
+  out[i + 11] = 0;
+  out[i + 12] = position.x;
+  out[i + 13] = position.y;
+  out[i + 14] = position.z;
+  out[i + 15] = 1;
+}
+
 export function createMarineLife(scene, site, floor) {
   const random = generator(431 + site.index);
   const [sx, depth, sz] = site.spawn;
   const heading = (site.heading * Math.PI) / 180;
   const clock = { value: 0 };
-  const pose = new THREE.Object3D();
+  const position = new THREE.Vector3();
+  const hostMatrix = new THREE.Matrix4();
   const schools = [];
   const materials = new Map();
   const frustum = new THREE.Frustum();
@@ -483,6 +519,11 @@ export function createMarineLife(scene, site, floor) {
             ? 0.085
             : 0.17;
     schools.push({
+      visit: site.encounters?.group(
+        species.name,
+        count,
+        species.style !== undefined ? "resident" : "school",
+      ),
       motion: formSchool(
         fish,
         lane.radius,
@@ -1807,6 +1848,61 @@ export function createMarineLife(scene, site, floor) {
   // It stays beyond entry visibility and never accompanies the shark.
   if (site.index === 38) school(ray, 1, -49, 43, 2, 10.4, 28, 1.09, 67, 4.1);
 
+  // Additional species from the Thai surveys use one group per suitable
+  // reef. Generate these after the established schools to preserve their
+  // random sequence. The limits are habitat choices, not range records.
+  const reefFish = residents.filter(
+    (f) => f.reefRange && f.sites.includes(site.index),
+  );
+  if (reefFish.length) {
+    const patches = (scene.userData.colonies ?? []).filter(
+      (c) =>
+        c.speciesIndex === 2 || c.speciesIndex === 4 || c.speciesIndex === 8,
+    );
+    for (const fish of reefFish) {
+      const pick = generator(7747 + site.index * 317 + fish.style * 19);
+      const [shallow, deep] = fish.reefRange;
+      const radius = fish.homeRadius;
+      const clearance = fish.graze ? 0.69 : 1.05;
+      // Try several colonies around the entry and nearby landmarks. On
+      // reefs with little coral, search the rocky substrate directly.
+      for (let i = 0; i < 48; i++) {
+        const aroundEntry = i < 13;
+        const a = pick() * TAU;
+        const near = site.points[(fish.style + i) % site.points.length];
+        const cx = aroundEntry ? sx : near[1],
+          cz = aroundEntry ? sz : near[3];
+        const d = 2.3 + pick() * 7.4;
+        let x = cx + Math.cos(a) * d,
+          z = cz + Math.sin(a) * d;
+        if (patches.length && i < 36) {
+          let closest = Infinity;
+          const targetX = x,
+            targetZ = z;
+          for (let j = 0; j < 32; j++) {
+            const { p } = patches[Math.floor(pick() * patches.length)];
+            const d2 = (p.x - targetX) ** 2 + (p.z - targetZ) ** 2;
+            if (d2 < closest && -p.y > shallow && -p.y < deep + clearance) {
+              closest = d2;
+              x = p.x;
+              z = p.z;
+            }
+          }
+        }
+        const depth = -bottom(x, z) - clearance;
+        if (
+          depth < shallow ||
+          depth > deep ||
+          hypot(x, z) + radius * 2 > site.radius
+        )
+          continue;
+        const speed = fish.cruiseSpeed * (pick() < 0.5 ? -1 : 1);
+        if (school(fish, fish.count, x, z, a, depth, radius, speed, pick() * 8))
+          break;
+      }
+    }
+  }
+
   return function update(
     time,
     camera,
@@ -1825,6 +1921,7 @@ export function createMarineLife(scene, site, floor) {
         ),
       );
     for (const {
+      visit,
       motion,
       cadence,
       feeding,
@@ -1842,7 +1939,7 @@ export function createMarineLife(scene, site, floor) {
       habitat,
       hunting,
     } of schools) {
-      mesh.count = Math.round(fish.length * density);
+      mesh.count = Math.round((visit?.count() ?? fish.length) * density);
       if (companions && !mesh.count) companions(null, 0);
       const travel = cruiseClock(motion, time, feeding && !large);
       const rhythm = travel * cadence + motion.seed;
@@ -1852,7 +1949,8 @@ export function createMarineLife(scene, site, floor) {
             0.28 * sin(1.43 * rhythm) * 0.69 +
             0.13 * sin(0.39 * rhythm) * 2.5)) /
         cadence;
-      const angle = ((travel + glide - delay) * speed) / lane.radius;
+      const angle =
+        ((travel + glide - delay + (visit?.offset ?? 0)) * speed) / lane.radius;
       const bounds = mesh.boundingSphere;
       bounds.center.copy(lane.sample(angle));
       const distance = bounds.center.distanceTo(eye);
@@ -1889,19 +1987,27 @@ export function createMarineLife(scene, site, floor) {
         pulse?.power > 0 &&
         bounds.center.distanceToSquared(pulse.center) <
           (bounds.radius + pulse.radius) ** 2;
+      const matrices = mesh.instanceMatrix.array;
+      const sign = Math.sign(speed);
+      const driftSpeed = 0.15 + Math.abs(speed);
+      const crabSpeed = 0.38 + Math.abs(speed);
+      const tick = time * (0.53 + cadence * 0.28);
+      const waveTime = time * (schooling ? 0.94 : 0.61);
+      const bendGain = hunting || schooling ? 0.72 : 0.41;
+      const turnGain = species.tuna ? 0.19 : hunting || schooling ? 0.64 : 0.37;
+      const yawGain = large ? 0 : species.tuna ? 0.035 : 0.12;
+      const pitchGain = large ? 0 : species.tuna ? 0.023 : 0.085;
       for (let i = 0; i < mesh.count; i++) {
         const f = fish[i];
         const { size, phase, along, side, up } = f;
-        const t = time * (0.53 + cadence * 0.28) + phase;
+        const t = tick + phase;
         const a =
           angle + along + (f.surge + 0.037 * spread * sin(t)) / lane.radius;
         const point = lane.sample(a),
           b = point.heading;
-        const wave =
-          time * (schooling ? 0.94 : 0.61) + 6 * a + 0.64 * up + 0.127 * phase;
+        const wave = waveTime + 6 * a + 0.64 * up + 0.127 * phase;
         const bend =
-          (hunting || schooling ? 0.72 : 0.41) * sin(wave) +
-          0.25 * sin(0.68 * wave + motion.seed);
+          bendGain * sin(wave) + 0.25 * sin(0.68 * wave + motion.seed);
         const r =
           side +
           f.sway +
@@ -1919,56 +2025,49 @@ export function createMarineLife(scene, site, floor) {
           spread * (0.088 * bend + 0.053 * motion.climb);
         if (reached) scatter(f, x, y, z, sb, cb, pulse, dt);
         const slope = point.slope;
-        const turnWave =
-          (species.tuna ? 0.19 : hunting || schooling ? 0.64 : 0.37) *
-          cos(wave);
+        const turnWave = turnGain * cos(wave);
+        // driftSpeed is strictly positive, so no quadrant check is needed.
         const driftYaw =
-          Math.atan2(
-            f.vSide + 0.36 * f.fleeSide - 0.22 * f.scatterSide,
-            0.15 + Math.abs(speed),
-          ) * Math.sign(speed);
-        const driftPitch = Math.atan2(
-          f.vUp + 0.24 * f.fleeUp - 0.16 * f.scatterUp,
-          0.15 + Math.abs(speed),
+          Math.atan(
+            (f.vSide + 0.36 * f.fleeSide - 0.22 * f.scatterSide) / driftSpeed,
+          ) * sign;
+        const driftPitch = Math.atan(
+          (f.vUp + 0.24 * f.fleeUp - 0.16 * f.scatterUp) / driftSpeed,
         );
         // At an angle to the flow, turn the snout slightly upstream to
         // hold the track over the reef. Slow swimmers compensate more.
         const crossFlow = flow ? flow.x * sb - flow.z * cb : 0;
         const crab =
-          THREE.MathUtils.clamp(
-            crossFlow / (0.38 + Math.abs(speed)),
-            -0.62,
-            0.62,
-          ) * Math.sign(speed);
-        const yaw =
+          THREE.MathUtils.clamp(crossFlow / crabSpeed, -0.62, 0.62) * sign;
+        let yaw =
           -b -
           crab +
           driftYaw +
           (speed < 0 ? Math.PI : 0) +
-          (large ? 0 : (species.tuna ? 0.035 : 0.12) * cos(t)) +
-          0.29 * turnWave * Math.sign(speed);
+          yawGain * cos(t) +
+          0.29 * turnWave * sign;
         // Grazers repeatedly dip their snouts toward the rock. The same
         // pulse lowers the body, with clearance for the coral below it.
         const peck = species.graze ? max(0, sin(t * 1.37)) ** 5 : 0;
-        const pitch =
-          Math.atan(slope) * Math.sign(speed) +
+        let pitch =
+          Math.atan(slope) * sign +
           driftPitch +
-          (large ? 0 : (species.tuna ? 0.023 : 0.085) * cos(t + 1)) +
+          pitchGain * cos(t + 1) +
           0.12 * turnWave -
           0.546 * peck;
-        pose.position.set(x, y - 0.16 * peck, z);
+        position.set(x, y - 0.16 * peck, z);
         // Part around the diver, then rejoin the shoal. The local lateral
         // and vertical offsets also turn the fish into the avoidance curve.
-        const bank = species.juvenile
+        let bank = species.juvenile
           ? 0.24 * sin(0.89 * time + phase) + 0.11 * cos(time * 1.39 + phase)
           : species === ray
-            ? Math.sign(speed) * (0.27 + 0.18 * sin(a + site.index))
+            ? sign * (0.27 + 0.18 * sin(a + site.index))
             : 0.065 * sin(a + phase) + 0.19 * bend + 0.36 * driftYaw;
         if (nearbyDivers.length) {
           let diver = nearbyDivers[0];
-          let distance2 = pose.position.distanceToSquared(diver);
+          let distance2 = position.distanceToSquared(diver);
           for (let j = 1; j < nearbyDivers.length; j++) {
-            const d2 = pose.position.distanceToSquared(nearbyDivers[j]);
+            const d2 = position.distanceToSquared(nearbyDivers[j]);
             if (d2 < distance2) {
               distance2 = d2;
               diver = nearbyDivers[j];
@@ -1980,63 +2079,57 @@ export function createMarineLife(scene, site, floor) {
           const cross = dx * sb - dz * cb;
           const forward = dx * cb + dz * sb;
           const reach = large ? length * 0.34 : 0.38 + size;
-          const approach = hypot(cross, dy, max(0, Math.abs(forward) - reach));
-          // Keep the wreck residents inside their shelter as divers pass.
-          const space = motion.ribbon && large ? 0.2 : 1;
-          const alert =
-            space *
-            (1 -
-              THREE.MathUtils.smoothstep(approach, 0.11, 1.63 + size * 0.19));
-          const sideStep =
-            alert *
-            Math.tanh(3 * cross + 0.17 * sin(phase)) *
-            (large ? 0.61 : 0.87);
-          const lift =
-            alert *
-            Math.tanh(2.7 * dy + 0.14 * cos(phase)) *
-            (large ? 0.56 : 0.63);
-          // A disturbance reaches the next row after a reaction delay.
-          if (alert > 0 && dt > 0) {
-            f.alarm = alert;
-            f.fleeSide = sideStep;
-            f.fleeUp = lift;
+          const outside = max(0, Math.abs(forward) - reach);
+          const distanceSq = cross * cross + dy * dy + outside * outside;
+          const limit = 1.63 + size * 0.19;
+          if (distanceSq < limit * limit) {
+            const approach = Math.sqrt(distanceSq);
+            // Keep the wreck residents inside their shelter as divers pass.
+            const space = motion.ribbon && large ? 0.2 : 1;
+            const alert =
+              space * (1 - THREE.MathUtils.smoothstep(approach, 0.11, limit));
+            const sideStep =
+              alert *
+              Math.tanh(3 * cross + 0.17 * sin(phase)) *
+              (large ? 0.61 : 0.87);
+            const lift =
+              alert *
+              Math.tanh(2.7 * dy + 0.14 * cos(phase)) *
+              (large ? 0.56 : 0.63);
+            // A disturbance reaches the next row after a reaction delay.
+            if (alert > 0 && dt > 0) {
+              f.alarm = alert;
+              f.fleeSide = sideStep;
+              f.fleeUp = lift;
+            }
+            position.x += sideStep * sb;
+            position.z -= sideStep * cb;
+            position.y += lift;
+            if (alert > 0) {
+              const safe = habitat(position.x, position.z) + 0.34 + 0.26 * size;
+              position.y = min(-0.36 - 0.19 * size, max(safe, position.y));
+            }
+            const turn =
+              THREE.MathUtils.clamp(-forward, -1, 1) * (large ? 0.12 : 0.64);
+            bank += turn * sideStep * 0.31;
+            yaw += turn * sideStep;
+            pitch += turn * lift * sign;
           }
-          pose.position.x += sideStep * sb;
-          pose.position.z -= sideStep * cb;
-          pose.position.y += lift;
-          if (alert > 0) {
-            const safe =
-              habitat(pose.position.x, pose.position.z) + 0.34 + 0.26 * size;
-            pose.position.y = min(
-              -0.36 - 0.19 * size,
-              max(safe, pose.position.y),
-            );
-          }
-          const turn =
-            THREE.MathUtils.clamp(-forward, -1, 1) * (large ? 0.12 : 0.64);
-          pose.rotation.set(
-            bank + turn * sideStep * 0.31,
-            yaw + turn * sideStep,
-            pitch + turn * lift * Math.sign(speed),
-            "YZX",
-          );
-        } else pose.rotation.set(bank, yaw, pitch, "YZX");
+        }
         if (Math.abs(f.scatterSide) + Math.abs(f.scatterUp) > 0.01)
-          pose.position.y = min(
+          position.y = min(
             -0.2,
-            max(
-              habitat(pose.position.x, pose.position.z) + 0.21,
-              pose.position.y,
-            ),
+            max(habitat(position.x, position.z) + 0.21, position.y),
           );
-        pose.scale.setScalar(size);
-        pose.updateMatrix();
-        mesh.setMatrixAt(i, pose.matrix);
-        if (companions)
+        if (companions) {
+          // Keep the unrounded host pose for remoras on the shark's belly.
+          writePose(hostMatrix.elements, 0, position, size, bank, yaw, pitch);
+          mesh.setMatrixAt(i, hostMatrix);
           companions(
-            pose.matrix,
+            hostMatrix,
             (time * TAU) / whale.period + geo.attributes.beat.getY(i),
           );
+        } else writePose(matrices, i * 16, position, size, bank, yaw, pitch);
       }
       mesh.instanceMatrix.needsUpdate = true;
     }

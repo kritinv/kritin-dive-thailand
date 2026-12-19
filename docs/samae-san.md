@@ -18,4 +18,6 @@ Depth reports disagree. [Underwater Clicks](https://www.underwaterclicks.com/new
 
 [News footage of the sinking](https://www.youtube.com/watch?v=shixhgJQu7g&t=28s) shows wheelhouse windows, roof rails and mast crossbars at the surface. It cannot establish how many of these fittings remain in place.
 
+The model uses [Seafari’s account of barnacles and clams around the deck](https://seafari.co.th/wreck-diving-pattaya/) to place small, scattered shell beds on steel surfaces. Their extension onto window sills and stanchions is inferred. The hatch grabs, ribbed access covers, valve wheels and overhead pipes are illustrative details. No source reviewed here fixes their exact positions or confirms that they remain on either vessel.
+
 [The September 2024 interior dive report and video](https://nabejizo.me/2024/09/22/diving-462/) describes similar interiors and exteriors. Check the openings, actual contrast, retained mast sections and hull markings against this footage in a future pass. The current wheelhouse layouts, deck fittings, hull numbers, heading, left-right order and depths of individual fittings are illustrative. The model omits below-deck rooms. A permanent descent line remains unverified at both sites.

@@ -7,7 +7,6 @@ export const cyaneaJellyfish = {
   offset: 0.92,
 
   // East, depth at bell margin, south and bell width, all in metres.
-
   sightings: { 7: [[-27.8, 12.5, -4.8, 0.346]] },
 
   threads: {
@@ -20,10 +19,10 @@ export const cyaneaJellyfish = {
   },
   arms: { count: 4, length: 1.21, fins: 2 },
 
-  bellPaint: `        float radial=.5+.5*cos(angle*8.+.43*sin(t*9.));
-        color=mix(vec3(.83,.313,.109),vec3(1.,.71,.327),radial);
-        opacity=.355+radial*.14;
-`,
-  armPaint: `        color=mix(vec3(.912,.445,.212),pearl,striae*.54+grain*.38);
-`,
+  bellPaint: `
+    float radial=.5+.5*cos(angle*8.+.43*sin(t*9.));
+    color=mix(vec3(.83,.313,.109),vec3(1.,.71,.327),radial);
+    opacity=.355+radial*.14;
+  `,
+  armPaint: `color=mix(vec3(.912,.445,.212),pearl,striae*.54+grain*.38);`,
 };

@@ -1,6 +1,23 @@
 # Tuna and large visitors
 
-Each game map uses a repeatable busy day. The numbers below describe the simulated animals at full density. Sightings give examples of encounters, without establishing how often they happen or where a visitor will swim. Indexed video descriptions are separate from the [sampled frames](sources.md).
+The site notes describe possible encounters on a busy day at full density. Indexed video descriptions are separate from the [sampled frames](sources.md).
+
+## How often do large animals appear?
+
+[Ward-Paige et al. (2018), Figure 2 and Table 1](https://static1.squarespace.com/static/5a3bcce91f318d73497730c0/t/68d423b8d633f645ce97d83d/1758733240424/Ward-Paige_etal_2018_Ocean%26CoastalManagement_ThailandSharks.pdf#page=4) cover 9,524 dives at 153 Thai sites in 2012–2016. Divers reported at least one shark on 11% of dives. Dividing each species’ records by all logged dives gives these pooled frequencies across both coasts. The paper also calculates separate site averages. One dive can include several species.
+
+| Shark | Dives with sightings | Share of all dives |
+| --- | ---: | ---: |
+| Blacktip reef | 356 | 3.74% |
+| Leopard | 243 | 2.55% |
+| Whitetip reef | 165 | 1.73% |
+| Whale | 133 | 1.40% |
+
+- **Gulf of Thailand.** Around [Koh Tao, Chumphon Pinnacle and Sail Rock](https://sharkrayareas.org/portfolio-item/koh-tao-isra/), whale shark reports span the year and peak in April–May and October–November. Of 126 observations in 2013–2021, 21 included multiple sharks, with up to three together. Snorkel surveys also recorded newborn blacktip reef sharks year-round. These shallow nursery records say little about deep pinnacle dives.
+- **Andaman Sea.** February–April accounts for 77% of oceanic manta records at [Similan–Surin](https://sharkrayareas.org/portfolio-item/similan-surin-archipelago-isra/) and 68% at [Hin Muang and Hin Daeng](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/09Asia/Hin-Muang-and-Hin-Daeng-09Asia.pdf#page=2). Seasonal park closures limit sampling. Thai government records from 1997–2021 include 405 oceanic manta sightings in the Andaman Sea and nine in the Gulf. [Phi Phi photo IDs](https://sharkrayareas.org/portfolio-item/phi-phi-islands-isra/) also document regular blacktip reef shark use of the islands.
+- **Turtles.** [Green turtles graze in Koh Tao’s Shark Bay](https://iosea-turtles.cms.int/news/names-beneath-surface-stories-koh-taos-sea-turtles). [ATMEC’s 2024 update](https://www.atmec.org/articles/our-sea-turtle-project-update-2024) reports no hawksbills recorded that year at Hin Pee Wee, White Rock or Sattakut. [One Andaman operator’s 2025 recap](https://www.bigbluedivingkhaolak.com/2025-recap-big-blue-diving-khao-lak-x-andaman-turtle-watch/) lists 85 hawksbill and 11 green turtle sightings. [Regular routes influence which sites get photographed](https://www.bigbluedivingkhaolak.com/big-blue-diving-x-andaman-turtle-watch/).
+
+Without counts of unsuccessful dives, sighting reports cannot give the odds per dive. The game’s encounter settings are estimates for play. None of these datasets resolves where an individual will be during a particular minute of a dive.
 
 ## 2 · Koh Tachai Pinnacle
 

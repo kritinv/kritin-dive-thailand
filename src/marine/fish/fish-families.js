@@ -87,8 +87,12 @@ export const wrasseBody = elongatedFish("wrasse");
 // Recorded in the Samaesarn dome and reef survey (Meenapha and
 // Mantrachitra, 2023, table 2). These are illustrative size classes.
 // The juvenile Dascyllus has a deeper cheek and a much shallower tail fork.
-export function damselBody(juvenile) {
-  const h = juvenile ? 0.253 : 0.203;
+export function damselBody(
+  juvenile,
+  h = juvenile ? 0.253 : 0.203,
+  span = juvenile ? 0.125 : 0.181,
+  notch = juvenile ? 0.014 : 0.081,
+) {
   return (loft, paired) => {
     loft(
       [
@@ -109,7 +113,7 @@ export function damselBody(juvenile) {
       "x",
       16,
     );
-    tailFin(loft, juvenile ? 0.125 : 0.181, juvenile ? 0.014 : 0.081);
+    tailFin(loft, span, notch);
     loft(
       [
         [h * 0.24, 0.162, -0.29, 0.02],

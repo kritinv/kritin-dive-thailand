@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { generator } from "../environment/terrain.js";
 
 // East, south, horizontal radii, summit depth, slope exponent. Local
 // geometry follows site descriptions, not geographical survey points.
@@ -175,7 +176,7 @@ export const chumphonConditions = {
 
 // The narrowing at the southern lip frames a much wider, naturally lit
 // chamber. Published descriptions inform the silhouette. Dimensions are illustrative.
-function heartOpening(ctx) {
+function heartOpening(ctx, growth) {
   const profile = new THREE.Shape();
   profile.moveTo(-9, -8);
   profile.lineTo(9, -8);
@@ -196,19 +197,19 @@ function heartOpening(ctx) {
     curveSegments: 16,
     bevelEnabled: false,
   });
-  const p = arch.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i),
-      y = p.getY(i),
-      z = p.getZ(i) - 5;
+  const lip = (x, y, z) => {
     const bulge = (1 - (z / 5) ** 2) * Math.max(0, 1 - Math.abs(x) / 9);
     const seam = Math.sin(1.8 * x + 0.3 * z) * Math.cos(y * 2.1 + 0.4 * z);
-    p.setXYZ(
-      i,
+    return new THREE.Vector3(
       x * (1 + 0.37 * bulge) + 0.12 * seam,
       y * (1 + 0.35 * bulge) - 13 + 0.14 * Math.sin(x * 2.4 + z * 0.33),
       z + 0.33 * Math.cos(x * 0.67 + y * 0.68) + 0.13 * seam,
     );
+  };
+  const p = arch.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const q = lip(p.getX(i), p.getY(i), p.getZ(i) - 5);
+    p.setXYZ(i, q.x, q.y, q.z);
   }
   arch.computeVertexNormals();
   ctx.solid.add(
@@ -223,6 +224,117 @@ function heartOpening(ctx) {
     0.22,
     0.22,
   );
+  limestoneRim(ctx.decor, heart, lip, growth);
+}
+
+// Follow both lips of the actual opening, including the widening inside.
+// The shallow relief stays within the diver's collision margin.
+function limestoneRim(decor, heart, lip, { sponge, fan, plateCoral }) {
+  const random = generator(42409);
+  const reef = { decor, random };
+  const stone = [0x665e52, 0x7d7261, 0x968268, 0x564f48];
+  const crust = [0xd86748, 0xb5565d, 0xed9b41, 0x927f49, 0xb97683];
+  const point = (t, z) => {
+    const p = heart.getPointAt((1 + t) % 1);
+    return lip(p.x, p.y, z);
+  };
+  // Use smooth limestone faces with a little of each fractured facet left
+  // in the normal. Only the largest shelves need an extra subdivision.
+  const grit = new THREE.OctahedronGeometry(1);
+  const chip = new THREE.IcosahedronGeometry(1);
+  const shelf = new THREE.IcosahedronGeometry(1, 1);
+  function flake(p, r, color, tilt) {
+    const g = (r < 0.119 ? grit : r > 0.39 ? shelf : chip).clone();
+    const { position: a, normal } = g.attributes;
+    for (let i = 0; i < a.count; i++) {
+      const x = a.getX(i) * r,
+        y = a.getY(i) * r,
+        z = a.getZ(i) * r;
+      const n =
+        1 + 0.19 * Math.sin(22 * x + 41 * y) * Math.cos(14 * z - 18 * y);
+      a.setXYZ(i, x * n, y * n * 0.59, z * n * 0.71);
+      normal.setXYZ(i, x, y * 1.7, z * 1.4);
+    }
+    g.normalizeNormals();
+    g.rotateZ(tilt)
+      .rotateY(random() - 0.5)
+      .translate(p.x, p.y, p.z);
+    const rounded = normal.clone();
+    g.computeVertexNormals();
+    for (let i = 0; i < normal.array.length; i++)
+      normal.array[i] = 0.36 * normal.array[i] + 0.64 * rounded.array[i];
+    g.normalizeNormals();
+    decor.add(g, (c, x, y, z, ny) =>
+      c
+        .setHex(color)
+        .multiplyScalar(
+          (0.95 + 0.49 * ny + 0.25 * Math.sin(23 * x + 19 * y)) *
+            (r < 0.09 ? 2.6 : 0.93),
+        ),
+    );
+    return a;
+  }
+  for (const end of [1, -1]) {
+    for (let i = 0; i < 112; i++) {
+      // Outcrops build up on one side, then fall away along the fault.
+      const t = (i + 0.7 * random()) / 112;
+      const fissure =
+        0.5 + 0.5 * Math.cos(34 * t + end) * Math.cos(9 * t - end);
+      const r = 0.13 + fissure * (0.16 + 0.21 * random());
+      const p = point(t, 5 * end);
+      const tilt = 0.21 + 0.26 * Math.sin(p.x * 0.86 + p.y * 0.32);
+      const out = new THREE.Vector3(p.x, p.y + 13, 0).normalize();
+      p.addScaledVector(out, r * 0.28);
+      flake(p, r, stone[i % 4], tilt);
+      for (let j = 0; j < 3; j++) {
+        const q = point(
+          t + (random() - 0.5) * 0.018,
+          end * (5 - random() ** 1.8 * 4.95),
+        );
+        flake(q, r * (0.43 + random() * 0.57), stone[(j + i) % 4], tilt);
+      }
+      if (fissure < 0.32) continue;
+      let outer;
+      const anchor = 1 + Math.floor(random() * 3);
+      for (let j = 1; j <= 3; j++) {
+        const ledge = p.clone().addScaledVector(out, r * 0.58 * j);
+        ledge.y += r * (random() - 0.5) * 0.48;
+        const vertices = flake(
+          ledge,
+          r * (0.85 + random() * 0.4),
+          stone[(j + i) % 4],
+          tilt,
+        );
+        if (j === anchor) outer = vertices;
+      }
+      // Seat each crust on the exposed vertex of a real ledge.
+      let best = 0;
+      for (let j = 1; j < outer.count; j++)
+        if (end * outer.getZ(j) > end * outer.getZ(best)) best = j;
+      const q = new THREE.Vector3().fromBufferAttribute(outer, best);
+      q.z -= end * 0.026;
+      const tint = crust[Math.floor(random() * crust.length)];
+      flake(q, 0.089, tint, tilt);
+      for (let j = 0; j < 5; j++) {
+        const offset = (random() - 0.5) * 0.15;
+        const spot = q
+          .clone()
+          .add(
+            new THREE.Vector3(
+              offset,
+              offset * tilt + 0.061 * (random() - 0.5),
+              end * 0.04 * random(),
+            ),
+          );
+        flake(spot, 0.031 + 0.058 * random(), tint, tilt);
+      }
+      if (Math.abs(q.x) < 1.55) continue;
+      if (i % 11 === 0) fan(reef, q, 0.52 + 0.4 * random(), 0.3 * end, 0.48);
+      else if (i % 4 === 0) sponge(reef, q, 0.23 + 0.34 * random());
+      else if (i % 3 === 0 && q.y < -13)
+        plateCoral(reef, q, 0.22 + 0.31 * random());
+    }
+  }
 }
 
 export function chumphonLandmarks(
@@ -231,7 +343,7 @@ export function chumphonLandmarks(
   { boulder, fan, plateCoral, sponge },
 ) {
   const ped = index === 41;
-  if (!ped) heartOpening(ctx);
+  if (!ped) heartOpening(ctx, { sponge, fan, plateCoral });
   const blocks = ped
     ? [
         [10, -15, 6, 5.3, 8.3, 6, -0.04],

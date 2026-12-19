@@ -16,20 +16,13 @@ function hullClearance(site, x, z) {
 // Turtles search the slope, while reef sharks make longer open passes.
 // Sample a range of approaches to the shallows and prefer those with
 // continuous headroom and a visible first crossing.
-export function route(site, floor, turtle, ordinal) {
+export function route(site, floor, { turtle = false, ordinal, size }) {
   // On the two wreck maps, stay off the steel. Search the water beside
   // Chang's bow or the Hin Pee Wee reef beyond Sattakut's forward gun.
   const reef =
     turtle && { 10: [14, 12.8, -39, 80], 11: [1, 7, -52, 0] }[site.index];
   const [sx, d, sz, heading = site.heading] = reef || site.spawn;
   const h = (heading * TAU) / 360;
-  const size = turtle
-    ? ordinal
-      ? 1.083
-      : 0.96
-    : site.index === 17
-      ? 0.82 - 0.14 * ordinal
-      : 1.47 - 0.17 * ordinal;
   let best;
   for (let j = 0; j < (turtle && site.boat ? 66 : 24); j++) {
     const a = h + sin(j * 2.4) * (0.46 + 0.032 * j);
@@ -136,9 +129,8 @@ export function route(site, floor, turtle, ordinal) {
 
 // Pick ledges by sampling across the slope. Morays sit just inside a
 // rock face and face downhill. Lionfish hover outside the crevice.
-export function ledge(site, floor, anchor, eel, ordinal) {
+export function ledge(site, floor, anchor, { eel = false, ordinal, size }) {
   const [ax, d, az] = anchor;
-  const giant = site.sea === "Andaman Sea";
   let best;
   for (let k = 0; k < 196; k++) {
     const a = k * 2.4 + ordinal,
@@ -171,7 +163,6 @@ export function ledge(site, floor, anchor, eel, ordinal) {
   }
   if (!best) return;
   const { x, y, z, angle } = best;
-  const size = eel ? (giant ? 1.7 : 0.78) : 0.337;
   return (pose, t, eye, gesture, i) => {
     const phase = t + ordinal * 15.1;
     const avoid =

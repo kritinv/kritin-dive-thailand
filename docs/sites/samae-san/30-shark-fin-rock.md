@@ -20,7 +20,7 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **8–15 m**
 
 [No Limit Dive](https://nolimitdive.com/ultimate-guide-to-shark-fin-rock-dive-site/)
 
-[Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san)
+[Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san)
 
 The scene code also cites [thaioceanacademy.com](https://www.thaioceanacademy.com/samaesarndive) · [divecentrepattaya.com](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/).
 
@@ -50,7 +50,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/30-shark-fin-rock.jpg) · Use **6** for **Olive shelves**. A thin fin of rock marks the shallow northwest garden. The reef falls away sharply to the southeast, with a second outcrop and a sloping sand bank in the northeast.
 
-At full density the [inventory](../../wildlife.md#samae-san) counts **13,395 swimmers**, **134 macro animals** and **14,332 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **13,455 swimmers**, **134 macro animals** and **14,332 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -264,6 +264,33 @@ export function createNavigation(site, floor, collide, scene) {
       dock();
     return null;
   };
+  nav.restoreMoorage = (x, z, yaw) => {
+    if (
+      ![x, z, yaw].every(Number.isFinite) ||
+      Math.max(Math.abs(x), Math.abs(z)) > extent
+    )
+      return false;
+    if (Math.hypot(x - harbor[0], z - harbor[1]) < 0.02) {
+      castingOff = departAhead = false;
+      dock();
+      return true;
+    }
+    const isBuoy = Math.hypot(x - buoy[0], z - buoy[1]) < 0.02;
+    if (
+      !isBuoy &&
+      ![-7, -3, 0, 3, 7].every((d) =>
+        point(x + d * Math.sin(yaw), z - d * Math.cos(yaw), 2.9),
+      )
+    )
+      return false;
+    nav.anchor();
+    castingOff = departAhead = false;
+    nav.docked = false;
+    xy[0] = x;
+    xy[1] = z;
+    nav.yaw = yaw;
+    return true;
+  };
   nav.transform = () => {
     vessel.position.x = xy[0];
     vessel.position.z = xy[1];

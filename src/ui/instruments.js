@@ -6,7 +6,13 @@ const accent = "#91f0dc";
 const compass = document.querySelector("#compass").getContext("2d");
 const radar = document.querySelector("#radar").getContext("2d");
 
+let paintedHeading;
+document.fonts?.ready.then(() => {
+  paintedHeading = undefined;
+});
 export function drawCompass(angle) {
+  if (angle === paintedHeading) return;
+  paintedHeading = angle;
   const g = compass;
   g.clearRect(0, 0, 620, 118);
   g.save();

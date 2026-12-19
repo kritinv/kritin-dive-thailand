@@ -1,5 +1,7 @@
 // The background is the current scene, captured before presenting the menu.
 const icons = {
+  share:
+    "M9.5 14.5l5-5m-6.6 1L5 13.4a4.5 4.5 0 0 0 6.4 6.4l2.8-2.8M10 7l2.8-2.8a4.5 4.5 0 0 1 6.4 6.4l-2.9 2.9",
   chart: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16",
   sites:
     "M5 9a7 7 0 1 1 14 0q0 5-7 13Q5 14 5 9zM9.6 9a2.4 2.4 0 1 0 4.8 0 2.4 2.4 0 1 0-4.8 0",
@@ -24,6 +26,7 @@ const controls = [
   ["Push water", "X"],
   ["Flood / clear mask", "U"],
   ["Save photo / log", "C / J"],
+  ["Copy dive link", "Y"],
   ["Hide display", "H"],
   ["Site / chart", "Tab / T"],
   ["Entry / landmarks", "0 / 1–5"],
@@ -52,6 +55,7 @@ export function showPause(
     board,
     jumpToBoat,
     conditions,
+    share,
     restart,
     resume,
   },
@@ -106,6 +110,10 @@ export function showPause(
       button("surface", "Surface", "B", jumpToBoat);
       button("macro", "Macro life", "Z", () => menu("macro"));
       button("conditions", "Conditions", "F", conditions);
+      const copy = button("share", "Copy dive link", "Y", async () => {
+        if (await share())
+          copy.querySelector("span").textContent = "Link copied";
+      });
     }
     button("log", "Dive log", ended ? "" : "J", () => menu("log"));
     button("restart", "Restart dive", "", restart);

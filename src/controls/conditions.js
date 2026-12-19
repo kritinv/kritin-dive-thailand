@@ -1,3 +1,4 @@
+import { localMonth } from "../marine/encounters.js";
 import { chumphonConditions } from "../sites/chumphon.js";
 import { samaeSanConditions } from "../sites/samae-san.js";
 // Typical visibility with good-day fish presets, not forecasts. Visibility is the approximate
@@ -59,6 +60,8 @@ export function defaults(site) {
     sun,
     particles,
     fish: 100,
+    month: localMonth(),
+    showcase: false,
     buoyancy: 0,
   };
 }
@@ -78,6 +81,39 @@ export function conditionControls(container, site, settings) {
     site.name +
     "</h2>";
   const sliders = [];
+  const wildlife = document.createElement("div");
+  wildlife.className = "encounterControls";
+  wildlife.innerHTML = `
+    <label>Wildlife<select id="encounters">
+    <option value="seasonal">Seasonal</option><option value="showcase">Showcase</option>
+    </select></label>
+    <label>Dive month<select id="month"></select></label>`;
+  container.append(wildlife);
+  const mode = wildlife.querySelector("#encounters"),
+    month = wildlife.querySelector("#month");
+  const months =
+    "January February March April May June July August September October November December".split(
+      " ",
+    );
+  months.forEach((name, i) => month.add(new Option(name, String(i + 1))));
+  function displayMode() {
+    mode.value = settings.showcase ? "showcase" : "seasonal";
+    month.value = String(settings.month);
+    month.disabled = settings.showcase;
+    note.textContent = settings.showcase
+      ? "All local encounters are enabled. Fish density controls the size of each school."
+      : "100% keeps schools plentiful. Visitors vary by dive and season. Sightings are simulated.";
+  }
+  mode.onchange = () => {
+    settings.showcase = mode.value === "showcase";
+    displayMode();
+    mode.blur();
+  };
+  month.onchange = () => {
+    settings.month = Number(month.value);
+    month.blur();
+  };
+  sliders.push(displayMode);
   for (const [key, label, min, max, step, unit] of specs) {
     const row = document.createElement("label");
     row.innerHTML =
@@ -105,8 +141,7 @@ export function conditionControls(container, site, settings) {
     container.append(row);
   }
   const note = document.createElement("p");
-  note.textContent =
-    "100% simulates a busy day. Visibility starts at a typical estimate for this site.";
+  displayMode();
   const reset = document.createElement("button");
   reset.textContent = "Reset site conditions";
   reset.onclick = () => {

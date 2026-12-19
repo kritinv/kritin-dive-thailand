@@ -22,7 +22,7 @@ The [game preset](../../visibility.md) is **17 m**. The guide gives **10–30+ m
 
 [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) · Estimate for Lak Siam from the Koh Rok islands.
 
-[Wildlife notes](../../sattakut.md#29--lak-siam) · [Coast and surface landmarks](../../coast.md#27-29--racha-noi-and-koh-rok)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#29--lak-siam) · [Coast and surface landmarks](../../coast.md#27-29--racha-noi-and-koh-rok)
 
 ## Boat and descent
 
@@ -50,7 +50,7 @@ The Koh Rok sketch locates major reef features. The circuit connects the game la
 
 [Game preview](../../../assets/previews/29-lak-siam.jpg) · Use **6** for **Shallow garden**. Follow the long eastern reef of Koh Rok Nok from the shallow fire coral garden to the deeper line of sea fans. The rocky southern bay ends in a steep drop.
 
-At full density the [inventory](../../wildlife.md#south-andaman) counts **13,675 swimmers**, **215 macro animals** and **22,838 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,713 swimmers**, **215 macro animals** and **22,838 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

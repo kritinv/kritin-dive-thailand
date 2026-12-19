@@ -42,24 +42,36 @@ export function softCoral(detail, ring, branch) {
       );
       if (detail === 2) {
         for (const s of [-1, 1]) {
-          branch(
-            end,
-            end
-              .clone()
-              .add(
-                point(
-                  u * s * 0.41,
-                  0.057 + 0.018 * s * Math.sin(t),
-                  v * s * 0.41,
-                ),
-              ),
-            0.028,
-            0.023,
-            1.1,
-            2,
-            5,
-            true,
+          const axis = point(
+            u * s * 0.41,
+            0.057 + 0.018 * s * Math.sin(t),
+            v * s * 0.41,
           );
+          const tip = end.clone().add(axis);
+          branch(end, tip, 0.028, 0.023, 1.1, 2, 5, true);
+          // Some polyps remain closed. Others flare into eight slender
+          // rays, joined to the existing tip and carried by its sway.
+          if (s * Math.sin(7.91 * t + 1.62 * j) < 0) continue;
+          axis.normalize();
+          const centre = tip.addScaledVector(axis, 0.021);
+          const across = axis.clone().cross(up).normalize();
+          const along = across.clone().cross(axis);
+          const crown = ring(16, undefined, (angle) => {
+            const open = 0.5 + 0.5 * Math.cos(8 * angle);
+            const spread =
+              0.0047 + open * (0.016 + 0.003 * Math.sin(3 * angle + t));
+            const phase = angle + 1.17 * t;
+            const p = centre
+              .clone()
+              .addScaledVector(across, Math.cos(phase) * spread)
+              .addScaledVector(along, Math.sin(phase) * spread)
+              .addScaledVector(
+                axis,
+                0.003 + open * (0.014 + 0.005 * Math.sin(angle + t)),
+              );
+            return [p.x, p.y, p.z, 1.45 + 1.68 * open];
+          });
+          ring(16, crown, () => [centre.x, centre.y, centre.z, 0.64], true);
         }
       }
     }

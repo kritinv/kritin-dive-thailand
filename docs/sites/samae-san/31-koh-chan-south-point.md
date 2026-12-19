@@ -20,7 +20,7 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–15 m**
 
 [Pattaya Dive Centre](https://www.divecentrepattaya.com/News/koh-chan-samae-san-thailand-dive-sites-review/) · Estimate for South Point from Koh Chan as a whole.
 
-[Wildlife notes](../../sattakut.md#31--koh-chan-south-point) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san)
+[Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Wildlife notes](../../sattakut.md#31--koh-chan-south-point) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san)
 
 Additional references from the site notes
 
@@ -54,7 +54,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/31-koh-chan-south-point.jpg) · Use **6** for **Sponge slope**. Follow the reef south from the sheltered bay. Great slabs of fallen cliff lie around the headland, where sea fans and whips face the current.
 
-At full density the [inventory](../../wildlife.md#samae-san) counts **12,387 swimmers**, **128 macro animals** and **7,771 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **12,447 swimmers**, **128 macro animals** and **7,771 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

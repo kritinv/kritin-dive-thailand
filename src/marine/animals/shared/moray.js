@@ -69,6 +69,8 @@ export const morayPaint = (eye) => `
   }
 `;
 
-export function crevices(site, floor, anchors) {
-  return anchors.map((p, i) => ledge(site, floor, p, true, i));
+export function crevices(site, floor, anchors, size) {
+  return anchors.map((p, i) =>
+    ledge(site, floor, p, { eel: true, ordinal: i, size }),
+  );
 }

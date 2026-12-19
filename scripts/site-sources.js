@@ -175,7 +175,9 @@ function supplementalNotes(texts) {
   for (const [file, title] of [
     ["wrecks", "Wreck details"],
     ["new-fish", "Fish and habitat evidence"],
+    ["reef-fish", "Regional reef fishes"],
     ["shrimp", "Shrimp observations"],
+    ["encounters", "Seasonal wildlife"],
     ["jellyfish", "Jellyfish observations"],
     ["tuna", "Tuna and large visitors"],
     ["chumphon", "Reef and passage notes"],
@@ -533,7 +535,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
         "",
         `[Game preview](../../${render}) · Use **6** for **${highlight}**. ${site.description}`,
         "",
-        `At full density the [inventory](../../wildlife.md#${slug(area)}) counts **${swimmers} swimmers**, **${macro} macro animals** and **${reef} reef placements** across the scene. The most common swimmer is ${leader.toLowerCase()} and the leading reef category is ${form.toLowerCase()}. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.`,
+        `In Showcase at 100% density the [inventory](../../wildlife.md#${slug(area)}) counts **${swimmers} swimmers**, **${macro} macro animals** and **${reef} reef placements** across the scene. The most common swimmer is ${leader.toLowerCase()} and the leading reef category is ${form.toLowerCase()}. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.`,
       );
       const { fish, forms } = wildlife(texts, area, site);
       if (fish.length || forms.length)

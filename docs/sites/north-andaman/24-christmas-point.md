@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **25 m**. The guide gives **15–30 m*
 
 [PADI](https://www.padi.com/dive-site/thailand/christmas-point/)
 
-[Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Wildlife notes](../../sattakut.md#24--christmas-point) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Wildlife notes](../../sattakut.md#24--christmas-point) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
 
 Additional references from the site notes
 
@@ -52,7 +52,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/24-christmas-point.jpg) · Use **6** for **Anemone terrace**. At the northwest corner of Island Nine, granite blocks spill down a staircase of sandy channels. Follow the southwest gullies to the deep western edge.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **12,892 swimmers**, **125 macro animals** and **4,334 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **12,933 swimmers**, **125 macro animals** and **4,334 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

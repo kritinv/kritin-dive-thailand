@@ -140,7 +140,7 @@ export function createSurface(scene, uniforms, renderer) {
         vec2 uv=.5+.5*clip.xy/max(.0001,clip.w)+delta;
         float fade=smoothstep(0.,.043,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
         vec4 image=texture2D(reflection,clamp(uv,0.,1.));
-        return vec4(pow(image.rgb,vec3(.455)),image.a*fade*sampleSurface);
+        return vec4(image.rgb,image.a*fade*sampleSurface);
       }
       void main(){
         vec3 ray=normalize(surface-cameraPosition);

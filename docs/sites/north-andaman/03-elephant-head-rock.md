@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **23 m**. The guide gives **15–40 m*
 
 [PADI](https://www.padi.com/dive-site/thailand/elephant-head-rock-2/)
 
-[Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
 
 ## Boat and descent
 
@@ -46,7 +46,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/03-elephant-head-rock.jpg) · Use **6** for **Granite cleft**. Trace the narrow channels between enormous granite boulders. Find a small rock window inside the southern passage and an arch beyond it.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **10,167 swimmers**, **36 macro animals** and **1,595 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **10,206 swimmers**, **36 macro animals** and **1,595 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

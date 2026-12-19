@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **22 m**. The guide gives **10–40 m*
 
 [Dive Phuket Today](https://www.divephukettoday.com/phuket-dive-sites/racha-noi/racha-noi-south-tip/)
 
-[Wildlife notes](../../sattakut.md#27--racha-noi-south-tip) · [Coast and surface landmarks](../../coast.md#27-29--racha-noi-and-koh-rok)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#27--racha-noi-south-tip) · [Coast and surface landmarks](../../coast.md#27-29--racha-noi-and-koh-rok)
 
 Additional references from the site notes
 
@@ -52,7 +52,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/27-racha-noi-south-tip.jpg) · Use **6** for **Silver pass**. A chain of granite pinnacles trails south from Racha Noi. Look above the shallower ledge for mantas before following the rocks down the outer slope.
 
-At full density the [inventory](../../wildlife.md#south-andaman) counts **15,186 swimmers**, **100 macro animals** and **4,571 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,243 swimmers**, **100 macro animals** and **4,571 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

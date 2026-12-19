@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **15–30 m*
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-daeng/)
 
-[Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
 
 ## Boat and descent
 
@@ -42,7 +42,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/04-hin-daeng.jpg) · Use **6** for **Crimson overhang**. Red soft corals cling to the steep southwest drop. Circle the three shallow outcrops before crossing the sloping eastern shelves.
 
-At full density the [inventory](../../wildlife.md#south-andaman) counts **14,308 swimmers**, **62 macro animals** and **8,418 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **14,334 swimmers**, **62 macro animals** and **8,418 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

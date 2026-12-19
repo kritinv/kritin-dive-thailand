@@ -1,3 +1,5 @@
+import { distantCoast, distantCoastShader } from "./horizon.js";
+import { causticMap } from "./caustics.js";
 import { createSurface, atmosphere } from "./ocean.js";
 import * as T from "three";
 import { generator } from "./terrain.js";
@@ -137,6 +139,7 @@ function noiseMap(random) {
 
 const waterFunctions = `
 uniform sampler2D diveNoise;
+uniform sampler2D caustics;
 uniform float diveTime;
 uniform vec3 diveSun;
 uniform vec3 underwaterSun;
@@ -211,11 +214,17 @@ function underwater(material, uniforms) {
         float k=fogDensity*range;
         float transmission=exp(-.72*k-.59*k*k);
         vec2 source=diveWorld.xz-diveWorld.y*underwaterSun.xz/underwaterSun.y;
-        vec2 w=source*.082;
-        vec2 twist=texture2D(diveNoise,w*.28+vec2(.003,.009)*diveTime).gb;
-        vec2 a=texture2D(diveNoise,w*.71+twist*.19+vec2(.006,.009)*diveTime).bg;
-        vec2 b=texture2D(diveNoise,w*.87-twist*.13-vec2(.007,.013)*diveTime).bg;
-        float shine=pow(max(0.,1.-abs(a.x-b.x)*3.6),4.)*.62+pow(max(0.,1.-abs(a.y-b.y)*5.4),3.)*.38;
+        // Project the same moving field onto skin, sand, wrecks and coral.
+        // Cross swell bends the ridges as two wave trains pass each other.
+        vec2 w=source/5.6;
+        vec2 wind=diveTime*vec2(.052,.027);
+        vec2 bend=texture2D(caustics,w*.37-wind*.39).gb-.5;
+        vec3 first=texture2D(caustics,w+wind+.098*bend).rgb;
+        vec2 crossed=mat2(.8,-.6,.6,.8)*w*.77;
+        float second=texture2D(caustics,crossed-wind*.63+.049*(first.gb-.5)).r;
+        float shine=.61*first.r+.39*second;
+        float lightPath=smoothstep(.1,2.8,depth)*exp(-depth*(.031+.40/clarity));
+        float web=(shine-.149)*2.18*lightPath;
         vec3 tint=exp(-vec3(.029,.009,.004)*max(depth-2.,0.)-vec3(.044,.008,.003)*range);
         vec3 geometric=cross(dFdx(diveWorld),dFdy(diveWorld));
         float openness=max(0.,dot(geometric,underwaterSun)/max(1e-12,length(geometric)));
@@ -223,7 +232,7 @@ function underwater(material, uniforms) {
         float rim=length(max(abs(underHull)-vec2(1.,7.1),0.));
         float shadow=(1.-smoothstep(.73,2.1+depth*.12,rim))*exp(-.06*depth);
         vec3 lit=gl_FragColor.rgb*tint*(1.04-.26*shadow+
-          (1.07*shine-.075)*(.13+.87*openness)*(1.-shadow)*exp(-.05*depth));
+          web*(.14+.86*openness)*(1.-shadow));
         vec3 look=normalize(mat3(viewMatrix)*path);
         float power=torch*smoothstep(.825,.985,-look.z)/(1.+range*range*.055);
         // Automatic exposure reduces the hotspot for subjects within arm's reach.
@@ -278,6 +287,7 @@ export function createWater(scene, site, renderer) {
     torch: { value: 0 },
     diveTime: { value: 0 },
     diveNoise: { value: noiseMap(random) },
+    caustics: { value: causticMap() },
     diveSun: { value: sun },
     underwaterSun: { value: underwaterSun },
   };
@@ -297,17 +307,23 @@ export function createWater(scene, site, renderer) {
       for (const m of [].concat(o.material)) if (m.fog) mats.add(m);
   });
   for (const m of mats) underwater(m, uniforms);
+  const shoreline = distantCoast(site);
   const sky = new T.Mesh(
     new T.SphereGeometry(610, 48, 32),
     new T.ShaderMaterial({
       side: T.BackSide,
       depthWrite: false,
-      uniforms,
+      uniforms: {
+        ...uniforms,
+        coastRidges: { value: shoreline.map },
+        coastProfile: { value: shoreline.profile },
+      },
       vertexShader: `varying vec3 ray;
       void main(){ ray=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
       fragmentShader:
         waterFunctions +
         atmosphere +
+        distantCoastShader +
         `
       varying vec3 ray;
       void main(){
@@ -318,15 +334,7 @@ export function createWater(scene, site, renderer) {
           float glare=pow(max(dot(d,underwaterSun),0.),54.);
           rgb+=vec3(.59,.82,.73)*glare*exp(cameraPosition.y*(.042+.32/clarity))*irradiance;
         }else{
-          rgb=daylight(d);
-          float angle=atan(d.x,d.z);
-          vec2 coast=vec2(sin(angle),cos(angle))*.62+${(site.index * 0.117).toFixed(3)};
-          float hills=texture2D(diveNoise,coast*.35).b*.73+texture2D(diveNoise,coast).g*.27;
-          float ridge=max(0.,hills-.4)*${[0, 2, 4, 5, 6, 7, 9, 10, 12, 26].includes(site.index) ? ".085" : ".35"};
-          if(d.y<ridge && ridge>.003 && ${[38, 39].includes(site.index) ? "false" : "true"}){
-            vec3 land=mix(vec3(.21,.39,.38),vec3(.53,.69,.72),.35+.43*hills);
-            rgb=mix(land,rgb,smoothstep(ridge-.002,ridge,d.y));
-          }
+          rgb=forestHorizon(d,daylight(d));
           if(d.y<0.)rgb=mix(vec3(.54,.74,.85),vec3(.78,.887,.96),smoothstep(.0,.01,-d.y));
           rgb*=.54+.46*irradiance;
         }
@@ -334,7 +342,8 @@ export function createWater(scene, site, renderer) {
       }`,
     }),
   );
-  sky.renderOrder = -5;
+  sky.material.addEventListener("dispose", () => shoreline.map.dispose());
+  sky.renderOrder = 1000;
   sky.material.addEventListener("dispose", () =>
     uniforms.ripples.value.dispose(),
   );
