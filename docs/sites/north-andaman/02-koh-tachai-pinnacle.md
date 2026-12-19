@@ -1,0 +1,68 @@
+# Koh Tachai Pinnacle
+
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L236)
+
+## Observed on film
+
+[Koh Tachai](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=87s) · [1:27](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=87s), [2:54](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=174s) · [Frame notes](../../references-gulf.md)
+
+**Island chapter.** Many small silver fish above the bottom. A smaller group of black and white damselfish-like fish shelters in branches. Low brown coral mounds, sand gaps, and a thick branching colony with pale tips. The first view is hazier than the bright blue close-up. Both frames are in the Koh Tachai chapter. The precise pinnacle location is uncertain.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **24 m**. The guide gives **20–40+ m**. Conditions vary.
+
+[MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/)
+
+[Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+
+## Boat and descent
+
+**Reported approach.** The line leads toward the shallow dome on the main pinnacle.
+
+The closest game landmark is **The dome**. The selected position is approximate. Actual entries vary with conditions.
+
+[Entry data](../../../src/sites/entries.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/)
+
+## Guided route
+
+Cross the saddle to North Peak, then follow the fans back to the dome.
+
+1. Boulder field · 18 m
+2. Sandy saddle · 21 m
+3. North peak · 15 m
+4. Sea fan garden · 15 m
+5. The dome · 10 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/02-koh-tachai-pinnacle.jpg) · Use **6** for **Pale staghorn**. Cross the sandy saddle between twin granite peaks. The shallower southern dome is ringed by boulders, sea fans and hunting trevally.
+
+At full density the [inventory](../../wildlife.md#north-andaman) counts **17,097 swimmers**, **60 macro animals** and **4,755 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Clown triggerfish · [*Balistoides conspicillum*](https://www.starfish.ch/collection/triggerfishes.html)
+- Redtooth triggerfish · [*Odonus niger*](https://doris.ffessm.fr/Especes/Odonus-niger-Baliste-bleu-2276)
+- Indian triggerfish · [*Melichthys indicus*](https://fishesofaustralia.net.au/home/species/5198)
+- Blue triggerfish · [*Pseudobalistes fuscus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-9c-pseudobalistes-fuscus-bloch-schneider-18013.html)
+- Coral hind · [*Cephalopholis miniata*](https://dgd.xmu.edu.cn/Fish.asp?id=41)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Green birdmouth wrasse · [*Gomphosus caeruleus*](https://www.hughlansdown.com/html/home/043-red-sea-life.html)
+- Humphead wrasse · [*Cheilinus undulatus*](https://www.oca.gov.tw/ch/home.jsp?dataserno=202103170016&id=289&mcustomize=ocamaritime_view.jsp&parentpath=0%2C5)
+- Moorish idol · [*Zanclus cornutus*](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225)
+- Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
+- Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
+- Threespot dascyllus · [Dascyllus trimaculatus](https://doris.ffessm.fr/Especes/Dascyllus-trimaculatus-Demoiselle-a-trois-points-2208)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

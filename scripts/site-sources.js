@@ -1,0 +1,574 @@
+import assert from "node:assert/strict";
+import { region, regions } from "../src/controls/navigation.js";
+import { specials } from "../src/sites/views.js";
+import { routes } from "../src/sites/routes.js";
+import { entries } from "../src/sites/entries.js";
+
+const slug = (s) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const stem = (site) =>
+  String(site.index).padStart(2, "0") + "-" + slug(site.name);
+const recordPath = (site) => slug(region(site)) + "/" + stem(site) + ".md";
+export const sitePath = (site) => "sites/" + recordPath(site);
+const link = (name, href) => `[${name}](${href})`;
+const external = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+const urls = /https?:\/\/[^\s<>)\]"]+/g;
+const rows = (text) =>
+  text
+    .split("\n")
+    .filter((l) => l.startsWith("| "))
+    .map((l) =>
+      l
+        .split("|")
+        .slice(1, -1)
+        .map((v) => v.trim()),
+    );
+const byId = (text) =>
+  new Map(
+    rows(text)
+      .filter(([id]) => /^\d+$/.test(id))
+      .map((row) => [+row[0], row]),
+  );
+const byName = (a, b) => a.name.localeCompare(b.name, "en");
+
+function timedLinks({ times, url }) {
+  return times.replace(/(\d+):(\d\d)/g, (time, m, s) => {
+    assert(+s < 60, "Invalid sample time " + time);
+    const at = new URL(url);
+    at.searchParams.set("t", String(60 * m + Number(s)) + "s");
+    return link(time, at.href);
+  });
+}
+
+// Only the comment block immediately above a site belongs to that site.
+// Losin's shared geometry and the two dedicated models have separate citations.
+function siteDefinitions(texts) {
+  const definitions = new Map();
+  for (const name of ["sites", "gulf", "andaman", "outer-gulf"]) {
+    const file = "src/sites/" + name + ".js";
+    const source = texts.get(file);
+    const lines = source.split("\n");
+    for (const [i, line] of lines.entries()) {
+      const id = line.match(/^\s+index: (\d+),/);
+      if (!id) continue;
+      const comments = [];
+      let j = i - 1;
+      if (lines[j].trim() === "{") j--;
+      while (lines[j]?.trim().startsWith("//")) comments.unshift(lines[j--]);
+      if ([38, 39].includes(+id[1]))
+        comments.push(source.split("function losin(")[0]);
+      if (+id[1] === 10) comments.push(texts.get("src/sites/wrecks/chang.js"));
+      if (+id[1] === 21) comments.push(texts.get("src/sites/landmarks.js"));
+      definitions.set(+id[1], {
+        location: "../../../" + file + "#L" + (i + 1),
+        guides: comments.join("\n").match(urls) ?? [],
+      });
+    }
+  }
+  return definitions;
+}
+
+// The reference tables have IDs. Supplemental paragraphs predate that convention.
+// Match them by citation and fail if the matching text disappears during an edit.
+function supplementalNotes(texts) {
+  const refs = new Map(),
+    observations = new Map();
+  function add(ids, content, target = refs) {
+    for (const id of ids) {
+      if (!target.has(id)) target.set(id, []);
+      target.get(id).push(content);
+    }
+  }
+  function select(ids, doc, pattern) {
+    const text = texts
+      .get("docs/" + doc + ".md")
+      .split("\n")
+      .filter((line) => pattern.test(line))
+      .join("\n\n");
+    assert(
+      text.includes("https://"),
+      "Review the links for " + ids + " in " + doc,
+    );
+    if (!doc.startsWith("references-")) return add(ids, text);
+    if (text.startsWith("|")) {
+      const [[film, times, note]] = rows(text);
+      add(ids, film + " · " + times + "\n\n" + note, observations);
+    } else
+      add(ids, text.replace(/^- |^\*\*\d+ · [^*]+\*\* /, ""), observations);
+  }
+  const gulf = "references-gulf",
+    andaman = "references-andaman",
+    outer = "references-outer-gulf";
+  select([6], gulf, /b4AheH2ykeo/);
+  add(
+    [6],
+    linksFrom(texts.get("docs/credits.md")).find(
+      (ref) => ref.label === "Chumphon Pinnacle",
+    ).md,
+  );
+  select([9], gulf, /^\| \[King Cruiser/);
+  select(
+    [10],
+    gulf,
+    /^The same \[Thai Scuba film|^A separate \[underwater photograph/,
+  );
+  select([11], gulf, /^\| \[HTMS Sattakut/);
+  select([11], gulf, /^\[PADI’s Sattakut/);
+  for (const id of [27, 28, 29])
+    select([id], andaman, new RegExp("^\\*\\*" + id + " ·"));
+  select([29], andaman, /^The same guide|^The \[Koh Rok film/);
+  select([29], "fish", /Koh Rok guide/);
+  for (const [id, photo, description] of rows(
+    texts.get("docs/" + outer + ".md"),
+  ).filter((row) => row.length === 3 && /^\d+$/.test(row[0])))
+    add([+id], photo + " · " + description, observations);
+  select([30], outer, /^- \[Shark Fin Rock/);
+  select([31, 40], outer, /^- \[Hardeep and Koh Chan/);
+  select([34], outer, /^- \[Hin Luk Bat/);
+  select([35], outer, /^- \[Hin Raab South/);
+  select([38, 39], outer, /^At Losin,/);
+  select([40], outer, /^The \[Thai Scuba gallery|^\[Seafari’s Hardeep/);
+  select([40], "reef", /Underwater Clicks/);
+  add([40], texts.get("docs/hardeep.md"));
+  // Keep shared footage explicitly separate from site-specific evidence.
+  const clips = new Map();
+  for (const [match, label] of texts
+    .get("docs/" + andaman + ".md")
+    .split("## Additional regional footage")[1]
+    .split("\n## ")[0]
+    .matchAll(external)) {
+    const group = label.includes("Bida")
+      ? [20, 21]
+      : label.includes("King Cruiser")
+        ? [8, 9, 22]
+        : /^(large fish film|ray film|Similan montage)$/.test(label)
+          ? [3, 24, 25, 26]
+          : null;
+    assert(group, "Assign supplementary film to sites: " + label);
+    for (const id of group) clips.set(id, [...(clips.get(id) ?? []), match]);
+  }
+  // New notes use "## <site ID> · <title>" or a comma-separated list
+  // for a regional reference shared by several scenes.
+  const sections = new Map();
+  for (const [file, title] of [
+    ["wrecks", "Wreck details"],
+    ["sattakut", "Wildlife notes"],
+    ["geography", "Location notes"],
+    ["coast", "Coast and surface landmarks"],
+  ]) {
+    const source = texts.get("docs/" + file + ".md");
+    if (!source) continue;
+    for (const section of source.split(/^## /m).slice(1)) {
+      const heading = section.split("\n")[0];
+      const match = heading.match(/^(\d+(?:, \d+)*) · /);
+      if (!match) continue;
+      const ids = match[1].split(", ").map(Number);
+      const anchor = heading
+        .toLowerCase()
+        .replace(/[^a-z0-9 -]/g, "")
+        .replaceAll(" ", "-");
+      for (const id of ids) {
+        sections.set(id, [
+          ...(sections.get(id) ?? []),
+          link(title, "../../" + file + ".md#" + anchor),
+        ]);
+      }
+      // A regional guide may discuss several different islands. Link the
+      // section with its caveats instead of crediting every link to each.
+      if (ids.length === 1) add(ids, section);
+    }
+  }
+  return { refs, clips, sections, observations };
+}
+
+// Restrict identification links to labels actually present in this site column.
+// The broader eligibility table in fish.md includes fish that may never spawn.
+function wildlife(texts, area, site) {
+  const inventory = texts.get("docs/wildlife.md");
+  const section =
+    inventory.split("\n## " + area + "\n")[1]?.split("\n## ")[0] ?? "";
+  const table = rows(
+    section
+      .trim()
+      .split("\n\n")
+      .find(
+        (block) =>
+          block.startsWith("| Model or measurement") &&
+          block.includes("| " + site.index + " · "),
+      ) ?? "",
+  );
+  const col = table[0]?.findIndex((x) => x.startsWith(site.index + " · "));
+  assert(col > 0, "Refresh the wildlife inventory for " + site.name);
+  const names = new Set(
+    table.filter((row) => row[col] !== "—").map(([label]) => label),
+  );
+  const fish = [...rows(texts.get("docs/fish.md")), ...rows(inventory)].filter(
+    ([name, ref]) => names.has(name) && ref?.includes("](http"),
+  );
+  const forms = rows(texts.get("docs/reef.md")).filter(
+    ([, name, details]) => names.has(name) && details?.includes("](http"),
+  );
+  return { fish, forms };
+}
+
+function linksFrom(text) {
+  return [...text.matchAll(external)].map(([md, label, url]) => ({
+    md,
+    label,
+    url,
+  }));
+}
+
+function regionalSources(texts, area) {
+  const reports = [
+    "fish",
+    "wildlife",
+    "reef",
+    "credits",
+    "references-outer-gulf",
+  ].flatMap((name) => linksFrom(texts.get("docs/" + name + ".md")));
+  const selected = [/REEF’s regional/, /Thai Scuba photo archive/];
+  if (area.endsWith("Andaman"))
+    selected.push(/Satapoomin/, /Andaman damselfish/);
+  if (area === "North Andaman") selected.push(/Similan park list/);
+  if (area === "South Andaman") selected.push(/Mu Ko Lanta trip report/);
+  if (area === "Samae San") selected.push(/Samaesarn Island survey/);
+  if (area === "Losin") selected.push(/Losin field measurements/);
+  if (area === "Koh Chang")
+    selected.push(
+      /Thai Scuba’s HTMS Chang gallery|Hin Luk Bat · Thai Scuba|Hin Raab South · Chang Diving/,
+    );
+  if (["Koh Tao", "Chumphon"].includes(area))
+    selected.push(
+      /Koh Tao reef checklist|Koh Tao inventory|Koh Tao sighting|Koh Tao marine-life/,
+    );
+  return reports
+    .filter(({ label }) => selected.some((pattern) => pattern.test(label)))
+    .map(({ md }) => md);
+}
+
+function sourceLinks(site, sources) {
+  return sources
+    .map((url) => {
+      const source = new URL(url);
+      assert.equal(
+        source.protocol,
+        "https:",
+        "Expected an HTTPS source for " + site.name,
+      );
+      return link(source.hostname.replace(/^www\./, ""), url);
+    })
+    .join(" · ");
+}
+
+function descent(site) {
+  const entry = entries[site.index];
+  assert(
+    entry?.note &&
+      entry.sources?.length &&
+      typeof entry.line === "boolean" &&
+      ["reported", "inferred"].includes(entry.basis),
+    "Missing entry data for " + site.name,
+  );
+  assert(
+    entry.point === null ||
+      (Number.isInteger(entry.point) && site.points[entry.point]),
+    "Invalid entry landmark for " + site.name,
+  );
+  const basis =
+    entry.basis === "reported" ? "Reported approach" : "Inferred game approach";
+  const landmark =
+    entry.point === null
+      ? "No specific landmark is established for this entry."
+      : "The closest game landmark is **" + site.points[entry.point][0] + "**.";
+  const evidence =
+    site.index === 11
+      ? "Black Turtle Dive describes a stern start, and Private Scuba describes the alternative bow line at **Bow gun** (point 0). The exact stern attachment is simulated."
+      : entry.basis === "inferred" && entry.line
+        ? "Historical records show moorings in this area. Their locations and present condition remain unconfirmed."
+        : entry.basis === "inferred"
+          ? "The references describe the setting. They do not establish a reliable fixed entry."
+          : "The selected position is approximate. Actual entries vary with conditions.";
+  return [
+    "## Boat and descent",
+    "",
+    "**" + basis + ".** " + entry.note,
+    "",
+    landmark + " " + evidence,
+    "",
+    "[Entry data](../../../src/sites/entries.js) · " +
+      sourceLinks(site, entry.sources),
+    "",
+  ];
+}
+
+function guidedRoute(site) {
+  const route = routes[site.index];
+  assert(
+    route?.note && route.basis && route.sources?.length,
+    "Missing route for " + site.name,
+  );
+  assert.equal(
+    site.points.length,
+    5,
+    "Expected five landmarks for " + site.name,
+  );
+  assert.deepEqual(
+    route.order.toSorted((a, b) => a - b),
+    [0, 1, 2, 3, 4],
+    "Each landmark must appear once in " + site.name,
+  );
+  return [
+    "## Guided route",
+    "",
+    route.note,
+    "",
+    ...route.order.map((index, i) => {
+      const [label, , depth] = site.points[index];
+      return `${i + 1}. ${label} · ${depth} m`;
+    }),
+    "",
+    route.basis +
+      " The depths are game values. Never use this route for dive planning.",
+    "",
+    "[Route data](../../../src/sites/routes.js) · " +
+      sourceLinks(site, route.sources),
+    "",
+  ];
+}
+
+export function siteSources({ sites, texts, scope, coverage }) {
+  const pages = new Map();
+  assert.equal(
+    Object.keys(entries).length,
+    sites.length,
+    "Expected one entry per site",
+  );
+  assert.equal(
+    Object.keys(routes).length,
+    sites.length,
+    "Expected one guided route per site",
+  );
+  const visibility = byId(texts.get("docs/visibility.md")),
+    counts = byId(texts.get("docs/wildlife.md"));
+  const definitions = siteDefinitions(texts);
+  const { refs, clips, sections, observations } = supplementalNotes(texts);
+  const queue = rows(texts.get("docs/review-queue.md"));
+  const home = [
+    "# Dive site sources",
+    "",
+    "Each page connects a game scene to frame observations, guide ranges, model references and open questions. The regions follow the [game menu](../../src/controls/navigation.js). IDs stay the same when you switch regions.",
+    "",
+    "[Link register](../sources.md) · [Review queue](../review-queue.md) · [Wildlife inventory](../wildlife.md) · [Coast](../coast.md) · [Asset credits](../credits.md)" +
+      (texts.has("docs/geography.md") ? " · [Geography](../geography.md)" : ""),
+    "",
+    "| Region | Scenes | Site records |",
+    "| --- | ---: | --- |",
+  ];
+  for (const area of regions) {
+    const group = sites.filter((s) => region(s) === area).sort(byName);
+    assert(group.length, "Empty region " + area);
+    const directory = slug(area) + "/README.md";
+    home.push(
+      `| ${link(area, directory)} | ${group.length} | ${group.map((s) => link(s.name, recordPath(s))).join(" · ")} |`,
+    );
+    const regional = [
+      "# " + area,
+      "",
+      "[All regions](../README.md) · [Source register](../../sources.md) · [Regional wildlife](../../wildlife.md#" +
+        slug(area) +
+        ")",
+      "",
+      "Select a site to compare its game settings with the observations behind it. The scope column describes how precisely the main film identifies the location.",
+      "",
+      "| ID | Site | Main film | Scope | Game visibility | Guide range |",
+      "| --- | --- | --- | --- | ---: | ---: |",
+    ];
+    for (const site of group) {
+      const id = site.index,
+        film = coverage.get(id),
+        [, , preset, range, guide] = visibility.get(id);
+      assert.equal(
+        visibility.get(id)[1],
+        site.name,
+        "Mismatched visibility record for " + site.name,
+      );
+      const [, preview, highlight, swimmers, macro, reef, leader, form] =
+        counts.get(id);
+      assert.equal(
+        highlight,
+        specials[id][0],
+        "Refresh the inventory for " + site.name,
+      );
+      assert(
+        preview.startsWith("[" + site.name + "]("),
+        "Mismatched wildlife record for " + site.name,
+      );
+      const { location, guides } = definitions.get(id);
+      const outer = film.location === "references-outer-gulf.md";
+      const precision = scope[id] ?? "Named site";
+      const note = outer ? film.cells[4] : film.cells.slice(3).join(" ");
+      assert(
+        film.cells.length === 5 &&
+          note &&
+          guide.includes("](http") &&
+          film.times.match(/\d+:\d\d/),
+        "Incomplete source record for " + site.name,
+      );
+      const filmLabel = linksFrom(film.cells[1])[0].label.split(" · ")[0];
+      assert(
+        site.name.startsWith(filmLabel) || filmLabel.startsWith(site.name),
+        "Mismatched film for " + site.name,
+      );
+      regional.push(
+        `| ${id} | ${link(site.name, stem(site) + ".md")} | ${timedLinks(film)} | ${precision} | ${preset} m | ${link(range + " m", linksFrom(guide)[0].url)} |`,
+      );
+      const page = [
+        "# " + site.name,
+        "",
+        `[${area}](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene ${id}](${location})`,
+        "",
+        "## Observed on film",
+        "",
+        `${film.cells[1]} · ${timedLinks(film)} · [Frame notes](../../${film.location})`,
+        "",
+        "**" + precision + ".** " + (outer ? film.cells[2] + " " : "") + note,
+      ];
+      if (clips.has(id))
+        page.push(
+          "",
+          "Other films cover multiple sites. Individual shots remain unassigned.",
+          "",
+          clips.get(id).join(" · "),
+        );
+      if (observations.has(id))
+        page.push(
+          "",
+          "### Supporting observations",
+          "",
+          observations.get(id).join("\n\n"),
+        );
+      page.push(
+        "",
+        "## Visibility and site references",
+        "",
+        `The [game preset](../../visibility.md) is **${preset} m**. The guide gives **${range} m**. Conditions vary.`,
+        "",
+        guide,
+      );
+      const notes = [...(sections.get(id) ?? [])];
+      if (id === 40) notes.push("[Hull and descent line](../../hardeep.md)");
+      if (notes.length) page.push("", notes.join(" · "));
+      const seen = new Set(page.join("\n").match(urls) ?? []);
+      const additional = [];
+      for (const ref of linksFrom((refs.get(id) ?? []).join("\n"))) {
+        if (!seen.has(ref.url)) {
+          if (/^\d+:\d\d$/.test(ref.label) && additional.length)
+            additional[additional.length - 1] += " · " + ref.md;
+          else additional.push(ref.md);
+        }
+        seen.add(ref.url);
+      }
+      if (additional.length)
+        page.push(
+          "",
+          "Additional references from the site notes",
+          "",
+          ...additional.map((l) => "- " + l),
+        );
+      const extra = [...new Set(guides)].filter((g) => !seen.has(g));
+      if (extra.length)
+        page.push(
+          "",
+          "The scene code also cites " +
+            extra
+              .map((g) => link(new URL(g).hostname.replace(/^www\./, ""), g))
+              .join(" · ") +
+            ".",
+        );
+      const render = preview.slice(preview.indexOf("](") + 2, -1);
+      page.push(
+        "",
+        ...descent(site),
+        ...guidedRoute(site),
+        "## In the simulation",
+        "",
+        `[Game preview](../../${render}) · Use **6** for **${highlight}**. ${site.description}`,
+        "",
+        `At full density the [inventory](../../wildlife.md#${slug(area)}) counts **${swimmers} swimmers**, **${macro} macro animals** and **${reef} reef placements** across the scene. The most common swimmer is ${leader.toLowerCase()} and the leading reef category is ${form.toLowerCase()}. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.`,
+      );
+      const { fish, forms } = wildlife(texts, area, site);
+      if (fish.length || forms.length)
+        page.push(
+          "",
+          "### Visual references",
+          "",
+          "The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.",
+          "",
+          ...fish.map(([name, ref]) => "- " + name + " · " + ref),
+          ...forms.map(
+            ([, name, details]) =>
+              "- " +
+              name +
+              " · " +
+              linksFrom(details)
+                .map(({ md }) => md)
+                .join(" · "),
+          ),
+        );
+      const pending = queue.filter(([subject]) =>
+        site.name.startsWith(subject.split(",")[0]),
+      );
+      if (pending.length)
+        page.push(
+          "",
+          "## Pending checks",
+          "",
+          ...pending.map(
+            ([, source, reason]) => "- " + source + " · " + reason,
+          ),
+        );
+      page.push(
+        "",
+        "[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)",
+        "",
+      );
+      pages.set(sitePath(site), page.join("\n"));
+    }
+    regional.push(
+      "",
+      "## Regional references",
+      "",
+      "Regional studies and identification guides inform the model selection. Their coverage may extend beyond this area. See the individual scene pages for evidence tied to a particular location.",
+      "",
+      ...regionalSources(texts, area).map((r) => "- " + r),
+      "",
+    );
+    pages.set("sites/" + directory, regional.join("\n"));
+  }
+  home.push(
+    "",
+    "## Reading the evidence",
+    "",
+    "Each timestamp opens the sampled moment in the original film. A named site still leaves the camera position uncertain. Island chapters, regional footage and mixed-site films offer weaker evidence. The Losin sectors share reef footage. Video colour depends on camera processing and light.",
+    "",
+    "Guide ranges can describe an entire island group. The simulation chooses a starting visibility in metres, which players can adjust independently of fish density. Game counts describe all generated placements at full density, including animals outside the camera view. These reconstructions are unsuitable for dive planning.",
+    "",
+    "## Updating the records",
+    "",
+    "Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. New site sections in the wreck, wildlife or geography notes use `## 11 · HTMS Sattakut` with the matching game ID. Keep unverified leads in the [review queue](../review-queue.md).",
+    "",
+    "Run `npm run inventory` after changing wildlife, then `npm run sources`. Commit the generated records together with their inputs. Run `npm run check:sources` to check the records against the notes offline. The check cannot test whether a publisher still offers a video.",
+    "",
+  );
+  pages.set("sites/README.md", home.join("\n"));
+  assert.equal(
+    pages.size,
+    sites.length + regions.length + 1,
+    "Every game site and region needs a unique source record",
+  );
+  return pages;
+}

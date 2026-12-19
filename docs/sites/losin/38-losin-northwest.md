@@ -1,0 +1,67 @@
+# Losin Northwest
+
+[Losin](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 38](../../../src/sites/outer-gulf.js#L462)
+
+## Observed on film
+
+[Losin Northwest · Down by the Sea](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=35s) · [0:35](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=35s), [0:52](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=52s), [1:07](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=67s) · [Frame notes](../../references-outer-gulf.md)
+
+**Reef-wide.** Ko Losin reef confirmed. The film does not distinguish the northwest and south sectors. A silver jack and a nearly black one cross deep blue water together. A close-up shows dense tan lobes with finely dotted surfaces. Farther along, dozens of dark oval fish crowd yellow-brown coral heads over pale rubble.
+
+### Supporting observations
+
+At Losin, [an August 2017 survey](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) recorded 77–97% live coral cover at four south and west stations dominated by *Acropora*. The two eastern stations had 45–52% cover, including large *Porites* and *Pocillopora* colonies. [Michael Newman’s 2022 film description](https://www.youtube.com/watch?v=_3ZHZsF00mc) also lists a green turtle, humphead parrotfish, jacks and jellyfish. Playback of this additional film was unavailable, and the description does not place these animals in a specific sector.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **25 m**. The guide gives **20–30 m**. Conditions vary.
+
+[Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Island estimate. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/losin) gives a lower island range of 10–20 m.
+
+[Wildlife notes](../../sattakut.md#38--losin-northwest) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+
+The scene code also cites [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3).
+
+## Boat and descent
+
+**Inferred game approach.** The boat drops the group over the northwest shelf within sight of the reef rock.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin)
+
+## Guided route
+
+Follow the western ridge out to the fans and return over the table corals.
+
+1. Western ridge · 14.4 m
+2. Deep fan garden · 23 m
+3. Northern spur · 18 m
+4. Table coral shelf · 6.7 m
+5. Central shoulder · 3 m
+
+The survey describes habitats in different reef sectors. The northwest stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/38-losin-northwest.jpg) · Use **6** for **Acropora shelf**. On the northwest side of Losin, table corals spread across a wide shelf. Follow the western ridges from the central rock to the outer fan gardens.
+
+At full density the [inventory](../../wildlife.md#losin) counts **19,222 swimmers**, **59 macro animals** and **17,548 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Yellowband fusilier · [*Pterocaesio chrysozona*](https://fishesofaustralia.net.au/home/species/542)
+- Rainbow runner · [*Elagatis bipinnulata*](https://australian.museum/learn/animals/fishes/rainbow-runner-elagatis-bipinnulata-quoy-gaimard-1825/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+## Pending checks
+
+- [Michael Newman’s film](https://www.youtube.com/watch?v=_3ZHZsF00mc) · Description reviewed. No confirmed dive frame during the playback attempt. Verify which parts of the reef are visible.
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

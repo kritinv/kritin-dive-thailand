@@ -1,0 +1,69 @@
+# King Cruiser Wreck
+
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 9](../../../src/sites/sites.js#L414)
+
+## Observed on film
+
+[King Cruiser Wreck](https://www.youtube.com/watch?v=8RBTL3hMSZ4) · [0:31](https://www.youtube.com/watch?v=8RBTL3hMSZ4&t=31s), [0:54](https://www.youtube.com/watch?v=8RBTL3hMSZ4&t=54s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** Many small orange fish occupy the gaps in a ladder. A tightly packed school of silver fish with yellow tails and yellow stripes passes over the growth. The ladder, horizontal bars and surrounding metal are heavily encrusted. Branching white, lilac and dark pink soft corals stand out against blue-violet haze.
+
+Other films cover multiple sites. Individual shots remain unassigned.
+
+[King Cruiser, Shark Point and Anemone Reef film](https://www.youtube.com/watch?v=qtcwj8vsRTA&t=45s)
+
+### Supporting observations
+
+[King Cruiser · Indepth Dive Centre](https://www.youtube.com/watch?v=S0g4OJmGaVk) · [0:55](https://www.youtube.com/watch?v=S0g4OJmGaVk&t=55s), [1:24](https://www.youtube.com/watch?v=S0g4OJmGaVk&t=84s), [1:51](https://www.youtube.com/watch?v=S0g4OJmGaVk&t=111s), [2:46](https://www.youtube.com/watch?v=S0g4OJmGaVk&t=166s), [3:41](https://www.youtube.com/watch?v=S0g4OJmGaVk&t=221s)
+
+Encrusted, diagonal rails frame a dark gap under the deck. Small dark and yellow-tailed fish cluster around an upright and the divers beside it. White and lilac branching growth covers a fallen pipe. A black urchin is visible at the edge. A tilted section has broken supports and growth along its rim. Strong blue haze softens distant details.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **11 m**. The guide gives **5–20 m**. Conditions vary.
+
+[Phuket 101](https://www.phuket101.net/the-king-cruiser-wreck/)
+
+[Wreck details](../../wrecks.md#9--king-cruiser) · [Wildlife notes](../../sattakut.md#9--king-cruiser-wreck) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+
+Additional references from the site notes
+
+- [IDC Phuket](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/)
+- [The King Cruiser wreck report](https://www.thailand-diving.org/english/wreck-thailand.com/king-cruiser.php)
+
+## Boat and descent
+
+**Reported approach.** The stern line brings the winch end of the ferry into view.
+
+The closest game landmark is **Stern winch**. The selected position is approximate. Actual entries vary with conditions.
+
+[Entry data](../../../src/sites/entries.js) · [phuket101.net](https://www.phuket101.net/the-king-cruiser-wreck/) · [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/king-cruiser-wreck/)
+
+## Guided route
+
+Explore the stern winch and car deck, then come back from the anchors over the bridge and roof.
+
+1. Stern winch · 20 m
+2. Car deck · 24 m
+3. Bow anchors · 22 m
+4. Bridge · 16 m
+5. Collapsed roof · 18 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [phuket101.net](https://www.phuket101.net/the-king-cruiser-wreck/) · [idcphuket.com](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/09-king-cruiser-wreck.jpg) · Use **6** for **Broken rails**. Circle the stern and follow the broken deck toward the bridge. This game imagines the interior of the collapsed ferry and its schools of snapper.
+
+At full density the [inventory](../../wildlife.md#south-andaman) counts **18,996 swimmers**, **22 macro animals** and **114 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

@@ -1,0 +1,160 @@
+// Fish shaders describe the surface in undeformed body coordinates. A
+// pixel's footprint in this frame tells us which details will resolve,
+// regardless of the animal's size, screen density or camera field of view.
+const textureFunctions = `
+float scaleHash(vec2 p){
+  vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));
+  q+=dot(q,q.yzx+33.33);
+  return fract((q.x+q.y)*q.z);
+}
+float scaleNoise(vec2 p){
+  vec2 q=floor(p);
+  vec2 f=smoothstep(vec2(0.),vec2(1.),fract(p));
+  return mix(mix(scaleHash(q),scaleHash(q+vec2(1.,0.)),f.x),
+             mix(scaleHash(q+vec2(0.,1.)),scaleHash(q+1.),f.x),f.y)-.5;
+}
+vec3 surfaceAxis(vec2 uv, vec3 dx, vec3 dy){
+  vec3 axis=uv.x*dx+uv.y*dy;
+  return axis*inversesqrt(max(dot(axis,axis),1e-19));
+}
+`;
+
+// A radial iris, rounded pupil and two catchlights. Keep the original
+// projected eye centres and radii chosen for each species.
+const iris = `
+vec3 eye(vec3 paint, vec2 q) {
+  float d=length(q);
+  float px=max(.005,.56*fwidth(d));
+  if(d>1.4+px)return paint;
+  float a=atan(q.y,q.x+.00001);
+  float fibers=(.12*sin(43.*a)+.065*sin(74.*a+d*17.))*(1.-smoothstep(.02,.17,px));
+  vec3 iris=mix(vec3(.284,.254,.147),vec3(.884,.818,.532),.54-.33*q.y+fibers);
+  vec3 socket=mix(vec3(.052,.075,.061),paint,.16);
+  vec3 sphere=mix(iris,socket,smoothstep(.944-px,.944+px,d));
+  vec3 pupil=vec3(.017,.032,.039)+vec3(.027,.059,.069)*smoothstep(-.14,.57,q.y);
+  sphere=mix(pupil,sphere,smoothstep(.65-px,.65+px,d));
+  sphere+=.38*exp(-7.*dot(q-vec2(.18,.44),q-vec2(.18,.44)));
+  sphere=mix(sphere,vec3(.924,.974,1.),1.-smoothstep(.111-px,.111+px,length(q-vec2(.211,.356))));
+  return mix(sphere,paint,smoothstep(1.17-px,1.17+px,d));
+}
+`;
+
+// Stagger the curved overlapping rows, bend the lateral line toward the
+// peduncle, and use the local slope of each plate to break up highlights.
+const scaleRows = `
+  float lateral=skinPos.y-.057*smoothstep(-.237,.241,skinPos.x);
+  vec2 cell=vec2(skinPos.x*48.+lateral*lateral*22.,lateral*68.);
+  cell+=.117*vec2(sin(41.*skinPos.y),sin(19.*skinPos.x));
+  float v=fract(cell.y)-.5;
+  cell.x+=.5*floor(cell.y)+.89*v*v;
+  float u=fract(cell.x);
+  float pigment=scaleHash(floor(cell))-.5;
+  float aa=clamp(footprint*41.,.036,.36);
+  float seam=1.-smoothstep(.021,.021+aa,min(u,1.-u));
+  float lip=1.-smoothstep(.061,.061+aa,abs(u-.144));
+  float rowMask=1.-smoothstep(.32,.51,abs(v));
+  float relief=plates*rowMask;
+  float variation=scaleNoise(skinPos.xy*vec2(30.,85.));
+  float flecks=scaleNoise(skinPos.xy*vec2(127.,253.))*fine;
+  float opal=.23*lip-.34*seam+.126*pigment;
+  diffuseColor.rgb*=1.+relief*opal+.14*detail*variation+.073*flecks;
+  diffuseColor.rgb+=relief*lip*vec3(.014,.029,.031);
+  specularStrength*=1.+relief*(1.26*lip-.57*seam+.37*pigment);
+  float ripple=.081*sin(6.283*u)+.147*(seam-lip);
+  slopeX=relief*ripple;
+  slopeY=relief*(.181*v+.137*v*ripple);
+`;
+
+const finRays = `
+  // Spokes radiate from the base of the fin. The thinner web between
+  // them reflects more blue light than the opaque rays.
+  bool tailFin=skinPos.x<-.31;
+  vec2 root=tailFin?vec2(-skinPos.x-.31,skinPos.y):
+    (sectionId>1.5?vec2(abs(skinPos.z)-.04,skinPos.x-.187):vec2(abs(skinPos.y)-.046,skinPos.x));
+  float theta=atan(root.y,root.x+.0001);
+  float radius=length(root);
+  float rib=pow(.5+.5*cos(theta*55.+radius*6.),7.);
+  float web=scaleNoise(vec2(radius*76.,theta*25.));
+  float soft=.5+.5*sin(radius*194.);
+  float visibleRays=detail*smoothstep(.023,.096,radius)*(1.-smoothstep(.002,.013,footprint));
+  diffuseColor.rgb*=1.+visibleRays*(.309*rib+.162*web+.043*soft-.163);
+  diffuseColor.rgb+=visibleRays*vec3(.006,.019,.021)*(1.-rib);
+  slopeY=.087*visibleRays*sin(theta*55.);
+`;
+
+// Sharks and rays have denticles instead of overlapping bony scales.
+// Preserve the large anatomical markings underneath the speckled surface.
+const sharkSkin = `
+  vec2 plane=vec2(skinPos.x,skinPos.y-abs(skinPos.z)*.76);
+  float flecks=scaleNoise(plane*vec2(557.,731.));
+  float mottles=scaleNoise(plane*vec2(84.,149.));
+  float pores=scaleNoise(plane*vec2(208.,354.));
+  float micro=1.-smoothstep(.001,.006,footprint);
+  diffuseColor.rgb*=1.+detail*(.204*mottles+.191*pores*fine+.213*flecks*micro);
+  slopeX=.081*micro*pores;
+  slopeY=.105*micro*flecks;
+  specularStrength*=1.+.72*mottles*detail;
+`;
+
+const softSkin = `
+  vec2 uvSkin=vec2(skinPos.x,skinPos.y+abs(skinPos.z)*.63);
+  float mottle=scaleNoise(uvSkin*vec2(63.,104.));
+  float grain=scaleNoise(uvSkin*315.);
+  diffuseColor.rgb*=1.+detail*(.19*mottle+.18*grain*fine);
+  slopeX=.054*grain*fine;
+  slopeY=.047*mottle*detail;
+`;
+
+function detailShader(extra, pattern) {
+  const position = extra ? "coordinates" : "skinPoint";
+  const section = extra ? "part" : "skinSection";
+  return `#include <normal_fragment_maps>
+  {
+    vec3 skinPos=${position};
+    float sectionId=${section};
+    vec3 gx=dFdx(skinPos),gy=dFdy(skinPos);
+    float footprint=max(length(gx),length(gy));
+    vec3 dx=-dFdx(vViewPosition),dy=-dFdy(vViewPosition);
+    if(footprint<.034){
+      float detail=1.-smoothstep(.006,.034,footprint);
+      float fine=1.-smoothstep(.002,.009,footprint);
+      float plates=(1.-smoothstep(.004,.016,footprint))*(1.-smoothstep(.189,.281,skinPos.x));
+      float slopeX=0.,slopeY=0.;
+      ${pattern}
+      vec3 tangent=surfaceAxis(vec2(gx.x,gy.x),dx,dy);
+      vec3 bitangent=surfaceAxis(vec2(gx.y,gy.y),dx,dy);
+      normal=normalize(normal+slopeX*tangent+slopeY*bitangent);
+      float fresnel=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
+      diffuseColor.rgb+=vec3(.009,.024,.031)*fresnel*detail;
+    }
+  }`;
+}
+
+const enhanced = new WeakSet();
+export function enhanceFish(material) {
+  if (!material.isMeshPhongMaterial || enhanced.has(material)) return;
+  enhanced.add(material);
+  const name = material.customProgramCacheKey();
+  const previous = material.onBeforeCompile.bind(material);
+  material.customProgramCacheKey = () => name + "-scales";
+  material.onBeforeCompile = (shader, renderer) => {
+    previous(shader, renderer);
+    const source = shader.fragmentShader;
+    const extra = source.includes("varying vec3 coordinates;");
+    if (!extra && !source.includes("varying vec3 skinPoint;")) return;
+    const bony = `if(sectionId>.5 || skinPos.x<-.34){${finRays}}else{${scaleRows}}`;
+    const pattern = /shark|manta ray|ribbontail/i.test(name)
+      ? sharkSkin
+      : /turtle|moray/i.test(name)
+        ? softSkin
+        : bony;
+    shader.fragmentShader =
+      textureFunctions +
+      source
+        .replace(/vec3 eye\(vec3 color, vec2 relative\)\s*\{[^}]*\}/, iris)
+        .replace(
+          "#include <normal_fragment_maps>",
+          detailShader(extra, pattern),
+        );
+  };
+}

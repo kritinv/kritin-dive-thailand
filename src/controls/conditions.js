@@ -1,0 +1,117 @@
+// Typical visibility with good-day fish presets, not forecasts. Visibility is the approximate
+// horizontal range at which object contrast has fallen to about one quarter.
+// [visibility, current m/s, direction of flow, surface colour, sunlight, suspended particles]
+const presets = [
+  [24, 0.25, 205, 0x168bdc, 88, 38],
+  [26, 0.28, 232, 0x19bbd6, 97, 23],
+  [24, 0.34, 333, 0x0f99dc, 94, 30],
+  [23, 0.22, 162, 0x149cb9, 81, 28],
+  [19, 0.32, 206, 0x1162bf, 91, 43],
+  [22, 0.36, 88, 0x196edd, 95, 31],
+  [16, 0.14, 178, 0x077fea, 94, 32],
+  [17, 0.25, 92, 0x2b83b6, 82, 49],
+  [12, 0.19, 183, 0x34b7a8, 90, 63],
+  [11, 0.16, 12, 0x3a6cae, 70, 72],
+  [12, 0.12, 153, 0x288da6, 76, 61],
+  [14, 0.09, 222, 0x4788af, 87, 50],
+  [19, 0.18, 34, 0x1e7fe1, 92, 37],
+  [16, 0.08, 91, 0x259ed8, 96, 42],
+  [15, 0.14, 210, 0x1c89bf, 82, 48],
+  [18, 0.04, 356, 0x44b0d6, 100, 26],
+  [16, 0.21, 186, 0x1697ab, 88, 39],
+  [10, 0.03, 296, 0x5ac4b0, 100, 38],
+  [14, 0.12, 144, 0x298caa, 79, 48],
+  [17, 0.11, 315, 0x12b6c3, 93, 33],
+  [16, 0.15, 126, 0x26b2a2, 98, 47],
+  [14, 0.18, 42, 0x3abfba, 90, 48],
+  [12, 0.18, 353, 0x49c2d1, 96, 54],
+  [14, 0.15, 182, 0x217f96, 78, 55],
+  [25, 0.21, 119, 0x126ed0, 95, 25],
+  [24, 0.14, 268, 0x2ebad7, 99, 28],
+  [24, 0.32, 283, 0x1767be, 85, 23],
+  [22, 0.28, 225, 0x0e8fdb, 91, 32],
+  [19, 0.07, 59, 0x42d7c8, 99, 29],
+  [17, 0.12, 355, 0x25c9bb, 91, 34],
+  [10, 0.24, 135, 0x469ea9, 76, 71],
+  [12, 0.21, 95, 0x309c98, 82, 59],
+  [16, 0.23, 280, 0x3297d5, 87, 48],
+  [13, 0.13, 125, 0x36b1a1, 95, 53],
+  [14, 0.14, 175, 0x257eca, 96, 40],
+  [13, 0.1, 275, 0x429eaf, 99, 61],
+  [15, 0.21, 115, 0x288e9a, 88, 49],
+  [19, 0.24, 145, 0x1b88ba, 93, 43],
+  [25, 0.25, 275, 0x0e64c5, 96, 24],
+  [23, 0.28, 230, 0x1753bc, 95, 28],
+  [8, 0.38, 195, 0x43acaa, 91, 87],
+];
+export function defaults(site) {
+  const [visibility, current, bearing, color, sun, particles] =
+    presets[site.index];
+  const direction = Math.round(bearing / 5) * 5;
+  return {
+    visibility,
+    current,
+    direction,
+    color,
+    sun,
+    particles,
+    fish: 100,
+    buoyancy: 0,
+  };
+}
+
+export function conditionControls(container, site, settings) {
+  const specs = [
+    ["fish", "Fish density", 0, 100, 1, "%"],
+    ["visibility", "Visibility", 2, 50, 1, " m"],
+    ["current", "Current speed", 0, 1.2, 0.01, " m/s"],
+    ["direction", "Flow toward", 0, 355, 5, "°"],
+    ["buoyancy", "Buoyancy drift", -18, 18, 1, " cm/s"],
+    ["particles", "Particles", 0, 100, 1, "%"],
+    ["sun", "Sunlight", 15, 100, 1, "%"],
+  ];
+  container.innerHTML =
+    '<div class="row"><small>Conditions</small><button id="done" aria-label="Close conditions">✕</button></div><h2>' +
+    site.name +
+    "</h2>";
+  const sliders = [];
+  for (const [key, label, min, max, step, unit] of specs) {
+    const row = document.createElement("label");
+    row.innerHTML =
+      label +
+      '<output></output><input type="range" min="' +
+      min +
+      '" max="' +
+      max +
+      '" step="' +
+      step +
+      '">';
+    const slider = row.querySelector("input"),
+      value = row.querySelector("output");
+    const display = () => {
+      value.value =
+        (key === "current" ? settings[key].toFixed(2) : settings[key]) + unit;
+      slider.value = settings[key];
+    };
+    slider.oninput = () => {
+      settings[key] = Number(slider.value);
+      display();
+    };
+    sliders.push(display);
+    display();
+    container.append(row);
+  }
+  const note = document.createElement("p");
+  note.textContent =
+    "100% simulates a busy day. Visibility starts at a typical estimate for this site.";
+  const reset = document.createElement("button");
+  reset.textContent = "Reset site conditions";
+  reset.onclick = () => {
+    Object.assign(settings, defaults(site));
+    sliders.forEach((fn) => fn());
+  };
+  const display = document.createElement("div");
+  display.className = "row quality";
+  display.innerHTML = 'Render quality <button id="quality"></button>';
+  container.append(display, note, reset);
+}

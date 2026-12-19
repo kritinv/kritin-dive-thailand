@@ -1,0 +1,306 @@
+import { routes } from "../sites/routes.js";
+import { lineFoot, approach } from "../sites/approach.js";
+import { extraViews } from "../sites/views.js";
+const TAU = Math.PI * 2;
+const accent = "#91f0dc";
+const compass = document.querySelector("#compass").getContext("2d");
+const radar = document.querySelector("#radar").getContext("2d");
+
+export function drawCompass(angle) {
+  const g = compass;
+  g.clearRect(0, 0, 620, 118);
+  g.save();
+  g.translate(310, 8);
+  g.font = "500 22px Condensed,sans-serif";
+  g.textAlign = "center";
+  g.shadowColor = "#001826";
+  g.shadowBlur = 6;
+  for (let i = Math.floor(angle / 5) * 5 - 50; i <= angle + 50; i += 5) {
+    const x = (i - angle) * 6;
+    g.globalAlpha = Math.max(0, 1 - (x / 305) ** 2);
+    const v = ((i % 360) + 360) % 360;
+    const cardinal = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][v / 45];
+    g.fillStyle = cardinal ? accent : "#fff";
+    g.fillRect(x - 1, 45, 2, cardinal ? 22 : v % 15 ? 9 : 15);
+    if (v % 15 === 0) g.fillText(cardinal || v, x, 30);
+  }
+  g.globalAlpha = 1;
+  g.fillStyle = accent;
+  g.beginPath();
+  g.moveTo(-9, 94);
+  g.lineTo(0, 78);
+  g.lineTo(9, 94);
+  g.fill();
+  g.restore();
+}
+
+// The local chart has several locations stacked at different depths. Give
+// each badge space and use its drawn position for hit testing.
+function chartMarkers(site, special, k, eye) {
+  const occupied = [
+    [eye.x * k, eye.z * k],
+    [site.boat[0] * k, site.boat[1] * k],
+  ];
+  const markers = [];
+  function place(i, x, z, color) {
+    const anchorX = x * k,
+      anchorZ = z * k;
+    let px = anchorX,
+      pz = anchorZ;
+    search: for (let r = 0; r <= 110; r += 11) {
+      const count = r ? 24 : 1;
+      for (let j = 0; j < count; j++) {
+        const angle = (j * TAU) / count - Math.PI / 2;
+        px = anchorX + r * Math.cos(angle);
+        pz = anchorZ + r * Math.sin(angle);
+        if (Math.hypot(px, pz) > 128) continue;
+        if (occupied.every(([a, b]) => Math.hypot(px - a, pz - b) >= 21.9))
+          break search;
+      }
+    }
+    occupied.push([px, pz]);
+    markers.push({ i, x: px, z: pz, anchorX, anchorZ, color });
+  }
+  site.points.forEach(([, x, , z], i) => place(i, x, z));
+  if (special) place(5, special[1], special[3], "#ffab79");
+  extraViews(site).forEach(([, x, , z], n) => place(6 + n, x, z, "#ffab79"));
+  place(-1, site.spawn[0], site.spawn[2], "#81e4cf");
+  return markers;
+}
+
+export function makeChart(site, floor, special) {
+  const layer = document.createElement("canvas"),
+    n = 640;
+  layer.width = layer.height = n;
+  const ctx = layer.getContext("2d");
+  const image = ctx.createImageData(n, n);
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      const x = site.radius * ((i * 2) / n - 1),
+        z = site.radius * ((j * 2) / n - 1);
+      const depth = -floor(x, z);
+      const light = Math.max(0, 1 - depth / site.maxDepth);
+      const relief = Math.tanh(
+        (floor(x - 0.7, z - 0.7) - floor(x + 0.7, z + 0.7)) * 0.68,
+      );
+      const contour =
+        Math.abs(depth - 3 * Math.round(depth / 3)) < 0.14 ? 0.23 : 0;
+      const shade = Math.min(1, (light + contour * 0.6 + relief * 0.27) * 0.93);
+      const k = (j * n + i) * 4;
+      image.data.set(
+        [
+          31 + 135 * shade,
+          107 + 143 * shade,
+          125 + 109 * shade,
+          68 + 182 * shade,
+        ],
+        k,
+      );
+    }
+  ctx.putImageData(image, 0, 0);
+  ctx.translate(n / 2, n / 2);
+  ctx.scale(n / (2 * site.radius), n / (2 * site.radius));
+  ctx.fillStyle = "#619caa";
+  ctx.strokeStyle = "#d4faff99";
+  ctx.lineWidth = 0.45;
+  if (site.index === 9) {
+    ctx.beginPath();
+    ctx.moveTo(-12, 42);
+    ctx.lineTo(-12, -32);
+    ctx.lineTo(0, -43);
+    ctx.lineTo(12, -32);
+    ctx.lineTo(12, 42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeRect(-9, -25, 18, 55);
+  }
+  if (site.index === 10 || site.index === 11 || site.index === 40) {
+    const [w, l] =
+      site.index === 10 ? [15, 100] : site.index === 40 ? [6, 68] : [7, 49];
+    ctx.fillRect(-w / 2, -l / 2, w, l);
+    ctx.strokeRect(-w / 2, -l / 2, w, l);
+    ctx.strokeRect(-w * 0.33, -l * 0.36, w * 0.66, l * 0.29);
+  }
+  if (site.index === 3) {
+    for (const [x, z, rx, rz] of [
+      [-13, 0, 11, 18],
+      [12, 6, 9, 13],
+      [28, -6, 6, 12],
+      [0, -15, 14, 5],
+    ]) {
+      ctx.beginPath();
+      ctx.ellipse(x, z, rx, rz, 0.3, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+  if (site.index === 7) ctx.strokeRect(-19, -9, 6, 6);
+  return (eye, heading, found, target = null) => {
+    const g = target ? target.getContext("2d") : radar;
+    const size = g.canvas.width,
+      scale = size / 344;
+    g.save();
+    g.scale(scale, scale);
+    g.clearRect(0, 0, 344, 344);
+    g.translate(172, 172);
+    function circle(x, y, r, stroke, fill) {
+      g.beginPath();
+      g.arc(x, y, r, 0, TAU);
+      g.closePath();
+      if (fill) {
+        g.fillStyle = fill;
+        g.fill();
+      }
+      if (stroke) {
+        g.strokeStyle = stroke;
+        g.stroke();
+      }
+    }
+    g.lineWidth = 2;
+    circle(0, 0, 170, "#cfffff88", "#01162790");
+    circle(0, 0, 136, "#b6fff444");
+    g.save();
+    g.clip();
+    const extent = Math.max(
+      site.index === 40 && target ? 151 : site.radius,
+      Math.hypot(eye.x, eye.z) * 1.08,
+      Math.hypot(...site.boat) * 1.08,
+    );
+    site.chartExtent = extent;
+    const chartRadius = (136 * site.radius) / extent;
+    g.drawImage(
+      layer,
+      -chartRadius,
+      -chartRadius,
+      chartRadius * 2,
+      chartRadius * 2,
+    );
+    g.strokeStyle = "#cbffee2b";
+    for (let i = -120; i < 136; i += 40) {
+      g.beginPath();
+      g.moveTo(-136, i);
+      g.lineTo(136, i);
+      g.moveTo(i, -136);
+      g.lineTo(i, 136);
+      g.stroke();
+    }
+    const k = 136 / extent;
+    if (target) {
+      g.save();
+      g.strokeStyle = "#8df6da";
+      g.setLineDash([3, 3]);
+      g.lineWidth = 1.35;
+      const [x, z] = approach(site);
+      g.beginPath();
+      g.moveTo(x * k, z * k);
+      for (const id of routes[site.index].order) {
+        const [, a, , b] = site.points[id];
+        g.lineTo(a * k, b * k);
+      }
+      g.stroke();
+      g.restore();
+    }
+    if (lineFoot(site)) {
+      const [x, z] = approach(site);
+      circle(x * k, z * k, 4.4, "#151f2c", "#ffb26e");
+    }
+    g.save();
+    g.translate(eye.x * k, eye.z * k);
+    g.rotate(heading);
+    const beam = g.createRadialGradient(0, 0, 0, 0, 0, 87);
+    beam.addColorStop(0, "#ffde6fee");
+    beam.addColorStop(1, "#ffe57500");
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.arc(0, 0, 87, -2.33, -0.81);
+    g.fillStyle = beam;
+    g.fill();
+    g.restore();
+    g.restore();
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    for (let i = 0; i < 60; i++) {
+      g.save();
+      g.rotate((i * TAU) / 60);
+      g.fillStyle = "#cefff688";
+      if (i % 15 !== 0) g.fillRect(-1, -161, 2, i % 5 ? 6 : 12);
+      g.restore();
+    }
+    g.font = "500 22px Condensed,sans-serif";
+    for (let i = 0; i < 4; i++) {
+      g.fillStyle = i ? "#d5f5f5" : "#fff";
+      g.fillText(
+        "NESW"[i],
+        Math.sin((i * TAU) / 4) * 153,
+        -Math.cos((i * TAU) / 4) * 153,
+      );
+    }
+    let markers;
+    if (target) {
+      markers = chartMarkers(site, special, k, eye);
+      for (const { x, z, anchorX, anchorZ, color } of markers) {
+        if (x === anchorX && z === anchorZ) continue;
+        g.beginPath();
+        g.moveTo(anchorX, anchorZ);
+        g.lineTo(x, z);
+        g.strokeStyle = "#051b25";
+        g.lineWidth = 2.6;
+        g.stroke();
+        g.strokeStyle = color || "#effafa";
+        g.lineWidth = 1;
+        g.stroke();
+        circle(anchorX, anchorZ, 2, "#051b25", color || "#effafa");
+      }
+      g.lineWidth = 1.5;
+      for (const { i, x, z, color } of markers) {
+        circle(
+          x,
+          z,
+          9,
+          "#051b25",
+          color || (found.has(i) ? accent : "#f2faff"),
+        );
+        g.font = "700 12px Manrope,sans-serif";
+        g.fillStyle = "#001e29";
+        g.fillText(i + 1, x, z + 0.25);
+      }
+    } else {
+      site.points.forEach(([, x, , z], i) =>
+        circle(x * k, z * k, 6, "#051b25", found.has(i) ? accent : "#f2faff"),
+      );
+    }
+    if (site.boat) {
+      const [bx, bz] = site.boat;
+      g.save();
+      g.translate(bx * k, bz * k);
+      g.rotate(site.boatHeading || 0);
+      g.fillStyle = "#89f4f2";
+      g.strokeStyle = "#0a3540";
+      g.beginPath();
+      g.moveTo(0, -9);
+      g.lineTo(5, -4);
+      g.lineTo(5, 8);
+      g.lineTo(-5, 8);
+      g.lineTo(-5, -4);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      g.restore();
+    }
+    g.translate(eye.x * k, eye.z * k);
+    g.rotate(heading);
+    g.fillStyle = "#fff";
+    g.strokeStyle = "#134453";
+    g.beginPath();
+    g.moveTo(0, -15);
+    g.lineTo(10, 10);
+    g.lineTo(0, 6);
+    g.lineTo(-10, 10);
+    g.closePath();
+    g.stroke();
+    g.fill();
+    g.restore();
+    return markers;
+  };
+}

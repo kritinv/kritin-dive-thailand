@@ -1,0 +1,67 @@
+# Losin South
+
+[Losin](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 39](../../../src/sites/outer-gulf.js#L508)
+
+## Observed on film
+
+[Losin South · Down by the Sea](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=101s) · [1:41](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=101s), [2:14](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=134s) · [Frame notes](../../references-outer-gulf.md)
+
+**Reef-wide.** Same reef-wide source. The exact sector is uncertain. Fine, dark branching staghorn-like coral covers the broad slope behind a diver. A later open-water shot isolates a yellow-tailed fish beside rising bubbles against an indigo-blue background.
+
+### Supporting observations
+
+At Losin, [an August 2017 survey](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) recorded 77–97% live coral cover at four south and west stations dominated by *Acropora*. The two eastern stations had 45–52% cover, including large *Porites* and *Pocillopora* colonies. [Michael Newman’s 2022 film description](https://www.youtube.com/watch?v=_3ZHZsF00mc) also lists a green turtle, humphead parrotfish, jacks and jellyfish. Playback of this additional film was unavailable, and the description does not place these animals in a specific sector.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **23 m**. The guide gives **20–30 m**. Conditions vary.
+
+[Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Same island evidence as the northwest sector. The difference of 2 m is a design choice.
+
+[Wildlife notes](../../sattakut.md#39--losin-south) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+
+The scene code also cites [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin).
+
+## Boat and descent
+
+**Inferred game approach.** The southern approach begins over the branching coral field.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin)
+
+## Guided route
+
+Round the south rim, then rise over the western flats into the branching coral field.
+
+1. Southeast shelf · 14 m
+2. South rim · 25 m
+3. Southwest finger · 20 m
+4. Western flats · 13 m
+5. Branching coral field · 7.4 m
+
+The survey describes habitats in different reef sectors. The southern stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/39-losin-south.jpg) · Use **6** for **Staghorn forest**. Approach Losin from the south across fields of branching coral. Beyond the broad plateau, low rocky fingers descend into open water on the southwest slope.
+
+At full density the [inventory](../../wildlife.md#losin) counts **18,045 swimmers**, **84 macro animals** and **17,715 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Yellowband fusilier · [*Pterocaesio chrysozona*](https://fishesofaustralia.net.au/home/species/542)
+- Rainbow runner · [*Elagatis bipinnulata*](https://australian.museum/learn/animals/fishes/rainbow-runner-elagatis-bipinnulata-quoy-gaimard-1825/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+## Pending checks
+
+- [Michael Newman’s film](https://www.youtube.com/watch?v=_3ZHZsF00mc) · Description reviewed. No confirmed dive frame during the playback attempt. Verify which parts of the reef are visible.
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

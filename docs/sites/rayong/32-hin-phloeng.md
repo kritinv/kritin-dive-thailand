@@ -1,0 +1,58 @@
+# Hin Phloeng
+
+[Rayong](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 32](../../../src/sites/outer-gulf.js#L163)
+
+## Observed on film
+
+[Hin Phloeng · Rayong](https://www.youtube.com/watch?v=4guH_s9VFbI&t=173s) · [2:53](https://www.youtube.com/watch?v=4guH_s9VFbI&t=173s), [3:27](https://www.youtube.com/watch?v=4guH_s9VFbI&t=207s) · [Frame notes](../../references-outer-gulf.md)
+
+**Named site.** Site named in the film title. The exact faces of the pinnacle are uncertain. A pale pitted ledge borders bright blue water. A few needle-thin forms hang nearly upright. In the wider view, hundreds of small dark fish scatter over a slope with tall branching whips, a pink-red fan, orange encrusting patches, black urchins and low rock.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **16 m**. The guide gives **15–30 m**. Conditions vary.
+
+[Pattaya Dive Centre](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) · In season at the Rayong Pinnacles. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) gives 5–15 m across the wider area.
+
+[Coast and surface landmarks](../../coast.md#32-33--rayong)
+
+The scene code also cites [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=9) · [padi.com](https://www.padi.com/dive-site/thailand/alhambra-rock/).
+
+## Boat and descent
+
+**Inferred game approach.** The boat drops the group off the saddle between the two peaks.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [divecentrepattaya.com](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/)
+
+## Guided route
+
+Cross the southern saddle between the two slopes and finish above Fire Rock.
+
+1. Eastern wall · 16 m
+2. South saddle · 14 m
+3. Western apron · 17 m
+4. Whip coral crest · 4 m
+5. Fire Rock · 1.6 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [divecentrepattaya.com](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/32-hin-phloeng.jpg) · Use **6** for **Fire Rock crest**. Red anemones give Fire Rock its name. Cross the saddle between the western and eastern peaks, then follow the steep eastern face down to the fans.
+
+At full density the [inventory](../../wildlife.md#rayong) counts **16,788 swimmers**, **95 macro animals** and **9,870 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

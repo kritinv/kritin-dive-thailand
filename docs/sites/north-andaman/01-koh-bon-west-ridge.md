@@ -1,0 +1,64 @@
+# Koh Bon West Ridge
+
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 1](../../../src/sites/sites.js#L197)
+
+## Observed on film
+
+[Koh Bon](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=305s) · [5:05](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=305s), [5:48](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=348s) · [Frame notes](../../references-gulf.md)
+
+**Island chapter.** A dense, pinkish silver school fills the slope, with a small yellow and striped fish below. Slender silhouettes scatter over larger fish in open water. Knobby rock and coral slope. Turquoise water grades to blue-green haze. The player’s Koh Bon chapter identifies this segment. The precise position along West Ridge is uncertain.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **26 m**. The guide gives **20–30 m**. Conditions vary.
+
+[Diver Atlas](https://www.diveratlas.com/sites/koh-bon-west-ridge)
+
+[Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+
+## Boat and descent
+
+**Inferred game approach.** The boat drops the group in open water off the west ridge.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [diveratlas.com](https://www.diveratlas.com/sites/koh-bon-west-ridge)
+
+## Guided route
+
+Look for mantas off West Horn before returning past the coral heads and cleaning station.
+
+1. West horn · 24 m
+2. Northern slope · 19 m
+3. Coral bommies · 20 m
+4. Limestone wall · 10 m
+5. Cleaning station · 13 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [diveratlas.com](https://www.diveratlas.com/sites/koh-bon-west-ridge)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/01-koh-bon-west-ridge.jpg) · Use **6** for **West ridge shoal**. The limestone wall gives way to a long submerged ridge. Look for giant mantas gliding above the cleaning station to the west.
+
+At full density the [inventory](../../wildlife.md#north-andaman) counts **17,210 swimmers**, **34 macro animals** and **6,335 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Redtooth triggerfish · [*Odonus niger*](https://doris.ffessm.fr/Especes/Odonus-niger-Baliste-bleu-2276)
+- Indian triggerfish · [*Melichthys indicus*](https://fishesofaustralia.net.au/home/species/5198)
+- Peacock grouper · [*Cephalopholis argus*](https://fishider.org/en/guide/osteichthyes/serranidae)
+- Coral hind · [*Cephalopholis miniata*](https://dgd.xmu.edu.cn/Fish.asp?id=41)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Green birdmouth wrasse · [*Gomphosus caeruleus*](https://www.hughlansdown.com/html/home/043-red-sea-life.html)
+- Moorish idol · [*Zanclus cornutus*](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225)
+- Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

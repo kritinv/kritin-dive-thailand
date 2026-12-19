@@ -1,0 +1,64 @@
+# Hin Luk Bat
+
+[Koh Chang](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 34](../../../src/sites/outer-gulf.js#L263)
+
+## Observed on film
+
+[Hin Luk Bat · BB Divers](https://www.youtube.com/watch?v=2e5GFdiu7_U&t=78s) · [1:18](https://www.youtube.com/watch?v=2e5GFdiu7_U&t=78s), [1:32](https://www.youtube.com/watch?v=2e5GFdiu7_U&t=92s) · [Frame notes](../../references-outer-gulf.md)
+
+**Mixed sites.** Shared footage of Hin Luk Bat and Hin Raab. No individual location captions in these frames. Divers cross a blue channel between steep rounded faces. Brown honeycomb-like growth covers the walls alongside an upright barrel-shaped sponge and slender pale whips. Little fish activity is visible in the channel.
+
+### Supporting observations
+
+[Hin Luk Bat · Thai Scuba](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) · The first photo grid shows pale sand winding among low, scattered coral heads beneath two divers. In another panel, small dark fish hover over overlapping, scalloped plates with narrow pale rims. The first two grids also show a turtle. The accompanying text identifies it as a former resident.
+
+[Hin Luk Bat](https://www.youtube.com/watch?v=A_yyiCvVKHw&t=20s) at 0:20 shows hundreds of small, deep-bodied fish spilling over a pale ledge into bright blue water. A whale shark crosses in front of divers with trailing fish at 0:44. Its length, proximity and arrival time in the simulation are artistic choices.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**. Conditions vary.
+
+[Local Divers Koh Chang](https://localdivers-koh-chang.com/dive-sites/)
+
+[Wildlife notes](../../sattakut.md#34--hin-luk-bat) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
+
+The scene code also cites [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites.html) · [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang).
+
+## Boat and descent
+
+**Inferred game approach.** The approach starts on the south side of the boulder reef.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [thai-scuba.com](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) · [localdivers-koh-chang.com](https://localdivers-koh-chang.com/dive-sites/)
+
+## Guided route
+
+Circle the northern crown and slip through the west cut toward the anemones.
+
+1. Eastern blocks · 9 m
+2. North crown · 4 m
+3. West cut · 9 m
+4. Boulder garden · 3.3 m
+5. Anemone slope · 3.7 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [thai-scuba.com](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) · [localdivers-koh-chang.com](https://localdivers-koh-chang.com/dive-sites/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/34-hin-luk-bat.jpg) · Use **6** for **Blue ledge**. Circle the exposed rock and its ring of coral. Narrow cuts between the great boulders lead out through the anemones to the sand.
+
+At full density the [inventory](../../wildlife.md#koh-chang) counts **15,788 swimmers**, **53 macro animals** and **9,772 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

@@ -1,0 +1,63 @@
+# Koh Talu
+
+[Rayong](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 33](../../../src/sites/outer-gulf.js#L213)
+
+## Observed on film
+
+[Koh Talu · Thai PBS](https://www.youtube.com/watch?v=c68ZEciXmY8&t=890s) · [13:03](https://www.youtube.com/watch?v=c68ZEciXmY8&t=783s), [14:50](https://www.youtube.com/watch?v=c68ZEciXmY8&t=890s) · [Frame notes](../../references-outer-gulf.md)
+
+**Regional.** The program covers both Koh Thalu and Koh Khang Khao in Rayong. The underwater frame is a regional reference. Light sand meets shallow turquoise water. In the freediving sequence a loose cloud of tiny translucent silver fish passes between two outcrops just below the rippled surface. Short tan coral branches line the tops of the outcrops.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **13 m**. The guide gives **5–15 m**. Conditions vary.
+
+[FreedomDIVE](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) · Rayong regional estimate. The guide lists Koh Talu among the sites covered.
+
+[Wildlife notes](../../sattakut.md#33--koh-talu) · [Coast and surface landmarks](../../coast.md#32-33--rayong)
+
+The scene code also cites [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) · [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8).
+
+## Boat and descent
+
+**Inferred game approach.** The group enters off the western shore near Hin Saphan.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) · [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8)
+
+## Guided route
+
+Follow the rocks beneath the cliffs and round the cape toward the eastern coral heads.
+
+1. Northern rocks · 4 m
+2. Hin Saphan · 2.2 m
+3. Cape reef · 4.5 m
+4. Sand terrace · 8 m
+5. Eastern coral heads · 6 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) · [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/33-koh-talu.jpg) · Use **6** for **Shallow shoal**. The rocks of Hin Saphan form a north–south line below the western cliffs. Round the cape to the sandy terraces on the sheltered side of the island.
+
+At full density the [inventory](../../wildlife.md#rayong) counts **13,645 swimmers**, **74 macro animals** and **10,702 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Indo-Pacific sergeant · [Abudefduf vaigiensis](https://doris.ffessm.fr/Especes/Abudefduf-vaigiensis-Poisson-bagnard-2109)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+## Pending checks
+
+- [Thailand travel segment](https://www.youtube.com/watch?v=VRg7hVOlPhA) · No confirmed dive frame during the playback attempt. Look for shallow hard coral and lagoon depth cues.
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

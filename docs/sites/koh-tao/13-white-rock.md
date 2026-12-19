@@ -1,0 +1,66 @@
+# White Rock
+
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 13](../../../src/sites/gulf.js#L58)
+
+## Observed on film
+
+[White Rock](https://www.youtube.com/watch?v=ChE8otCmoFI) · [0:02](https://www.youtube.com/watch?v=ChE8otCmoFI&t=2s), [0:25](https://www.youtube.com/watch?v=ChE8otCmoFI&t=25s), [0:43](https://www.youtube.com/watch?v=ChE8otCmoFI&t=43s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** A group of yellow butterflyfish with white and black facial bands swims above the slope. A turtle passes a mound with a few small fish behind it. The dark ruffled animal at 0:25 is unclear. Close-packed, cream-tipped brown growth on the slope, with massive and brain-like corals on a higher outcrop. Blue water softens the background.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **16 m**. The guide gives **10–20 m**. Conditions vary.
+
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/)
+
+[Wildlife notes](../../sattakut.md#13--white-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+Additional references from the site notes
+
+- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/hawksbill-sea-turtle/)
+
+The scene code also cites [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/white-rock/).
+
+## Boat and descent
+
+**Inferred game approach.** The group enters near the gap between the two reef sections.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/)
+
+## Guided route
+
+Follow the garden south to the deep ledge, then return by the western boulders to Hin Kao.
+
+1. Coral garden · 9 m
+2. Deep ledge · 13 m
+3. South pinnacle · 6 m
+4. Western boulders · 6 m
+5. Hin Kao cap · 3 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/13-white-rock.jpg) · Use **6** for **Brain coral slope**. The pale cap of Hin Kao nearly breaks the surface. Swim south through the patchwork of coral gardens and sand to the deeper boulders.
+
+At full density the [inventory](../../wildlife.md#koh-tao) counts **14,469 swimmers**, **81 macro animals** and **9,048 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
+- Tailspot wrasse · [Halichoeres melanurus](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-53-halichoeres-melanurus-bleeker-1851.html)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

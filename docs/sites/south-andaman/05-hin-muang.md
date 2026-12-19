@@ -1,0 +1,62 @@
+# Hin Muang
+
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 5](../../../src/sites/sites.js#L344)
+
+## Observed on film
+
+[Hin Muang](https://www.youtube.com/watch?v=AohhUZx89rM) · [6:05](https://www.youtube.com/watch?v=AohhUZx89rM&t=365s), [18:15](https://www.youtube.com/watch?v=AohhUZx89rM&t=1095s), [24:20](https://www.youtube.com/watch?v=AohhUZx89rM&t=1460s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** Sparse fish near the drop, including one large rounded gray fish of uncertain species. Plates project over a ledge with pale sediment patches. A steep cleft separates two rock faces near the divers. Blue light suppresses the colors of the growth.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **22 m**. The guide gives **15–30 m**. Conditions vary.
+
+[MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-muang/)
+
+[Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+
+## Boat and descent
+
+**Reported approach.** A western mooring provides a starting point along the ridge.
+
+The closest game landmark is **Western shelf**. The selected position is approximate. Actual entries vary with conditions.
+
+[Entry data](../../../src/sites/entries.js) · [idcphuket.com](https://www.idcphuket.com/scuba-diving/hin-muang-dive-site-ko-lanta/)
+
+## Guided route
+
+Follow the ridge east, then return over the saddle to the violet corals and shallow peak.
+
+1. Western shelf · 13 m
+2. Far ridge · 21 m
+3. Eastern saddle · 16 m
+4. Violet garden · 8 m
+5. Shallow peak · 6 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-muang/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/05-hin-muang.jpg) · Use **6** for **Violet shelves**. Follow a narrow, east–west ridge fringed with violet corals. Watch the blue water above the pinnacles for a manta silhouette.
+
+At full density the [inventory](../../wildlife.md#south-andaman) counts **13,538 swimmers**, **33 macro animals** and **5,242 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Redtooth triggerfish · [*Odonus niger*](https://doris.ffessm.fr/Especes/Odonus-niger-Baliste-bleu-2276)
+- Coral hind · [*Cephalopholis miniata*](https://dgd.xmu.edu.cn/Fish.asp?id=41)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Sixline wrasse · [*Pseudocheilinus hexataenia*](https://www.violetaquarium.com/products/six-line-wrasse-indo-size-m-2-to-2-5)
+- Green birdmouth wrasse · [*Gomphosus caeruleus*](https://www.hughlansdown.com/html/home/043-red-sea-life.html)
+- Moorish idol · [*Zanclus cornutus*](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225)
+- Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

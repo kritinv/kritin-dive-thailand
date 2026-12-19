@@ -1,0 +1,224 @@
+import coast from "../../assets/maps/shoreline.txt";
+import previews from "dive-previews";
+import { region, regions } from "../controls/navigation.js";
+import { sites } from "../sites/sites.js";
+
+// Representative regional centres, in longitude and latitude. The coastline
+// is clipped from Natural Earth 1:10m land and the relief is illustrative.
+const centres = {
+  "Samae San": [100.96, 12.5, "west"],
+  Rayong: [101.68, 12.43, "north"],
+  "Koh Chang": [102.32, 11.89, "south"],
+  Chumphon: [99.37, 10.46, "west"],
+  "Koh Tao": [99.84, 10.08, "east"],
+  Losin: [101.998, 7.332, "east"],
+  "North Andaman": [97.75, 9.14, "south"],
+  "South Andaman": [99.02, 7.48, "south"],
+};
+const type = (site) => {
+  if ([9, 10, 11, 40].includes(site.index)) return "Wreck";
+  if ([6, 2, 12, 18, 7, 0, 4, 5, 8, 32, 37].includes(site.index))
+    return "Pinnacle";
+  if ([3, 14, 19, 21, 24, 26, 27, 30].includes(site.index)) return "Boulders";
+  if ([15, 17, 28, 29, 33, 35, 38, 39].includes(site.index))
+    return "Coral garden";
+  if ([1, 23, 31, 36].includes(site.index)) return "Wall";
+  return "Reef";
+};
+let map;
+function drawMap() {
+  if (map) return map;
+  map = document.createElement("canvas");
+  const w = (map.width = 1280),
+    h = (map.height = 1440);
+  const g = map.getContext("2d");
+  g.scale(2, 2);
+  const land = new Path2D(coast);
+  g.fillStyle = "#073443";
+  g.fillRect(0, 0, 640, 720);
+  g.lineJoin = "round";
+  for (const [width, color] of [
+    [149, "#09394a"],
+    [96, "#0b4150"],
+    [62, "#0c4852"],
+    [36, "#11535c"],
+    [20, "#135e66"],
+    [10, "#257470"],
+    [4, "#42958b"],
+  ]) {
+    g.strokeStyle = color;
+    g.lineWidth = width;
+    g.stroke(land);
+  }
+  g.fillStyle = "#28574c";
+  g.fill(land);
+  // Seeded fractal texture with directional relief across the land mask.
+  let seed = 416;
+  const rand = () =>
+    ((seed = (Math.imul(seed, 1664525) + 1013904223) | 0) >>> 0) / 4294967296;
+  const heights = new Float32Array(w * h);
+  for (const step of [128, 64, 32, 16, 8, 4, 2]) {
+    const stride = Math.ceil(w / step) + 1;
+    const table = Float32Array.from(
+      { length: stride * (2 + Math.ceil(h / step)) },
+      rand,
+    );
+    const weight = Math.sqrt(step) * 0.12;
+    for (let y = 0; y < h; y++) {
+      const v = (y % step) / step,
+        t = v * v * (3 - 2 * v);
+      for (let x = 0; x < w; x++) {
+        const u = (x % step) / step,
+          s = u * u * (3 - 2 * u);
+        const i = Math.floor(y / step) * stride + Math.floor(x / step);
+        const a = table[i] + s * (table[i + 1] - table[i]);
+        const b =
+          table[i + stride] + s * (table[i + stride + 1] - table[i + stride]);
+        heights[x + w * y] += weight * (a + t * (b - a) - 0.5);
+      }
+    }
+  }
+  const pixels = g.getImageData(0, 0, w, h),
+    data = pixels.data;
+  for (let j = 0; j < w * h; j++) {
+    const i = 4 * j,
+      z = heights[j],
+      delta = z - (heights[j - w - 1] ?? 0);
+    const onLand = data[i] === 40;
+    const light = onLand
+      ? Math.max(-0.31, Math.min(0.54, delta * 1.84 + 0.23 * z))
+      : 0.051 * z;
+    const grain = rand() * (onLand ? 12 : 6) - (onLand ? 6 : 3);
+    for (let k = 0; k < 3; k++) data[i + k] = data[i + k] * (1 + light) + grain;
+  }
+  g.putImageData(pixels, 0, 0);
+  g.strokeStyle = "#a9e0b184";
+  g.lineWidth = 0.8;
+  g.stroke(land);
+  g.lineWidth = 0.55;
+  g.strokeStyle = "#ccf4f125";
+  for (let i = 0; i <= 720; i += 80) {
+    g.beginPath();
+    g.moveTo(i, 0);
+    g.lineTo(i, 720);
+    g.moveTo(0, i);
+    g.lineTo(640, i);
+    g.stroke();
+  }
+  function label(text, x, y, angle, size, opacity) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(angle);
+    g.font = "600 " + size + "px Manrope,sans-serif";
+    g.textAlign = "center";
+    g.fillStyle = "rgba(197,236,230," + opacity + ")";
+    g.fillText(text, 0, 0);
+    g.restore();
+  }
+  label("T H A I L A N D", 241, 63, 0, 15, 0.65);
+  label("G U L F   O F", 492, 320, 0, 13, 0.55);
+  label("T H A I L A N D", 492, 343, 0, 13, 0.55);
+  label("A N D A M A N   S E A", 47, 274, -Math.PI / 2, 13, 0.54);
+  label("M A L A Y S I A", 397, 680, 0, 13, 0.57);
+  label("Phuket", 124, 499, 0, 12, 0.82);
+  label("Krabi", 267, 473, 0, 12, 0.82);
+  label("Bangkok", 359, 34, 0, 12, 0.84);
+  return map;
+}
+const arrow = '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>';
+const boat =
+  '<svg viewBox="0 0 24 24"><path d="M6 11V6h12v5M12 3v3m0 4v7m-7 1-3-5 10-3 10 3-3 5M2 20q2 2 5 0 2.5 2 5 0 2.5 2 5 0 3 2 5 0"/></svg>';
+
+export function showAtlas(
+  box,
+  { site, aboard, select, sail, board, resume, action },
+) {
+  const body = document.createElement("div");
+  body.className = "atlasBody";
+  box.append(body);
+  body.innerHTML =
+    '<div id="atlas"><div id="zones"></div></div><div id="regional"><div class="placeHead"></div><div id="destinations"></div><div class="regionFoot"></div></div>';
+  const map = body.querySelector("#zones");
+  const sea = drawMap();
+  sea.id = "coastline";
+  map.append(sea);
+  map.insertAdjacentHTML(
+    "beforeend",
+    '<div class="north"><span>N</span><svg viewBox="0 0 32 40"><path d="M16 2 28 34 16 27 4 34Z"/><path d="M16 2V27L4 34Z" fill="currentColor"/></svg></div>',
+  );
+  const dest = body.querySelector("#destinations"),
+    head = body.querySelector(".placeHead");
+  const footer = body.querySelector(".regionFoot");
+  const active = region(site);
+  function visit(zone) {
+    const local = zone === active;
+    const list = sites
+      .filter((o) => region(o) === zone)
+      .sort(
+        (a, b) =>
+          (b.index === site.index) - (a.index === site.index) ||
+          a.name.localeCompare(b.name),
+      );
+    map
+      .querySelectorAll("button")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", b.dataset.region === zone),
+      );
+    head.innerHTML =
+      "<div><small>" +
+      list[0].sea +
+      "</small><h2>" +
+      zone +
+      "</h2></div><span>" +
+      list.length +
+      " sites</span>";
+    dest.replaceChildren();
+    for (const o of list) {
+      const row = document.createElement("div");
+      const playing = o.index === site.index;
+      row.className = "siteRow" + (playing ? " playing" : "");
+      dest.append(row);
+      const preview = previews[o.index];
+      const cover = preview ? '<img alt="" src="' + preview + '">' : "<i></i>";
+      const caption =
+        '<span class="siteInfo"><strong>' +
+        o.name +
+        "</strong><span>" +
+        (o.index === 6 ? "Offshore · NW of Koh Tao" : type(o)) +
+        " &nbsp;·&nbsp; " +
+        o.maxDepth +
+        " m</span></span>";
+      const route = local && !playing;
+      action(
+        cover +
+          caption +
+          (playing ? '<span class="diving">Here</span>' : route ? "" : arrow),
+        () => (playing ? resume() : select(o)),
+        "siteName",
+        row,
+      );
+      if (route) action(boat + "Sail", () => sail("cross", o), "sail", row);
+    }
+    dest.scrollTop = 0;
+    footer.replaceChildren();
+    action(
+      boat + (aboard ? "Return to mooring" : "Board boat"),
+      () => (aboard ? sail("buoy") : board()),
+      "",
+      footer,
+    );
+    action(aboard ? "Back to boat" : "Resume dive", resume, "back", footer);
+  }
+  for (const zone of regions) {
+    const [lng, lat, side] = centres[zone];
+    const b = document.createElement("button");
+    b.className = "pin " + side;
+    b.dataset.region = zone;
+    b.style.left = (lng - 96) * 12.5 + "%";
+    b.style.top = ((14 - lat) / 9) * 100 + "%";
+    b.innerHTML = "<i></i><span>" + zone + "</span>";
+    b.onclick = () => visit(zone);
+    map.append(b);
+  }
+  visit(active);
+}

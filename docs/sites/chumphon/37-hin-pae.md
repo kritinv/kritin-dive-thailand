@@ -1,0 +1,58 @@
+# Hin Pae
+
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 37](../../../src/sites/outer-gulf.js#L412)
+
+## Observed on film
+
+[Hin Pae · Diving with Fleur](https://www.youtube.com/watch?v=SixyQPqRpic&t=373s) · [6:13](https://www.youtube.com/watch?v=SixyQPqRpic&t=373s), [7:00](https://www.youtube.com/watch?v=SixyQPqRpic&t=420s) · [Frame notes](../../references-outer-gulf.md)
+
+**Dive order.** The filmmaker lists Hin Pae as the third dive, after the HTMS Prab wreck. Silvery silhouettes emerge through blue-green haze. In the next view a loose school of deep-bodied, fork-tailed jacks passes above a dark rounded ridge with smaller fish below. Upward views show a luminous cyan surface.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **19 m**. The guide gives **5–30 m**. Conditions vary.
+
+[Fin](https://divewithfin.com/sites/thailand/chumphon/hin-pae)
+
+[Coast and surface landmarks](../../coast.md#36-37--chumphon-islands)
+
+The scene code also cites [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-hin-pae/) · [thaioceanacademy.com](https://www.thaioceanacademy.com/chumphon).
+
+## Boat and descent
+
+**Inferred game approach.** The entry faces the three small rocks from the south.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [divewithfin.com](https://divewithfin.com/sites/thailand/chumphon/hin-pae)
+
+## Guided route
+
+Start over the deep rubble and circle the reef past the western sea whips.
+
+1. Deep rubble · 16 m
+2. Outer reef · 14 m
+3. North slope · 6 m
+4. Western whips · 9 m
+5. Three rocks · 5.2 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [divewithfin.com](https://divewithfin.com/sites/thailand/chumphon/hin-pae)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/37-hin-pae.jpg) · Use **6** for **Trevally ridge**. Three small rocks just break the surface north of Koh Ngam Yai. Circle their submerged base among sea whips, then explore the scattered rocks below the reef.
+
+At full density the [inventory](../../wildlife.md#chumphon) counts **17,648 swimmers**, **86 macro animals** and **9,986 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

@@ -1,0 +1,64 @@
+# Hin Daeng
+
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 4](../../../src/sites/sites.js#L305)
+
+## Observed on film
+
+[Hin Daeng](https://www.youtube.com/watch?v=-cV1CTr5SeI) · [15:03](https://www.youtube.com/watch?v=-cV1CTr5SeI&t=903s), [25:08](https://www.youtube.com/watch?v=-cV1CTr5SeI&t=1508s), [35:09](https://www.youtube.com/watch?v=-cV1CTr5SeI&t=2109s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** Scattered small fish over the slope. No dense school in the sampled views. A dark recess and patches of plate and massive coral on uneven rock. The diver remains visible through blue haze. Seeking showed a loading icon at 15:03 and 35:09, so the exact times of those two frames are uncertain.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **19 m**. The guide gives **15–30 m**. Conditions vary.
+
+[MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-daeng/)
+
+[Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+
+## Boat and descent
+
+**Inferred game approach.** The group approaches the red coral wall from open water.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-daeng/)
+
+## Guided route
+
+Start along the southwest drop, round the northern spur and finish among the three outcrops.
+
+1. Southwest wall · 19 m
+2. Northern spur · 12 m
+3. Eastern shelves · 14 m
+4. Red garden · 9 m
+5. Three rocks · 5 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-daeng/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/04-hin-daeng.jpg) · Use **6** for **Crimson overhang**. Red soft corals cling to the steep southwest drop. Circle the three shallow outcrops before crossing the sloping eastern shelves.
+
+At full density the [inventory](../../wildlife.md#south-andaman) counts **14,308 swimmers**, **62 macro animals** and **8,418 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Redtooth triggerfish · [*Odonus niger*](https://doris.ffessm.fr/Especes/Odonus-niger-Baliste-bleu-2276)
+- Peacock grouper · [*Cephalopholis argus*](https://fishider.org/en/guide/osteichthyes/serranidae)
+- Coral hind · [*Cephalopholis miniata*](https://dgd.xmu.edu.cn/Fish.asp?id=41)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Sixline wrasse · [*Pseudocheilinus hexataenia*](https://www.violetaquarium.com/products/six-line-wrasse-indo-size-m-2-to-2-5)
+- Green birdmouth wrasse · [*Gomphosus caeruleus*](https://www.hughlansdown.com/html/home/043-red-sea-life.html)
+- Moorish idol · [*Zanclus cornutus*](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225)
+- Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

@@ -1,0 +1,1007 @@
+import {
+  mushroom,
+  cabbage,
+  honeycombDome,
+  cauliflower,
+  regionalForms,
+  radialSepta,
+  domeCups,
+} from "./hard-corals.js";
+import { growth, softColors, anemoneBeds, localPalettes } from "./habitats.js";
+import {
+  TAU,
+  up,
+  point,
+  colonyMesh,
+  softCoral,
+  fanTexture,
+  seaFan,
+  staghorn,
+  antlers,
+  tableAcropora,
+  tubeSponge,
+  plateCoral,
+  carpetTexture,
+  anemone,
+  seaWhip,
+  boulderCoral,
+  lobes,
+  fingers,
+  leather,
+  scrolls,
+  urchin,
+  polypTexture,
+  species,
+} from "./colony-models.js";
+import * as THREE from "three";
+import { generator } from "../../environment/terrain.js";
+
+// Thai Scuba's Suddhadib gallery describes light banks of broken shell
+// and coral shaped by the current. Jomtien Dive Center describes the
+// detached plating. Exact banks, fragments and growth are illustrative.
+// https://thai-scuba.com/wp/project/suddhadib-3d-gallery/
+// https://jomtiendivecenter.com/hardeep-wreck/
+function hardeepBottom(scene, floor, colonies) {
+  const random = generator(1945);
+  const { sin, cos, abs } = Math;
+  function clearance(x, z) {
+    return Math.max(-x - 3.5, x - 8.1, abs(z) - 35);
+  }
+  function open(x, z) {
+    if (clearance(x, z) < 1) return false;
+    if (x > 6 && x < 16 && z > -1 && z < 8) return false;
+    if (x > 5 && x < 19 && z > -28 && z < -19) return false;
+    return true;
+  }
+  function shoal(x, z) {
+    const edge = THREE.MathUtils.smoothstep(clearance(x, z), 0.25, 2.5);
+    const limit =
+      1 -
+      THREE.MathUtils.smoothstep(
+        Math.max(abs(x) / 19.5, abs(z) / 39.5),
+        0.72,
+        1,
+      );
+    const phase =
+      0.95 * x + 0.28 * z + 1.18 * sin(z * 0.45) + 0.66 * sin(x * 1.15);
+    return (
+      edge *
+      limit *
+      (0.044 + 0.127 * (0.5 + 0.5 * cos(phase)) ** 3 + 0.022 * sin(phase * 3.9))
+    );
+  }
+  // Low relief stays inside the flat, protected part of the terrain,
+  // tapering to zero beneath the hull and at the edges of the sand.
+  for (const mesh of scene.children) {
+    const a = mesh.geometry?.attributes;
+    if (!a?.rockAmount) continue;
+    const { position, color, normal } = a;
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i),
+        z = position.getZ(i);
+      if (abs(x) > 20 || abs(z) > 40) continue;
+      const h = shoal(x, z);
+      const ridge =
+        1 +
+        0.11 * sin(0.92 * x + 0.8 * z + sin(z)) +
+        0.057 * cos(3.7 * x - 0.6 * z);
+      const shade =
+        (0.54 + 0.46 * THREE.MathUtils.smoothstep(clearance(x, z), -2, 3)) *
+        ridge;
+      const chalk = (h / 0.2) * shade;
+      color.setXYZ(
+        i,
+        0.62 * shade + 0.24 * chalk,
+        0.57 * shade + 0.243 * chalk,
+        0.445 * shade + 0.254 * chalk,
+      );
+      if (!h) continue;
+      const slope = point(
+        shoal(x - 0.16, z) - shoal(x + 0.16, z),
+        0.32,
+        shoal(x, z - 0.16) - shoal(x, z + 0.16),
+      ).normalize();
+      position.setY(i, position.getY(i) + h);
+      normal.setXYZ(i, slope.x, slope.y, slope.z);
+    }
+    mesh.geometry.computeBoundingBox();
+  }
+  const obj = new THREE.Object3D(),
+    c = new THREE.Color();
+  function batch(geometry, count) {
+    const mesh = new THREE.InstancedMesh(
+      geometry,
+      new THREE.MeshLambertMaterial({
+        side: THREE.DoubleSide,
+        vertexColors: !!geometry.attributes.color,
+      }),
+      count,
+    );
+    mesh.count = 0;
+    scene.add(mesh);
+    return mesh;
+  }
+  // Tiny shell chips settle in loose trails. The larger, irregular pieces
+  // are rusted iron protruding just above the sand and carrying sponges.
+  const grit = batch(new THREE.OctahedronGeometry(1), 4300);
+  const plate = new THREE.BoxGeometry(1, 1, 1, 5, 1, 4);
+  const corners = plate.attributes.position;
+  const stains = [];
+  // Buckle the ends and notch the corroded edges. Equal corner positions
+  // on neighbouring box faces get the same offset, keeping the sides shut.
+  for (let i = 0; i < corners.count; i++) {
+    const x = corners.getX(i),
+      y = corners.getY(i),
+      z = corners.getZ(i);
+    const wear = sin(x * 13.3 + z * 8.4) * cos(z * 6.4 - x * 11);
+    const light = 0.64 + 0.28 * wear + 0.21 * cos(z * 12);
+    corners.setXYZ(
+      i,
+      x * (1 + 0.31 * wear),
+      y * 0.52 + wear * 0.18 + 0.85 * z * z,
+      z * (1 + 0.34 * wear),
+    );
+    stains.push(light * 1.14, light, light * 0.93);
+  }
+  plate.setAttribute("color", new THREE.Float32BufferAttribute(stains, 3));
+  plate.computeVertexNormals();
+  const fragments = batch(plate, 84);
+  function stamp(mesh, color, x, y, z, w, h, d, tilt) {
+    obj.position.set(x, y, z);
+    obj.scale.set(w, h, d);
+    obj.rotation.set(
+      (random() - 0.5) * tilt,
+      random() * TAU,
+      (random() - 0.5) * tilt,
+    );
+    obj.updateMatrix();
+    mesh.setMatrixAt(mesh.count, obj.matrix);
+    mesh.setColorAt(
+      mesh.count++,
+      c.setHex(color).multiplyScalar(0.72 + 0.53 * random()),
+    );
+  }
+  for (let i = 0; i < 170; i++) {
+    const x = (random() - 0.5) * 36,
+      z = (random() - 0.5) * 76;
+    if (!open(x, z)) continue;
+    for (let j = 0; j < 14; j++) {
+      const px = x + (random() - 0.5) * 2.1,
+        pz = z + (random() - 0.5) * 0.76;
+      const y = floor(px, pz) + shoal(px, pz);
+      const r = 0.021 + random() ** 2 * 0.079;
+      stamp(
+        grit,
+        [0xe4d9c2, 0xcbbaa6, 0x665d51, 0xab9780][j % 4],
+        px,
+        y + 0.005,
+        pz,
+        r,
+        r * 0.285,
+        r * (0.4 + random()),
+        0.68,
+      );
+    }
+  }
+  for (let i = 0; i < 84; i++) {
+    const x = i % 3 === 0 ? -5.3 - random() * 5.2 : 9.6 + random() * 6.7;
+    const z = (random() - 0.5) * 71;
+    if (!open(x, z)) continue;
+    const y = floor(x, z) + shoal(x, z);
+    const width = i % 4 === 0 ? 0.11 : 0.23 + random() * 0.52;
+    const length = 0.38 + random() ** 2 * (i % 4 === 0 ? 1.69 : 1.07);
+    stamp(
+      fragments,
+      [0x99563a, 0x83593b, 0x837f68][i % 3],
+      x,
+      y + 0.015,
+      z,
+      width,
+      0.078,
+      length,
+      0.19,
+    );
+    // Shell, oxide and coral fragments collect against the broken edges.
+    for (let j = 0; j < 19; j++) {
+      const a = random() * TAU,
+        r = 0.19 + random() * 0.46;
+      const px = x + cos(a) * r,
+        pz = z + sin(a) * r;
+      const size = 0.06 + 0.123 * random() ** 2;
+      stamp(
+        grit,
+        [0x77634f, 0x9e835f, 0x78442d, 0xd9d0af][j % 4],
+        px,
+        floor(px, pz) + shoal(px, pz) + 0.021,
+        pz,
+        size,
+        0.042 + random() * 0.041,
+        size * 0.57,
+        0.51,
+      );
+    }
+    // Sparse patches stay low enough to leave the swim routes unobstructed.
+    const speciesIndex = [3, 6, 0, 3, 7, 6][i % 6];
+    const scale =
+      speciesIndex === 7
+        ? 0.31 + random() * 0.23
+        : speciesIndex === 6
+          ? 0.52 + random() * 0.35
+          : 0.24 + random() * 0.41;
+    const p = point(x, y + 0.044, z);
+    const rot = new THREE.Quaternion().setFromAxisAngle(up, random() * TAU);
+    const transform = new THREE.Matrix4().compose(
+      p,
+      rot,
+      point(scale, scale, scale),
+    );
+    const palette = localPalettes[40][speciesIndex] ?? species[speciesIndex][1];
+    const tint = new THREE.Color(
+      palette[Math.floor(random() * palette.length)],
+    );
+    colonies.push({ p, transform, tint, scale, speciesIndex, distance: 0 });
+  }
+}
+
+// Yucharoen et al. (2020), doi:10.3389/fmars.2020.00130. High Acropora
+// cover on south/west transects, lower cover and large Porites colonies
+// on the exposed east. The channels and individual colonies are simulated.
+function losinForest(scene, site, floor, random) {
+  const colonies = [];
+  const northwest = site.index === 38;
+  const east = northwest ? 48 : 0;
+  const palette = {
+    1: [0xb58645, 0xaf7852],
+    2: [0xa58b5b, 0x8a724e, 0xa99266, 0x90815e, 0xb1946b, 0x9c835d, 0x93836d],
+    4: [0xb19975, 0x8e8858, 0xb3a379, 0xbca577],
+    8: [0xb99b51, 0xa68b4d, 0x91914f, 0xc5ae75],
+  };
+  const space = 1.36;
+  const { sin, cos } = Math;
+  const channel = (x, z) =>
+    sin(x * 0.16 + 0.79 * sin(z * 0.21)) +
+    cos(z * 0.139 - x * 0.063) +
+    0.42 * cos(0.4 * x + 0.29 * z);
+  // The same envelope controls colony gaps and sediment on gentle slopes.
+  for (const mesh of scene.children) {
+    const attributes = mesh.geometry?.attributes;
+    if (!attributes?.rockAmount) continue;
+    const { rockAmount, position, normal, color } = attributes;
+    for (let i = 0; i < position.count; i++) {
+      if (position.getY(i) < -31 || normal.getY(i) < 0.72) continue;
+      const cover = channel(position.getX(i), position.getZ(i));
+      if (cover < 1.93) continue;
+      const sand = THREE.MathUtils.smoothstep(cover, 1.93, 2.16);
+      rockAmount.setX(i, rockAmount.getX(i) * (1 - sand));
+      const lift = 1 + 1.27 * sand;
+      color.setXYZ(
+        i,
+        color.getX(i) * lift,
+        color.getY(i) * lift,
+        color.getZ(i) * lift,
+      );
+    }
+  }
+  const entry = point(site.spawn[0], -site.spawn[1], site.spawn[2]);
+  for (
+    let row = 0, z = -site.radius;
+    z < site.radius;
+    row++, z += space * 0.867
+  ) {
+    for (let x = -site.radius; x < site.radius; x += space) {
+      const px = x + space * ((row % 2) * 0.5 + (random() - 0.5) * 0.7);
+      const pz = z + space * (random() - 0.5) * 0.66;
+      if (px * px + pz * pz > site.radius * site.radius) continue;
+      const y = floor(px, pz);
+      if (y > -1.94 || y < -31 || !floor.rock(px, pz)) continue;
+      const exposure = THREE.MathUtils.smoothstep(px - east, 4, 51);
+      const deep = THREE.MathUtils.smoothstep(-y, 21, 31);
+      // Let winding channels interrupt otherwise uninterrupted branches.
+      const gap = channel(px, pz);
+      if (gap > 2.07 || random() > 0.978 - exposure * 0.48 - deep * 0.75)
+        continue;
+      const bank =
+        sin(px * 0.48 + pz * 0.23) + 0.83 * cos(0.44 * pz - 0.25 * px);
+      const speciesIndex =
+        deep > 0.21 && random() < deep * 0.43
+          ? 1
+          : random() < 0.066 + 0.643 * exposure + (bank < -1.4 ? 0.33 : 0)
+            ? 8
+            : random() < (northwest ? 0.17 : 0.082) + (bank > 1.2 ? 0.376 : 0)
+              ? 4
+              : 2;
+      const scale =
+        speciesIndex === 1
+          ? 1.04 + random() * 0.62
+          : speciesIndex === 8
+            ? 1.47 + random() * 1.25
+            : 1.51 + random() * 0.63 + 0.155 * cos(pz * 0.79 + px * 0.25);
+      const p = point(px, y, pz);
+      if (p.distanceToSquared(entry) < 3.4) continue;
+      const normal = point(
+        floor(px - 0.2, pz) - floor(px + 0.2, pz),
+        0.4,
+        floor(px, pz - 0.2) - floor(px, pz + 0.2),
+      ).normalize();
+      const rotation = new THREE.Quaternion().setFromUnitVectors(
+        up,
+        normal.lerp(up, speciesIndex === 4 ? 0.71 : 0.43).normalize(),
+      );
+      rotation.multiply(
+        new THREE.Quaternion().setFromAxisAngle(up, random() * TAU),
+      );
+      const dimensions = point(
+        scale * (0.88 + random() * 0.293),
+        scale *
+          (speciesIndex === 2
+            ? 0.54 + 0.27 * random()
+            : 0.56 + 0.44 * random()),
+        scale * (0.89 + random() * 0.225),
+      );
+      const transform = new THREE.Matrix4().compose(p, rotation, dimensions);
+      const colors = palette[speciesIndex];
+      const tint = new THREE.Color(
+        colors[Math.floor(random() * colors.length)],
+      ).multiplyScalar(0.8 + 0.28 * random() + 0.109 * bank);
+      colonies.push({ p, transform, tint, scale, speciesIndex, distance: 0 });
+    }
+  }
+  return colonies;
+}
+
+function growPatches(site, floor, random) {
+  const colonies = [];
+  const choose = (array) => array[Math.floor(random() * array.length)];
+  const [density, typicalSize, ...weights] =
+    growth[site.index] ?? growth[site.habitat] ?? growth[8];
+  const spread = weights.flatMap((count, i) => Array(count).fill(i));
+  const carpet = anemoneBeds[site.index];
+  const wreck = (site.index >= 9 && site.index <= 11) || site.index === 40;
+  // Large fans face out from the edge of the eastern garden at Richelieu
+  // and the southern summit at Hin Wong. Coordinates are illustrative.
+  const fanRoot =
+    site.index === 0 ? [22.4, 23.7] : site.index === 18 ? [-4.25, 28] : null;
+  function community(x, z, depth) {
+    const { sin, cos } = Math;
+    // Broad patches follow depth and exposure rather than changing species
+    // abruptly at every sampling point.
+    if (site.index === 4 || site.index === 5) {
+      const garden = site.index === 4 ? [-22, 7] : [-25, 1];
+      const distance = Math.hypot(x - garden[0], z - garden[1]);
+      const cover =
+        Math.cos(x * 0.51 + z * 0.22) +
+        Math.sin(z * 0.66 - x * 0.19) +
+        0.51 * Math.cos(depth * 0.84);
+      if (distance < 5.5 || cover > 0.97) {
+        if (random() < 0.76) return 0;
+      } else if (cover < -0.32) {
+        // Open rock between patches with isolated shelves and boulders.
+        if (random() < 0.74) return -1;
+        return site.index === 4 && random() < 0.57 ? 8 : 4;
+      }
+    }
+    if (
+      site.index === 27 &&
+      x > 0 &&
+      sin(x * 0.42 + z * 0.09) + cos(z * 0.26) > 0.18
+    )
+      return -1;
+    if (
+      site.index === 35 &&
+      x < 0 &&
+      depth < 11 &&
+      sin(0.57 * x) + cos(0.26 * z) > 0.4
+    )
+      return 4;
+    if (site.index === 30 && depth > 9 && sin(x + z * 0.88) > 0.88) return 6;
+    if (site.index === 34 && depth < 11 && cos(0.45 * z - x * 0.3) > 0.16)
+      return 4;
+    if (site.index === 25 && z < -20 && depth < 15 && random() < 0.66) return 2;
+    if (site.index === 29 && depth > 15 && random() < 0.62) return 1;
+    if (site.index === 22 && depth > 14 && random() < 0.64)
+      return random() < 0.5 ? 1 : 3;
+    if (site.index === 23 && x < 0 && random() < 0.67)
+      return random() < 0.5 ? 4 : 8;
+    if (site.index === 20 && x < 0 && random() < 0.37) return 1;
+    if (site.index === 28 && depth > 11 && random() < 0.72)
+      return random() < 0.43 ? 1 : 0;
+    return choose(spread);
+  }
+  const [sx, depth, sz] = site.spawn;
+  const entry = point(sx, -depth, sz);
+  function patch(x, z, bed = false, largeFan = false) {
+    const speciesIndex = largeFan ? 1 : bed ? 5 : community(x, z, -floor(x, z));
+    if (speciesIndex < 0) return;
+    if (
+      fanRoot &&
+      !largeFan &&
+      Math.hypot(x - fanRoot[0], z - fanRoot[1]) <
+        (speciesIndex === 1 ? 3 : 0.66)
+    )
+      return;
+    // Reserve the crown for the contiguous bed. Fans, sponges and urchins
+    // favour the ledges and vertical walls below it.
+    if (
+      !bed &&
+      carpet &&
+      site.index !== 28 &&
+      floor(x, z) > 3 - carpet.depth &&
+      speciesIndex !== 6 &&
+      random() > (site.index === 22 ? 0.19 : 0.056)
+    )
+      return;
+    const [, palette, size] = species[speciesIndex];
+    let paletteForSite = localPalettes[site.index]?.[speciesIndex] ?? palette;
+    if (speciesIndex === 0) paletteForSite = softColors[site.index] ?? palette;
+    if (speciesIndex === 5 && carpet) paletteForSite = carpet.colors;
+    if (speciesIndex === 1 && [24, 27].includes(site.index))
+      paletteForSite = [0xf2a537, 0xe58a31, 0xeeb552];
+    if (speciesIndex === 2 && site.index === 29)
+      paletteForSite = [0xe4b447, 0xe1aa58, 0xd28635];
+    const color = choose(paletteForSite);
+    const whipStand = site.index === 18 && speciesIndex === 7;
+    const count = whipStand
+      ? 4
+      : bed || [1, 3, 7, 8].includes(speciesIndex)
+        ? 1
+        : 2 + Math.floor(random() * 4);
+    const angle = random() * TAU;
+    const patchSize = largeFan
+      ? 1.64
+      : bed
+        ? 0.79 + 0.45 * random()
+        : typicalSize * size * (0.65 + random() * 0.72);
+    for (let i = 0; i < count; i++) {
+      const scale = patchSize * (i === 0 ? 1 : 0.36 + random() * 0.56);
+      const a = i * 2.4 + angle,
+        r = 0.59 * patchSize * Math.sqrt(i);
+      const px = x + r * Math.cos(a),
+        pz = z + r * Math.sin(a);
+      const y = floor(px, pz);
+      if (
+        (wreck &&
+          site.index !== 40 &&
+          Math.abs(px) < [16, 9, 5][site.index - 9] &&
+          Math.abs(pz) < [45, 52, 26][site.index - 9]) ||
+        y > -1.35 * scale ||
+        y < -site.maxDepth - 1 ||
+        (floor.rock && !floor.rock(px, pz))
+      )
+        continue;
+      const p = point(px, y, pz);
+      if (p.distanceToSquared(entry) < Math.max(3.24, scale * scale * 1.92))
+        continue;
+      // Tilt out of the cliff, retaining some upward growth.
+      const normal = point(
+        y - floor(px + 0.14, pz),
+        0.14,
+        y - floor(px, pz + 0.14),
+      ).normalize();
+      const rotation = new THREE.Quaternion().setFromUnitVectors(
+        up,
+        normal.lerp(up, whipStand ? 0.87 : largeFan ? 0.45 : 0.26).normalize(),
+      );
+      rotation.multiply(
+        new THREE.Quaternion().setFromAxisAngle(
+          up,
+          largeFan ? -heading - 0.16 : random() * TAU,
+        ),
+      );
+      const dimensions = point(
+        scale * (0.8 + random() * 0.45),
+        scale * ((speciesIndex === 5 ? 0.94 : 0.74) + random() * 0.55),
+        scale,
+      );
+      if (largeFan) dimensions.set(1.96, 1.92, 1.43);
+      if (whipStand) dimensions.multiply(point(0.61, 1.39, 0.61));
+      const transform = new THREE.Matrix4().compose(p, rotation, dimensions);
+      const tint = new THREE.Color(color)
+        .offsetHSL((random() - 0.5) * 0.033, 0, 0)
+        .multiplyScalar(0.71 + random() * 0.54);
+      if (bed) {
+        const current =
+          Math.sin(0.87 * x + 0.44 * z) + Math.sin(0.31 * x - 0.7 * z);
+        tint.lerp(new THREE.Color(carpet.colors[current < 0 ? 0 : 1]), 0.39);
+      }
+      colonies.push({ p, transform, tint, scale, speciesIndex, distance: 0 });
+    }
+  }
+
+  const heading = THREE.MathUtils.degToRad(site.heading);
+  if (fanRoot) patch(...fanRoot, false, true);
+  // Dense, continuous bands near the entry and down the first reef edge.
+  for (let i = 0; i < (wreck ? 10 : 81); i++) {
+    const side = (random() - 0.5) * 13,
+      ahead = random() * 19;
+    patch(
+      sx + side * Math.cos(heading) + ahead * Math.sin(heading),
+      sz + side * Math.sin(heading) - ahead * Math.cos(heading),
+    );
+  }
+  for (const [x, z, rx, rz] of site.reefs) {
+    const area = Math.PI * rx * rz;
+    const patches = Math.min(600, Math.ceil(area * density));
+    for (let i = 0; i < patches; i++) {
+      const a = random() * TAU,
+        r = Math.sqrt(random()) * 1.07;
+      patch(x + Math.cos(a) * r * rx, z + Math.sin(a) * r * rz);
+    }
+  }
+  if (carpet) {
+    // One jittered sample per square of reef surface avoids rows and stops
+    // overlapping summit contours from producing identical stacked patches.
+    for (let z = -site.radius; z < site.radius; z += carpet.spacing)
+      for (let x = -site.radius; x < site.radius; x += carpet.spacing) {
+        const px = x + random() * 0.47,
+          pz = z + random() * 0.47;
+        const y = floor(px, pz);
+        if (y < -carpet.depth || y > -0.6 || !floor.rock(px, pz)) continue;
+        if (site.index === 28 && Math.sin(px * 0.39) + Math.cos(pz * 0.32) < 1)
+          continue;
+        if (
+          site.index === 6 &&
+          Math.sin(px * 0.49) +
+            Math.cos(pz * 0.77) +
+            0.5 * Math.cos(px * 1.36 + pz * 0.54) <
+            -1.08
+        )
+          continue;
+        const wet = THREE.MathUtils.smoothstep(
+          y,
+          -carpet.depth,
+          3.4 - carpet.depth,
+        );
+        const gap =
+          Math.sin(px * 1.44 + pz * 0.31) +
+          Math.sin(pz * 1.48) +
+          Math.cos(px * 1.76 - pz * 1.23);
+        if (random() < wet * (gap > 2.17 ? 0.29 : 0.975)) patch(px, pz, true);
+      }
+  }
+  return colonies;
+}
+
+// Relief, pigment and normal perturbation use the same filtered signal.
+// Tangents come from the camera-space surface, so the relief follows the
+// individual colony's rotation on sloping rock as well as both sides of a fold.
+function tissue(shader, kind) {
+  const surface =
+    {
+      massive: "mix(cups.g,cups.b,smoothstep(.32,.76,colonySeed))",
+      lobes: "mix(cups.b,cups.g,.17)",
+      sheet: "mix(cups.r,cups.g,.34)",
+      sponge: "mix(cups.a,fine.a,.43)",
+      soft: "mix(cups.r,cups.a,.27)",
+      whip: "mix(cups.r,cups.a,.5)",
+    }[kind] ?? "cups.r";
+  const frequency =
+    {
+      massive: 1.98,
+      lobes: 1.47,
+      sheet: 1.21,
+      sponge: 2.41,
+      soft: 2.45,
+      whip: 2.71,
+    }[kind] ?? 1.95;
+  const reliefPattern =
+    kind === "mushroom" ? radialSepta : kind === "dome" ? domeCups : "";
+  const varyings =
+    "varying float colonySeed;\n" +
+    (reliefPattern ? "varying vec3 coralLocal;\n" : "");
+  shader.vertexShader =
+    varyings +
+    shader.vertexShader.replace(
+      "#include <begin_vertex>",
+      `
+      #include <begin_vertex>
+      ${reliefPattern ? "coralLocal=position;" : ""}
+      colonySeed=fract(dot(instanceMatrix[3].xz,vec2(.781,.493)));
+      float stretch=colonySeed-.5;
+      transformed.x+=stretch*position.y*(.16+.095*sin(8.*position.z));
+      transformed.z+=stretch*.12*position.x;
+    `,
+    );
+  shader.fragmentShader =
+    varyings +
+    shader.fragmentShader
+      .replace(
+        "#include <map_fragment>",
+        `
+      vec2 phaseUv=vMapUv*(.94+colonySeed*.23)+vec2(.2,.73)*colonySeed;
+      vec4 cups=texture2D(map,phaseUv*${frequency.toFixed(2)});
+      vec4 fine=texture2D(map,mat2(3.11,5.13,-5.13,3.11)*phaseUv);
+      vec4 clouds=texture2D(map,phaseUv*.219);
+      float tissueHeight=${surface};
+      ${reliefPattern}
+      float mottled=(clouds.b-.5)*.33+(clouds.g-.5)*.37;
+      diffuseColor.rgb*=max(.19,.32+.82*tissueHeight+.23*(fine.a-.45)+mottled);
+      diffuseColor.rgb*=vec3(1.+.45*mottled,1.,1.-.69*mottled);
+    `,
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        `
+      #include <normal_fragment_maps>
+      vec3 tx=dFdx(-vViewPosition),ty=dFdy(-vViewPosition);
+      vec3 by=cross(ty,normal),bx=cross(normal,tx);
+      float detT=dot(tx,by);
+      float relief=.0035*tissueHeight+.0004*fine.a;
+      vec3 slope=dFdx(relief)*by+dFdy(relief)*bx;
+      normal=normalize(normal-sign(detT)*slope/max(1.e-8,abs(detT)));
+    `,
+      );
+}
+
+// The roots stay anchored. The current moves the crown, then ripples
+// travel through the tentacles with slight differences between neighbours.
+function addCurrent(material, seconds, flow, kind, lavender = false) {
+  material.customProgramCacheKey = () =>
+    "reef-" + kind + (lavender ? "-lilac" : "");
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.reefTime = seconds;
+    shader.uniforms.reefFlow = flow;
+    if (kind !== "fan" && kind !== "anemone") tissue(shader, kind);
+    // Rotate the world current into each colony's tangent space. Project
+    // out the normal so that a strong downflow doesn't pull tips through rock.
+    const drift = `
+      mat3 axes = mat3(instanceMatrix);
+      vec3 scale2 = vec3(dot(axes[0],axes[0]),dot(axes[1],axes[1]),dot(axes[2],axes[2]));
+      vec3 flow = (reefFlow*axes)/max(vec3(.36),scale2);
+      flow.y = 0.;
+      flow*=.58/max(.58,length(flow));
+      float force = clamp(length(reefFlow)*2.,0.,1.);
+      float phase = reefTime - dot(instanceMatrix[3].xz,vec2(.83,.34));`;
+    let bend = "";
+    if (kind === "anemone") {
+      shader.vertexShader =
+        "attribute vec4 strand; varying float rim; varying float filament; varying float ripple;\n" +
+        shader.vertexShader.replace(
+          "#include <beginnormal_vertex>",
+          `
+        #include <beginnormal_vertex>
+        ${drift}
+        rim=sign(strand.w);
+        filament=abs(rim);
+        ripple=phase;
+        vec3 offset=vec3(0.);
+        if (rim!=0.) {
+          float s=uv.x;
+          float seed=uv.y;
+          float wave=phase+position.x*5.+position.z*6.-s*2.2;
+          vec3 sway=vec3(.048*sin(wave)+.027*cos(seed+wave*1.67),0.,
+            .038*cos(wave*.86)+.024*sin(seed*2.-wave*1.42));
+          vec3 disp=flow*(.21+.105*sin(wave))+sway*(.12+sqrt(force));
+          offset=disp*s*(.42+.58*s);
+          offset.y-=min(.07,dot(offset,offset)*1.88);
+          vec3 eye=((cameraPosition-instanceMatrix[3].xyz)*axes)/scale2-position-offset;
+          vec3 tangent=normalize(strand.xyz+offset*5.);
+          vec3 across=normalize(cross(tangent,eye));
+          offset+=across*strand.w;
+          objectNormal=normalize(cross(across,tangent)+across*rim*.85+vec3(0.,.42,0.));
+        }
+      `,
+        );
+      bend = "transformed+=offset;";
+      shader.fragmentShader =
+        "varying float rim; varying float filament; varying float ripple;\n" +
+        shader.fragmentShader
+          .replace(
+            "#include <map_fragment>",
+            `
+          vec2 st=vMapUv+.014*vec2(sin(ripple+17.*vMapUv.y),cos(ripple-16.*vMapUv.x));
+          vec2 fibers=texture2D(map,st).rg;
+          if(filament<.5)diffuseColor.rgb*=.112+fibers.r*1.95;
+        `,
+          )
+          .replace(
+            "#include <color_fragment>",
+            `
+        #include <color_fragment>
+        if(filament>.5){
+          vec3 tip=${lavender ? "vec3(1.48,1.12,2.22)" : "vec3(1.84,1.55,1.21)"};
+          diffuseColor.rgb=mix(diffuseColor.rgb,tip,smoothstep(.82,.996,vMapUv.x)*.67);
+          diffuseColor.rgb*=1.12-.59*rim*rim;
+        } else {
+          diffuseColor.rgb+=vec3(.5,.53,.42)*fibers.g*smoothstep(.21,1.,vColor.g*5.);
+        }
+      `,
+          );
+    } else if (kind === "acropora") {
+      // The pale axial corallites and the darker tissue between them share
+      // the same geometry. Mipmaps filter the relief at a distance.
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `
+        #include <color_fragment>
+        float tip=smoothstep(.53,1.55,vColor.g);
+        diffuseColor.rgb *= vec3(1.31,1.13,.96);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.82,1.59,1.31),tip*.76);
+        `,
+      );
+    } else if (kind === "whip" || kind === "soft" || kind === "fan") {
+      const flex = { whip: 1, soft: 0.35, fan: 0.3 }[kind];
+      bend = `
+        ${drift}
+        float h=clamp(position.y,0.,1.45);
+        float arc=phase*.86+h*2.36-position.z*3.;
+        transformed+=${flex.toFixed(2)}*h*h*(
+          flow*(.29+.11*sin(arc))+
+          vec3(.068*sin(arc),-.012*force,.032*cos(arc*.8))*(.55+force));
+        `;
+    }
+    shader.vertexShader =
+      "attribute float coverage; varying float reefCoverage; uniform float reefTime; uniform vec3 reefFlow;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        `
+        #include <begin_vertex>
+        reefCoverage=coverage;
+        ${bend}
+      `,
+      );
+    // Complementary screen-door masks crossfade two opaque meshes without
+    // sorting transparent geometry or drawing the same pixel twice.
+    shader.fragmentShader =
+      "varying float reefCoverage;\n" +
+      shader.fragmentShader.replace(
+        "#include <clipping_planes_fragment>",
+        `
+      #include <clipping_planes_fragment>
+      if(reefCoverage<.99999){
+        float mask=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+        if (reefCoverage>0. ? mask>=reefCoverage : mask< -reefCoverage) discard;
+      }
+    `,
+      );
+  };
+}
+
+// Render variants remain in the nine original ecological categories.
+// A separate deterministic stream preserves all stone and colony locations.
+function growthForms(site, colonies) {
+  const types = species.map(([grow]) => grow);
+  const forest = site.index === 38 || site.index === 39;
+  const local = regionalForms(site);
+  const select = generator(14331 + site.index);
+  const tints = new Map([
+    [mushroom, new THREE.Color(0xbd9169)],
+    [cabbage, new THREE.Color(0x92a37c)],
+    [honeycombDome, new THREE.Color(0xb5b593)],
+    [cauliflower, new THREE.Color(0xc99c83)],
+  ]);
+  const r = generator(10473 + site.index);
+  const folded = site.index === 35 || site.index === 34 || site.index === 15;
+  const variants = new Map();
+  const leatherTint = new THREE.Color(0xc4a574);
+  const fingerTint = new THREE.Color(0x8d8b71);
+  for (const colony of colonies) {
+    const { speciesIndex: id, p } = colony;
+    const patch =
+      0.12 * Math.cos(p.x * 0.39 + p.z * 0.59) + 0.1 * Math.sin(0.71 * p.z);
+    let variant;
+    if (!forest && id === 4 && r() < (folded ? 0.69 : 0.24) + patch)
+      variant = scrolls;
+    if (
+      id === 0 &&
+      p.y > -21 &&
+      ![0, 4, 5, 9, 40].includes(site.index) &&
+      r() < 0.24 + patch
+    )
+      variant = leather;
+    if (!forest && id === 8 && r() < 0.39 + patch) variant = lobes;
+    if (!forest && id === 2 && r() < (p.y > -14 ? 0.41 : 0.21) + patch)
+      variant = fingers;
+    variant = local(colony, select(), patch) ?? variant;
+    if (!variant) continue;
+    if (tints.has(variant)) colony.tint.lerp(tints.get(variant), 0.59);
+
+    if (!variants.has(variant)) variants.set(variant, types.push(variant) - 1);
+    colony.renderIndex = variants.get(variant);
+    if (variant === leather) colony.tint.lerp(leatherTint, 0.69);
+    if (variant === fingers) colony.tint.lerp(fingerTint, 0.31);
+  }
+  return types;
+}
+
+// Keep shared mesh types and three levels of detail. Refill instance
+// buffers only after the diver has moved or turned appreciably.
+export function createCoral(scene, site, floor, random) {
+  const forest = site.index === 38 || site.index === 39;
+  const colonies = forest
+    ? losinForest(scene, site, floor, random)
+    : growPatches(site, floor, random);
+  if (site.index === 40) hardeepBottom(scene, floor, colonies);
+  const types = growthForms(site, colonies);
+  scene.userData.colonies = colonies;
+  scene.userData.anemones = colonies
+    .filter((c) => c.speciesIndex === 5 && c.scale > 0.8)
+    .map((c) => point(0, 0.37, 0).applyMatrix4(c.transform));
+  const material = new THREE.MeshLambertMaterial({
+    vertexColors: true,
+    side: THREE.DoubleSide,
+    color: new THREE.Color(1.44, 1.34, 1.29),
+    map: polypTexture(),
+  });
+  const fan = material.clone();
+  fan.map = fanTexture(site.index);
+  fan.alphaTest = site.index === 0 ? 0.29 : 0.36;
+  // Warm, pale tissue catches light even when seen from the shaded side.
+  if (site.index === 0) fan.color.setRGB(3.1, 2.25, 1.98);
+  if (site.index === 18) fan.color.setRGB(1.86, 1.88, 1.87);
+  const seconds = { value: 0 };
+  const tentacles = material.clone();
+  tentacles.map = carpetTexture();
+  tentacles.color.setRGB(1.95, 1.57, 1.3);
+  const flow = { value: point(0.13, 0, 0.045) };
+  const materials = new Map([
+    [seaFan, fan],
+    [anemone, tentacles],
+    [seaWhip, material.clone()],
+    [softCoral, material.clone()],
+    [boulderCoral, material.clone()],
+    [tubeSponge, material.clone()],
+    [plateCoral, material.clone()],
+  ]);
+  if (types.includes(lobes)) materials.set(lobes, material.clone());
+  for (const [form, kind] of [
+    [mushroom, "mushroom"],
+    [honeycombDome, "dome"],
+  ]) {
+    if (!types.includes(form)) continue;
+    const variant = material.clone();
+    addCurrent(variant, seconds, flow, kind);
+    materials.set(form, variant);
+  }
+  materials.set(cabbage, materials.get(plateCoral));
+  materials.set(leather, materials.get(softCoral));
+  materials.set(scrolls, materials.get(plateCoral));
+  addCurrent(material, seconds, flow, forest ? "acropora" : "stone");
+  addCurrent(materials.get(tubeSponge), seconds, flow, "sponge");
+  addCurrent(
+    materials.get(plateCoral),
+    seconds,
+    flow,
+    forest ? "acropora" : "sheet",
+  );
+  if (types.includes(lobes))
+    addCurrent(materials.get(lobes), seconds, flow, "lobes");
+  addCurrent(fan, seconds, flow, "fan");
+  addCurrent(
+    tentacles,
+    seconds,
+    flow,
+    "anemone",
+    site.index === 18 || site.index === 24,
+  );
+  addCurrent(materials.get(seaWhip), seconds, flow, "whip");
+  addCurrent(materials.get(softCoral), seconds, flow, "soft");
+  addCurrent(materials.get(boulderCoral), seconds, flow, "massive");
+  const budgets = [1340, 240, 56];
+  const batches = budgets.map((capacity, detail) =>
+    types.map((grow) => {
+      const mesh = new THREE.InstancedMesh(
+        grow === seaFan
+          ? seaFan(detail, site.index)
+          : forest && grow === staghorn
+            ? colonyMesh(antlers, detail)
+            : forest && grow === plateCoral
+              ? colonyMesh(tableAcropora, detail)
+              : colonyMesh(grow, detail),
+        materials.get(grow) ?? material,
+        capacity,
+      );
+      if (grow === mushroom) mesh.userData.growthForm = "Mushroom disk";
+      if (grow === cabbage) mesh.userData.growthForm = "Cabbage coral";
+      if (grow === cauliflower) mesh.userData.growthForm = "Cauliflower bush";
+      if (grow === honeycombDome) mesh.userData.growthForm = "Diploastrea dome";
+      mesh.frustumCulled = false;
+      mesh.count = 0;
+      mesh.setColorAt(0, new THREE.Color());
+      mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      mesh.geometry.setAttribute(
+        "coverage",
+        new THREE.InstancedBufferAttribute(
+          new Float32Array(capacity),
+          1,
+        ).setUsage(THREE.DynamicDrawUsage),
+      );
+      scene.add(mesh);
+      return mesh;
+    }),
+  );
+  // Cull against the crown, not a large sphere around the root. This lets
+  // nearby visible polyps keep detail even when swimming low over dense beds.
+  const crowns = batches[2].map(({ geometry, material }) => {
+    geometry.computeBoundingSphere();
+    const sphere = geometry.boundingSphere.clone();
+    sphere.radius += material === tentacles ? 0.27 : 0.18;
+    return sphere;
+  });
+  const origin = point(Infinity, Infinity, Infinity),
+    orientation = new THREE.Quaternion();
+  const frustum = new THREE.Frustum(),
+    world = new THREE.Matrix4(),
+    bounds = new THREE.Sphere();
+  const visible = [];
+  let aspect;
+  function draw(colony, level, coverage) {
+    if (!coverage) return;
+    const mesh = batches[level][colony.renderIndex ?? colony.speciesIndex];
+    mesh.setMatrixAt(mesh.count, colony.transform);
+    mesh.setColorAt(mesh.count, colony.tint);
+    mesh.geometry.attributes.coverage.setX(mesh.count++, coverage);
+  }
+  let previousTime = 0;
+  return function update(camera, time = 0, velocity) {
+    if (velocity) flow.value.copy(velocity);
+    // Integrate phase to avoid snapping when the current slider changes.
+    seconds.value +=
+      (time - previousTime) *
+      (1.32 + 0.78 * Math.min(1, flow.value.length() * 2));
+    previousTime = time;
+    if (
+      aspect === camera.aspect &&
+      origin.distanceToSquared(camera.position) < 0.004 &&
+      orientation.angleTo(camera.quaternion) < 0.035
+    )
+      return;
+    aspect = camera.aspect;
+    origin.copy(camera.position);
+    orientation.copy(camera.quaternion);
+    camera.updateMatrixWorld();
+    frustum.setFromProjectionMatrix(
+      world.multiplyMatrices(
+        camera.projectionMatrix,
+        camera.matrixWorldInverse,
+      ),
+    );
+    visible.length = 0;
+    for (const colony of colonies) {
+      const distance = colony.p.distanceToSquared(origin);
+      if (distance > 1600) continue;
+      bounds
+        .copy(crowns[colony.renderIndex ?? colony.speciesIndex])
+        .applyMatrix4(colony.transform);
+      // Allow for camera motion between instance buffer updates.
+      bounds.radius += 0.1 + Math.sqrt(distance) * 0.036;
+      if (!frustum.intersectsSphere(bounds)) continue;
+      colony.distance =
+        bounds.center.distanceToSquared(origin) /
+        Math.max(0.48, colony.scale * colony.scale);
+      visible.push(colony);
+    }
+    visible.sort((a, b) => a.distance - b.distance);
+    for (const tier of batches) for (const mesh of tier) mesh.count = 0;
+    // Tighten transition distances in densely populated views. A shared
+    // threshold keeps colonies of equal apparent size at equal detail.
+    const near = Math.min(81, visible[forest ? 16 : 34]?.distance ?? 81);
+    const mid = Math.min(324, visible[forest ? 121 : 222]?.distance ?? 324);
+    const far = Math.min(1500, visible[1300]?.distance ?? 1500);
+    for (let i = 0; i < visible.length && i < 1300; i++) {
+      const c = visible[i],
+        d = c.distance;
+      if (d >= far) break;
+      const level = d < near ? 2 : d < mid ? 1 : 0;
+      const end = level === 2 ? near : level === 1 ? mid : far;
+      const start = forest && level > 0 ? 0.81 : 0.68;
+      const opacity = 1 - THREE.MathUtils.smoothstep(d, start * end, end);
+      draw(c, level, opacity);
+      if (opacity < 1 && level > 0) draw(c, level - 1, -opacity);
+    }
+    for (const tier of batches)
+      for (const mesh of tier) {
+        mesh.visible = mesh.count !== 0;
+        if (!mesh.visible) continue;
+        for (const attribute of [
+          mesh.instanceMatrix,
+          mesh.instanceColor,
+          mesh.geometry.attributes.coverage,
+        ]) {
+          attribute.clearUpdateRanges();
+          attribute.addUpdateRange(0, mesh.count * attribute.itemSize);
+          attribute.needsUpdate = true;
+        }
+      }
+  };
+}

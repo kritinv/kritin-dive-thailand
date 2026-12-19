@@ -1,0 +1,59 @@
+# Sail Rock
+
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 7](../../../src/sites/sites.js#L117)
+
+## Observed on film
+
+[Sail Rock](https://www.youtube.com/watch?v=4fi81BXqrfY) · [0:52](https://www.youtube.com/watch?v=4fi81BXqrfY&t=52s), [1:59](https://www.youtube.com/watch?v=4fi81BXqrfY&t=119s), [2:00](https://www.youtube.com/watch?v=4fi81BXqrfY&t=120s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** Large fish with yellow tails pass close to the camera. A tight school of long, pointed barracuda with dark vertical bars fills the frame. A cut reveals pinkish encrusted rock, an upright pale fan, and dark urchins. Hazy gray-blue water in the school, brighter blue around the reef.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **17 m**. The guide gives **10–40 m**. Conditions vary.
+
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/)
+
+[Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+## Boat and descent
+
+**Reported approach.** A southern descent line has been described, away from the chimney openings.
+
+No specific landmark is established for this entry. The selected position is approximate. Actual entries vary with conditions.
+
+[Entry data](../../../src/sites/entries.js) · [diveoneclub.com](https://diveoneclub.com/en/dive-sites/sail-rock-koh-phangan-thailand)
+
+## Guided route
+
+Visit the two outer pinnacles, then follow the chimney from the lower opening past the window.
+
+1. Secret pinnacle · 16 m
+2. East pinnacle · 15 m
+3. Lower entrance · 18 m
+4. Chimney window · 12 m
+5. Top opening · 6 m
+
+The guide describes both directions through the chimney. This circuit uses the upward sequence and adds the outer pinnacles. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/07-sail-rock.jpg) · Use **6** for **Barracuda pass**. Look for the lower entrance on the northwest wall. The chimney opens onto a window midway up, with a second exit in the shallows.
+
+At full density the [inventory](../../wildlife.md#koh-tao) counts **18,867 swimmers**, **62 macro animals** and **3,178 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Chocolate hind · [*Cephalopholis boenak*](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-81-cephalopholis-boenak-bloch-1790.html)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Scissortail sergeant · [Abudefduf sexfasciatus](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-7a-abudefduf-sexfasciatus-lacepede-18014.html)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

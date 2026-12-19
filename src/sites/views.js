@@ -1,0 +1,64 @@
+// Curated game cameras [label, east, depth, south, heading, pitch].
+// Angles are in radians. These are illustrative views, not coordinates from a survey.
+export const specials = {
+  0: ["Soft coral garden", 31.807, 8.156, 22.137, 4.52, -0.354],
+  1: ["West ridge shoal", -24.214, 12.852, 4.981, 5.376, -0.354],
+  2: ["Pale staghorn", -1.06, 9.454, 24.419, 1.065, -0.354],
+  3: ["Granite cleft", 0, 16.9, 15, 0, -0.14],
+  4: ["Crimson overhang", -25.258, 8.705, 9.418, 0.785, -0.354],
+  5: ["Violet shelves", -30.7, 7.606, 1.613, 0.401, -0.354],
+  6: ["Scad wall", -11.8, 14, 16, -1.5707963267948966, -0.05],
+  7: ["Barracuda pass", 32.082, 13.722, 12.218, 0.105, -0.354],
+  8: ["Sponge slope", 5.484, 11.733, -3.019, 2.81, -0.354],
+  9: ["Broken rails", 11.3, 14.8, 17.85, -0.67, -0.58],
+  10: ["Tower shoal", 9.3, 10.6, -37.2, -2.27, -0.14],
+  11: ["Bow battery", 3.6, 16.5, -20.9, -2.05, -0.48],
+  12: ["Summit anemones", 4.253, 3.292, 2.344, -0.75, -0.354],
+  13: ["Brain coral slope", 3.808, 9.927, 15.254, 6.388, -0.354],
+  14: ["Granite crown", 0.568, 3.14, 2.525, 4.416, -0.354],
+  15: ["Overlapping plates", -5.442, 3.573, -27.995, 0.977, -0.354],
+  16: ["Sand pocket", 42.15, 25.65, 50.25, -0.175, -0.97],
+  17: ["Rubble edge", 10.912, 9.262, 26.355, 0.855, -0.354],
+  18: ["Fan and whips", -0.523, 6.106, 31.078, 0.733, -0.354],
+  19: ["Bannerfish gully", 7.273, 9.353, -31.623, 0.332, -0.354],
+  20: ["Butterflyfish ledge", -8.798, 5.674, 45.152, 1.623, -0.354],
+  21: ["Southwest arch", -43, 22.5, 48, 0, -0.16],
+  22: ["Sea fan outcrop", -17.113, 13.1, 3.662, 3.107, -0.354],
+  23: ["Whip coral wall", 33.738, 18.639, 10.335, 7.016, -0.354],
+  24: ["Anemone terrace", 11.49, 12.523, -13.503, 3.299, -0.354],
+  25: ["Pale tip garden", -20.81, 4.563, -65.424, 1.065, -0.354],
+  26: ["Glassfish crevice", -6.907, 15.53, -52.429, 4.817, -0.354],
+  27: ["Silver pass", -0.619, 9.577, -9.255, 4.102, -0.354],
+  28: ["Lagoon fan", 59.06, 11.876, -27.07, -0.576, -0.354],
+  29: ["Shallow garden", -21.441, 2.18, -82.571, 5.934, -0.354],
+  30: ["Olive shelves", -19.335, 3.789, -17.288, 7.208, -0.354],
+  31: ["Sponge slope", 29.088, 9.726, 46.007, 2.775, -0.38],
+  32: ["Fire Rock crest", -15.555, 4.402, -5.346, 0.995, -0.354],
+  33: ["Shallow shoal", -45.779, 2.559, 3.625, 5.219, -0.354],
+  34: ["Blue ledge", 42.8, 8.35, -17.72, -0.39, -0.43],
+  35: ["Ruffled slope", -22.827, 3.524, -9.353, -1.361, -0.354],
+  36: ["Yellowtail channel", 47.247, 7.744, 46.332, 5.62, -0.354],
+  37: ["Trevally ridge", -6.969, 3.826, 23.913, 7.034, -0.354],
+  38: ["Acropora shelf", 0, 6.48, 14, 3.09, -0.302],
+  39: ["Staghorn forest", -11, 6.87, 7, 0, -0.35],
+  40: ["Foremast", 9, 16, -21, -1.57, -0.28],
+};
+
+export const wreckViews = [
+  ["Bow descent line", 4.6, 3.6, -29.6, -2.34, 0.37],
+  ["Wartime wreckage", 10.2, 24.35, 133.6, -2.52, -0.44],
+  ["Ray on the sand", 8.85, 25.94, -11.61, -0.045, -0.84],
+];
+
+const interiorViews = {
+  9: [["Car deck grouper", 1.8, 23.65, 26, 0, -0.149]],
+  10: [["Tank deck grouper", 2.6, 25.95, 6.3, 0, -0.17]],
+  11: [
+    ["Passage grouper", 0.03, 25.68, 3.15, 0.019, -0.086],
+    ["Cabin grouper", 0.12, 25.41, 3.36, 1.221, -0.111],
+  ],
+  40: wreckViews,
+};
+export function extraViews(site) {
+  return interiorViews[site.index] ?? [];
+}

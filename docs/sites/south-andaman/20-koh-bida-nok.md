@@ -1,0 +1,79 @@
+# Koh Bida Nok
+
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 20](../../../src/sites/andaman.js#L11)
+
+## Observed on film
+
+[Koh Bida Nok](https://www.youtube.com/watch?v=4PlAZfS86iI&t=57s) · [0:57](https://www.youtube.com/watch?v=4PlAZfS86iI&t=57s), [2:11](https://www.youtube.com/watch?v=4PlAZfS86iI&t=131s) · [Frame notes](../../references-andaman.md)
+
+**Named site.** A pair of butterflyfish in the first view. Small fish around the rocks below a diver in the second. A sloping, uneven reef. The first view is bright blue. The second is much greener, with particles in front of the lens.
+
+Other films cover multiple sites. Individual shots remain unassigned.
+
+[Bida Nok and Nai film](https://www.youtube.com/watch?v=gZYm8hkJGpo&t=247s)
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **16 m**. The guide gives **5–20+ m**. Conditions vary.
+
+[MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nok/)
+
+[Wildlife notes](../../sattakut.md#20--koh-bida-nok) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+
+Additional references from the site notes
+
+- [Phoenix Divers](https://www.phoenixdivers-kohlanta.com/koh-lanta-dive-sites/koh-bida-nok-diving/)
+
+The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/).
+
+## Boat and descent
+
+**Inferred game approach.** The entry faces the sheltered southern bay before the group moves west.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nok/)
+
+## Guided route
+
+Follow Finger Reef north along the wall and return by the eastern plateau to the bay.
+
+1. Finger Reef · 14 m
+2. West wall · 16 m
+3. Northern ledge · 12 m
+4. Eastern plateau · 1.6 m
+5. South bay · 6 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nok/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/20-koh-bida-nok.jpg) · Use **6** for **Butterflyfish ledge**. Leave the sheltered southern bay for the long finger of reef on the west side. Follow the limestone wall north, then round the island to the shallow eastern plateau.
+
+At full density the [inventory](../../wildlife.md#south-andaman) counts **13,655 swimmers**, **77 macro animals** and **8,294 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Yellowband fusilier · [*Pterocaesio chrysozona*](https://fishesofaustralia.net.au/home/species/542)
+- Indian triggerfish · [*Melichthys indicus*](https://fishesofaustralia.net.au/home/species/5198)
+- Picasso triggerfish · [*Rhinecanthus aculeatus*](https://www.guamreeflife.com/species-id-v2/reef-fishes/odd-shaped-swimmers/triggerfishes/)
+- Peacock grouper · [*Cephalopholis argus*](https://fishider.org/en/guide/osteichthyes/serranidae)
+- Coral hind · [*Cephalopholis miniata*](https://dgd.xmu.edu.cn/Fish.asp?id=41)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Sixline wrasse · [*Pseudocheilinus hexataenia*](https://www.violetaquarium.com/products/six-line-wrasse-indo-size-m-2-to-2-5)
+- Green birdmouth wrasse · [*Gomphosus caeruleus*](https://www.hughlansdown.com/html/home/043-red-sea-life.html)
+- Checkerboard wrasse · [*Halichoeres hortulanus*](https://bioobs.fr/blog/fiche-espece/1916/)
+- Moorish idol · [*Zanclus cornutus*](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225)
+- Convict surgeonfish · [*Acanthurus triostegus*](https://doris.ffessm.fr/Especes/Acanthurus-triostegus-Chirurgien-bagnard-1110/%28rOffset%29/19)
+- Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
+- Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

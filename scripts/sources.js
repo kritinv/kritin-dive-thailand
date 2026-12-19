@@ -1,0 +1,237 @@
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, resolve } from "node:path";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { sites } from "../src/sites/sites.js";
+import { defaults } from "../src/controls/conditions.js";
+import { sitePath, siteSources } from "./site-sources.js";
+
+process.chdir(fileURLToPath(new URL("..", import.meta.url)));
+const index = new Map(),
+  texts = new Map(),
+  coverage = new Map(),
+  vision = new Map();
+const links = /https?:\/\/[^\s<>)\]"]+/g;
+const numeric = /^\| (\d+) \|/;
+const status = {
+  "credits.md": "Credits and research",
+  "fish.md": "Fish reports and indexed captions",
+  "hardeep.md": "Wreck evidence",
+  "reef.md": "Macro and reef evidence",
+  "visibility.md": "Visibility guide",
+  "review-queue.md": "Review queue",
+  "wildlife.md": "Inventory reference",
+  "sattakut.md": "Wildlife notes",
+  "wrecks.md": "Wreck notes",
+  "geography.md": "Geography notes",
+  "coast.md": "Coast and surface references",
+};
+function collect(file) {
+  const content = readFileSync(file, "utf8");
+  texts.set(file, content);
+  const name = file.split("/").at(-1);
+  const isDoc = file.startsWith("docs/");
+  const sampled = name.startsWith("references-") || name === "hardeep.md";
+  const location = isDoc ? name : "../" + file;
+  for (const [i, line] of content.split("\n").entries()) {
+    if (!line.includes("http")) continue;
+    const siteID = line.match(numeric)?.[1];
+    if (name === "visibility.md" && siteID !== undefined)
+      vision.set(+siteID, Number(line.split("|")[3].trim()));
+    for (const [raw] of line.matchAll(links)) {
+      const url = new URL(raw);
+      const id = url.hostname.endsWith("youtube.com")
+        ? (url.searchParams.get("v") ?? url.pathname.split("/").pop())
+        : null;
+      const key = id ? "https://www.youtube.com/watch?v=" + id : raw;
+      if (!index.has(key))
+        index.set(key, {
+          id,
+          places: new Map(),
+          observed: false,
+          queued: false,
+          title: url.hostname.replace(/^www\./, ""),
+        });
+      const entry = index.get(key);
+      if (id && sampled && /\d+:\d\d/.test(line)) {
+        entry.observed = true;
+        if (
+          name.startsWith("references-") &&
+          siteID !== undefined &&
+          !coverage.has(+siteID)
+        ) {
+          const cells = line.split("|");
+          const times = cells[name.includes("outer-gulf") ? 4 : 3].trim();
+          coverage.set(+siteID, {
+            url: raw,
+            times,
+            location,
+            cells: cells.slice(1, -1).map((s) => s.trim()),
+          });
+        }
+      }
+      if (name === "review-queue.md") entry.queued = true;
+      const note =
+        status[name] ??
+        (isDoc
+          ? name.replace("references-", "").replace(".md", "") + " observations"
+          : name);
+      if (!entry.places.has(location))
+        entry.places.set(
+          location,
+          "[" + note + "](" + location + (isDoc ? "" : "#L" + (i + 1)) + ")",
+        );
+    }
+  }
+}
+for (const f of readdirSync("docs").sort())
+  if (f.endsWith(".md") && f !== "sources.md") collect("docs/" + f);
+for (const f of readdirSync("src", { recursive: true }).sort())
+  if (f.endsWith(".js")) collect("src/" + f);
+const records = [...index].sort(([a], [b]) => a.localeCompare(b, "en"));
+const sampled = records.filter(([, v]) => v.observed).length;
+const lines = [
+  "# Source index",
+  "",
+  "[Browse the sources for each region and dive site](sites/README.md)",
+  "",
+  "The game has " +
+    sites.length +
+    " scenes. The repository cites **" +
+    records.length +
+    " distinct links** after combining repeated YouTube timestamps for the same film. **" +
+    sampled +
+    " films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.",
+  "",
+  "[Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.",
+  "",
+  "## Primary footage by game site",
+  "",
+  "| ID | Site | Sample times | Evidence | Visibility preset |",
+  "| --- | --- | --- | --- | --- |",
+];
+const scope = {
+  1: "Island chapter",
+  2: "Island chapter",
+  29: "Regional",
+  30: "Mixed sites",
+  31: "Regional",
+  33: "Regional",
+  34: "Mixed sites",
+  35: "Mixed sites",
+  36: "Dive order",
+  37: "Dive order",
+  38: "Reef-wide",
+  39: "Reef-wide",
+};
+for (const s of sites.toSorted((a, b) => a.index - b.index)) {
+  const record = coverage.get(s.index);
+  assert(record, "Missing visual notes for " + s.name);
+  assert.equal(
+    vision.get(s.index),
+    defaults(s).visibility,
+    s.name + " preset differs from guide notes",
+  );
+  lines.push(
+    "| " +
+      s.index +
+      " | [" +
+      s.name +
+      "](" +
+      sitePath(s) +
+      ") | [" +
+      record.times +
+      "](" +
+      record.url +
+      ") | [" +
+      (scope[s.index] ?? "Named site") +
+      "](" +
+      record.location +
+      ") | [" +
+      vision.get(s.index) +
+      " m](visibility.md) |",
+  );
+}
+lines.push(
+  "",
+  "## Link register",
+  "",
+  "| Source | Evidence or status | Where used |",
+  "| --- | --- | --- |",
+);
+for (const [url, e] of records) {
+  const label = e.id ? "Film · " + e.id : e.title;
+  const status = e.observed
+    ? "Sampled" + (e.queued ? ", further review pending" : "")
+    : e.queued
+      ? "Pending"
+      : e.id
+        ? "Link only"
+        : e.places.size === 1 && [...e.places.keys()][0].startsWith("../src/")
+          ? "Code reference"
+          : "See source notes";
+  lines.push(
+    "| [" +
+      label +
+      "](" +
+      url +
+      ") | " +
+      status +
+      " | " +
+      [...e.places.values()].join(" · ") +
+      " |",
+  );
+}
+lines.push(
+  "",
+  "Regenerate with `npm run sources` after editing a source note, link or visibility preset.",
+  "",
+);
+const pages = siteSources({ sites, texts, scope, coverage });
+pages.set("sources.md", lines.join("\n"));
+const check = process.argv.includes("--check");
+if (check) {
+  for (const path of readdirSync("docs/sites", { recursive: true })) {
+    if (/(?:^|\/)(?:README|\d+-.+)\.md$/.test(path))
+      assert(
+        pages.has("sites/" + path),
+        "Obsolete generated record: docs/sites/" + path,
+      );
+  }
+}
+for (const [path, body] of pages) {
+  const file = "docs/" + path;
+  if (check) {
+    assert(
+      readFileSync(file, "utf8") === body,
+      "Refresh " + file + " with npm run sources",
+    );
+    for (const [, href] of body.matchAll(/\]\(([^)]+)\)/g)) {
+      if (/^https?:\/\//.test(href)) new URL(href);
+      else
+        assert(
+          existsSync(resolve(dirname(file), href.split("#")[0])),
+          "Broken link in " + file + ": " + href,
+        );
+    }
+  } else {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, body);
+  }
+}
+console.log(
+  sites.length +
+    " scenes, " +
+    records.length +
+    " sources, " +
+    sampled +
+    " sampled films, " +
+    pages.size +
+    " source pages",
+);

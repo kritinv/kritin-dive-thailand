@@ -1,0 +1,65 @@
+# Elephant Head Rock
+
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 3](../../../src/sites/sites.js#L274)
+
+## Observed on film
+
+[Elephant Head Rock](https://www.youtube.com/watch?v=lJ_Qzy9fCts) · [0:40](https://www.youtube.com/watch?v=lJ_Qzy9fCts&t=40s), [1:35](https://www.youtube.com/watch?v=lJ_Qzy9fCts&t=95s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** Few small fish in the channel. One large yellow-spotted, dark triggerfish-like fish fills the later shot. A steep, narrow blue gap separates rounded granite faces. Rock is mostly exposed. A small fan grows on one side.
+
+Other films cover multiple sites. Individual shots remain unassigned.
+
+[large fish film](https://www.youtube.com/watch?v=WFAY8kSYvOo&t=176s) · [ray film](https://www.youtube.com/watch?v=zOkkAMclvJ4&t=119s) · [Similan montage](https://www.youtube.com/watch?v=8qbfLsiN-s0&t=90s)
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **23 m**. The guide gives **15–40 m**. Conditions vary.
+
+[PADI](https://www.padi.com/dive-site/thailand/elephant-head-rock-2/)
+
+[Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+
+## Boat and descent
+
+**Reported approach.** The boat drops the group beside the granite for a descent without a fixed line.
+
+No specific landmark is established for this entry. The selected position is approximate. Actual entries vary with conditions.
+
+[Entry data](../../../src/sites/entries.js) · [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/elephant-head/)
+
+## Guided route
+
+Round the outer granite, pass the northern arch and look for the window on the way south.
+
+1. Outer granite · 20 m
+2. Northern arch · 24 m
+3. East passage · 21 m
+4. Rock window · 18 m
+5. South channel · 17 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [padi.com](https://www.padi.com/dive-site/thailand/elephant-head-rock-2/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/03-elephant-head-rock.jpg) · Use **6** for **Granite cleft**. Trace the narrow channels between enormous granite boulders. Find a small rock window inside the southern passage and an arch beyond it.
+
+At full density the [inventory](../../wildlife.md#north-andaman) counts **10,505 swimmers**, **36 macro animals** and **1,595 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Indian triggerfish · [*Melichthys indicus*](https://fishesofaustralia.net.au/home/species/5198)
+- Peacock grouper · [*Cephalopholis argus*](https://fishider.org/en/guide/osteichthyes/serranidae)
+- Coral hind · [*Cephalopholis miniata*](https://dgd.xmu.edu.cn/Fish.asp?id=41)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Checkerboard wrasse · [*Halichoeres hortulanus*](https://bioobs.fr/blog/fiche-espece/1916/)
+- Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

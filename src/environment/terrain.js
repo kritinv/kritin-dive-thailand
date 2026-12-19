@@ -1,0 +1,210 @@
+import * as T from "three";
+
+export function generator(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
+    return (seed >>> 0) / 4294967296;
+  };
+}
+
+export function createFloor(site) {
+  const random = generator(789 + site.index);
+  const table = Float32Array.from({ length: 65536 }, () => random() * 2 - 1);
+  function noise(x, z) {
+    let a = Math.floor(x),
+      b = Math.floor(z),
+      u = x - a,
+      v = z - b;
+    u = u * u * (3 - 2 * u);
+    v = v * v * (3 - 2 * v);
+    const i = (a + b * 251) & 65535;
+    return (
+      ((1 - u) * table[i] + u * table[(i + 1) & 65535]) * (1 - v) +
+      ((1 - u) * table[(i + 251) & 65535] + u * table[(i + 252) & 65535]) * v
+    );
+  }
+  // Extend the sandy apron astern of Hardeep without spreading animals away from the hull.
+  const bound = site.radius + (site.index === 40 ? 85 : 25),
+    n = Math.ceil(bound * 4),
+    stride = n + 1,
+    step = (2 * bound) / n;
+  const ship =
+    site.index === 40
+      ? [20, 40]
+      : [
+          [15, 45],
+          [10, 53],
+          [6, 27],
+        ][site.index - 9];
+  const underShip = (x, z) =>
+    ship && Math.abs(x) < ship[0] && Math.abs(z) < ship[1];
+  const heights = new Float32Array(stride ** 2);
+  const weights = new Float32Array(stride ** 2);
+  const clamp = (t) => Math.max(0, Math.min(1, t));
+  for (let j = 0, k = 0; j <= n; j++) {
+    const z = j * step - bound;
+    for (let i = 0; i <= n; i++, k++) {
+      const x = i * step - bound;
+      const depth =
+        site.index === 6
+          ? 30.8 +
+            9 * clamp((Math.hypot(x, z * 0.59) - 22) / 86) +
+            1.2 * noise(x * 0.027, z * 0.031)
+          : site.index === 8
+            ? 15 + 13 * clamp((z + 45) / 118)
+            : site.index === 7
+              ? 31 + 8 * clamp(-z / 53)
+              : site.maxDepth - 0.7;
+      const seabed =
+        -depth + 0.45 * noise(x * 0.17, z * 0.17) + 0.18 * noise(x, z);
+      if (underShip(x, z)) {
+        heights[k] = -site.maxDepth;
+        continue;
+      }
+      const warpX = noise(x * 0.14, z * 0.12) * 1.4,
+        warpZ = noise(z * 0.17, x * 0.13) * 1.3;
+      let highest = seabed;
+      for (const [a, b, rx, rz, d, p = 3] of site.reefs) {
+        if (Math.abs(a - x) > rx + 2 || Math.abs(b - z) > rz + 2) continue;
+        const fixed = site.index === 7 && a === 0 && b === 0;
+        const q =
+          ((x - a + (fixed ? 0 : warpX)) / rx) ** 2 +
+          ((z - b + (fixed ? 0 : warpZ)) / rz) ** 2;
+        if (q < 1)
+          highest = Math.max(highest, -d + (seabed + d) * q ** (p * 0.5));
+      }
+      const strength = clamp((highest - seabed) * 0.45);
+      weights[k] = strength;
+      heights[k] =
+        highest +
+        strength *
+          (0.83 * noise(x * 0.36, z * 0.39) +
+            0.36 * noise(x * 0.78, z * 0.88) +
+            0.17 * noise(x * 1.62, z * 1.7));
+    }
+  }
+  // Match the renderer's two planar triangles in each cell including steep edges.
+  function sample(values, x, z) {
+    const a = clamp((x + bound) / (2 * bound)) * n,
+      b = clamp((z + bound) / (2 * bound)) * n;
+    const i = Math.min(n - 1, Math.floor(a)),
+      j = Math.min(n - 1, Math.floor(b));
+    const u = a - i,
+      v = b - j,
+      k = i + j * stride;
+    return u + v < 1
+      ? values[k] * (1 - u - v) + values[k + 1] * u + values[k + stride] * v
+      : values[k + stride + 1] * (u + v - 1) +
+          values[k + 1] * (1 - v) +
+          values[k + stride] * (1 - u);
+  }
+  const floor = (x, z) => sample(heights, x, z);
+  floor.rock = (x, z) => sample(weights, x, z) > 0.3;
+  floor.render = (scene, cover) => {
+    const geometry = new T.PlaneGeometry(2 * bound, 2 * bound, n, n).rotateX(
+      -Math.PI / 2,
+    );
+    const colors = new Float32Array(heights.length * 3),
+      c = new T.Color();
+    for (let k = 0; k < heights.length; k++) {
+      geometry.attributes.position.setY(k, heights[k]);
+      const x = geometry.attributes.position.getX(k),
+        z = geometry.attributes.position.getZ(k);
+      const moss = noise(x * 0.59, z * 0.67) + 0.35 * noise(x * 1.55, z * 1.6);
+      const shade = clamp(
+        0.87 +
+          0.25 *
+            (heights[k] -
+              (floor(x + 1, z) +
+                floor(x - 1, z) +
+                floor(x, z + 1) +
+                floor(x, z - 1)) /
+                4),
+      );
+      c.set(0xdfd1aa).lerp(
+        new T.Color(moss > 0.4 ? 0x85604c : moss < -0.32 ? 0x77733e : 0x716550),
+        weights[k],
+      );
+      c.multiplyScalar((0.9 + 0.2 * moss + 0.23 * random()) * shade).toArray(
+        colors,
+        k * 3,
+      );
+    }
+    geometry.setAttribute("color", new T.BufferAttribute(colors, 3));
+    geometry.computeVertexNormals();
+    const mat = new T.MeshLambertMaterial({ vertexColors: true });
+    geometry.setAttribute("rockAmount", new T.BufferAttribute(weights, 1));
+    cover(mat, true);
+    // Cull distant patches before sending the high resolution terrain to the GPU.
+    const attributes = geometry.attributes;
+    const chunk = 56;
+    const patches = [];
+    for (let row = 0; row < n; row += chunk) {
+      for (let col = 0; col < n; col += chunk) {
+        const w = Math.min(chunk, n - col),
+          h = Math.min(chunk, n - row);
+        const tile = new T.PlaneGeometry(1, 1, w, h);
+        tile.deleteAttribute("uv");
+        for (const name of ["position", "normal", "color", "rockAmount"]) {
+          const { itemSize, array } = attributes[name];
+          const width = (w + 1) * itemSize;
+          const out = new Float32Array(width * (h + 1));
+          for (let j = 0; j <= h; j++) {
+            const start = ((row + j) * stride + col) * itemSize;
+            out.set(array.subarray(start, start + width), j * width);
+          }
+          tile.setAttribute(name, new T.BufferAttribute(out, itemSize));
+        }
+        const mesh = new T.Mesh(tile, mat);
+        tile.computeBoundingBox();
+        scene.add(mesh);
+        patches.push(mesh);
+      }
+    }
+    geometry.dispose();
+    const range = 105;
+    floor.cull = (position) => {
+      for (const mesh of patches)
+        mesh.visible =
+          mesh.geometry.boundingBox.distanceToPoint(position) < range ||
+          (position.y > 0 && mesh.geometry.boundingBox.max.y > -0.5);
+    };
+    // Rounded, fractured granite outcrops break up the height field.
+    const rock = new T.IcosahedronGeometry(1, 1);
+    const pos = rock.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i),
+        y = pos.getY(i),
+        z = pos.getZ(i);
+      const r = 1 + noise(x * 2 + z, y * 2 - z) * 0.16;
+      pos.setXYZ(i, x * r, Math.sign(y) * Math.abs(y) ** 0.75 * r, z * r);
+    }
+    rock.computeVertexNormals();
+    const stones = new T.InstancedMesh(rock, new T.MeshLambertMaterial(), 1400);
+    cover(stones.material);
+    const obj = new T.Object3D();
+    let count = 0;
+    for (let i = 0; i < 1400; i++) {
+      const x = (random() - 0.5) * site.radius * 1.65,
+        z = (random() - 0.5) * site.radius * 1.65;
+      if (underShip(x, z)) continue;
+      const isRock = floor.rock(x, z);
+      if (!isRock && random() < 0.73) continue;
+      const r = 0.13 + random() ** 3 * (isRock ? 0.92 : 0.45);
+      obj.position.set(x, floor(x, z) - r * 0.18, z);
+      obj.scale.set(r * 1.35, r * 0.72, r);
+      obj.rotation.set(random() * 0.4, random() * 6.28, random() * 0.42);
+      obj.updateMatrix();
+      stones.setMatrixAt(count, obj.matrix);
+      stones.setColorAt(
+        count++,
+        c
+          .set([0x6a5945, 0x7a7356, 0x5a503e, 0x877963][i % 4])
+          .multiplyScalar(0.55 + random() * 0.6),
+      );
+    }
+    stones.count = count;
+    scene.add(stones);
+  };
+  return floor;
+}

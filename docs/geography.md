@@ -1,0 +1,17 @@
+# Dive regions and entry points
+
+The selector groups short boat trips into eight game regions. Its pins represent the regions. Each site uses east and south coordinates in a local model, with depth measured downwards in metres. A boat crossing between scenes compresses distance and time. The small pier is a fictional return harbour. It is separate from the offshore drop where a dive begins.
+
+## 6 · Chumphon Pinnacle
+
+[Big Blue Diving](https://www.bigbluediving.com/koh-tao-dive-sites/chumphon-pinnacle-dive-site/) and [Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/chumphon-pinnacle/) describe an offshore site northwest of Koh Tao. The selector groups the pinnacle with Chumphon by name and adds an offshore label. The site is commonly reached by boat from Koh Tao. The approximate summit line is beside the modeled anemone garden.
+
+## 11 · HTMS Sattakut
+
+[PADI](https://www.padi.com/dive-site/thailand/htms-sattakut/) and [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) place the wreck west of Koh Tao. The guided route follows the stern toward the bow and Hin Pee Wee. A separate [HTMS Prab wreck off Chumphon](https://www.divessi.com/en/blog/caves_and_wrecks/dive-site-month-htms-prab-wreck-5389.html) is not among the playable scenes.
+
+## How to audit a route
+
+The [site register](sites/README.md) links the sources, entry notes and landmark order for each scene. [Entries](../src/sites/entries.js) distinguishes reports of lines from evidence for their position. [Approach coordinates](../src/sites/approach.js) identify the game attachments, including the black buoy at Hardeep. The [mooring search](../src/environment/ocean.js) places the stern near that point or the open-water approach, allowing room for the hull and swimmers. A shallow or obstructed approach can move the boat farther away.
+
+The [chart](../src/ui/instruments.js) connects the stops with dashed segments to show their order. The leader steers around obstacles using the solid game meshes. Seasonal changes, currents, other vessels, the condition of moorings and the state of the wrecks can all change a real dive. No position, depth or route here is suitable for navigation or dive planning.

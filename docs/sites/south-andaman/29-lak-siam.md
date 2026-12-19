@@ -1,0 +1,73 @@
+# Lak Siam
+
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 29](../../../src/sites/andaman.js#L454)
+
+## Observed on film
+
+[Lak Siam area · Koh Rok and Koh Haa trip](https://www.youtube.com/watch?v=dcHCpLQPpQk&t=563s) · [9:23](https://www.youtube.com/watch?v=dcHCpLQPpQk&t=563s) · [Frame notes](../../references-andaman.md)
+
+**Regional.** A barred fish beside rounded, folded coral heads. Clear turquoise shallows over bright sand. The exact site is unconfirmed. [Dive & Relax’s Lak Siam guide](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) describes an east-coast fire coral garden, a sandy slope, deeper fans and a rocky southern bay.
+
+### Supporting observations
+
+[Dive & Relax’s site sketch](https://www.diveandrelax.com/wp-content/uploads/dive-site-maps/koh-rok-lak-siam-map-720x540-1.jpg) places north to the right. A narrow, curving band of reef follows the shore, with isolated patches near its outer edge and a rocky hook at the southern end. The [photograph beside the fire coral garden section](https://www.diveandrelax.com/wp-content/uploads/dive-sites/koh-rok/koh-rok-16-720x540-1.jpg) shows a diver above a mixed slope of rounded heads, folded colonies and low shelves. Only a few fish are readily distinguishable. The photograph is labeled broadly as Koh Rok. The [operator’s description](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) specifically associates Lak Siam with grazing hawksbill turtles, small schools of convict surgeonfish and a deeper fringe of fans and barrel sponges.
+
+The same guide uses different island names. The sketch reads “Koh Rok Noi” while the fire coral section names Koh Rok Nok. Both identify Lak Siam. The sketch is used only for the relative arrangement of reef and sand.
+
+The [Koh Rok film](https://www.youtube.com/watch?v=rwJSysPb_MA&t=85s) at 1:25, 1:53 and 3:16 shows the forested ridge, white strand and pale nearshore water. These are island-scale cues. The frames do not identify Lak Siam underwater.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **17 m**. The guide gives **10–30+ m**. Conditions vary.
+
+[Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) · Estimate for Lak Siam from the Koh Rok islands.
+
+[Wildlife notes](../../sattakut.md#29--lak-siam) · [Coast and surface landmarks](../../coast.md#27-29--racha-noi-and-koh-rok)
+
+## Boat and descent
+
+**Inferred game approach.** The group enters off the middle of the long eastern reef.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) · [diveandrelax.com](https://www.diveandrelax.com/wp-content/uploads/dive-site-maps/koh-rok-lak-siam-map-720x540-1.jpg)
+
+## Guided route
+
+Follow the sea fans south to the drop and return north to the fire coral garden.
+
+1. Sea fan line · 14 m
+2. Rocky drop · 15 m
+3. South bay · 5 m
+4. Northern shelf · 9 m
+5. Fire coral garden · 2.5 m
+
+The Koh Rok sketch locates major reef features. The circuit connects the game landmarks and has no measured track. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) · [diveandrelax.com](https://www.diveandrelax.com/wp-content/uploads/dive-site-maps/koh-rok-lak-siam-map-720x540-1.jpg)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/29-lak-siam.jpg) · Use **6** for **Shallow garden**. Follow the long eastern reef of Koh Rok Nok from the shallow fire coral garden to the deeper line of sea fans. The rocky southern bay ends in a steep drop.
+
+At full density the [inventory](../../wildlife.md#south-andaman) counts **13,675 swimmers**, **215 macro animals** and **22,838 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Picasso triggerfish · [*Rhinecanthus aculeatus*](https://www.guamreeflife.com/species-id-v2/reef-fishes/odd-shaped-swimmers/triggerfishes/)
+- Peacock grouper · [*Cephalopholis argus*](https://fishider.org/en/guide/osteichthyes/serranidae)
+- Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Sixline wrasse · [*Pseudocheilinus hexataenia*](https://www.violetaquarium.com/products/six-line-wrasse-indo-size-m-2-to-2-5)
+- Checkerboard wrasse · [*Halichoeres hortulanus*](https://bioobs.fr/blog/fiche-espece/1916/)
+- Moorish idol · [*Zanclus cornutus*](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225)
+- Convict surgeonfish · [*Acanthurus triostegus*](https://doris.ffessm.fr/Especes/Acanthurus-triostegus-Chirurgien-bagnard-1110/%28rOffset%29/19)
+- Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
+- Indo-Pacific sergeant · [Abudefduf vaigiensis](https://doris.ffessm.fr/Especes/Abudefduf-vaigiensis-Poisson-bagnard-2109)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

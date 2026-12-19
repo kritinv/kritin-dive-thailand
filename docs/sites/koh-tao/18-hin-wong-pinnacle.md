@@ -1,0 +1,68 @@
+# Hin Wong Pinnacle
+
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 18](../../../src/sites/gulf.js#L310)
+
+## Observed on film
+
+[Hin Wong Pinnacle](https://www.youtube.com/watch?v=YLZl_SAZGLw) · [0:02](https://www.youtube.com/watch?v=YLZl_SAZGLw&t=2s), [0:23](https://www.youtube.com/watch?v=YLZl_SAZGLw&t=23s), [0:40](https://www.youtube.com/watch?v=YLZl_SAZGLw&t=40s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** One yellow butterflyfish, tiny scattered silhouettes and a pink anemonefish partly hidden by the tentacles. The face carries a dark sea fan with pale polyps. Thin vertical whips grow together in a dense stand. The anemone has lavender tips. The close-ups provide little evidence about distant visibility.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **14 m**. The guide gives **10–20 m**. Conditions vary.
+
+[Big Blue Diving](https://www.bigbluediving.com/koh-tao-dive-sites/hin-wong-pinnacle/)
+
+[Wildlife notes](../../sattakut.md#18--hin-wong-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+Additional references from the site notes
+
+- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/hawksbill-sea-turtle/)
+
+The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/hin-wong/).
+
+## Boat and descent
+
+**Inferred game approach.** Older records list two lines on rock. This approach starts near the southern summit.
+
+No specific landmark is established for this entry. Historical records show moorings in this area. Their locations and present condition remain unconfirmed.
+
+[Entry data](../../../src/sites/entries.js) · [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/hin-wong-pinnacle/) · [conservationdiver.com](https://conservationdiver.com/moorings/)
+
+## Guided route
+
+Follow the western shelf north and return from the deep coral ledge along the central ridge.
+
+1. Western shelf · 23 m
+2. Northern fingers · 16 m
+3. Deep coral ledge · 23 m
+4. Central ridge · 11 m
+5. Tabletop · 6 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/hin-wong-pinnacle/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/18-hin-wong-pinnacle.jpg) · Use **6** for **Fan and whips**. Start above the flat southern summit. The long ridge splits into rocky fingers in the north, with patches of soft coral on the deeper ledges.
+
+At full density the [inventory](../../wildlife.md#koh-tao) counts **13,499 swimmers**, **100 macro animals** and **7,758 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
+- Chocolate hind · [*Cephalopholis boenak*](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-81-cephalopholis-boenak-bloch-1790.html)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
+- Threespot dascyllus · [Dascyllus trimaculatus](https://doris.ffessm.fr/Especes/Dascyllus-trimaculatus-Demoiselle-a-trois-points-2208)
+- Bluelined hind · [Cephalopholis formosa](https://myfishgallery.com/marine-life/bluelined-hind/)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

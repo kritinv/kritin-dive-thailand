@@ -1,0 +1,62 @@
+# Green Rock
+
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 14](../../../src/sites/gulf.js#L108)
+
+## Observed on film
+
+[Green Rock](https://www.youtube.com/watch?v=nkZUFeinUo0) · [0:02](https://www.youtube.com/watch?v=nkZUFeinUo0&t=2s), [0:25](https://www.youtube.com/watch?v=nkZUFeinUo0&t=25s), [0:43](https://www.youtube.com/watch?v=nkZUFeinUo0&t=43s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** Yellow butterflyfish, a second pair of pale fish with yellow tails and dark masks, scattered smaller dark fish and a pink anemonefish. Rounded growth covers a steep rocky crest with clear blue water above and a shaded flank. The close-up shows pale tan, rounded anemone tentacles.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **15 m**. The guide gives **5–15 m**. Conditions vary.
+
+[Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/)
+
+[Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+The scene code also cites [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/green-rock/) · [kohtaothailand.com](https://kohtaothailand.com/dive-sites/green-rock/).
+
+## Boat and descent
+
+**Inferred game approach.** The descent approaches the granite from the south side.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/)
+
+## Guided route
+
+Look for triggerfish pits on the way to Blue Rock and return along the gully to Nang Yuan.
+
+1. Triggerfish pits · 23 m
+2. Blue Rock · 15 m
+3. West gully · 12 m
+4. Granite crown · 3 m
+5. Nang Yuan reef · 7 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/14-green-rock.jpg) · Use **6** for **Granite crown**. Granite blocks form narrow gullies off Koh Nang Yuan. Look north for the sandy triggerfish nesting area and northwest for the deeper Blue Rock.
+
+At full density the [inventory](../../wildlife.md#koh-tao) counts **14,181 swimmers**, **61 macro animals** and **3,974 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
+- Chocolate hind · [*Cephalopholis boenak*](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-81-cephalopholis-boenak-bloch-1790.html)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
+- Bluelined hind · [Cephalopholis formosa](https://myfishgallery.com/marine-life/bluelined-hind/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

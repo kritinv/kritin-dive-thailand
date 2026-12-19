@@ -1,0 +1,71 @@
+# Chumphon Pinnacle
+
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 6](../../../src/sites/sites.js#L8)
+
+## Observed on film
+
+[Chumphon Pinnacle](https://www.youtube.com/watch?v=OgFlU6xMm0M) · [0:01](https://www.youtube.com/watch?v=OgFlU6xMm0M&t=1s), [1:37](https://www.youtube.com/watch?v=OgFlU6xMm0M&t=97s), [4:02](https://www.youtube.com/watch?v=OgFlU6xMm0M&t=242s), [6:28](https://www.youtube.com/watch?v=OgFlU6xMm0M&t=388s) · [Frame notes](../../references-gulf.md)
+
+**Named site.** Dense schools obscure sections of the wall. Silver fish with yellow lateral stripes fill the last sampled frame. The opening shot shows pale olive anemones and large dark tubular sponges with light rims. A heavily encrusted vertical face borders a blue gap in the middle of the film. Visibility varies from bright cyan to green haze.
+
+### Supporting observations
+
+The [short supplied for this build](https://www.youtube.com/shorts/b4AheH2ykeo) shows a diver beside the wall with a bright plume of bubbles at 0:07. Small silvery fish with a strong yellow stripe form a dense, curling bank at 0:12 and 0:26. At 0:16 and 0:20 the view opens into blue water above dark rock and olive anemone patches. At 0:31 a band of fish passes below the divers. The simulated school uses yellowstripe scad as a visual match. Species identification and the size of the whole school cannot be confirmed from these frames.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **16 m**. The guide gives **10–40 m**. Conditions vary.
+
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) · Lower part of the range. [Big Blue](https://www.bigbluediving.com/koh-tao-dive-sites/chumphon-pinnacle-dive-site/) gives a narrower 15–30 m range. [Diving in Thailand](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/chumphon-pinnacle/) reports 10–15 m in plankton blooms.
+
+[Location notes](../../geography.md#6--chumphon-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+Additional references from the site notes
+
+- [Chumphon Pinnacle](https://www.saireecottagediving.com/chumphon-pinnacle-thailand/)
+- [Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/chumphon-pinnacle/)
+
+## Boat and descent
+
+**Reported approach.** Several lines serve the pinnacle. This descent heads toward the anemone beds.
+
+The closest game landmark is **Anemone garden**. The selected position is approximate. Actual entries vary with conditions.
+
+[Entry data](../../../src/sites/entries.js) · [thefunkyturtle.com](https://www.thefunkyturtle.com/blog/5-best-dive-sites-on-koh-tao/) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/)
+
+## Guided route
+
+Pass the anemones and grouper ledge, then follow the western face south to Barracuda Rock.
+
+1. Anemone garden · 13 m
+2. Grouper ledge · 21 m
+3. North pinnacle · 22 m
+4. West swim-through · 25 m
+5. Barracuda Rock · 10.5 m
+
+Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Rock. The intervening stops are illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/06-chumphon-pinnacle.jpg) · Use **6** for **Scad wall**. Swim north over the anemone gardens, then circle back along the western face to find the shoals at Barracuda Rock.
+
+At full density the [inventory](../../wildlife.md#chumphon) counts **60,189 swimmers**, **74 macro animals** and **7,005 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
+- Chocolate hind · [*Cephalopholis boenak*](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-81-cephalopholis-boenak-bloch-1790.html)
+- Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
+- Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
+- Threespot dascyllus · [Dascyllus trimaculatus](https://doris.ffessm.fr/Especes/Dascyllus-trimaculatus-Demoiselle-a-trois-points-2208)
+- Bluelined hind · [Cephalopholis formosa](https://myfishgallery.com/marine-life/bluelined-hind/)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

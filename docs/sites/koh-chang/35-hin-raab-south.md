@@ -1,0 +1,69 @@
+# Hin Raab South
+
+[Koh Chang](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 35](../../../src/sites/outer-gulf.js#L313)
+
+## Observed on film
+
+[Hin Raab South · BB Divers](https://www.youtube.com/watch?v=2e5GFdiu7_U&t=35s) · [0:35](https://www.youtube.com/watch?v=2e5GFdiu7_U&t=35s), [0:56](https://www.youtube.com/watch?v=2e5GFdiu7_U&t=56s) · [Frame notes](../../references-outer-gulf.md)
+
+**Mixed sites.** Shared footage of Hin Raab and Hin Luk Bat. The southern sector is unconfirmed. An almost continuous bed of tan rounded and ruffled corals has bright cream margins. A few dark fish hover over the slope. The shallow green-blue haze deepens to blue beyond the diver.
+
+### Supporting observations
+
+[Hin Raab South · Chang Diving](https://changdiving.com/en/dive-sites/hin-raab-south/) · In the four-photo grid, a blue-spotted ray shelters under a ledge. The wider views show tall, rounded brown outcrops, mustard-colored lobes and upright folded plates edged in cream. Dozens of small fish are visible above one crest, with a much looser scattering over the slope in another photo.
+
+[Hin Raab South](https://www.youtube.com/watch?v=6P3uK0JOI0c&t=207s) at 3:27 shows striped fish close to rough rock in green water. A dark crevice appears at 6:54. Pale sand separates isolated rounded outcrops in the green haze at 9:11.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **13 m**. The guide gives **5–20 m**. Conditions vary.
+
+[Local Divers Koh Chang](https://localdivers-koh-chang.com/dive-sites/) · Listed as Hin Rab South.
+
+[Wildlife notes](../../sattakut.md#35--hin-raab-south) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
+
+Additional references from the site notes
+
+- [Chang Diving](https://changdiving.com/en/posts/marine-life-koh-chang/marine-life-green-sea-turtle/)
+
+The scene code also cites [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites.html) · [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang).
+
+## Boat and descent
+
+**Inferred game approach.** The descent begins between the leather corals and the sand fringe.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/entries.js) · [changdiving.com](https://changdiving.com/en/dive-sites/hin-raab-south/)
+
+## Guided route
+
+Trace the sand to the southern drop and circle back to the leather coral garden.
+
+1. Sand fringe · 8 m
+2. Southern drop · 11 m
+3. East corner · 5.6 m
+4. Northern shelf · 4 m
+5. Leather coral garden · 3.7 m
+
+The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/routes.js) · [changdiving.com](https://changdiving.com/en/dive-sites/hin-raab-south/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/35-hin-raab-south.jpg) · Use **6** for **Ruffled slope**. A low rock is surrounded by a broad garden of yellow leather coral. The shallow reef ends in a sandy shelf, with a deeper drop on the southern side.
+
+At full density the [inventory](../../wildlife.md#koh-chang) counts **14,416 swimmers**, **107 macro animals** and **14,304 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Scissortail sergeant · [Abudefduf sexfasciatus](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-7a-abudefduf-sexfasciatus-lacepede-18014.html)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)
