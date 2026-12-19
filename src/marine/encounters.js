@@ -1,13 +1,21 @@
 // These are game weights for whether a visitor is present somewhere in the
 // scene. They are not real dive forecasts. See docs/encounters.md for the
 // survey denominators and the assumptions behind the different groups.
-export function localMonth(now = Date.now()) {
-  return new Date(now + 7 * 3600000).getUTCMonth() + 1;
+export function localMonth(now = Date.now(), offset = 7) {
+  return new Date(now + offset * 3600000).getUTCMonth() + 1;
 }
 
 function chance(id, month, name, kind) {
   const spring = month >= 2 && month <= 4;
   switch (name) {
+    case "California sea lion":
+      return 1;
+    case "Bottlenose dolphin":
+      return 0.045;
+    case "Munk's pygmy devil ray":
+      return month >= 4 && month <= 7 ? 0.19 : 0.025;
+    case "Humpback whale":
+      return month <= 3 ? 0.06 : month === 12 || month === 4 ? 0.012 : 0;
     case "Box jellyfish":
       return month >= 10 ? 0.047 : month >= 7 || month === 1 ? 0.021 : 0.005;
     case "Cyanea jellyfish":
@@ -91,7 +99,7 @@ export function createEncounters(site, settings, random = Math.random) {
     const shelters = solitaryShelters
       ? Array.from({ length: capacity }, () => random())
       : null;
-    const visitor = /shark|oceanic manta|tuna/i.test(name);
+    const visitor = kind === "baja" || /shark|oceanic manta|tuna/i.test(name);
     let month,
       selected = 0;
     function present(i = 0) {

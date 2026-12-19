@@ -45,6 +45,9 @@ Object.assign(growth, {
   41: [0.34, 1.02, 3, 10, 3, 4, 7, 5, 2, 3, 5], // Ran Ped ledges and fans
   42: [0.32, 0.95, 2, 4, 4, 3, 4, 11, 1, 2, 4], // Ran Gai, more anemones
   43: [0.25, 0.94, 1, 5, 2, 8, 2, 3, 6, 2, 4], // Rong Nang, sponges and urchins
+  45: [0.184, 0.65, 0, 5, 0, 3, 0, 0, 7, 2, 2], // Los Islotes
+  46: [0.102, 0.71, 0, 5, 0, 2, 0, 0, 5, 4, 3], // El Bajo
+  47: [0.32, 0.91, 0, 3, 13, 1, 3, 0, 2, 1, 9], // El Cantil
   44: [0.065, 0.71, 1, 1, 0, 6, 1, 0, 1, 2, 1], // sand and steel
 });
 const softColors = {

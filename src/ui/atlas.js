@@ -2,31 +2,56 @@ import coast from "../../assets/maps/shoreline.txt";
 import previews from "dive-previews";
 import { region, regions } from "../controls/navigation.js";
 import { sites } from "../sites/sites.js";
-import { siteInventory } from "../sites/site-inventory.js";
-import { scoreSites } from "../sites/site-scores.js";
+import bajaCoast from "../../assets/maps/baja-shoreline.txt";
+import { recordPath } from "../sites/site-record.js";
+import { aspects, mapEvidence } from "../sites/site-scores.js";
 
-const scores = scoreSites(sites, siteInventory);
+const baja = "Baja California Sur";
 const starPath = Array.from(
   { length: 5 },
   (_, i) =>
     `M${i * 20 + 10} 1.2l2.85 5.62 6.15.98-4.45 4.43.98 6.23L${i * 20 + 10} 15.6l-5.53 2.86.98-6.23L${i * 20 + 1} 7.8l6.15-.98Z`,
 ).join("");
-const scoreKey =
-  "Game ratings compare wildlife, scenery and exploration across all sites. Each category counts equally.";
-function scoreLabel(site) {
-  const { score, wildlife, scenery, exploration } = scores.get(site.index);
-  const value = score.toFixed(1);
-  const label = `Game rating ${value} out of 5. Wildlife ${wildlife.toFixed(1)}, scenery ${scenery.toFixed(1)}, exploration ${exploration.toFixed(1)}.`;
+function evidence(row, choice, site) {
+  const entry = mapEvidence(site);
+  const value = entry.score.toFixed(1);
   const fill = Math.round(Number(value) * 20) + "%";
   const id = "rating-" + site.index;
-  return `<span class="siteScore" role="img" title="${label}" aria-label="${label}">
-    <svg aria-hidden="true" viewBox="0 0 100 20">
+  const toggle = document.createElement("button");
+  toggle.className = "siteScore";
+  toggle.setAttribute(
+    "aria-label",
+    site.name + " map evidence, " + value + " out of 5. Show assessment",
+  );
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", id + "-detail");
+  toggle.innerHTML = `<svg aria-hidden="true" viewBox="0 0 100 20">
       <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x2="100">
         <stop offset="${fill}" stop-color="currentColor"/>
         <stop offset="${fill}" stop-color="#3c5663"/>
       </linearGradient></defs>
       <path fill="url(#${id})" d="${starPath}"/>
-    </svg>${value}</span>`;
+    </svg>${value}<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>`;
+  choice.append(toggle);
+  const panel = document.createElement("div");
+  panel.className = "assessment";
+  panel.id = id + "-detail";
+  panel.hidden = true;
+  panel.innerHTML = `<div class="assessmentHead">Map evidence <a href="https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/${recordPath(site)}" target="_blank" rel="noopener">Site sources ↗</a></div>
+    <div class="measures">${Object.entries(aspects)
+      .map(
+        ([k, name]) =>
+          `<div>${name}<b>${entry[k]}/5</b><i aria-hidden="true" style="--value:${entry[k] * 20}%"></i></div>`,
+      )
+      .join("")}</div>
+    <p></p><span>1 means inferred, 5 means verified. The stars average the evidence for these four aspects.</span>`;
+  panel.querySelector("p").textContent = entry.note;
+  row.append(panel);
+  toggle.onclick = () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) row.scrollIntoView({ block: "nearest" });
+  };
 }
 
 // Representative regional centres, in longitude and latitude. The coastline
@@ -42,6 +67,9 @@ const centres = {
   "South Andaman": [99.02, 7.48, "south"],
 };
 const type = (site) => {
+  if (site.index === 45) return "Sea lion colony";
+  if (site.index === 46) return "Seamount";
+  if (site.index === 47) return "Rocky reef";
   if (site.index === 42) return "Swim-through";
   if ([9, 10, 11, 40, 44].includes(site.index)) return "Wreck";
   if ([6, 2, 12, 18, 7, 0, 4, 5, 8, 32, 37].includes(site.index))
@@ -53,15 +81,15 @@ const type = (site) => {
   if ([1, 23, 31, 36, 41].includes(site.index)) return "Wall";
   return "Reef";
 };
-let map;
-function drawMap() {
-  if (map) return map;
-  map = document.createElement("canvas");
+const maps = new Map();
+function drawMap(mexico) {
+  if (maps.has(mexico)) return maps.get(mexico);
+  const map = document.createElement("canvas");
   const w = (map.width = 1280),
     h = (map.height = 1440);
   const g = map.getContext("2d");
   g.scale(2, 2);
-  const land = new Path2D(coast);
+  const land = new Path2D(mexico ? bajaCoast : coast);
   g.fillStyle = "#073443";
   g.fillRect(0, 0, 640, 720);
   g.lineJoin = "round";
@@ -78,7 +106,7 @@ function drawMap() {
     g.lineWidth = width;
     g.stroke(land);
   }
-  g.fillStyle = "#28574c";
+  g.fillStyle = mexico ? "#28635b" : "#28574c";
   g.fill(land);
   // Seeded fractal texture with directional relief across the land mask.
   let seed = 416;
@@ -117,6 +145,11 @@ function drawMap() {
       ? Math.max(-0.31, Math.min(0.54, delta * 1.84 + 0.23 * z))
       : 0.051 * z;
     const grain = rand() * (onLand ? 12 : 6) - (onLand ? 6 : 3);
+    if (mexico && onLand) {
+      data[i] = 143 + z * 19;
+      data[i + 1] = 108 + z * 13;
+      data[i + 2] = 77 + z * 4;
+    }
     for (let k = 0; k < 3; k++) data[i + k] = data[i + k] * (1 + light) + grain;
   }
   g.putImageData(pixels, 0, 0);
@@ -143,14 +176,24 @@ function drawMap() {
     g.fillText(text, 0, 0);
     g.restore();
   }
-  label("T H A I L A N D", 241, 63, 0, 15, 0.65);
-  label("G U L F   O F", 492, 320, 0, 13, 0.55);
-  label("T H A I L A N D", 492, 343, 0, 13, 0.55);
-  label("A N D A M A N   S E A", 47, 274, -Math.PI / 2, 13, 0.54);
-  label("M A L A Y S I A", 397, 680, 0, 13, 0.57);
-  label("Phuket", 124, 499, 0, 12, 0.82);
-  label("Krabi", 267, 473, 0, 12, 0.82);
-  label("Bangkok", 359, 34, 0, 12, 0.84);
+  if (mexico) {
+    label("M E X I C O", 175, 292, 0, 16, 0.91);
+    label("La Paz", 258, 312, 0, 13, 0.98);
+    label("Cabo San Lucas", 316, 563, 0, 12, 0.9);
+    label("G U L F   O F", 490, 96, 0, 13, 0.7);
+    label("C A L I F O R N I A", 490, 118, 0, 13, 0.7);
+    label("P A C I F I C   O C E A N", 152, 600, 0, 13, 0.7);
+  } else {
+    label("T H A I L A N D", 241, 63, 0, 15, 0.65);
+    label("G U L F   O F", 492, 320, 0, 13, 0.55);
+    label("T H A I L A N D", 492, 343, 0, 13, 0.55);
+    label("A N D A M A N   S E A", 47, 274, -Math.PI / 2, 13, 0.54);
+    label("M A L A Y S I A", 397, 680, 0, 13, 0.57);
+    label("Phuket", 124, 499, 0, 12, 0.82);
+    label("Krabi", 267, 473, 0, 12, 0.82);
+    label("Bangkok", 359, 34, 0, 12, 0.84);
+  }
+  maps.set(mexico, map);
   return map;
 }
 const arrow = '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>';
@@ -167,18 +210,27 @@ export function showAtlas(
   body.innerHTML =
     '<div id="atlas"><div id="zones"></div></div><div id="regional"><div class="placeHead"></div><div id="destinations"></div><div class="regionFoot"></div></div>';
   const map = body.querySelector("#zones");
-  const sea = drawMap();
-  sea.id = "coastline";
-  map.append(sea);
-  map.insertAdjacentHTML(
-    "beforeend",
-    '<div class="north"><span>N</span><svg viewBox="0 0 32 40"><path d="M16 2 28 34 16 27 4 34Z"/><path d="M16 2V27L4 34Z" fill="currentColor"/></svg></div>',
-  );
+  const switcher = document.createElement("div");
+  switcher.className = "country";
+  switcher.setAttribute("role", "group");
+  switcher.setAttribute("aria-label", "Country");
+  map.before(switcher);
+  const countries = ["Thailand", "Mexico"].map((name, i) => {
+    const button = document.createElement("button");
+    button.textContent = name;
+    button.onclick = () => {
+      if (button.getAttribute("aria-pressed") !== "true") display(i === 1);
+    };
+    switcher.append(button);
+    return button;
+  });
   const dest = body.querySelector("#destinations"),
     head = body.querySelector(".placeHead");
   const footer = body.querySelector(".regionFoot");
   const active = region(site);
+  let lastThai = active === baja ? "Koh Tao" : active;
   function visit(zone) {
+    if (zone !== baja) lastThai = zone;
     const local = zone === active;
     const list = sites
       .filter((o) => region(o) === zone)
@@ -188,7 +240,7 @@ export function showAtlas(
           a.name.localeCompare(b.name),
       );
     map
-      .querySelectorAll("button")
+      .querySelectorAll("[data-region]")
       .forEach((b) =>
         b.setAttribute("aria-pressed", b.dataset.region === zone),
       );
@@ -199,13 +251,17 @@ export function showAtlas(
       zone +
       '</h2></div><span class="regionSummary">' +
       list.length +
-      ` sites<span class="scoreKey" role="img" aria-label="${scoreKey}" title="${scoreKey}">Game rating · 1–5</span></span>`;
+      ` sites<span class="scoreKey">Map evidence · 1–5</span></span>`;
     dest.replaceChildren();
     for (const o of list) {
       const row = document.createElement("div");
       const playing = o.index === site.index;
       row.className = "siteRow" + (playing ? " playing" : "");
       dest.append(row);
+      row.dataset.site = o.index;
+      const choice = document.createElement("div");
+      choice.className = "siteChoice";
+      row.append(choice);
       const preview = previews[o.index];
       const cover = preview ? '<img alt="" src="' + preview + '">' : "<i></i>";
       const caption =
@@ -216,7 +272,6 @@ export function showAtlas(
         " &nbsp;·&nbsp;" +
         o.maxDepth +
         "&nbsp;m</span>" +
-        scoreLabel(o) +
         "</span>";
       const route = local && !playing;
       action(
@@ -225,8 +280,9 @@ export function showAtlas(
           (playing ? '<span class="diving">Here</span>' : route ? "" : arrow),
         () => (playing ? resume() : select(o)),
         "siteName",
-        row,
+        choice,
       );
+      evidence(row, choice, o);
       if (route) action(boat + "Sail", () => sail("cross", o), "sail", row);
     }
     dest.scrollTop = 0;
@@ -239,16 +295,74 @@ export function showAtlas(
     );
     action(aboard ? "Back to boat" : "Resume dive", resume, "back", footer);
   }
-  for (const zone of regions) {
-    const [lng, lat, side] = centres[zone];
-    const b = document.createElement("button");
-    b.className = "pin " + side;
-    b.dataset.region = zone;
-    b.style.left = (lng - 96) * 12.5 + "%";
-    b.style.top = ((14 - lat) / 9) * 100 + "%";
-    b.innerHTML = "<i></i><span>" + zone + "</span>";
-    b.onclick = () => visit(zone);
-    map.append(b);
+  function display(mexico) {
+    countries.forEach((button, i) =>
+      button.setAttribute("aria-pressed", String(Boolean(i) === mexico)),
+    );
+    const sea = drawMap(mexico);
+    sea.id = "coastline";
+    map.replaceChildren(sea);
+    map.insertAdjacentHTML(
+      "beforeend",
+      '<div class="compassNorth"><span>N</span><svg viewBox="0 0 32 40"><path d="M16 2 28 34 16 27 4 34Z"/><path d="M16 2V27L4 34Z" fill="currentColor"/></svg></div>',
+    );
+    function pin(name, x, y, side) {
+      const b = document.createElement("button");
+      b.className = "pin " + side;
+      b.style.left = x + "%";
+      b.style.top = y + "%";
+      b.innerHTML = "<i></i><span>" + name + "</span>";
+      map.append(b);
+      return b;
+    }
+    if (mexico) {
+      visit(baja);
+      // Representative positions on the Gulf of California coast.
+      const coords = {
+        45: [-110.4, 24.6, "west"],
+        46: [-110.3, 24.7, "east"],
+        47: [-109.43, 23.45, "east"],
+      };
+      for (const o of sites.filter((s) => region(s) === baja)) {
+        const [lng, lat, side] = coords[o.index];
+        const b = pin(
+          o.name,
+          ((lng + 111.8) / 3.6) * 100,
+          ((25.8 - lat) / 4.05) * 100,
+          side,
+        );
+        const row = dest.querySelector('[data-site="' + o.index + '"]');
+        b.dataset.site = o.index;
+        if (site.index === o.index) b.setAttribute("aria-current", "location");
+        b.onclick = () => (site.index === o.index ? resume() : select(o));
+        linkHighlight(b, row, "previewing");
+      }
+    } else {
+      for (const zone of regions) {
+        if (zone === baja) continue;
+        const [lng, lat, side] = centres[zone];
+        const b = pin(zone, (lng - 96) * 12.5, ((14 - lat) / 9) * 100, side);
+        b.dataset.region = zone;
+        b.onclick = () => {
+          if (b.getAttribute("aria-pressed") !== "true") visit(zone);
+        };
+      }
+      visit(lastThai);
+    }
   }
-  visit(active);
+  display(active === baja);
+}
+
+function linkHighlight(pin, row, property) {
+  for (const [source, target] of [
+    [pin, row],
+    [row, pin],
+  ]) {
+    source.onpointerenter = (e) => {
+      if (e.pointerType !== "touch") target.classList.add(property);
+    };
+    source.onpointerleave = () => target.classList.remove(property);
+    source.onfocusin = () => target.classList.add(property);
+    source.onfocusout = () => target.classList.remove(property);
+  }
 }

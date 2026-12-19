@@ -53,9 +53,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/20-koh-bida-nok.jpg) · Use **6** for **Butterflyfish ledge**. Leave the sheltered southern bay for the long finger of reef on the west side. Follow the limestone wall north, then round the island to the shallow eastern plateau.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. A pair of butterflyfish and smaller reef fish appear in two views with different clarity.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. A pair of butterflyfish and smaller reef fish appear in two views with different clarity.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,714 swimmers**, **87 macro animals** and **5,213 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea fan. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,731 swimmers**, **87 macro animals** and **5,213 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea fan. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

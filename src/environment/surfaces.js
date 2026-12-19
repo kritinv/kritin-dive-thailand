@@ -208,7 +208,7 @@ export function cover(material, images, ground = false, index) {
       // A second projection brings out mineral seams, coralline patches and
       // fragments of shell. Vary the orientation between the two scales.
       float viewRange=length(vViewPosition);
-      float closeFade=1.-smoothstep(.82,2.15,viewRange);
+      float closeFade=1.-smoothstep(1.2,3.9,viewRange);
       float cutFade=blend*(1.-smoothstep(6.,17.,viewRange));
       vec3 rockDx=dFdx(diveWorld), rockDy=dFdy(diveWorld);
       float relief=0.;
@@ -229,10 +229,12 @@ export function cover(material, images, ground = false, index) {
         float band=coat.b*.34+coat.r*.38+stone.g*.29;
         float waterMask=1.-smoothstep(-1.35,-.04,diveWorld.y);
         float island=smoothstep(.38,.65,band+.12*(surfacePatch.g-.5));
-        float bio=waterMask*cutFade*mix(colonyMask*island,.87,max(.0,encrusted*.92));
+        float bio=waterMask*cutFade*mix(min(1.,colonyMask*(.24+1.08*island)),.93,max(.0,encrusted*.92));
         if(bio>.008){
-          vec3 colony=diveWorld*.68+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
-          vec3 growth=reefDetail(reefCrust,colony,rockDx*.68,rockDy*.68,planes);
+          // Different face scale and exposure at the same viewing distance.
+          float tile=${(0.67 + bed.cover * 0.43 + (index % 5) * 0.052).toFixed(3)};
+          vec3 colony=diveWorld*tile+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
+          vec3 growth=reefDetail(reefCrust,colony,rockDx*tile,rockDy*tile,planes);
           float cavity=dot(growth,vec3(.42,.49,.09));
           float light=mix(.32+.46*stone.r,.91+.33*stone.g,encrusted);
           vec3 mineralBase=diffuseColor.rgb;
@@ -243,7 +245,14 @@ export function cover(material, images, ground = false, index) {
           bloom*=mix(vec3(1.),.45+crustTone*2.8,.67*colored);
           bloom*=mix(1.,.28,shade);
           diffuseColor.rgb=mix(mineralBase,bloom,bio);
-          relief+=bio*(cavity-.4)*.0058;
+          // Raised rims around crusts. Erosion follows the parent stone,
+          // leaving bare islands inside the same encrusted face.
+          float margin=cavity+.32*surfacePatch.g+.19*coat.r;
+          float lichen=smoothstep(.49,.59,margin);
+          float ridge=1.-smoothstep(.006,.052,abs(margin-.54));
+          diffuseColor.rgb*=1.+bio*(.29*ridge-.37*(1.-lichen)+.25*(stone.g-.35));
+          diffuseColor.rgb+=bio*ridge*crustTone*.14;
+          relief+=bio*((cavity-.4)*.0091+.0019*ridge+.0034*lichen);
         }
       }
       if(closeFade>0.){

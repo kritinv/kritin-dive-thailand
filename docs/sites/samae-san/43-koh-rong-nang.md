@@ -52,7 +52,7 @@ Published reef features and rock depth bands. Bearing, span and stop order are i
 
 [Game preview](../../../assets/previews/43-koh-rong-nang.jpg) · Use **6** for **Nudirock garden**. Follow the sponge-covered northern rocks to the southern wall. Two isolated nudibranch outcrops rise from the sand beyond the reef.
 
-The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. A loose group passes over slabs near a sediment plume.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. A loose group passes over slabs near a sediment plume.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **15,046 swimmers**, **111 macro animals** and **6,076 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

@@ -31,8 +31,8 @@ function colony(speciesIndex, x, y, z, scale = 1) {
   };
 }
 
-test("all 45 sites have a usable substrate, habitat and growth palette", () => {
-  assert.equal(new Set(sites.map((s) => s.index)).size, 45);
+test("all 48 sites have a usable substrate, habitat and growth palette", () => {
+  assert.equal(new Set(sites.map((s) => s.index)).size, 48);
   const validColor = (n) => Number.isInteger(n) && n >= 0 && n <= 0xffffff;
   for (const site of sites) {
     const profile = reefProfile(site.index);

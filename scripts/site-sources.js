@@ -1,18 +1,11 @@
 import assert from "node:assert/strict";
+import { slug, stem, recordPath } from "../src/sites/site-record.js";
 import { region, regions } from "../src/controls/navigation.js";
-import { defaults } from "../src/controls/conditions.js";
+import { typicalFish } from "../src/controls/conditions.js";
 import { specials } from "../src/sites/views.js";
 import { routes } from "../src/sites/routes.js";
 import { entries } from "../src/sites/entries.js";
 
-const slug = (s) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-const stem = (site) =>
-  String(site.index).padStart(2, "0") + "-" + slug(site.name);
-const recordPath = (site) => slug(region(site)) + "/" + stem(site) + ".md";
 export const sitePath = (site) => "sites/" + recordPath(site);
 const link = (name, href) => `[${name}](${href})`;
 const external = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
@@ -35,6 +28,32 @@ const byId = (text) =>
   );
 const byName = (a, b) => a.name.localeCompare(b.name, "en");
 
+// Use a written source only for sites declared in the guide table. A reviewed
+// film takes precedence if frames are logged for one of these sites later.
+export function addGuideCoverage(texts, coverage, sites) {
+  const file = "baja.md";
+  const notes = texts.get("docs/" + file);
+  for (const [id, [, name, source, summary]] of byId(notes)) {
+    const site = sites.find((s) => s.index === id);
+    assert(
+      site?.name === name && region(site) === "Baja California Sur",
+      "Check the site ID for " + name,
+    );
+    const [guide] = linksFrom(source);
+    assert(
+      guide && summary && notes.includes("## " + id + " · " + name + "\n"),
+      "Missing guide, summary or site notes for " + name,
+    );
+    if (!coverage.has(id))
+      coverage.set(id, {
+        ...guide,
+        kind: "guide",
+        summary,
+        location: file + "#" + id + "--" + slug(name),
+      });
+  }
+}
+
 function timedLinks({ times, url }) {
   return times.replace(/(\d+):(\d\d)/g, (time, m, s) => {
     assert(+s < 60, "Invalid sample time " + time);
@@ -55,6 +74,7 @@ function siteDefinitions(texts) {
     "outer-gulf",
     "chumphon",
     "samae-san",
+    "baja",
   ]) {
     const file = "src/sites/" + name + ".js";
     const source = texts.get(file);
@@ -199,6 +219,7 @@ function supplementalNotes(texts, sites) {
     ["sattakut", "Wildlife notes"],
     ["geography", "Location notes"],
     ["coast", "Coast and surface landmarks"],
+    ["baja", "Baja California Sur notes"],
   ]) {
     const source = texts.get("docs/" + file + ".md");
     if (!source) continue;
@@ -293,6 +314,10 @@ function linksFrom(text) {
 }
 
 function regionalSources(texts, area) {
+  if (area === "Baja California Sur")
+    return linksFrom(texts.get("docs/baja.md").split(/^## /m)[0]).map(
+      ({ md }) => md,
+    );
   const reports = [
     "fish",
     "wildlife",
@@ -420,6 +445,47 @@ function chartRoute(site, routeFile) {
   ];
 }
 
+function primaryEvidence(site, record, scope) {
+  if (record.kind === "guide")
+    return {
+      precision: "Site guide",
+      source: record.md,
+      lines: [
+        "## Published description",
+        "",
+        record.md + " · " + link("Site notes", "../../" + record.location),
+        "",
+        record.summary,
+        "",
+        "This record draws on written sources. No film frames have been reviewed for this site.",
+      ],
+    };
+  const outer = record.location === "references-outer-gulf.md";
+  const precision = scope[site.index] ?? "Named site";
+  const note = outer ? record.cells[4] : record.cells.slice(3).join(" ");
+  assert(
+    record.cells.length === 5 && note && record.times.match(/\d+:\d\d/),
+    "Incomplete film record for " + site.name,
+  );
+  const filmLabel = linksFrom(record.cells[1])[0].label.split(" · ")[0];
+  assert(
+    site.name.startsWith(filmLabel) || filmLabel.startsWith(site.name),
+    "Mismatched film for " + site.name,
+  );
+  const source = timedLinks(record);
+  return {
+    precision,
+    source,
+    lines: [
+      "## Observed on film",
+      "",
+      `${record.cells[1]} · ${source} · [Frame notes](../../${record.location})`,
+      "",
+      "**" + precision + ".** " + (outer ? record.cells[2] + " " : "") + note,
+    ],
+  };
+}
+
 export function siteSources({ sites, texts, scope, coverage }) {
   const pages = new Map();
   assert.equal(
@@ -459,6 +525,9 @@ export function siteSources({ sites, texts, scope, coverage }) {
     home.push(
       `| ${link(area, directory)} | ${group.length} | ${group.map((s) => link(s.name, recordPath(s))).join(" · ")} |`,
     );
+    const guidesUsed = group.some(
+      (s) => coverage.get(s.index)?.kind === "guide",
+    );
     const regional = [
       "# " + area,
       "",
@@ -466,28 +535,31 @@ export function siteSources({ sites, texts, scope, coverage }) {
         slug(area) +
         ")",
       "",
-      "Select a site to compare its game settings with the observations behind it. The scope column describes how precisely the main film identifies the location.",
+      guidesUsed
+        ? "Select a site to compare its model with the published descriptions. The site notes separate local observations from regional wildlife records."
+        : "Select a site to compare its game settings with the observations behind it. The scope column describes how precisely the main film identifies the location.",
       "",
-      "| ID | Site | Main film | Scope | Game visibility | Guide range |",
+      `| ID | Site | ${guidesUsed ? "Primary source" : "Main film"} | Scope | Game visibility | Guide range |`,
       "| --- | --- | --- | --- | ---: | ---: |",
     ];
     for (const site of group) {
-      const id = site.index,
-        film = coverage.get(id),
-        [, , preset, range, guide] = visibility.get(id);
+      const id = site.index;
+      const record = coverage.get(id);
+      const [, visibilitySite, preset, range, guide] = visibility.get(id) ?? [];
       const [, fishSite, typical, rationale] = density.get(id) ?? [];
       assert.equal(fishSite, site.name, "Check fish notes for " + site.name);
       assert.equal(
         typical,
-        defaults(site).fish + "%",
+        typicalFish[id] + "%",
         "Check density for " + site.name,
       );
       assert(rationale, "Missing school-size evidence for " + site.name);
       assert.equal(
-        visibility.get(id)[1],
+        visibilitySite,
         site.name,
         "Mismatched visibility record for " + site.name,
       );
+      assert(counts.has(id), "Refresh the inventory for " + site.name);
       const [, preview, highlight, swimmers, macro, reef, leader, form] =
         counts.get(id);
       assert.equal(
@@ -500,34 +572,20 @@ export function siteSources({ sites, texts, scope, coverage }) {
         "Mismatched wildlife record for " + site.name,
       );
       const { location, guides, entryFile, routeFile } = definitions.get(id);
-      const outer = film.location === "references-outer-gulf.md";
-      const precision = scope[id] ?? "Named site";
-      const note = outer ? film.cells[4] : film.cells.slice(3).join(" ");
       assert(
-        film.cells.length === 5 &&
-          note &&
-          guide.includes("](http") &&
-          film.times.match(/\d+:\d\d/),
-        "Incomplete source record for " + site.name,
+        record && linksFrom(guide).length,
+        "Missing sources for " + site.name,
       );
-      const filmLabel = linksFrom(film.cells[1])[0].label.split(" · ")[0];
-      assert(
-        site.name.startsWith(filmLabel) || filmLabel.startsWith(site.name),
-        "Mismatched film for " + site.name,
-      );
+      const { precision, source, lines } = primaryEvidence(site, record, scope);
       regional.push(
-        `| ${id} | ${link(site.name, stem(site) + ".md")} | ${timedLinks(film)} | ${precision} | ${preset} m | ${link(range + " m", linksFrom(guide)[0].url)} |`,
+        `| ${id} | ${link(site.name, stem(site) + ".md")} | ${source} | ${precision} | ${preset} m | ${link(range + " m", linksFrom(guide)[0].url)} |`,
       );
       const page = [
         "# " + site.name,
         "",
         `[${area}](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene ${id}](${location})`,
         "",
-        "## Observed on film",
-        "",
-        `${film.cells[1]} · ${timedLinks(film)} · [Frame notes](../../${film.location})`,
-        "",
-        "**" + precision + ".** " + (outer ? film.cells[2] + " " : "") + note,
+        ...lines,
       ];
       if (clips.has(id))
         page.push(
@@ -547,7 +605,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
         "",
         "## Visibility and site references",
         "",
-        `The [game preset](../../visibility.md) is **${preset} m**. The guide gives **${range} m**. Conditions vary.`,
+        `The [game preset](../../visibility.md) is **${preset} m**. The ${record.kind === "guide" ? "source reports" : "guide gives"} **${range} m**. Conditions vary.`,
         "",
         guide,
       );
@@ -590,12 +648,12 @@ export function siteSources({ sites, texts, scope, coverage }) {
         "",
         `[Game preview](../../${render}) · Use **6** for **${highlight}**. ${site.description}`,
         "",
-        `The [typical fish density](../../fish-density.md) starts at **${typical}** of a very busy day in this scene. ${rationale}`,
+        `The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **${typical}** of a very busy day in this scene. ${rationale}`,
         "",
-        `In Showcase at 100% density the [inventory](../../wildlife.md#${slug(area)}) counts **${swimmers} swimmers**, **${macro} macro animals** and **${reef} reef placements** across the scene. The most common swimmer is ${leader.toLowerCase()} and the leading reef category is ${form.toLowerCase()}. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.`,
+        `In Showcase at 100% density the [inventory](../../wildlife.md#${slug(area)}) counts **${swimmers} swimmers**, **${macro} macro animals** and **${reef} reef placements** across the scene. The most common swimmer is ${leader.toLowerCase()} and the leading reef category is ${form.toLowerCase()}. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. ${record.kind === "guide" ? "Guide descriptions" : "Footage"} cannot establish local abundance, precise geometry or a typical day's visibility.`,
       );
       const { fish, forms } = wildlife(texts, area, site);
-      if (fish.length || forms.length)
+      if (area !== "Baja California Sur" && (fish.length || forms.length))
         page.push(
           "",
           "### Visual references",
@@ -650,11 +708,15 @@ export function siteSources({ sites, texts, scope, coverage }) {
     "",
     "## Reading the evidence",
     "",
+    "[Baja California Sur](../baja.md) uses published descriptions and surveys. Regional species records support possible visitors, without establishing a sighting on the route. Written guides carry no film timestamps.",
+    "",
     "Each timestamp opens the sampled moment in the original film. A named site still leaves the camera position uncertain. Island chapters, regional footage and mixed-site films offer weaker evidence. The Losin sectors share reef footage. Ran Ped and Ran Gai share a film with undetermined shot locations. The Twin Ships footage shows the sinking from the surface. Video colour depends on camera processing and light.",
     "",
     "Guide ranges can describe an entire island group. The simulation chooses a starting visibility in metres, which players can adjust independently of fish density. Game counts describe all generated placements at full density, including animals outside the camera view. These reconstructions are unsuitable for dive planning.",
     "",
     "## Updating the records",
+    "",
+    "For a Baja map, add the primary guide and summary to [the table](../baja.md), then document the evidence and limits under a heading such as `## 45 · Los Islotes`. A reviewed film takes precedence when sampled frames are added to the reference tables.",
     "",
     "Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. The [Gulf audit](../gulf-audit.md) and other site notes use headings like `## 11 · HTMS Sattakut` with the matching game ID. The [Andaman audit](../andaman-audit.md) uses one row per site in its regional table. Keep unverified leads in the [review queue](../review-queue.md).",
     "",

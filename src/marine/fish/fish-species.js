@@ -1,3 +1,6 @@
+import { kingAngel } from "./species/king-angelfish.js";
+import { finescale } from "./species/finescale-triggerfish.js";
+import { leopardGrouper } from "./species/leopard-grouper.js";
 import * as THREE from "three";
 import { whale } from "./species/whale-shark.js";
 import { leopard } from "./species/leopard-shark.js";
@@ -95,6 +98,13 @@ import { melonButterflyfish } from "./species/melon-butterflyfish.js";
 import { regalAngelfish } from "./species/regal-angelfish.js";
 import { brownTang } from "./species/brown-tang.js";
 import { allensDamsel } from "./species/allens-damsel.js";
+import { sixbarAngel } from "./species/sixbar-angelfish.js";
+import { coralRabbit } from "./species/coral-rabbitfish.js";
+import { orangeSpinefoot } from "./species/orangespotted-spinefoot.js";
+import { goldRabbit } from "./species/goldspotted-rabbitfish.js";
+import { yellowSergeant } from "./species/yellowtail-sergeant.js";
+import { surgeDamsel } from "./species/surge-damsel.js";
+import { argusWrasse } from "./species/argus-wrasse.js";
 import { cloudyDascyllus } from "./species/cloudy-dascyllus.js";
 
 // The array order fixes the reef shader branches and seeded resident pools.
@@ -165,7 +175,17 @@ const residents = [
   regalAngelfish,
   brownTang,
   allensDamsel,
+  sixbarAngel,
+  coralRabbit,
+  orangeSpinefoot,
+  goldRabbit,
+  yellowSergeant,
+  surgeDamsel,
+  argusWrasse,
   cloudyDascyllus,
+  kingAngel,
+  finescale,
+  leopardGrouper,
 ];
 residents.forEach((species, style) => {
   species.style = style;
@@ -420,3 +440,8 @@ export {
   tailspotWrasse,
   skin,
 };
+
+export { creole } from "./species/pacific-creolefish.js";
+export { scissorDamsel } from "./species/scissortail-damselfish.js";
+export { yellowSnapper } from "./species/yellow-snapper.js";
+export { silversides } from "./species/silversides.js";

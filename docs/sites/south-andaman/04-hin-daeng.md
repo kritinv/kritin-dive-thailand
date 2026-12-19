@@ -1,6 +1,6 @@
 # Hin Daeng
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 4](../../../src/sites/sites.js#L307)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 4](../../../src/sites/sites.js#L308)
 
 ## Observed on film
 
@@ -47,9 +47,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/04-hin-daeng.jpg) · Use **6** for **Crimson overhang**. Red soft corals cling to the steep southwest drop. Circle the three shallow outcrops before crossing the sloping eastern shelves.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Small fish are dispersed along the slope. Buffering makes the exact sample times uncertain.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Small fish are dispersed along the slope. Buffering makes the exact sample times uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **14,334 swimmers**, **72 macro animals** and **7,859 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **14,337 swimmers**, **72 macro animals** and **7,859 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

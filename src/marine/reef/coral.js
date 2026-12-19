@@ -1,3 +1,5 @@
+import { montipora } from "./forms/montipora-shelves.js";
+import { galaxea } from "./forms/galaxea.js";
 import {
   mushroom,
   cabbage,
@@ -698,6 +700,19 @@ function tissue(shader, kind) {
       float stretch=colonySeed-.5;
       transformed.x+=stretch*position.y*(.16+.095*sin(8.*position.z));
       transformed.z+=stretch*.12*position.x;
+      // Colony-scale differences affect both sides of a fold equally.
+      // Never jitter individual vertices or displace the buried foot.
+      float crown=smoothstep(-.01,.29,position.y);
+      float twist=sin(6.28*colonySeed+position.y*4.4+position.z*3.8);
+      transformed.xz*=1.+crown*vec2(.19,-.13)*twist;
+      transformed.y*=1.+crown*(.28*stretch+.062*sin(position.x*9.+colonySeed*12.));
+      ${
+        ["sheet", "pavona", "massive", "porites", "lobes"].includes(kind)
+          ? `
+      transformed.y+=crown*.023*sin(18.*position.x+twist)*sin(19.*position.z+6.28*colonySeed);
+      `
+          : ""
+      }
       ${
         kind === "soft"
           ? `
@@ -737,7 +752,44 @@ function tissue(shader, kind) {
       ${reliefPattern}
       ${features}
       float mottled=(clouds.b-.5)*.14+(clouds.g-.5)*.48+fleck;
-      tissueHeight+=.097*fleck;
+      tissueHeight+=.143*fleck;
+      // Corallites resolve to pigment first, then to recesses surrounded
+      // by a raised wall and radial septa. Filter each by pixel footprint.
+      ${
+        [
+          "sheet",
+          "massive",
+          "porites",
+          "lobes",
+          "acropora",
+          "soft",
+          "pavona",
+          "sponge",
+        ].includes(kind)
+          ? `
+      vec2 polyPos=phaseUv*${{ massive: "27.", porites: "57.", sheet: "21.", soft: "27.", sponge: "23.", pavona: "26.", lobes: "32.", acropora: "37." }[kind]};
+      float footprint=max(length(dFdx(polyPos)),length(dFdy(polyPos)));
+      float resolve=1.-smoothstep(.23,.59,footprint);
+      if(resolve>0.){
+        polyPos+=.148*sin(polyPos.yx*1.43+colonySeed*6.28)+.066*sin(polyPos*.68);
+        polyPos.x+=.5*mod(floor(polyPos.y),2.);
+        vec2 unit=fract(polyPos)-.5;
+        float dist=length(unit);
+        float rad=.31+.084*fleck;
+        float edge=.051+.42*footprint;
+        float rim=1.-smoothstep(.019,edge+.058,abs(dist-rad));
+        float pupil=1.-smoothstep(.044,.166+edge,dist);
+        float septa=cos(atan(unit.y,unit.x+.00001)*${kind === "soft" ? "8." : "12."})*(1.-smoothstep(.021,.123,footprint));
+        float cup=(rim*(.69+.33*septa)-pupil)*resolve;
+        tissueHeight+=.26*cup;
+        diffuseColor.rgb*=1.+.48*cup;
+        diffuseColor.rgb+=${kind === "soft" ? "vec3(.26,.12,.061)" : "vec3(.077,.085,.065)"}*resolve*rim;
+      }
+      `
+          : ""
+      }
+      float marbling=smoothstep(.31,.66,clouds.g+.49*fleck+.16*(colonySeed-.5));
+      diffuseColor.rgb*=mix(vec3(.79,.86,.91),vec3(1.31,1.08,.92),marbling);
       diffuseColor.rgb*=max(.19,.32+.82*tissueHeight+.23*(fine.a-.45)+mottled);
       diffuseColor.rgb*=vec3(1.+.45*mottled,1.,1.-.69*mottled);
     `,
@@ -774,7 +826,7 @@ function tissue(shader, kind) {
       vec3 tx=dFdx(-vViewPosition),ty=dFdy(-vViewPosition);
       vec3 by=cross(ty,normal),bx=cross(normal,tx);
       float detT=dot(tx,by);
-      float relief=${kind === "acropora" || kind === "stone" ? ".00155" : ".0035"}*tissueHeight+.0004*fine.a;
+      float relief=${kind === "acropora" || kind === "stone" ? ".0021" : ".0046"}*tissueHeight+.0004*fine.a;
       vec3 slope=dFdx(relief)*by+dFdy(relief)*bx;
       normal=normalize(normal-sign(detT)*slope/max(1.e-8,abs(detT)));
     `,
@@ -945,6 +997,8 @@ function growthForms(site, colonies) {
   const local = regionalForms(site);
   const select = generator(14331 + site.index);
   const tints = new Map([
+    [montipora, new THREE.Color(0xc78147)],
+    [galaxea, new THREE.Color(0x659c6e)],
     [mushroom, new THREE.Color(0xbd9169)],
     [cabbage, new THREE.Color(0x92a37c)],
     [honeycombDome, new THREE.Color(0xb5b593)],
@@ -981,6 +1035,15 @@ function growthForms(site, colonies) {
         patch > 0.036 ? poritesHelmet : patch < -0.04 ? platygyra : variant;
     if (id === 4 && site.index === 15 && p.y > -12)
       variant = patch > 0.015 ? pavona : patch > -0.09 ? scrolls : undefined;
+    // The Ko Tao survey supports these genera around the island. Small
+    // patches share a form, without claiming exact colony positions.
+    if (site.region === "Koh Tao" && p.y > -18) {
+      const stand =
+        Math.sin(0.74 * p.x + 0.251 * p.z) +
+        0.52 * Math.sin(0.48 * p.z - 0.39 * p.x);
+      if (id === 4 && stand > 0.47) variant = montipora;
+      if (id === 8 && stand < -0.99) variant = galaxea;
+    }
     if (!variant) continue;
     if (tints.has(variant)) colony.tint.lerp(tints.get(variant), 0.22);
 
@@ -1081,6 +1144,8 @@ export function createCoral(scene, site, floor, random) {
     materials.set(form, variant);
   }
   materials.set(encrustingSponge, materials.get(tubeSponge));
+  materials.set(montipora, materials.get(plateCoral));
+  materials.set(galaxea, materials.get(boulderCoral));
   materials.set(cabbage, materials.get(plateCoral));
   materials.set(leather, materials.get(softCoral));
   materials.set(scrolls, materials.get(plateCoral));
@@ -1126,6 +1191,8 @@ export function createCoral(scene, site, floor, random) {
         materials.get(grow) ?? material,
         capacity,
       );
+      if (grow === montipora) mesh.userData.growthForm = "Montipora shelves";
+      if (grow === galaxea) mesh.userData.growthForm = "Galaxea cups";
       if (grow === mushroom) mesh.userData.growthForm = "Mushroom disk";
       if (grow === cabbage) mesh.userData.growthForm = "Cabbage coral";
       if (grow === cauliflower) mesh.userData.growthForm = "Cauliflower bush";
@@ -1249,7 +1316,7 @@ export function createCoral(scene, site, floor, random) {
     for (const tier of batches) for (const { mesh } of tier) mesh.count = 0;
     // Tighten transition distances in densely populated views. A shared
     // threshold keeps colonies of equal apparent size at equal detail.
-    const near = Math.min(81, visible[forest ? 20 : 44]?.distance ?? 81);
+    const near = Math.min(100, visible[forest ? 24 : 51]?.distance ?? 100);
     const mid = Math.min(324, visible[forest ? 135 : 230]?.distance ?? 324);
     const far = Math.min(1500, visible[1300]?.distance ?? 1500);
     for (let i = 0; i < visible.length && i < 1300; i++) {

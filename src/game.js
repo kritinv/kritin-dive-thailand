@@ -1,3 +1,4 @@
+import { createBajaAnimals } from "./marine/baja/animals.js";
 import { createImpactMeter } from "./controls/impact.js";
 import { readPosition, positionURL, copyPosition } from "./controls/share.js";
 import { createOptics, displayMaterials } from "./environment/optics.js";
@@ -8,6 +9,7 @@ import { createSilt } from "./divers/silt.js";
 import { showPause } from "./ui/pause.js";
 import { createSurge } from "./divers/surge.js";
 import { specials, extraViews } from "./sites/views.js";
+import { linkChart } from "./ui/chart-interaction.js";
 import { showAtlas } from "./ui/atlas.js";
 import { createNavigation, region, regions } from "./controls/navigation.js";
 import { createCoast } from "./environment/coast.js";
@@ -62,7 +64,7 @@ try {
   });
 } catch (error) {
   $("loading").textContent =
-    "Enable WebGL 2 in your browser to play Kritin Dive Thailand.";
+    "Enable WebGL 2 in your browser to play Kritin Dive.";
   throw error;
 }
 const drawScene = createOptics(renderer);
@@ -121,6 +123,7 @@ let panel = "",
   up = 0,
   strafe = 0,
   swim = 0;
+let bajaAnimals;
 let sound, fishTime, divers, boat, extras, settings, animals;
 let surfaceMode = false,
   surge,
@@ -364,12 +367,7 @@ async function buildScene(next, fromBoat, shared) {
   zoom(false);
   surfaceMode = false;
   worldTime = 0;
-  const last = settings;
   settings = defaults(next);
-  if (last) {
-    settings.showcase = last.showcase;
-    settings.month = last.month;
-  }
   if (shared) Object.assign(settings, shared.options);
   multiplier = 1;
   $("rate").textContent = "1×";
@@ -395,7 +393,9 @@ async function buildScene(next, fromBoat, shared) {
   surge = createSurge(scene);
   floor = createFloor(site);
   silt = createSilt(scene, floor);
-  floor.render(scene, (material, ground) => cover(material, surfaces, ground, site.index));
+  floor.render(scene, (material, ground) =>
+    cover(material, surfaces, ground, site.index),
+  );
   await stage(
     "Building " +
       ([9, 10, 11, 40, 44].includes(site.index)
@@ -417,12 +417,16 @@ async function buildScene(next, fromBoat, shared) {
   marine = createMarineLife(scene, site, floor);
   site.boat = mooring(site, floor, collide);
   extras = createExtras(scene, site, floor);
+  bajaAnimals =
+    site.sea === "Gulf of California"
+      ? createBajaAnimals(scene, site, floor)
+      : null;
   animals = scene.children
     .slice(animalStart)
     .filter((o) => o.isInstancedMesh && o.name);
   for (const mesh of animals) {
     mesh.visible = false;
-    enhanceFish(mesh.material);
+    if (!mesh.userData.bajaAnimal) enhanceFish(mesh.material);
   }
   jellies = createJellies(scene, site, floor);
   macro = createMacro(scene, site, floor);
@@ -473,6 +477,7 @@ async function buildScene(next, fromBoat, shared) {
   coral(camera, 0, current);
   marine(fishTime, camera, diver, current, settings.fish / 100);
   extras(fishTime, camera, settings.fish / 100);
+  bajaAnimals?.(fishTime, camera, settings.fish / 100);
   drawScene(scene, camera, quality);
   await stage("Preparing the entry", 96);
   board();
@@ -1063,6 +1068,7 @@ function frame(dt) {
   if (audible) sound.mix(aboard || diver.y > 0, aboard ? deck.rpm : 0, elapsed);
   if (aboard) {
     drive(dt);
+    if (bajaAnimals) bajaAnimals((fishTime += dt), camera, settings.fish / 100);
     worldTime += dt;
     return;
   }
@@ -1264,6 +1270,7 @@ function frame(dt) {
   fishTime += dt;
   marine(fishTime, camera, diver, current, settings.fish / 100, showPlayer);
   extras(fishTime, camera, settings.fish / 100);
+  bajaAnimals?.(fishTime, camera, settings.fish / 100);
   jellies(elapsed, camera, current, settings.fish / 100);
   macro(elapsed, camera);
   drawScene(scene, camera, quality);
@@ -1321,6 +1328,8 @@ window.addEventListener("pagehide", save);
 // Keys 0 and 6 are viewpoints, separate from the five discoverable spots.
 function teleport(i) {
   if (!canDive()) return menu("finish");
+  if (i === 5 && bajaAnimals)
+    bajaAnimals(fishTime, camera, settings.fish / 100);
   const entry = i === -1;
   const view = entry
     ? [
@@ -1330,7 +1339,7 @@ function teleport(i) {
         site.pitch ?? -0.17,
       ]
     : i === 5
-      ? specials[site.index]
+      ? (settings.fish > 0 && bajaAnimals?.view()) || specials[site.index]
       : extraViews(site)[i - 6];
   const [label, x, d, z] = view ?? site.points[i];
   leaveHelm();
@@ -1369,7 +1378,13 @@ function teleport(i) {
   swimmer.reset(heading);
   resume();
   active = true;
-  notify(label + "  /  " + d + " m" + (macroMode ? "  ·  Z to zoom out" : ""));
+  notify(
+    label +
+      "  /  " +
+      Number(d.toFixed(1)) +
+      " m" +
+      (macroMode ? "  ·  Z to zoom out" : ""),
+  );
 }
 
 function menu(which) {
@@ -1391,7 +1406,7 @@ function menu(which) {
     ? "wide"
     : "";
   const header = (title) =>
-    "<small>Kritin Dive Thailand &nbsp; / &nbsp; " +
+    "<small>Kritin Dive &nbsp; / &nbsp; " +
     region(site) +
     "</small><h1>" +
     title +
@@ -1404,13 +1419,22 @@ function menu(which) {
       ["sites", "Regions"],
       ["map", "Local chart"],
     ]) {
-      action(label, () => menu(key), which === key ? "selected" : "", nav);
+      action(
+        label,
+        () => {
+          if (which !== key) menu(key);
+        },
+        which === key ? "selected" : "",
+        nav,
+      );
+      if (which === key)
+        nav.lastElementChild.setAttribute("aria-current", "page");
     }
   }
   if (which === "map" || which === "sites") {
     box.className = "wide atlas";
     box.innerHTML =
-      '<div class="atlasBrand"><svg viewBox="0 0 44 36"><path d="M2 18C9 17 13 7 23 7s12 8 19 8M3 24c9 0 13-9 20-9 6 0 11 7 17 7M8 29c6 0 9-6 15-6 4 0 9 5 13 5"/></svg>Kritin Dive Thailand</div>';
+      '<div class="atlasBrand"><svg viewBox="0 0 44 36"><path d="M2 18C9 17 13 7 23 7s12 8 19 8M3 24c9 0 13-9 20-9 6 0 11 7 17 7M8 29c6 0 9-6 15-6 4 0 9 5 13 5"/></svg>Kritin Dive</div>';
     tabs();
     action("×", canDive() ? resume : () => menu("finish"), "atlasClose");
     box.lastElementChild.setAttribute("aria-label", "Close map");
@@ -1420,7 +1444,7 @@ function menu(which) {
     box.classList.add("local");
     box.insertAdjacentHTML(
       "beforeend",
-      '<div class="atlasBody"><div id="plot"><canvas id="chart" aria-label="Illustrative dive chart. Select a numbered marker to teleport." width="780" height="780"></canvas></div><div id="list"><small>' +
+      '<div class="atlasBody"><div id="plot"><div class="chartFrame"><canvas id="chart" aria-label="Illustrative dive chart. Select a numbered marker to teleport." width="780" height="780"></canvas></div></div><div id="list"><small>' +
         region(site) +
         "</small><h2>" +
         site.name +
@@ -1438,15 +1462,6 @@ function menu(which) {
       found,
       $("chart"),
     );
-    $("chart").onclick = (e) => {
-      const r = $("chart").getBoundingClientRect(),
-        size = Math.min(r.width, r.height);
-      const x = ((e.clientX - r.left - r.width / 2) / size) * 344;
-      const z = ((e.clientY - r.top - r.height / 2) / size) * 344;
-      const distances = markers.map((m) => Math.hypot(x - m.x, z - m.z));
-      const nearest = Math.min(...distances);
-      if (nearest < 16) teleport(markers[distances.indexOf(nearest)].i);
-    };
     site.points.forEach(([label, x, d, z], i) => {
       const row = document.createElement("div");
       row.className = "row";
@@ -1532,7 +1547,8 @@ function menu(which) {
       $("list"),
     );
     action(
-      'Macro life <span class="detail">Z</span>',
+      (bajaAnimals ? "Wildlife" : "Macro life") +
+        ' <span class="detail">Z</span>',
       () => menu("macro"),
       "",
       $("list"),
@@ -1549,20 +1565,22 @@ function menu(which) {
       "primary",
       $("list"),
     );
+    linkChart($("chart"), $("list"), markers, teleport);
     return;
   } else if (which === "macro") {
     box.innerHTML =
-      header("Macro life") +
+      header(bajaAnimals ? "Wildlife" : "Macro life") +
       '<p>Jump to a close view. Press Z again to return to your normal field of view.</p><div class="microGrid" id="microGrid"></div>';
-    const jelly = settings.fish > 0 && jellies.view();
-    if (!jelly && !macro.points.length)
-      $("microGrid").textContent =
-        "No close-ups marked on this dive. Try Showcase in conditions.";
-    if (jelly)
+    // Moving subjects are located again at selection time. The diver can
+    // swim away immediately, just as after using a fixed chart landmark.
+    function wildlifeView(locate, drifting = false) {
+      const view = locate();
+      if (!view) return;
+      const detail = drifting ? "Drifting" : view[2].toFixed(1) + " m";
       action(
-        jelly[0] + '<span class="detail">Drifting</span>',
+        view[0] + '<span class="detail">' + detail + "</span>",
         () => {
-          const [label, x, d, z, yaw, tilt] = jellies.view() ?? jelly;
+          const [label, x, d, z, yaw, tilt] = locate() ?? view;
           leaveHelm();
           setView(false);
           zoom(true, 63);
@@ -1574,11 +1592,24 @@ function menu(which) {
           swimmer.reset(heading);
           destination = null;
           resume();
+          active = true;
           notify(label, 1.8);
         },
         "",
         $("microGrid"),
       );
+    }
+    if (settings.fish > 0) wildlifeView(() => jellies.view(), true);
+    if (bajaAnimals) {
+      bajaAnimals(fishTime, camera, settings.fish / 100);
+      for (const name of bajaAnimals.counts.keys())
+        wildlifeView(() => bajaAnimals.view(name));
+    }
+    if (!macro.points.length && !$("microGrid").childElementCount)
+      $("microGrid").textContent =
+        settings.fish === 0
+          ? "Increase fish density in Conditions to see wildlife."
+          : "No close-ups marked on this dive. Try Showcase in Conditions.";
     for (const [name, x, d, z, length] of macro.points) {
       action(
         name + '<span class="detail">' + d.toFixed(1) + " m</span>",
@@ -1843,7 +1874,45 @@ window.onkeydown = (e) => {
     }
     return;
   }
-  if ((e.code === "KeyM" || e.code === "Tab") && canDive()) {
+  // Use Tab to open the atlas in the water. In a menu, keep keyboard
+  // navigation inside the visible controls and leave Enter/Space native.
+  if (e.code === "Tab" && panel) {
+    const items = [
+      ...$("overlay").querySelectorAll("button:not(:disabled),a[href]"),
+    ].filter((el) => el.getClientRects().length);
+    if (items.length) {
+      const i = items.indexOf(document.activeElement);
+      e.preventDefault();
+      items[
+        (i < 0
+          ? e.shiftKey
+            ? items.length - 1
+            : 0
+          : i + (e.shiftKey ? -1 : 1) + items.length) % items.length
+      ].focus();
+    }
+    return;
+  }
+  if (
+    panel === "pause" &&
+    canDive() &&
+    !e.repeat &&
+    !e.shiftKey &&
+    !(e.code === "Space" && e.target.matches("button,a"))
+  ) {
+    const shortcut = $("panel").querySelector(
+      '[data-shortcut="' + e.code + '"]',
+    );
+    if (shortcut) {
+      e.preventDefault();
+      shortcut.click();
+      return;
+    }
+  }
+  if (
+    (e.code === "KeyM" || (e.code === "Tab" && $("conditions").hidden)) &&
+    canDive()
+  ) {
     e.preventDefault();
     if (!e.repeat) panel === "sites" ? resume() : menu("sites");
     return;
@@ -2002,7 +2071,8 @@ const destinationSite = sites.find((s) => s.name === entry.get("site"));
 const initial =
   destinationSite ??
   (skip === "chang" ? sites.find((s) => s.index === 10) : sites[0]);
-start(initial, null, readPosition(entry, initial)).then(() => {
+const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+start(initial, null, readPosition(entry, initial, { reload })).then(() => {
   if (loading) return;
   if (skip === "regions") menu("sites");
   requestAnimationFrame(tick);

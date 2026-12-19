@@ -53,9 +53,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/26-boulder-city.jpg) · Use **6** for **Glassfish crevice**. Three groups of submerged granite blocks rise from open sand. Enter from the north and cross the broad channels toward the deeper southern towers.
 
-The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. Fish crowd a crevice, with much looser spacing in the open water.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Fish crowd a crevice, with much looser spacing in the open water.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **16,444 swimmers**, **130 macro animals** and **1,192 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **16,454 swimmers**, **130 macro animals** and **1,192 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

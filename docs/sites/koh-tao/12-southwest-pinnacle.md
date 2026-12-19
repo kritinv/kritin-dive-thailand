@@ -48,9 +48,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/12-southwest-pinnacle.jpg) · Use **6** for **Summit anemones**. Seven granite summits rise through the blue. Follow the eastern ridge, then cross the open sand to the isolated Secret Pinnacle in the southeast.
 
-The [typical fish density](../../fish-density.md) starts at **75%** of a very busy day in this scene. Numerous small fish gather over the summit and a second school passes the rock.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. Numerous small fish gather over the summit and a second school passes the rock.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **18,792 swimmers**, **71 macro animals** and **5,932 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **18,804 swimmers**, **71 macro animals** and **5,932 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

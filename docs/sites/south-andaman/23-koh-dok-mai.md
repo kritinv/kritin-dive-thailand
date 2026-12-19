@@ -49,9 +49,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/23-koh-dok-mai.jpg) · Use **6** for **Whip coral wall**. A tall limestone island divides two very different reefs. The eastern face falls almost vertically to sand, while the west side descends in a series of coral ledges.
 
-The [typical fish density](../../fish-density.md) starts at **50%** of a very busy day in this scene. Only a few silhouettes appear around the shaded ledge.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **50%** of a very busy day in this scene. Only a few silhouettes appear around the shaded ledge.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **9,942 swimmers**, **114 macro animals** and **8,500 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **9,943 swimmers**, **114 macro animals** and **8,500 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

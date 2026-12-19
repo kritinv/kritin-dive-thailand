@@ -50,7 +50,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/34-hin-luk-bat.jpg) · Use **6** for **Blue ledge**. Circle the exposed rock and its ring of coral. Narrow cuts between the great boulders lead out through the anemones to the sand.
 
-The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. Site photos show scattered fish over plates. The shared film shows little activity in the channel.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Site photos show scattered fish over plates. The shared film shows little activity in the channel.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **15,467 swimmers**, **69 macro animals** and **6,451 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

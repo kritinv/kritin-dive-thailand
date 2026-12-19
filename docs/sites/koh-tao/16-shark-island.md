@@ -48,9 +48,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/16-shark-island.jpg) · Use **6** for **Sand pocket**. Circle the granite islet from the shallow coral garden. The southeastern boulders give way to a long sandy slope.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. The wide view shows scattered fish. The ray close-up gives little information on schools.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The wide view shows scattered fish. The ray close-up gives little information on schools.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **13,302 swimmers**, **91 macro animals** and **6,128 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **13,322 swimmers**, **91 macro animals** and **6,128 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

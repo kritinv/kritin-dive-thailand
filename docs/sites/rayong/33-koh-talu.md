@@ -48,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/33-koh-talu.jpg) · Use **6** for **Shallow shoal**. The rocks of Hin Saphan form a north–south line below the western cliffs. Round the cape to the sandy terraces on the sheltered side of the island.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. A regional sequence shows a loose cloud of tiny fish between rocks.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. A regional sequence shows a loose cloud of tiny fish between rocks.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#rayong) counts **13,672 swimmers**, **105 macro animals** and **7,503 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

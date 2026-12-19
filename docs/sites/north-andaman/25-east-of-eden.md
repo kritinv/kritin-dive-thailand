@@ -53,9 +53,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/25-east-of-eden.jpg) · Use **6** for **Pale tip garden**. Follow the eastern slope of Island Seven past the northern staghorn beds. A towering coral head stands halfway down the reef, above fans at the edge of the sand.
 
-The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. Numerous loosely spaced fish pass above branching coral.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Numerous loosely spaced fish pass above branching coral.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **15,025 swimmers**, **120 macro animals** and **15,067 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **15,039 swimmers**, **120 macro animals** and **15,067 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

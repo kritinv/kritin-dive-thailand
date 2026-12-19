@@ -1,6 +1,6 @@
 # Chumphon Pinnacle
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 6](../../../src/sites/sites.js#L10)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 6](../../../src/sites/sites.js#L11)
 
 ## Observed on film
 
@@ -61,9 +61,9 @@ Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Roc
 
 [Game preview](../../../assets/previews/06-chumphon-pinnacle.jpg) · Use **6** for **Scad wall**. Swim north over the anemone gardens, then circle back along the western face to find the shoals at Barracuda Rock.
 
-The [typical fish density](../../fish-density.md) starts at **80%** of a very busy day in this scene. Two films show dense banks passing the wall, and the operator reports successive schools.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **80%** of a very busy day in this scene. Two films show dense banks passing the wall, and the operator reports successive schools.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,254 swimmers**, **59 macro animals** and **7,077 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,266 swimmers**, **59 macro animals** and **7,077 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

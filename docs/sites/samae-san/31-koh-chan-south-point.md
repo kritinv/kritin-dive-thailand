@@ -54,7 +54,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/31-koh-chan-south-point.jpg) · Use **6** for **Sponge slope**. Follow the reef south from the sheltered bay. Great slabs of fallen cliff lie around the headland, where sea fans and whips face the current.
 
-The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. Regional footage shows small patches in haze. The point itself is unconfirmed.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Regional footage shows small patches in haze. The point itself is unconfirmed.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **12,447 swimmers**, **145 macro animals** and **5,728 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

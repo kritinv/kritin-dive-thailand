@@ -52,7 +52,7 @@ Published length, beam and approximate separation. Hull headings and route are i
 
 [Game preview](../../../assets/previews/44-twin-ships-t94-t95.jpg) · Use **6** for **T94 windows**. Two former patrol boats stand upright across a sandy channel. Look through the open wheelhouses and follow the stern rails to the numbered bows.
 
-The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. The sinking film gives no underwater counts. A conservative Samae San estimate stands in pending evidence.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. The sinking film gives no underwater counts. A conservative Samae San estimate stands in pending evidence.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **14,529 swimmers**, **42 macro animals** and **176 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

@@ -1,6 +1,6 @@
 # Richelieu Rock
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 0](../../../src/sites/sites.js#L158)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 0](../../../src/sites/sites.js#L159)
 
 ## Observed on film
 
@@ -48,9 +48,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/00-richelieu-rock.jpg) · Use **6** for **Soft coral garden**. A horseshoe of purple soft corals opens to the south. Swim out to the eastern rock, then follow the wall around the sheltered lagoon.
 
-The [typical fish density](../../fish-density.md) starts at **80%** of a very busy day in this scene. Small schooling fish obscure the reef edge in the film. The operator also describes schooling around the rock.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **80%** of a very busy day in this scene. Small schooling fish obscure the reef edge in the film. The operator also describes schooling around the rock.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **24,183 swimmers**, **72 macro animals** and **8,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **24,186 swimmers**, **72 macro animals** and **8,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

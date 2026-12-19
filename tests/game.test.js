@@ -12,7 +12,7 @@ import {
 } from "../src/controls/navigation.js";
 import { createCoast } from "../src/environment/coast.js";
 import { mooring, harbor } from "../src/environment/ocean.js";
-import { defaults } from "../src/controls/conditions.js";
+import { defaults, typicalFish } from "../src/controls/conditions.js";
 import { createMarineLife } from "../src/marine/fish/marine.js";
 import { createDivers } from "../src/divers/divers.js";
 
@@ -26,23 +26,29 @@ function simulation(id) {
   return { site, scene, floor, collide };
 }
 
-test("every dive has a region and a site-specific typical school size", () => {
-  assert.equal(regions.length, 8);
-  assert.equal(sites.length, 45);
-  assert.equal(new Set(sites.map((s) => s.index)).size, 45);
+test("all sites start with full Showcase schools and offer a local Typical preset", () => {
+  assert.equal(regions.length, 9);
+  assert.equal(sites.length, 48);
+  assert.equal(new Set(sites.map((s) => s.index)).size, 48);
   for (const site of sites) {
     assert.ok(regions.includes(region(site)));
     assert.equal(site.points.length, 5);
-    const { fish, showcase } = defaults(site);
-    assert.ok(Number.isInteger(fish) && fish >= 50 && fish < 100, site.name);
-    assert.equal(showcase, false);
+    const typical = typicalFish[site.index];
+    assert.ok(
+      Number.isInteger(typical) && typical >= 50 && typical < 100,
+      site.name,
+    );
+    assert.equal(defaults(site).fish, 100, site.name);
+    assert.equal(defaults(site).showcase, true, site.name);
     assert.ok(defaults(site).visibility > 0);
   }
-  assert.ok(defaults(siteFor(6)).fish > defaults(siteFor(3)).fish);
+  assert.equal(typicalFish[6], 80);
+  assert.equal(typicalFish[10], 70);
   const altered = defaults(siteFor(6));
-  altered.fish = 100;
-  assert.equal(defaults(siteFor(6)).fish, 80);
-  assert.equal(defaults(siteFor(10)).fish, 70);
+  altered.fish = 0;
+  altered.showcase = false;
+  assert.equal(defaults(siteFor(6)).fish, 100);
+  assert.equal(defaults(siteFor(6)).showcase, true);
   for (const name of regions)
     assert.ok(sites.filter((s) => region(s) === name).length >= 2);
 });
@@ -171,7 +177,7 @@ test("fish control scales the two preview sites all the way down and back up", (
     update(1, camera);
     const full = count();
     assert.ok(full > 100);
-    const typical = defaults(site).fish / 100;
+    const typical = typicalFish[site.index] / 100;
     update(1, camera, camera.position, stillWater, typical);
     assert.ok(Math.abs(count() / full - typical) < 0.05, site.name);
     update(1, camera, camera.position, stillWater, 0);
@@ -187,7 +193,7 @@ test("fish control scales the two preview sites all the way down and back up", (
   }
 });
 
-test("docks, inter-site passages, in-water exits and keel clearance at all 45 entries", () => {
+test("docks, inter-site passages, in-water exits and keel clearance at all 48 entries", () => {
   for (const next of sites) {
     const { site, scene, floor, collide } = simulation(next.index);
     site.dock = harbor(site, floor);
@@ -249,7 +255,7 @@ test("docks, inter-site passages, in-water exits and keel clearance at all 45 en
 
 import { specials } from "../src/sites/views.js";
 
-test("the 45 highlight views and the Hardeep cargo passage stay accessible", () => {
+test("the 48 highlight views and the Hardeep cargo passage stay accessible", () => {
   assert.equal(Object.keys(specials).length, sites.length);
   for (const site of sites) {
     const { collide, floor } = simulation(site.index);

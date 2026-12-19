@@ -220,7 +220,7 @@ function bakeRelief(size) {
 function polypTexture() {
   // Resolve both the crests and gaps of the fine radial septa before the
   // mip chain filters them. The RGBA tile is shared across all growth forms.
-  const size = 512;
+  const size = 1024;
   reliefPixels ??= bakeRelief(size);
   const texture = new THREE.DataTexture(reliefPixels, size, size);
   texture.magFilter = THREE.LinearFilter;

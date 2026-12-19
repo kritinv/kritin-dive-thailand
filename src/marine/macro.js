@@ -514,6 +514,8 @@ function contactShadows(scene, batches) {
 
 const models = new Map();
 export function createMacro(scene, site, floor) {
+  if (site.sea === "Gulf of California")
+    return Object.assign(() => {}, { points: [] });
   const { animals, points } = populate(scene, site, floor);
   const time = { value: 0 };
   const material = skin(time);

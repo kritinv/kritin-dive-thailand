@@ -1,3 +1,5 @@
+import { galaxea } from "../src/marine/reef/forms/galaxea.js";
+import { montipora } from "../src/marine/reef/forms/montipora-shelves.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -62,5 +64,24 @@ test("the tabular crown has a broad canopy, a narrow stem and tips at its rim", 
     }
     assert.ok(stem > 0 && canopy > 4 * stem);
     assert.ok(rim > 0);
+  }
+});
+
+test("Koh Tao shelves and star cups gain detail without raising the foot or moving the crown", () => {
+  for (const form of [montipora, galaxea]) {
+    let triangles = 0;
+    const crowns = [];
+    for (const detail of [0, 1, 2]) {
+      const mesh = shape(form, detail, 15);
+      const { min, max } = mesh.boundingBox;
+      assert.ok(mesh.index.count / 3 > triangles);
+      triangles = mesh.index.count / 3;
+      assert.ok(min.y < 0 && max.y > 0.27 && max.y < 0.84);
+      for (const { array } of Object.values(mesh.attributes))
+        assert.ok(array.every(Number.isFinite));
+      crowns.push(max.y);
+      mesh.dispose();
+    }
+    assert.ok(Math.max(...crowns) - Math.min(...crowns) < 0.091);
   }
 });

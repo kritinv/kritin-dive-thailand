@@ -1,6 +1,6 @@
 # Hin Muang
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 5](../../../src/sites/sites.js#L346)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 5](../../../src/sites/sites.js#L347)
 
 ## Observed on film
 
@@ -47,9 +47,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/05-hin-muang.jpg) · Use **6** for **Violet shelves**. Follow a narrow, east–west ridge fringed with violet corals. Watch the blue water above the pinnacles for a manta silhouette.
 
-The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. The sampled drop shows scattered individuals in blue haze.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. The sampled drop shows scattered individuals in blue haze.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,564 swimmers**, **39 macro animals** and **4,946 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,567 swimmers**, **39 macro animals** and **4,946 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

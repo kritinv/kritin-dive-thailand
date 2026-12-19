@@ -56,7 +56,7 @@ The survey describes habitats in different reef sectors. The northwest stop orde
 
 [Game preview](../../../assets/previews/38-losin-northwest.jpg) · Use **6** for **Boulder coral shelf**. On the northwest side of Losin, table corals spread across a wide shelf. Follow the western ridges from the central rock to the outer fan gardens.
 
-The [typical fish density](../../fish-density.md) starts at **70%** of a very busy day in this scene. The reef film shows jacks and fish crowding coral heads. Both sectors use the same reef-wide estimate.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The reef film shows jacks and fish crowding coral heads. Both sectors use the same reef-wide estimate.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **19,277 swimmers**, **120 macro animals** and **4,602 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is massive coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

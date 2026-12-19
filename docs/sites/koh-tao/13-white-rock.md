@@ -53,9 +53,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/13-white-rock.jpg) · Use **6** for **Brain coral slope**. The pale cap of Hin Kao nearly breaks the surface. Swim south through the patchwork of coral gardens and sand to the deeper boulders.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Butterflyfish gather on the slope, with scattered individuals behind the turtle.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Butterflyfish gather on the slope, with scattered individuals behind the turtle.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,279 swimmers**, **91 macro animals** and **6,736 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,298 swimmers**, **91 macro animals** and **6,736 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -50,9 +50,9 @@ The Koh Rok sketch locates major reef features. The circuit connects the game la
 
 [Game preview](../../../assets/previews/29-lak-siam.jpg) · Use **6** for **Shallow garden**. Follow the long eastern reef of Koh Rok Nok from the shallow fire coral garden to the deeper line of sea fans. The rocky southern bay ends in a steep drop.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. The regional film shows a single fish beside coral. The setting uses a mixed reef estimate because the exact site is uncertain.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The regional film shows a single fish beside coral. The setting uses a mixed reef estimate because the exact site is uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,713 swimmers**, **212 macro animals** and **18,826 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,730 swimmers**, **212 macro animals** and **18,826 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -48,9 +48,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/15-japanese-gardens.jpg) · Use **6** for **Overlapping plates**. East of the Nang Yuan sandbar, shallow coral heads stand like islands in pale sand. Follow the winding gaps to the deeper eastern fringe.
 
-The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. Scattered fish share the reef edge and sand.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Scattered fish share the reef edge and sand.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **12,789 swimmers**, **68 macro animals** and **6,745 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **12,809 swimmers**, **68 macro animals** and **6,745 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

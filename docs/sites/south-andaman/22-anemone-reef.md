@@ -52,9 +52,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/22-anemone-reef.jpg) · Use **6** for **Sea fan outcrop**. A submerged limestone ridge runs north to south. Explore the anemones on the northern crown, then drop over the edge to the fans and the sandy foot of the reef.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Dark reef fish occupy the sponge outcrop. The summit is only partly visible.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Dark reef fish occupy the sponge outcrop. The summit is only partly visible.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,052 swimmers**, **44 macro animals** and **7,220 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,069 swimmers**, **44 macro animals** and **7,220 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -117,17 +117,43 @@ test("surface links preserve every site’s conditions and negative starting tim
   }
 });
 
-test("links with an explicit fish density override the typical site preset", () => {
-  const q = new URLSearchParams({ site: site.name, x: "0", z: "1", depth: "9" });
-  const restore = () => ({ ...defaults(site), ...readPosition(q, site).options });
-  assert.equal(restore().fish, defaults(site).fish);
-  assert.ok(restore().fish < 100);
+test("position links inherit full Showcase schools unless explicitly overridden", () => {
+  const q = new URLSearchParams({
+    site: site.name,
+    x: "0",
+    z: "1",
+    depth: "9",
+  });
+  const restore = () => ({
+    ...defaults(site),
+    ...readPosition(q, site).options,
+  });
+  assert.equal(restore().fish, 100);
+  assert.equal(restore().showcase, true);
+  q.set("wildlife", "seasonal");
+  assert.equal(restore().showcase, false);
+  assert.equal(restore().fish, 100);
+  q.set("wildlife", "unknown");
+  assert.equal(restore().showcase, true);
   for (const fish of [100, 0, 43]) {
     q.set("fish", String(fish));
     assert.equal(restore().fish, fish);
   }
   q.set("fish", "101");
   assert.equal(restore().fish, defaults(site).fish);
+});
+
+test("reloading keeps the shared spot and water but restores the wildlife defaults", () => {
+  const q = link().searchParams;
+  const direct = readPosition(q, site);
+  const reloaded = readPosition(q, site, { reload: true });
+  assert.deepEqual(direct.options, settings);
+  const { fish, showcase, ...other } = settings;
+  assert.deepEqual(reloaded.options, other);
+  assert.deepEqual(reloaded, { ...direct, options: other });
+  const restored = { ...defaults(site), ...reloaded.options };
+  assert.equal(restored.fish, 100);
+  assert.equal(restored.showcase, true);
 });
 
 test("unknown maps and malformed coordinates cannot place the player", () => {
@@ -168,7 +194,7 @@ test("unknown maps and malformed coordinates cannot place the player", () => {
     time: "-900",
     helm: "1,2",
   });
-  assert.deepEqual(saved.options, { showcase: false });
+  assert.deepEqual(saved.options, {});
   assert.equal(
     parse({ ...swim, direction: "360" }).options.direction,
     undefined,

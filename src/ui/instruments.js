@@ -143,6 +143,43 @@ export function makeChart(site, floor, special) {
     }
   }
   if (site.index === 7) ctx.strokeRect(-19, -9, 6, 6);
+  if (site.index === 45) {
+    // The bathymetry is the seabed beneath the arch. Trace the exposed
+    // waterlines separately from the two solid meshes at Los Islotes.
+    ctx.save();
+    ctx.fillStyle = "#946754";
+    ctx.strokeStyle = "#f3d8bd";
+    ctx.beginPath();
+    ctx.moveTo(-76, -6);
+    ctx.lineTo(-58, -9);
+    ctx.lineTo(-48, -7);
+    ctx.lineTo(-37, -8.5);
+    ctx.lineTo(-26, -6.5);
+    ctx.bezierCurveTo(-7, -11, 1, 3, -12, 9.5);
+    ctx.lineTo(-34, 8.5);
+    ctx.lineTo(-48, 6);
+    ctx.lineTo(-59, 9);
+    ctx.lineTo(-76, 3);
+    ctx.closePath();
+    ctx.moveTo(8, -3);
+    ctx.lineTo(11, -7);
+    ctx.lineTo(36, -7.5);
+    ctx.bezierCurveTo(57, -11, 59, -5, 56, 7);
+    ctx.lineTo(38, 8);
+    ctx.lineTo(28, 7);
+    ctx.lineTo(14, 9.5);
+    ctx.lineTo(8, 4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Dashed sides show the submerged passage, closed to boats.
+    ctx.fillStyle = "#174a55";
+    ctx.fillRect(25, -7.3, 6, 14.5);
+    ctx.strokeStyle = "#bcfff6";
+    ctx.setLineDash([1.4, 1.1]);
+    ctx.strokeRect(25, -7.3, 6, 14.5);
+    ctx.restore();
+  }
 
   function begin(g, scale) {
     g.save();

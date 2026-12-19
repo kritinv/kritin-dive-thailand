@@ -27,6 +27,7 @@ const TAU = 2 * Math.PI;
 const { sin, cos } = Math;
 
 export function createExtras(scene, site, floor) {
+  if (site.sea === "Gulf of California") return () => {};
   const groups = [];
   const pose = new THREE.Object3D();
 

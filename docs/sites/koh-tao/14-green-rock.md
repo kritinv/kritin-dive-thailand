@@ -52,9 +52,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/14-green-rock.jpg) · Use **6** for **Granite crown**. Granite blocks form narrow gullies off Koh Nang Yuan. Look north for the sandy triggerfish nesting area and northwest for the deeper Blue Rock.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Small groups, pairs and isolated anemonefish occupy the sampled reef.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Small groups, pairs and isolated anemonefish occupy the sampled reef.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,251 swimmers**, **73 macro animals** and **3,441 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,267 swimmers**, **73 macro animals** and **3,441 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -1,6 +1,6 @@
 # Koh Bon West Ridge
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 1](../../../src/sites/sites.js#L199)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 1](../../../src/sites/sites.js#L200)
 
 ## Observed on film
 
@@ -47,9 +47,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/01-koh-bon-west-ridge.jpg) · Use **6** for **West ridge shoal**. The limestone wall gives way to a long submerged ridge. Look for giant mantas gliding above the cleaning station to the west.
 
-The [typical fish density](../../fish-density.md) starts at **70%** of a very busy day in this scene. The island chapter shows a packed school along the slope and looser fish farther out. The ridge location is uncertain.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The island chapter shows a packed school along the slope and looser fish farther out. The ridge location is uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,166 swimmers**, **50 macro animals** and **4,138 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,180 swimmers**, **50 macro animals** and **4,138 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

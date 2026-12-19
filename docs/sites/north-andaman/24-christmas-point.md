@@ -53,9 +53,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/24-christmas-point.jpg) · Use **6** for **Anemone terrace**. At the northwest corner of Island Nine, granite blocks spill down a staircase of sandy channels. Follow the southwest gullies to the deep western edge.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Anemonefish shelter in a group and mixed fish spread over the plates.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Anemonefish shelter in a group and mixed fish spread over the plates.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **12,933 swimmers**, **129 macro animals** and **2,658 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea fan. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **12,947 swimmers**, **129 macro animals** and **2,658 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea fan. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

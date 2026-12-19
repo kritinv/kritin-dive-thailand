@@ -1314,6 +1314,7 @@ import { gulfIds, gulfRelief } from "./gulf-relief.js";
 import { andamanIds, andamanRelief } from "./andaman-relief.js";
 import { chumphonLandmarks } from "./chumphon.js";
 import { rongNang, twinShips } from "./samae-san.js";
+import { losIslotes, elBajo, elCantil } from "./baja-landmarks.js";
 
 export function createLandmarks(scene, site, floor, random) {
   const build =
@@ -1332,6 +1333,9 @@ export function createLandmarks(scene, site, floor, random) {
         chumphonLandmarks(42, ctx, { boulder, fan, sponge, plateCoral }),
       43: (ctx, bottom) => rongNang(ctx, bottom, graniteGarden),
       44: (ctx, bottom) => twinShips(ctx, bottom, { tube, sponge, fan }),
+      45: (ctx, bottom) => losIslotes(ctx, bottom, { boulder, fan }),
+      46: (ctx, bottom) => elBajo(ctx, bottom, { sponge }),
+      47: (ctx, bottom) => elCantil(ctx, bottom, { plateCoral, fan }),
     }[site.index] ??
     (andamanIds.includes(site.index)
       ? (ctx, bottom) =>
@@ -1366,7 +1370,8 @@ export function createLandmarks(scene, site, floor, random) {
   if (cabins) fitCabins(site.index, solid, fittings, tube);
   const rocks = solid.commit();
   if (site.index === 42) rocks.material.userData.caveWall = true;
-  if ([3, 6, 7, 14, 19, 21, 23, 24, 41, 43].includes(site.index))
+  if (site.index === 45) rocks.layers.enable(1);
+  if ([3, 6, 7, 14, 19, 21, 23, 24, 41, 43, 45, 46, 47].includes(site.index))
     rocks.material.userData.reefWall = true;
   if (cabins) {
     // The same plate material and ambient lighting reach the pipes and

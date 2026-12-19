@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { sites } from "../src/sites/sites.js";
 import { defaults } from "../src/controls/conditions.js";
-import { sitePath, siteSources } from "./site-sources.js";
+import { addGuideCoverage, sitePath, siteSources } from "./site-sources.js";
 
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const index = new Map(),
@@ -35,6 +35,8 @@ const status = {
   "chumphon.md": "Chumphon reef notes",
   "gulf-audit.md": "Gulf site audit",
   "andaman-audit.md": "Andaman site audit",
+  "thai-additions.md": "Thai fish identification and occurrence",
+  "baja.md": "Baja California Sur site notes",
   "fin-motion.md": "Bony fish motion",
   "manta-motion.md": "Manta movement",
   "shark-motion.md": "Shark movement",
@@ -110,6 +112,7 @@ for (const f of readdirSync("docs").sort())
   if (f.endsWith(".md") && f !== "sources.md") collect("docs/" + f);
 for (const f of readdirSync("src", { recursive: true }).sort())
   if (f.endsWith(".js")) collect("src/" + f);
+addGuideCoverage(texts, coverage, sites);
 const records = [...index].sort(([a], [b]) => a.localeCompare(b, "en"));
 const sampled = records.filter(([, v]) => v.observed).length;
 const lines = [
@@ -127,9 +130,9 @@ const lines = [
   "",
   "[Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.",
   "",
-  "## Primary footage by game site",
+  "## Primary evidence by game site",
   "",
-  "| ID | Site | Sample times | Evidence | Visibility preset |",
+  "| ID | Site | Sample times or guide | Evidence | Visibility preset |",
   "| --- | --- | --- | --- | --- |",
 ];
 const scope = {
@@ -151,7 +154,7 @@ const scope = {
 };
 for (const s of sites.toSorted((a, b) => a.index - b.index)) {
   const record = coverage.get(s.index);
-  assert(record, "Missing visual notes for " + s.name);
+  assert(record, "Missing source notes for " + s.name);
   assert.equal(
     vision.get(s.index),
     defaults(s).visibility,
@@ -165,11 +168,13 @@ for (const s of sites.toSorted((a, b) => a.index - b.index)) {
       "](" +
       sitePath(s) +
       ") | [" +
-      record.times +
+      (record.kind === "guide" ? record.label : record.times) +
       "](" +
       record.url +
       ") | [" +
-      (scope[s.index] ?? "Named site") +
+      (record.kind === "guide"
+        ? "Site guide"
+        : (scope[s.index] ?? "Named site")) +
       "](" +
       record.location +
       ") | [" +

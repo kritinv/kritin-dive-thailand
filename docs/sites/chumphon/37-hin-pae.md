@@ -49,7 +49,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/37-hin-pae.jpg) · Use **6** for **Trevally ridge**. Three small rocks just break the surface north of Koh Ngam Yai. Circle their submerged base among sea whips, then explore the scattered rocks below the reef.
 
-The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. A loose jack school passes over smaller fish. The location follows the film’s dive order.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. A loose jack school passes over smaller fish. The location follows the film’s dive order.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **17,693 swimmers**, **84 macro animals** and **6,590 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

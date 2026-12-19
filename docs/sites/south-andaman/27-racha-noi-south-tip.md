@@ -53,9 +53,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/27-racha-noi-south-tip.jpg) · Use **6** for **Silver pass**. A chain of granite pinnacles trails south from Racha Noi. Look above the shallower ledge for mantas before following the rocks down the outer slope.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Fish pass a diver in open water. The precise location relative to the pinnacles is uncertain.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Fish pass a diver in open water. The precise location relative to the pinnacles is uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,243 swimmers**, **137 macro animals** and **2,827 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,260 swimmers**, **137 macro animals** and **2,827 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

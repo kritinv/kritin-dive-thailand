@@ -54,7 +54,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/35-hin-raab-south.jpg) · Use **6** for **Ruffled slope**. A low rock is surrounded by a broad garden of yellow leather coral. The shallow reef ends in a sandy shelf, with a deeper drop on the southern side.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Photos show a concentration near one crest and scattered fish on the slope.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Photos show a concentration near one crest and scattered fish on the slope.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **14,464 swimmers**, **88 macro animals** and **8,127 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

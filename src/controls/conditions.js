@@ -1,6 +1,7 @@
 import { localMonth } from "../marine/encounters.js";
 import { chumphonConditions } from "../sites/chumphon.js";
 import { samaeSanConditions } from "../sites/samae-san.js";
+import { bajaConditions } from "../sites/baja.js";
 // Illustrative conditions for each site. Visibility is the approximate
 // horizontal range at which object contrast has fallen to about one quarter.
 // [visibility, current m/s, direction of flow, surface colour, sunlight, suspended particles]
@@ -47,11 +48,11 @@ const presets = [
   [23, 0.28, 230, 0x1753bc, 95, 28],
   [8, 0.38, 195, 0x43acaa, 91, 87],
 ];
-Object.assign(presets, chumphonConditions, samaeSanConditions);
+Object.assign(presets, chumphonConditions, samaeSanConditions, bajaConditions);
 
 // School size relative to a very busy day at this site. See docs/fish-density.md
 // for the evidence and limits of each estimate. Seasonal presence is separate.
-const typicalFish = {
+export const typicalFish = {
   0: 80, // Richelieu Rock
   1: 70, // Koh Bon West Ridge
   2: 70, // Koh Tachai Pinnacle
@@ -97,6 +98,9 @@ const typicalFish = {
   42: 65, // Ran Gai
   43: 55, // Koh Rong Nang
   44: 55, // Twin Ships
+  45: 70, // Los Islotes
+  46: 75, // El Bajo
+  47: 70, // El Cantil
 };
 
 export function defaults(site) {
@@ -110,9 +114,9 @@ export function defaults(site) {
     color,
     sun,
     particles,
-    fish: typicalFish[site.index],
-    month: localMonth(),
-    showcase: false,
+    fish: 100,
+    month: localMonth(Date.now(), site.sea === "Gulf of California" ? -7 : 7),
+    showcase: true,
     buoyancy: 0,
   };
 }
@@ -136,7 +140,7 @@ export function conditionControls(container, site, settings) {
   wildlife.className = "encounterControls";
   wildlife.innerHTML = `
     <label>Wildlife<select id="encounters">
-    <option value="seasonal">Seasonal</option><option value="showcase">Showcase</option>
+    <option value="showcase">Showcase</option><option value="seasonal">Seasonal</option>
     </select></label>
     <label>Dive month<select id="month"></select></label>`;
   container.append(wildlife);
@@ -184,7 +188,7 @@ export function conditionControls(container, site, settings) {
       resetFish.type = "button";
       resetFish.className = "typicalFish";
       resetFish.textContent = "Typical " + typicalFish[site.index] + "%";
-      resetFish.title = "Restore the site's estimated fish density";
+      resetFish.title = "Use the site's estimated fish density";
       resetFish.onclick = (event) => {
         event.preventDefault();
         settings.fish = typicalFish[site.index];

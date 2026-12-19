@@ -1,5 +1,6 @@
 import { chumphonEntries } from "./chumphon.js";
 import { samaeSanEntries } from "./samae-san.js";
+import { bajaEntries } from "./baja.js";
 import { routes } from "./routes.js";
 
 // A point identifies the closest modeled landmark to a published descent
@@ -27,6 +28,7 @@ function historicLine(id, note) {
 export const entries = {
   ...chumphonEntries,
   ...samaeSanEntries,
+  ...bajaEntries,
   0: reported(
     0,
     "A buoy line at the southeast tip leads toward the eastern garden.",

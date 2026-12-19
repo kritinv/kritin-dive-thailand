@@ -135,6 +135,12 @@ export function regionalForms(site) {
   const andaman = site.sea === "Andaman Sea";
   return (colony, roll, patch) => {
     const { p, transform, speciesIndex: id, scale } = colony;
+    if (site.sea === "Gulf of California") {
+      if (id === 2) return cauliflower;
+      if (id === 8) return poritesHelmet;
+      if (id === 4) return pavona;
+      return;
+    }
     if (forest) {
       // Windward edge also hosts compact branching colonies. Keep the
       // southern and western Acropora stands nearly continuous.

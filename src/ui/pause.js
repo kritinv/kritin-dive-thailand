@@ -28,7 +28,7 @@ const controls = [
   ["Save photo / log", "C / J"],
   ["Copy dive link", "Y"],
   ["Hide display", "H"],
-  ["Site / chart", "Tab / T"],
+  ["Site / chart", "M / T"],
   ["Entry / landmarks", "0 / 1–5"],
   ["Site highlight", "6"],
   ["Descent line / bombs / ray", "7 / 8 / 9"],
@@ -94,6 +94,7 @@ export function showPause(
       label +
       "</span>" +
       (key ? "<kbd>" + key + "</kbd>" : "");
+    if (key) el.dataset.shortcut = key === "Space" ? key : "Key" + key;
     el.onclick = handler;
     container.append(el);
     return el;
@@ -101,7 +102,7 @@ export function showPause(
   function choices() {
     list.replaceChildren();
     if (!ended) button("chart", "Local chart", "T", () => menu("map"));
-    button("sites", "Dive sites", "Tab", () => menu("sites"));
+    button("sites", "Dive sites", "M", () => menu("sites"));
     if (!ended) {
       button(
         "boat",
@@ -110,7 +111,12 @@ export function showPause(
         board,
       );
       button("surface", "Surface", "B", jumpToBoat);
-      button("macro", "Macro life", "Z", () => menu("macro"));
+      button(
+        "macro",
+        site.sea === "Gulf of California" ? "Wildlife" : "Macro life",
+        "Z",
+        () => menu("macro"),
+      );
       button("conditions", "Conditions", "F", conditions);
       const copy = button("share", "Copy dive link", "Y", async () => {
         if (await share())
@@ -135,7 +141,8 @@ export function showPause(
         " Dive saved in your log.";
     box.querySelector(".pauseScroll").scrollTop = 0;
   }
-  function help() {
+  function help(event) {
+    const keyboard = event.detail === 0;
     list.innerHTML =
       controls
         .concat(
@@ -151,9 +158,20 @@ export function showPause(
         .join("") +
       "<aside>" +
       site.description +
-      "<br>Simulated terrain, air and depth. Never use for dive planning.<br><br>Kritin Dive Thailand · Founded by Kritin<br>M/V Kritin’s Fin &amp; Tonic</aside>";
-    footer.firstElementChild.remove();
-    footer.prepend(button("back", "Back", "", choices, footer));
+      "<br>Simulated terrain, air and depth. Never use for dive planning.<br><br>Kritin Dive · Founded by Kritin<br>M/V Kritin’s Fin &amp; Tonic</aside>";
+    const trigger = footer.firstElementChild;
+    const back = button(
+      "back",
+      "Back",
+      "",
+      (event) => {
+        choices();
+        if (event.detail === 0) footer.firstElementChild.focus();
+      },
+      footer,
+    );
+    trigger.replaceWith(back);
+    if (keyboard) back.focus();
     box.querySelector(".pauseScroll").scrollTop = 0;
   }
   choices();

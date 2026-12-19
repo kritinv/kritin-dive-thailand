@@ -12,6 +12,7 @@ import { createFloor, generator } from "../src/environment/terrain.js";
 import { createLandmarks } from "../src/sites/landmarks.js";
 import { createCoral } from "../src/marine/reef/coral.js";
 import { createMarineLife } from "../src/marine/fish/marine.js";
+import { createBajaAnimals } from "../src/marine/baja/animals.js";
 import { createExtras } from "../src/marine/extras.js";
 import { createJellies } from "../src/marine/jellyfish.js";
 import { createMacro } from "../src/marine/macro.js";
@@ -83,6 +84,7 @@ function census(site) {
   site.boat = mooring(site, floor, collide);
   const extras = createExtras(scene, site, floor);
   const jellies = createJellies(scene, site, floor);
+  const bajaAnimals = createBajaAnimals(scene, site, floor);
   const animals = namedSince(start);
   const swimmers = countMeshes(animals.filter((m) => m.name !== anemonefish));
   const local = animals.find((m) => m.name === anemonefish);
@@ -117,6 +119,7 @@ function census(site) {
   coral(camera, 0, flow);
   marine(0, camera, camera.position, flow, 1);
   extras(0, camera);
+  bajaAnimals(0, camera);
   jellies(0, camera, flow, 1);
   macro(0, camera);
   scene.updateMatrixWorld();

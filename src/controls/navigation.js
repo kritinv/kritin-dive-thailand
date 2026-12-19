@@ -1,4 +1,5 @@
 import * as T from "three";
+import { isletFootprint } from "../sites/baja.js";
 
 export const regions = [
   "Samae San",
@@ -9,6 +10,7 @@ export const regions = [
   "Losin",
   "North Andaman",
   "South Andaman",
+  "Baja California Sur",
 ];
 export function region(site) {
   if ([0, 1, 2, 3, 24, 25, 26].includes(site.index)) return "North Andaman";
@@ -113,6 +115,7 @@ export function createNavigation(site, floor, collide, scene) {
   };
   function point(x, z, pad) {
     if (site.coastBlocked(x, z, pad) || floor(x, z) > -2.7) return false;
+    if (site.index === 45 && isletFootprint(x, z, pad)) return false;
     if ([3, 7].includes(site.index)) {
       probe.set(x, -0.95, z);
       collide(probe);

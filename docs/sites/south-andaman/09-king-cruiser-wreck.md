@@ -1,6 +1,6 @@
 # King Cruiser Wreck
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 9](../../../src/sites/sites.js#L416)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 9](../../../src/sites/sites.js#L417)
 
 ## Observed on film
 
@@ -57,7 +57,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/09-king-cruiser-wreck.jpg) · Use **6** for **Broken rails**. Circle the stern and follow the broken deck toward the bridge. This game imagines the interior of the collapsed ferry and its schools of snapper.
 
-The [typical fish density](../../fish-density.md) starts at **75%** of a very busy day in this scene. Schools pass over the wreck and smaller groups cluster around the ladder and deck fittings.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. Schools pass over the wreck and smaller groups cluster around the ladder and deck fittings.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **19,014 swimmers**, **22 macro animals** and **698 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

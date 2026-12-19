@@ -76,7 +76,7 @@ function vector(q, key, ...ranges) {
   const values = list.map((value, i) => number(value, ...ranges[i]));
   return values.includes(null) ? null : values;
 }
-export function readPosition(q, site) {
+export function readPosition(q, site, { reload = false } = {}) {
   // Never restore coordinates against a different or unknown map.
   if (q.get("site") !== site.name) return null;
   const bound = site.radius + 80;
@@ -95,8 +95,14 @@ export function readPosition(q, site) {
     [-1.18, 1.04],
   );
   if (!swim && !deck) return null;
-  const options = { showcase: q.get("wildlife") === "showcase" };
+  // The address bar tracks the active dive, including custom wildlife from
+  // earlier versions. A reload keeps the spot but starts with fresh schools.
+  const options = {};
+  const mode = q.get("wildlife");
+  if (!reload && (mode === "showcase" || mode === "seasonal"))
+    options.showcase = mode === "showcase";
   for (const [key, range] of Object.entries(fields)) {
+    if (reload && key === "fish") continue;
     const value = number(q.get(key), ...range);
     if (
       value !== null &&

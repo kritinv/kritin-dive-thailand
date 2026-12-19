@@ -48,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/32-hin-phloeng.jpg) · Use **6** for **Fire Rock crest**. Red anemones give Fire Rock its name. Cross the saddle between the western and eastern peaks, then follow the steep eastern face down to the fans.
 
-The [typical fish density](../../fish-density.md) starts at **70%** of a very busy day in this scene. A wider view shows many small fish above the slope beside whips and fans.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. A wider view shows many small fish above the slope beside whips and fans.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#rayong) counts **16,507 swimmers**, **112 macro animals** and **7,442 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

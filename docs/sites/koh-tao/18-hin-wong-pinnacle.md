@@ -50,9 +50,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/18-hin-wong-pinnacle.jpg) · Use **6** for **Fan and whips**. Start above the flat southern summit. The long ridge splits into rocky fingers in the north, with patches of soft coral on the deeper ledges.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. A few fish appear near the fans. Close framing limits evidence for the surrounding water.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. A few fish appear near the fans. Close framing limits evidence for the surrounding water.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **13,496 swimmers**, **100 macro animals** and **6,367 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea whip. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **13,508 swimmers**, **100 macro animals** and **6,367 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea whip. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

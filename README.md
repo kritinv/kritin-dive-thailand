@@ -1,8 +1,8 @@
-# Kritin Dive Thailand
+# Kritin Dive
 
-Founded by **Kritin** · [Play on Vercel](https://kritin-dive-thailand.vercel.app/) · [GitHub Pages mirror](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 45 site records](docs/sites/README.md)
+Founded by **Kritin** · [Play on Vercel](https://kritin-dive-thailand.vercel.app/) · [GitHub Pages mirror](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 48 site records](docs/sites/README.md)
 
-Explore **45 dive sites** in eight Thai regions. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Space** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
+Explore **48 dives** across eight Thai regions and Baja California Sur. Press **M → Mexico** to reach Los Islotes, El Bajo and El Cantil. In Baja, press **Z** for nearby wildlife views or **6** for the featured animal when present. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Space** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
 
 In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for sea fans or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight.
 
@@ -10,7 +10,7 @@ In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?sit
 
 ![Chumphon Pinnacle](assets/previews/06-chumphon-pinnacle.jpg) ![Hardeep](assets/previews/40-hardeep-ss-suddhadib.jpg)
 
-**M** opens the regional map. Gold stars compare [playable content on a 1–5 scale](docs/site-scores.md). The scores weigh wildlife, scenery and exploration equally. They are calculated from the game inventory. The loading bar advances as the game decodes textures, builds the selected site, compiles its materials and renders underwater and on deck. Percentages indicate completed stages.
+**M** opens the regional map. Select the gold stars to review the [evidence for each map](docs/site-scores.md). Layout, depth, habitat and wildlife each contribute one quarter of the rating from 1 to 5. These are editorial assessments. They cannot certify positional accuracy. The loading bar advances as the game decodes textures, builds the selected site, compiles its materials and renders underwater and on deck. Percentages indicate completed stages.
 
 At [Ran Gai](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=0&depth=17.4&z=1.4&yaw=0&pitch=1.36&view=first&current=0), press **6** to see the heart from beneath, **7** for cup corals, **8** for the deep approach and **9** for the eastern window. **L** switches the hand light. The [cave notes](docs/chumphon.md) separate observations from the inferred layout.
 
@@ -31,7 +31,7 @@ Press **Y** or choose **Copy dive link** in the pause menu. The link opens at yo
 
 Coordinates are game metres east (x), south (z) and below sea level (depth). They are unrelated to GPS or charted moorings. Heading and pitch are in radians. Links resume play with a new tank and timer. They do not replay the exact motion of the mask, current, guide or individual animals. Obstructed or invalid positions can return you to the deck. The site name and local position are visible in the URL.
 
-Press **F** to choose a month. [Seasonal wildlife](docs/encounters.md) keeps resident schools busy and varies the visitors. **Showcase** enables every group assigned to that site. **High** and **Ultra** add contact shadows and finer texture contrast. Performance mode bypasses the extra rendering pass.
+New dives open in **Showcase** with **100% fish density**. Press **F** to choose Seasonal and a month. [Seasonal wildlife](docs/encounters.md) keeps resident schools busy and varies the visitors. **Showcase** enables every group assigned to that site. **High** and **Ultra** add contact shadows and finer texture contrast. Performance mode bypasses the extra rendering pass.
 
 ## Run locally
 
@@ -81,7 +81,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Macro view, torch, photo and dive log | Z, L, C and J |
 | Hide instruments or pause | H and Esc |
 
-The player is scaled to 1.65 m from crown to heel, with fins beyond that length. In neutral trim, breathing moves the body up and down over a 5.7-second cycle. Adjust buoyancy drift to simulate a slow rise or descent. [Typical fish density](docs/fish-density.md) varies by site between 50% and 80% of a particularly busy day. **F** lets you change it. Switching sites restores local estimates. A shared position may carry an explicit override. Photos and dive logs stay in browser storage.
+The player is scaled to 1.65 m from crown to heel, with fins beyond that length. In neutral trim, breathing moves the body up and down over a 5.7-second cycle. Adjust buoyancy drift to simulate a slow rise or descent. [Typical fish density](docs/fish-density.md) varies by site between 50% and 80% of a particularly busy day. **F** lets you change it. Changing sites restores full schools. A shared position may carry an explicit override. Photos and dive logs stay in browser storage.
 
 The diver and guide use the same motion and fin-stroke functions. A water push travels in the direction of view. Small fish split around it and regroup. The mask interaction temporarily switches to first person. Fin kicks near soft sediment lift particles that drift in the local current. These effects are game approximations.
 
@@ -110,6 +110,8 @@ Push to `main` to publish. [GitHub Actions](.github/workflows/publish.yml) runs 
 
 ## Models
 
+See [Baja sites and animals](docs/baja.md) and [seven additional Thai reef fish](docs/thai-additions.md) for references and modeling limits.
+
 Individual [fish](src/marine/fish/species/), [macro animals](src/marine/macro/species/), [other marine animals](src/marine/animals/) and [reef growth forms](src/marine/reef/forms/) are organized by model. Related animals share anatomy builders and movement code. Sizes are in metres. Model names describe a visual identification, which can be broader than a biological species.
 
 ## Project layout
@@ -119,7 +121,7 @@ Individual [fish](src/marine/fish/species/), [macro animals](src/marine/macro/sp
 | assets/maps | Clipped coastline used by the region selector |
 | assets/previews | In-game JPEGs named by stable site ID and name |
 | assets/textures | Rock, sand and coralline surfaces and rock normal map |
-| docs/sites | Regional indexes and 45 individual site records with footage, reports, visibility, entry and route notes |
+| docs/sites | Regional indexes and 48 individual site records with footage, reports, visibility, entry and route notes |
 | src/sites | Entries, guided routes, site definitions, five landmarks per site, focus cameras, terrain features and wreck models |
 | src/marine/fish | Body geometry, species definitions, material shaders, school placement, paths and neighbour steering |
 | src/marine/reef | Colony geometry, regional palettes, habitat distributions and current animation |

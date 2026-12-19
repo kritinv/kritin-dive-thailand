@@ -1,6 +1,6 @@
 # Sail Rock
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 7](../../../src/sites/sites.js#L119)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 7](../../../src/sites/sites.js#L120)
 
 ## Observed on film
 
@@ -47,7 +47,7 @@ The guide describes both directions through the chimney. This circuit uses the u
 
 [Game preview](../../../assets/previews/07-sail-rock.jpg) · Use **6** for **Barracuda pass**. Look for the lower entrance on the northwest wall. The chimney opens onto a window midway up, with a second exit in the shallows.
 
-The [typical fish density](../../fish-density.md) starts at **75%** of a very busy day in this scene. A tightly packed barracuda school fills a view, with separate passes by larger fish.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. A tightly packed barracuda school fills a view, with separate passes by larger fish.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **18,916 swimmers**, **57 macro animals** and **3,027 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

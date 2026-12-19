@@ -1,6 +1,6 @@
 # Elephant Head Rock
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 3](../../../src/sites/sites.js#L276)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 3](../../../src/sites/sites.js#L277)
 
 ## Observed on film
 
@@ -46,9 +46,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/03-elephant-head-rock.jpg) · Use **6** for **Granite cleft**. Trace the narrow channels between enormous granite boulders. Find a small rock window inside the southern passage and an arch beyond it.
 
-The [typical fish density](../../fish-density.md) starts at **50%** of a very busy day in this scene. The exposed granite channel has few visible fish. The later close-up follows a single animal.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **50%** of a very busy day in this scene. The exposed granite channel has few visible fish. The later close-up follows a single animal.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **10,204 swimmers**, **31 macro animals** and **2,308 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **10,214 swimmers**, **31 macro animals** and **2,308 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

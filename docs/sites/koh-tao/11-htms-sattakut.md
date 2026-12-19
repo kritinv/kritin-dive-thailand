@@ -1,6 +1,6 @@
 # HTMS Sattakut
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 11](../../../src/sites/sites.js#L87)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 11](../../../src/sites/sites.js#L88)
 
 ## Observed on film
 
@@ -60,7 +60,7 @@ Black Turtle Dive describes the stern-to-bow progression and continuation north 
 
 [Game preview](../../../assets/previews/11-htms-sattakut.jpg) · Use **6** for **Bow battery**. Find the bow gun, then drop to the main passage. The granite summit of Hin Pee Wee rises just north of the wreck.
 
-The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. Reports of abundant fusiliers contrast with loose groups around the guns in the films.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Reports of abundant fusiliers contrast with loose groups around the guns in the films.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **25,058 swimmers**, **44 macro animals** and **1,132 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

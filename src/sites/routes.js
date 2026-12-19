@@ -1,5 +1,6 @@
 import { chumphonRoutes } from "./chumphon.js";
 import { samaeSanRoutes } from "./samae-san.js";
+import { bajaRoutes } from "./baja.js";
 // Landmark indices refer to site.points. These scenic game tours are illustrative.
 const illustrative =
   "The site references provide context for the landmarks. The five-stop order is illustrative.";
@@ -7,6 +8,7 @@ const illustrative =
 export const routes = {
   ...chumphonRoutes,
   ...samaeSanRoutes,
+  ...bajaRoutes,
   // Richelieu Rock
   0: {
     order: [1, 2, 3, 4, 0],

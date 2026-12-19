@@ -28,6 +28,25 @@ export const corrosion = `
     float footprint=max(length(dFdx(steelUV)),length(dFdy(steelUV)));
     float closeup=1.-smoothstep(.0005,.003,footprint);
     float relief=0.;
+    // Larger colonies of tube worms and barnacles on exposed steel.
+    // Staggered calcified lips are still legible from a few metres.
+    float colonies=1.-smoothstep(.007,.031,footprint);
+    if(colonies>0.){
+      vec2 bed=mat2(.87,.49,-.49,.87)*steelUV*12.4;
+      bed+=.27*sin(1.38*bed.yx)+.16*sin(.69*bed);
+      vec2 cluster=pitHash(floor(bed));
+      vec2 delta=fract(bed)-.5+.32*(cluster-.5);
+      float d=length(delta);
+      float scale=.079+.154*cluster.y;
+      float width=.041+footprint*5.;
+      float lip=1.-smoothstep(.023,.082+width,abs(d-scale));
+      float pore=1.-smoothstep(scale*.32,scale,d);
+      float density=.81*colonies*smoothstep(.41,.73,grain.g*.81+cluster.x*.45);
+      float lime=density*(lip-.96*pore);
+      coating*=1.+.66*lime;
+      coating+=density*lip*vec3(.48,.33,.19);
+      relief+=.91*lime;
+    }
     if(closeup>.0){
       vec2 detailUV=steelUV*136.+grain.bg*.29;
       vec3 pit=hullPores(detailUV);
@@ -37,7 +56,7 @@ export const corrosion = `
       float rim=1.-smoothstep(.024,width,abs(pit.x-.227));
       float fissure=1.-smoothstep(.004,width,pit.y);
       float tube=smoothstep(.56,.91,pit.z);
-      relief=(.17*grit+.29*(pit.z-.5)-.21*fissure-.68*cavity+.51*rim*tube)*closeup;
+      relief+=(.17*grit+.29*(pit.z-.5)-.21*fissure-.68*cavity+.51*rim*tube)*closeup;
       coating*=max(.18,1.+relief);
       coating=mix(coating,vec3(1.03,.75,.53),.66*tube*rim*closeup);
     }

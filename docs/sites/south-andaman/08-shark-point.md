@@ -1,6 +1,6 @@
 # Shark Point
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 8](../../../src/sites/sites.js#L381)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 8](../../../src/sites/sites.js#L382)
 
 ## Observed on film
 
@@ -52,9 +52,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/08-shark-point.jpg) · Use **6** for **Sponge slope**. Three limestone pinnacles descend to the south. Search the sand channels and reef margins for the spotted flanks of a leopard shark.
 
-The [typical fish density](../../fish-density.md) starts at **75%** of a very busy day in this scene. A yellow-striped school partly obscures a diver, with other views focused on individual animals.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. A yellow-striped school partly obscures a diver, with other views focused on individual animals.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **17,833 swimmers**, **39 macro animals** and **2,853 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **17,846 swimmers**, **39 macro animals** and **2,853 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

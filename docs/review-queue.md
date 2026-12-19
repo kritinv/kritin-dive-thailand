@@ -16,6 +16,9 @@ The [source index](sources.md) links to observations for each site. An indexed f
 | Twin Ships | [Interior report and embedded video](https://nabejizo.me/2024/09/22/diving-462/) | Match wreck numbers, openings and mast sections underwater. The sampled news frames show the vessels during sinking. |
 | Koh Tachai Pinnacle | [Dogtooth tuna chapter](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=293s) | The chapter label identifies Koh Tachai. Check the visible tail beats and turning behaviour. |
 | Losin | [September 2009 trip](https://www.youtube.com/watch?v=TE3VWlAo7Ks) | Check whether the shots identify a sector of the reef or show diagnostic markings on the manta. |
+| Los Islotes | [La Lobera, Los Islotes](https://www.youtube.com/watch?v=ucMY47TyZt4) | Description only. Look for a continuous view of the southern approach, tunnel floor and nearby colony ledges. |
+| El Bajo | [El Bajo off La Paz](https://www.youtube.com/watch?v=NJk_Q94r0Js) | Title and description only. Verify whether the crest or canyon can be located in the footage before assigning any fish to a particular peak. |
+| El Cantil | [El Cantil Norte](https://www.youtube.com/watch?v=E8upj1w9YUQ) | Title only. Check which shots show the northern canyon. Separate any open-water sequence from the reef. |
 
 ## Coverage gaps
 

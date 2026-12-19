@@ -51,7 +51,7 @@ Thai Scuba describes the cave rising from approximately 20 m to exits at 10 m. T
 
 [Game preview](../../../assets/previews/42-ran-gai.jpg) · Use **6** for **Heart of the Sea**. A low opening in the limestone leads into a rising chamber. Look up through the heart in the roof, then explore the side windows and the anemone ridge.
 
-The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. Shared island evidence supports mixed reef activity. The cave footage gives no independent school count.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Shared island evidence supports mixed reef activity. The cave footage gives no independent school count.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **24,182 swimmers**, **69 macro animals** and **6,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

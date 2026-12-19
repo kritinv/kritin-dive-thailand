@@ -49,9 +49,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/19-laem-thian.jpg) · Use **6** for **Bannerfish gully**. Cross the maze of granite gullies on the north side of the headland. Round the cape toward the offshore pinnacle and finish in the sheltered southern bay.
 
-The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. Pairs and individuals occupy the close reef views.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Pairs and individuals occupy the close reef views.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **12,278 swimmers**, **162 macro animals** and **3,147 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **12,298 swimmers**, **162 macro animals** and **3,147 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

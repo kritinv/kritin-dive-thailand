@@ -55,9 +55,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/28-koh-haa-lagoon.jpg) · Use **6** for **Lagoon fan**. Three limestone islands frame a sheltered lagoon. Swim from the shallows at Island Three toward the sandy pass between Islands Two and Four, then explore the outer walls.
 
-The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. Small fish appear beside a fan. The second view focuses on coral polyps.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Small fish appear beside a fan. The second view focuses on coral polyps.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,169 swimmers**, **141 macro animals** and **9,824 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,186 swimmers**, **141 macro animals** and **9,824 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

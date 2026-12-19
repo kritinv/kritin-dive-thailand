@@ -1,6 +1,6 @@
 # Koh Tachai Pinnacle
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L238)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L239)
 
 ## Observed on film
 
@@ -52,9 +52,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/02-koh-tachai-pinnacle.jpg) · Use **6** for **Pale staghorn**. Cross the sandy saddle between twin granite peaks. The shallower southern dome is ringed by boulders, sea fans and hunting trevally.
 
-The [typical fish density](../../fish-density.md) starts at **70%** of a very busy day in this scene. The Tachai chapter shows many silvery fish near the bottom and small groups in branching coral.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The Tachai chapter shows many silvery fish near the bottom and small groups in branching coral.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,175 swimmers**, **58 macro animals** and **3,216 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,185 swimmers**, **58 macro animals** and **3,216 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

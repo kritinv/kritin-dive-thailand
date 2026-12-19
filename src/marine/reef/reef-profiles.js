@@ -4,6 +4,9 @@ import { Color, Vector3, MathUtils } from "three";
 // represent exposed rock, encrusting growth and sediment under white light.
 // The fourth value controls how much of a mottled face retains bare stone.
 const grounds = {
+  tuff: [0x917053, 0xc35828, 0xe0ca99, 0.52],
+  seamount: [0x4f5353, 0x903d4e, 0x9a947e, 0.32],
+  terrace: [0x826341, 0xa94e38, 0xe2cd9d, 0.59],
   granite: [0x908f88, 0x925862, 0xdbd3bb, 0.25],
   cleft: [0x64666c, 0xad616d, 0xd1c7aa, 0.36],
   rose: [0x70615f, 0xbe5468, 0xd5c3a6, 0.87],
@@ -381,6 +384,40 @@ const profiles = [
     },
   ], // Rong Nang
   ["silt", null, null, 15, { 3: [0x756046, 0x8b684e] }], // Twin Ships
+  [
+    "tuff",
+    head,
+    fan,
+    10,
+    {
+      1: [0xbd5931, 0xdc8b51, 0xf1a241],
+      3: [0xb04a26, 0xff901e],
+      8: [0x8e814a, 0x977346],
+    },
+  ],
+  [
+    "seamount",
+    whip,
+    fan,
+    21,
+    {
+      1: [0x9e3147, 0xc65655, 0xcd794a],
+      7: [0x943636, 0xf1a566],
+      8: [0x97855f, 0x957b54],
+    },
+  ],
+  [
+    "terrace",
+    branch,
+    head,
+    12,
+    {
+      1: [0xcd6749, 0x982e42],
+      2: [0xd7bb90, 0xba894e, 0x969146, 0x9f8150],
+      4: [0xa39242, 0xc59154],
+      8: [0xb18735, 0x8e7c39, 0x997555],
+    },
+  ],
 ];
 
 export function reefProfile(index) {

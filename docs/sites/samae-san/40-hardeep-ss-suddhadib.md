@@ -58,7 +58,7 @@ The gallery informs the hull layout. Interior connections and the five-stop sequ
 
 [Game preview](../../../assets/previews/40-hardeep-ss-suddhadib.jpg) · Use **6** for **Foremast**. The steamer rests on its starboard side. Swim along the upper hull from the bow, then look through the portholes into the forward hold known as the Cathedral.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. The mast and hold attract groups, while filmed close-ups show few fish in heavy haze.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The mast and hold attract groups, while filmed close-ups show few fish in heavy haze.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **11,385 swimmers**, **34 macro animals** and **94 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

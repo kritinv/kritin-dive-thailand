@@ -1,6 +1,8 @@
 # What varies between dives
 
-**Seasonal** is the default. The dive starts in the current month in Thailand. A new dive draws its own visitors. A busy resident school can still be present when no jellyfish, sharks or turtles turn up. Use **F** to try another month or select **Showcase** to enable all the local groups. The fish slider changes their numbers. Use **Z** to see which close-ups are available on that dive.
+Every site starts in **Showcase** with [fish density](fish-density.md) at **100%**. This enables all animal groups assigned to the scene at once, including rare visitors. Actual dives can have far fewer animals. Use **Z** to see which close-ups are available.
+
+Press **F** and select **Seasonal** to vary encounters. The month selector starts on the current month in Thailand. A new dive draws its own visitors. A busy resident school can still be present when no jellyfish, sharks or turtles turn up. The fish slider changes the size of the groups that appear.
 
 The [model](../src/marine/encounters.js) starts with the animals assigned to the selected site. Presence is a draw for the whole group, with separate draws for individual moray shelters. Some smaller reef groups and macro subjects vary too. Sharks, rays and tuna use their own swimming routes. The large pelagic visitors start at different points on those routes. Remoras only appear with their host. A draw stays fixed when you turn, open the map, teleport or change graphics quality. A shared link preserves the draw on the same build.
 
@@ -29,3 +31,7 @@ All other weights, group sizes, orientations and encounter times are design esti
 ## 6, 7, 10, 11, 12, 37, 38, 39 · Trevally schools
 
 The [Australian Museum](https://australian.museum/learn/animals/fishes/bigeye-trevally-caranx-sexfasciatus-quoy-gaimard-1825/) and [Fishes of Australia](https://fishesofaustralia.net.au/Home/species/1654) describe the bigeye trevally’s dark lateral scutes, spot on the gill cover and pale fin tips. These guide the model wherever it is used. They identify visual features and cannot establish the number of fish at a Thai site.
+
+### Baja California Sur
+
+The [regional references](baja.md) inform timing and possible visitors. Seasonal mode uses the local month in UTC−7. The game keeps the sea lion colony present, draws dolphins at 0.045 and draws Munk’s devil rays at 0.19 from April through July and 0.025 otherwise. The humpback draw is 0.06 from January through March, 0.012 in December and April, and zero otherwise. These are illustrative game weights per group. No site encounter percentages were measured. Showcase enables all assigned groups. Wildlife shortcuts follow current positions.

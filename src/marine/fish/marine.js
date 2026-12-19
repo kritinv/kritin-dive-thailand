@@ -1,3 +1,10 @@
+import { kingAngel } from "./species/king-angelfish.js";
+import { finescale } from "./species/finescale-triggerfish.js";
+import { leopardGrouper } from "./species/leopard-grouper.js";
+import { creole } from "./species/pacific-creolefish.js";
+import { scissorDamsel } from "./species/scissortail-damselfish.js";
+import { yellowSnapper } from "./species/yellow-snapper.js";
+import { silversides } from "./species/silversides.js";
 import { createSharkSpine } from "./shark-swim.js";
 import {
   whale,
@@ -363,6 +370,7 @@ function writePose(out, i, position, size, bank, yaw, pitch) {
 }
 
 export function createMarineLife(scene, site, floor) {
+  const pacific = site.sea === "Gulf of California";
   const random = generator(431 + site.index);
   const [sx, depth, sz] = site.spawn;
   const heading = (site.heading * Math.PI) / 180;
@@ -780,9 +788,25 @@ export function createMarineLife(scene, site, floor) {
   for (const [name, x, d, z] of site.points) {
     const species =
       name.includes("Barracuda") || site.index === 9 ? barracuda : fusilier;
-    for (const type of [species, snapper, butterfly]) {
-      const count = type === butterfly ? 9 : type === barracuda ? 61 : 43;
-      const r = type === butterfly ? 3.3 : type === barracuda ? 11 : 6.2;
+    for (const type of pacific
+      ? [creole, yellowSnapper, kingAngel]
+      : [species, snapper, butterfly]) {
+      const count =
+        type === kingAngel
+          ? 2
+          : type === butterfly
+            ? 9
+            : type === barracuda
+              ? 61
+              : 43;
+      const r =
+        type === kingAngel
+          ? 1.75
+          : type === butterfly
+            ? 3.3
+            : type === barracuda
+              ? 11
+              : 6.2;
       for (let j = 0; j < 10; j++) {
         const a = random() * TAU,
           distance = 2 + j * 2.1;
@@ -808,7 +832,11 @@ export function createMarineLife(scene, site, floor) {
       r = site.radius * (0.22 + random() * 0.59);
     const x = r * sin(a),
       z = -r * cos(a);
-    const species = [fusilier, snapper, barracuda, butterfly][i % 4];
+    const species = (
+      pacific
+        ? [creole, yellowSnapper, jack, scissorDamsel]
+        : [fusilier, snapper, barracuda, butterfly]
+    )[i % 4];
     school(
       species,
       species === butterfly ? 9 : 36,
@@ -1197,6 +1225,9 @@ export function createMarineLife(scene, site, floor) {
     [scad, yellowband, snapper, jack],
     [schoolingBanner, yellowtail, chromis, bigeyeSnapper],
     [yellowtail, batfish, jack, yellowBarracuda],
+    [creole, yellowSnapper, scissorDamsel, jack],
+    [jack, creole, scissorDamsel, yellowSnapper],
+    [yellowSnapper, jack, creole, scissorDamsel],
   ][site.index] ?? [snapper, fusilier, yellowtail, jack];
   if (site.index >= 12 && site.index !== 40) {
     const sign = site.index % 2 ? 1 : -1;
@@ -1229,7 +1260,9 @@ export function createMarineLife(scene, site, floor) {
       sign * 0.6,
       local[2] === butterfly ? 22 : local[2].batfish ? 34 : 280,
     );
-    surround(glassfish, sx, sz, depth + 1.3, 6.2, 0.32, 820);
+    if (site.index === 45)
+      surround(silversides, sx, sz, depth - 1.6, 5.1, 0.41, 1470);
+    else if (!pacific) surround(glassfish, sx, sz, depth + 1.3, 6.2, 0.32, 820);
     if ([20, 21, 22, 26].includes(site.index))
       school(leopard, 1, sx + 6, sz, heading, site.maxDepth, 5, 0.51, 2, 2.43);
   }
@@ -1283,6 +1316,9 @@ export function createMarineLife(scene, site, floor) {
     [scad, 642, -0.58, 4.7, 32],
     [schoolingBanner, 28, 0.32, 4, 27],
     [yellowtail, 0, 0, 0, 16],
+    [silversides, 643, 0.25, 3.75, 18],
+    [creole, 96, 0.36, 8.75, 31],
+    [jack, 37, -0.83, 12.4, 24],
   ][site.index];
   if (number) {
     const [, vx, vd, vz, h, pitch] = specials[site.index];
@@ -1348,10 +1384,18 @@ export function createMarineLife(scene, site, floor) {
 
   for (let j = 0; j < patches; j++) {
     const [x, z, rx, rz] = site.reefs[j % site.reefs.length];
-    for (const type of [glassfish, chromis, local[j % local.length]]) {
-      const small = type === glassfish || type === chromis;
-      const n =
-        type === glassfish
+    for (const type of pacific
+      ? [scissorDamsel, local[j % local.length]]
+      : [glassfish, chromis, local[j % local.length]]) {
+      const small =
+        type === scissorDamsel || type === glassfish || type === chromis;
+      const n = pacific
+        ? small
+          ? 89
+          : type === yellowSnapper
+            ? 28
+            : 65
+        : type === glassfish
           ? 278
           : type === chromis
             ? 51
@@ -1361,7 +1405,13 @@ export function createMarineLife(scene, site, floor) {
                 ? 17
                 : 102;
       const r =
-        type === glassfish ? 2.55 : type === chromis ? 1.4 : 5.8 + random() * 4;
+        type === scissorDamsel
+          ? 1.89
+          : type === glassfish
+            ? 2.55
+            : type === chromis
+              ? 1.4
+              : 5.8 + random() * 4;
       const speed =
         (random() < 0.5 ? 1 : -1) * min(0.91, 0.126 + type.length * 1.55);
       for (let attempt = 0; attempt < 9; attempt++) {
@@ -1396,7 +1446,11 @@ export function createMarineLife(scene, site, floor) {
       r = site.radius * (0.33 + 0.48 * random());
     const x = sin(a) * r,
       z = -cos(a) * r;
-    const type = [yellowBarracuda, jack, spottedTrevally, scissortail][i % 4];
+    const type = pacific
+      ? i % 2
+        ? jack
+        : creole
+      : [yellowBarracuda, jack, spottedTrevally, scissortail][i % 4];
     school(
       type,
       type === spottedTrevally ? 12 : 58,
@@ -1412,7 +1466,16 @@ export function createMarineLife(scene, site, floor) {
 
   // Give each small group a short home range. Distribute the pairs and
   // grazers across individual coral heads as well as named landmarks.
-  const speciesHere = reefResidents(site);
+  const speciesHere = pacific
+    ? [
+        kingAngel,
+        finescale,
+        scissorDamsel,
+        leopardGrouper,
+        creole,
+        yellowSnapper,
+      ]
+    : reefResidents(site);
   // The broad anemone carpet and the narrow Elephant Head passage need
   // finer home ranges than the scattered coral heads on the other reefs.
   if (site.index === 6) {

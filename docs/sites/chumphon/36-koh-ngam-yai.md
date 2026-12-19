@@ -48,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/36-koh-ngam-yai.jpg) · Use **6** for **Yellowtail channel**. At the south end of a long limestone island, blocks have tumbled from the cliffs into shallow water. Follow the coral-covered boulders out toward the sand.
 
-The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. Yellow-tailed fish gather along the channel. The location follows the film’s dive order.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Yellow-tailed fish gather along the channel. The location follows the film’s dive order.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **14,957 swimmers**, **75 macro animals** and **3,359 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

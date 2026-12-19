@@ -100,3 +100,9 @@ The August 2017 survey found 77–97% live cover at four southern and western st
 ## Verification
 
 Run `npm test` to check the [reef meshes](../tests/coral.test.js), [hard coral profiles](../tests/hard-corals.test.js) and [soft coral crowns and fan openings](../tests/soft-coral.test.js) across viewing distances. Run `npm run check:inventory` to compare the generated populations of all 45 scenes with the [wildlife inventory](wildlife.md). That check counts placements. It cannot measure how much living coral covers a real reef.
+
+## Seafloor detail and two Koh Tao forms
+
+A [Koh Tao reef assessment](https://www.scesap.org/ce_archive/ce2017/scott2017a.pdf#page=10) and [coral reproduction study](https://pure.rug.nl/ws/files/856546696/1-s2.0-S0141113621002610-main.pdf#page=9) report Montipora and Galaxea. The game adds overlapping, deeply indented Montipora shelves and small clusters of raised Galaxea cups to shallow patches around Koh Tao. These are interpretations at genus level. Their coordinates, colour and cover are artistic choices.
+
+Across the regions, surface details follow individual colonies as they flex. Corallite rims, pores, radial ridges, patches of pigmentation and erosion resolve as the diver approaches. The renderer filters these features by their projected size. Each colony has stable differences in lean and spread. The inventory still groups visual variants under their original ecological categories.

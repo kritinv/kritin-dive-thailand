@@ -297,7 +297,7 @@ function batch(parent, name, grain = "none", surfaces = null) {
       }
       // Sample the same photographs as the submerged stone. Sun-bleached
       // limestone, vertical rain streaks and a wet tide mark above water.
-      if (surfaces && grain === "rock") {
+      if (surfaces && (grain === "rock" || grain === "desert")) {
         shader.uniforms.coastStone = { value: surfaces.rock };
         shader.uniforms.coastNormal = { value: surfaces.normal };
         shader.fragmentShader =
@@ -324,8 +324,20 @@ function batch(parent, name, grain = "none", surfaces = null) {
            float band=abs(fract((shorePos.y+.25*weather+shorePos.x*.085-shorePos.z*.12)*.41)-.5);
            float joint=(1.-smoothstep(.0,.044,band))*(1.-abs(axis.y))*(1.-salt*.7);
            diffuseColor.rgb*=1.-joint*.47;
+           ${
+             grain === "desert"
+               ? `
+           float beds=shorePos.y*.59+shorePos.x*.061-shorePos.z*.035+weather*.55;
+           float seam=abs(fract(beds)-.5);
+           float outcrop=smoothstep(.18,.73,1.-abs(axis.y));
+           diffuseColor.rgb*=mix(vec3(1.),vec3(.74,.54,.48),outcrop*(1.-smoothstep(.015,.12,seam)));
+           diffuseColor.rgb*=1.+.15*sin(beds*2.5+weather)*smoothstep(.4,1.2,tide);
+           `
+               : `
            float moss=smoothstep(.54,.84,weather)*smoothstep(.28,.89,axis.y)*smoothstep(1.4,4.6,tide);
            diffuseColor.rgb*=mix(vec3(1.),vec3(.36,.58,.22),moss);
+           `
+           }
            `,
           );
       }
@@ -528,19 +540,24 @@ function pier(group, rng) {
   return floating;
 }
 
-function longtail(group) {
+function harborBoat(group, panga) {
   const craft = new T.Group();
   craft.position.set(-8.22, 0, 1.56);
   group.add(craft);
-  const { rod, box, quad, commit } = batch(craft, "Longtail taxi");
-  const hull = [0x5a2d1e, 0x94642c, 0x058696, 0xf7c32b, 0xe7502b, 0x5a2417];
+  const { rod, box, quad, commit } = batch(
+    craft,
+    panga ? "Outboard panga" : "Longtail taxi",
+  );
+  const hull = panga
+    ? [0x304764, 0xe2e1d6, 0x096788, 0xf4edde, 0xf2e8ca, 0x273433]
+    : [0x5a2d1e, 0x94642c, 0x058696, 0xf7c32b, 0xe7502b, 0x5a2417];
   for (const s of sides) {
     let prev;
     for (let j = 0; j <= 22; j++) {
       const t = j / 22,
         z = 4 - 9 * t,
         w = 0.91 * (1 - 0.28 * (1 - t) ** 4 - 0.985 * t ** 5),
-        lift = 0.14 * (1 - t) ** 3 + 0.87 * t ** 5;
+        lift = 0.14 * (1 - t) ** 3 + (panga ? 0.38 : 0.87) * t ** 5;
       const edge = [-0.48, 0.26, 0.38, 0.446, 0.516, 0.6, 0.674].map((h, i) =>
         V(s * w * (i === 0 ? 0.43 : 0.84 + (0.17 * i) / 6), h + lift, z),
       );
@@ -565,9 +582,20 @@ function longtail(group) {
     );
     box(cream, s * 0.92, 1.93, 0.04, 0.025, 0.1, 4.5);
   }
-  box(teak, 0, 0.096, 0.52, 1.25, 0.08, 6.82);
-  for (let i = 0; i < 6; i++) box(ash, 0, 0.51, -2.6 + i, 1.43, 0.073, 0.36);
-  box(teak, 0, 0.2, 3.96, 1.17, 0.95, 0.118);
+  box(panga ? cream : teak, 0, 0.096, 0.52, 1.25, 0.08, 6.82);
+  for (let i = 0; i < 6; i++)
+    box(panga ? 0x86b9c1 : ash, 0, 0.51, -2.6 + i, 1.43, 0.073, 0.36);
+  box(panga ? cream : teak, 0, 0.2, 3.96, 1.17, 0.95, 0.118);
+  if (panga) {
+    box(black, 0, 0.75, 4.27, 0.49, 0.56, 0.65);
+    box(steel, 0, 0.72, 4.27, 0.5, 0.034, 0.66);
+    box(black, 0, 0.02, 4.26, 0.19, 0.92, 0.42, 0.16);
+    rod(steel, 0.025, V(-0.18, 1.03, 4.14), V(-0.18, 1.32, 4.14));
+    box(cream, 0, 0.86, 1.33, 0.63, 0.77, 0.42);
+    box(0x1d4356, 0, 1.39, 1.21, 0.61, 0.37, 0.038, 0.18);
+    commit();
+    return craft;
+  }
   box(dark, 0, 0.83, 3.72, 0.84, 0.51, 0.57);
   for (let i = 0; i < 3; i++)
     box(steel, -0.25 + i * 0.25, 1.11, 3.66, 0.19, 0.078, 0.363);
@@ -748,6 +776,101 @@ function reefCapes(site, floor, rock, clump, tree, style, noise, rng) {
         rock.idx.push(a, b, c, c, b, e);
       }
   }
+}
+
+// The playable return dock is fictional. Keep El Bajo offshore, with only
+// a floating platform at the head of the ramp. The inshore landings have
+// separate ridgelines, a banded rock face and a sand or cobble foreshore.
+function bajaLanding(group, site, solids, surfaces) {
+  if (site.index === 46) {
+    const float = batch(group, "Offshore work platform");
+    float.box(0x324a54, -5, 0.44, -29.8, 8.2, 1.65, 5.7);
+    float.box(0xb89e76, -5, 1.28, -29.8, 8.3, 0.15, 5.8);
+    for (let i = 0; i < 6; i++)
+      float.rod(
+        steel,
+        0.046,
+        V(-9 + i * 1.6, 1.32, -32.5),
+        V(-9 + i * 1.6, 2.36, -32.5),
+      );
+    for (const y of [1.82, 2.36])
+      float.rod(steel, 0.041, V(-9, y, -32.5), V(-1, y, -32.5));
+    float.commit();
+    solids.push((x, z, m) => abs(x + 5) < 4.15 + m && abs(z + 29.8) < 2.9 + m);
+    return;
+  }
+
+  const pulmo = site.index === 47;
+  const rock = batch(group, "Dry coastal ridges", "desert", surfaces);
+  const noise = ridgeNoise(2307 + site.index * 177);
+  const random = generator(3764 + site.index * 743);
+  const width = pulmo ? 185 : 131;
+  const depth = pulmo ? 117 : 91;
+  const height = pulmo ? 28 : 38;
+  const sand = new T.Color(pulmo ? 0xe8cfac : 0xcba884);
+  const stone = new T.Color(pulmo ? 0xb49275 : 0xa96f54);
+  const ash = new T.Color(pulmo ? 0x917561 : 0x775047);
+  const shore = (x) =>
+    -24 + smooth(abs(x), 9, 58) * (12 * noise(x / 31, 2) + 3 * sin(x / 9));
+  const span = (x) => depth * (1 - smooth(abs(x) / width, 0.68, 1));
+  solids.push((x, z, m) => {
+    const d = shore(x) - z;
+    return abs(x) < width + m && d > -m && d < span(x) + m;
+  });
+
+  // Lift a broken crest behind the strand. Cut gullies through it from
+  // crest to waterline, exposing the darker beds on the steeper shoulders.
+  const cols = 216,
+    rows = 68,
+    stride = cols + 1;
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i <= cols; i++) {
+      const x = width * ((2 * i) / cols - 1);
+      const length = span(x);
+      const d = (j / rows) * (length + 12) - 6;
+      const z = shore(x) - d;
+      const distance = Math.min(d, length - d);
+      const bend = noise(x / 28, z / 39);
+      const spur = x + 8 * bend + 0.17 * z;
+      const ravine = abs(noise(spur / 12, z / 29));
+      const crest = 0.53 + 0.12 * noise(x / 50, 0);
+      const shoulder = Math.max(0, 1 - abs(crest - d / depth) * 2.4);
+      const base = height * shoulder * (0.73 + 0.44 * bend + 0.26 * ravine);
+      const relief =
+        base + 1.21 * noise(x / 5, z / 4) + 0.65 * sin(base * 1.14 + x / 7);
+      const rise = smooth(distance, pulmo ? 13 : 6, pulmo ? 31 : 18);
+      const y = 0.17 * Math.min(distance, 11) + rise * Math.max(0, relief);
+      const strata = sin(y * 1.04 + x / 14 + bend) + noise(x / 4, z / 4);
+      const c = sand
+        .clone()
+        .lerp(stone, smooth(distance + 4 * bend, 4, pulmo ? 17 : 9));
+      c.lerp(ash, rise * smooth(strata, -1.3, 0.64) * 0.82);
+      const k = rock.vertex(
+        V(x, y, z),
+        c,
+        0.82 + 0.18 * ravine + 0.12 * random(),
+      );
+      if (i && j)
+        rock.idx.push(k - stride - 1, k - stride, k, k, k - 1, k - stride - 1);
+    }
+  }
+  // Flattened fragments collect along the waterline. Keep the ramp clear.
+  const chip = new T.IcosahedronGeometry(1, 0);
+  for (let i = 0; i < 345; i++) {
+    const x = width * (random() - 0.5) * 1.72;
+    if (abs(x + 5) < 4.6) continue;
+    const d = 0.4 + 6.2 * random();
+    const r = 0.064 + (pulmo ? 0.43 : 1.22) * random() ** 3;
+    rock.add(
+      chip
+        .clone()
+        .scale(r * 1.3, r * 0.64, r)
+        .rotateY(6.28 * random())
+        .translate(x, d * 0.17 - r * 0.13, shore(x) - d),
+      stone.clone().lerp(ash, random()),
+    );
+  }
+  rock.commit({ smoothNormals: true });
 }
 
 // Irregular rings give a beach a gentle waterline while keeping the inland
@@ -1460,10 +1583,14 @@ export function createCoast(scene, site, floor, surfaces) {
   block(-6.86, -3.28, -27, 12);
   block(-9.23, -7.23, -4.05, 8.4);
   const floating = pier(group, rng);
-  const taxi = longtail(group);
-  const land = landscape(group, site, rng, solids, floor, surfaces);
-  if (site.index !== 38 && site.index !== 39)
-    buildVillage(group, site, land, rng);
+  const baja = site.region === "Baja California Sur";
+  const taxi = harborBoat(group, baja);
+  if (baja) bajaLanding(group, site, solids, surfaces);
+  else {
+    const land = landscape(group, site, rng, solids, floor, surfaces);
+    if (site.index !== 38 && site.index !== 39)
+      buildVillage(group, site, land, rng);
+  }
   site.coastBlocked = (east, south, margin = 0) => {
     const u = east - x,
       v = south - z;

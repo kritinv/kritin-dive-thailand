@@ -14,14 +14,19 @@ Each page connects a game scene to frame observations, guide ranges, model refer
 | [Losin](losin/README.md) | 2 | [Losin Northwest](losin/38-losin-northwest.md) · [Losin South](losin/39-losin-south.md) |
 | [North Andaman](north-andaman/README.md) | 7 | [Boulder City](north-andaman/26-boulder-city.md) · [Christmas Point](north-andaman/24-christmas-point.md) · [East of Eden](north-andaman/25-east-of-eden.md) · [Elephant Head Rock](north-andaman/03-elephant-head-rock.md) · [Koh Bon West Ridge](north-andaman/01-koh-bon-west-ridge.md) · [Koh Tachai Pinnacle](north-andaman/02-koh-tachai-pinnacle.md) · [Richelieu Rock](north-andaman/00-richelieu-rock.md) |
 | [South Andaman](south-andaman/README.md) | 11 | [Anemone Reef](south-andaman/22-anemone-reef.md) · [Hin Daeng](south-andaman/04-hin-daeng.md) · [Hin Muang](south-andaman/05-hin-muang.md) · [King Cruiser Wreck](south-andaman/09-king-cruiser-wreck.md) · [Koh Bida Nai](south-andaman/21-koh-bida-nai.md) · [Koh Bida Nok](south-andaman/20-koh-bida-nok.md) · [Koh Dok Mai](south-andaman/23-koh-dok-mai.md) · [Koh Haa Lagoon](south-andaman/28-koh-haa-lagoon.md) · [Lak Siam](south-andaman/29-lak-siam.md) · [Racha Noi South Tip](south-andaman/27-racha-noi-south-tip.md) · [Shark Point](south-andaman/08-shark-point.md) |
+| [Baja California Sur](baja-california-sur/README.md) | 3 | [El Bajo](baja-california-sur/46-el-bajo.md) · [El Cantil](baja-california-sur/47-el-cantil.md) · [Los Islotes](baja-california-sur/45-los-islotes.md) |
 
 ## Reading the evidence
+
+[Baja California Sur](../baja.md) uses published descriptions and surveys. Regional species records support possible visitors, without establishing a sighting on the route. Written guides carry no film timestamps.
 
 Each timestamp opens the sampled moment in the original film. A named site still leaves the camera position uncertain. Island chapters, regional footage and mixed-site films offer weaker evidence. The Losin sectors share reef footage. Ran Ped and Ran Gai share a film with undetermined shot locations. The Twin Ships footage shows the sinking from the surface. Video colour depends on camera processing and light.
 
 Guide ranges can describe an entire island group. The simulation chooses a starting visibility in metres, which players can adjust independently of fish density. Game counts describe all generated placements at full density, including animals outside the camera view. These reconstructions are unsuitable for dive planning.
 
 ## Updating the records
+
+For a Baja map, add the primary guide and summary to [the table](../baja.md), then document the evidence and limits under a heading such as `## 45 · Los Islotes`. A reviewed film takes precedence when sampled frames are added to the reference tables.
 
 Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. The [Gulf audit](../gulf-audit.md) and other site notes use headings like `## 11 · HTMS Sattakut` with the matching game ID. The [Andaman audit](../andaman-audit.md) uses one row per site in its regional table. Keep unverified leads in the [review queue](../review-queue.md).
 

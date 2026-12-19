@@ -52,9 +52,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/21-koh-bida-nai.jpg) · Use **6** for **Southwest arch**. Trace the island wall from the west to the northeast. Beyond the sandy gap off the southeast corner, Fantasy Reef rises above the deeper shelf.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Small blue fish gather near the wall. The short arch sequence shows little of the wider site.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Small blue fish gather near the wall. The short arch sequence shows little of the wider site.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,879 swimmers**, **84 macro animals** and **6,921 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,896 swimmers**, **84 macro animals** and **6,921 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

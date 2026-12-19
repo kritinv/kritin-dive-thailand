@@ -1,6 +1,6 @@
 # HTMS Chang
 
-[Koh Chang](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 10](../../../src/sites/sites.js#L58)
+[Koh Chang](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 10](../../../src/sites/sites.js#L59)
 
 ## Observed on film
 
@@ -56,7 +56,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/10-htms-chang.jpg) · Use **6** for **Tower shoal**. Follow the mast down to the conning station. Cross the tank deck toward the bow doors and circle back along the encrusted hull.
 
-The [typical fish density](../../fish-density.md) starts at **70%** of a very busy day in this scene. The tower can hold large schools outside, while the filmed passages have few visible fish.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The tower can hold large schools outside, while the filmed passages have few visible fish.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **34,498 swimmers**, **18 macro animals** and **1,008 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

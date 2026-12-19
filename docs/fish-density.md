@@ -1,6 +1,8 @@
 # Typical school sizes
 
-Open **Conditions** with **F**. The fish slider starts at the site's **Typical** setting. Move it to **100%** for a particularly busy day or **0%** to hide swimming groups. **Reset site conditions** restores the local estimate. Switching sites applies the new site's estimate. A shared dive link can explicitly restore a different value.
+Every site starts in **Showcase** at **100%** fish density. Press **F** for **Conditions** and choose **Typical** for the site's estimated school size. Set **0%** to hide swimming groups. Change wildlife to **Seasonal** to vary the visitors as well.
+
+**Reset site conditions**, switching sites, restarting a dive and reloading the page all restore Showcase and 100% density. Opening a shared dive link honours any explicit wildlife and fish settings for that dive. Reloading keeps the location and water settings.
 
 The percentages scale the game's own [full populations](wildlife.md). For example, a school of 500 at 70% has 350 members. Small groups round to whole animals, so a solitary fish can still appear. [Seasonal encounters](encounters.md) decide which groups are present. A slider value of 70% says nothing about the chance of meeting a whale shark.
 
@@ -59,3 +61,6 @@ Reports add context where video framing limits the view. [MV Giamani](https://ww
 | 42 | Ran Gai | 65% | Shared island evidence supports mixed reef activity. The cave footage gives no independent school count. |
 | 43 | Koh Rong Nang | 55% | A loose group passes over slabs near a sediment plume. |
 | 44 | Twin Ships · T94 & T95 | 55% | The sinking film gives no underwater counts. A conservative Samae San estimate stands in pending evidence. |
+| 45 | Los Islotes | 70% | [California Diving News](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) describes dense silversides in the shallows and scattered bottom fish in the sand. |
+| 46 | El Bajo | 75% | [Cortez Club](https://cortezclub.com/dive-sites/) reports large amberjack and tuna schools. [Fish censuses](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) sampled transects, so they cannot give a whole-scene population. |
+| 47 | El Cantil | 70% | [Adventures in Baja](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) describes fish sheltering in two canyons. The game concentrates activity there and leaves more space outside. |

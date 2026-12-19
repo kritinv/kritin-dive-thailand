@@ -15,6 +15,8 @@ export function lineFoot(site) {
 export function approach(site) {
   // Keep the daylight opening clear of the keel. This anchorage is inferred.
   if (site.index === 42) return [9.8, 24];
+  // Approach Los Islotes over sand, clear of both haul-out ledges.
+  if (site.index === 45) return [10, 38];
   const anchor = lineFoot(site);
   if (anchor) {
     const [x, z] = anchor;

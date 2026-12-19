@@ -16,7 +16,7 @@ import { createFloor, generator } from "../src/environment/terrain.js";
 import { createLandmarks } from "../src/sites/landmarks.js";
 import { sites } from "../src/sites/sites.js";
 import { wreckViews } from "../src/sites/views.js";
-import { defaults } from "../src/controls/conditions.js";
+import { defaults, typicalFish } from "../src/controls/conditions.js";
 
 const smallSchool = () =>
   formSchool(
@@ -119,7 +119,8 @@ test("Hardeep has clear viewpoints, hull growth, sheltered groupers, one lionfis
   const camera = new T.PerspectiveCamera(58, 1.6, 0.04, 650);
   const conditions = defaults(site);
   assert.equal(conditions.visibility, 8);
-  assert.equal(conditions.fish, 60);
+  assert.equal(conditions.fish, 100);
+  assert.equal(typicalFish[site.index], 60);
   assert.equal(scene.getObjectByName("Red lionfish").count, 1);
   assert.equal(scene.getObjectByName("Bluespotted ribbontail ray").count, 1);
   assert.ok(

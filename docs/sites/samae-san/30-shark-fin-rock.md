@@ -50,7 +50,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/30-shark-fin-rock.jpg) · Use **6** for **Olive shelves**. A thin fin of rock marks the shallow northwest garden. The reef falls away sharply to the southeast, with a second outcrop and a sloping sand bank in the northeast.
 
-The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Fish cluster near plates in a mixed-site film. A site photograph shows fewer fish at the crest.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Fish cluster near plates in a mixed-site film. A site photograph shows fewer fish at the crest.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **13,455 swimmers**, **117 macro animals** and **12,236 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

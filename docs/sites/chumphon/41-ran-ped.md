@@ -52,7 +52,7 @@ The hard coral and fan habitats are reported. The recess position and circuit ar
 
 [Game preview](../../../assets/previews/41-ran-ped.jpg) · Use **6** for **Sea fan gallery**. Follow the hard coral terraces around the limestone islet. Below the eastern lip, a shaded recess opens beside a wall of spreading sea fans.
 
-The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. The guide describes schools across both islands. The paired film cannot isolate differences in abundance.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. The guide describes schools across both islands. The paired film cannot isolate differences in abundance.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **23,121 swimmers**, **70 macro animals** and **6,626 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
