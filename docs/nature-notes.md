@@ -1,6 +1,6 @@
 # Wildlife card sources
 
-The local field guide covers 918 labels with 83 notes. Some describe a family or growth form. Use the [sightings register](sightings.md) for evidence of presence and frequency at a particular location.
+The local field guide covers 922 labels with 83 notes. Some describe a family or growth form. Use the [sightings register](sightings.md) for evidence of presence and frequency at a particular location.
 
 ## Reference photographs
 

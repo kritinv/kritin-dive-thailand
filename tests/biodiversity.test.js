@@ -1,3 +1,4 @@
+import { losinFish } from "../src/marine/fish/losin/index.js";
 import { checklist } from "../src/marine/fish/checklist/index.js";
 import { regionalFishes } from "../src/marine/fish/regional/index.js";
 import { barracudas } from "../src/marine/fish/barracudas/index.js";
@@ -17,10 +18,11 @@ const fish = [
   ...barracudas,
   ...regionalFishes,
   ...checklist,
+  ...losinFish,
 ];
 
 test("Thai fish and coral extensions use distinct identities and local habitat lists", () => {
-  assert.equal(fish.length, 611);
+  assert.equal(fish.length, 615);
   assert.equal(coralSpecies.length, 150);
   const models = [...fish, ...coralSpecies];
   assert.equal(

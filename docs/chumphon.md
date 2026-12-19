@@ -2,6 +2,19 @@
 
 These are two separate limestone island scenes in the Chumphon group. The sites use metres in a local game grid. Guide descriptions supply the main features. The island outlines, slope bearings, passage dimensions, animal counts and boat drops are reconstructions. No reviewed source establishes a precise mooring location, so the game uses open-water entries. Neither map is suitable for dive planning.
 
+## 41, 42 · Island size
+
+The [Gulf of Thailand Environmental Sensitivity Index, Chumphon sheet 80](https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179) lists separate land areas for Ko Ran Pet and Ko Ran Kai and describes exposed rocky shores and cliffs. The [site models](../src/sites/chumphon.js) extend Ran Ped north of the terraces and Ran Gai west of the cave. Both keep the original dive entry and underwater landmarks. Increasing the playable radius puts the fictional return pier farther north.
+
+| Island | Published land area | Approximate dry terrain at the game waterline |
+| --- | ---: | ---: |
+| Ran Ped | 24,000 m² | 23,956 m² |
+| Ran Gai | 16,000 m² | 16,154 m² |
+
+The [footprint test](../tests/ran-gai.test.js) counts terrain samples above zero at 0.5 m intervals. A separate check verifies that the visible sea cliffs cover the dry terrain. The [coast renderer](../src/environment/coast.js) adds height and offsets individual cliff vertices seaward. The numbers describe the underlying terrain. Matching area alone cannot verify shoreline shape, orientation, heights, tide or underwater geometry.
+
+On 22 May 2025, [DMCR divers](https://newweb.dmcr.go.th/detailAll/77522/nws/258) cleared a net covering coral north of Ran Gai and a second net southeast of Ran Ped. The second net extended to a reported depth of 28 m. The report gives no coordinates or depth limit for the living reef. The simulated seabed at Ran Ped remains shallower. Both nets were removed.
+
 ## 41 · Ran Ped
 
 [Sea-Ex’s Chumphon guide](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) describes a limestone pinnacle with substantial hard coral. It gives 5–20 m for diving and 3–10 m for visibility. [FreedomDIVE’s Thai guide](https://www.freedomdive.com/th/dive_location/ranped-rankai) describes rock platforms, walls, sea fans, sponges, whips, anemones and cavities across the two islands. The [public trip description](https://www.youtube.com/watch?v=iFme5958gME) specifically associates Ran Ped with a rock wall and fans.

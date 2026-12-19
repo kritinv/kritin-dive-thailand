@@ -10,7 +10,7 @@ export const blacktipGrouper = profile({
   stroke: [0.077, 0.815],
   length: 0.24,
   count: 1,
-  sites: [6, 12, 13, 14, 16, 18],
+  sites: [6, 12, 13, 14, 16, 18, 38, 39],
   reefRange: [6, 29],
   homeRadius: 1.36,
   cruiseSpeed: 0.165,

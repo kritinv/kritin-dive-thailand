@@ -10,7 +10,7 @@ export const tricolourParrotfish = profile({
   stroke: [0.053, 0.557],
   length: 0.27,
   count: 2,
-  sites: [0, 1, 2, 3, 4, 5, 21, 23, 25, 26, 29],
+  sites: [0, 1, 2, 3, 4, 5, 21, 23, 25, 26, 29, 38, 39],
   reefRange: [5, 26],
   homeRadius: 2.52,
   cruiseSpeed: 0.313,

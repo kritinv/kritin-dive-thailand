@@ -10,7 +10,7 @@ export const bubblefinWrasse = profile({
   stroke: [0.052, 0.556],
   length: 0.11,
   count: 2,
-  sites: [13, 15, 17],
+  sites: [13, 15, 17, 38, 39],
   reefRange: [2, 13],
   homeRadius: 1.24,
   cruiseSpeed: 0.228,

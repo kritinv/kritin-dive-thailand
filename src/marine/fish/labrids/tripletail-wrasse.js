@@ -10,7 +10,7 @@ export const tripletailWrasse = profile({
   stroke: [0.056, 0.575],
   length: 0.31,
   count: 1,
-  sites: [13, 15, 16, 17, 19],
+  sites: [13, 15, 16, 17, 19, 38, 39],
   reefRange: [3, 19],
   homeRadius: 2.42,
   cruiseSpeed: 0.294,

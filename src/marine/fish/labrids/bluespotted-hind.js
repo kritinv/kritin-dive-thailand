@@ -10,7 +10,7 @@ export const bluespottedHind = profile({
   stroke: [0.077, 0.816],
   length: 0.25,
   count: 1,
-  sites: [6, 12, 13, 14, 16, 18, 19],
+  sites: [6, 12, 13, 14, 16, 18, 19, 38, 39],
   reefRange: [5, 28],
   homeRadius: 1.26,
   cruiseSpeed: 0.156,

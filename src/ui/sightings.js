@@ -1,3 +1,5 @@
+import { losinRecords } from "../marine/fish/losin-records.js";
+import { scientific } from "./inspection.js";
 import { siteRosters } from "../sites/site-inventory.js";
 
 // Local reports, independent of Showcase populations and Seasonal weights.
@@ -43,6 +45,16 @@ record(
 record([17, 20, 21], "Regular", "Blacktip reef shark");
 record([20], "Regular", "Hawksbill turtle");
 record([21], "Regular", "Leopard shark");
+// Two views of one survey area. The appendix establishes presence.
+// The report separately describes D. reticulatus as abundant and frequent.
+for (const id of [38, 39]) {
+  for (const name of siteRosters[id][0]) {
+    const binomial =
+      name === "Pink anemonefish" ? "Amphiprion perideraion" : scientific(name);
+    if (losinRecords.has(binomial)) record([id], "Recorded", name);
+  }
+}
+record([38, 39], "Regular", "Reticulate dascyllus");
 record([38, 39], "Regular", "Whale shark");
 record([39], "Regular", "Branching coral");
 record([40, 44], "Regular", "Soft coral");

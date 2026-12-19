@@ -11,7 +11,7 @@ export default regionalFish({
   mark: "stripes8",
   length: 0.31,
   count: 2,
-  sites: [4, 6, 15, 18, 21, 25],
+  sites: [4, 6, 15, 18, 21, 25, 38, 39],
   reefRange: [3, 27],
   homeRadius: 3.19,
   cruiseSpeed: 0.305,

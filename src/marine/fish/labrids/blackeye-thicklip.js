@@ -10,7 +10,7 @@ export const blackeyeThicklip = profile({
   stroke: [0.057, 0.579],
   length: 0.34,
   count: 1,
-  sites: [6, 12, 13, 14, 16, 18],
+  sites: [6, 12, 13, 14, 16, 18, 38, 39],
   reefRange: [5, 25],
   homeRadius: 2.12,
   cruiseSpeed: 0.291,

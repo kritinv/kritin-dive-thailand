@@ -26,6 +26,7 @@ const status = {
   "sightings.md": "Encounter labels",
   "shoal-records.md": "Reported schools",
   "references-schools.md": "Andaman schooling fish observations",
+  "losin-fish.md": "Losin field identifications",
   "losin-review.md": "Losin underwater surveys",
   "additional-corals.md": "Additional Thai coral records",
   "photo-fallbacks.md": "Supplementary wildlife photos",

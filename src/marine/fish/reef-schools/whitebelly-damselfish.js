@@ -9,7 +9,7 @@ export const amblyglyphidodonLeucogaster = schoolMember({
   height: 0.219,
   length: 0.12,
   count: 5,
-  sites: [0, 2, 4, 5, 8, 21, 24, 27],
+  sites: [0, 2, 4, 5, 8, 21, 24, 27, 38, 39],
   reefRange: [3, 22],
   homeRadius: 1.25,
   cruiseSpeed: 0.215,

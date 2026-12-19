@@ -10,7 +10,7 @@ export const sixbarAngel = reefResident({
   count: 1,
   sites: [
     0, 1, 2, 3, 4, 5, 6, 8, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-    26, 27, 28, 29,
+    26, 27, 28, 29, 38, 39,
   ],
   reefRange: [5, 30],
   homeRadius: 2.5,

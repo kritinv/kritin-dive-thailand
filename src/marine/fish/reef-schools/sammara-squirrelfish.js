@@ -9,7 +9,7 @@ export const neoniphonSammara = schoolMember({
   height: 0.134,
   length: 0.22,
   count: 4,
-  sites: [0, 3, 8, 9, 20, 21, 22, 23, 26, 28],
+  sites: [0, 3, 8, 9, 20, 21, 22, 23, 26, 28, 38, 39],
   reefRange: [3, 27],
   homeRadius: 1.84,
   cruiseSpeed: 0.264,

@@ -10,7 +10,7 @@ export const elongateSurgeonfish = reefResident({
   build: discFish("tang", 0.179),
   length: 0.311,
   count: 6,
-  sites: [0, 4, 5, 26],
+  sites: [0, 4, 5, 26, 38, 39],
   reefRange: [8, 28],
   homeRadius: 3.67,
   cruiseSpeed: 0.36,

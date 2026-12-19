@@ -70,3 +70,48 @@ for (const [index, cx, cz] of [
     },
   );
 }
+
+import { losinRecords } from "../src/marine/fish/losin-records.js";
+import { scientific } from "../src/ui/inspection.js";
+import { likelihood } from "../src/ui/sightings.js";
+import { siteRosters } from "../src/sites/site-inventory.js";
+import { createLandmarks } from "../src/sites/landmarks.js";
+import { createMarineLife } from "../src/marine/fish/marine.js";
+
+test("survey matches and coral-head shoals in both Losin sectors", () => {
+  const seen = new Set();
+  for (const site of sites.filter((s) => s.index === 38 || s.index === 39)) {
+    const scene = new Scene(),
+      floor = createFloor(site);
+    floor.render(scene, () => {});
+    const collisions = createLandmarks(scene, site, floor, generator(911));
+    createCoral(scene, site, floor, generator(648));
+    createMarineLife(scene, site, floor, collisions);
+    const schools = scene.children.filter(
+      (m) =>
+        m.isInstancedMesh &&
+        !m.userData.lodBatch &&
+        m.name === "Reticulate dascyllus",
+    );
+    assert.ok(schools.length >= 12);
+    assert.ok(
+      schools.every(
+        (m) => m.instanceMatrix.count >= 12 && m.instanceMatrix.count < 28,
+      ),
+    );
+    const list = siteRosters[site.index][0];
+    for (const name of list) {
+      const id =
+        name === "Pink anemonefish"
+          ? "Amphiprion perideraion"
+          : scientific(name);
+      if (!losinRecords.has(id)) continue;
+      seen.add(id);
+      assert.notEqual(likelihood(site, name), "Unknown", name);
+    }
+    assert.equal(likelihood(site, "Reticulate dascyllus"), "Regular");
+    assert.equal(likelihood(site, "Horned bannerfish"), "Recorded");
+    assert.equal(likelihood(site, "Glassfish"), "Unknown");
+  }
+  assert.ok(seen.size >= 85);
+});

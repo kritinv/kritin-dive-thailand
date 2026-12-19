@@ -10,7 +10,7 @@ export const brownspottedSpinefoot = reefResident({
   build: discFish("rabbit", 0.211),
   length: 0.284,
   count: 2,
-  sites: [2, 3, 21, 26],
+  sites: [2, 3, 21, 26, 38, 39],
   reefRange: [4, 19],
   homeRadius: 2.12,
   cruiseSpeed: 0.251,

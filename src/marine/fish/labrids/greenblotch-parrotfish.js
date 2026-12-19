@@ -10,7 +10,7 @@ export const greenblotchParrotfish = profile({
   stroke: [0.053, 0.553],
   length: 0.29,
   count: 2,
-  sites: [6, 13, 14, 15, 16, 17, 18],
+  sites: [6, 13, 14, 15, 16, 17, 18, 38, 39],
   reefRange: [3, 22],
   homeRadius: 2.23,
   cruiseSpeed: 0.291,

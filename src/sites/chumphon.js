@@ -10,6 +10,8 @@ export const chumphonSites = [
   // https://www.freedomdive.com/th/dive_location/ranped-rankai
   // https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5
   // https://newweb.dmcr.go.th/detailAll/61707/nws/256
+  // https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179
+  // https://newweb.dmcr.go.th/detailAll/77522/nws/258
   {
     index: 41,
     name: "Ran Ped",
@@ -18,7 +20,7 @@ export const chumphonSites = [
     habitat: 13,
     description:
       "Follow the hard coral terraces around the limestone islet. Below the eastern lip, a shaded recess opens beside a wall of spreading sea fans.",
-    radius: 109,
+    radius: 184,
     maxDepth: 22,
     spawn: [-7, 6.8, 33],
     heading: 18,
@@ -58,6 +60,17 @@ export const chumphonSites = [
       [17, -42, 8, 13, 11],
       [39, 29, 6, 7, 17.8],
       [-32, 50, 8, 6, 16],
+      // ESI sheet 80 lists 0.024 km² of land. Carry the spine north,
+      // preserving the eastern recess and the southern entry terraces.
+      // These shoulders estimate the outline, not individual surveyed peaks.
+      [-14, -88, 107, 83, -14, 8.5],
+      [-47, -89, 46, 40, -20, 4],
+      [23, -68, 32, 39, -17, 5],
+      [-53, -44, 30, 26, -10, 6],
+      [64, -94, 33, 34, -12, 6],
+      [-23, -146, 33, 24, -11, 6],
+      [17, -23, 21, 13, -7, 5],
+      [-96, -72, 22, 28, -9, 5],
     ],
     points: [
       ["Coral terraces", -5, 6.4, 25],
@@ -72,6 +85,8 @@ export const chumphonSites = [
   // https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5
   // https://newweb.dmcr.go.th/detailAll/61707/nws/256
   // https://www.lemon8-app.com/%40blueroyal.chumphon/7593919064574050834?region=th
+  // https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179
+  // https://newweb.dmcr.go.th/detailAll/77522/nws/258
   {
     index: 42,
     name: "Ran Gai",
@@ -80,7 +95,7 @@ export const chumphonSites = [
     habitat: 12,
     description:
       "A low opening in the limestone leads into a rising chamber. Look up through the heart in the roof, then explore the side windows and the coral canyon beyond the anemone ridge.",
-    radius: 116,
+    radius: 154,
     maxDepth: 24,
     spawn: [0, 10.8, 20],
     heading: 0,
@@ -124,6 +139,15 @@ export const chumphonSites = [
       [41, -4, 5, 9, 17],
       [48, -14, 7, 6, 18],
       [-4, -45, 8, 7, 18],
+      // ESI sheet 80 gives 0.016 km². Expand west of the cave instead
+      // of scaling its exits, the heart aperture or the coral canyon.
+      [-78, -9, 56, 103, -14, 8.5],
+      [-58, -49, 34, 31, -18, 4],
+      [-81, 28, 36, 35, -20, 5],
+      [-117, -27, 22, 44, -12, 5],
+      [-51, 17, 25, 21, -11, 5],
+      [-75, 72, 26, 22, -8, 4],
+      [-86, -91, 27, 21, -9, 6],
     ],
     points: [
       ["Deep cave mouth", 0, 19.8, 13.5],

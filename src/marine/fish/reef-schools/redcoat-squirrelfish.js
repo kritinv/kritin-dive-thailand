@@ -9,7 +9,7 @@ export const sargocentronRubrum = schoolMember({
   height: 0.156,
   length: 0.19,
   count: 4,
-  sites: [0, 3, 8, 9, 20, 21, 22, 23, 26, 28, 29],
+  sites: [0, 3, 8, 9, 20, 21, 22, 23, 26, 28, 29, 38, 39],
   reefRange: [2, 23],
   homeRadius: 1.8,
   cruiseSpeed: 0.255,

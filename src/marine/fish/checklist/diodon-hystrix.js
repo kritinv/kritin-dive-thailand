@@ -12,7 +12,7 @@ export default regionalFish({
   mark: "dots",
   length: 0.36,
   count: 1,
-  sites: [23, 24, 26],
+  sites: [23, 24, 26, 38, 39],
   reefRange: [6, 26],
   homeRadius: 1.924,
   cruiseSpeed: 0.22,

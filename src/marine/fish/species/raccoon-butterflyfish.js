@@ -7,7 +7,7 @@ export const raccoonButterflyfish = reefResident({
   build: butterflyBody,
   length: 0.167,
   count: 2,
-  sites: [0, 1, 2, 3, 4, 5, 8, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+  sites: [0, 1, 2, 3, 4, 5, 8, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 38, 39],
   reefRange: [3, 24],
   homeRadius: 1.71,
   cruiseSpeed: 0.203,

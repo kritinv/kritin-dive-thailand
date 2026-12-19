@@ -25,3 +25,13 @@ The [reef generator](../src/marine/reef/coral.js) uses depth and exposure to dis
 ## Wildlife observations
 
 [DMCR’s island account](https://www.dmcr.go.th/detailAll/83817/nws/) describes butterflyfish, parrotfish and turtles around Losin. The [reef film at 1:07](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=67s) shows fish gathering around coral heads. A [later view](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=101s) shows a branching stand. Neither source establishes a northwest versus south difference in fish numbers or a probability of seeing large visitors. The two scenes share this evidence.
+
+### Matching fish to the island survey
+
+The [DMCR report, printed pp. 12–13 and Appendix A](https://anyflip.com/wrgwc/cfvs/basic) gives 116 species in its survey summary. The appendix combines records from 2015 and 2020. The [matching list](../src/marine/fish/losin-records.js) uses scientific names shared by the game and the island records. No annual trend, probability for a diver, or separate census of the two game windows is implied.
+
+The 2020 account describes many small fish and comparatively few large predators. Wrasses and damselfish stand out, especially *Dascyllus reticulatus*. Both scenes now have small groups of this species around multiple coral heads. Their short patrols stay close to branching and table corals. The larger schools over the reef favour fusiliers. Trevallies still pass in the open water. The [four additional profiles](losin-fish.md) have separate identification notes. In-game movement, encounter timing and the number of individuals are estimates.
+
+### What the four stars cover
+
+The two maps use the footprint of the island and the orientation and extent of the northern and eastern drop versus the southern and western apron as layout checks. Depth checks cover the crest, the sloping shelf at the survey depth bands and the steep edge. Habitat checks compare hard coral stands with the shallower rock and the deeper transition to sediment. The wildlife check uses the island list, relative abundance of small reef fish, and the photographed assemblages. The survey did not measure a game route, the exact shape of each finger of reef or densities at the scale of individual coral heads.

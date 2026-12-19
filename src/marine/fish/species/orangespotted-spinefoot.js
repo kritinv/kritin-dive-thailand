@@ -7,7 +7,7 @@ export const orangeSpinefoot = reefResident({
   build: rabbitBody,
   length: 0.249,
   count: 3,
-  sites: [8, 13, 15, 16, 17, 19, 20, 21, 22, 27, 28, 29],
+  sites: [8, 13, 15, 16, 17, 19, 20, 21, 22, 27, 28, 29, 38, 39],
   reefRange: [2, 15],
   homeRadius: 1.91,
   cruiseSpeed: 0.235,

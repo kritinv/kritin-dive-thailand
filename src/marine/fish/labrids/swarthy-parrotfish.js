@@ -10,7 +10,7 @@ export const swarthyParrotfish = profile({
   stroke: [0.053, 0.558],
   length: 0.31,
   count: 2,
-  sites: [6, 12, 14, 16, 18, 19],
+  sites: [6, 12, 14, 16, 18, 19, 38, 39],
   reefRange: [4, 26],
   homeRadius: 2.52,
   cruiseSpeed: 0.298,

@@ -31,7 +31,7 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 
 ### Thailand
 
-12 of 45 maps score at least four stars.
+14 of 45 maps score at least four stars.
 
 | Rank | Dive site | Map accuracy | Layout | Depth | Habitat | Wildlife | Main uncertainty |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -43,18 +43,18 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 | 6 | [Koh Bon West Ridge](sites/north-andaman/01-koh-bon-west-ridge.md) | 4.0 | 4 | 4 | 4 | 4 | The outer steps, soft corals on the ridge and plates toward the bay fit local accounts. Guides differ on the south wall depth. |
 | 7 | [Koh Tachai Pinnacle](sites/north-andaman/02-koh-tachai-pinnacle.md) | 4.0 | 4 | 4 | 4 | 4 | The 49 m crossing, sandy saddle and northern fan garden fit local reports. Guides count the smaller northern rocks differently. |
 | 8 | [Hin Muang](sites/south-andaman/05-hin-muang.md) | 4.0 | 4 | 4 | 4 | 4 | Published ridge dimensions, purple growth and filmed snapper schools match the model. Gaps between peaks and visitor numbers remain estimates. |
-| 9 | [Losin South](sites/losin/39-losin-south.md) | 3.5 | 3 | 4 | 4 | 3 | Surveys support the southern apron and mid-depth staghorn stands. The finger channels and fish routes remain uncertain. |
-| 10 | [Ran Gai](sites/chumphon/42-ran-gai.md) | 3.5 | 3 | 4 | 4 | 3 | Local records support the cave depths, reef composition and a school inside. Passage bearings and the identity of the cave fish are uncertain. |
+| 9 | [Losin South](sites/losin/39-losin-south.md) | 4.0 | 4 | 4 | 4 | 4 | Surveys support the southern apron, branching stands and abundant small fish. Channel positions and counts in individual schools are estimated. |
+| 10 | [Ran Gai](sites/chumphon/42-ran-gai.md) | 3.8 | 4 | 4 | 4 | 3 | The island area, rising cave and coral mix have local sources. Side passages and the species in the cave school are inferred. |
 | 11 | [Elephant Head Rock](sites/north-andaman/03-elephant-head-rock.md) | 4.0 | 4 | 4 | 4 | 4 | Three exposed rocks, the southern channel and its depth range match local accounts. The window position and northern arch remain uncertain. |
 | 12 | [Hardeep · SS Suddhadib](sites/samae-san/40-hardeep-ss-suddhadib.md) | 4.0 | 4 | 4 | 4 | 4 | The 2024 inspection supports the broken mast, exposed machinery and southerly bow. Bottom depths vary by account and game openings are wider. |
 | 13 | [Shark Point](sites/south-andaman/08-shark-point.md) | 4.0 | 4 | 4 | 4 | 4 | The sand crossing and soft coral on the submerged peaks match several guides. Accounts differ on the third summit depth and outlying rocks. |
 | 14 | [Koh Bida Nok](sites/south-andaman/20-koh-bida-nok.md) | 2.3 | 3 | 2 | 2 | 2 | Guides place the south bay and west slope. The projecting ridge and smaller openings remain uncertain. |
 | 15 | [Southwest Pinnacle](sites/koh-tao/12-southwest-pinnacle.md) | 3.0 | 3 | 3 | 3 | 3 | The main crown fits the guide’s depth range. The distance to Secret Pinnacle is an estimate. |
-| 16 | [Losin Northwest](sites/losin/38-losin-northwest.md) | 3.5 | 3 | 4 | 4 | 3 | The broad western shelf and steep northern drop follow surveys. The precise spurs and fish routes are estimates. |
+| 16 | [Losin Northwest](sites/losin/38-losin-northwest.md) | 4.0 | 4 | 4 | 4 | 4 | The western shelf, northern drop and beacon footprint follow surveys. Fish records cover the whole island. The exact spurs are estimated. |
 | 17 | [HTMS Sattakut](sites/koh-tao/11-htms-sattakut.md) | 4.0 | 4 | 4 | 4 | 4 | The guns, main deck and reef depths agree with local accounts. The game estimates the reef bearing and keeps the wreck base level. |
 | 18 | [Koh Haa Lagoon](sites/south-andaman/28-koh-haa-lagoon.md) | 3.3 | 3 | 3 | 4 | 3 | Photos and footage show fans, branching coral and sand. The low opening in a photo remains unlocated. |
 | 19 | [Anemone Reef](sites/south-andaman/22-anemone-reef.md) | 2.3 | 3 | 2 | 2 | 2 | A guide places the northern line. The footage shows a sponge outcrop but little of the anemone bed. |
-| 20 | [Ran Ped](sites/chumphon/41-ran-ped.md) | 3.3 | 3 | 3 | 4 | 3 | The hard coral mix follows a local survey. The fan wall has local references, but its recess and the positions of the schools are inferred. |
+| 20 | [Ran Ped](sites/chumphon/41-ran-ped.md) | 3.3 | 3 | 3 | 4 | 3 | The island area and coral mix follow local records. The fan recess and the location of the deep southeast slope remain uncertain. |
 | 21 | [Koh Bida Nai](sites/south-andaman/21-koh-bida-nai.md) | 2.5 | 3 | 2 | 3 | 2 | A film and guide support the triangular arch. Its depth, opening size and distance from the wall are estimates. |
 | 22 | [King Cruiser Wreck](sites/south-andaman/09-king-cruiser-wreck.md) | 3.8 | 3 | 4 | 4 | 4 | The fallen wheelhouse and exposed stern seating follow wreck reports. The extent of the collapse and interior openings remain uncertain. |
 | 23 | [Christmas Point](sites/north-andaman/24-christmas-point.md) | 2.8 | 2 | 3 | 3 | 3 | The main arch is near its reported depth. A second tunnel and smaller arch are missing. |

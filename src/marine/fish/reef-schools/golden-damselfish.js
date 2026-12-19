@@ -9,7 +9,7 @@ export const amblyglyphidodonAureus = schoolMember({
   height: 0.226,
   length: 0.11,
   count: 7,
-  sites: [0, 1, 2, 4, 5, 20, 24, 25],
+  sites: [0, 1, 2, 4, 5, 20, 24, 25, 38, 39],
   reefRange: [10, 29],
   homeRadius: 1.23,
   cruiseSpeed: 0.212,

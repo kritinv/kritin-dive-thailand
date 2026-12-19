@@ -308,19 +308,19 @@ export const siteEvidence = {
   },
   // Losin Northwest
   38: {
-    layout: 3,
+    layout: 4,
     depth: 4,
     habitat: 4,
-    wildlife: 3,
-    note: "The broad western shelf and steep northern drop follow surveys. The precise spurs and fish routes are estimates.",
+    wildlife: 4,
+    note: "The western shelf, northern drop and beacon footprint follow surveys. Fish records cover the whole island. The exact spurs are estimated.",
   },
   // Losin South
   39: {
-    layout: 3,
+    layout: 4,
     depth: 4,
     habitat: 4,
-    wildlife: 3,
-    note: "Surveys support the southern apron and mid-depth staghorn stands. The finger channels and fish routes remain uncertain.",
+    wildlife: 4,
+    note: "Surveys support the southern apron, branching stands and abundant small fish. Channel positions and counts in individual schools are estimated.",
   },
   // Hardeep · SS Suddhadib
   40: {
@@ -336,15 +336,15 @@ export const siteEvidence = {
     depth: 3,
     habitat: 4,
     wildlife: 3,
-    note: "The hard coral mix follows a local survey. The fan wall has local references, but its recess and the positions of the schools are inferred.",
+    note: "The island area and coral mix follow local records. The fan recess and the location of the deep southeast slope remain uncertain.",
   },
   // Ran Gai
   42: {
-    layout: 3,
+    layout: 4,
     depth: 4,
     habitat: 4,
     wildlife: 3,
-    note: "Local records support the cave depths, reef composition and a school inside. Passage bearings and the identity of the cave fish are uncertain.",
+    note: "The island area, rising cave and coral mix have local sources. Side passages and the species in the cave school are inferred.",
   },
   // Koh Rong Nang
   43: {

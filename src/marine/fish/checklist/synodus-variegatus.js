@@ -12,7 +12,7 @@ export default specimen({
   mark: "bars6",
   length: 0.23,
   count: 1,
-  sites: [25, 26, 28],
+  sites: [25, 26, 28, 38, 39],
   reefRange: [6, 20],
   homeRadius: 1.169,
   cruiseSpeed: 0.158,

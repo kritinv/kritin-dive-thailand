@@ -1,3 +1,4 @@
+import { losinFish } from "../src/marine/fish/losin/index.js";
 import { checklist } from "../src/marine/fish/checklist/index.js";
 import { regionalFishes } from "../src/marine/fish/regional/index.js";
 import { barracudas } from "../src/marine/fish/barracudas/index.js";
@@ -185,6 +186,7 @@ function report(results) {
     ...barracudas,
     ...regionalFishes,
     ...checklist,
+    ...losinFish,
   ];
   const placedCorals = new Set(results.flatMap((s) => [...s.corals]));
   const missingFish = additions.filter((f) => !regionalFish.has(f.name));
@@ -327,7 +329,7 @@ function report(results) {
   lines.push("");
   paragraph("## Profile register");
   paragraph(
-    "These are model placements for the latest expansion. Each number is a site ID in the game. Local occurrence and abundance are estimates. See [the Andaman survey profiles](checklist.md), [the regional checklist](regional-fishes.md), [barracudas](barracudas.md), [Thai corals](thai-corals.md), [additional coral records](additional-corals.md), [wrasses](labrids.md), [disc-shaped fish](disc-fish.md), [reef schools](reef-schools.md) and [coral growth](reef.md) for the regional references.",
+    "These are model placements for the latest expansion. Each number is a site ID in the game. Local occurrence and abundance are estimates. See [the Losin survey](losin-review.md), [Losin profiles](losin-fish.md), [the Andaman survey profiles](checklist.md), [the regional checklist](regional-fishes.md), [barracudas](barracudas.md), [Thai corals](thai-corals.md), [additional coral records](additional-corals.md), [wrasses](labrids.md), [disc-shaped fish](disc-fish.md), [reef schools](reef-schools.md) and [coral growth](reef.md) for the regional references.",
   );
   header(["Fish profile", "Scientific name", "Thai site IDs"]);
   for (const f of additions)

@@ -10,7 +10,7 @@ export const redbreastMaoriWrasse = profile({
   stroke: [0.057, 0.582],
   length: 0.29,
   count: 1,
-  sites: [6, 12, 13, 14, 16, 18],
+  sites: [6, 12, 13, 14, 16, 18, 38, 39],
   reefRange: [5, 25],
   homeRadius: 2.14,
   cruiseSpeed: 0.279,

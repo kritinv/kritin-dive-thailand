@@ -14,7 +14,7 @@ export default regionalFish({
     "color=mix(color,vec3(0.973,0.957,0.906),spot(.138,abs(fract(y*15.-.57*x)-.5)));",
   length: 0.41,
   count: 1,
-  sites: [20, 21, 24],
+  sites: [20, 21, 24, 38, 39],
   reefRange: [6, 28],
   homeRadius: 2.769,
   cruiseSpeed: 0.442,

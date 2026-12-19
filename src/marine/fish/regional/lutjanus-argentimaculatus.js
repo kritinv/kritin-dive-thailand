@@ -11,7 +11,7 @@ export default regionalFish({
   mark: "plain",
   length: 0.38,
   count: 3,
-  sites: [2, 6, 12, 18, 21, 27],
+  sites: [2, 6, 12, 18, 21, 27, 38, 39],
   reefRange: [3, 27],
   homeRadius: 3.28,
   cruiseSpeed: 0.308,

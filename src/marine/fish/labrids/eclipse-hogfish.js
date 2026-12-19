@@ -10,7 +10,7 @@ export const eclipseHogfish = profile({
   stroke: [0.054, 0.569],
   length: 0.18,
   count: 1,
-  sites: [1, 3, 8, 20, 21, 22, 24, 27, 29],
+  sites: [1, 3, 8, 20, 21, 22, 24, 27, 29, 38, 39],
   reefRange: [4, 24],
   homeRadius: 1.71,
   cruiseSpeed: 0.26,

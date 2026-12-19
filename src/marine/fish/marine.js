@@ -1,3 +1,4 @@
+import { reticulateDascyllus } from "./species/reticulate-dascyllus.js";
 import { bigeyeBarracuda } from "./barracudas/bigeye-barracuda.js";
 import { pickhandleBarracuda } from "./barracudas/pickhandle-barracuda.js";
 import { lutjanusBiguttatus } from "./reef-schools/two-spot-banded-snapper.js";
@@ -374,6 +375,7 @@ function writePose(out, i, position, size, bank, yaw, pitch) {
 }
 
 export function createMarineLife(scene, site, floor, collide) {
+  const losin = site.index === 38 || site.index === 39;
   const defense = createDefense(floor, collide);
   const pacific = site.sea === "Gulf of California";
   const random = generator(431 + site.index);
@@ -1226,8 +1228,10 @@ export function createMarineLife(scene, site, floor, collide) {
     [snapper, butterfly, yellowtail, fusilier],
     [jack, yellowtail, butterfly, scissortail],
     [yellowBarracuda, jack, fusilier, barracuda],
-    [scissortail, chromis, yellowtail, jack],
-    [fusilier, chromis, jack, batfish],
+    // The 2020 Losin census found abundant small fish and a much
+    // smaller share of large predators. Keep jacks on occasional passes.
+    [scissortail, chromis, yellowtail, yellowband],
+    [fusilier, chromis, yellowband, batfish],
     null, // Hardeep uses the dedicated wreck paths.
     [yellowband, scad, bigeyeSnapper, chromis],
     [scad, yellowband, snapper, jack],
@@ -1461,7 +1465,7 @@ export function createMarineLife(scene, site, floor, collide) {
       : [yellowBarracuda, jack, spottedTrevally, scissortail][i % 4];
     school(
       type,
-      type === spottedTrevally ? 12 : 58,
+      losin && type === jack ? 9 : type === spottedTrevally ? 12 : 58,
       x,
       z,
       a,
@@ -2009,6 +2013,47 @@ export function createMarineLife(scene, site, floor, collide) {
         const [, x, depth, z] = site.points[4];
         if (school(fish, 1, x, z, 0.26, depth - 0.55, 7.6, 0.45, 1.4)) continue;
       }
+      if (losin && fish === reticulateDascyllus) {
+        // Small, separated refuges at hard coral heads. Keep the tiny
+        // fish close to cover even when other shoals sweep overhead.
+        const scatter = generator(13673 + site.index);
+        const refuges = [];
+        const centers = [[null, sx, 0, sz], ...site.points];
+        for (let i = 0; i < 180 && refuges.length < 24; ++i) {
+          const [, cx, , cz] = centers[i % centers.length];
+          const a = scatter() * TAU;
+          const r = 1 + scatter() * 14;
+          const tx = cx + r * cos(a),
+            tz = cz + r * sin(a);
+          let best = 25,
+            anchor;
+          for (const { p, speciesIndex } of patches) {
+            if (speciesIndex === 8 || p.y > -6 || p.y < -22) continue;
+            const d = (p.x - tx) ** 2 + (p.z - tz) ** 2;
+            if (d >= best) continue;
+            best = d;
+            anchor = p;
+          }
+          if (!anchor || refuges.some((p) => p.distanceToSquared(anchor) < 8))
+            continue;
+          const count = 12 + Math.floor(scatter() * 16);
+          if (
+            school(
+              fish,
+              count,
+              anchor.x,
+              anchor.z,
+              a,
+              -anchor.y - 1.02,
+              0.82,
+              fish.cruiseSpeed,
+              scatter() * 8,
+            )
+          )
+            refuges.push(anchor);
+        }
+        if (refuges.length) continue;
+      }
       const pick = generator(7747 + site.index * 317 + fish.style * 19);
       const [shallow, deep] = fish.reefRange;
       const radius = fish.homeRadius;
@@ -2016,7 +2061,9 @@ export function createMarineLife(scene, site, floor, collide) {
       // Try several colonies around the entry and nearby landmarks. On
       // reefs with little coral, search the rocky substrate directly.
       for (let i = 0; i < 48; i++) {
-        const aroundEntry = i < 13;
+        // Distribute the island census over several stations instead
+        // of stacking dozens of species in the first few metres.
+        const aroundEntry = i < 13 && (!losin || fish.style % 4 === 0);
         const a = pick() * TAU;
         const near = site.points[(fish.style + i) % site.points.length];
         const cx = aroundEntry ? sx : near[1],

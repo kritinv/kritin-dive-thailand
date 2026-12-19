@@ -10,7 +10,7 @@ export const surfParrotfish = profile({
   stroke: [0.053, 0.556],
   length: 0.3,
   count: 3,
-  sites: [13, 15, 16, 17, 19],
+  sites: [13, 15, 16, 17, 19, 38, 39],
   reefRange: [2, 17],
   homeRadius: 2.49,
   cruiseSpeed: 0.335,

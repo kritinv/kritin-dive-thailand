@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Raycaster, Scene, Vector3 } from "three";
 import { createFloor, generator } from "../src/environment/terrain.js";
+import { createCoast } from "../src/environment/coast.js";
+import { harbor } from "../src/environment/ocean.js";
 import { createLandmarks } from "../src/sites/landmarks.js";
 import { sites } from "../src/sites/sites.js";
 import { extraViews, specials } from "../src/sites/views.js";
@@ -13,6 +15,56 @@ const collide = createLandmarks(scene, site, floor, generator(911));
 const [rock] = scene.children;
 const point = ([x, depth, z]) => new Vector3(x, -depth, z);
 const heart = point(specials[site.index].slice(1));
+
+test("the Ran islands match ESI sheet 80 land areas and carry visible cliff meshes", () => {
+  for (const [index, target] of [
+    [41, 24000],
+    [42, 16000],
+  ]) {
+    const current = { ...sites.find((s) => s.index === index) };
+    const terrain = index === 42 ? floor : createFloor(current);
+    const coast = new Scene();
+    current.dock = harbor(current, terrain);
+    createCoast(coast, current, terrain);
+    const vertices =
+      coast.getObjectByName("Sea cliffs").geometry.attributes.position;
+    // The coast mesh projects seaward and rises above the collision floor.
+    // Check coverage over dry cells separately from the footprint estimate.
+    const cell = (x, z) => Math.floor(x / 4) * 1024 + Math.floor(z / 4);
+    const visible = new Set();
+    for (let i = 0; i < vertices.count; i++) {
+      if (vertices.getY(i) <= 0) continue;
+      visible.add(
+        cell(
+          vertices.getX(i) + current.dock[0],
+          vertices.getZ(i) + current.dock[1],
+        ),
+      );
+    }
+    let area = 0;
+    let rendered = 0;
+    const r = current.radius;
+    for (let x = -r; x <= r; x += 0.5) {
+      for (let z = -r; z <= r; z += 0.5) {
+        if (terrain(x, z) <= 0) continue;
+        area += 0.25;
+        if (visible.has(cell(x, z))) rendered += 0.25;
+        assert.ok(Math.hypot(x, z) < r - 4, "space to round the cape");
+      }
+    }
+    assert.ok(
+      Math.abs(area - target) < 0.03 * target,
+      current.name + " " + area,
+    );
+    assert.ok(rendered > area * 0.98, current.name + " cliff mesh");
+    for (const [label, x, d, z] of [
+      ["Entry", ...current.spawn],
+      ...current.points,
+      specials[index],
+    ])
+      assert.ok(-terrain(x, z) - d > 1, label);
+  }
+});
 
 function clear(position) {
   const probe = position.clone();

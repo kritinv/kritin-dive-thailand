@@ -1,6 +1,6 @@
 # Ran Ped
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 41](../../../src/sites/chumphon.js#L14)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 41](../../../src/sites/chumphon.js#L16)
 
 ## Observed on film
 
@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **9 m**. The guide gives **3–10 m**.
 
 [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai) quotes 5–15 m across the two islands.
 
-[Fish and habitat evidence](../../new-fish.md#41--ran-ped) · [Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Reef and passage notes](../../chumphon.md#41--ran-ped) · [Reef and passage notes](../../chumphon.md#41-42--coral-stands-around-the-ran-islands) · [Gulf site audit](../../gulf-audit.md#41--ran-ped) · [Coast and surface landmarks](../../coast.md#41-42--ran-ped-and-ran-gai)
+[Fish and habitat evidence](../../new-fish.md#41--ran-ped) · [Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Reef and passage notes](../../chumphon.md#41-42--island-size) · [Reef and passage notes](../../chumphon.md#41--ran-ped) · [Reef and passage notes](../../chumphon.md#41-42--coral-stands-around-the-ran-islands) · [Gulf site audit](../../gulf-audit.md#41--ran-ped) · [Coast and surface landmarks](../../coast.md#41-42--ran-ped-and-ran-gai)
 
 Additional references from the site notes
 
@@ -26,7 +26,7 @@ Additional references from the site notes
 - [public trip description](https://www.youtube.com/watch?v=iFme5958gME)
 - [MCOT footage covering both islands](https://www.youtube.com/watch?v=8_O-SIGtPVE)
 
-The scene code also cites [repository.seafdec.or.th](https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5) · [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/61707/nws/256).
+The scene code also cites [repository.seafdec.or.th](https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5) · [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/61707/nws/256) · [iesg.or.th](https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179) · [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/77522/nws/258).
 
 ## Boat and descent
 
@@ -34,7 +34,7 @@ The scene code also cites [repository.seafdec.or.th](https://repository.seafdec.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/chumphon.js#L164) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Entry data](../../../src/sites/chumphon.js#L188) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
 
 ## Chart route
 
@@ -48,7 +48,7 @@ Visit the shaded limestone recess and sea fans, then turn back across the southe
 
 The hard coral and fan habitats are reported. The recess position and circuit are illustrative. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/chumphon.js#L144) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Route data](../../../src/sites/chumphon.js#L168) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
 
 ## In the simulation
 
@@ -56,7 +56,7 @@ The hard coral and fan habitats are reported. The recess position and circuit ar
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. The guide describes schools across both islands. The paired film cannot isolate differences in abundance.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **26,626 swimmers**, **66 macro animals** and **6,206 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **24,037 swimmers**, **39 macro animals** and **6,267 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 41. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

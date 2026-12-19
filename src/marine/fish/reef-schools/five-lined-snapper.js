@@ -10,7 +10,7 @@ export const lutjanusQuinquelineatus = schoolMember({
   notch: 0.048,
   length: 0.22,
   count: 10,
-  sites: [0, 1, 2, 4, 5, 8, 21, 24, 26, 28],
+  sites: [0, 1, 2, 4, 5, 8, 21, 24, 26, 28, 38, 39],
   reefRange: [4, 27],
   homeRadius: 3.63,
   cruiseSpeed: 0.517,

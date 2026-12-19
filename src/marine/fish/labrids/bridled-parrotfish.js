@@ -10,7 +10,7 @@ export const bridledParrotfish = profile({
   stroke: [0.053, 0.554],
   length: 0.36,
   count: 2,
-  sites: [0, 1, 3, 4, 5, 24, 25, 26, 27],
+  sites: [0, 1, 3, 4, 5, 24, 25, 26, 27, 38, 39],
   reefRange: [4, 28],
   homeRadius: 2.74,
   cruiseSpeed: 0.351,

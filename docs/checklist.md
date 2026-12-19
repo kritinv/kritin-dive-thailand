@@ -2,7 +2,7 @@
 
 [Satapoomin (2011), Appendix A](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf) records each fish below in southwestern Thailand with the coral reef habitat code Cr. The table links directly to each PDF page. Names use the paper’s combinations, some of which have since changed. The game uses short descriptive English labels.
 
-Each record supports regional occurrence. The site choices, displayed markings, depth windows, body proportions, lengths, group sizes and motion are illustrative. Tiny reef fish use short paths close to the reef. The game approximates bottom dwellers as swimmers and does not simulate their individual burrows. A candidate can be absent from a specific scene if no suitable path fits.
+Each record supports regional occurrence. A separate [Losin survey](losin-review.md) supports selected Gulf placements. The site choices, displayed markings, depth windows, body proportions, lengths, group sizes and motion are illustrative. Tiny reef fish use short paths close to the reef. The game approximates bottom dwellers as swimmers and does not simulate their individual burrows. A candidate can be absent from a specific scene if no suitable path fits.
 
 ## Additional identification references
 

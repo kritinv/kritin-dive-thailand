@@ -11,7 +11,7 @@ export default regionalFish({
   mark: "honey",
   length: 0.29,
   count: 2,
-  sites: [2, 25, 28],
+  sites: [2, 25, 28, 38, 39],
   reefRange: [3, 27],
   homeRadius: 3.48,
   cruiseSpeed: 0.306,

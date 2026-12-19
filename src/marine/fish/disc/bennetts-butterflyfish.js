@@ -10,7 +10,7 @@ export const bennettsButterflyfish = reefResident({
   build: discFish("butterfly", 0.269),
   length: 0.151,
   count: 2,
-  sites: [1, 25, 28],
+  sites: [1, 25, 28, 38, 39],
   reefRange: [3, 19],
   homeRadius: 1.19,
   cruiseSpeed: 0.166,

@@ -11,7 +11,7 @@ export default regionalFish({
   mark: "saddle",
   length: 0.19,
   count: 3,
-  sites: [5, 6, 13, 16, 20, 27],
+  sites: [5, 6, 13, 16, 20, 27, 38, 39],
   reefRange: [3, 27],
   homeRadius: 2.9,
   cruiseSpeed: 0.235,
