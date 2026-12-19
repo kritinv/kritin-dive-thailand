@@ -2,7 +2,6 @@
 // Each tile stores erosion, cavity and grain signals for the rock shader.
 import sharp from "sharp";
 import { generator } from "../src/environment/terrain.js";
-const size = 1024;
 function field(seed) {
   const rng = generator(seed);
   const a = Float32Array.from({ length: 256 * 256 }, () => rng() - 0.5);
@@ -275,6 +274,267 @@ function profile(name, cell, u, v, t, n, g, s, band, small) {
   ];
 }
 
+// Close-range companions repeat over roughly a handspan. Their dimensions
+// in cells set spacing, with independent variations in azimuth and wear.
+const micro = [
+  ["sponge-siphons", 17, 19],
+  ["lamellar-lines", 12, 14],
+  ["broken-spar", 23, 25],
+  ["granite-pockets", 15, 13],
+  ["encrusting-rings", 13, 12],
+  ["septal-fans", 13, 17],
+  ["quartz-laths", 23, 26],
+  ["sponge-canals", 16, 13],
+  ["limestone-bores", 27, 24],
+  ["ribbed-hinges", 17, 17],
+  ["silt-burrows", 8, 10],
+  ["oyster-flakes", 14, 17],
+  ["algal-margins", 13, 11],
+  ["star-calyces", 17, 18],
+  ["crystal-seams", 9, 16],
+  ["meander-grooves", 12, 14],
+  ["lace-pores", 30, 30],
+  ["shell-whorls", 16, 18],
+  ["hairline-checks", 12, 9],
+  ["mica-scales", 24, 27],
+  ["karst-pins", 18, 23],
+  ["rimstone-shelves", 8, 15],
+  ["barnacle-plates", 14, 16],
+  ["limpet-ribs", 13, 14],
+  ["pebble-skins", 24, 21],
+  ["chalice-flutes", 13, 17],
+  ["shell-crescents", 24, 23],
+  ["axial-polyps", 14, 15],
+  ["branch-cores", 16, 20],
+  ["vesicle-rims", 23, 22],
+  ["basalt-shards", 16, 12],
+  ["calcite-steps", 10, 13],
+];
+function microProfile(name, cell, u, v, t, n, g, s, band, small) {
+  const { r, edge, value, x, y } = cell;
+  const { abs, min, max, hypot, atan2, sin, cos } = Math;
+  const a = atan2(y, x);
+  const d = r + 0.041 * small + 0.023 * g;
+  const border = ramp(edge * 11);
+  const patch = ramp(0.69 + 1.56 * t + 0.75 * n);
+  const radius = 0.2 + value * 0.17;
+  const rim = d - radius;
+  const inside = border * ramp(-rim * 16);
+  const matrix = band + 0.62 * n + 0.29 * small + 0.11 * g;
+  let h;
+  switch (name) {
+    case "sponge-siphons": {
+      const throat = hypot(x * 0.8, y * 1.14) - radius + 0.04 * small;
+      h = border * patch * (0.33 * lip(throat, 0.1) - 0.48 * ramp(-throat * 7));
+      h -= 0.13 * ramp((s + g - 0.25) * 6);
+      break;
+    }
+    case "lamellar-lines": {
+      const splay = 23 * v + 4 * u + 1.35 * t + 0.45 * band;
+      h = 0.17 * wave(splay) - 0.14 * lip(wave(splay + 0.17), 0.4);
+      h += 0.12 * wave(2 * splay + 0.26 * small) * patch;
+      break;
+    }
+    case "broken-spar": {
+      const shard = max(abs(x) * 0.78, abs(y) * 1.61) - radius;
+      h = border * ramp(-shard * 25) * (0.42 - 0.8 * value + 0.47 * x);
+      h -= 0.17 * lip(shard, 0.062) * border;
+      break;
+    }
+    case "granite-pockets": {
+      const pit = d + 0.035 * sin(6 * a) - radius;
+      h = -0.45 * border * ramp(-pit * 9) * patch + 0.17 * small;
+      h += 0.16 * border * lip(pit - 0.064, 0.072);
+      break;
+    }
+    case "encrusting-rings": {
+      const channel = matrix + 0.6 * t;
+      h = 0.17 * ramp(channel * 13) + 0.24 * lip(channel, 0.095);
+      h -= 0.23 * lip(channel + 0.16, 0.12) + 0.075;
+      break;
+    }
+    case "septal-fans": {
+      const teeth = 0.5 + 0.5 * cos(13 * a + 3.8 * d);
+      h = inside * (0.42 * teeth - 0.18) - 0.19 * lip(d, 0.15);
+      h += border * (0.22 * lip(rim, 0.055) - 0.14 * lip(rim - 0.08, 0.05));
+      break;
+    }
+    case "quartz-laths": {
+      const blade = max(abs(x) * 0.63, abs(y - x * 0.19) * 2.1);
+      h = border * ramp((radius - blade) * 30) * (0.34 - y * 0.85);
+      h -= 0.18 * lip(edge, 0.19) + 0.04;
+      break;
+    }
+    case "sponge-canals": {
+      const tract = edge - 0.14 * small;
+      h = 0.21 * lip(tract, 0.12) - 0.35 * lip(tract - 0.17, 0.115);
+      h += 0.27 * border * (value - 0.5);
+      break;
+    }
+    case "limestone-bores": {
+      const hole = hypot(max(0, abs(y) - 0.095), x * 1.34) - radius * 0.72;
+      h = patch * border * (-0.44 * ramp(-hole * 13) + 0.21 * lip(hole, 0.074));
+      break;
+    }
+    case "ribbed-hinges": {
+      const fan = border * ramp(14 * (y + 0.18 - 0.76 * abs(x)));
+      const length = hypot(x, y + 0.18);
+      h =
+        fan *
+        ramp(19 * (0.53 - length)) *
+        (0.16 + 0.11 * wave(length * 9) + 0.15 * cos(11 * atan2(x, y + 0.18)));
+      h -= 0.23 * fan * lip(length - 0.56, 0.07);
+      break;
+    }
+    case "silt-burrows": {
+      const trail = abs(y + 0.08 * sin(11 * x) + 0.065 * n);
+      h = border * (-0.3 * lip(trail, 0.074) + 0.2 * lip(trail - 0.1, 0.063));
+      h += 0.09 * wave(6 * u + 21 * v + t + 0.3 * band);
+      break;
+    }
+    case "oyster-flakes": {
+      const shell = hypot(x * 1.45, y - 0.085) + 0.063 * small;
+      h = border * ramp((0.38 - shell) * 16) * (0.15 + 0.16 * wave(shell * 8));
+      h -= border * 0.27 * lip(shell - 0.39, 0.08);
+      break;
+    }
+    case "algal-margins": {
+      const lobes = d - 0.055 * cos(5 * a) + 0.046 * sin(3 * a);
+      h =
+        border *
+          (0.29 * lip(lobes - 0.26, 0.084) - 0.2 * lip(lobes - 0.39, 0.064)) +
+        0.28 * matrix;
+      break;
+    }
+    case "star-calyces": {
+      const star = cos(6 * a);
+      h =
+        border *
+        (0.42 * lip(rim - 0.06 * star, 0.081) -
+          0.38 * ramp((-rim - 0.06) * 10) +
+          0.08 * star);
+      break;
+    }
+    case "crystal-seams": {
+      const fault = matrix - 0.29 * t;
+      h = 0.38 * lip(fault, 0.073) - 0.26 * lip(edge, 0.068) + 0.24 * g;
+      break;
+    }
+    case "meander-grooves": {
+      const fold = wave(11 * u - 8 * v + 1.21 * t + 0.27 * band);
+      h = 0.26 * fold - 0.14 * lip(fold - 0.15, 0.31) + 0.06;
+      break;
+    }
+    case "lace-pores": {
+      const oval = hypot(x * 1.44, y * 0.78);
+      h =
+        border *
+          patch *
+          (0.37 * lip(oval - 0.27, 0.106) - 0.48 * ramp((0.22 - oval) * 13)) +
+        0.14 * lip(edge, 0.09);
+      break;
+    }
+    case "shell-whorls": {
+      const spiral = wave(d * 7 - a / (2 * Math.PI));
+      h =
+        inside * (0.17 + 0.22 * spiral) -
+        0.21 * border * lip(rim - 0.055, 0.077);
+      break;
+    }
+    case "hairline-checks": {
+      const gap = edge + 0.051 * small + 0.02 * g;
+      h = -0.41 * lip(gap, 0.059) + 0.16 * lip(gap - 0.088, 0.049);
+      h -= 0.18 * lip(n + 0.23 * small, 0.056) * patch;
+      break;
+    }
+    case "mica-scales": {
+      const flake = abs(x) * 0.77 + abs(y) * 1.18;
+      h = border * ramp((0.37 - flake) * 32) * (value > 0.53 ? 0.39 : -0.31);
+      h += 0.14 * lip(flake - 0.35, 0.062) * border;
+      break;
+    }
+    case "karst-pins": {
+      const point = ramp((radius - d) * 4.5);
+      h = 0.42 * point ** 2 * border - 0.29 * lip(edge, 0.165) + 0.22 * n;
+      break;
+    }
+    case "rimstone-shelves": {
+      const dam = wave(4 * u + 17 * v + 0.79 * band + 1.06 * t);
+      h = 0.31 * max(dam, 0) ** 4 - 0.2 * ramp(-dam * 3) + 0.24 * small;
+      break;
+    }
+    case "barnacle-plates": {
+      const plates = cos(6 * a);
+      const slit = max(abs(x) * 1.4, abs(y) * 2.9);
+      h = inside * (0.23 + 0.12 * plates - 0.59 * ramp((0.22 - slit) * 19));
+      h -= 0.24 * border * lip(rim - 0.021 * plates, 0.062);
+      break;
+    }
+    case "limpet-ribs": {
+      const cone = hypot(x, 1.25 * y);
+      h =
+        border *
+        (ramp((0.35 - cone) * 3) * (0.34 + 0.19 * cos(14 * a)) -
+          0.19 * lip(cone - 0.33, 0.079));
+      break;
+    }
+    case "pebble-skins": {
+      h = border * (0.4 * (value - 0.43) + 0.17 * ramp((0.45 - d) * 4));
+      h -= 0.26 * lip(edge, 0.137) + 0.053;
+      break;
+    }
+    case "chalice-flutes": {
+      const rimline = rim + 0.053 * sin(8 * a + 4 * d);
+      h =
+        border * (0.39 * lip(rimline, 0.083) - 0.3 * ramp(-rimline * 8)) +
+        0.15 * inside * cos(8 * a);
+      break;
+    }
+    case "shell-crescents": {
+      const curl = ramp(5 * (x + 0.08)) * border;
+      h = curl * (0.39 * lip(rim, 0.12) - 0.29 * lip(rim + 0.14, 0.084));
+      h -= 0.14 * lip(edge, 0.092);
+      break;
+    }
+    case "axial-polyps": {
+      const mouth = 0.18 + 0.06 * sin(6 * a);
+      h = border * (0.39 * lip(d - mouth, 0.082) - 0.37 * lip(d, 0.14));
+      h += 0.11 * cos(12 * a) * lip(d - 0.32, 0.14) * border;
+      break;
+    }
+    case "branch-cores": {
+      const tube = hypot(x, 1.17 * y);
+      h = border * (0.26 * lip(tube - 0.31, 0.098) - 0.27 * lip(tube, 0.16));
+      h += 0.16 * inside * wave(tube * 9 + 0.13 * sin(5 * a));
+      break;
+    }
+    case "vesicle-rims": {
+      const bubble = d - 0.14 - 0.26 * value ** 2;
+      h = border * (0.22 * lip(bubble, 0.084) - 0.47 * ramp(-bubble * 10));
+      h -= 0.22 * max(0, g + s - 0.31);
+      break;
+    }
+    case "basalt-shards": {
+      const plane = max(abs(x) * 0.83, abs(x * 0.64 + y * 1.04));
+      h = border * ramp((0.32 - plane) * 17) * (0.22 + 0.55 * y - 0.44 * value);
+      h += 0.24 * lip(plane - 0.32, 0.045) * border - 0.18 * lip(edge, 0.16);
+      break;
+    }
+    case "calcite-steps": {
+      const ledge = 3 * u + 18 * v + 1.1 * band + 0.51 * t;
+      h = 0.24 * wave(ledge) + 0.12 * wave(2 * ledge + 0.34) + 0.14 * small;
+      break;
+    }
+    default:
+      throw new Error("Unknown microstructure " + name);
+  }
+  return [
+    0.5 + h + 0.11 * n + 0.12 * g + 0.077 * s,
+    0.46 - h * 0.69 - 0.16 * small + 0.14 * g,
+    0.5 + 0.47 * g + 0.31 * s + 0.29 * band + 0.32 * h,
+  ];
+}
+
 for (const [k, name] of [
   "granite-veins",
   "limestone-karst",
@@ -289,10 +549,17 @@ for (const [k, name] of [
   "pitted-crust",
   "plate-edges",
   ...details.map(([label]) => label),
+  ...micro.map(([label]) => label),
 ].entries()) {
-  if (process.argv.length > 2 && !process.argv.slice(2).includes(name))
+  const close = k >= 12 + details.length;
+  const size = close ? 512 : 1024;
+  if (
+    process.argv.length > 2 &&
+    !process.argv.slice(2).includes(name) &&
+    !(close && process.argv.includes("--micro"))
+  )
     continue;
-  const detail = details[k - 12];
+  const detail = close ? micro[k - 12 - details.length] : details[k - 12];
   const sample = detail && grains(1293 + k, detail[1], detail[2]);
   const f = field(510 + k),
     rgb = Buffer.alloc(size * size * 3);
@@ -315,7 +582,8 @@ for (const [k, name] of [
           u + 0.011 * t + 0.004 * n + 0.0008 * g,
           v + 0.014 * band + 0.004 * small + 0.001 * s,
         );
-        [h, pits, grain] = profile(name, cell, u, v, t, n, g, s, band, small);
+        const draw = close ? microProfile : profile;
+        [h, pits, grain] = draw(name, cell, u, v, t, n, g, s, band, small);
       } else if (k === 0) {
         const seam = max(
           0,

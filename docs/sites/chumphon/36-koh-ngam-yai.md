@@ -1,6 +1,6 @@
 # Koh Ngam Yai
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 36](../../../src/sites/outer-gulf.js#L362)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 36](../../../src/sites/outer-gulf.js#L410)
 
 ## Observed on film
 

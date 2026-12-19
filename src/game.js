@@ -2165,7 +2165,12 @@ $("audio").onclick = () => {
 $("findLife").onclick = () => menu("macro", "search");
 window.onkeydown = (e) => {
   if (loading) return;
-  if (e.target.type === "search" && !["Escape", "Tab"].includes(e.code)) return;
+  if (
+    panel &&
+    e.target.type === "search" &&
+    !["Escape", "Tab"].includes(e.code)
+  )
+    return;
   if (e.target.tagName === "SELECT" && !["Escape", "KeyF"].includes(e.code))
     return;
   if (

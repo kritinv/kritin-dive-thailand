@@ -106,3 +106,9 @@ View 7 looks down the main passage toward an 86 cm grouper. View 8 faces a small
 ## 39 · Losin South
 
 The [same Losin description](https://www.youtube.com/watch?v=_3ZHZsF00mc) underlies the green turtle here. The two Losin maps model alternative encounters from one reef-wide account.
+
+### The reef beyond the bow
+
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/) describes smaller northern pinnacles, a summit at about 8 m and an edge that drops to 28 m in the southeast. [Koh Tao Thailand](https://kohtaothailand.com/dive-sites/hin-pee-wee/) puts the foot of the rocks at 16–22 m and records great barracuda and turtles. The new seabed shelves up under the main formation, leaving the wreck base level. The modeled crest is 30 m from the bow, slightly west of north. That bearing is an estimate between descriptions of the reef as north and northwest of the wreck. The hawksbill and yellowtail school follow the relocated summit.
+
+The main game deck sits at 24 m within the 24–26 m range in [PADI’s guide](https://www.padi.com/dive-site/thailand/htms-sattakut/). The hull base stays flat for the interior collision geometry. [Thailand Scuba Diving](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/) reports deeper water at the stern than the bow. No precise wreck trim or clearances have been measured here. [Big Blue Diving](https://www.bigbluediving.com/blog/diving-the-sattakut-wreck/) corroborates the fusilier schools, young yellowtail barracuda, groupers and snapper. Their in-game populations represent a busy dive.

@@ -2,27 +2,75 @@
 // Coordinates are in metres relative to the centre of each playable area.
 const sea = "Gulf of Thailand";
 
-// The two Losin entries cover separate sectors of one offshore reef. A common
-// outline with the same central rock keeps the two approaches consistent.
-// The broad 131 x 158 m radii reflect a published reef area of ~65,000 m².
+// These are two windows onto the same reef. Local x increases eastward,
+// z southward. All offsets below are relative to the islet. The DMCR
+// survey describes broad, sheltered south and west aprons (~200 m) and
+// steep north and east faces (~20–30 m). See docs/losin-review.md.
+// https://anyflip.com/wrgwc/cfvs/basic
+// https://projects.dmcr.go.th/miniprojects/173/description/48924
 // https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full
+// https://www.dmcr.go.th/detailAll/53574/nws/22
+// https://www.dmcr.go.th/detailAll/77863/nws/
+// https://www.dmcr.go.th/detailAll/83817/nws/
 // https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3
 // https://www.freedomdive.com/en/dive_location/losin
-function losin(x, z) {
-  return [
-    [0, 0, 131, 158, 16, 3.5],
-    [0, 0, 85, 91, 8.5, 3],
-    [0, 0, 29, 34, 4.3, 4],
-    [1, -1, 6, 8, -2.3, 6],
-    [-6, -3, 9, 10, 2.5],
-    [7, 9, 9, 11, 3.7],
-    [-39, -27, 24, 30, 8.4],
-    [-53, 3, 24, 17, 9.6],
+function losin(cx, cz, radius) {
+  const relief = [
+    // Broad leeward apron and overlapping reef slopes on both sides.
+    [-88, 89, 125, 124, 16.1, 5.2],
+    [-92, 18, 123, 75, 16.2, 5.8],
+    [-21, 92, 68, 124, 16.6, 5.5],
+    [-41, 27, 69, 58, 11.4, 4.2],
+    [-8, 7, 37, 37, 8.1, 4.2],
+    [0, 0, 19, 20, 4.6, 4.4],
+    // Dry rock and beacon. Its base stays visible from both approaches.
+    [1, -1, 7.4, 8.5, -2.65, 8.7],
+    [-6, -3, 9, 10, 2.8],
+    [7, 9, 9, 11, 3.9],
+    // The northern shoulder follows the crest into the steep water.
+    [-9, -22, 13, 10, 14.2],
+    [12, -14, 10, 12, 13.1],
+    [21, 6, 11, 15, 15.6],
+    [-29, -24, 20, 18, 12.8],
+    [-47, -39, 19, 19, 9.3],
+    [-39, -27, 24, 30, 8.7],
+    [-66, -21, 15, 23, 11.8],
+    [-80, -12, 21, 17, 14.4],
+    // West-facing table shelf with a series of low outcrops.
+    [-53, 3, 24, 17, 9.9],
+    [-85, 13, 16, 21, 13.8],
+    [-103, 31, 21, 17, 14.7],
+    [-119, 9, 15, 20, 15.3],
+    [-115, -16, 15, 17, 18.4],
+    [-135, 44, 21, 19, 15.8],
+    [-158, 22, 17, 21, 19.7],
+    [-164, -3, 18, 14, 21.1],
+    // The southern coral field steps down into branching stands. Broken
+    // fingers beyond the field indicate the slope, not surveyed bearings.
     [-29, 35, 23, 23, 9.2],
-    [-46, 56, 19, 27, 13.3],
-    [12, 42, 19, 25, 7.5],
-    [29, -27, 24, 29, 10.5],
-  ].map(([a, b, ...shape]) => [x + a, z + b, ...shape]);
+    [12, 42, 19, 25, 9.5],
+    [-11, 63, 19, 24, 10.2],
+    [20, 65, 20, 21, 12.8],
+    [-37, 73, 15, 21, 13.4],
+    [-5, 92, 20, 23, 14.8],
+    [26, 86, 16, 17, 15.4],
+    [-36, 98, 18, 20, 15],
+    [-62, 71, 19, 17, 15.3],
+    [-74, 87, 15, 18, 14.8],
+    [-82, 105, 14, 17, 15.1],
+    [-116, 130, 16, 23, 17.4],
+    [-100, 141, 12, 19, 15.5],
+    [-45, 141, 19, 23, 16.1],
+    [-25, 123, 16, 17, 15.8],
+    [-16, 155, 12, 19, 18],
+    [-4, 177, 15, 18, 23],
+    [22, 133, 15, 18, 21],
+  ];
+  return relief
+    .map(([x, z, ...shape]) => [cx + x, cz + z, ...shape])
+    .filter(
+      ([x, z, rx, rz]) => Math.hypot(x, z) < radius + Math.max(rx, rz) + 2,
+    );
 }
 
 export const outerSites = [
@@ -465,43 +513,20 @@ export const outerSites = [
     sea,
     habitat: 1,
     description:
-      "On the northwest side of Losin, table corals spread across a wide shelf. Follow the western ridges from the central rock to the outer fan gardens.",
+      "Swim west from the beacon across the table coral shelf to the deeper fan garden. On the north side, the rock drops steeply into blue water.",
     radius: 138,
     maxDepth: 40,
     spawn: [10, 6.05, 25],
     heading: 293,
     pitch: -0.32,
     fog: 0.034,
-    reefs: [
-      ...losin(48, 54),
-      [1, 15, 17, 20, 9],
-      [-17, 34, 15, 23, 11],
-      [-26, 7, 17, 19, 12],
-      [-6, -9, 17, 18, 12],
-      [18, -18, 25, 19, 13],
-      [40, -13, 17, 24, 12],
-      [1, -40, 23, 15, 15],
-      [-24, -23, 18, 19, 16],
-      [-43, 26, 15, 21, 16],
-      [-48, 52, 14, 20, 17],
-      [-61, 38, 13, 17, 21],
-      [-47, -4, 15, 23, 18],
-      [-63, -19, 12, 16, 25],
-      [-78, 7, 10, 14, 30],
-      [-54, -41, 12, 14, 28],
-      [-30, -52, 15, 13, 23],
-      [-4, -63, 21, 15, 22],
-      [24, -63, 18, 14, 21],
-      [46, -82, 14, 16, 25],
-      [72, -70, 11, 14, 26],
-      [79, -42, 13, 18, 18],
-    ],
+    reefs: losin(48, 54, 138),
     points: [
       ["Central shoulder", 35, 3, 53],
       ["Table coral shelf", 1, 6.7, 15],
-      ["Western ridge", -48, 14.4, 52],
-      ["Deep fan garden", -63, 23, -19],
-      ["Northern spur", 24, 18, -63],
+      ["Western ridge", -50, 14.4, 54],
+      ["Deep fan garden", -81, 23, 11],
+      ["Northern spur", 44, 18, 27],
     ],
   },
   {
@@ -511,44 +536,19 @@ export const outerSites = [
     sea,
     habitat: 1,
     description:
-      "Approach Losin from the south across fields of branching coral. Beyond the broad plateau, low rocky fingers descend into open water on the southwest slope.",
+      "Follow the branching coral field south over low rocky fingers. Sand and coral fragments mark the outer edge of the broad southern reef.",
     radius: 139,
     maxDepth: 40,
     spawn: [-15, 7.85, 11],
     heading: 15,
     pitch: -0.25,
     fog: 0.033,
-    reefs: [
-      ...losin(0, -61),
-      [-11, 2, 19, 24, 9.6],
-      [20, 4, 20, 21, 10],
-      [-37, 12, 15, 21, 12.5],
-      [46, -1, 16, 20, 11.5],
-      [-5, 31, 20, 23, 13],
-      [26, 25, 16, 17, 13],
-      [50, 24, 19, 17, 16],
-      [63, 7, 14, 19, 16],
-      [-36, 37, 18, 20, 15],
-      [-62, 10, 19, 17, 15],
-      [-74, 26, 15, 18, 18],
-      [-82, 44, 14, 17, 22],
-      [-94, 56, 11, 17, 29],
-      [-56, 53, 13, 17, 20],
-      [-45, 73, 12, 13, 25],
-      [-25, 62, 16, 17, 19],
-      [-16, 87, 12, 16, 27],
-      [0, 56, 17, 18, 21],
-      [26, 60, 15, 18, 20],
-      [45, 55, 12, 17, 23],
-      [19, 83, 12, 16, 27],
-      [71, 36, 16, 16, 22],
-      [88, 49, 11, 14, 28],
-    ],
+    reefs: losin(0, -61, 139),
     points: [
       ["Branching coral field", -11, 7.4, 2],
-      ["Southeast shelf", 50, 14, 24],
-      ["South rim", 19, 25, 83],
-      ["Southwest finger", -82, 20, 44],
+      ["Southeast shelf", 22, 14, 25],
+      ["South rim", 3, 25, 131],
+      ["Southwest finger", -82, 13.6, 44],
       ["Western flats", -62, 13, 10],
     ],
   },

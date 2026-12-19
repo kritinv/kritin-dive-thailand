@@ -1517,31 +1517,6 @@ kbd {
   justify-content: space-between;
   padding: 20px clamp(17px, 2.2vw, 32px);
 }
-#panel.atlas .placeHead small {
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  font-weight: 650;
-  font-size: 10.5px;
-}
-#panel.atlas .placeHead h2 {
-  margin: 3px 0 0;
-  font: 670 clamp(22px, 2.4vw, 31px)/1.22 var(--ui);
-  letter-spacing: -0.035em;
-}
-.placeHead .regionSummary {
-  flex-shrink: 0;
-  text-align: right;
-  font-size: 13px;
-  color: #a4bec8;
-}
-.scoreKey {
-  display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  white-space: nowrap;
-
-  color: #ffda90;
-}
 #destinations {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -3626,55 +3601,105 @@ kbd {
 }
 .atlasMode {
   display: flex;
-  gap: 4px;
-  margin: 16px clamp(17px, 2.2vw, 32px) 0;
-  padding: 3px;
-  background: #031620;
-  border: var(--line);
-  border-radius: 11px;
+  gap: clamp(20px, 2.1vw, 32px);
+  align-items: center;
+  margin: 0 clamp(17px, 2.2vw, 32px);
+  border-bottom: var(--line);
 }
 #panel.atlas .atlasMode button {
-  flex: 1;
+  width: auto;
+  font-size: 17px;
+  min-height: 55px;
+  line-height: 1;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  color: #92afbc;
   border: 0;
-  border-radius: 8px;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  min-height: 34px;
-  padding: 6px 8px;
-  color: #a9c4cc;
+  padding: 0 1px;
 }
 #panel.atlas .atlasMode button[aria-pressed="true"] {
-  color: #dffffb;
-  background: #1c4952;
-  box-shadow: 0 1px 3px #00141d70;
+  color: white;
+  box-shadow: 0 2px var(--accent);
 }
 #panel.atlas .atlasMode button[aria-pressed="false"]:hover {
-  color: white;
-  background: #0b2631;
+  color: var(--accent);
+}
+.totalSites {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: #bad0d7;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .placeHead {
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
+  min-height: 52px;
+  padding-block: 10px 6px;
+}
+#panel.atlas .placeHead h2 {
+  font: 720 18px/1.25 var(--ui);
+  margin: 0;
+  letter-spacing: -0.03em;
+  color: #e7f8fa;
+}
+.scoreKey {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: #b9d0d8;
+  font-size: 12px;
+  font-weight: 600;
+}
+.scoreKey svg {
+  fill: #ffcf71;
+  stroke: none;
+  width: 14px;
+  height: 14px;
 }
 #panel.atlas .schoolFilter {
   width: auto;
-  gap: 6px;
-  padding: 6px 11px;
-  border: var(--rim);
-  border-radius: 18px;
-  min-height: 27px;
+  color: #c2d6df;
+  border: 0;
+  min-height: 32px;
+  padding: 0;
   font-size: 12px;
-  color: #bbd7dc;
-  flex-shrink: 0;
+  font-weight: 620;
+  gap: 9px;
+  white-space: nowrap;
 }
-#panel.atlas .schoolFilter svg {
-  width: 18px;
-  height: 14px;
+#panel.atlas .schoolFilter:hover {
+  color: white;
+}
+.schoolFilter i {
+  width: 30px;
+  height: 17px;
+  border-radius: 12px;
+  background: #3c5965;
+  position: relative;
+  transition: background 0.16s;
+}
+.schoolFilter i:after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  background: #f3fcff;
+  width: 11px;
+  height: 11px;
+  border-radius: 100%;
+  transition: transform 0.16s;
 }
 #panel.atlas .schoolFilter[aria-pressed="true"] {
+  color: var(--accent);
+}
+.schoolFilter[aria-pressed="true"] i {
   background: var(--accent);
-  color: var(--ink);
+}
+.schoolFilter[aria-pressed="true"] i:after {
+  transform: translateX(13px);
+  background: #072d34;
 }
 .siteRow[data-rank] .siteChoice:after {
   content: attr(data-rank);
@@ -3728,10 +3753,9 @@ kbd {
 }
 .dotHint {
   position: absolute;
-  left: 50%;
-  bottom: 4%;
+  z-index: 3;
   transform: translateX(-50%);
-  background: #031924ec;
+  background: #031924f2;
   box-shadow: 0 3px 18px #03212e66;
   color: white;
   max-width: 95%;
@@ -3757,19 +3781,22 @@ kbd {
 }
 @media (max-width: 710px) {
   .atlasMode {
-    margin: 8px 14px 0;
+    margin: 0 14px;
   }
   #panel.atlas .atlasMode button {
-    min-height: 27px;
-    padding: 5px;
+    min-height: 42px;
+    font-size: 15px;
   }
-  #panel.atlas .schoolFilter {
+  .placeHead {
+    min-height: 38px;
+    padding-block: 3px;
+  }
+  #panel.atlas .schoolFilter,
+  .scoreKey,
+  .totalSites {
     font-size: 11px;
-    padding: 5px 8px;
   }
   .dotHint {
-    top: auto;
-    bottom: 4%;
     padding: 5px 9px;
     font-size: 11px;
   }

@@ -1,3 +1,4 @@
+import { checklist } from "./checklist/index.js";
 import { regionalFishes } from "./regional/index.js";
 import { barracudas } from "./barracudas/index.js";
 import { discResidents } from "./disc/index.js";
@@ -196,6 +197,7 @@ const residents = [
   ...reefSchools,
   ...barracudas,
   ...regionalFishes,
+  ...checklist,
 ];
 residents.forEach((species, style) => {
   species.style = style;

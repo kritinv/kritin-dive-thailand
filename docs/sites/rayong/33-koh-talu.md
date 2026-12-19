@@ -1,6 +1,6 @@
 # Koh Talu
 
-[Rayong](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 33](../../../src/sites/outer-gulf.js#L213)
+[Rayong](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 33](../../../src/sites/outer-gulf.js#L261)
 
 ## Observed on film
 

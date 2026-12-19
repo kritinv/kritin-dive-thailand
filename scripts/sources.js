@@ -9,6 +9,8 @@ import { dirname, resolve } from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { sites } from "../src/sites/sites.js";
+import { sitesForCountry } from "../src/sites/country-view.js";
+import { mapEvidence } from "../src/sites/site-scores.js";
 import { defaults } from "../src/controls/conditions.js";
 import { addGuideCoverage, sitePath, siteSources } from "./site-sources.js";
 
@@ -24,6 +26,10 @@ const status = {
   "sightings.md": "Encounter labels",
   "shoal-records.md": "Reported schools",
   "references-schools.md": "Andaman schooling fish observations",
+  "losin-review.md": "Losin underwater surveys",
+  "additional-corals.md": "Additional Thai coral records",
+  "photo-fallbacks.md": "Supplementary wildlife photos",
+  "checklist.md": "Additional Andaman survey records",
   "regional-fishes.md": "Andaman reef records",
   "site-review.md": "Map and evidence review",
   "barracudas.md": "Barracuda field marks",
@@ -230,6 +236,50 @@ lines.push(
 );
 const pages = siteSources({ sites, texts, scope, coverage });
 pages.set("sources.md", lines.join("\n"));
+
+// Reuse the atlas order so the review list stays independent of the rating.
+// Only the tables are generated. The editorial rubric lives above the marker.
+const marker = "## Site assessments";
+const guide = texts.get("docs/site-scores.md");
+assert(guide.includes(marker));
+const assessments = [
+  guide.split(marker)[0].trimEnd(),
+  "",
+  marker,
+  "",
+  "Numbers follow **Top dives** within each country. The stars measure support for the current map. Each site links to its sources. The columns below show where further work is needed.",
+];
+for (const mexico of [false, true]) {
+  const list = sitesForCountry(mexico);
+  const ready = list.filter((site) => mapEvidence(site).score >= 4).length;
+  assessments.push(
+    "",
+    "### " + (mexico ? "Mexico" : "Thailand"),
+    "",
+    ready + " of " + list.length + " maps score at least four stars.",
+    "",
+    "| Rank | Dive site | Map accuracy | Layout | Depth | Habitat | Wildlife | Main uncertainty |",
+    "| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |",
+  );
+  for (const [i, site] of list.entries()) {
+    const { score, layout, depth, habitat, wildlife, note } = mapEvidence(site);
+    assessments.push(
+      "| " +
+        [
+          i + 1,
+          "[" + site.name + "](" + sitePath(site) + ")",
+          score.toFixed(1),
+          layout,
+          depth,
+          habitat,
+          wildlife,
+          note,
+        ].join(" | ") +
+        " |",
+    );
+  }
+}
+pages.set("site-scores.md", assessments.join("\n") + "\n");
 const check = process.argv.includes("--check");
 if (check) {
   for (const path of readdirSync("docs/sites", { recursive: true })) {

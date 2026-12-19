@@ -26,6 +26,38 @@ import veins from "../../assets/textures/granite-veins.jpg";
 import karst from "../../assets/textures/limestone-karst.jpg";
 import tuff from "../../assets/textures/volcanic-tuff.jpg";
 import chips from "../../assets/textures/reef-rubble.jpg";
+import spongeSiphons from "../../assets/textures/sponge-siphons.jpg";
+import lamellarLines from "../../assets/textures/lamellar-lines.jpg";
+import brokenSpar from "../../assets/textures/broken-spar.jpg";
+import granitePockets from "../../assets/textures/granite-pockets.jpg";
+import encrustingRings from "../../assets/textures/encrusting-rings.jpg";
+import septalFans from "../../assets/textures/septal-fans.jpg";
+import quartzLaths from "../../assets/textures/quartz-laths.jpg";
+import spongeCanals from "../../assets/textures/sponge-canals.jpg";
+import limestoneBores from "../../assets/textures/limestone-bores.jpg";
+import ribbedHinges from "../../assets/textures/ribbed-hinges.jpg";
+import siltBurrows from "../../assets/textures/silt-burrows.jpg";
+import oysterFlakes from "../../assets/textures/oyster-flakes.jpg";
+import algalMargins from "../../assets/textures/algal-margins.jpg";
+import starCalyces from "../../assets/textures/star-calyces.jpg";
+import crystalSeams from "../../assets/textures/crystal-seams.jpg";
+import meanderGrooves from "../../assets/textures/meander-grooves.jpg";
+import lacePores from "../../assets/textures/lace-pores.jpg";
+import shellWhorls from "../../assets/textures/shell-whorls.jpg";
+import hairlineChecks from "../../assets/textures/hairline-checks.jpg";
+import micaScales from "../../assets/textures/mica-scales.jpg";
+import karstPins from "../../assets/textures/karst-pins.jpg";
+import rimstoneShelves from "../../assets/textures/rimstone-shelves.jpg";
+import barnaclePlates from "../../assets/textures/barnacle-plates.jpg";
+import limpetRibs from "../../assets/textures/limpet-ribs.jpg";
+import pebbleSkins from "../../assets/textures/pebble-skins.jpg";
+import chaliceFlutes from "../../assets/textures/chalice-flutes.jpg";
+import shellCrescents from "../../assets/textures/shell-crescents.jpg";
+import axialPolyps from "../../assets/textures/axial-polyps.jpg";
+import branchCores from "../../assets/textures/branch-cores.jpg";
+import vesicleRims from "../../assets/textures/vesicle-rims.jpg";
+import basaltShards from "../../assets/textures/basalt-shards.jpg";
+import calciteSteps from "../../assets/textures/calcite-steps.jpg";
 import * as T from "three";
 import { reefProfile } from "../marine/reef/reef-profiles.js";
 import rockUrl from "../../assets/textures/rock.jpg";
@@ -192,6 +224,63 @@ const localTiles = {
 export function detailLayer(index) {
   return localTiles[index] ?? layers[substrate[reefProfile(index).bed]];
 }
+
+// Fine structures follow the local reef or deposit. A bed of fragments
+// can be covered in calyces at one site and broken branch cores at another.
+const microTiles = [
+  spongeSiphons, // 0 · Richelieu Rock
+  lamellarLines, // 1 · Koh Bon West Ridge
+  brokenSpar, // 2 · Koh Tachai Pinnacle
+  granitePockets, // 3 · Elephant Head Rock
+  encrustingRings, // 4 · Hin Daeng
+  septalFans, // 5 · Hin Muang
+  quartzLaths, // 6 · Chumphon Pinnacle
+  spongeCanals, // 7 · Sail Rock
+  limestoneBores, // 8 · Shark Point
+  ribbedHinges, // 9 · King Cruiser Wreck
+  siltBurrows, // 10 · HTMS Chang
+  oysterFlakes, // 11 · HTMS Sattakut
+  algalMargins, // 12 · Southwest Pinnacle
+  starCalyces, // 13 · White Rock
+  crystalSeams, // 14 · Green Rock
+  meanderGrooves, // 15 · Japanese Gardens
+  lacePores, // 16 · Shark Island
+  shellWhorls, // 17 · Aow Leuk
+  hairlineChecks, // 18 · Hin Wong Pinnacle
+  micaScales, // 19 · Laem Thian
+  karstPins, // 20 · Koh Bida Nok
+  rimstoneShelves, // 21 · Koh Bida Nai
+  encrustingRings, // 22 · Anemone Reef
+  barnaclePlates, // 23 · Koh Dok Mai
+  micaScales, // 24 · Christmas Point
+  starCalyces, // 25 · East of Eden
+  granitePockets, // 26 · Boulder City
+  crystalSeams, // 27 · Racha Noi South Tip
+  pebbleSkins, // 28 · Koh Haa Lagoon
+  chaliceFlutes, // 29 · Lak Siam
+  limpetRibs, // 30 · Shark Fin Rock
+  shellCrescents, // 31 · Koh Chan South Point
+  spongeCanals, // 32 · Hin Phloeng
+  ribbedHinges, // 33 · Koh Talu
+  axialPolyps, // 34 · Hin Luk Bat
+  lamellarLines, // 35 · Hin Raab South
+  karstPins, // 36 · Koh Ngam Yai
+  quartzLaths, // 37 · Hin Pae
+  chaliceFlutes, // 38 · Losin Northwest
+  branchCores, // 39 · Losin South
+  shellCrescents, // 40 · Hardeep · SS Suddhadib
+  septalFans, // 41 · Ran Ped
+  limestoneBores, // 42 · Ran Gai
+  lacePores, // 43 · Koh Rong Nang
+  oysterFlakes, // 44 · Twin Ships · T94 & T95
+  vesicleRims, // 45 · Los Islotes
+  basaltShards, // 46 · El Bajo
+  calciteSteps, // 47 · El Cantil
+];
+export function microLayer(index) {
+  return microTiles[index] ?? microTiles[0];
+}
+
 export async function loadSurfaces(progress, loader = new T.TextureLoader()) {
   let ready = 0;
   const files = [rockUrl, sandUrl, normalUrl, corallineUrl];
@@ -203,25 +292,31 @@ export async function loadSurfaces(progress, loader = new T.TextureLoader()) {
     }),
   );
   const strata = new Map();
-  async function prepare(index) {
-    const url = detailLayer(index);
-    const cached = strata.get(url);
+  const micro = new Map();
+  async function prepareTile(cache, url) {
+    const cached = cache.get(url);
     if (cached) {
-      strata.delete(url);
-      strata.set(url, cached);
+      cache.delete(url);
+      cache.set(url, cached);
       return;
     }
     const texture = await loader.loadAsync(url);
     texture.wrapS = texture.wrapT = T.RepeatWrapping;
     texture.anisotropy = 4;
-    strata.set(url, texture);
+    cache.set(url, texture);
     // Site changes are serialized. Keep the active site and five recently
     // visited tiles, separate from the four always-resident base maps.
-    if (strata.size > 6) {
-      const oldest = strata.keys().next().value;
-      strata.get(oldest).dispose();
-      strata.delete(oldest);
+    if (cache.size > 6) {
+      const oldest = cache.keys().next().value;
+      cache.get(oldest).dispose();
+      cache.delete(oldest);
     }
+  }
+  async function prepare(index) {
+    await Promise.all([
+      prepareTile(strata, detailLayer(index)),
+      prepareTile(micro, microLayer(index)),
+    ]);
   }
   for (const map of [rock, sand, normal, coralline]) {
     map.wrapS = map.wrapT = T.RepeatWrapping;
@@ -234,6 +329,7 @@ export async function loadSurfaces(progress, loader = new T.TextureLoader()) {
     normal,
     coralline,
     strata,
+    micro,
     prepare,
     fractures: fractureMap(),
   };
@@ -250,6 +346,7 @@ export function cover(material, images, ground = false, index) {
     shader.uniforms.crustTone = { value: pigment(bed.crust) };
     shader.uniforms.sediment = { value: pigment(bed.sand) };
     shader.uniforms.stratum = { value: images.strata.get(detailLayer(index)) };
+    shader.uniforms.microTile = { value: images.micro.get(microLayer(index)) };
     shader.uniforms.reefCover = { value: bed.cover };
     shader.uniforms.looseDeposit = {
       value: [shellCasts, discs, fragments, tile6, tile7, tile8].includes(
@@ -286,6 +383,7 @@ export function cover(material, images, ground = false, index) {
       uniform float reefCover;
       uniform float looseDeposit;
       uniform sampler2D stratum;
+      uniform sampler2D microTile;
       uniform sampler2D stonePhoto;
       uniform sampler2D stoneNormal;
       uniform sampler2D reefCrust;
@@ -414,6 +512,22 @@ export function cover(material, images, ground = false, index) {
         diffuseColor.rgb*=mix(vec3(1.),clamp(mix(sandDetail,rockDetail,blend),.49,1.61),closeFade);
         relief+=closeFade*(mix(.00012,.00058,blend)*mineral+
                          mix(.00036,.00014,blend)*grit+.000056*shell+.000076*crust);
+        // A handspan of local relief beneath the surface. Sample only
+        // within reach of the camera, with explicit gradients across
+        // plane changes to keep fine ridges from shimmering on approach.
+        float submerged=1.-smoothstep(-.65,-.06,diveWorld.y);
+        float microFade=submerged*(1.-smoothstep(.72,2.85,viewRange));
+        if(microFade>.001){
+          vec3 point=diveWorld*4.17+.093*surfacePatch;
+          vec3 structure=reefDetail(microTile,point,rockDx*4.17,rockDy*4.17,mixWeights);
+          float height=structure.r-.50;
+          float pores=structure.g-.46;
+          float grainsTone=structure.b-.50;
+          float amount=microFade*mix(mix(.24,.92,looseDeposit),1.,blend);
+          float shadow=clamp(.78*height-.58*pores+.35*grainsTone,-.46,.53);
+          diffuseColor.rgb*=1.+amount*shadow;
+          relief+=amount*(.00155*height-.00065*pores+.00023*grainsTone);
+        }
       }
       // The same pits and flecks catch the light. Compute the derivative
       // before branching so distant rock skips the tangent reconstruction.

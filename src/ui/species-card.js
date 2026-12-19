@@ -1,3 +1,4 @@
+import { photoFallbacks } from "./photo-fallbacks.js";
 import { photoExamples } from "./photo-examples.js";
 import { fieldMarks, fieldNotes, scientific } from "./inspection.js";
 import { natureNote } from "./nature-notes.js";
@@ -16,6 +17,9 @@ const groups = new Map(
 );
 const alternate = new Map([
   ["Leopard shark", "Zebra shark"],
+  ["White-eyed moray", "Gymnothorax thyrsoideus"],
+  ["Tiled sea star", "Fromia monilis"],
+  ["Durban dancing shrimp", "Rhynchocinetes durbanensis"],
   ["Pinnate batfish", "Platax pinnatus"],
   ["Juvenile pinnate batfish", "Platax pinnatus"],
   ["Munk's pygmy devil ray", "Mobula munkiana"],
@@ -71,36 +75,6 @@ export async function extract(title, signal) {
   };
   cache.set(title, info);
   return info;
-}
-// Restrict the fallback to the exact taxon category. A free-text Commons
-// search for a common name can easily return a similar-looking species.
-async function taxonPhoto(taxon, signal) {
-  const q = new URLSearchParams({
-    action: "query",
-    list: "categorymembers",
-    cmtitle: "Category:" + taxon,
-    cmtype: "file",
-    cmnamespace: "6",
-    cmlimit: 15,
-    format: "json",
-    formatversion: "2",
-    origin: "*",
-  });
-  const response = await fetch("https://commons.wikimedia.org/w/api.php?" + q, {
-    signal,
-    credentials: "omit",
-    referrerPolicy: "no-referrer",
-  });
-  if (!response.ok) return null;
-  const files = (await response.json())?.query?.categorymembers || [];
-  const candidate = files.find(
-    (f) =>
-      /\.jpe?g$/i.test(f.title) &&
-      f.title.replaceAll("_", " ").toLowerCase().includes(taxon.toLowerCase()),
-  );
-  return candidate
-    ? wildlifePhoto(candidate.title.replace(/^File:/, ""), signal)
-    : null;
 }
 const wiki = (title) =>
   "https://en.wikipedia.org/wiki/" +
@@ -364,7 +338,7 @@ export function speciesCard(
       scientific(name) === entry &&
       name !== entry
     )
-      info = await extract(name, signal);
+      info = await extract(name, signal).catch(() => null);
     if (signal.aborted) return;
     if (info?.text) {
       facts.hidden = false;
@@ -376,9 +350,12 @@ export function speciesCard(
         link("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
       );
     }
-    let photo = await wildlifePhoto(examplePhoto?.image || info?.image, signal);
-    if (!photo && !signal.aborted && !example && (taxon || reefID))
-      photo = await taxonPhoto(taxon || name, signal);
+    // A matching name in a Commons category may still identify the wrong
+    // animal. Use reviewed files or a lead image from the article.
+    const photo = await wildlifePhoto(
+      examplePhoto?.image || photoFallbacks[name] || info?.image,
+      signal,
+    );
     if (!photo) return fallback();
     media.load(photo, info?.title || entry);
   }

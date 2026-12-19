@@ -15,7 +15,7 @@ export const greatBarracuda = reefResident({
   }),
   length: 1.13,
   count: 1,
-  sites: [0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 18, 20, 21, 23, 24, 26, 27],
+  sites: [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 16, 18, 20, 21, 23, 24, 26, 27],
   reefRange: [5, 32],
   homeRadius: 6.4,
   cruiseSpeed: 0.45,

@@ -1179,7 +1179,7 @@ export function createMarineLife(scene, site, floor, collide) {
     pass(barracuda, 80, 8, -2.7, 11, 0.92, 4);
   }
   if (site.index === 11) {
-    surround(yellowtail, 0, -52, 10, 9, 0.62, 415);
+    surround(yellowtail, -10, -53, 10, 9, 0.62, 415);
     surround(jack, 7, -14, 15, 7.8, -0.84, 192);
     surround(snapper, -7, 9, 20, 4.6, 0.39, 301);
     surround(glassfish, 9, -22, 19, 3, 0.32, 1400);
@@ -1861,7 +1861,26 @@ export function createMarineLife(scene, site, floor, collide) {
     surround(bigeyeSnapper, 26, 12, 9.4, 4.2, 0.39, 528);
   }
   if (site.index === 42) {
-    // A curtain across the approach with the tunnel itself kept open.
+    // The local operator reports a shoal in the cave. Scad and group
+    // size are illustrative. The lower passage and skylight stay clear.
+    stream(
+      scad,
+      320,
+      0.38,
+      0.32,
+      [
+        [-2.7, 16.3, -0.4],
+        [-1.8, 15.9, -1.9],
+        [0.3, 15.7, -2.4],
+        [1.8, 15.8, -1.7],
+        [2.4, 16.5, -0.65],
+        [1.5, 16.8, 0.3],
+        [-0.55, 16.5, -0.13],
+        [-1.7, 16.4, 0.7],
+      ],
+      0.115,
+    );
+    // A larger curtain across the approach.
     stream(scad, 4780, 1.12, 0.54, [
       [-8, 6.7, 17],
       [-3, 8.1, 15],
@@ -1986,6 +2005,10 @@ export function createMarineLife(scene, site, floor, collide) {
         c.speciesIndex === 2 || c.speciesIndex === 4 || c.speciesIndex === 8,
     );
     for (const fish of reefFish) {
+      if (site.index === 11 && fish.name === "Great barracuda") {
+        const [, x, depth, z] = site.points[4];
+        if (school(fish, 1, x, z, 0.26, depth - 0.55, 7.6, 0.45, 1.4)) continue;
+      }
       const pick = generator(7747 + site.index * 317 + fish.style * 19);
       const [shallow, deep] = fish.reefRange;
       const radius = fish.homeRadius;

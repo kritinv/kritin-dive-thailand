@@ -1,6 +1,6 @@
 # Sail Rock
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 7](../../../src/sites/sites.js#L120)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 7](../../../src/sites/sites.js#L136)
 
 ## Observed on film
 

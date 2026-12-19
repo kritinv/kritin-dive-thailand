@@ -92,11 +92,11 @@ export const siteEvidence = {
   },
   // HTMS Sattakut
   11: {
-    layout: 3,
-    depth: 3,
+    layout: 4,
+    depth: 4,
     habitat: 4,
-    wildlife: 3,
-    note: "Film shows gun fittings and hull growth. The game places Hin Pee Wee due north instead of northwest.",
+    wildlife: 4,
+    note: "The guns, main deck and reef depths agree with local accounts. The game estimates the reef bearing and keeps the wreck base level.",
   },
   // Southwest Pinnacle
   12: {
@@ -308,19 +308,19 @@ export const siteEvidence = {
   },
   // Losin Northwest
   38: {
-    layout: 2,
-    depth: 2,
-    habitat: 3,
-    wildlife: 2,
-    note: "The shelf draws on western reef surveys. Footage cannot separate the northwest from the southern reef.",
+    layout: 3,
+    depth: 4,
+    habitat: 4,
+    wildlife: 3,
+    note: "The broad western shelf and steep northern drop follow surveys. The precise spurs and fish routes are estimates.",
   },
   // Losin South
   39: {
-    layout: 2,
-    depth: 2,
+    layout: 3,
+    depth: 4,
     habitat: 4,
-    wildlife: 2,
-    note: "A 2017 survey supports dense branching coral in the south. The channels and fish routes are estimates.",
+    wildlife: 3,
+    note: "Surveys support the southern apron and mid-depth staghorn stands. The finger channels and fish routes remain uncertain.",
   },
   // Hardeep · SS Suddhadib
   40: {
@@ -332,19 +332,19 @@ export const siteEvidence = {
   },
   // Ran Ped
   41: {
-    layout: 2,
+    layout: 3,
     depth: 3,
-    habitat: 2,
-    wildlife: 2,
-    note: "Guides describe a fan wall. Shared footage with Ran Gai leaves the ledge shape and fish distribution uncertain.",
+    habitat: 4,
+    wildlife: 3,
+    note: "The hard coral mix follows a local survey. The fan wall has local references, but its recess and the positions of the schools are inferred.",
   },
   // Ran Gai
   42: {
-    layout: 2,
+    layout: 3,
     depth: 4,
-    habitat: 3,
-    wildlife: 2,
-    note: "The heart opening and cave depths have local references. The game infers the island connection and side passages.",
+    habitat: 4,
+    wildlife: 3,
+    note: "Local records support the cave depths, reef composition and a school inside. Passage bearings and the identity of the cave fish are uncertain.",
   },
   // Koh Rong Nang
   43: {
@@ -365,18 +365,18 @@ export const siteEvidence = {
   // Los Islotes
   45: {
     layout: 4,
-    depth: 2,
-    habitat: 3,
+    depth: 4,
+    habitat: 4,
     wildlife: 4,
-    note: "The sheltered approach, arch and sea lion colony have local accounts. The tunnel depth and width are estimates.",
+    note: "The sheltered sand, eastern arch and 30 m end slopes match local reports. Island lengths and passage clearance are estimates.",
   },
   // El Bajo
   46: {
-    layout: 3,
+    layout: 4,
     depth: 4,
-    habitat: 3,
+    habitat: 4,
     wildlife: 3,
-    note: "The three peaks follow reported depths. The game straightens the ridge and ends the drop at 54 m.",
+    note: "The northwest to southeast ridge and basalt slopes follow diver surveys. Soundings differ on the summit depth. The game stops at 54 m.",
   },
   // El Cantil
   47: {

@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { sites } from "../src/sites/sites.js";
-import { siteEvidence } from "../src/sites/site-evidence.js";
+import { mapEvidence } from "../src/sites/site-scores.js";
+import { sitesForCountry, isMexico } from "../src/sites/country-view.js";
 import { region } from "../src/controls/navigation.js";
 import { recordPath, stem } from "../src/sites/site-record.js";
 import { addGuideCoverage, sitePath } from "../scripts/site-sources.js";
@@ -16,10 +17,20 @@ test("the atlas and score notes link to the same unique site records", () => {
   for (const site of sites) {
     const path = "sites/" + recordPath(site);
     assert.equal(sitePath(site), path);
+    const { score, layout, depth, habitat, wildlife, note } = mapEvidence(site);
+    const rank = sitesForCountry(isMexico(site)).indexOf(site) + 1;
+    const row = [
+      rank,
+      `[${site.name}](${path})`,
+      score.toFixed(1),
+      layout,
+      depth,
+      habitat,
+      wildlife,
+      note,
+    ];
     assert.ok(
-      notes.includes(
-        `[${site.name}](${path}) | ${siteEvidence[site.index].note} |`,
-      ),
+      notes.split("\n").includes("| " + row.join(" | ") + " |"),
       site.name,
     );
   }

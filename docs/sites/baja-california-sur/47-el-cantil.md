@@ -1,6 +1,6 @@
 # El Cantil
 
-[Baja California Sur](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 47](../../../src/sites/baja.js#L81)
+[Baja California Sur](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 47](../../../src/sites/baja.js#L114)
 
 ## Published description
 
@@ -32,7 +32,7 @@ Additional references from the site notes
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/baja.js#L178) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) · [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/)
+[Entry data](../../../src/sites/baja.js#L215) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) · [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/)
 
 ## Chart route
 
@@ -46,7 +46,7 @@ Cross the south bar, follow the canyon north and return to the outer wall.
 
 Published depth band and canyon descriptions for a section of the reef. The offshore passage and wildlife path are illustrative. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/baja.js#L143) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) · [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/)
+[Route data](../../../src/sites/baja.js#L176) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) · [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/)
 
 ## In the simulation
 

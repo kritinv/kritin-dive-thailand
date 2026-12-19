@@ -146,3 +146,16 @@ test("The sandy crossing at Tachai and the anemones on the Sail Rock rim remain 
     ),
   );
 });
+
+test("Hin Pee Wee rises across the sandy gap beyond Sattakut's bow", () => {
+  const site = sites.find((s) => s.index === 11);
+  const floor = createFloor(site);
+  const [, x, stop, z] = site.points[4];
+  assert.ok(x < 0 && z < -24.5);
+  assert.ok(Math.abs(Math.hypot(x, z + 24.5) - 30) < 2);
+  assert.ok(-floor(x, z) > stop + 0.71 && -floor(x, z) < 9);
+  assert.ok(-floor(-25, -57) > 18 && -floor(-25, -57) < 22);
+  assert.ok(-floor(10, -37) > 27);
+  assert.ok(-floor(-18, -65) < 15 && -floor(-5, -68) < 16);
+  assert.equal(floor(0, 4), -site.maxDepth);
+});

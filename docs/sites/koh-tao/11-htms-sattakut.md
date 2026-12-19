@@ -1,6 +1,6 @@
 # HTMS Sattakut
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 11](../../../src/sites/sites.js#L88)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 11](../../../src/sites/sites.js#L92)
 
 ## Observed on film
 
@@ -34,6 +34,8 @@ Additional references from the site notes
 - [Black Turtle Dive's sighting list](https://www.blackturtledive.com/koh-tao-marine-life/hawksbill-sea-turtle/)
 - [HTMS Prab wreck off Chumphon](https://www.divessi.com/en/blog/caves_and_wrecks/dive-site-month-htms-prab-wreck-5389.html)
 
+The scene code also cites [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/) · [kohtaothailand.com](https://kohtaothailand.com/dive-sites/hin-pee-wee/) · [thailand-scubadiving.com](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/).
+
 ## Boat and descent
 
 **Reported approach.** This tour starts at the stern cannon. A bow line also serves the forward gun.
@@ -50,7 +52,7 @@ Start at the stern cannon, follow the ship to the bow gun and finish on Hin Pee 
 2. Main passage · 26 m
 3. Wheelhouse · 17 m
 4. Bow gun · 19 m
-5. Hin Pee Wee · 7 m
+5. Hin Pee Wee · 6.1 m
 
 Black Turtle Dive describes the stern-to-bow progression and continuation north to Hin Pee Wee. The passage stop and exact track are simulated. The depths are game values. Never use this route for dive planning.
 
@@ -58,11 +60,11 @@ Black Turtle Dive describes the stern-to-bow progression and continuation north 
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/11-htms-sattakut.jpg) · Use **6** for **Bow battery**. Find the bow gun, then drop to the main passage. The granite summit of Hin Pee Wee rises just north of the wreck.
+[Game preview](../../../assets/previews/11-htms-sattakut.jpg) · Use **6** for **Bow battery**. Find the bow gun, then drop to the main passage. Look just west of north for Hin Pee Wee and the smaller granite pinnacles behind it.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Reports of abundant fusiliers contrast with loose groups around the guns in the films.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **27,569 swimmers**, **44 macro animals** and **1,132 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **27,569 swimmers**, **33 macro animals** and **873 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 11. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

@@ -68,6 +68,9 @@ const openings = {
     [-8, 19, -29],
   ],
   11: [
+    // Ascend on the open side of Hin Pee Wee before crossing the crest.
+    [-7, 10.5, -39],
+    [-9, 6, -43],
     [0, 19.5, 19],
     [0, 19.5, 14],
     [0, 26, 14],

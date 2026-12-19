@@ -56,13 +56,69 @@ export const siteDots = [
   [420, 417],
 ];
 export const isMexico = (site) => region(site) === "Baja California Sur";
+// Editorial recommendations for a first playthrough. Each successive
+// stop offers a different kind of dive. The reconstruction scores are
+// deliberately independent of this order. See docs/geography.md.
+export const picks = [
+  [0, "Glassfish & soft corals"],
+  [6, "Scad wall & whale shark"],
+  [4, "Crimson coral walls"],
+  [7, "Chimney swim-through"],
+  [10, "Tower & cargo holds"],
+  [1, "Manta cleaning station"],
+  [2, "Barracuda schools"],
+  [5, "Violet coral ridge"],
+  [39, "Staghorn forest"],
+  [42, "Heart-shaped skylight"],
+  [3, "Granite passages"],
+  [40, "Steamship on its side"],
+  [8, "Leopard sharks"],
+  [45, "Sea lion colony"],
+  [46, "Mobulas & tuna"],
+  [47, "Canyons & trevallies"],
+  [20, "Finger Reef & west wall"],
+  [12, "Hidden pinnacle"],
+  [38, "Table coral shelf"],
+  [11, "Bow gun & wheelhouse"],
+  [28, "Lagoon & sand pass"],
+  [22, "Anemone crown"],
+  [41, "Terraces & sea fans"],
+  [21, "Fantasy Reef"],
+  [9, "Sunken car ferry"],
+  [24, "Granite gullies"],
+  [25, "Staghorn slope"],
+  [16, "Boulders & reef ledges"],
+  [23, "Limestone wall"],
+  [27, "Manta station"],
+  [44, "Twin patrol boats"],
+  [14, "Triggerfish pits"],
+  [26, "Submerged towers"],
+  [19, "Granite maze"],
+  [32, "Whip coral crest"],
+  [13, "Garden & deep ledge"],
+  [18, "Tabletop ridge"],
+  [35, "Leather coral garden"],
+  [15, "Shallow coral heads"],
+  [36, "Cliff & boulder field"],
+  [34, "Anemone slope"],
+  [43, "Nudibranch rocks"],
+  [17, "Sand & shallow reef"],
+  [31, "Sea fan point"],
+  [37, "Three rocks & whips"],
+  [30, "Staghorn garden"],
+  [29, "Fire coral garden"],
+  [33, "Sand terrace"],
+];
+const order = new Map(picks.map(([id], i) => [id, i]));
+export const highlights = new Map(picks);
 export function sitesForCountry(mexico, zone = null) {
   return sites
     .filter((o) => isMexico(o) === mexico && (!zone || region(o) === zone))
-    .sort(
-      (a, b) =>
-        mapEvidence(b).score - mapEvidence(a).score ||
-        (zone ? a.name.localeCompare(b.name, "en") : a.index - b.index),
+    .sort((a, b) =>
+      zone
+        ? mapEvidence(b).score - mapEvidence(a).score ||
+          a.name.localeCompare(b.name, "en")
+        : order.get(a.index) - order.get(b.index),
     );
 }
 // Resolve crowding in screen space, keeping the map usable on phones.

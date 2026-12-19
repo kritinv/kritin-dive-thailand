@@ -1,6 +1,6 @@
 # Dive regions and entry points
 
-The selector groups short boat trips into eight game regions. Its pins represent the regions. Each site uses east and south coordinates in a local model, with depth measured downwards in metres. A boat crossing between scenes compresses distance and time. The small pier is a fictional return harbour. It is separate from the offshore drop where a dive begins.
+The selector groups short boat trips into eight Thai regions and one in Baja California Sur. In **Regions**, pins represent regions. Each local model uses horizontal axes in metres with depth increasing downwards. The charts rotate Hardeep and El Bajo to match the modeled bearings. A boat crossing between scenes compresses distance and time. The small pier is a fictional return harbour. It is separate from the offshore drop where a dive begins.
 
 ## 6 · Chumphon Pinnacle
 
@@ -18,4 +18,10 @@ The [chart](../src/ui/instruments.js) connects the stops with dashed segments to
 
 ## Country view
 
-[Top dives](../src/sites/country-view.js) uses one dot per game scene, including two Losin sectors. The layout follows the relative locations in the [Koh Tao survey map](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf#page=4), the [Andaman map](https://www.regal-diving.co.uk/sites/default/files/pdfs/scuba-cat-dive-map.pdf#page=1) and [regional site records](sites/README.md). Neighbouring points move apart on small screens. The dots are illustrative and unsuitable for navigation. The order uses the [map evidence scores](site-scores.md), then catalogue order to break ties.
+[Top dives](../src/sites/country-view.js) uses one dot per game scene, including two Losin sectors. The layout follows the relative locations in the [Koh Tao survey map](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf#page=4), the [Andaman map](https://www.regal-diving.co.uk/sites/default/files/pdfs/scuba-cat-dive-map.pdf#page=1) and [regional site records](sites/README.md). Neighbouring points move apart on small screens. The dots are illustrative and unsuitable for navigation. The [Map accuracy rating](site-scores.md) sorts each regional list, with alphabetical ties.
+
+### Choosing the next dive
+
+**Top dives** is the default. Each country has one editorial order across all regions. The order favours memorable encounters, interesting routes and a range of different environments. In Thailand the first two dives feature the soft coral and glassfish at Richelieu Rock and a wall of schooling fish at Chumphon Pinnacle. A chimney, a wreck, a branching coral forest and a cave follow among the next eight. In Baja the sea lion colony at Los Islotes comes first, followed by the open-water ridge at El Bajo and the canyons of El Cantil.
+
+The order reflects what you can experience in this game. Sightings in the wild are uncertain. A change to the reconstruction score leaves the recommendations in place.

@@ -1,7 +1,22 @@
-// Local metres east, south and below the surface. Published features and
-// depth bands inform the models. The transects and camera poses are inferred.
+// Local metres across, along and below the surface. El Bajo's local -Z
+// points northwest on the chart. Camera poses and exact contours are inferred.
 const region = "Baja California Sur";
 const sea = "Gulf of California";
+
+function ramp(value, start, end) {
+  const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
+  return t * t * (3 - 2 * t);
+}
+
+// UABCS TE888, study area zones I–VI. The sandy apron shoals off the
+// protected southwest shore, then falls away around both exposed ends.
+function colonyBed(x, z) {
+  const south = ramp(z, -4, 13);
+  const apron = 18 - 6 * south * (1 - ramp(x, -29, -4)) * (1 - ramp(z, 21, 44));
+  const point = Math.max(ramp(x, 44, 69), ramp(-x, 63, 83));
+  const offshore = Math.max(ramp(-z, 16, 37), ramp(z, 38, 69));
+  return apron + (29.85 - apron) * Math.max(point, offshore);
+}
 
 export const bajaSites = [
   {
@@ -12,7 +27,8 @@ export const bajaSites = [
     description:
       "Watch sea lions from the sheltered south side of Los Islotes, then follow the orange cup corals through the eastern rock.",
     radius: 101,
-    maxDepth: 24,
+    maxDepth: 30,
+    bedDepth: colonyBed,
     spawn: [10, 4.8, 23],
     heading: 0,
     pitch: -0.04,
@@ -20,26 +36,35 @@ export const bajaSites = [
     // The red islets and arch are solid geometry in baja-landmarks.js.
     // Keep a deeper, continuous floor between the two feet of the arch.
     reefs: [
-      [-7, 11, 92, 41, 15.6, 5],
-      [-41, 0, 48, 17, 9.4, 5],
-      [-54, -1, 32, 14, 6.1, 5],
-      [-14, 1, 22, 15, 7, 4],
-      [-27, 11, 10, 10, 9.8, 4],
-      [32, 0, 35, 22, 11.8, 5],
-      [14, 1, 11, 14, 7.8, 5],
-      [42, 0, 17, 14, 7.3, 5],
-      [53, -2, 13, 11, 9.3, 5],
-      [61, -1, 11, 9, 14.5, 4],
+      // Zone IV wall and the shorter, shallower step off the south shore.
+      [-55, 0, 24, 15, 14.8, 8],
+      [-41, 0, 36, 17, 9.4, 5],
+      [-54, -1, 27.5, 14, 6.1, 6],
+      [-14, 1, 22, 15, 4.2, 4],
+      [-27, 8, 14, 8, 4.2, 5],
+      // Keep a clear ~14 m bed down the middle of the arch, with lower
+      // benches of broken rock off the two mouths.
+      [32, 0, 35, 22, 13.7, 5],
+      [13, 2, 12, 15, 4.7, 5],
+      [14, 14, 9, 10, 10.6, 3],
+      [33, -12, 8, 6, 14.9, 4],
+      [38, -16, 11, 9, 17.6, 4],
+      [42, 0, 14, 14, 7.3, 5],
+      [52, -2, 9, 10, 8.3, 7],
+      [56, -1, 9, 11, 14.8, 7],
+      [59, -8, 5, 4, 18.2, 4],
+      [62, -9, 4, 5, 20.9, 3],
+      [65, -5, 4, 3, 24.1, 3],
       [-37, -17, 12, 9, 13.8],
       [-51, -13, 7, 12, 15.2],
-      [-62, 12, 16, 11, 11.7],
+      [-62, 12, 13, 9, 11.7],
     ],
     points: [
       ["Colony ledges", 14, 5.5, 16],
       ["South entrance", 28, 6, 11],
       ["Orange cup arch", 28, 6, 0],
       ["North wall", 28, 7, -14],
-      ["East point", 60, 10, -12],
+      ["East wall", 61, 14, -11],
     ],
   },
   {
@@ -48,7 +73,7 @@ export const bajaSites = [
     region,
     sea,
     description:
-      "Descend onto the flat top of the Marisla seamount off La Paz. Look for morays in the cleft and scan the blue beyond the three peaks.",
+      "Descend the line to the central plateau, pass between the basalt slabs and follow the ridge northwest. Watch for creolefish above the drop.",
     radius: 155,
     // Limit the playable drop. The real seamount continues far below it.
     maxDepth: 54,
@@ -57,11 +82,19 @@ export const bajaSites = [
     pitch: -0.2,
     fog: 0.042,
     reefs: [
-      [-1, 0, 38, 152, 36, 3],
+      // Jorgensen et al. report an upper ridge about 100 m wide. Model
+      // the central section, leaving clefts between steep basalt shoulders.
+      [-1, 0, 56, 235, 32, 9],
+      [-31, -29, 14, 35, 27.4, 6],
+      [-32, 27, 14, 17, 28.4, 5],
+      [26, -44, 13, 22, 28, 6],
+      [32, 47, 12, 20, 29, 5],
+      [27, -101, 14, 25, 29.8, 5],
+      [-26, 93, 13, 24, 28.7, 6],
       [0, -112, 28, 38, 25.5, 3.3],
       [-7, -83, 19, 28, 32, 3],
       [6, -47, 18, 19, 29.4, 3],
-      [0, 0, 23, 36, 16.2, 5.6],
+      [0, 0, 23, 36, 17.6, 5.6],
       [-13, -13, 14, 24, 23.6, 3],
       [10, 17, 14, 21, 24, 4],
       [-5, 42, 14, 24, 28, 3],
@@ -70,11 +103,11 @@ export const bajaSites = [
       [10, 126, 14, 21, 28.5],
     ],
     points: [
-      ["Central plateau", 0, 13, 0],
-      ["Moray cleft", -3, 14.4, -18],
-      ["North peak", 0, 22, -112],
-      ["Eastern drop", 18, 18, 4],
-      ["South peak", 0, 18, 110],
+      ["Central plateau", 0, 14, 0],
+      ["Basalt cleft", -3, 15.5, -18],
+      ["Northwest peak", 0, 22, -112],
+      ["Northeast drop", 44, 27, -3],
+      ["Southeast peak", 0, 18, 110],
     ],
   },
   {
@@ -143,25 +176,29 @@ export const bajaViews = {
 export const bajaRoutes = {
   45: {
     order: [0, 1, 2, 3, 4],
-    note: "From the south ledges, take the arch to the north wall and turn east.",
+    note: "Follow the south ledges through the arch, then turn east along the north wall.",
     sources: [
       "https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/",
       "https://world.dan.org/alert-diver/article/la-paz/",
       "https://www.fun-azulfleet.net/areaguide/189",
+      "https://biblio.uabcs.mx/tesis/TE888.pdf#page=18",
     ],
     basis:
-      "A published swim through the eastern rock from the sheltered south side. The tunnel dimensions, depth and island contours are illustrative.",
+      "The southern approach, eastern arch and depth changes at the ends follow local accounts and a six-zone reef survey. The islands are compressed and the opening is estimated.",
   },
   46: {
     order: [0, 1, 2, 3, 4],
-    note: "Follow the cleft north, then return along the eastern drop to the south peak.",
+    note: "Follow the cleft northwest, then return along the northeast drop to the southeast peak.",
     sources: [
       "https://cortezclub.com/dive-sites/",
       "https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78",
       "https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70",
+      "https://peerj.com/articles/2357/",
+      "https://ezcurralab.ucr.edu/sites/default/files/2020-05/9_marisla.pdf#page=3",
+      "https://tos.org/oceanography/assets/docs/34-3_villalobos.pdf#page=6",
     ],
     basis:
-      "Published peak depths and central anchorage. The cleft position, connecting ridge and route between the three peaks are inferred.",
+      "The NW–SE ridge follows diver transects. Its central plateau and two flanking peaks use dive reports. Soundings disagree on the summit depth and the exact connecting route is inferred.",
   },
   47: {
     order: [0, 1, 2, 3, 4],

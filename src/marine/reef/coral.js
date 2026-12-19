@@ -261,28 +261,39 @@ function losinForest(scene, site, floor, random) {
   const colonies = [];
   const northwest = site.index === 38;
   const east = northwest ? 48 : 0;
+  const south = northwest ? 54 : -61;
   const palette = {
     1: [0xb58645, 0xaf7852],
     2: [0xa58b5b, 0x8a724e, 0xa99266, 0x90815e, 0xb1946b, 0x9c835d, 0x93836d],
     4: [0xb19975, 0x8e8858, 0xb3a379, 0xbca577],
     8: [0xb99b51, 0xa68b4d, 0x91914f, 0xc5ae75],
   };
-  const space = 1.36;
+  const space = northwest ? 1.18 : 1.36;
   const { sin, cos } = Math;
-  const channel = (x, z) =>
-    sin(x * 0.16 + 0.79 * sin(z * 0.21)) +
-    cos(z * 0.139 - x * 0.063) +
-    0.42 * cos(0.4 * x + 0.29 * z);
+  const channel = (x, z) => {
+    // Register gaps in both scenes to the islet rather than the camera.
+    x -= east;
+    z -= south;
+    return (
+      sin(x * 0.16 + 0.79 * sin(z * 0.21)) +
+      cos(z * 0.139 - x * 0.063) +
+      0.42 * cos(0.4 * x + 0.29 * z)
+    );
+  };
+  const smooth = THREE.MathUtils.smoothstep;
   // The same envelope controls colony gaps and sediment on gentle slopes.
   for (const mesh of scene.children) {
     const attributes = mesh.geometry?.attributes;
     if (!attributes?.rockAmount) continue;
     const { rockAmount, position, normal, color } = attributes;
     for (let i = 0; i < position.count; i++) {
-      if (position.getY(i) < -31 || normal.getY(i) < 0.72) continue;
+      if (normal.getY(i) < 0.72 || rockAmount.getX(i) < 0.01) continue;
       const cover = channel(position.getX(i), position.getZ(i));
-      if (cover < 1.93) continue;
-      const sand = THREE.MathUtils.smoothstep(cover, 1.93, 2.16);
+      const sand = Math.max(
+        smooth(cover, 1.93, 2.16),
+        smooth(-position.getY(i), 28.5, 34),
+      );
+      if (!sand) continue;
       rockAmount.setX(i, rockAmount.getX(i) * (1 - sand));
       const lift = 1 + 1.27 * sand;
       color.setXYZ(
@@ -304,31 +315,46 @@ function losinForest(scene, site, floor, random) {
       const pz = z + space * (random() - 0.5) * 0.66;
       if (px * px + pz * pz > site.radius * site.radius) continue;
       const y = floor(px, pz);
-      if (y > -1.94 || y < -31 || !floor.rock(px, pz)) continue;
-      const exposure = THREE.MathUtils.smoothstep(px - east, 4, 51);
-      const deep = THREE.MathUtils.smoothstep(-y, 21, 31);
+      if (y > -5.8 || y < -33 || !floor.rock(px, pz)) continue;
+      // DMCR 2020, pp. 4–6. The highest rock has scattered colonies,
+      // with dense Acropora deeper on the south and west apron. These
+      // probabilities control spacing, not measured percent cover.
+      const west = east - px;
+      const north = south - pz;
+      const exposure = smooth(
+        Math.max(-west, north - 0.72 * Math.max(west, 0)),
+        4,
+        32,
+      );
+      const shallow = 1 - smooth(-y, 6.7, 12.9);
+      const deep = smooth(-y, 25, 33);
+      const shoulder = 1 - smooth(-y, 11, 16);
       // Let winding channels interrupt otherwise uninterrupted branches.
       const gap = channel(px, pz);
-      if (gap > 2.07 || random() > 0.978 - exposure * 0.48 - deep * 0.75)
-        continue;
+      const density =
+        (0.985 - exposure * 0.38) * (1 - 0.89 * shallow) * (1 - 0.91 * deep);
+      if (gap > 2.07 || random() > density) continue;
+      // Clusters of like colonies leave room for plates and massive
+      // corals alongside the thickets after crown separation.
       const bank =
-        sin(px * 0.48 + pz * 0.23) + 0.83 * cos(0.44 * pz - 0.25 * px);
-      const speciesIndex =
-        deep > 0.21 && random() < deep * 0.43
-          ? 1
-          : random() <
-              (northwest ? 0.226 : 0.036) +
-                0.643 * exposure +
-                (bank < -1.4 ? 0.33 : 0)
-            ? 8
-            : random() < (northwest ? 0.27 : 0.057) + (bank > 1.2 ? 0.376 : 0)
-              ? 4
-              : 2;
+        sin(west * 0.22 + north * 0.094) +
+        0.83 * cos(0.18 * north - 0.12 * west);
+      const tableShelf = northwest && Math.hypot(west - 49, north - 36) < 8.5;
+      const massive =
+        (northwest ? 0.108 : 0.04) + 0.42 * exposure + 0.34 * shoulder;
+      let speciesIndex;
+      if (random() < 0.57 * smooth(-y, 23, 31)) speciesIndex = 1;
+      else if (tableShelf && random() < 0.78) speciesIndex = 4;
+      else if (bank < -1.44 || (shoulder > 0.6 && bank < -0.6))
+        speciesIndex = 8;
+      else if (bank > 1.45) speciesIndex = 4;
+      else if (random() < massive) speciesIndex = 8;
+      else speciesIndex = random() < (northwest ? 0.31 : 0.057) ? 4 : 2;
       const scale =
         speciesIndex === 1
           ? 1.04 + random() * 0.62
           : speciesIndex === 8
-            ? 1.47 + random() * 1.25
+            ? 0.89 + random() * 1.18 + 0.28 * exposure
             : 1.51 + random() * 0.63 + 0.155 * cos(pz * 0.79 + px * 0.25);
       const p = point(px, y, pz);
       if (p.distanceToSquared(entry) < 3.4) continue;
@@ -433,6 +459,11 @@ function growPatches(site, floor, random, local) {
   const entry = point(sx, -depth, sz);
   function patch(x, z, bed = false, largeFan = false) {
     const depth = -floor(x, z);
+    const hardCoralPatch =
+      (site.index === 41 || site.index === 42) &&
+      depth > 3 &&
+      Math.sin(0.35 * x - 0.16 * z) + Math.cos(0.39 * z + x * 0.14) > 0.22;
+    if (hardCoralPatch && bed) return;
     const speciesIndex = largeFan
       ? 1
       : bed
@@ -450,6 +481,7 @@ function growPatches(site, floor, random, local) {
     // favour the ledges and vertical walls below it.
     if (
       !bed &&
+      !hardCoralPatch &&
       carpet &&
       site.index !== 28 &&
       (site.index !== 32 || (x > 4 && depth < 7)) &&
@@ -1052,6 +1084,9 @@ function growthForms(site, colonies) {
     [platygyra, new THREE.Color(0x9b9d72)],
   ]);
   const r = generator(10473 + site.index);
+  // The Pathew study records the dominant genera for both islands.
+  // Keep some broad stretches of anemones between these stands.
+  const ranIslands = site.index === 41 || site.index === 42;
   const folded = site.index === 35 || site.index === 34 || site.index === 15;
   const variants = new Map();
   const leatherTint = new THREE.Color(0xc4a574);
@@ -1099,7 +1134,8 @@ function growthForms(site, colonies) {
     if (
       candidates?.length &&
       p.y > -24 &&
-      variety() < (forest ? 0.19 : 0.35) + patch * 0.42
+      variety() <
+        (forest ? 0.19 : ranIslands && id !== 4 ? 0.74 : 0.35) + patch * 0.42
     ) {
       const mix =
         variety() * 0.72 +
@@ -1268,9 +1304,15 @@ export function createCoral(scene, site, floor, random) {
           : boulderCoral;
     materials.set(form, materials.get(base) ?? material);
   }
+  // A colony can enter a detail level only once, even during a
+  // crossfade. Size the shared buffers to this reef's actual populations.
+  const populations = new Uint32Array(types.length);
+  for (const colony of colonies)
+    populations[colony.renderIndex ?? colony.speciesIndex]++;
   const budgets = [1340, 240, 56];
-  const batches = budgets.map((capacity, detail) =>
-    types.map((grow) => {
+  const batches = budgets.map((limit, detail) =>
+    types.map((grow, index) => {
+      const capacity = Math.min(limit, populations[index] || 1);
       const mesh = new THREE.InstancedMesh(
         grow === seaFan
           ? seaFan(detail, site.index)

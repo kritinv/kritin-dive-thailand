@@ -1,16 +1,28 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sitesForCountry, spreadDots } from "../src/sites/country-view.js";
+import {
+  sitesForCountry,
+  spreadDots,
+  picks,
+  highlights,
+} from "../src/sites/country-view.js";
 import { mapEvidence } from "../src/sites/site-scores.js";
 import { region, regions } from "../src/controls/navigation.js";
-test("Top dives combines every region in each country in evidence order", () => {
+test("Top dives combines every region in each country in editorial play order", () => {
   const ids = new Set();
+  assert.ok(picks.every(([id]) => highlights.get(id)?.length > 4));
+  assert.deepEqual(
+    picks.map(([id]) => id).sort((a, b) => a - b),
+    Array.from({ length: 48 }, (_, i) => i),
+  );
   for (const mexico of [true, false]) {
     const list = sitesForCountry(mexico);
     assert.equal(list.length, mexico ? 3 : 45);
-    for (const [i, site] of list.entries()) {
-      if (i)
-        assert.ok(mapEvidence(list[i - 1]).score >= mapEvidence(site).score);
+    assert.deepEqual(
+      list.slice(0, 3).map((o) => o.index),
+      mexico ? [45, 46, 47] : [0, 6, 4],
+    );
+    for (const site of list) {
       assert.ok(!ids.has(site.index));
       ids.add(site.index);
     }
@@ -35,6 +47,8 @@ test("regional lists only show the selected region", () => {
   for (const zone of regions) {
     const list = sitesForCountry(zone === "Baja California Sur", zone);
     assert.ok(list.length && list.every((o) => region(o) === zone));
+    for (let i = 1; i < list.length; i++)
+      assert.ok(mapEvidence(list[i - 1]).score >= mapEvidence(list[i]).score);
   }
 });
 

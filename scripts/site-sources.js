@@ -215,6 +215,7 @@ function supplementalNotes(texts, sites) {
     ["encounters", "Seasonal wildlife"],
     ["jellyfish", "Jellyfish observations"],
     ["tuna", "Tuna and large visitors"],
+    ["losin-review", "Losin survey and modeled relief"],
     ["chumphon", "Reef and passage notes"],
     ["gulf-audit", "Gulf site audit"],
     ["samae-san", "Island and wreck notes"],

@@ -1,6 +1,6 @@
 # Hin Luk Bat
 
-[Koh Chang](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 34](../../../src/sites/outer-gulf.js#L263)
+[Koh Chang](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 34](../../../src/sites/outer-gulf.js#L311)
 
 ## Observed on film
 

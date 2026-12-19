@@ -3,7 +3,7 @@ import { massive } from "../colony-profiles.js";
 export default massive({
   scientificName: "Porites lutea",
   tint: 0xc29f4d,
-  sites: [6, 12, 15, 17, 19, 30, 33, 36, 38],
+  sites: [6, 12, 15, 17, 19, 30, 33, 36, 38, 41, 42],
   heads: 3,
   offset: 0.224,
   radius: 0.374,

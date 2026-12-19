@@ -1,3 +1,4 @@
+import { additionalCorals } from "./additional-corals.js";
 import humilis from "./forms/acropora-humilis.js";
 import gemmifera from "./forms/acropora-gemmifera.js";
 import digitifera from "./forms/acropora-digitifera.js";
@@ -150,4 +151,5 @@ export const coralSpecies = [
   platygyraSinensis,
   platygyraLamellina,
   leptoriaPhrygia,
+  ...additionalCorals,
 ];

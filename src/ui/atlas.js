@@ -1,4 +1,8 @@
-import { sitesForCountry, spreadDots } from "../sites/country-view.js";
+import {
+  sitesForCountry,
+  spreadDots,
+  highlights,
+} from "../sites/country-view.js";
 import { shoalRecords } from "../sites/shoal-records.js";
 import { fieldGuide } from "./field-guide.js";
 import coast from "../../assets/maps/shoreline.txt";
@@ -9,7 +13,6 @@ import bajaCoast from "../../assets/maps/baja-shoreline.txt";
 import { recordPath } from "../sites/site-record.js";
 import { aspects, mapEvidence } from "../sites/site-scores.js";
 
-let topDives = false;
 let observer;
 const baja = "Baja California Sur";
 const starPath = Array.from(
@@ -26,7 +29,7 @@ function evidence(row, choice, site) {
   toggle.className = "siteScore";
   toggle.setAttribute(
     "aria-label",
-    site.name + " map evidence, " + value + " out of 5. Show assessment",
+    site.name + " map accuracy, " + value + " out of 5. Show assessment",
   );
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", id + "-detail");
@@ -42,14 +45,14 @@ function evidence(row, choice, site) {
   panel.className = "assessment";
   panel.id = id + "-detail";
   panel.hidden = true;
-  panel.innerHTML = `<div class="assessmentHead">Map evidence <a href="https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/${recordPath(site)}" target="_blank" rel="noopener">Site sources ↗</a></div>
+  panel.innerHTML = `<div class="assessmentHead">Map accuracy <a href="https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/${recordPath(site)}" target="_blank" rel="noopener">Site sources ↗</a></div>
     <div class="measures">${Object.entries(aspects)
       .map(
         ([k, name]) =>
           `<div>${name}<b>${entry[k]}/5</b><i aria-hidden="true" style="--value:${entry[k] * 20}%"></i></div>`,
       )
       .join("")}</div>
-    <p></p><span>1 means inferred, 5 means verified. The stars average the evidence for these four aspects.</span>`;
+    <p></p><span>A rating of 1 means the model is inferred. A 5 requires independent measurements. The stars average the four scores.</span>`;
   panel.querySelector("p").textContent = entry.note;
   row.append(panel);
   toggle.onclick = () => {
@@ -216,7 +219,7 @@ export function showAtlas(
   body.className = "atlasBody";
   box.append(body);
   body.innerHTML =
-    '<div id="atlas"><div id="zones"></div></div><div id="regional"><div class="atlasMode" role="group" aria-label="Browse dive sites"><button type="button" data-view="regions">Regions</button><button type="button" data-view="top">Top dives</button></div><div class="placeHead"></div><div id="destinations"></div><div class="regionFoot"></div></div>';
+    '<div id="atlas"><div id="zones"></div></div><div id="regional"><div class="atlasMode" role="group" aria-label="Browse dive sites"><button type="button" data-view="top">Top dives</button><button type="button" data-view="regions">Regions</button><span class="totalSites" role="status"></span></div><div class="placeHead"></div><div id="destinations"></div><div class="regionFoot"></div></div>';
   const map = body.querySelector("#zones");
   const countries = [...box.querySelectorAll(".country button")];
   countries.forEach((button, i) => {
@@ -231,7 +234,8 @@ export function showAtlas(
   let lastThai = active === baja ? "Koh Tao" : active;
   const viewButtons = body.querySelectorAll(".atlasMode button");
   let currentMexico = active === baja;
-  let denseOnly = false;
+  let topDives = true,
+    denseOnly = false;
   for (const b of viewButtons)
     b.onclick = () => {
       const next = b.dataset.view === "top";
@@ -251,19 +255,25 @@ export function showAtlas(
       .forEach((b) =>
         b.setAttribute("aria-pressed", b.dataset.region === zone),
       );
-    head.innerHTML =
-      "<div><small>" +
-      (topDives ? (currentMexico ? "Mexico" : "Thailand") : all[0].sea) +
-      "</small><h2>" +
-      (topDives ? "Top dives" : zone) +
-      '</h2></div><span class="regionSummary">' +
-      list.length +
-      ` sites<span class="scoreKey">Evidence ↓ · 1–5</span></span>`;
+    body.querySelector(".totalSites").textContent =
+      list.length + (list.length === 1 ? " site" : " sites");
+    head.replaceChildren();
+    if (!topDives) {
+      const regionName = document.createElement("h2");
+      regionName.textContent = zone;
+      head.append(regionName);
+    }
+    const key = document.createElement("span");
+    key.className = "scoreKey";
+    key.innerHTML =
+      '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m10 1 2.8 5.7 6.3.9-4.6 4.5 1.1 6.2L10 15.4l-5.6 2.9 1.1-6.2L.9 7.6l6.3-.9Z"/></svg>Map accuracy';
+    key.title =
+      "Select the stars on any site to see how the model matches its sources.";
+    head.append(key);
     if (topDives && all.some((s) => shoalRecords[s.index]?.dense)) {
       const toggle = document.createElement("button");
       toggle.className = "schoolFilter";
-      toggle.innerHTML =
-        '<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M6 7Q13 -2 22 7Q13 16 6 7L2 10V4ZM9 17Q14 11 20 17Q14 23 9 17L6 19V15Z"/></svg>Dense schools';
+      toggle.innerHTML = 'Dense schools<i aria-hidden="true"></i>';
       toggle.setAttribute("aria-pressed", String(denseOnly));
       toggle.title = "Only show sites with reports or images of dense schools";
       toggle.onclick = () => {
@@ -274,7 +284,8 @@ export function showAtlas(
       head.append(toggle);
     }
     dest.replaceChildren();
-    for (const [rank, o] of list.entries()) {
+    for (const o of list) {
+      const rank = all.indexOf(o);
       const row = document.createElement("div");
       const playing = o.index === site.index;
       row.className = "siteRow" + (playing ? " playing" : "");
@@ -293,10 +304,13 @@ export function showAtlas(
         o.name +
         '</strong><span class="siteFacts">' +
         (topDives ? region(o) + " &nbsp;·&nbsp; " : "") +
-        (o.index === 6 ? "NW of Koh Tao" : type(o)) +
-        " &nbsp;·&nbsp;" +
-        o.maxDepth +
-        "&nbsp;m</span>" +
+        (topDives
+          ? highlights.get(o.index)
+          : (o.index === 6 ? "NW of Koh Tao" : type(o)) +
+            " &nbsp;·&nbsp;" +
+            o.maxDepth +
+            "&nbsp;m") +
+        "</span>" +
         "</span>";
       const route = region(o) === active && !playing;
       if (topDives) row.dataset.rank = rank + 1;
@@ -308,6 +322,22 @@ export function showAtlas(
         "siteName",
         choice,
       );
+      if (topDives)
+        choice
+          .querySelector(".siteName")
+          .setAttribute(
+            "aria-label",
+            rank +
+              1 +
+              ". " +
+              o.name +
+              " · " +
+              region(o) +
+              " · " +
+              highlights.get(o.index),
+          );
+      choice.querySelector(".siteName").title =
+        type(o) + " · " + o.maxDepth + " m";
       evidence(row, choice, o);
       fieldGuide(row, choice, o, show);
       const report = shoalRecords[o.index];
@@ -340,7 +370,20 @@ export function showAtlas(
     map.classList.add("topSites");
     const hint = document.createElement("div");
     hint.className = "dotHint";
-    hint.textContent = "Select a dot to find a site";
+    hint.hidden = true;
+    function showLabel(dot, text) {
+      hint.hidden = false;
+      hint.textContent = text;
+      hint.style.left =
+        Math.max(
+          hint.offsetWidth / 2 + 4,
+          Math.min(map.clientWidth - hint.offsetWidth / 2 - 4, dot.offsetLeft),
+        ) + "px";
+      hint.style.top =
+        (dot.offsetTop < 48
+          ? dot.offsetTop + 16
+          : dot.offsetTop - hint.offsetHeight - 14) + "px";
+    }
     map.append(hint);
     let pinned;
     const dots = new Map();
@@ -355,10 +398,11 @@ export function showAtlas(
       if (site.index === o.index) b.setAttribute("aria-current", "location");
       const label = +row.dataset.rank + ". " + o.name;
       const preview = () => {
-        hint.textContent = label;
+        showLabel(b, label);
       };
       const clear = () => {
-        hint.textContent = pinned?.label ?? "Select a dot to find a site";
+        if (pinned) showLabel(pinned.b, pinned.label);
+        else hint.hidden = true;
       };
       linkHighlight(b, row, "previewing");
       for (const node of [b, row]) {
@@ -383,6 +427,7 @@ export function showAtlas(
       map.append(b);
       dots.set(o, b);
     }
+    const country = sitesForCountry(currentMexico);
     const land = new Path2D(currentMexico ? bajaCoast : coast);
     const probe = document.createElement("canvas").getContext("2d");
     const isWater = (x, y) => !probe.isPointInPath(land, x, y);
@@ -391,11 +436,13 @@ export function showAtlas(
       const w = map.clientWidth,
         h = map.clientHeight;
       if (!w || !h) return;
-      for (const { site, x, y } of spreadDots(list, w, h, isWater)) {
+      for (const { site, x, y } of spreadDots(country, w, h, isWater)) {
         const b = dots.get(site);
+        if (!b) continue;
         b.style.left = x + "px";
         b.style.top = y + "px";
       }
+      if (pinned) showLabel(pinned.b, pinned.label);
     }
     position();
     observer = new ResizeObserver(position);

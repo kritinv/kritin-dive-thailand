@@ -4,11 +4,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { build } from "esbuild";
 import { sites } from "../src/sites/sites.js";
 
-test("the 48 sites select 28 distinct detail tiles from 32 terrain images", async () => {
+test("48 sites use all 64 terrain images with two bounded detail caches", async () => {
   const files = readdirSync("assets/textures").filter((name) =>
     name.endsWith(".jpg"),
   );
-  assert.equal(files.length, 32);
+  assert.equal(files.length, 64);
   const base = ["rock.jpg", "rock-normal.jpg", "sand.jpg", "coralline.jpg"];
   const details = files.filter((name) => !base.includes(name));
   const { outputFiles } = await build({
@@ -21,12 +21,27 @@ test("the 48 sites select 28 distinct detail tiles from 32 terrain images", asyn
     loader: { ".jpg": "file" },
   });
   const code = outputFiles.find((file) => file.path.endsWith(".js"));
-  const { detailLayer, loadSurfaces } = await import(
+  const { detailLayer, microLayer, loadSurfaces, cover } = await import(
     "data:text/javascript;base64," +
       Buffer.from(code.contents).toString("base64")
   );
   const choices = new Set(sites.map((site) => detailLayer(site.index)));
-  assert.deepEqual(choices, new Set(details.map((name) => "./" + name)));
+  const micro = new Set(sites.map((site) => microLayer(site.index)));
+  assert.equal(choices.size, 28);
+  assert.equal(micro.size, 32);
+  assert.deepEqual(
+    new Set([...choices, ...micro]),
+    new Set(details.map((name) => "./" + name)),
+  );
+  const pairs = sites.map(
+    ({ index }) => detailLayer(index) + microLayer(index),
+  );
+  assert.equal(new Set(pairs).size, sites.length);
+  const bytes = [...micro].reduce(
+    (n, tile) => n + readFileSync("assets/textures/" + tile).length,
+    0,
+  );
+  assert.ok((4 * bytes) / 3 < 10_000_000, "offline base64 budget");
   assert.notEqual(
     detailLayer(38),
     detailLayer(39),
@@ -43,11 +58,31 @@ test("the 48 sites select 28 distinct detail tiles from 32 terrain images", asyn
   });
   assert.equal(loaded.length, 4);
   for (const id of [0, 1, 2, 3, 4, 5, 43, 6]) await surfaces.prepare(id);
-  assert.equal(loaded.length, 11, "site 43 shares a tile with 0");
+  assert.equal(loaded.length, 19, "site 43 shares only its coarse tile with 0");
   assert.equal(surfaces.strata.size, 6);
-  assert.deepEqual(disposed, [detailLayer(1)]);
+  assert.equal(surfaces.micro.size, 6);
+  assert.deepEqual(disposed, [microLayer(0), detailLayer(1), microLayer(1)]);
   assert.ok(surfaces.strata.has(detailLayer(0)));
   assert.ok(surfaces.strata.has(detailLayer(6)));
+  assert.ok(surfaces.micro.has(microLayer(6)));
+  await surfaces.prepare(6);
+  assert.equal(loaded.length, 19, "revisiting a site skips both decodes");
+  for (const ground of [true, false]) {
+    const material = { userData: {} };
+    cover(material, surfaces, ground, 6);
+    const shader = {
+      uniforms: {},
+      vertexShader: "#include <begin_vertex>",
+      fragmentShader: "#include <normal_fragment_maps>",
+    };
+    material.onBeforeCompile(shader);
+    assert.equal(
+      shader.uniforms.microTile.value,
+      surfaces.micro.get(microLayer(6)),
+    );
+    assert.match(shader.fragmentShader, /microFade=submerged/);
+    assert.match(shader.fragmentShader, /reefDetail\(microTile,/);
+  }
   const jpeg = files.map((name) => readFileSync("assets/textures/" + name));
   for (const [i, image] of jpeg.entries()) {
     assert.equal(image.readUInt16BE(), 0xffd8, files[i]);

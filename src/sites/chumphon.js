@@ -8,6 +8,8 @@ const sea = "Gulf of Thailand";
 export const chumphonSites = [
   // https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm
   // https://www.freedomdive.com/th/dive_location/ranped-rankai
+  // https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5
+  // https://newweb.dmcr.go.th/detailAll/61707/nws/256
   {
     index: 41,
     name: "Ran Ped",
@@ -67,6 +69,9 @@ export const chumphonSites = [
   },
   // https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php
   // https://www.freedomdive.com/en/dive_location/ranped-rankai
+  // https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5
+  // https://newweb.dmcr.go.th/detailAll/61707/nws/256
+  // https://www.lemon8-app.com/%40blueroyal.chumphon/7593919064574050834?region=th
   {
     index: 42,
     name: "Ran Gai",
@@ -74,7 +79,7 @@ export const chumphonSites = [
     sea,
     habitat: 12,
     description:
-      "A low opening in the limestone leads into a rising chamber. Look up through the heart in the roof, then explore the side windows and the anemone ridge.",
+      "A low opening in the limestone leads into a rising chamber. Look up through the heart in the roof, then explore the side windows and the coral canyon beyond the anemone ridge.",
     radius: 116,
     maxDepth: 24,
     spawn: [0, 10.8, 20],
@@ -104,6 +109,13 @@ export const chumphonSites = [
       [22, -25, 10, 12, 15],
       [27, -9, 9, 12, 13.3],
       [27, 9, 12, 13, 13.8],
+      // A broken line of limestone blocks keeps a deep, winding gap
+      // between the cave flank and the outer shoulder. See docs/chumphon.md.
+      [27, -4.1, 4.3, 5.3, 9.5, 6],
+      [28.8, 2.6, 4.6, 5.4, 8.4, 7],
+      [27.5, 9.5, 4.5, 4.6, 10.7, 7],
+      [32.2, 13.2, 3.9, 3.4, 10.1, 5],
+      [29.1, 17.3, 3.3, 4.4, 12.4, 6],
       [21, 26, 8, 11, 14],
       [10, 31, 8, 10, 12.7],
       [0, 31, 10, 8, 13.8, 5],

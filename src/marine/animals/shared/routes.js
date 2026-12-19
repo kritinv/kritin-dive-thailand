@@ -20,7 +20,7 @@ export function route(site, floor, { turtle = false, ordinal, size }) {
   // On the two wreck maps, stay off the steel. Search the water beside
   // Chang's bow or the Hin Pee Wee reef beyond Sattakut's forward gun.
   const reef =
-    turtle && { 10: [14, 12.8, -39, 80], 11: [1, 7, -52, 0] }[site.index];
+    turtle && { 10: [14, 12.8, -39, 80], 11: [-9, 7, -53, 0] }[site.index];
   const [sx, d, sz, heading = site.heading] = reef || site.spawn;
   const h = (heading * TAU) / 360;
   let best;

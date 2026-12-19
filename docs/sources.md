@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 48 scenes. The repository cites **917 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 48 scenes. The repository cites **1161 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -63,13 +63,13 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 
 | Source | Evidence or status | Where used |
 | --- | --- | --- |
-| [advanceddivermagazine.com](https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L160) |
-| [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L216) · [baja.js](../src/sites/baja.js#L171) |
+| [advanceddivermagazine.com](https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L194) |
+| [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L216) · [baja.js](../src/sites/baja.js#L208) |
 | [amazingthailand.com](https://amazingthailand.com/similan-islands) | See source notes | [Coast and surface references](coast.md) |
 | [andyscubadiving.com](https://andyscubadiving.com/similans-dive-sites-thailand/similans-dive-sites-koh-tachai/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [animaldiversity.org](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/) | See source notes | [Fish reports and indexed captions](fish.md) |
-| [anyflip.com](https://anyflip.com/wrgwc/cfvs/basic) | See source notes | [Fish reports and indexed captions](fish.md) · [Regional reef fishes](reef-fish.md) |
-| [aquarium.org](https://aquarium.org/animals/banded-coral-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L329) |
+| [anyflip.com](https://anyflip.com/wrgwc/cfvs/basic) | See source notes | [Fish reports and indexed captions](fish.md) · [Losin underwater surveys](losin-review.md) · [Regional reef fishes](reef-fish.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L9) |
+| [aquarium.org](https://aquarium.org/animals/banded-coral-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L423) |
 | [aquarium.org](https://aquarium.org/animals/sarcophyton-coral/) | See source notes | [Macro and reef evidence](reef.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L155) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/axilspot-hogfish-bodianus-axillaris-bennett-1831/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
@@ -88,14 +88,15 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [australian.museum](https://australian.museum/learn/animals/fishes/why-are-they-called-triggerfishes/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [bajadiving.com](https://bajadiving.com/isla-espiritu-santo/) | See source notes | [Baja California Sur site notes](baja.md) |
 | [bangtaodive.com](https://bangtaodive.com/southtip-racha-noi/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L126) |
-| [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L170) |
+| [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/TE888.pdf#page=18) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L184) |
+| [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L207) |
 | [biogeodb.stri.si.edu](https://biogeodb.stri.si.edu/sftep/en/thefishes/species/271) | See source notes | [Baja California Sur site notes](baja.md) · [munks-pygmy-devil-ray.js](../src/marine/baja/munks-pygmy-devil-ray.js#L4) |
 | [bioobs.fr](https://bioobs.fr/blog/fiche-espece/1916/) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [blog.padi.com](https://blog.padi.com/koh-tao-marine-life/) | See source notes | [Encounter labels](sightings.md) |
 | [blueplanetdivers.net](https://blueplanetdivers.net/scuba-diving/our-day-trips/day-trip-shallow-sites/koh-haa/) | Code reference | [andaman.js](../src/sites/andaman.js#L400) |
 | [bophutdiving.com](https://bophutdiving.com/aow-leuk/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L83) |
 | [bophutdiving.com](https://bophutdiving.com/leam-thian/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L91) |
-| [cadivingnews.com](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L115) · [baja.js](../src/sites/baja.js#L148) · [shoal-records.js](../src/sites/shoal-records.js#L206) |
+| [cadivingnews.com](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L115) · [baja.js](../src/sites/baja.js#L181) · [shoal-records.js](../src/sites/shoal-records.js#L206) |
 | [cemacs.usm.my](https://cemacs.usm.my/images/Field_Guide_to_the_Jellyfish_of_Western_Pacific.pdf#page=58) | See source notes | [Jellyfish references](jellyfish.md) |
 | [changdiving.com](https://changdiving.com/en/dive-sites/hin-raab-south/) | See source notes | [Gulf site audit](gulf-audit.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) · [Encounter labels](sightings.md) · [routes.js](../src/sites/routes.js#L333) |
 | [changdiving.com](https://changdiving.com/en/dive-sites/htms-chang-wreck/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L115) |
@@ -104,57 +105,159 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [changdiving.com](https://changdiving.com/th/dive-sites/htms-chang-wreck/) | See source notes | [Map and evidence review](site-review.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2021/09/ONEP_V04.pdf#page=192) | See source notes | [Tuna and large visitors](tuna.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/02/File_vertebrate_Fish_03_070266.pdf#page=113) | See source notes | [Barracuda field marks](barracudas.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=10) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=12) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=14) | See source notes | [Macro and reef evidence](reef.md) · [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=15) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=16) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=17) | See source notes | [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=10) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=11) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=12) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=13) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=14) | See source notes | [Additional Thai coral records](additional-corals.md) · [Macro and reef evidence](reef.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=15) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=16) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=17) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=18) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=19) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=20) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=21) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=22) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=23) | See source notes | [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=19) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=20) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=21) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=22) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=23) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=24) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=25) | See source notes | [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=25) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=26) | See source notes | [Thai coral records](thai-corals.md) |
-| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=8) | See source notes | [Thai coral records](thai-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=7) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=8) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=9) | See source notes | [Thai coral records](thai-corals.md) |
-| [commons.wikimedia.org](https://commons.wikimedia.org/w/api.php?) | See source notes | [species-card.js](../src/ui/species-card.js#L89) · [wildlife-photo.js](../src/ui/wildlife-photo.js#L110) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/w/api.php?) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L110) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Acropora_intermedia) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Amblyeleotris_triguttatus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Amblygobius_nocturnus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Anacropora_forbesi) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Chromis_elerae) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Chromis_flavipectoralis) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Chromis_opercularis) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Fowleria_isostigma) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Fowleria_vaiulae) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Fowleria_variegata) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Gobiodon_erythrospilus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Halichoeres_bicolor) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Leptojulis_chrysotaenia) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Leptoseris_foliosa) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Liopropoma_africanum) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Lutjanus_lunulatus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Montipora_undata) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Myripristis_adustus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Naso_caeruleocauda) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Nectamia_luxuria) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Parapercis_schauinslandi) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Pomacentrus_azuremaculatus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Pomacentrus_xanthosternus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Porites_nigrescens) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Pseudochromis_andamanensis) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Pseudochromis_coccinicauda) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Ptereleotris_arabica) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Pterocaesio_randalli) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Sargocentron_tiereoides) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Scolopsis_lineatus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Scolopsis_margaritifer) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Stegastes_obreptus) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Valenciennea_limicola) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Valenciennea_mularis) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Zoramia_perlita) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L83) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Acropora_clathrata_244409854.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Acropora_muricata.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Acropora_selago.JPG) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Amblygobius_stethophthalmus_251430321.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Amphiprion_perideraion_%28Pink_anemonefish%29_in_Heteractis_magnifica_%28Magnificent_sea_anemone%29.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Atherinomorus_lacunosus_Landaagiraavaru.JPG) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Avispa_marina_cropped.png) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Callyspongia_siphonella.JPG) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Cephalopholis_cyanostigma_330245891.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Cephalopholis_microprion_693447733.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Cheilodipterus_artus_142018205.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Chromis_ternatensis.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Chrysiptera_biocellata_Landaagiravaru.JPG) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Chrysiptera_glauca1.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Coral_%28Annella_mollis%29%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-28%2C_DD_108.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Coral_%28Dipsastraea_favus%29%2C_mar_Rojo%2C_Egipto%2C_2023-04-14%2C_DD_31.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Coral_Encrusting_Sponge.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Dendronephthya_soft_coral_at_Gilli_Lawa_Laut.JPG) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Diadema_setosum_Oman.JPG) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Diademseeigel.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Echinopora_lamellosa.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Favites_flexuosa.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Fromia_monilis.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Giant_shrimpgoby_%28Amblyeleotris_fontanesii%29_%2831613613384%29.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Goniastrea_pectinata.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Gymnothorax_thyrsoideus_114124837.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Hal_-_Chromis_dimidiata_and_Euphyllia_glabrescens_-_1.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Halichoeres_margaritaceus_137567206.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Halichoeres_marginatus_EOL.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Halichoeres_zeylonicus.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:HimeyuriHZ.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Hydnophora_microconos.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Hypselodoris_kanga.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Junceella_fragilis%2C_Koh_Phangan.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:KoganeniSD.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Largelionsmanejellyfish.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Leptoria_phrygia.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Leptoseris_scabra.jpeg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Lethrinus_erythropterus_298782900.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Lethrinus_ornatus_3221974.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Lethrinus_xanthochilus.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Lutjanus_argentiventris_4460944.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Lutjanus_bengalensis.JPG) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Masked_shrimpgoby_%28Amblyeleotris_gymnocephala%29_%2825770352417%29.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mero_%28Plectropomus_pessuliferus%29%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-29%2C_DD_47.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Merulina_ampliata.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Montipora_hispida_6912359.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Montipora_monasteriata.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Montipora_peltiformis.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Montipora2.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mycedium_elephantotus.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Nectamia_savayensis.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Oriental_wrasse_%28Oxycheilinus_orientalis%29_%2826632264218%29.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Pachyseris_rugosa.jpeg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Pachyseris_speciosa%2C_Koh_Phangan.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Parupeneus_indicus_44155095.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Parupeneus_macronema.JPG) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Pigmy_sweeper_Parapriacanthus_ransonneti_%28Steindachner_1870%29.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Platygyra_sinensis.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:PomacentAdel3MarkRosenstein.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Pomacentrus_nagasakiensis_Kasai.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Porites_lutea.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Porites_rus.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Porites_solida.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Priacanthus_macracanthus_Uminomori.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Pteraeolidia_semperi_Amami.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Pterocaesio_tessellata_73525342.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Remora_remora.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Rhynchocinetes_durbanensis_13834661.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:SasaSD.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Scaly_damsel_%28Pomacentrus_lepidogenys%29_%2831875162377%29.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Scarus_rivulatus%2C_Ko_Phangan%2C_TH-ST%2C_TH_imported_from_iNaturalist_photo_168197299.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Scarus_viridifucatus.JPG) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Scolopsis_bilineatus1.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Scolopsis_monogramma_160329993.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Six-Sea-Nettles.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Speckled_Sandperch%2C_Parapercis_hexophthalma_at_Shelenyat_Reef%2C_Red_Sea%2C_Egypt_-SCUBA_-UNDERWATER_-PICTURES_%286487858821%29.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Thunnus_albacares_-_Almcglashan_-_207078977.jpeg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
-| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=) | Code reference | [species-card.js](../src/ui/species-card.js#L338) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Upeneus_tragula_in_Ko_Tao%2C_Thailand_1759.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Weber's_Chromis_%28Chromis_weberi%29_%288499757525%29.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:White-spotted_grouper_%28Epinephelus_caeruleopunctatus%29_at_Anse_Possession%2C_Praslin%2C_Seychelles.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Whitestreak_Monocle_Breams_%28Scolopsis_ciliatus%29_%288486273215%29.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Wide_band_shrimpgoby_%28Amblyeleotris_latifasciata%29_%2825770351727%29.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=) | Code reference | [species-card.js](../src/ui/species-card.js#L312) |
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/cabo_pulmo/biodiversidad.php) | See source notes | [Baja California Sur site notes](baja.md) |
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/islasgc/BCS/ARCHIVOS/INSULARIO/pnaes0709.pdf#page=2) | See source notes | [Baja California Sur site notes](baja.md) · [Encounter labels](sightings.md) · [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L6) |
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/ramsar/docs/sitios/FIR_RAMSAR/Baja_California_Sur/Parque%20Nacional%20Cabo%20Pulmo/Mexico%20Parque%20Nacional%20Cabo%20Pulmo%20RIS%20S%202008.pdf#page=9) | See source notes | [Baja California Sur site notes](baja.md) · [bottlenose-dolphin.js](../src/marine/baja/bottlenose-dolphin.js#L5) |
 | [conservationdiver.com](https://conservationdiver.com/moorings/) | Code reference | [entries.js](../src/sites/entries.js#L23) |
 | [coralreefs.org](https://coralreefs.org/wp-content/uploads/2022/06/Reef_Encounter_51_lores.pdf#page=68) | See source notes | [Macro and reef evidence](reef.md) |
-| [cortezclub.com](https://cortezclub.com/dive-sites/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L169) · [baja.js](../src/sites/baja.js#L159) · [shoal-records.js](../src/sites/shoal-records.js#L211) |
-| [creativecommons.org](https://creativecommons.org/licenses/by-sa/4.0/) | Code reference | [species-card.js](../src/ui/species-card.js#L376) |
+| [cortezclub.com](https://cortezclub.com/dive-sites/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L169) · [baja.js](../src/sites/baja.js#L193) · [shoal-records.js](../src/sites/shoal-records.js#L211) |
+| [creativecommons.org](https://creativecommons.org/licenses/by-sa/4.0/) | Code reference | [species-card.js](../src/ui/species-card.js#L350) |
 | [creativecommons.org](https://creativecommons.org/publicdomain/mark/1.0/) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L35) |
 | [creativecommons.org](https://creativecommons.org/publicdomain/zero/1.0/) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L37) |
-| [decapoda.nhm.org](https://decapoda.nhm.org/pdfs/27678/27678.pdf#page=128) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L334) |
+| [decapoda.nhm.org](https://decapoda.nhm.org/pdfs/27678/27678.pdf#page=128) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L428) |
 | [dgd.xmu.edu.cn](https://dgd.xmu.edu.cn/Fish.asp?id=41) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [divehappy.com](https://divehappy.com/diving-htms-chang-and-alahambra-rock-march-2021/) | See source notes | [Typical school sizes](fish-density.md) · [gulf observations](references-gulf.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L53) · [chang.js](../src/sites/wrecks/chang.js#L5) |
 | [divehappy.com](https://divehappy.com/thailand/diving-pattayas-shipwrecks/) | See source notes | [outer-gulf observations](references-outer-gulf.md) |
@@ -182,17 +285,34 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [eastcapeadventurepul.wixsite.com](https://eastcapeadventurepul.wixsite.com/eastcapeadventures/el-cantil-ing) | See source notes | [Encounter labels](sightings.md) |
 | [elibrary.tsri.or.th](https://elibrary.tsri.or.th/fullP/RDG5850050/RDG5850050V01/RDG5850050V01_full.pdf#page=57) | See source notes | [Map and evidence review](site-review.md) |
 | [en.seaslug.world](https://en.seaslug.world/locations/1444) | See source notes | [Macro and reef evidence](reef.md) |
-| [en.wikipedia.org](https://en.wikipedia.org/w/api.php?) | Code reference | [species-card.js](../src/ui/species-card.js#L54) |
-| [en.wikipedia.org](https://en.wikipedia.org/wiki/) | Code reference | [species-card.js](../src/ui/species-card.js#L106) |
-| [escholarship.org](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [baja.js](../src/sites/baja.js#L161) |
+| [en.wikipedia.org](https://en.wikipedia.org/w/api.php?) | Code reference | [species-card.js](../src/ui/species-card.js#L58) |
+| [en.wikipedia.org](https://en.wikipedia.org/wiki/) | Code reference | [species-card.js](../src/ui/species-card.js#L80) |
+| [en.wikipedia.org](https://en.wikipedia.org/wiki/Fromia_monilis) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [escholarship.org](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [baja.js](../src/sites/baja.js#L195) |
+| [ezcurralab.ucr.edu](https://ezcurralab.ucr.edu/sites/default/files/2020-05/9_marisla.pdf#page=3) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L197) |
 | [finearts.go.th](https://finearts.go.th/storage/contents/2024/08/file/I7K3gyXumR7tuUJKwXK17id30GxFo1KtQUTlxqo0.pdf#page=10) | See source notes | [Map and evidence review](site-review.md) |
 | [fishbase.org](https://fishbase.org/summary/4746) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [whitefreckled-surgeonfish.js](../src/marine/fish/disc/whitefreckled-surgeonfish.js#L5) |
-| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/family/22) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L238) |
-| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/237) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L314) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L161) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/124) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/129) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/179) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/18) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/205) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/207) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/family/22) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L332) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/237) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L408) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/283) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/285) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/45) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/57) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/59) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L163) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1022) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [ringtail-surgeonfish.js](../src/marine/fish/disc/ringtail-surgeonfish.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1025) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [whitespotted-surgeonfish.js](../src/marine/fish/disc/whitespotted-surgeonfish.js#L5) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1065) | See source notes | [Additional Andaman survey records](checklist.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1231) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1233) | See source notes | [Fish reports and indexed captions](fish.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1237) | See source notes | [Additional Andaman survey records](checklist.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1276) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/1635) | See source notes | [Reef school records](reef-schools.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1652) | See source notes | [Andaman reef records](regional-fishes.md) |
@@ -240,9 +360,11 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2549) | See source notes | [Barracuda field marks](barracudas.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/2554) | See source notes | [Barracuda field marks](barracudas.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/263) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2756) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/279) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/284) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/285) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/296) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/2961) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/2989) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/306) | See source notes | [Regional reef fishes](reef-fish.md) |
@@ -253,6 +375,8 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/360) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/365) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/3850) | See source notes | [Andaman reef records](regional-fishes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/3865) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/387) | See source notes | [Additional Andaman survey records](checklist.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/421) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/422) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/425) | See source notes | [Andaman reef records](regional-fishes.md) |
@@ -260,8 +384,10 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4268) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/427) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4273) | See source notes | [Fish reports and indexed captions](fish.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/4274) | See source notes | [Additional Andaman survey records](checklist.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/429) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4415) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4457) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/4500) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4518) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/4519) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
@@ -287,11 +413,13 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/556) | See source notes | [Reef school records](reef-schools.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/559) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/5656) | See source notes | [Andaman reef records](regional-fishes.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/578) | See source notes | [Additional Andaman survey records](checklist.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/647) | See source notes | [Andaman reef records](regional-fishes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/653) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/654) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [bluegirdled-angelfish.js](../src/marine/fish/disc/bluegirdled-angelfish.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/656) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/species/658) | See source notes | [Regional reef fishes](reef-fish.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/704) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/723) | See source notes | [Fish reports and indexed captions](fish.md) · [Tuna and large visitors](tuna.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/760) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/762) | See source notes | [Fish reports and indexed captions](fish.md) |
@@ -308,10 +436,10 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [fontsource.org](https://fontsource.org/fonts/manrope) | See source notes | [Credits and research](credits.md) |
 | [freesound.org](https://freesound.org/people/davi-sh/sounds/490661/) | See source notes | [Diving audio notes](sound.md) |
 | [freesound.org](https://freesound.org/people/timsc/sounds/274491/) | See source notes | [Diving audio notes](sound.md) |
-| [github.com](https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/) | Code reference | [species-card.js](../src/ui/species-card.js#L322) |
-| [github.com](https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/${recordPath(site) | Code reference | [atlas.js](../src/ui/atlas.js#L45) |
-| [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-hin-pae/) | See source notes | [Gulf site audit](gulf-audit.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L409) |
-| [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-ko-ngam-yai/) | See source notes | [outer-gulf.js](../src/sites/outer-gulf.js#L359) · [routes.js](../src/sites/routes.js#L340) |
+| [github.com](https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/) | Code reference | [species-card.js](../src/ui/species-card.js#L296) |
+| [github.com](https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/${recordPath(site) | Code reference | [atlas.js](../src/ui/atlas.js#L48) |
+| [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-hin-pae/) | See source notes | [Gulf site audit](gulf-audit.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L457) |
+| [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-ko-ngam-yai/) | See source notes | [outer-gulf.js](../src/sites/outer-gulf.js#L407) · [routes.js](../src/sites/routes.js#L340) |
 | [how2scuba.com](https://how2scuba.com/destinations/koh-tao/sites/southwest-pinnacle/) | Code reference | [entries.js](../src/sites/entries.js#L99) |
 | [i0.wp.com](https://i0.wp.com/www.mvgiamani.com/wp-content/uploads/2019/07/Racha-Noi-South-Tip-Purple-Coral.jpg?w=800&ssl=1) | See source notes | [andaman observations](references-andaman.md) |
 | [idckohtao.com](https://idckohtao.com/fun-diving-koh-tao/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
@@ -329,6 +457,7 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [jomtiendivecenter.com](https://jomtiendivecenter.com/scuba-diving-in-pattaya/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L138) |
 | [kohtaothailand.com](https://kohtaothailand.com/beaches/hin-wong-bay/) | See source notes | [Coast and surface references](coast.md) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/green-rock/) | Code reference | [gulf.js](../src/sites/gulf.js#L106) |
+| [kohtaothailand.com](https://kohtaothailand.com/dive-sites/hin-pee-wee/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L88) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/htms-sattakut/) | Code reference | [entries.js](../src/sites/entries.js#L93) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/japanese-gardens/) | Code reference | [gulf.js](../src/sites/gulf.js#L155) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/laem-thian/) | Code reference | [gulf.js](../src/sites/gulf.js#L354) |
@@ -354,11 +483,12 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [mexican-fish.com](https://mexican-fish.com/yellow-snapper/) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [myfishgallery.com](https://myfishgallery.com/marine-life/bluelined-hind/) | See source notes | [Inventory reference](wildlife.md) |
 | [myfishgallery.com](https://myfishgallery.com/marinelifedirectories/koh-phi-phi/) | See source notes | [Fish reports and indexed captions](fish.md) |
-| [myfwc.com](https://myfwc.com/research/saltwater/mollusc/other-molluscs/sea-slugs/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L163) |
+| [myfwc.com](https://myfwc.com/research/saltwater/mollusc/other-molluscs/sea-slugs/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L257) |
 | [myscubadivinggearguide.com](https://myscubadivinggearguide.com/scuba-diving-cabo-pulmo-mexico/) | See source notes | [Baja California Sur site notes](baja.md) |
 | [nabejizo.me](https://nabejizo.me/2024/09/22/diving-462/) | Pending | [Review queue](review-queue.md) · [Samae San reef and wreck notes](samae-san.md) |
 | [nas.er.usgs.gov](https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=2844) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
 | [nas.er.usgs.gov](https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=323) | See source notes | [Andaman reef records](regional-fishes.md) |
+| [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/61707/nws/256) | Code reference | [chumphon.js](../src/sites/chumphon.js#L12) |
 | [ngthai.com](https://ngthai.com/environment/82734/koh-losin-through-my-lens/amp/) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [nolimitdive.com](https://nolimitdive.com/explore-the-hardeep-wreck-in-samae-san/) | Code reference | [entries.js](../src/sites/entries.js#L190) |
 | [nolimitdive.com](https://nolimitdive.com/scuba-diving-in-samae-san-islands/) | See source notes | [Wildlife notes](sattakut.md) |
@@ -366,13 +496,14 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [nolimitdive.com](https://nolimitdive.com/ultimate-guide-to-koh-rong-nang-dive-site-pattaya/) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
 | [nolimitdive.com](https://nolimitdive.com/ultimate-guide-to-shark-fin-rock-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L287) |
 | [nolimitdive.com](https://nolimitdive.com/wreck-diving-pattaya/) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
-| [oceana.org](https://oceana.org/marine-life/banded-sea-krait/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L324) |
-| [oceana.org](https://oceana.org/marine-life/pacific-cleaner-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L198) |
+| [oceana.org](https://oceana.org/marine-life/banded-sea-krait/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L418) |
+| [oceana.org](https://oceana.org/marine-life/pacific-cleaner-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L292) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L148) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L4) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/lionfish-facts.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/sponge.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/starfish.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [peerj.com](https://peerj.com/articles/2357/) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L196) |
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/RIST/article/download/241783/165511/850870#page=2) | See source notes | [Gulf site audit](gulf-audit.md) |
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/RIST/article/download/247959/168341/890947#page=6) | See source notes | [Macro and reef evidence](reef.md) |
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/RIST/article/download/260618/172696/993095#page=11) | See source notes | [Regional reef fishes](reef-fish.md) |
@@ -394,12 +525,14 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [polyhaven.com](https://polyhaven.com/a/coast_sand_03) | See source notes | [Credits and research](credits.md) |
 | [polyhaven.com](https://polyhaven.com/a/rock_04) | See source notes | [Credits and research](credits.md) |
 | [polyhaven.com](https://polyhaven.com/license) | See source notes | [Credits and research](credits.md) |
+| [projects.dmcr.go.th](https://projects.dmcr.go.th/miniprojects/173/description/48924) | See source notes | [Losin underwater surveys](losin-review.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L10) |
 | [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/11171296/) | See source notes | [Bony fish motion](fin-motion.md) |
 | [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/30962280/) | See source notes | [Bony fish motion](fin-motion.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/files/856546696/1-s2.0-S0141113621002610-main.pdf#page=9) | See source notes | [Macro and reef evidence](reef.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf) | See source notes | [Macro and reef evidence](reef.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf#page=4) | See source notes | [Geography notes](geography.md) |
 | [reeflife.org](https://reeflife.org/species/halichoeres-chloropterus/) | See source notes | [Regional reef fishes](reef-fish.md) |
+| [repository.seafdec.or.th](https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5) | See source notes | [Chumphon reef notes](chumphon.md) · [Gulf site audit](gulf-audit.md) · [chumphon.js](../src/sites/chumphon.js#L11) |
 | [resource.isvr.soton.ac.uk](https://resource.isvr.soton.ac.uk/staff/pubs/PubPDFs/2023-Roche_et_al_%28Ambient%20bubble%20acoustics%20-%20in%20Noisy%20Oceans%29%20-%202023%20-%20Bayrakci%20-%20Ambient%20Bubble%20Acoustics.pdf#page=4) | See source notes | [Diving audio notes](sound.md) |
 | [s2.smu.edu](https://s2.smu.edu/propulsion/Pages/undulatory.htm) | See source notes | [Bony fish motion](fin-motion.md) |
 | [sanctuaries.noaa.gov](https://sanctuaries.noaa.gov/magazine/4/sharks-in-sanctuaries/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L17) |
@@ -428,15 +561,16 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [thai-scuba.com](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [outer-gulf observations](references-outer-gulf.md) · [Wildlife notes](sattakut.md) · [routes.js](../src/sites/routes.js#L324) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/king-cruiser-ship/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/ko_chang/) | See source notes | [Map and evidence review](site-review.md) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L148) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L160) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/nudibranchs/) | See source notes | [Macro and reef evidence](reef.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/phuket/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/sea-stars/) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L455) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/shark-point-gallery/) | See source notes | [Andaman site audit](andaman-audit.md) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Wreck notes](wrecks.md) · [coral.js](../src/marine/reef/coral.js#L53) · [outer-gulf.js](../src/sites/outer-gulf.js#L29) · [routes.js](../src/sites/routes.js#L377) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Wreck notes](wrecks.md) · [coral.js](../src/marine/reef/coral.js#L53) · [outer-gulf.js](../src/sites/outer-gulf.js#L77) · [routes.js](../src/sites/routes.js#L377) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-resurrection/) | See source notes | [Credits and research](credits.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/wp-content/uploads/2015/07/19.jpg) | See source notes | [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L531) |
 | [thai-scuba.com](https://thai-scuba.com/wp/wp-content/uploads/2015/07/20.jpg) | See source notes | [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L532) |
+| [thailand-scubadiving.com](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L89) |
 | [thailanddiveandsail.com](https://thailanddiveandsail.com/diving-similan-islands/christmas-point/) | Code reference | [andaman.js](../src/sites/andaman.js#L200) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/chumphon-pinnacle/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/sail-rock/) | See source notes | [Map and evidence review](site-review.md) |
@@ -450,13 +584,14 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [threejs.org](https://threejs.org/) | See source notes | [Credits and research](credits.md) |
 | [thumb.wikimedia.org](https://thumb.wikimedia.org) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L68) |
 | [tos.org](https://tos.org/oceanography/article/a-practical-approach-to-monitoring-marine-protected-areas-an-application-to-el-bajo-espiritu-santo-seamount-near-la-paz-mexico1) | See source notes | [Baja California Sur site notes](baja.md) · [Encounter labels](sightings.md) |
+| [tos.org](https://tos.org/oceanography/assets/docs/34-3_villalobos.pdf#page=6) | Code reference | [baja.js](../src/sites/baja.js#L198) |
 | [tourismthailand.my](https://tourismthailand.my/E-Brochure%20Krabi%20%28En%29.pdf#page=22) | See source notes | [Coast and surface references](coast.md) |
 | [underwateratlas.com](https://underwateratlas.com/sites/los-islotes-baja-california/) | See source notes | [Visibility guide](visibility.md) |
 | [upload.wikimedia.org](https://upload.wikimedia.org) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L68) |
 | [visitkohtao.org](https://visitkohtao.org/detail-sub/3/22/48/koh-nang-yuan/) | See source notes | [Coast and surface references](coast.md) |
 | [webstatic.niwa.co.nz](https://webstatic.niwa.co.nz/static/web/MarineIdentificationGuidesandFactSheets/Jiggling_Jellyfish_Version2.1_ESNZ.pdf#page=17) | See source notes | [Jellyfish references](jellyfish.md) |
 | [wickeddiving.com](https://wickeddiving.com/wd-dive-sites/east-of-eden/) | See source notes | [Wildlife notes](sattakut.md) |
-| [world.dan.org](https://world.dan.org/alert-diver/article/la-paz/) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L149) |
+| [world.dan.org](https://world.dan.org/alert-diver/article/la-paz/) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L182) |
 | [114ehkreeffish.org](https://www.114ehkreeffish.org/reef-fish/hong-kong-butterflyfish/?lang=en) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [acdcdivingphuket.com](https://www.acdcdivingphuket.com/en/king-cruiser) | See source notes | [Map and evidence review](site-review.md) |
 | [acdcdivingphuket.com](https://www.acdcdivingphuket.com/en/koh-doc-mai) | Code reference | [andaman.js](../src/sites/andaman.js#L152) |
@@ -465,11 +600,12 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [adventureclubthailand.com](https://www.adventureclubthailand.com/shark-point-phuket/) | See source notes | [Wildlife notes](sattakut.md) · [entries.js](../src/sites/entries.js#L74) |
 | [ais.unwater.org](https://www.ais.unwater.org/ais/aiscm/getprojectdoc.php?docid=3513#page=97) | See source notes | [Macro and reef evidence](reef.md) |
 | [aquariumofpacific.org](https://www.aquariumofpacific.org/onlinelearningcenter/species/pacific_cleaner_shrimp) | See source notes | [Shrimp references](shrimp.md) |
-| [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) | See source notes | [Chumphon reef notes](chumphon.md) · [Island and patrol boat wildlife](new-fish.md) · [chumphon.js](../src/sites/chumphon.js#L68) |
+| [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) | See source notes | [Chumphon reef notes](chumphon.md) · [Island and patrol boat wildlife](new-fish.md) · [chumphon.js](../src/sites/chumphon.js#L70) |
 | [atmec.org](https://www.atmec.org/articles/our-sea-turtle-project-update-2024) | See source notes | [Tuna and large visitors](tuna.md) |
 | [aussiediversphuket.com](https://www.aussiediversphuket.com/dive-sites/east-of-eden-island-7/) | See source notes | [Andaman site audit](andaman-audit.md) |
 | [besnet.world](https://www.besnet.world/wp-content/uploads/2026/11/Final-EN-Report_oct2026_compressed.pdf#page=40) | See source notes | [Credits and research](credits.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/about-us/our-dive-boats/) | See source notes | [boats observations](boats.md) |
+| [bigbluediving.com](https://www.bigbluediving.com/blog/diving-the-sattakut-wreck/) | See source notes | [Wildlife notes](sattakut.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/blog/fun-diving-for-freedivers/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/chumphon-pinnacle-dive-site/) | See source notes | [Geography notes](geography.md) · [Visibility guide](visibility.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/green-rock/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L70) |
@@ -488,6 +624,7 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/aow-leuk/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L256) · [routes.js](../src/sites/routes.js#L178) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) | See source notes | [Gulf site audit](gulf-audit.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L75) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/green-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [gulf.js](../src/sites/gulf.js#L105) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L87) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/hin-wong-pinnacle/) | See source notes | [Gulf site audit](gulf-audit.md) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [Gulf site audit](gulf-audit.md) · [Wreck notes](wrecks.md) · [entries.js](../src/sites/entries.js#L91) · [routes.js](../src/sites/routes.js#L125) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) | See source notes | [Gulf site audit](gulf-audit.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L161) · [shoal-records.js](../src/sites/shoal-records.js#L74) |
@@ -506,44 +643,112 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [cabopulmo.com](https://www.cabopulmo.com/single-post/top-5-best-diving-sites-in-cabo-pulmo) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L215) |
 | [cambridge.org](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/undulatory-and-oscillatory-swimming/74B7173131202AE623DFD70215487D30) | See source notes | [Shark movement](shark-motion.md) |
 | [chabadiving.com](https://www.chabadiving.com/fun-diving-sail-rock-koh-tao/) | See source notes | [Encounter labels](sightings.md) |
+| [chaloklum-diving.com](https://www.chaloklum-diving.com/marine-life-guide-koh-phangan/fish-reptiles-squirts-chordata/bony-fish-osteichthyes/eels-order-anguilliformes/white-eyed-moray-gymnothorax-thyrsoideus/) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [civitatis.com](https://www.civitatis.com/f/tailandia/koh-chang/galeria/bandera-naufragio-htms-chang.jpg) | See source notes | [gulf observations](references-gulf.md) |
 | [coralmagazine.com](https://www.coralmagazine.com/2015/03/27/tridacna-city-thailands-koh-tao/) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L514) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/ecoregion_factsheets/ecoregion_factsheet_species/andaman-sea/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/ecoregion_factsheets/ecoregion_factsheet_species/gulf-of-thailand/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-abrotanoides/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-aculeus/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-acuminata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-aspera/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-austera/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-carduus/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-cerealis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-clathrata/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-divaricata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-echinata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-elseyi/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/) | See source notes | [Macro and reef evidence](reef.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-granulosa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-horrida/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-hyacinthus/?version=0.01) | See source notes | [Macro and reef evidence](reef.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-intermedia/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-latistella/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-listeri/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-longicyathus/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-loripes/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-lutkeni/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-microclados/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-microphthalma/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-monticulosa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) | See source notes | [Macro and reef evidence](reef.md) · [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-nasuta/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-robusta/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-samoensis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-sarmentosa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-secale/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-selago/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-solitaryensis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-spicifera/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-subglabra/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-subulata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-valenciennesi/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-valida/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-vaughani/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-wallaceae/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/anacropora-forbesi/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/astreopora-cucullata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/astreopora-expansa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/astreopora-gracilis/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/astreopora-listeri/) | See source notes | [Thai coral records](thai-corals.md) |
-| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/diploastrea-heliopora/) | See source notes | [Macro and reef evidence](reef.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/astreopora-ocellata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/coeloseris-mayeri/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/cyphastrea-microphthalma/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/cyphastrea-serailia/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/diploastrea-heliopora/) | See source notes | [Additional Thai coral records](additional-corals.md) · [Macro and reef evidence](reef.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/echinophyllia-aspera/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/echinopora-horrida/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/echinopora-lamellosa/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favia-favus/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favia-lizardensis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favia-matthaii/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favia-pallida/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favia-speciosa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favia-stelligera/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favites-chinensis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favites-flexuosa/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favites-halicora/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/favites-pentagona/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/fungia-fungites/) | See source notes | [Macro and reef evidence](reef.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/galaxea-astreata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/galaxea-fascicularis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/goniastrea-aspera/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/goniastrea-edwardsi/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/goniastrea-favulus/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/goniastrea-pectinata/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/hydnophora-exesa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/hydnophora-microconos/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/hydnophora-rigida/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/isopora-palifera/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptastrea-purpurea/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptoria-phrygia/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptoseris-explanata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptoseris-foliosa/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptoseris-gardineri/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptoseris-hawaiiensis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptoseris-incrustans/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptoseris-mycetoseroides/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/leptoseris-scabra/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/lobophyllia-hemprichii/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/merulina-ampliata/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-angulata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-caliculata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-crassituberculata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-digitata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-efflorescens/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-foveolata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-hispida/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-informis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-monasteriata/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-spumosa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-tuberculosa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-turgescens/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-undata/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-venosa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/mycedium-elephantotus/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/oulophyllia-crispa/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/oxypora-lacera/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/) | See source notes | [Macro and reef evidence](reef.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-rugosa/) | See source notes | [Thai coral records](thai-corals.md) |
@@ -551,11 +756,19 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-cactus/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-clavus/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-decussata/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-duerdeni/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-explanulata/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-frondifera/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-maldivensis/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-varians/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/platygyra-daedalea/) | See source notes | [Macro and reef evidence](reef.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/platygyra-lamellina/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/platygyra-pini/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/platygyra-sinensis/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/platygyra-verweyi/) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/plesiastrea-versipora/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pocillopora-damicornis/) | See source notes | [Macro and reef evidence](reef.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pocillopora-eydouxi/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pocillopora-meandrina/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pocillopora-verrucosa/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/) | See source notes | [Macro and reef evidence](reef.md) |
@@ -563,6 +776,7 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-nigrescens/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-rus/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-solida/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/psammocora-contigua/) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/seriatopora-caliendrum/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/seriatopora-hystrix/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/stylophora-pistillata/) | See source notes | [Thai coral records](thai-corals.md) |
@@ -573,9 +787,10 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-hin-daeng-hin-muang/) | See source notes | [Macro and reef evidence](reef.md) · [Map and evidence review](site-review.md) |
 | [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-haa/) | See source notes | [Wildlife notes](sattakut.md) · [andaman.js](../src/sites/andaman.js#L401) · [entries.js](../src/sites/entries.js#L155) |
 | [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) | See source notes | [Andaman site audit](andaman-audit.md) · [Fish reports and indexed captions](fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [Reported schools](shoal-records.md) · [Encounter labels](sightings.md) · [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L452) · [routes.js](../src/sites/routes.js#L276) · [shoal-records.js](../src/sites/shoal-records.js#L134) |
+| [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-marine-life/crabs-lobster-shrimp/hinge-beak-shrimp/) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [diveandrelax.com](https://www.diveandrelax.com/wp-content/uploads/dive-site-maps/koh-rok-lak-siam-map-720x540-1.jpg) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman observations](references-andaman.md) · [routes.js](../src/sites/routes.js#L277) |
 | [diveandrelax.com](https://www.diveandrelax.com/wp-content/uploads/dive-sites/koh-rok/koh-rok-16-720x540-1.jpg) | See source notes | [andaman observations](references-andaman.md) |
-| [divecentrepattaya.com](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L62) |
+| [divecentrepattaya.com](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L110) |
 | [divecentrepattaya.com](https://www.divecentrepattaya.com/News/koh-chan-samae-san-thailand-dive-sites-review/) | See source notes | [Macro and reef evidence](reef.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L296) |
 | [divecentrepattaya.com](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L305) |
 | [divephotoguide.com](https://www.divephotoguide.com/underwater-photography-travel/article/iconic-dive-site-richelieu-rock-thailand/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
@@ -589,8 +804,32 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [divetheworldthailand.com](https://www.divetheworldthailand.com/similan-islands-diving-sites.php) | Code reference | [sea-fan.js](../src/marine/reef/forms/sea-fan.js#L7) |
 | [diving-thailand-phuket.com](https://www.diving-thailand-phuket.com/koh-bon-island/) | See source notes | [Map and evidence review](site-review.md) |
 | [dmcr.go.th](https://www.dmcr.go.th/detailAll/14123/nws/16) | See source notes | [Map and evidence review](site-review.md) |
-| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf) | See source notes | [Andaman reef records](regional-fishes.md) |
-| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=40) | See source notes | [Barracuda field marks](barracudas.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/detailAll/53574/nws/22) | See source notes | [Losin underwater surveys](losin-review.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L12) |
+| [dmcr.go.th](https://www.dmcr.go.th/detailAll/77863/nws/) | See source notes | [Losin underwater surveys](losin-review.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L13) |
+| [dmcr.go.th](https://www.dmcr.go.th/detailAll/83817/nws/) | See source notes | [Losin underwater surveys](losin-review.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L14) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf) | See source notes | [Additional Andaman survey records](checklist.md) · [Andaman reef records](regional-fishes.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=22) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=23) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=24) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=25) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=26) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=27) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=28) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=29) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=30) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=31) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=32) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=33) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=34) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=35) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=36) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=37) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=38) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=39) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=40) | See source notes | [Barracuda field marks](barracudas.md) · [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=41) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=42) | See source notes | [Additional Andaman survey records](checklist.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2011%20Vol.70%20Stapoomin%2029%2077.pdf#page=43) | See source notes | [Additional Andaman survey records](checklist.md) |
 | [dmcr.go.th](https://www.dmcr.go.th/dmcr/fckupload/upload/44/image/FullpaperPMBC/2017%20Vol.74%20Phuping%20Sucharitakul%2033%2044.pdf#page=4) | See source notes | [Jellyfish references](jellyfish.md) |
 | [dreamteamdivers.com](https://www.dreamteamdivers.com/dive-sites/t94%26t95) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [Samae San reef and wreck notes](samae-san.md) · [Reported schools](shoal-records.md) · [Tuna and large visitors](tuna.md) · [shoal-records.js](../src/sites/shoal-records.js#L201) |
 | [easydivers-thailand.com](https://www.easydivers-thailand.com/sail-rock-the-best-dive-spot/) | See source notes | [Map and evidence review](site-review.md) |
@@ -625,17 +864,17 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/skipjack-tuna/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/zebra-shark/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [freedomdive.com](https://www.freedomdive.com/en/dive_location/king-cruiser) | See source notes | [Map and evidence review](site-review.md) |
-| [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin) | See source notes | [Encounter labels](sightings.md) · [Tuna and large visitors](tuna.md) · [Visibility guide](visibility.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L10) · [routes.js](../src/sites/routes.js#L356) |
-| [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [chumphon.js](../src/sites/chumphon.js#L69) |
-| [freedomdive.com](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) | See source notes | [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L159) |
+| [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin) | See source notes | [Encounter labels](sightings.md) · [Tuna and large visitors](tuna.md) · [Visibility guide](visibility.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L16) · [routes.js](../src/sites/routes.js#L356) |
+| [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [chumphon.js](../src/sites/chumphon.js#L71) |
+| [freedomdive.com](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) | See source notes | [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L207) |
 | [freedomdive.com](https://www.freedomdive.com/en/dive_location/samaesarn) | See source notes | [Visibility guide](visibility.md) |
 | [freedomdive.com](https://www.freedomdive.com/th/dive_location/hin-daeng-hin-muang) | See source notes | [Map and evidence review](site-review.md) |
 | [freedomdive.com](https://www.freedomdive.com/th/dive_location/koh-bon) | See source notes | [Map and evidence review](site-review.md) |
 | [freedomdive.com](https://www.freedomdive.com/th/dive_location/ranped-rankai) | See source notes | [Chumphon reef notes](chumphon.md) · [Typical school sizes](fish-density.md) · [Island and patrol boat wildlife](new-fish.md) · [Reported schools](shoal-records.md) · [chumphon.js](../src/sites/chumphon.js#L10) · [shoal-records.js](../src/sites/shoal-records.js#L188) |
 | [freedomdive.com](https://www.freedomdive.com/th/dive_location/shark-point) | See source notes | [Map and evidence review](site-review.md) |
 | [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2015.00064/full) | See source notes | [Shark movement](shark-motion.md) |
-| [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) | See source notes | [Credits and research](credits.md) · [Gulf site audit](gulf-audit.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) · [Encounter labels](sightings.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L8) · [routes.js](../src/sites/routes.js#L355) |
-| [fun-azulfleet.net](https://www.fun-azulfleet.net/areaguide/189) | Code reference | [baja.js](../src/sites/baja.js#L150) |
+| [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) | See source notes | [Credits and research](credits.md) · [Gulf site audit](gulf-audit.md) · [Losin underwater surveys](losin-review.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) · [Encounter labels](sightings.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L11) · [routes.js](../src/sites/routes.js#L355) |
+| [fun-azulfleet.net](https://www.fun-azulfleet.net/areaguide/189) | Code reference | [baja.js](../src/sites/baja.js#L183) |
 | [gbif.org](https://www.gbif.org/taxon/6TQXC) | Code reference | [photo-examples.js](../src/ui/photo-examples.js#L3) |
 | [gob.mx](https://www.gob.mx/conanp/prensa/conanp-destaca-el-exito-en-la-conservacion-del-lobo-marino-de-california) | See source notes | [Baja California Sur site notes](baja.md) · [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L7) |
 | [godive-lanta.com](https://www.godive-lanta.com/hin-deang-hin-muang) | See source notes | [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L24) |
@@ -708,11 +947,13 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/19.html) | See source notes | [Reef school records](reef-schools.md) · [emperor-red-snapper.js](../src/marine/fish/reef-schools/emperor-red-snapper.js#L4) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/20.html) | See source notes | [Reef school records](reef-schools.md) · [brownstripe-snapper.js](../src/marine/fish/reef-schools/brownstripe-snapper.js#L4) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/lutjanidae/top.html) | See source notes | [Reef school records](reef-schools.md) · [blacktail-snapper.js](../src/marine/fish/reef-schools/blacktail-snapper.js#L4) · [five-lined-snapper.js](../src/marine/fish/reef-schools/five-lined-snapper.js#L4) · [two-spot-banded-snapper.js](../src/marine/fish/reef-schools/two-spot-banded-snapper.js#L4) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/malacanthidae/top.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/mullidae/02.html) | See source notes | [Reef school records](reef-schools.md) · [dash-dot-goatfish.js](../src/marine/fish/reef-schools/dash-dot-goatfish.js#L4) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/mullidae/top.html) | See source notes | [Reef school records](reef-schools.md) · [freckled-goatfish.js](../src/marine/fish/reef-schools/freckled-goatfish.js#L4) · [yellowfin-goatfish.js](../src/marine/fish/reef-schools/yellowfin-goatfish.js#L4) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/nemipteridae/top.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/ostraciidae/top.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pinguipedidae/top.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/plesiopidae/top.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/01.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [threespot-angelfish.js](../src/marine/fish/disc/threespot-angelfish.js#L5) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/04.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [multispine-angelfish.js](../src/marine/fish/disc/multispine-angelfish.js#L5) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/05.html) | See source notes | [Fish reports and indexed captions](fish.md) |
@@ -757,13 +998,14 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [klukfoontour.com](https://www.klukfoontour.com/kohranped) | See source notes | [Encounter labels](sightings.md) |
 | [kohchangdivers.com](https://www.kohchangdivers.com/) | Code reference | [entries.js](../src/sites/entries.js#L86) |
 | [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L161) |
-| [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites.html) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L260) |
-| [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L261) |
+| [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites.html) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L308) |
+| [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L309) |
+| [lemon8-app.com](https://www.lemon8-app.com/%40blueroyal.chumphon/7593919064574050834?region=th) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L74) |
 | [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/phi-phi-islands-diving/koh-bida-nai/) | See source notes | [Andaman site audit](andaman-audit.md) · [Island and patrol boat wildlife](new-fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [landmarks.js](../src/sites/landmarks.js#L326) |
 | [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/the-racha-islands/racha-noi-south-tip/) | See source notes | [Macro and reef evidence](reef.md) |
 | [lonelyplanet.com](https://www.lonelyplanet.com/points-of-interest/htms-sattakut/1526764) | See source notes | [Reported schools](shoal-records.md) |
 | [lovethailand.org](https://www.lovethailand.org/travel/58-chon-buri/60-%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87/2616-%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8.html) | See source notes | [Encounter labels](sightings.md) |
-| [mantatrust.org](https://www.mantatrust.org/mobula-munkiana) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L168) |
+| [mantatrust.org](https://www.mantatrust.org/mobula-munkiana) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L262) |
 | [marinespecies.org](https://www.marinespecies.org/aphia.php?id=218385&p=taxdetails) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [marinespecies.org](https://www.marinespecies.org/aphia.php?id=219895&p=taxdetails) | See source notes | [Reef school records](reef-schools.md) |
 | [marinespecies.org](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207312) | See source notes | [Macro and reef evidence](reef.md) |
@@ -803,16 +1045,16 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [oceanicdivecenter.com](https://www.oceanicdivecenter.com/liveaboards-dive-courses-day-trips/anenome-reef-phuket-day-trip-dive-site/) | See source notes | [Encounter labels](sightings.md) |
 | [oceansoundkohtao.com](https://www.oceansoundkohtao.com/dive-boat) | See source notes | [boats observations](boats.md) |
 | [padi.com](https://www.padi.com/ca/en/blog/one-small-step-choosing-correct-entry-method) | See source notes | [boats observations](boats.md) |
-| [padi.com](https://www.padi.com/dive-site/thailand/alhambra-rock/) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L161) |
+| [padi.com](https://www.padi.com/dive-site/thailand/alhambra-rock/) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L209) |
 | [padi.com](https://www.padi.com/dive-site/thailand/aow-leuk/) | Code reference | [gulf.js](../src/sites/gulf.js#L255) |
 | [padi.com](https://www.padi.com/dive-site/thailand/aussie-reef-racha-noi/) | See source notes | [Wildlife notes](sattakut.md) |
 | [padi.com](https://www.padi.com/dive-site/thailand/christmas-point/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L233) |
 | [padi.com](https://www.padi.com/dive-site/thailand/elephant-head-rock-2/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L45) |
-| [padi.com](https://www.padi.com/dive-site/thailand/hardeep-suddhadip-wreck/) | See source notes | [Wreck evidence](hardeep.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L30) |
+| [padi.com](https://www.padi.com/dive-site/thailand/hardeep-suddhadip-wreck/) | See source notes | [Wreck evidence](hardeep.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L78) |
 | [padi.com](https://www.padi.com/dive-site/thailand/hin-pae/) | See source notes | [Encounter labels](sightings.md) |
 | [padi.com](https://www.padi.com/dive-site/thailand/hin-wong/) | Code reference | [gulf.js](../src/sites/gulf.js#L307) |
 | [padi.com](https://www.padi.com/dive-site/thailand/htms-chang-wreck/) | See source notes | [Map and evidence review](site-review.md) |
-| [padi.com](https://www.padi.com/dive-site/thailand/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [gulf observations](references-gulf.md) · [routes.js](../src/sites/routes.js#L126) |
+| [padi.com](https://www.padi.com/dive-site/thailand/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [gulf observations](references-gulf.md) · [Wildlife notes](sattakut.md) · [routes.js](../src/sites/routes.js#L126) · [sites.js](../src/sites/sites.js#L90) |
 | [padi.com](https://www.padi.com/dive-site/thailand/japanese-gardens-2/) | Code reference | [gulf.js](../src/sites/gulf.js#L154) |
 | [padi.com](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/) | Code reference | [andaman.js](../src/sites/andaman.js#L8) |
 | [padi.com](https://www.padi.com/dive-site/thailand/koh-doc-mai-2/) | See source notes | [Coast and surface references](coast.md) |
@@ -870,17 +1112,18 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [sunrise-divers.com](https://www.sunrise-divers.com/dive-sites/richelieu-rock/) | See source notes | [Map and evidence review](site-review.md) |
 | [sunrise-divers.com](https://www.sunrise-divers.com/dive-sites/shark-point-phuket/) | See source notes | [Map and evidence review](site-review.md) |
 | [sunrise-divers.com](https://www.sunrise-divers.com/dive-sites/similan-islands/) | Code reference | [andaman.js](../src/sites/andaman.js#L199) |
+| [tci-thaijo.org](https://www.tci-thaijo.org/en/articles/physical02-247959) | See source notes | [Additional Thai coral records](additional-corals.md) |
 | [thailand-diving.org](https://www.thailand-diving.org/document/Koh%20Tao%20dives%20sites.pdf#page=5) | See source notes | [Map and evidence review](site-review.md) |
 | [thailand-diving.org](https://www.thailand-diving.org/english/wreck-thailand.com/king-cruiser.php) | See source notes | [Wildlife notes](sattakut.md) |
 | [thailand.go.th](https://www.thailand.go.th/visit-thailand-detail/001_02_324) | See source notes | [Chumphon reef notes](chumphon.md) |
 | [thailex.info](https://www.thailex.info/THAILEX/THAILEXENG/LEXICON/Lexicon%20-%20Yellow-banded%20Trevally%20%28Selaroides%20leptolepis%29.htm) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
 | [thainationalparks.com](https://www.thainationalparks.com/mu-ko-chang-national-park) | See source notes | [Coast and surface references](coast.md) |
 | [thainationalparks.com](https://www.thainationalparks.com/mu-ko-similan-national-park/wildlife) | See source notes | [Fish reports and indexed captions](fish.md) |
-| [thaioceanacademy.com](https://www.thaioceanacademy.com/chumphon) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L410) |
+| [thaioceanacademy.com](https://www.thaioceanacademy.com/chumphon) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L458) |
 | [thaioceanacademy.com](https://www.thaioceanacademy.com/rayongdive) | See source notes | [Macro and reef evidence](reef.md) |
-| [thaioceanacademy.com](https://www.thaioceanacademy.com/samaesarndive) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L61) |
+| [thaioceanacademy.com](https://www.thaioceanacademy.com/samaesarndive) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L109) |
 | [thairath.co.th](https://www.thairath.co.th/lifestyle/travel/thaitravel/2787047) | See source notes | [Map and evidence review](site-review.md) |
-| [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3) | See source notes | [Coast and surface references](coast.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L9) |
+| [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3) | See source notes | [Coast and surface references](coast.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L15) |
 | [thefunkyturtle.com](https://www.thefunkyturtle.com/blog/5-best-dive-sites-on-koh-tao/) | Code reference | [entries.js](../src/sites/entries.js#L62) |
 | [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L152) |
 | [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/htms-sattakut-wreck-dive-site/) | See source notes | [Visibility guide](visibility.md) |
@@ -889,8 +1132,8 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [thephuketnews.com](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=69) | See source notes | [Wildlife notes](sattakut.md) |
 | [thesmilingseahorse.com](https://www.thesmilingseahorse.com/2025/18-feb-2025-7-days-north-andaman-diving-surin-and-similan-national-parks/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [thesmilingseahorse.com](https://www.thesmilingseahorse.com/2026/trip-report-1st-8th-march-2026-south-north-andaman-expedition/) | See source notes | [Macro and reef evidence](reef.md) |
-| [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-ngam-yai-and-ko-ngam-noi) | See source notes | [Coast and surface references](coast.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L360) |
-| [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) | See source notes | [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L210) · [routes.js](../src/sites/routes.js#L314) |
+| [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-ngam-yai-and-ko-ngam-noi) | See source notes | [Coast and surface references](coast.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L408) |
+| [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) | See source notes | [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L258) · [routes.js](../src/sites/routes.js#L314) |
 | [turtledivers-kohtao.com](https://www.turtledivers-kohtao.com/dive-sites/shark-island) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L79) |
 | [underwaterclicks.com](https://www.underwaterclicks.com/diving-in-koh-tao-thailand/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L76) |
 | [underwaterclicks.com](https://www.underwaterclicks.com/diving-samae-san-sattahip-thailand/) | See source notes | [Gulf site audit](gulf-audit.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) |
@@ -902,9 +1145,10 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [waikikiaquarium.org](https://www.waikikiaquarium.org/experience/animal-guide/invertebrates/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L154) |
 | [waikikiaquarium.org](https://www.waikikiaquarium.org/experience/animal-guide/invertebrates/crustaceans/harlequin-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [waikikiaquarium.org](https://www.waikikiaquarium.org/experience/animal-guide/invertebrates/molluscs/giant-clam/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
-| [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8) | See source notes | [outer-gulf.js](../src/sites/outer-gulf.js#L211) · [routes.js](../src/sites/routes.js#L315) |
-| [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=9) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L160) |
-| [wpcouncil.org](https://www.wpcouncil.org/wp-content/uploads/2019/05/Appendix-Demersal-FEP-EFH-descriptions-FINAL.pdf#page=198) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L243) |
+| [wikidata.org](https://www.wikidata.org/wiki/Property:P18) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8) | See source notes | [outer-gulf.js](../src/sites/outer-gulf.js#L259) · [routes.js](../src/sites/routes.js#L315) |
+| [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=9) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L208) |
+| [wpcouncil.org](https://www.wpcouncil.org/wp-content/uploads/2019/05/Appendix-Demersal-FEP-EFH-descriptions-FINAL.pdf#page=198) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L337) |
 | [Film · _3ZHZsF00mc](https://www.youtube.com/watch?v=_3ZHZsF00mc) | Pending | [Jellyfish references](jellyfish.md) · [outer-gulf observations](references-outer-gulf.md) · [Review queue](review-queue.md) · [Wildlife notes](sattakut.md) |
 | [Film · -cV1CTr5SeI](https://www.youtube.com/watch?v=-cV1CTr5SeI) | Sampled | [gulf observations](references-gulf.md) |
 | [Film · 02rccKg5SfA](https://www.youtube.com/watch?v=02rccKg5SfA) | Sampled | [gulf observations](references-gulf.md) |
@@ -957,7 +1201,7 @@ The game has 48 scenes. The repository cites **917 distinct links** after combin
 | [Film · Q46pIMnUNmY](https://www.youtube.com/watch?v=Q46pIMnUNmY) | Sampled | [Andaman site audit](andaman-audit.md) · [andaman observations](references-andaman.md) · [landmarks.js](../src/sites/landmarks.js#L325) |
 | [Film · Q6PUA9fYPFg](https://www.youtube.com/watch?v=Q6PUA9fYPFg) | Link only | [Jellyfish references](jellyfish.md) |
 | [Film · qtcwj8vsRTA](https://www.youtube.com/watch?v=qtcwj8vsRTA) | Sampled | [andaman observations](references-andaman.md) |
-| [Film · QXYmCHe0ze4](https://www.youtube.com/watch?v=QXYmCHe0ze4) | Sampled | [outer-gulf observations](references-outer-gulf.md) · [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L174) |
+| [Film · QXYmCHe0ze4](https://www.youtube.com/watch?v=QXYmCHe0ze4) | Sampled | [Losin underwater surveys](losin-review.md) · [outer-gulf observations](references-outer-gulf.md) · [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L174) |
 | [Film · ruyQo78eBb4](https://www.youtube.com/watch?v=ruyQo78eBb4) | Sampled | [andaman observations](references-andaman.md) |
 | [Film · rwJSysPb_MA](https://www.youtube.com/watch?v=rwJSysPb_MA) | Sampled | [Coast and surface references](coast.md) · [andaman observations](references-andaman.md) |
 | [Film · S0g4OJmGaVk](https://www.youtube.com/watch?v=S0g4OJmGaVk) | Sampled | [gulf observations](references-gulf.md) |

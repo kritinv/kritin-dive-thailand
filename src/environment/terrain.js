@@ -170,7 +170,7 @@ export function createFloor(site) {
             ? 15 + 13 * clamp((z + 45) / 118)
             : site.index === 7
               ? 31 + 8 * clamp(-z / 53)
-              : site.maxDepth - 0.7;
+              : site.bedDepth?.(x, z) ?? site.maxDepth - 0.7;
       // At Chumphon the deeper sand lies beyond the northern outliers.
       // Leave both the north pinnacle and the southwest saddle intact.
       if (site.index === 6 && z < -62) {

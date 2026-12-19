@@ -84,6 +84,10 @@ export const sites = [
       ["Ramp hatch", 0, 22, 27],
     ],
   },
+  // https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/
+  // https://kohtaothailand.com/dive-sites/hin-pee-wee/
+  // https://thailand-scubadiving.com/sattakut-wreck-koh-tao/
+  // https://www.padi.com/dive-site/thailand/htms-sattakut/
   {
     index: 11,
     name: "HTMS Sattakut",
@@ -91,19 +95,31 @@ export const sites = [
     sea: "Gulf of Thailand",
     habitat: 9,
     description:
-      "Find the bow gun, then drop to the main passage. The granite summit of Hin Pee Wee rises just north of the wreck.",
+      "Find the bow gun, then drop to the main passage. Look just west of north for Hin Pee Wee and the smaller granite pinnacles behind it.",
     radius: 90,
     maxDepth: 30,
     spawn: [6, 17, -26],
     heading: 212,
     pitch: -0.33,
     fog: 0.048,
+    // Sand shelves up toward Hin Pee Wee. Preserve the deeper SE edge
+    // and the level wreck base. Distances between rocks are illustrative.
+    bedDepth(x, z) {
+      const t = Math.min(
+        1,
+        Math.max(0, (Math.hypot((x + 12) / 29, (z + 59) / 26) - 0.64) / 0.64),
+      );
+      return 20.6 + 8.7 * t * t * (3 - 2 * t);
+    },
     reefs: [
-      [0, -52, 14, 16, 8, 3.3],
-      [-9, -48, 11, 14, 14],
-      [11, -55, 10, 12, 15],
-      [-16, -63, 8, 12, 19],
-      [2, -37, 10, 7, 19],
+      [-10, -53, 10.7, 11.3, 8.1, 3.3],
+      [-16, -49, 8, 9, 14.4],
+      [-18, -65, 6.3, 7.2, 12.4, 5],
+      [-5, -68, 5, 6.5, 14.2, 4],
+      [-11, -64, 4, 5, 16.4, 5],
+      [0, -47, 5.2, 5.7, 15.7, 5],
+      [5, -41.5, 3.4, 4.8, 19.3, 5],
+      [2, -36.1, 4, 3, 21.4],
       [-19, -12, 7, 11, 22],
       [21, 8, 9, 10, 24],
       [1, 39, 8, 7, 26],
@@ -113,7 +129,7 @@ export const sites = [
       ["Wheelhouse", 0, 17, -3],
       ["Main passage", 0, 26, 3],
       ["Stern cannon", 0, 21, 19],
-      ["Hin Pee Wee", 0, 7, -52],
+      ["Hin Pee Wee", -10, 6.1, -53],
     ],
   },
   {

@@ -1,6 +1,6 @@
 # Losin South
 
-[Losin](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 39](../../../src/sites/outer-gulf.js#L508)
+[Losin](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 39](../../../src/sites/outer-gulf.js#L533)
 
 ## Observed on film
 
@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **23 m**. The guide gives **20–30 m*
 
 [Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Same island evidence as the northwest sector. The difference of 2 m is a design choice.
 
-[Regional reef fishes](../../reef-fish.md#38-39--losin) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#39--losin-south) · [Wildlife notes](../../sattakut.md#39--losin-south) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+[Regional reef fishes](../../reef-fish.md#38-39--losin) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Losin survey and modeled relief](../../losin-review.md#39--losin-south) · [Gulf site audit](../../gulf-audit.md#39--losin-south) · [Wildlife notes](../../sattakut.md#39--losin-south) · [Coast and surface landmarks](../../coast.md#38-39--losin)
 
 Additional references from the site notes
 
@@ -27,8 +27,13 @@ Additional references from the site notes
 - [regional field guide](https://ioc-westpac.org/wp-content/uploads/2022/09/Field-Guide-to-the-Jellyfish-of-Western-Pacific.pdf#page=65)
 - [whale shark reports](https://www.freedomdive.com/en/dive_location/losin)
 - [trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks)
+- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/)
+- [Koh Tao Thailand](https://kohtaothailand.com/dive-sites/hin-pee-wee/)
+- [PADI’s guide](https://www.padi.com/dive-site/thailand/htms-sattakut/)
+- [Thailand Scuba Diving](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/)
+- [Big Blue Diving](https://www.bigbluediving.com/blog/diving-the-sattakut-wreck/)
 
-The scene code also cites [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3).
+The scene code also cites [anyflip.com](https://anyflip.com/wrgwc/cfvs/basic) · [projects.dmcr.go.th](https://projects.dmcr.go.th/miniprojects/173/description/48924) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/53574/nws/22) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/77863/nws/) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/83817/nws/) · [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3).
 
 ## Boat and descent
 
@@ -44,7 +49,7 @@ Round the south rim, then rise over the western flats into the branching coral f
 
 1. Southeast shelf · 14 m
 2. South rim · 25 m
-3. Southwest finger · 20 m
+3. Southwest finger · 13.6 m
 4. Western flats · 13 m
 5. Branching coral field · 7.4 m
 
@@ -54,11 +59,11 @@ The survey describes habitats in different reef sectors. The southern stop order
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/39-losin-south.jpg) · Use **6** for **Staghorn forest**. Approach Losin from the south across fields of branching coral. Beyond the broad plateau, low rocky fingers descend into open water on the southwest slope.
+[Game preview](../../../assets/previews/39-losin-south.jpg) · Use **6** for **Staghorn forest**. Follow the branching coral field south over low rocky fingers. Sand and coral fragments mark the outer edge of the broad southern reef.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The film shows open water and branching coral, with no reliable sector labels. Both sectors share the reef-wide evidence.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **20,269 swimmers**, **129 macro animals** and **13,259 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **20,303 swimmers**, **125 macro animals** and **14,694 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 39. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

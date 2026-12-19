@@ -110,7 +110,7 @@ note(
   "The small, rabbit-like mouth and large dark eyes help distinguish rabbitfish.",
 );
 note(
-  /snapper|macolor|lutjanus/i,
+  /snapper|macolor|lutjanus|jobfish|pinjalo|chinamanfish|aphareus|aprion|symphorus/i,
   "Many snappers have a triangular head. Some swim alone while others gather in large schools.",
 );
 note(
@@ -138,12 +138,12 @@ note(
   "A slender body and tiny mouth are clues to a fusilier. Look for others swimming alongside it.",
 );
 note(
-  /scad|alepes|atule|silversides|glassfish|schooling fish/i,
+  /scad|alepes|atule|silverside|glassfish|schooling fish|herring|sand smelt|atherion|spratelloides|herklotsichthys|atherinomorus|hypoatherina/i,
   "A tightly packed school can make it harder for a predator to pick out a single fish.",
   "https://www.montereybayaquarium.org/animals-the-ocean/ecosystems/open-ocean",
 );
 note(
-  /(branching|plate|table|massive|boulder|staghorn|scroll|finger|lobed|hard) coral|\b(acropora|anacropora|astreopora|coelastrea|dipsastraea|echinophyllia|echinopora|favites|goniastrea|goniopora|hydnophora|leptoria|leptoseris|merulina|montipora|mycedium|oxypora|pachyseris|pavona|platygyra|pocillopora|porites|seriatopora|stylophora|turbinaria)\b/i,
+  /(branching|plate|table|massive|boulder|staghorn|scroll|finger|lobed|hard) coral|\b(isopora|psammocora|oulophyllia|plesiastrea|diploastrea|leptastrea|cyphastrea|lobophyllia|galaxea|coeloseris|acropora|anacropora|astreopora|coelastrea|dipsastraea|echinophyllia|echinopora|favites|goniastrea|goniopora|hydnophora|leptoria|leptoseris|merulina|montipora|mycedium|oxypora|pachyseris|pavona|platygyra|pocillopora|porites|seriatopora|stylophora|turbinaria)\b/i,
   "Each tiny polyp adds calcium carbonate to the colony’s hard skeleton.",
   "https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html",
 );
@@ -157,6 +157,100 @@ const andaman = (family) =>
   "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/" +
   family +
   "/top.html";
+const australianFamily = (id) =>
+  "https://fishesofaustralia.net.au/home/family/" + id;
+const australianSpecies = (id) =>
+  "https://fishesofaustralia.net.au/home/species/" + id;
+note(
+  /soapfish|diploprion|grammistes|grammistops|pogonoperca/i,
+  "Some soapfishes release a bitter toxin called grammistin in their skin mucus when threatened.",
+  australianSpecies(3865),
+);
+note(
+  /longfin$|plesiops|calloplesiops/i,
+  "Longfins have a single continuous fin along the back and typically a rounded tail.",
+  andaman("plesiopidae"),
+);
+note(
+  /tilefish|blanquillo|hoplolatilus|malacanthus/i,
+  "Sand tilefishes and blanquillos belong to the same family. Look for a long, nearly cylindrical body.",
+  andaman("malacanthidae"),
+);
+note(
+  /threadfin bream|nemipterus/i,
+  "Look for threadfin bream over sand, rubble or mud near the edge of the reef.",
+  australianFamily(18),
+);
+note(
+  /humpnose bigeye bream|monotaxis grandoculis/i,
+  "The large black patch behind the base of the side fin may be hidden until the fish turns.",
+  australianSpecies(2756),
+);
+note(
+  /king soldier bream|argyrops spinifer/i,
+  "Many sea bream have a striking gap between the eye and the small mouth.",
+  australianFamily(129),
+);
+note(
+  /vanikoro sweeper|pempheris/i,
+  "Sweepers are active at night on rocky and coral reefs.",
+  australianFamily(179),
+);
+note(
+  /silver moony|monodactylus/i,
+  "The matching outlines of the dorsal and anal fins make a moony look almost symmetrical from the side.",
+  australianFamily(45),
+);
+note(
+  /jarbua terapon|terapon jarbua/i,
+  "Follow the lowest dark band down the body. It continues onto the tail.",
+  australianSpecies(704),
+);
+note(
+  /barred flagtail|kuhlia mugil/i,
+  "Watch for groups with striped tails where waves surge across the reef.",
+  australianSpecies(4457),
+);
+note(
+  /peacock razorfish|iniistius pavo/i,
+  "A small dark spot sits just below the front of the dorsal fin.",
+  australianSpecies(296),
+);
+note(
+  /porcupinefish|diodon/i,
+  "Porcupinefishes have strong spines and teeth joined to form a beak.",
+  australianFamily(59),
+);
+note(
+  /milkfish|chanos chanos/i,
+  "The milkfish has a small mouth and a short dorsal fin placed halfway along its body.",
+  australianFamily(205),
+);
+note(
+  /blenny|rockskipper|aspidontus|atrosalarias|blenniella|ecsenius|exallias|istiblennius|meiacanthus|plagiotremus|salarias|cirripectes|glyptoparus|petroscirtes/i,
+  "Combtooth blennies have no scales. Many have tiny fleshy tufts above their eyes.",
+  australianFamily(283),
+);
+note(
+  /hawkfish|cirrhit|paracirrhites/i,
+  "Hawkfish often perch on coral or rocks. Thickened rays in their side fins help support them.",
+  australianFamily(124),
+);
+note(
+  /trumpetfish|aulostomus/i,
+  "A trumpetfish has a very small mouth at the end of its long snout. Look for separate spines along its back.",
+  australianFamily(57),
+);
+note(
+  /cornetfish|fistularia/i,
+  "The slender filament trailing between the two tail lobes helps distinguish a cornetfish from a trumpetfish.",
+  australianFamily(207),
+);
+note(
+  /lizardfish|saurida|synodus/i,
+  "Lizardfish wait near the bottom. Their sharp teeth extend even onto the tongue.",
+  australianFamily(285),
+);
 note(
   /nudibranch|sea slug|doriprismatica|goniobranchus|hypselodoris|jorunna|phyllidi|pteraeolidia/i,
   "The two feelers on a nudibranch’s head are rhinophores. They sense chemicals in the water.",
@@ -243,12 +337,12 @@ note(
   "https://www.wpcouncil.org/wp-content/uploads/2019/05/Appendix-Demersal-FEP-EFH-descriptions-FINAL.pdf#page=198",
 );
 note(
-  /trevally|elagatis|rainbow runner|pompano|threadfish|caranx|carangoides|alectis/i,
+  /trevally|elagatis|rainbow runner|pompano|threadfish|caranx|carangoides|alectis|queenfish|smallspotted dart|scomberoides|trachinotus/i,
   "Jacks and trevallies can look very different in profile, but share a strongly forked tail.",
   andaman("carangidae"),
 );
 note(
-  /tuna|gymnosarda|thunnus/i,
+  /tuna|gymnosarda|thunnus|mackerel|rastrelliger|scomberomorus/i,
   "Two rows of small finlets lead to the forked tail, one above the body and one below.",
   andaman("scombridae"),
 );

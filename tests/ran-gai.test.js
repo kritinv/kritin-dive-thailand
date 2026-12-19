@@ -109,3 +109,18 @@ test("the heart view sees daylight through both lobes and the tapered tip, with 
     );
   }
 });
+
+import { siteRosters } from "../src/sites/site-inventory.js";
+test("the exterior ridge leaves a canyon beside the Ran Gai anemone garden", () => {
+  const bottom = floor(22, 7);
+  assert.ok(bottom < -13 && floor(16, 7) - bottom > 5);
+  assert.ok(floor(28, 7) - bottom > 2.5);
+});
+test("both Ran scenes include the hard corals recorded by the Pathew survey", () => {
+  for (const id of [41, 42]) {
+    const names = siteRosters[id][2];
+    assert.ok(names.includes("Porites lutea"));
+    assert.ok(names.includes("Pocillopora damicornis"));
+    assert.ok(names.some((s) => s.startsWith("Acropora ")));
+  }
+});

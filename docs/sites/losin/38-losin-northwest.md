@@ -1,6 +1,6 @@
 # Losin Northwest
 
-[Losin](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 38](../../../src/sites/outer-gulf.js#L462)
+[Losin](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 38](../../../src/sites/outer-gulf.js#L510)
 
 ## Observed on film
 
@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **25 m**. The guide gives **20–30 m*
 
 [Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Island estimate. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/losin) gives a lower island range of 10–20 m.
 
-[Regional reef fishes](../../reef-fish.md#38-39--losin) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#38--losin-northwest) · [Wildlife notes](../../sattakut.md#38--losin-northwest) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+[Regional reef fishes](../../reef-fish.md#38-39--losin) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Losin survey and modeled relief](../../losin-review.md#38--losin-northwest) · [Gulf site audit](../../gulf-audit.md#38--losin-northwest) · [Wildlife notes](../../sattakut.md#38--losin-northwest) · [Coast and surface landmarks](../../coast.md#38-39--losin)
 
 Additional references from the site notes
 
@@ -28,7 +28,7 @@ Additional references from the site notes
 - [NIWA jellyfish guide](https://webstatic.niwa.co.nz/static/web/MarineIdentificationGuidesandFactSheets/Jiggling_Jellyfish_Version2.1_ESNZ.pdf#page=17)
 - [September 2009 trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks)
 
-The scene code also cites [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3).
+The scene code also cites [anyflip.com](https://anyflip.com/wrgwc/cfvs/basic) · [projects.dmcr.go.th](https://projects.dmcr.go.th/miniprojects/173/description/48924) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/53574/nws/22) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/77863/nws/) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/83817/nws/) · [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3).
 
 ## Boat and descent
 
@@ -54,11 +54,11 @@ The survey describes habitats in different reef sectors. The northwest stop orde
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/38-losin-northwest.jpg) · Use **6** for **Boulder coral shelf**. On the northwest side of Losin, table corals spread across a wide shelf. Follow the western ridges from the central rock to the outer fan gardens.
+[Game preview](../../../assets/previews/38-losin-northwest.jpg) · Use **6** for **Boulder coral shelf**. Swim west from the beacon across the table coral shelf to the deeper fan garden. On the north side, the rock drops steeply into blue water.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The reef film shows jacks and fish crowding coral heads. Both sectors use the same reef-wide estimate.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **21,624 swimmers**, **120 macro animals** and **4,602 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is massive coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **21,420 swimmers**, **113 macro animals** and **5,142 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 38. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

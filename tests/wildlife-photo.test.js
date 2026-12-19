@@ -129,3 +129,16 @@ test("a later request can retry after a short network outage", async (t) => {
   assert.equal(await wildlifePhoto("Retry.jpg"), null);
   assert.equal((await wildlifePhoto("Retry.jpg")).author, "zsispeo");
 });
+
+import { photoFallbacks } from "../src/ui/photo-fallbacks.js";
+import { siteRosters } from "../src/sites/site-inventory.js";
+test("reviewed reference images use distinct files and playable subjects", () => {
+  const labels = new Set(Object.values(siteRosters).flat(2));
+  const files = Object.values(photoFallbacks);
+  assert.ok(files.length >= 64);
+  assert.equal(new Set(files).size, files.length);
+  for (const [name, file] of Object.entries(photoFallbacks)) {
+    assert.ok(labels.has(name), name);
+    assert.match(file, /\.jpe?g$/i);
+  }
+});

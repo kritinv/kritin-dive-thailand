@@ -1,6 +1,6 @@
 # Richelieu Rock
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 0](../../../src/sites/sites.js#L159)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 0](../../../src/sites/sites.js#L175)
 
 ## Observed on film
 
@@ -57,7 +57,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **80%** of a very busy day in this scene. Small schooling fish obscure the reef edge in the film. The operator also describes schooling around the rock.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **31,509 swimmers**, **72 macro animals** and **8,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **31,834 swimmers**, **72 macro animals** and **8,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 0. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

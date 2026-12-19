@@ -1,10 +1,10 @@
 # Wildlife by dive site
 
-The Thai sites have **476 swimming fish profiles** across all regions in Showcase at full density. This includes the anemonefish pool, juvenile stages and broad labels. The comparable counts were 107 in build 14 and 227 in build 15. See the [profile register](#profile-register) for modeled placements.
+The Thai sites have **718 swimming fish profiles** across all regions in Showcase at full density. This includes the anemonefish pool, juvenile stages and broad labels. The comparable counts were 107 in build 14 and 227 in build 15. See the [profile register](#profile-register) for modeled placements.
 
-Across 48 playable scenes, the game uses **517 animal labels**. These include 493 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 35 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
+Across 48 playable scenes, the game uses **759 animal labels**. These include 735 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 35 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
 
-The scenes contain **906,690 swimmers**, **3,962 macro animals** and **283,481 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
+The scenes contain **910,662 swimmers**, **3,919 macro animals** and **284,679 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
 
 Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib. The reef column counts free-standing colonies and those rooted on landmark meshes. Static decorative fittings and small modeled crusts are excluded.
 
@@ -14,18 +14,18 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | ID | Site | Highlight · 6 | Swimmers | Macro | Reef | Leading swimmer | Leading reef form | Photo subject |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | [Richelieu Rock](../assets/previews/00-richelieu-rock.jpg) | Soft coral garden | 31,509 | 72 | 8,689 | Glassfish | Soft coral | Whale shark |
-| 1 | [Koh Bon West Ridge](../assets/previews/01-koh-bon-west-ridge.jpg) | West ridge shoal | 20,480 | 48 | 4,414 | Glassfish | Plate or table coral | Oceanic manta ray |
-| 2 | [Koh Tachai Pinnacle](../assets/previews/02-koh-tachai-pinnacle.jpg) | Pale staghorn | 19,854 | 64 | 3,354 | Glassfish | Branching coral | Oceanic manta ray |
-| 3 | [Elephant Head Rock](../assets/previews/03-elephant-head-rock.jpg) | Granite cleft | 11,165 | 31 | 2,308 | Glassfish | Plate or table coral | Yellowback fusilier |
-| 4 | [Hin Daeng](../assets/previews/04-hin-daeng.jpg) | Crimson garden | 18,169 | 79 | 8,019 | Glassfish | Soft coral | Oceanic manta ray |
-| 5 | [Hin Muang](../assets/previews/05-hin-muang.jpg) | Violet shelves | 16,576 | 39 | 4,946 | Glassfish | Soft coral | Oceanic manta ray |
+| 0 | [Richelieu Rock](../assets/previews/00-richelieu-rock.jpg) | Soft coral garden | 31,834 | 72 | 8,689 | Glassfish | Soft coral | Whale shark |
+| 1 | [Koh Bon West Ridge](../assets/previews/01-koh-bon-west-ridge.jpg) | West ridge shoal | 20,735 | 48 | 4,414 | Glassfish | Plate or table coral | Oceanic manta ray |
+| 2 | [Koh Tachai Pinnacle](../assets/previews/02-koh-tachai-pinnacle.jpg) | Pale staghorn | 20,062 | 64 | 3,354 | Glassfish | Branching coral | Oceanic manta ray |
+| 3 | [Elephant Head Rock](../assets/previews/03-elephant-head-rock.jpg) | Granite cleft | 11,547 | 31 | 2,308 | Glassfish | Plate or table coral | Yellowback fusilier |
+| 4 | [Hin Daeng](../assets/previews/04-hin-daeng.jpg) | Crimson garden | 18,472 | 79 | 8,019 | Glassfish | Soft coral | Oceanic manta ray |
+| 5 | [Hin Muang](../assets/previews/05-hin-muang.jpg) | Violet shelves | 16,874 | 39 | 4,946 | Glassfish | Soft coral | Oceanic manta ray |
 | 6 | [Chumphon Pinnacle](../assets/previews/06-chumphon-pinnacle.jpg) | Scad wall | 62,731 | 61 | 7,148 | Yellowstripe scad | Anemone | Yellowspotted trevally |
 | 7 | [Sail Rock](../assets/previews/07-sail-rock.jpg) | Barracuda pass | 21,319 | 57 | 3,042 | Glassfish | Anemone | Whale shark |
-| 8 | [Shark Point](../assets/previews/08-shark-point.jpg) | Sponge slope | 20,570 | 39 | 2,853 | Glassfish | Soft coral | Hawksbill turtle |
+| 8 | [Shark Point](../assets/previews/08-shark-point.jpg) | Sponge slope | 20,746 | 39 | 2,853 | Glassfish | Soft coral | Hawksbill turtle |
 | 9 | [King Cruiser Wreck](../assets/previews/09-king-cruiser-wreck.jpg) | Broken rails | 21,045 | 22 | 788 | Glassfish | Plate or table coral | Bluestripe snapper |
 | 10 | [HTMS Chang](../assets/previews/10-htms-chang.jpg) | Tower shoal | 36,836 | 18 | 1,008 | Glassfish | Plate or table coral | Pinnate batfish |
-| 11 | [HTMS Sattakut](../assets/previews/11-htms-sattakut.jpg) | Bow battery | 27,569 | 44 | 1,132 | Glassfish | Branching coral | Bluestripe snapper |
+| 11 | [HTMS Sattakut](../assets/previews/11-htms-sattakut.jpg) | Bow battery | 27,569 | 33 | 873 | Glassfish | Soft coral | Bluestripe snapper |
 | 12 | [Southwest Pinnacle](../assets/previews/12-southwest-pinnacle.jpg) | Summit anemones | 21,244 | 71 | 5,932 | Glassfish | Anemone | Whale shark |
 | 13 | [White Rock](../assets/previews/13-white-rock.jpg) | Brain coral slope | 16,500 | 91 | 6,736 | Glassfish | Branching coral | Bluestripe snapper |
 | 14 | [Green Rock](../assets/previews/14-green-rock.jpg) | Granite crown | 16,450 | 73 | 3,441 | Glassfish | Sea urchin | Yellowtail barracuda |
@@ -34,16 +34,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 17 | [Aow Leuk](../assets/previews/17-aow-leuk.jpg) | Rubble edge | 10,674 | 164 | 5,878 | Glassfish | Branching coral | Glassfish |
 | 18 | [Hin Wong Pinnacle](../assets/previews/18-hin-wong-pinnacle.jpg) | Fan and whips | 15,563 | 100 | 6,367 | Glassfish | Sea whip | Great barracuda |
 | 19 | [Laem Thian](../assets/previews/19-laem-thian.jpg) | Bannerfish gully | 14,243 | 162 | 3,147 | Glassfish | Plate or table coral | Banded sea krait |
-| 20 | [Koh Bida Nok](../assets/previews/20-koh-bida-nok.jpg) | Butterflyfish ledge | 17,017 | 87 | 5,213 | Glassfish | Sea fan | Leopard shark |
-| 21 | [Koh Bida Nai](../assets/previews/21-koh-bida-nai.jpg) | Southwest arch | 16,306 | 84 | 6,921 | Glassfish | Plate or table coral | Hawksbill turtle |
-| 22 | [Anemone Reef](../assets/previews/22-anemone-reef.jpg) | Sea fan outcrop | 18,536 | 44 | 7,220 | Glassfish | Anemone | Pickhandle barracuda |
-| 23 | [Koh Dok Mai](../assets/previews/23-koh-dok-mai.jpg) | Whip coral wall | 11,185 | 114 | 8,500 | Glassfish | Soft coral | Blacktail angelfish |
-| 24 | [Christmas Point](../assets/previews/24-christmas-point.jpg) | Anemone terrace | 15,159 | 129 | 2,658 | Glassfish | Sea fan | Orbicular batfish |
-| 25 | [East of Eden](../assets/previews/25-east-of-eden.jpg) | Pale tip garden | 17,454 | 120 | 15,067 | Glassfish | Branching coral | Threadfin butterflyfish |
-| 26 | [Boulder City](../assets/previews/26-boulder-city.jpg) | Glassfish crevice | 19,157 | 130 | 1,192 | Glassfish | Sea urchin | Bigeye trevally |
-| 27 | [Racha Noi South Tip](../assets/previews/27-racha-noi-south-tip.jpg) | Silver pass | 17,803 | 137 | 2,827 | Glassfish | Soft coral | Hawksbill turtle |
-| 28 | [Koh Haa Lagoon](../assets/previews/28-koh-haa-lagoon.jpg) | Lagoon fan | 15,412 | 141 | 9,824 | Glassfish | Soft coral | Hawksbill turtle |
-| 29 | [Lak Siam](../assets/previews/29-lak-siam.jpg) | Shallow garden | 15,869 | 212 | 18,826 | Glassfish | Branching coral | Maxima clam |
+| 20 | [Koh Bida Nok](../assets/previews/20-koh-bida-nok.jpg) | Butterflyfish ledge | 17,230 | 87 | 5,213 | Glassfish | Sea fan | Leopard shark |
+| 21 | [Koh Bida Nai](../assets/previews/21-koh-bida-nai.jpg) | Southwest arch | 16,472 | 84 | 6,921 | Glassfish | Plate or table coral | Hawksbill turtle |
+| 22 | [Anemone Reef](../assets/previews/22-anemone-reef.jpg) | Sea fan outcrop | 18,699 | 44 | 7,220 | Glassfish | Anemone | Pickhandle barracuda |
+| 23 | [Koh Dok Mai](../assets/previews/23-koh-dok-mai.jpg) | Whip coral wall | 11,316 | 114 | 8,500 | Glassfish | Soft coral | Blacktail angelfish |
+| 24 | [Christmas Point](../assets/previews/24-christmas-point.jpg) | Anemone terrace | 15,576 | 129 | 2,658 | Glassfish | Sea fan | Orbicular batfish |
+| 25 | [East of Eden](../assets/previews/25-east-of-eden.jpg) | Pale tip garden | 17,690 | 120 | 15,067 | Glassfish | Branching coral | Threadfin butterflyfish |
+| 26 | [Boulder City](../assets/previews/26-boulder-city.jpg) | Glassfish crevice | 19,324 | 130 | 1,192 | Glassfish | Sea urchin | Bigeye trevally |
+| 27 | [Racha Noi South Tip](../assets/previews/27-racha-noi-south-tip.jpg) | Silver pass | 18,004 | 137 | 2,827 | Glassfish | Soft coral | Hawksbill turtle |
+| 28 | [Koh Haa Lagoon](../assets/previews/28-koh-haa-lagoon.jpg) | Lagoon fan | 15,592 | 141 | 9,824 | Glassfish | Soft coral | Hawksbill turtle |
+| 29 | [Lak Siam](../assets/previews/29-lak-siam.jpg) | Shallow garden | 16,001 | 212 | 18,826 | Glassfish | Branching coral | Horn-nosed boxfish |
 | 30 | [Shark Fin Rock](../assets/previews/30-shark-fin-rock.jpg) | Olive shelves | 15,392 | 117 | 12,236 | Glassfish | Anemone | Longfin bannerfish |
 | 31 | [Koh Chan South Point](../assets/previews/31-koh-chan-south-point.jpg) | Sponge slope | 14,230 | 145 | 5,728 | Glassfish | Soft coral | Blacktip reef shark |
 | 32 | [Hin Phloeng](../assets/previews/32-hin-phloeng.jpg) | Fire Rock crest | 18,852 | 112 | 7,442 | Glassfish | Anemone | Whale shark |
@@ -52,15 +52,15 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 35 | [Hin Raab South](../assets/previews/35-hin-raab-south.jpg) | Ruffled slope | 17,865 | 88 | 8,127 | Glassfish | Plate or table coral | Bluestripe snapper |
 | 36 | [Koh Ngam Yai](../assets/previews/36-koh-ngam-yai.jpg) | Yellowtail channel | 17,118 | 75 | 3,359 | Glassfish | Branching coral | Hawksbill turtle |
 | 37 | [Hin Pae](../assets/previews/37-hin-pae.jpg) | Trevally ridge | 20,053 | 84 | 6,590 | Glassfish | Anemone | Whale shark |
-| 38 | [Losin Northwest](../assets/previews/38-losin-northwest.jpg) | Boulder coral shelf | 21,624 | 120 | 4,602 | Glassfish | Massive coral | Green sea turtle |
-| 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 20,269 | 129 | 13,259 | Glassfish | Branching coral | Onespot snapper |
+| 38 | [Losin Northwest](../assets/previews/38-losin-northwest.jpg) | Boulder coral shelf | 21,420 | 113 | 5,142 | Glassfish | Branching coral | Green sea turtle |
+| 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 20,303 | 125 | 14,694 | Glassfish | Branching coral | Bigeye trevally |
 | 40 | [Hardeep · SS Suddhadib](../assets/previews/40-hardeep-ss-suddhadib.jpg) | Foremast | 12,566 | 34 | 94 | Glassfish | Tube sponge | — |
-| 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Sea fan gallery | 26,626 | 70 | 6,626 | Glassfish | Anemone | Bluebarred parrotfish |
-| 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 27,627 | 69 | 6,689 | Glassfish | Anemone | Bluebarred parrotfish |
+| 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Sea fan gallery | 26,626 | 66 | 6,206 | Glassfish | Anemone | Bluebarred parrotfish |
+| 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 27,959 | 52 | 6,393 | Glassfish | Anemone | Bluebarred parrotfish |
 | 43 | [Koh Rong Nang](../assets/previews/43-koh-rong-nang.jpg) | Nudirock garden | 17,187 | 111 | 6,076 | Glassfish | Sea urchin | Green sea turtle |
 | 44 | [Twin Ships · T94 & T95](../assets/previews/44-twin-ships-t94-t95.jpg) | T94 windows | 16,023 | 42 | 176 | Glassfish | Tube sponge | Yellowtail fusilier |
-| 45 | [Los Islotes](../assets/previews/45-los-islotes.jpg) | Sea lion cove | 11,253 | 0 | 4,900 | Silversides | Sea urchin | California sea lion |
-| 46 | [El Bajo](../assets/previews/46-el-bajo.jpg) | Mobula pass | 10,435 | 0 | 3,880 | Scissortail damselfish | Sea urchin | Bigeye trevally |
+| 45 | [Los Islotes](../assets/previews/45-los-islotes.jpg) | Sea lion cove | 11,111 | 0 | 3,946 | Silversides | Sea urchin | California sea lion |
+| 46 | [El Bajo](../assets/previews/46-el-bajo.jpg) | Mobula pass | 10,434 | 0 | 5,032 | Scissortail damselfish | Sea urchin | Bigeye trevally |
 | 47 | [El Cantil](../assets/previews/47-el-cantil.jpg) | Whale channel | 9,208 | 0 | 9,420 | Scissortail damselfish | Branching coral | Bottlenose dolphin |
 
 ## How to read the counts
@@ -315,7 +315,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 6 · Chumphon Pinnacle | 36 · Koh Ngam Yai | 37 · Hin Pae | 41 · Ran Ped | 42 · Ran Gai |
 | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **62,731** | **17,118** | **20,053** | **26,626** | **27,627** |
+| **Swimmers** | **62,731** | **17,118** | **20,053** | **26,626** | **27,959** |
 | Barcheek coral trout | 1 | — | — | — | — |
 | Bengal sergeant | — | 13 | 13 | 13 | 13 |
 | Bigeye snapper | — | — | — | 1,626 | — |
@@ -325,8 +325,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Blacktip grouper | 1 | — | — | — | — |
 | Blue sea chub | 2 | — | — | — | — |
 | Blue-green chromis | 1,656 | 1,650 | 1,880 | 2,237 | 1,931 |
-| Blue-ringed angelfish | 10 | 8 | 12 | 10 | 12 |
-| Bluebarred parrotfish | 19 | 26 | 28 | 21 | 19 |
+| Blue-ringed angelfish | 10 | 8 | 12 | 10 | 14 |
+| Bluebarred parrotfish | 19 | 26 | 28 | 21 | 31 |
 | Bluelined hind | 4 | — | — | — | — |
 | Blueside fairy wrasse | 5 | — | — | — | — |
 | Bluespotted hind | 1 | — | — | — | — |
@@ -343,7 +343,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Common coral trout | 1 | — | — | — | — |
 | Copperband butterflyfish | 10 | 10 | 12 | 12 | 10 |
 | Coral rabbitfish | 2 | — | — | — | — |
-| Double-barred rabbitfish | — | 10 | — | — | 12 |
+| Double-barred rabbitfish | — | 10 | — | — | 14 |
 | Eight-banded butterflyfish | — | — | — | 12 | — |
 | Exclamation shrimpgoby | 1 | — | — | — | — |
 | Five-lined cardinalfish | 9 | 9 | 9 | 9 | 9 |
@@ -359,14 +359,14 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Honeycomb grouper | 4 | — | — | — | — |
 | Indian goatfish | 3 | 3 | 3 | 3 | 3 |
 | Indo-Pacific sergeant | — | — | — | 86 | — |
-| Java rabbitfish | 66 | 89 | 126 | 73 | 89 |
+| Java rabbitfish | 66 | 89 | 126 | 73 | 86 |
 | Large-toothed cardinalfish | 4 | 4 | — | 4 | 4 |
 | Lemon damsel | 9 | — | — | — | — |
 | Lined butterflyfish | 8 | 10 | 12 | 8 | 10 |
-| Longfin bannerfish | 43 | 34 | 43 | 32 | 36 |
+| Longfin bannerfish | 43 | 34 | 43 | 32 | 41 |
 | Longfin batfish | 48 | — | — | — | — |
 | Mangrove red snapper | 3 | — | — | — | — |
-| Moon wrasse | 15 | 16 | 19 | 15 | 20 |
+| Moon wrasse | 15 | 16 | 19 | 15 | 21 |
 | Neon damsel | 11 | — | — | — | — |
 | Nocturnal goby | 1 | — | — | — | — |
 | Onespot snapper | 2 | 2 | — | — | — |
@@ -381,15 +381,15 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Reticulate dascyllus | 14 | 14 | 14 | 14 | 14 |
 | Russell's snapper | 5 | 5 | 5 | 5 | 5 |
 | Saw-jawed monocle bream | 2 | — | — | — | — |
-| Scissortail fusilier | 3,212 | 1,018 | 406 | 348 | 348 |
+| Scissortail fusilier | 3,212 | 1,018 | 406 | 348 | 290 |
 | Sixbar angelfish | 1 | — | — | — | — |
 | Slingjaw wrasse | 1 | — | — | — | — |
 | Smoky chromis | 11 | 11 | 11 | 11 | 11 |
 | Starry puffer | 1 | — | — | — | — |
 | Swarthy parrotfish | 2 | — | — | — | — |
 | Threadfin butterflyfish | 107 | 828 | 81 | 99 | 81 |
-| Threespot dascyllus | 33 | — | — | 41 | 46 |
-| Titan triggerfish | 5 | 4 | 6 | 5 | 5 |
+| Threespot dascyllus | 33 | — | — | 41 | 50 |
+| Titan triggerfish | 5 | 4 | 6 | 5 | 4 |
 | Tuna | 4 | — | — | — | — |
 | Two-lined monocle bream | 3 | — | — | — | — |
 | Twospot demoiselle | — | — | 2 | — | — |
@@ -401,42 +401,42 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellow boxfish | 1 | — | — | 1 | 1 |
 | Yellowback fusilier | 728 | 323 | 1,782 | 359 | 359 |
 | Yellowband fusilier | — | — | — | 3,309 | 2,490 |
-| Yellowmargin triggerfish | 10 | 8 | 12 | 10 | 10 |
-| Yellowspotted trevally | 258 | 72 | 96 | 60 | 72 |
+| Yellowmargin triggerfish | 10 | 8 | 12 | 10 | 12 |
+| Yellowspotted trevally | 258 | 72 | 96 | 60 | 60 |
 | Yellowstripe monocle bream | 2 | — | — | — | — |
-| Yellowstripe scad | 35,643 | — | — | 5,842 | 7,019 |
-| Yellowtail barracuda | 1,900 | 290 | 1,416 | 348 | 406 |
+| Yellowstripe scad | 35,643 | — | — | 5,842 | 7,339 |
+| Yellowtail barracuda | 1,900 | 290 | 1,416 | 348 | 464 |
 | Yellowtail fusilier | 2,490 | 1,224 | — | — | — |
 | Yellowtail scad | 9 | — | — | — | — |
 | Yellowtail sergeant | 7 | — | — | — | — |
-| Pink anemonefish · entry / slots | 96 / 96 | 28 / 96 | 96 / 96 | 38 / 96 | 20 / 96 |
-| **Macro animals** | **61** | **75** | **84** | **70** | **69** |
-| Banded coral shrimp | 15 | 6 | 9 | 12 | 8 |
-| Blue sea star | — | 1 | 3 | 1 | 2 |
+| Pink anemonefish · entry / slots | 96 / 96 | 28 / 96 | 96 / 96 | 28 / 96 | 16 / 96 |
+| **Macro animals** | **61** | **75** | **84** | **66** | **52** |
+| Banded coral shrimp | 15 | 6 | 9 | 10 | 8 |
+| Blue sea star | — | 1 | 3 | 2 | 1 |
 | Doriprismatica atromarginata | — | 6 | — | — | — |
 | Goniobranchus fidelis | — | 9 | — | — | — |
 | Goniobranchus sinensis | — | 4 | — | — | — |
 | Hypselodoris cf. kanga | 3 | — | — | — | — |
-| Hypselodoris infucata | — | — | 12 | 11 | 7 |
-| Hypselodoris tryoni | 8 | — | 7 | 4 | 6 |
-| Jorunna funebris | 7 | 17 | 11 | 10 | 9 |
+| Hypselodoris infucata | — | — | 12 | 5 | 6 |
+| Hypselodoris tryoni | 8 | — | 7 | 6 | 2 |
+| Jorunna funebris | 7 | 17 | 11 | 11 | 9 |
 | Maxima clam | — | — | 5 | — | — |
 | Phyllidia elegans | — | 14 | — | — | — |
-| Phyllidia ocellata | 6 | — | 7 | 8 | 6 |
-| Phyllidiella nigra | 6 | — | 9 | 5 | 12 |
-| Phyllidiella pustulosa | 6 | 8 | — | 11 | 8 |
-| Pteraeolidia semperi | 5 | — | 13 | 3 | 6 |
-| Tiled sea star | 5 | 10 | 8 | 5 | 5 |
-| **Reef placements** | **7,148** | **3,359** | **6,590** | **6,626** | **6,689** |
-| Soft coral | 294 | 367 | 1,239 | 290 | 254 |
-| Sea fan | 109 | 119 | 1,181 | 701 | 206 |
-| Branching coral | 125 | 846 | 703 | 324 | 489 |
-| Tube sponge | 390 | 54 | 350 | 142 | 359 |
-| Plate or table coral | 870 | 721 | 725 | 1,783 | 690 |
-| Anemone | 3,906 | 384 | 1,672 | 2,571 | 4,142 |
-| Sea urchin | 955 | — | — | 546 | 268 |
-| Sea whip | 128 | 114 | 326 | 133 | 91 |
-| Massive coral | 371 | 754 | 394 | 136 | 190 |
+| Phyllidia ocellata | 6 | — | 7 | 4 | 8 |
+| Phyllidiella nigra | 6 | — | 9 | 9 | 5 |
+| Phyllidiella pustulosa | 6 | 8 | — | 7 | 6 |
+| Pteraeolidia semperi | 5 | — | 13 | 8 | 2 |
+| Tiled sea star | 5 | 10 | 8 | 4 | 5 |
+| **Reef placements** | **7,148** | **3,359** | **6,590** | **6,206** | **6,393** |
+| Soft coral | 294 | 367 | 1,239 | 247 | 166 |
+| Sea fan | 109 | 119 | 1,181 | 738 | 182 |
+| Branching coral | 125 | 846 | 703 | 846 | 1,259 |
+| Tube sponge | 390 | 54 | 350 | 131 | 434 |
+| Plate or table coral | 870 | 721 | 725 | 1,625 | 516 |
+| Anemone | 3,906 | 384 | 1,672 | 1,709 | 3,203 |
+| Sea urchin | 955 | — | — | 510 | 159 |
+| Sea whip | 128 | 114 | 326 | 109 | 49 |
+| Massive coral | 371 | 754 | 394 | 291 | 425 |
 
 ## Koh Tao
 
@@ -489,7 +489,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Freckled hind | — | — | — | 1 | — | 1 |
 | Glassfish | 11,414 | 8,156 | 11,744 | 9,589 | 9,021 | 8,591 |
 | Goldspotted rabbitfish | — | — | 2 | 2 | 2 | 2 |
-| Great barracuda | 1 | — | 1 | — | — | — |
+| Great barracuda | 1 | 1 | 1 | — | — | — |
 | Green sea turtle | — | — | — | 1 | — | — |
 | Greenblotch parrotfish | — | — | — | 2 | 2 | 2 |
 | Harlequin sweetlips | 4 | 4 | 4 | 4 | 3 | 4 |
@@ -558,7 +558,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Vermiculated spinefoot | — | — | — | — | — | 4 |
 | Western gregory | — | — | — | 2 | — | 2 |
 | Whale shark | 1 | — | 1 | — | — | — |
-| White-eyed moray | 5 | 3 | 6 | 6 | 6 | 6 |
+| White-eyed moray | 5 | 2 | 6 | 6 | 6 | 6 |
 | White-spotted puffer | — | 4 | — | — | 4 | — |
 | White-spotted rabbitfish | — | — | — | 7 | — | 7 |
 | White-streaked grouper | — | — | 1 | — | 1 | — |
@@ -575,35 +575,35 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowtail sergeant | — | — | 7 | 7 | 7 | 7 |
 | Yellowtail tubelip | — | — | — | 2 | — | 2 |
 | Pink anemonefish · entry / slots | 0 / 96 | 0 / 96 | 96 / 96 | 4 / 96 | 24 / 96 | 0 / 96 |
-| **Macro animals** | **57** | **44** | **71** | **91** | **73** | **68** |
-| Banded coral shrimp | 9 | 8 | 12 | 7 | 7 | 5 |
+| **Macro animals** | **57** | **33** | **71** | **91** | **73** | **68** |
+| Banded coral shrimp | 9 | 7 | 12 | 7 | 7 | 5 |
 | Blue sea star | — | — | — | 4 | 2 | 5 |
 | Doriprismatica atromarginata | — | — | — | 6 | 7 | 2 |
 | Durban dancing shrimp | — | — | — | 5 | 7 | — |
 | Goniobranchus fidelis | — | — | — | 16 | 4 | 5 |
 | Goniobranchus sinensis | — | — | — | 10 | 8 | 11 |
 | Hypselodoris cf. kanga | 11 | — | 9 | 8 | 8 | 7 |
-| Hypselodoris infucata | — | 4 | — | 6 | 2 | 7 |
-| Hypselodoris tryoni | 6 | 6 | 10 | — | — | — |
-| Jorunna funebris | 9 | 12 | 12 | 4 | 9 | 4 |
+| Hypselodoris infucata | — | 5 | — | 6 | 2 | 7 |
+| Hypselodoris tryoni | 6 | 3 | 10 | — | — | — |
+| Jorunna funebris | 9 | 7 | 12 | 4 | 9 | 4 |
 | Maxima clam | — | — | — | 3 | — | 5 |
 | Phyllidia elegans | — | — | — | 6 | 5 | 6 |
 | Phyllidia ocellata | 4 | — | 7 | 9 | — | 6 |
 | Phyllidiella nigra | 4 | 4 | 11 | — | — | — |
-| Phyllidiella pustulosa | 5 | 7 | 4 | — | 7 | — |
+| Phyllidiella pustulosa | 5 | 6 | 4 | — | 7 | — |
 | Pteraeolidia semperi | 3 | — | 3 | — | — | — |
 | Skunk cleaner shrimp | — | — | — | 2 | 2 | — |
-| Tiled sea star | 6 | 3 | 3 | 5 | 5 | 5 |
-| **Reef placements** | **3,042** | **1,132** | **5,932** | **6,736** | **3,441** | **6,745** |
-| Soft coral | 120 | 82 | 460 | 241 | — | — |
-| Sea fan | 435 | — | 51 | 68 | 54 | — |
-| Branching coral | 405 | 394 | 144 | 3,465 | 423 | 318 |
-| Tube sponge | 222 | 38 | 168 | 45 | 243 | 57 |
-| Plate or table coral | 376 | 302 | 1,128 | 768 | 398 | 5,666 |
-| Anemone | 742 | 64 | 3,124 | 661 | 743 | 228 |
-| Sea urchin | 541 | 173 | 241 | 986 | 1,164 | 346 |
+| Tiled sea star | 6 | 1 | 3 | 5 | 5 | 5 |
+| **Reef placements** | **3,042** | **873** | **5,932** | **6,736** | **3,441** | **6,745** |
+| Soft coral | 120 | 244 | 460 | 241 | — | — |
+| Sea fan | 435 | 30 | 51 | 68 | 54 | — |
+| Branching coral | 405 | 210 | 144 | 3,465 | 423 | 318 |
+| Tube sponge | 222 | 23 | 168 | 45 | 243 | 57 |
+| Plate or table coral | 376 | 169 | 1,128 | 768 | 398 | 5,666 |
+| Anemone | 742 | 34 | 3,124 | 661 | 743 | 228 |
+| Sea urchin | 541 | 109 | 241 | 986 | 1,164 | 346 |
 | Sea whip | 70 | — | 536 | — | 77 | — |
-| Massive coral | 131 | 79 | 80 | 502 | 339 | 130 |
+| Massive coral | 131 | 54 | 80 | 502 | 339 | 130 |
 
 | Model or measurement | 16 · Shark Island | 17 · Aow Leuk | 18 · Hin Wong Pinnacle | 19 · Laem Thian |
 | --- | --- | --- | --- | --- |
@@ -767,31 +767,31 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 38 · Losin Northwest | 39 · Losin South |
 | --- | --- | --- |
-| **Swimmers** | **21,624** | **20,269** |
-| Bigeye trevally | 1,333 | 1,529 |
+| **Swimmers** | **21,420** | **20,303** |
+| Bigeye trevally | 1,231 | 1,645 |
 | Blackaxil chromis | 14 | 14 |
 | Blacktip reef shark | 2 | 2 |
 | Blue-green chromis | 2,393 | 2,342 |
-| Blue-ringed angelfish | 14 | 16 |
-| Bluebarred parrotfish | 30 | 36 |
+| Blue-ringed angelfish | 14 | 20 |
+| Bluebarred parrotfish | 31 | 35 |
 | Bluestripe snapper | 431 | 359 |
 | Chevron barracuda | 180 | 216 |
-| Copperband butterflyfish | 14 | 16 |
-| Eight-banded butterflyfish | 14 | — |
+| Copperband butterflyfish | 14 | 20 |
+| Eight-banded butterflyfish | 16 | — |
 | Five-lined cardinalfish | 9 | 9 |
 | Giant trevally | 2 | — |
 | Glassfish | 11,466 | 11,188 |
 | Green sea turtle | 1 | 1 |
-| Harlequin sweetlips | 7 | 8 |
+| Harlequin sweetlips | 7 | 9 |
 | Indian goatfish | 3 | 3 |
-| Java rabbitfish | 129 | 160 |
+| Java rabbitfish | 141 | 169 |
 | Juvenile scarface damsel | 2 | 2 |
 | Large-toothed cardinalfish | 4 | 4 |
 | Lemon damsel | 9 | 9 |
-| Lined butterflyfish | 14 | 16 |
-| Longfin bannerfish | 46 | 52 |
+| Lined butterflyfish | 14 | 18 |
+| Longfin bannerfish | 43 | 62 |
 | Longfin batfish | 7 | — |
-| Moon wrasse | 23 | 25 |
+| Moon wrasse | 21 | 25 |
 | Oceanic manta ray | 1 | — |
 | Onespot snapper | 2 | 2 |
 | Orbicular batfish | — | 63 |
@@ -800,78 +800,94 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Regal demoiselle | 18 | 18 |
 | Remora | 3 | 3 |
 | Reticulate dascyllus | 14 | 14 |
-| Scissortail fusilier | 1,611 | 464 |
+| Scissortail fusilier | 1,509 | 464 |
 | Sea nettle | — | 1 |
 | Smoky chromis | 11 | 11 |
 | Threadfin butterflyfish | 99 | 99 |
-| Titan triggerfish | 7 | 8 |
+| Titan triggerfish | 7 | 9 |
 | Whale shark | 1 | 1 |
 | White-eyed moray | 6 | 6 |
 | White-spotted jellyfish | 1 | — |
 | Whitetail damsel | 4 | 4 |
-| Yellowback fusilier | 431 | 1,578 |
+| Yellowback fusilier | 431 | 1,476 |
 | Yellowband fusilier | 1,510 | 1,370 |
-| Yellowmargin triggerfish | 12 | 16 |
-| Yellowspotted trevally | 96 | 96 |
+| Yellowmargin triggerfish | 14 | 18 |
+| Yellowspotted trevally | 84 | 84 |
 | Yellowtail barracuda | 522 | 406 |
 | Yellowtail fusilier | 1,098 | 72 |
 | Pink anemonefish · entry / slots | — | — |
-| **Macro animals** | **120** | **129** |
-| Banded coral shrimp | 8 | 16 |
-| Blue sea star | 7 | 6 |
-| Hypselodoris infucata | 18 | 10 |
-| Hypselodoris tryoni | 12 | 22 |
-| Jorunna funebris | 19 | 24 |
-| Maxima clam | 4 | 3 |
-| Phyllidia ocellata | 14 | 6 |
-| Phyllidiella nigra | 17 | 20 |
-| Pteraeolidia semperi | 6 | 16 |
-| Tiled sea star | 15 | 6 |
-| **Reef placements** | **4,602** | **13,259** |
+| **Macro animals** | **113** | **125** |
+| Banded coral shrimp | 10 | 13 |
+| Blue sea star | 4 | 6 |
+| Hypselodoris infucata | 13 | 13 |
+| Hypselodoris tryoni | 15 | 14 |
+| Jorunna funebris | 12 | 18 |
+| Maxima clam | 6 | 9 |
+| Phyllidia ocellata | 13 | 12 |
+| Phyllidiella nigra | 13 | 18 |
+| Pteraeolidia semperi | 12 | 14 |
+| Tiled sea star | 15 | 8 |
+| **Reef placements** | **5,142** | **14,694** |
 | Soft coral | — | — |
-| Sea fan | 314 | 375 |
-| Branching coral | 1,147 | 12,424 |
+| Sea fan | 199 | 182 |
+| Branching coral | 2,064 | 13,265 |
 | Tube sponge | — | — |
-| Plate or table coral | 867 | 52 |
+| Plate or table coral | 1,399 | 450 |
 | Anemone | — | — |
 | Sea urchin | — | — |
 | Sea whip | — | — |
-| Massive coral | 2,274 | 408 |
+| Massive coral | 1,480 | 797 |
 
 ## North Andaman
 
 | Model or measurement | 0 · Richelieu Rock | 1 · Koh Bon West Ridge | 2 · Koh Tachai Pinnacle | 3 · Elephant Head Rock | 24 · Christmas Point | 25 · East of Eden |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **31,509** | **20,480** | **19,854** | **11,165** | **15,159** | **17,454** |
+| **Swimmers** | **31,834** | **20,735** | **20,062** | **11,547** | **15,576** | **17,690** |
+| Afele’s dwarfgoby | — | 2 | — | — | — | — |
 | African basslet | — | — | 1 | — | — | — |
 | African coris | 1 | — | 1 | 1 | 1 | — |
 | Allen’s damsel | — | 10 | 10 | 10 | 10 | 10 |
+| Ambanoro shrimpgoby | — | — | — | — | 2 | 2 |
 | Ambon damsel | — | — | 3 | — | — | — |
 | Andaman butterflyfish | 4 | 4 | 4 | 2 | 4 | 6 |
 | Andaman dottyback | — | — | 1 | — | — | — |
+| Andaman fairy wrasse | — | — | — | — | 5 | 5 |
+| Arc-eye hawkfish | — | 1 | — | — | — | — |
 | Areolate grouper | — | — | — | 1 | — | — |
 | Axilspot hogfish | — | 1 | — | 1 | 1 | 1 |
 | Banana fusilier | — | — | 6 | — | — | 6 |
 | Barcheek trevally | 7 | — | 7 | — | — | — |
+| Barred flagtail | — | — | — | 10 | 10 | — |
+| Barred soapfish | — | — | — | 1 | 1 | — |
 | Barred thicklip | 1 | — | 1 | 1 | 1 | 1 |
 | Batu coris | — | — | 1 | — | — | — |
+| Bay of Bengal hogfish | — | 1 | — | — | — | — |
+| Bearded soapfish | 1 | — | — | — | — | 1 |
 | Bengal snapper | 8 | 8 | — | 8 | 8 | — |
 | Bennett’s butterflyfish | — | 2 | — | — | — | 2 |
 | Bicolor cleaner wrasse | — | — | 1 | — | — | — |
 | Bicolour toby | — | — | — | 1 | — | — |
 | Bigeye barracuda | 7 | 7 | 7 | 7 | 7 | 7 |
+| Bigeye scad | — | — | 32 | 32 | 32 | — |
 | Bigeye snapper | 585 | — | — | — | — | — |
 | Bigeye trevally | 1,824 | 1,648 | 1,591 | 481 | 960 | 348 |
+| Biglip damselfish | — | 2 | — | — | — | — |
 | Bignose unicornfish | 2 | — | — | — | — | — |
+| Bigspot blenny | — | — | — | — | — | 1 |
 | Black and white snapper | 3 | — | — | 3 | — | — |
 | Black pyramid butterflyfish | 91 | — | 102 | — | — | — |
 | Blackaxil chromis | 14 | 14 | — | 14 | 14 | — |
 | Blackback butterflyfish | — | — | 2 | — | — | 2 |
+| Blackbanded trevally | 2 | — | 2 | — | — | — |
 | Blackbar damsel | — | 2 | — | 2 | 2 | — |
+| Blackbelly dwarfgoby | — | 2 | — | — | — | — |
 | Blackbelly triggerfish | — | — | — | — | 1 | — |
 | Blackblotch squirrelfish | — | — | 1 | — | — | 1 |
+| Blackblotched porcupinefish | — | — | — | — | 1 | — |
 | Blackeye rabbitfish | — | 2 | — | — | 2 | 2 |
 | Blackfin dartfish | — | — | — | 3 | — | — |
+| Blackfin shrimpgoby | — | — | — | 2 | — | — |
+| Blackflap blenny | — | — | — | — | — | 1 |
 | Blacksaddled coralgrouper | — | — | — | — | 1 | — |
 | Blackspotted puffer | 1 | 1 | — | — | 1 | — |
 | Blacktail angelfish | 6 | 6 | 4 | — | 6 | 6 |
@@ -881,50 +897,75 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Blackwedged butterflyfish | — | 2 | 2 | 2 | 2 | 2 |
 | Blubberlip snapper | 3 | — | — | — | — | — |
 | Blue and gold damsel | — | — | — | 3 | — | — |
+| Blue blanquillo | — | — | — | — | — | 2 |
 | Blue gudgeon | — | — | 3 | — | — | 3 |
 | Blue ribbon wrasse | — | — | — | — | — | 1 |
 | Blue sea chub | — | — | — | — | — | 2 |
 | Blue triggerfish | 1 | — | 1 | — | 1 | 1 |
 | Blue-and-yellow grouper | 1 | 1 | 1 | 1 | — | 1 |
-| Blue-green chromis | 1,734 | 1,880 | 1,873 | 1,016 | 1,491 | 2,064 |
+| Blue-green chromis | 1,734 | 1,880 | 1,873 | 1,016 | 1,498 | 2,067 |
 | Blue-lined large-eye bream | — | — | — | — | 3 | — |
+| Blue-lined longfin | 1 | — | — | — | — | — |
 | Blue-ringed angelfish | 4 | 6 | — | — | — | — |
+| Blue-spotted blenny | — | — | — | — | — | 1 |
+| Blue-spotted large-eye bream | — | — | — | — | 2 | — |
+| Bluebanded shrimpgoby | — | — | — | — | 2 | 2 |
+| Bluechin triggerfish | — | — | — | — | 3 | 3 |
 | Blueface angelfish | — | — | 2 | — | — | 2 |
 | Blueface dottyback | — | — | — | — | — | 1 |
 | Bluefin trevally | — | — | 4 | — | 4 | — |
 | Bluespine unicornfish | 2 | — | — | — | — | — |
+| Bluespotted cornetfish | — | — | — | 2 | 2 | — |
 | Bluespotted damsel | 2 | — | — | — | — | — |
 | Bluespotted puffer | — | — | — | 1 | — | 1 |
 | Bluespotted tamarin | — | — | — | 1 | — | 1 |
 | Bluestreak cleaner wrasse | 4 | 4 | 4 | 4 | 6 | 4 |
+| Bluestripe herring | 27 | — | 27 | — | — | — |
 | Bluestripe snapper | 1,947 | 935 | 524 | 813 | 431 | 1,199 |
+| Bluestriped fangblenny | — | — | — | — | 1 | — |
 | Blunthead wrasse | — | — | — | 1 | — | — |
+| Boomerang triggerfish | — | — | — | — | 1 | — |
 | Brassy chub | 2 | — | 2 | — | — | — |
 | Brassy trevally | — | 7 | 7 | — | — | 7 |
+| Bridled cardinalfish | 4 | — | — | 4 | 4 | — |
 | Bridled parrotfish | 2 | 2 | — | 2 | 2 | 2 |
 | Broadbarred coral goby | — | — | 1 | — | — | — |
+| Broadstriped cardinalfish | 5 | — | — | 5 | — | — |
+| Brown surgeonfish | 5 | — | — | — | — | — |
 | Brown sweetlips | 2 | — | 2 | 2 | — | — |
 | Brown tang | — | 3 | 3 | 3 | 3 | 3 |
 | Brownspotted spinefoot | — | — | 2 | 2 | — | — |
 | Bumpnose trevally | — | — | 7 | — | — | — |
 | Canarytop wrasse | 2 | 2 | 2 | — | 2 | 2 |
+| Candelamoa parrotfish | — | — | — | — | 4 | 4 |
 | Candycane wrasse | — | — | — | 1 | — | — |
+| Candystripe cardinalfish | 4 | — | — | 4 | — | — |
+| Carolines parrotfish | — | — | — | — | 1 | — |
+| Celebes wrasse | — | 1 | — | — | — | 1 |
 | Checkerboard wrasse | 4 | — | — | 6 | 4 | 4 |
 | Checkered snapper | 3 | — | — | — | — | — |
 | Chevron barracuda | 175 | 144 | 1,437 | — | 720 | 144 |
 | Chevron butterflyfish | — | 1 | — | — | — | 1 |
+| Chinamanfish | — | — | — | 1 | — | — |
+| Chinese trumpetfish | — | — | — | — | 1 | 1 |
+| Chiseltooth wrasse | — | — | — | 1 | — | — |
 | Christmas wrasse | 1 | — | — | — | — | — |
 | Citron goby | — | — | 1 | — | — | — |
 | Clark’s anemonefish | — | — | 3 | — | 3 | — |
 | Cloudy dascyllus | — | 10 | 10 | 10 | 10 | 10 |
 | Cloudy grouper | — | — | — | — | 1 | — |
 | Clown triggerfish | — | — | 1 | — | 1 | — |
+| Cocos goby | — | — | — | — | — | 1 |
+| Comet longfin | — | — | — | — | — | 1 |
 | Common silverbiddy | 4 | — | — | — | — | — |
 | Convict surgeonfish | — | — | — | — | — | 26 |
+| Cook’s cardinalfish | — | — | — | — | — | 4 |
 | Copperband butterflyfish | 4 | 4 | 4 | 8 | 2 | 4 |
 | Coral hind | 2 | 3 | 2 | 2 | 3 | 2 |
+| Coral longfin | — | — | — | — | — | 1 |
 | Coral rabbitfish | 2 | 2 | 2 | 2 | 2 | 2 |
 | Crowned squirrelfish | — | — | — | — | 1 | — |
+| Cryptic wrasse | — | 1 | — | — | — | 1 |
 | Cutribbon wrasse | — | — | — | — | — | 1 |
 | Cylindrical sandperch | — | — | 1 | — | — | — |
 | Daisy parrotfish | 3 | — | — | — | 3 | — |
@@ -932,6 +973,9 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Darkstripe snapper | — | — | 3 | — | — | — |
 | Dash-dot goatfish | 2 | 2 | — | 2 | 2 | — |
 | Deepreef chromis | — | — | 7 | — | — | — |
+| Delagoa threadfin bream | — | — | — | — | — | 6 |
+| Delicate blenny | — | — | — | — | — | 1 |
+| Delicate round herring | 36 | 36 | — | — | — | — |
 | Devil firefish | 1 | 1 | — | — | 1 | — |
 | Diana hogfish | 1 | 1 | — | — | — | 1 |
 | Disappearing wrasse | — | — | — | — | — | 1 |
@@ -940,80 +984,133 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Dotted butterflyfish | — | — | — | — | — | 2 |
 | Doublebar chromis | — | — | — | 4 | — | — |
 | Doublebar goatfish | — | 3 | — | — | — | — |
+| Doublespotted queenfish | 4 | — | 4 | — | — | — |
 | Doubletooth soldierfish | 5 | — | — | — | — | 5 |
+| Downing’s shrimpgoby | — | — | — | — | 2 | 2 |
 | Dusky farmerfish | — | — | 3 | — | — | — |
 | Duskytail grouper | — | 1 | — | — | — | — |
+| Dwarf hawkfish | 1 | — | — | — | — | — |
 | Eclipse hogfish | — | 1 | — | 1 | 1 | — |
 | Elegant unicornfish | — | 2 | 2 | — | 2 | — |
+| Elongate coral goby | — | — | — | — | — | 2 |
 | Elongate surgeonfish | 6 | — | — | — | — | — |
 | Elongate unicornfish | — | — | — | — | — | 3 |
+| Emery’s pygmygoby | — | — | — | — | 4 | — |
 | Emperor angelfish | 3 | — | 2 | 3 | 3 | 3 |
 | Emperor red snapper | 2 | — | 2 | 2 | — | 2 |
 | Epaulette surgeonfish | — | — | 2 | — | 2 | — |
 | Exclamation shrimpgoby | — | — | 1 | 1 | — | — |
+| Exquisite fairy wrasse | 6 | — | — | — | — | — |
+| Eye-bar blenny | — | 1 | — | — | — | — |
+| Eyebar goby | — | — | — | — | 2 | — |
+| Ferocious shrimpgoby | — | — | — | 2 | — | — |
 | Filipino demoiselle | 2 | — | — | — | — | — |
 | Fire goby | — | — | 3 | — | — | 3 |
 | Five-lined cardinalfish | 9 | 9 | — | 9 | — | — |
+| Five-lined coral goby | 2 | — | — | — | — | — |
 | Five-lined snapper | 10 | 10 | 10 | — | 10 | — |
+| Fiveband goby | — | — | — | — | — | 1 |
 | Fivesaddle parrotfish | — | — | 2 | — | — | — |
+| Flagfin shrimpgoby | — | — | — | 2 | — | 2 |
+| Flagtail tilefish | — | — | — | — | — | 2 |
 | Flame anthias | — | — | — | — | 5 | — |
+| Flame pygmygoby | — | — | — | 2 | — | — |
+| Floral fangblenny | 1 | — | — | — | — | — |
+| Floral wrasse | — | 1 | — | — | — | — |
+| Fork-tailed threadfin bream | — | — | — | — | — | 6 |
 | Foursaddle grouper | — | — | 1 | 1 | — | — |
 | Freckled goby | — | — | — | — | — | 1 |
+| Freckled hawkfish | 1 | — | — | — | — | — |
+| Fringelip blenny | — | — | — | — | — | 1 |
+| Fusilier damselfish | — | — | 19 | 19 | — | — |
+| Gardiner’s butterflyfish | 2 | — | — | — | — | — |
 | Ghost cardinalfish | 4 | — | — | 4 | — | — |
 | Giant grouper | — | 1 | — | — | — | — |
 | Giant moray | 6 | 6 | 6 | 3 | 6 | 6 |
 | Giant shrimpgoby | — | — | — | 1 | — | — |
 | Giant trevally | 5 | — | — | — | — | — |
-| Glassfish | 19,817 | 11,158 | 9,810 | 5,959 | 8,223 | 9,957 |
+| Girdled reefgoby | — | — | — | 1 | — | — |
+| Glasseye | 3 | — | — | — | — | 3 |
+| Glassfish | 19,817 | 11,158 | 9,810 | 5,977 | 8,262 | 9,978 |
+| Goldbar shrimpgoby | — | — | — | — | 2 | 2 |
 | Golden damselfish | 7 | 7 | 7 | — | 7 | 7 |
 | Golden snapper | — | 3 | 3 | 3 | — | — |
+| Golden trevally | — | 4 | — | 4 | — | — |
 | Goldengirdled coralfish | — | — | — | 2 | — | — |
+| Goldlined rabbitfish | 7 | — | — | — | — | 7 |
 | Goldribbon wrasse | — | — | 1 | — | — | 1 |
 | Goldsaddle goatfish | — | — | 3 | — | — | — |
+| Goldspot emperor | — | — | — | — | 10 | — |
+| Goldspot goby | — | — | — | — | 2 | — |
+| Gracile lizardfish | — | — | — | — | 1 | — |
 | Greasy grouper | — | — | — | — | 1 | 1 |
 | Great barracuda | 1 | 1 | 1 | 1 | 1 | — |
 | Green birdmouth wrasse | — | 2 | 2 | — | 3 | 2 |
+| Green humphead parrotfish | — | 3 | — | — | 3 | — |
+| Green jobfish | — | — | — | 2 | — | — |
 | Grey demoiselle | — | — | — | 2 | 2 | — |
+| Gulf damselfish | — | — | — | — | 6 | — |
 | Half and half chromis | — | — | — | — | — | 4 |
+| Half-barred reefgoby | 1 | — | — | — | — | — |
 | Halfbarred goby | — | — | — | 1 | — | — |
 | Halfmoon triggerfish | 1 | 1 | — | 1 | 1 | — |
 | Hawksbill turtle | — | — | — | — | 1 | 1 |
 | Hectors goby | — | — | — | 1 | — | — |
 | Herring scad | — | — | 5 | — | — | — |
+| Horn-nosed boxfish | — | — | — | — | 1 | — |
 | Humpback snapper | — | — | — | 2 | — | — |
 | Humpback unicornfish | — | — | — | — | 2 | 2 |
 | Humphead wrasse | — | — | 1 | — | — | 1 |
+| Humpnose bigeye bream | — | 8 | — | — | — | — |
 | Indian damselfish | 6 | 6 | — | — | — | — |
+| Indian dwarfgoby | — | 2 | — | — | — | 2 |
+| Indian mackerel | — | 19 | — | 19 | 19 | — |
 | Indian mimic surgeonfish | — | — | — | 3 | — | — |
 | Indian parrotfish | — | — | 2 | 2 | — | — |
 | Indian sailfin tang | — | — | — | 3 | 3 | — |
+| Indian scad | 23 | 23 | 23 | — | — | — |
 | Indian teardrop butterflyfish | 2 | 2 | 2 | — | 2 | — |
 | Indian threadfish | — | — | — | — | 8 | — |
 | Indian triggerfish | — | 18 | 14 | 14 | 18 | 18 |
 | Indian vagabond butterflyfish | 2 | — | 2 | — | 2 | — |
 | Indian yellowtail angelfish | 2 | 2 | 2 | — | — | — |
+| Iridescent cardinalfish | — | — | — | 3 | — | — |
+| Island trevally | — | 5 | — | — | 5 | — |
 | Jansen’s wrasse | — | 2 | 2 | 2 | 2 | 2 |
 | Jewel damsel | 2 | — | — | 2 | 2 | — |
+| Johnston’s damsel | — | — | — | — | 1 | 1 |
 | Juvenile scarface damsel | — | 2 | 2 | — | 2 | 2 |
+| Kaleidos wrasse | 2 | — | — | — | — | — |
+| Kawakawa tuna | — | 5 | 5 | — | 5 | — |
 | Klein’s butterflyfish | 3 | — | — | — | — | — |
 | Koran angelfish | — | — | 1 | — | — | — |
+| Ladd’s goby | — | — | — | — | — | 1 |
+| Lagoon damselfish | — | — | — | — | 2 | — |
+| Large sand goby | — | — | — | — | — | 1 |
 | Large-spotted sweetlips | — | 2 | — | 2 | 2 | — |
 | Large-toothed cardinalfish | 4 | — | — | 4 | — | — |
 | Lemon damsel | — | 9 | 9 | 9 | 9 | 9 |
+| Leopard blenny | — | — | — | — | — | 1 |
 | Leopard hind | 1 | 1 | 1 | 1 | 1 | 1 |
 | Leopard shark | — | — | — | 1 | — | — |
 | Lieutenant surgeonfish | — | 2 | — | — | — | 2 |
+| Lighthouse lizardfish | — | — | — | — | — | 1 |
 | Lined butterflyfish | 4 | 6 | 4 | 6 | 4 | 4 |
+| Lined rockskipper | — | — | — | — | — | 1 |
 | Lined surgeonfish | — | — | 6 | — | 9 | 10 |
 | Longbarbel goatfish | — | 3 | — | — | — | — |
 | Longfin bannerfish | 14 | 8 | 13 | 16 | 16 | 8 |
 | Longfin batfish | — | — | 13 | — | — | — |
 | Longnose butterflyfish | 3 | — | — | — | — | — |
+| Longnose hawkfish | — | 2 | — | — | — | 2 |
+| Longrakered trevally | 5 | — | 5 | — | — | — |
 | Longspine grouper | — | — | 1 | — | 1 | — |
 | Longtail silverbiddy | — | — | 7 | 7 | 7 | — |
+| Lubbock’s blenny | 1 | 1 | — | — | — | — |
 | Lunar fusilier | — | 9 | 9 | — | — | 9 |
 | Luxury cardinalfish | — | 5 | — | — | 5 | — |
 | Lyretail anthias | — | — | — | — | 8 | — |
+| Lyretail damsel | — | — | — | — | 9 | 9 |
 | Madagascar butterflyfish | — | 2 | 2 | 2 | — | — |
 | Madras snapper | 9 | — | 9 | — | — | 9 |
 | Magnificent foxface | 2 | — | — | — | — | — |
@@ -1022,20 +1119,37 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Mangrove cardinalfish | — | — | 9 | — | — | — |
 | Mangrove red snapper | — | — | 3 | — | — | — |
 | Manyspined damsel | — | — | — | 2 | — | — |
+| Masked triggerfish | — | — | — | — | — | 1 |
+| McCosker’s flasher wrasse | — | — | — | — | — | 7 |
 | Melon butterflyfish | — | 2 | 2 | — | 2 | 2 |
+| Meyer’s cardinalfish | — | — | — | — | 11 | 11 |
+| Midas blenny | 1 | — | — | 1 | — | — |
 | Midnight snapper | 2 | — | — | — | — | — |
+| Milkfish | — | — | 6 | 6 | 6 | — |
+| Mimic fangblenny | — | — | — | 1 | 1 | — |
+| Modest coral goby | 2 | — | — | — | — | — |
 | Moon wrasse | 6 | 6 | 7 | 6 | 7 | 6 |
 | Moontail bullseye | — | — | — | 5 | — | — |
 | Moorish idol | — | 4 | 4 | — | 4 | 4 |
+| Mottled fusilier | 25 | — | 25 | 25 | — | — |
+| Mozambique ghostgoby | — | — | — | — | 2 | 2 |
 | Mud sleeper goby | — | — | — | 1 | — | — |
 | Mule goby | — | — | — | 1 | — | 1 |
 | Multispine angelfish | 2 | — | — | — | — | — |
+| Nalolo blenny | — | — | — | — | 1 | — |
+| Narrow-barred Spanish mackerel | — | 3 | — | — | 3 | — |
 | Narrowlined puffer | — | — | — | — | 1 | — |
 | Nebulous wrasse | — | — | — | 1 | — | — |
+| Neckband goby | — | — | — | — | 1 | — |
 | Night surgeonfish | — | — | 4 | 4 | — | — |
+| Oblique monocle bream | — | — | — | — | 2 | — |
+| Oblique-banded cardinalfish | — | — | — | 3 | — | — |
 | Obscure damsel | — | — | — | 3 | — | — |
 | Oceanic manta ray | — | 1 | 1 | — | — | — |
 | Ocellaris clownfish | — | — | 3 | — | 3 | — |
+| Ocellate soapfish | 1 | 1 | — | — | — | — |
+| Ochre-striped cardinalfish | — | 7 | — | — | — | — |
+| Okinawa pygmygoby | — | 3 | — | — | — | 3 |
 | Oneknife unicornfish | 5 | — | — | 5 | — | — |
 | Onespot demoiselle | 3 | — | — | — | — | — |
 | Onespot snapper | 2 | — | 2 | 2 | 2 | 2 |
@@ -1050,83 +1164,132 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Oriental maori wrasse | — | — | — | — | — | 1 |
 | Oriental sweetlips | 7 | 4 | 7 | 12 | 8 | 6 |
 | Ornate emperor | — | — | — | — | — | 2 |
+| Ornate leopard wrasse | — | — | — | — | — | 1 |
+| Ornate shrimpgoby | — | — | — | — | 2 | — |
+| Oxeye scad | 26 | — | 26 | 26 | — | — |
 | Pacific gregory | — | 3 | — | — | 3 | — |
 | Painted sweetlips | 3 | 3 | — | 3 | — | — |
+| Pale sand goby | — | — | — | 1 | — | — |
 | Peacock grouper | 3 | 3 | — | 3 | 3 | 3 |
+| Peacock razorfish | — | — | — | — | — | 1 |
+| Peacock shrimpgoby | — | — | — | — | — | 1 |
 | Pearly cardinalfish | — | 8 | 8 | 8 | — | 8 |
 | Pearly monocle bream | — | — | — | — | 2 | — |
 | Peppered butterflyfish | — | — | — | 2 | 2 | — |
 | Peters monocle bream | — | — | — | — | — | 3 |
 | Phantom bannerfish | — | — | — | — | — | 3 |
 | Philippine damsel | — | 2 | — | — | — | — |
+| Philippine dartfish | — | 8 | — | — | 8 | 8 |
+| Piano fangblenny | — | 1 | — | — | — | — |
 | Pickhandle barracuda | 44 | 44 | 44 | — | — | — |
 | Pinecone soldierfish | 8 | — | — | 8 | 8 | — |
 | Pink ear emperor | 3 | — | — | — | — | — |
 | Pink squirrelfish | — | 3 | 3 | 3 | 3 | 3 |
 | Pinkbar goby | — | — | — | — | — | 1 |
+| Pinktail triggerfish | — | 3 | — | — | — | — |
 | Plain cardinalfish | 5 | — | — | — | — | — |
 | Potato grouper | — | — | 1 | — | 1 | — |
 | Powderblue surgeonfish | 16 | 30 | 18 | 31 | 29 | 19 |
+| Prasites dwarfgoby | — | — | — | — | — | 2 |
 | Purple firefish | — | — | 3 | — | — | — |
+| Queensland dwarfgoby | — | — | — | 2 | — | — |
 | Raccoon butterflyfish | 2 | 2 | 2 | 2 | 2 | 2 |
+| Raggedfin parrotfish | 2 | — | — | — | — | — |
 | Rainbow runner | — | 14 | — | — | — | — |
 | Randalls fusilier | — | 10 | — | — | — | — |
 | Randalls sleeper | — | — | — | 1 | — | 1 |
 | Red bigeye | — | — | — | — | 9 | — |
+| Red-spotted blenny | — | — | — | — | — | 1 |
 | Redbar anthias | 6 | — | — | — | — | 6 |
+| Redbelly fusilier | — | — | — | 29 | 29 | — |
 | Redcoat squirrelfish | 4 | — | — | 4 | — | — |
+| Redeye goby | 6 | — | — | — | — | — |
 | Redlip parrotfish | 6 | 3 | 5 | 6 | 3 | 9 |
+| Redmarbled lizardfish | — | — | — | 1 | 1 | 1 |
+| Redmouth grouper | — | — | — | — | 1 | — |
 | Redspot coral goby | — | — | 1 | — | — | — |
 | Redtail dottyback | — | — | — | — | — | 1 |
 | Redtooth triggerfish | 39 | 37 | 25 | — | 35 | — |
 | Regal angelfish | 1 | 1 | 1 | 1 | 1 | 1 |
 | Regal demoiselle | 18 | 18 | 18 | — | — | — |
 | Remora | 3 | — | — | — | — | — |
+| Reticulate boxfish | 1 | 1 | — | — | 1 | — |
 | Ring wrasse | 1 | 1 | — | — | — | — |
+| Ringtail cardinalfish | — | — | — | 12 | 12 | — |
 | Ringtail surgeonfish | — | — | 3 | 3 | — | — |
 | Rippled coral goby | — | — | 1 | — | — | — |
+| Rockmover wrasse | — | — | — | — | 2 | 2 |
 | Rollands demoiselle | — | — | — | — | — | 2 |
+| Roundfin goby | — | — | — | — | — | 1 |
 | Roundhead parrotfish | — | — | — | — | — | 3 |
 | Roundspot surgeonfish | 2 | — | — | — | 2 | — |
 | Roving coralgrouper | — | — | 1 | — | — | — |
 | Russell's snapper | 5 | — | — | — | — | — |
 | Rustband parrotfish | 3 | — | 3 | — | 3 | — |
+| Rusty jobfish | — | — | — | — | 2 | — |
 | Sabre squirrelfish | 1 | — | — | — | — | — |
 | Saddle butterflyfish | — | 2 | — | — | — | — |
 | Saddleback red anemonefish | — | — | 2 | — | 2 | — |
+| Saffron shrimpgoby | — | — | — | — | 2 | 2 |
+| Sailfin snapper | — | — | — | 2 | — | 2 |
 | Sammara squirrelfish | 4 | — | — | 4 | — | — |
 | Samoa cardinalfish | 10 | 10 | — | 10 | — | 10 |
+| Samoan silverside | — | 28 | — | — | — | — |
+| Sand lizardfish | — | — | — | 1 | — | 1 |
+| Sand smelt | 34 | — | — | — | — | — |
 | Sapphire damsel | 6 | 6 | — | — | — | — |
 | Scaly chromis | — | 10 | — | — | 10 | 10 |
 | Scaly damsel | — | — | — | — | 2 | 2 |
 | Schooling bannerfish | — | — | — | — | — | 18 |
-| Scissortail fusilier | 1,922 | 1,048 | 1,046 | 669 | 1,219 | 232 |
+| Scissortail fusilier | 1,922 | 1,048 | 1,046 | 669 | 1,224 | 232 |
+| Sclater’s goby | — | — | — | — | — | 1 |
 | Scrawled butterflyfish | — | — | — | — | 2 | 2 |
 | Sebae anemonefish | — | — | 3 | — | 3 | — |
+| Shadow goby | — | — | — | — | — | 1 |
 | Shadowfin soldierfish | — | — | — | 5 | — | — |
+| Shortfin scad | 28 | 28 | — | — | — | — |
 | Shoulderbar soldierfish | — | — | 8 | — | — | — |
+| Shoulderspot goby | — | — | — | — | 1 | — |
+| Signalfin goby | — | — | — | — | — | 1 |
+| Silver moony | — | — | — | 8 | — | 8 |
 | Silverspot squirrelfish | 3 | 3 | — | 3 | 3 | — |
+| Silverstripe round herring | — | 32 | — | 32 | — | — |
 | Singular bannerfish | 2 | — | — | — | — | — |
 | Sixbar angelfish | 1 | 1 | 1 | 1 | 1 | 1 |
 | Sixbar wrasse | 3 | 3 | 3 | 3 | 3 | 3 |
 | Sixblotch hind | 1 | 1 | 1 | — | — | 1 |
+| Sixline soapfish | — | 1 | — | — | 1 | — |
 | Sixline wrasse | 4 | — | — | — | — | 4 |
 | Sixspot goby | — | — | 1 | — | — | — |
 | Skunk anemonefish | — | — | 3 | — | 3 | — |
 | Sky emperor | — | — | — | — | 2 | — |
 | Sleek unicornfish | — | — | 4 | — | — | — |
 | Slender cardinalfish | 8 | — | — | — | 8 | — |
+| Slender fusilier | — | — | 34 | — | 34 | — |
+| Slender grouper | — | — | — | — | 1 | — |
+| Slender pinjalo | — | — | — | — | 9 | 9 |
 | Slender silverbiddy | — | — | — | 7 | — | — |
+| Slender threadfin bream | — | — | — | 7 | — | — |
+| Small sleeper goby | — | — | — | 2 | 2 | — |
+| Smalltooth emperor | — | — | — | — | 3 | — |
+| Smith’s fangblenny | — | — | — | 2 | — | 2 |
 | Smoky chromis | 11 | — | — | 11 | — | — |
+| Snooty wrasse | — | — | — | 1 | — | — |
 | Snubnose grouper | 1 | — | — | — | 1 | — |
+| Snubnose pompano | — | — | — | — | 5 | — |
 | Spangled emperor | — | — | — | 3 | — | 3 |
 | Speckled butterflyfish | — | — | — | — | — | 2 |
 | Spotcheek emperor | — | — | 3 | — | — | 3 |
+| Spotfin porcupinefish | — | — | — | — | 1 | — |
 | Spotnape butterflyfish | — | — | 2 | — | — | — |
 | Spotnape cardinalfish | 7 | — | — | 7 | 7 | — |
+| Spotted boxfish | — | — | — | — | — | 1 |
 | Spotted sharpnose | — | — | 1 | — | — | — |
+| Spotted shrimpgoby | — | — | — | 2 | 2 | — |
 | Squaretail bristletooth | 2 | — | — | — | — | — |
 | Squaretail coralgrouper | — | — | — | 1 | — | 1 |
+| Starry goby | — | — | — | — | — | 2 |
+| Starry triggerfish | — | — | — | — | — | 1 |
 | Starspotted grouper | — | — | — | 1 | 1 | — |
 | Steephead parrotfish | — | — | — | 2 | — | — |
 | Streamlined spinefoot | — | — | — | 2 | — | 2 |
@@ -1135,9 +1298,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Striped monocle bream | — | — | — | — | 3 | 3 |
 | Surge damsel | — | 4 | — | — | 4 | 4 |
 | Swallowtail cardinalfish | 10 | — | — | — | 10 | — |
+| Talang queenfish | 3 | — | — | — | — | — |
+| Target shrimpgoby | — | — | — | 1 | — | 1 |
 | Ternate chromis | — | — | — | — | 10 | — |
 | Threadfin butterflyfish | 102 | 72 | 99 | 79 | 81 | 803 |
 | Threadfin cardinalfish | 7 | — | — | — | — | — |
+| Three-spot cardinalfish | 3 | — | — | 3 | — | — |
 | Threespot angelfish | — | 1 | — | 1 | — | — |
 | Threespot damsel | — | — | — | — | 2 | — |
 | Threespot dascyllus | — | — | 14 | — | — | — |
@@ -1147,16 +1313,28 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Timor wrasse | — | — | — | 1 | — | — |
 | Titan triggerfish | 2 | 3 | 2 | 2 | 3 | 2 |
 | Tomato hind | 1 | — | 1 | — | 1 | — |
+| Toothing basslet | — | 2 | — | — | — | — |
+| Torpedo scad | — | 13 | — | 13 | 13 | — |
+| Transparent dwarfgoby | — | — | — | 2 | — | 2 |
 | Triangle butterflyfish | — | 2 | — | — | — | 2 |
 | Tricolour parrotfish | 2 | 2 | 2 | 2 | — | 2 |
+| Tropical silverside | — | — | — | 26 | 26 | 26 |
 | Troschels parrotfish | — | 3 | 3 | — | — | 3 |
+| Tubelip wrasse | 2 | — | — | — | — | — |
+| Twinspot cardinalfish | — | 2 | — | — | — | 2 |
 | Twinspot chromis | — | 5 | — | — | — | 5 |
 | Two spot wrasse | — | — | 1 | — | — | — |
 | Two-spot banded snapper | 63 | — | 9 | — | 9 | — |
 | Two-spot red snapper | — | 2 | 2 | 2 | 2 | 2 |
 | Twospot bristletooth | — | — | — | 2 | 2 | — |
+| Twospot goby | — | — | — | 1 | 1 | — |
+| Urchin cardinalfish | — | — | — | 7 | — | — |
+| Vagabond butterflyfish | — | — | — | — | 2 | — |
+| Vanikoro sweeper | 21 | — | — | — | — | — |
 | Variable-lined fusilier | 17 | 17 | 17 | 17 | 17 | 17 |
 | Variegated cardinalfish | 9 | 9 | — | — | — | — |
+| Variegated lizardfish | — | — | — | — | — | 1 |
+| Violet demoiselle | 13 | — | — | 13 | 13 | — |
 | Violet soldierfish | — | — | — | 10 | — | — |
 | Vrolics wrasse | — | — | 1 | — | — | 1 |
 | Wards sleeper | — | — | 1 | — | — | — |
@@ -1164,21 +1342,31 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Weber chromis | — | 10 | — | — | — | — |
 | Whale shark | 1 | — | — | — | — | — |
 | Wheelers shrimpgoby | — | — | — | 1 | — | — |
+| Whip coral goby | — | — | — | — | 2 | — |
+| White damsel | — | — | — | 1 | 1 | — |
 | White-collar butterflyfish | 14 | 12 | 15 | 19 | 14 | 13 |
 | White-edged lyretail | — | — | — | 1 | — | — |
+| White-lined dwarfgoby | — | — | — | — | — | 2 |
 | Whitebelly damselfish | 5 | — | 5 | — | 5 | — |
 | Whitecheek monocle bream | 2 | — | — | — | — | — |
 | Whitecheek surgeonfish | — | — | — | — | — | 2 |
 | Whitefin trevally | 6 | — | — | — | — | — |
 | Whitefreckled surgeonfish | — | 2 | 2 | — | — | — |
 | Whitemargin unicornfish | — | 3 | — | — | — | 3 |
+| Whitespotted shrimpgoby | — | — | — | 2 | — | 2 |
 | Whitespotted surgeonfish | — | 5 | — | — | 5 | — |
 | Whitetail damsel | 4 | — | — | — | — | — |
+| Winterbottom’s pygmygoby | — | — | — | — | — | 2 |
 | Wolf cardinalfish | — | — | — | — | 6 | — |
+| Y-bar shrimpgoby | — | — | — | — | 2 | — |
 | Yellow boxfish | 1 | — | 1 | — | 1 | 1 |
 | Yellow longnose butterflyfish | 4 | 4 | 4 | 6 | 4 | 4 |
+| Yellow tilefish | — | — | — | — | 2 | — |
+| Yellow-banded possum wrasse | — | — | — | — | 1 | 1 |
 | Yellow-edged lyretail | — | — | — | — | 1 | — |
-| Yellowback fusilier | 1,245 | 1,976 | 1,145 | 1,036 | 395 | 1,663 |
+| Yellowback anthias | 9 | — | — | — | 9 | — |
+| Yellowback fusilier | 1,245 | 1,976 | 1,145 | 1,040 | 395 | 1,666 |
+| Yellowback tubelip | — | 2 | — | — | — | — |
 | Yellowbar sandperch | — | — | — | 1 | — | — |
 | Yellowbreast damsel | — | — | — | — | 3 | — |
 | Yellowbreast tamarin | — | 1 | 1 | 1 | 1 | 1 |
@@ -1192,11 +1380,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowspotted trevally | 84 | 84 | 108 | 36 | 60 | 72 |
 | Yellowstripe goatfish | 3 | — | 3 | — | — | — |
 | Yellowstripe monocle bream | — | — | — | — | 2 | 2 |
+| Yellowstriped cardinalfish | — | — | — | 9 | — | 9 |
 | Yellowtail barracuda | 464 | 290 | 522 | 58 | 348 | 406 |
 | Yellowtail fusilier | 816 | 534 | 967 | 462 | 612 | 43 |
 | Yellowtail scad | — | 9 | — | — | — | 9 |
 | Yellowtail sergeant | — | 7 | 7 | 7 | 7 | 7 |
 | Yellowtail tamarin | 2 | 2 | 2 | 2 | 2 | 2 |
+| Zebra angelfish | 2 | — | — | — | — | — |
+| Zebra dwarfgoby | 2 | — | — | — | — | — |
+| Zigzag wrasse | — | — | — | 2 | — | — |
+| Zoned dwarfgoby | — | — | — | — | 2 | 2 |
 | Pink anemonefish · entry / slots | 8 / 96 | 0 / 96 | 20 / 96 | — | 2 / 96 | 12 / 96 |
 | **Macro animals** | **72** | **48** | **64** | **31** | **129** | **120** |
 | Banded coral shrimp | 10 | 7 | 8 | 4 | 14 | 13 |
@@ -1227,12 +1420,14 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 26 · Boulder City |
 | --- | --- |
-| **Swimmers** | **19,157** |
+| **Swimmers** | **19,324** |
 | African coris | 1 |
 | Allen’s damsel | 10 |
 | Andaman butterflyfish | 6 |
 | Banded sergeant | 3 |
 | Barcheek trevally | 7 |
+| Beautiful goby | 2 |
+| Belted dwarfgoby | 2 |
 | Bicolour toby | 1 |
 | Bigeye barracuda | 7 |
 | Bigeye trevally | 1,212 |
@@ -1241,8 +1436,10 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Blackaxil chromis | 14 |
 | Blackbar damsel | 2 |
 | Blackblotch squirrelfish | 1 |
+| Blackray shrimpgoby | 2 |
 | Blacktail angelfish | 6 |
 | Blackwedged butterflyfish | 2 |
+| Blue blanquillo | 2 |
 | Blue-and-yellow grouper | 1 |
 | Blue-green chromis | 1,472 |
 | Blue-ringed angelfish | 6 |
@@ -1259,6 +1456,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Checkered snapper | 3 |
 | Chevron barracuda | 1,110 |
 | Cinnabar goatfish | 3 |
+| Clouded lizardfish | 1 |
 | Cloudy dascyllus | 10 |
 | Clown triggerfish | 1 |
 | Common silverbiddy | 4 |
@@ -1267,6 +1465,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Coral rabbitfish | 2 |
 | Darkfin hind | 1 |
 | Dash-dot goatfish | 2 |
+| Diadem goby | 1 |
 | Diana hogfish | 1 |
 | Dory snapper | 8 |
 | Doublebar chromis | 4 |
@@ -1274,22 +1473,34 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Duskytail grouper | 1 |
 | Elegant unicornfish | 2 |
 | Elongate surgeonfish | 6 |
+| Emery’s pygmygoby | 4 |
+| Ferocious shrimpgoby | 2 |
 | Five-lined cardinalfish | 9 |
 | Five-lined snapper | 10 |
+| Flame pygmygoby | 2 |
+| Fork-tailed threadfin bream | 6 |
 | Freckled goatfish | 3 |
+| Freckled hawkfish | 1 |
 | Giant moray | 6 |
 | Glassfish | 11,553 |
 | Goldengirdled coralfish | 2 |
+| Goldmann’s goby | 2 |
 | Goldsaddle goatfish | 3 |
+| Goldspot goby | 2 |
+| Gracile lizardfish | 1 |
 | Great barracuda | 1 |
 | Green birdmouth wrasse | 3 |
+| Gulf damselfish | 6 |
 | Halfmoon triggerfish | 1 |
 | Highfin coralfish | 3 |
 | Indian damselfish | 6 |
+| Indian sailfin anthias | 5 |
 | Indian threadfish | 8 |
 | Jansen’s wrasse | 2 |
+| Jarbua terapon | 7 |
 | Jewel damsel | 2 |
 | Klein’s butterflyfish | 3 |
+| Large sand goby | 1 |
 | Large-spotted sweetlips | 2 |
 | Large-toothed cardinalfish | 4 |
 | Leopard hind | 1 |
@@ -1297,20 +1508,30 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Lined butterflyfish | 6 |
 | Longfin bannerfish | 20 |
 | Lyretail anthias | 8 |
+| Lyretail damsel | 9 |
 | Madagascar butterflyfish | 2 |
+| Masked triggerfish | 1 |
 | Melon butterflyfish | 2 |
+| Michel’s ghostgoby | 1 |
 | Moon wrasse | 11 |
 | Moorish idol | 6 |
+| Mottled fusilier | 25 |
 | Narrowlined puffer | 1 |
+| Needlescaled queenfish | 6 |
+| Notchedfin threadfin bream | 5 |
 | Oneknife unicornfish | 5 |
 | Onestripe fusilier | 19 |
 | Orange-lined cardinalfish | 9 |
 | Orange-lined triggerfish | 3 |
+| Orange-spotted goby | 1 |
 | Orangeshoulder surgeonfish | 2 |
 | Orbicular batfish | 45 |
 | Oriental sweetlips | 9 |
+| Ornate leopard wrasse | 1 |
 | Painted sweetlips | 3 |
+| Pale sand goby | 1 |
 | Peacock grouper | 3 |
+| Peacock razorfish | 1 |
 | Pickhandle barracuda | 44 |
 | Plain cardinalfish | 5 |
 | Powderblue surgeonfish | 27 |
@@ -1322,9 +1543,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Redtooth triggerfish | 41 |
 | Regal angelfish | 1 |
 | Regal demoiselle | 18 |
+| Ringtail cardinalfish | 12 |
 | Ringtail surgeonfish | 3 |
 | Roundhead parrotfish | 3 |
 | Roving coralgrouper | 1 |
+| Saffron shrimpgoby | 2 |
+| Sailfin snapper | 2 |
 | Sammara squirrelfish | 4 |
 | Sapphire damsel | 6 |
 | Scaly chromis | 10 |
@@ -1335,11 +1559,17 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Sixbar angelfish | 1 |
 | Sixbar wrasse | 3 |
 | Sixblotch hind | 1 |
+| Sixline soapfish | 1 |
+| Slender fusilier | 34 |
+| Smallspotted dart | 7 |
 | Smoky chromis | 11 |
+| Spinecheek goby | 1 |
+| Spotfin porcupinefish | 1 |
 | Spotted unicornfish | 3 |
 | Starspotted grouper | 1 |
 | Steephead parrotfish | 2 |
 | Striped monocle bream | 3 |
+| Target shrimpgoby | 1 |
 | Ternate chromis | 10 |
 | Threadfin butterflyfish | 99 |
 | Threespot damsel | 2 |
@@ -1348,13 +1578,17 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Tricolour parrotfish | 2 |
 | Two-spot banded snapper | 9 |
 | Variegated cardinalfish | 9 |
+| Variegated lizardfish | 1 |
 | Violet soldierfish | 10 |
 | Wavy-lined grouper | 1 |
 | Wedge-tail triggerfish | 1 |
+| White damsel | 1 |
 | White-collar butterflyfish | 24 |
 | Whitefreckled surgeonfish | 2 |
 | Whitetail damsel | 4 |
+| Y-bar shrimpgoby | 2 |
 | Yellow longnose butterflyfish | 6 |
+| Yellow shrimpgoby | 2 |
 | Yellowback fusilier | 431 |
 | Yellowfin goatfish | 7 |
 | Yellowfin surgeonfish | 2 |
@@ -1389,15 +1623,19 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 4 · Hin Daeng | 5 · Hin Muang | 8 · Shark Point | 9 · King Cruiser Wreck | 20 · Koh Bida Nok | 21 · Koh Bida Nai |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **18,169** | **16,576** | **20,570** | **21,045** | **17,017** | **16,306** |
+| **Swimmers** | **18,472** | **16,874** | **20,746** | **21,045** | **17,230** | **16,472** |
 | Adorned wrasse | — | — | — | — | 1 | — |
+| Afele’s dwarfgoby | 2 | — | — | — | — | — |
 | African coris | 1 | — | — | — | — | — |
 | African pompano | 7 | 7 | — | 7 | — | — |
 | Allen’s damsel | — | — | 10 | — | 10 | 10 |
+| Ambanoro shrimpgoby | — | — | 2 | — | — | — |
 | Ambon damsel | — | 3 | — | — | — | — |
 | Andaman butterflyfish | 4 | 4 | 4 | — | 4 | 2 |
 | Andaman dottyback | — | — | 1 | — | — | — |
+| Andaman fairy wrasse | — | 5 | — | — | — | — |
 | Arabian dartfish | — | 3 | — | — | 3 | — |
+| Arc-eye hawkfish | — | — | — | — | — | 1 |
 | Areolate grouper | 1 | — | 1 | — | — | — |
 | Axilspot hogfish | 1 | — | 1 | — | — | — |
 | Banana fusilier | — | 6 | — | — | 6 | — |
@@ -1405,22 +1643,36 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Banded sergeant | — | — | — | — | 3 | — |
 | Barcheek trevally | — | — | — | — | 7 | — |
 | Barred large-eye bream | — | 2 | 2 | — | — | — |
+| Barred soapfish | — | — | — | — | 1 | — |
 | Barred thicklip | — | — | 1 | — | 1 | — |
+| Bay of Bengal hogfish | — | 1 | 1 | — | — | — |
+| Bearded soapfish | — | 1 | — | — | — | — |
+| Beautiful dartfish | — | — | — | — | 7 | — |
+| Beautiful goby | — | — | — | — | 2 | — |
+| Belted dwarfgoby | — | — | — | — | — | 2 |
 | Bengal snapper | 8 | — | — | — | 8 | — |
+| Bicolor blenny | 1 | — | — | — | — | 1 |
 | Bicolor cleaner wrasse | — | — | — | — | 1 | — |
 | Bicolour toby | 1 | — | — | — | — | — |
 | Bigeye barracuda | 7 | 7 | 7 | — | 7 | 109 |
 | Bigeye snapper | — | 687 | 942 | — | — | 22 |
 | Bigeye trevally | 1,440 | 1,384 | 290 | 1,392 | 960 | 116 |
+| Biglip damselfish | — | — | 2 | — | — | — |
 | Bignose unicornfish | 2 | — | — | — | — | — |
 | Bigscale soldierfish | 10 | — | 10 | — | — | — |
+| Bigspot blenny | — | — | 1 | — | — | — |
 | Black and white snapper | 3 | — | — | — | — | — |
 | Black dotted sandperch | — | — | — | — | — | 1 |
 | Black pyramid butterflyfish | 93 | 87 | — | — | — | — |
 | Blackaxil chromis | — | — | 14 | — | 14 | — |
 | Blackback butterflyfish | — | — | 2 | — | — | 2 |
 | Blackbar damsel | — | — | 2 | — | 2 | 2 |
+| Blackbelly dwarfgoby | — | 2 | — | — | — | — |
+| Blackblotched porcupinefish | — | — | — | — | 1 | 1 |
 | Blackfin dartfish | — | — | 3 | — | — | — |
+| Blackfin shrimpgoby | — | — | 2 | — | 2 | — |
+| Blackflap blenny | — | — | — | — | 1 | — |
+| Blackray shrimpgoby | — | — | 2 | — | — | 2 |
 | Blacksaddled coralgrouper | — | 1 | — | 1 | — | — |
 | Blackspot sergeant | — | — | 4 | — | 4 | 4 |
 | Blackstriped dottyback | — | — | 1 | — | — | — |
@@ -1436,34 +1688,53 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Blue ribbon wrasse | — | — | — | — | — | 1 |
 | Blue sea chub | 2 | — | — | — | — | 2 |
 | Blue-and-yellow grouper | 1 | — | — | — | — | — |
-| Blue-green chromis | 1,391 | 1,276 | 1,778 | 1,167 | 1,482 | 1,570 |
+| Blue-dashed blenny | — | — | — | — | 1 | 1 |
+| Blue-green chromis | 1,396 | 1,281 | 1,778 | 1,167 | 1,485 | 1,572 |
+| Blue-lined longfin | 1 | — | — | — | — | — |
 | Blue-ringed angelfish | 6 | 6 | — | 10 | — | — |
+| Blue-spotted blenny | — | — | — | — | 1 | 1 |
+| Blue-spotted large-eye bream | — | — | 2 | — | 2 | — |
+| Blue-spotted shrimpgoby | — | — | 2 | — | 2 | — |
 | Blueband goby | — | 1 | — | — | — | — |
+| Bluebanded shrimpgoby | — | — | — | — | 2 | — |
 | Blueface dottyback | — | — | 1 | — | — | — |
 | Bluefin trevally | — | — | — | 4 | — | — |
 | Bluefin unicornfish | — | 3 | — | — | — | 3 |
 | Bluegirdled angelfish | — | — | — | — | 1 | — |
+| Bluespotted cornetfish | 2 | — | — | — | — | — |
 | Bluespotted puffer | — | 1 | — | — | — | — |
 | Bluestreak cleaner wrasse | 4 | 6 | 6 | — | 4 | 6 |
+| Bluestripe herring | 27 | — | — | — | — | — |
 | Bluestripe snapper | 1,009 | 431 | 1,643 | 1,527 | 2,501 | 1,217 |
+| Bluestriped fangblenny | 1 | — | — | — | — | 1 |
+| Blunt snout damselfish | — | — | — | — | 1 | 1 |
 | Blunthead wrasse | — | — | — | — | — | 1 |
+| Boomerang triggerfish | — | — | — | — | 1 | — |
 | Brassy trevally | — | — | 7 | — | — | — |
 | Bridled parrotfish | 2 | 2 | — | — | — | — |
 | Broadbarred coral goby | — | — | 1 | — | 1 | 1 |
 | Broadbarred shrimpgoby | — | — | 1 | — | — | — |
+| Brown surgeonfish | — | — | — | — | 5 | — |
 | Brown sweetlips | — | — | 2 | — | 2 | — |
 | Brown tang | 3 | 3 | 3 | — | 3 | 3 |
 | Brown-marbled grouper | — | 1 | — | 1 | — | — |
 | Brownspotted spinefoot | — | — | — | — | — | 2 |
 | Brownstripe snapper | — | — | — | — | 6 | 6 |
+| Brushtooth lizardfish | — | — | 1 | — | — | 1 |
 | Bumpnose trevally | — | — | — | 7 | — | — |
 | Camouflage grouper | — | — | 1 | — | 1 | — |
 | Canarytop wrasse | 2 | 2 | — | — | — | — |
+| Candelamoa parrotfish | 4 | — | — | — | — | — |
 | Candycane wrasse | — | — | — | — | — | 1 |
+| Carolines parrotfish | — | — | — | — | — | 1 |
+| Celebes wrasse | — | — | — | — | — | 1 |
 | Checkerboard wrasse | — | — | 4 | — | 4 | 6 |
 | Checkered snapper | — | — | 3 | — | — | 3 |
+| Chestnut blenny | — | — | 1 | — | 1 | — |
 | Chevron barracuda | 238 | 726 | 284 | 1,046 | 108 | 180 |
 | Chevron butterflyfish | — | — | — | — | 1 | — |
+| Chinamanfish | — | 1 | — | — | — | — |
+| Chiseltooth wrasse | — | — | — | — | 1 | — |
 | Christmas wrasse | — | — | — | — | 1 | — |
 | Cinnabar goatfish | — | — | — | — | — | 3 |
 | Citron goby | — | — | 1 | — | 1 | 1 |
@@ -1471,69 +1742,125 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Cloudy dascyllus | — | — | 10 | — | 10 | 10 |
 | Cloudy grouper | — | — | — | 1 | — | — |
 | Coastal trevally | — | 5 | 5 | 5 | 5 | — |
+| Cocos goby | — | — | 1 | — | 1 | — |
+| Comet longfin | 1 | 1 | — | — | — | — |
 | Common silverbiddy | 4 | — | — | — | — | 4 |
 | Convict surgeonfish | — | — | 25 | — | 23 | 36 |
+| Cook’s cardinalfish | — | — | 4 | — | — | — |
 | Copperband butterflyfish | 4 | 4 | 6 | 10 | 2 | 6 |
+| Coral hawkfish | — | — | — | — | — | 1 |
 | Coral hind | 2 | 3 | — | — | 2 | — |
+| Coral longfin | 1 | — | — | — | — | 1 |
 | Coral rabbitfish | 2 | 2 | 2 | — | 2 | 2 |
 | Crimson snapper | — | — | — | — | 3 | — |
+| Cryptic wrasse | 1 | — | — | — | — | — |
 | Cylindrical sandperch | — | 1 | — | — | — | — |
 | Darkbanded fusilier | — | 8 | 8 | — | — | — |
 | Dash-dot goatfish | — | — | 2 | — | 2 | 2 |
+| Decorated goby | — | — | — | — | 1 | — |
 | Deepreef chromis | — | 7 | — | — | 7 | — |
+| Delicate blenny | — | — | — | — | — | 1 |
 | Devil firefish | 1 | 1 | 1 | 1 | 1 | — |
+| Diadem goby | — | — | 1 | — | — | — |
 | Diagonal shrimpgoby | — | 1 | — | — | 1 | 1 |
 | Diana hogfish | — | 1 | — | — | — | — |
 | Dory snapper | — | — | 8 | 8 | 8 | 8 |
+| Dotted parrotfish | — | — | — | — | 3 | 3 |
 | Doublebar chromis | 4 | — | — | — | 4 | — |
 | Doublebar goatfish | — | 3 | — | — | 3 | — |
+| Doublespotted queenfish | 4 | — | — | — | — | — |
 | Doubletooth soldierfish | 5 | — | — | — | — | — |
+| Downing’s shrimpgoby | — | — | 2 | — | — | — |
+| Dusky blenny | — | — | 1 | — | 1 | 1 |
 | Dusky dottyback | — | — | — | — | 1 | — |
 | Dusky farmerfish | — | — | — | — | 3 | — |
+| Dusky frillgoby | — | — | — | — | 1 | 1 |
+| Dusky tilefish | — | — | 2 | — | 2 | — |
+| Dussumier’s blenny | — | — | 1 | — | 1 | — |
+| Dwarf hawkfish | 1 | — | — | — | — | — |
 | Eclipse hogfish | — | — | 1 | — | 1 | 1 |
+| Elongate coral goby | — | — | — | — | — | 2 |
 | Elongate surgeonfish | 6 | 6 | — | — | — | — |
 | Elongate unicornfish | 3 | — | — | — | — | — |
 | Emperor angelfish | 3 | — | — | — | 3 | — |
 | Emperor red snapper | — | — | — | 2 | 2 | — |
 | Exclamation shrimpgoby | — | — | — | — | — | 1 |
+| Eye-bar blenny | — | — | — | — | — | 1 |
+| Eyebar goby | — | — | 2 | — | — | — |
+| Feather goby | — | — | 1 | — | — | 1 |
 | Filipino demoiselle | 2 | 2 | — | — | — | — |
 | Five-lined cardinalfish | — | — | 9 | — | 9 | 9 |
 | Five-lined snapper | 10 | 10 | 10 | — | — | 10 |
+| Fiveband goby | — | — | — | — | — | 1 |
 | Fivesaddle parrotfish | — | — | — | — | — | 2 |
+| Flagtail tilefish | — | — | 2 | — | — | 2 |
 | Flame anthias | — | 5 | — | — | — | — |
+| Floral fangblenny | — | — | — | — | 1 | 1 |
+| Fork-tailed threadfin bream | — | — | — | — | 6 | — |
 | Foursaddle grouper | — | 1 | — | — | — | — |
 | Freckled goatfish | — | — | 3 | — | — | 3 |
 | Freckled goby | — | 1 | — | — | — | — |
+| Freckled hawkfish | 1 | — | — | — | — | — |
+| Fringelip blenny | — | — | 1 | — | — | — |
+| Fusilier damselfish | 19 | — | — | — | — | — |
+| Gardiner’s butterflyfish | — | — | — | — | — | 2 |
 | Ghost cardinalfish | — | — | — | — | 4 | — |
 | Giant moray | 6 | 6 | 6 | — | 6 | 6 |
 | Giant shrimpgoby | — | — | 1 | — | — | — |
-| Glassfish | 9,878 | 7,927 | 10,474 | 7,898 | 9,000 | 9,283 |
+| Girdled reefgoby | — | — | — | — | 1 | — |
+| Glasseye | — | — | 3 | — | — | — |
+| Glassfish | 9,906 | 7,955 | 10,474 | 7,898 | 9,020 | 9,299 |
+| Goldbar shrimpgoby | — | — | — | — | — | 2 |
 | Golden damselfish | 7 | 7 | — | — | 7 | — |
+| Goldmann’s goby | — | — | 2 | — | 2 | — |
 | Goldsaddle goatfish | — | — | 3 | — | — | — |
+| Goldspot emperor | — | — | — | — | 10 | — |
+| Goldspot goby | — | — | — | — | — | 2 |
 | Goldstripe wrasse | — | — | 1 | — | — | 1 |
+| Gracile lizardfish | — | — | — | — | 1 | — |
 | Great barracuda | 1 | 1 | 1 | — | 1 | 1 |
 | Green birdmouth wrasse | 2 | 2 | — | — | 2 | — |
+| Green dwarfgoby | — | — | 2 | — | — | 2 |
+| Green humphead parrotfish | — | — | — | — | 3 | — |
+| Green jobfish | — | 2 | — | — | — | — |
 | Grey demoiselle | — | — | — | — | — | 2 |
+| Gulf damselfish | — | — | — | — | 6 | — |
 | Half and half chromis | — | — | — | — | — | 4 |
+| Half-barred reefgoby | 1 | — | — | — | 1 | — |
 | Halfbarred goby | — | — | — | — | — | 1 |
 | Halfmoon triggerfish | 1 | — | 1 | — | 1 | 1 |
 | Harlequin sweetlips | — | — | — | 5 | 3 | 3 |
 | Hawksbill turtle | — | — | 1 | — | 1 | 1 |
 | Hectors goby | — | — | — | — | — | 1 |
+| Herre’s dwarfgoby | — | — | 1 | — | 1 | — |
 | Herring scad | — | 5 | 5 | — | — | — |
 | Honeycomb grouper | — | — | 3 | — | — | 3 |
 | Humpback snapper | — | — | 2 | — | — | — |
+| Humpnose bigeye bream | — | — | 8 | — | — | — |
+| Immaculate puffer | — | — | 1 | — | — | 1 |
 | Indian damselfish | — | — | 6 | — | 6 | — |
+| Indian mackerel | — | 19 | — | — | — | — |
 | Indian parrotfish | — | — | — | — | 2 | — |
+| Indian sailfin anthias | — | 5 | — | — | — | — |
 | Indian sailfin tang | 3 | — | — | — | — | — |
+| Indian scad | — | 23 | — | — | — | — |
 | Indian threadfish | 8 | 8 | — | — | — | — |
 | Indian triggerfish | — | — | — | — | 22 | — |
 | Indian vagabond butterflyfish | — | — | 2 | — | — | 2 |
+| Iridescent cardinalfish | — | 3 | — | — | 3 | — |
+| Island trevally | — | 5 | — | — | — | — |
 | Jansen’s wrasse | 2 | 2 | — | — | — | 2 |
+| Jarbua terapon | — | — | — | — | — | 7 |
 | Jewel damsel | 2 | — | 2 | — | 2 | — |
+| Jewelled blenny | — | — | — | — | 1 | — |
 | Juvenile scarface damsel | — | — | — | — | 2 | 2 |
+| Kaleidos wrasse | — | — | — | — | 2 | — |
+| King soldier bream | — | — | 2 | — | 2 | — |
 | Klein’s butterflyfish | 3 | 3 | — | — | — | — |
 | Koran angelfish | — | — | 1 | — | — | 1 |
+| Lagoon damselfish | 2 | — | — | — | 2 | — |
+| Large sand goby | — | — | — | — | — | 1 |
+| Large whip goby | — | — | — | — | — | 2 |
 | Large-spotted sweetlips | 2 | — | 2 | — | — | — |
 | Large-toothed cardinalfish | — | — | 4 | 4 | 4 | 4 |
 | Latticed butterflyfish | — | — | — | — | 2 | 2 |
@@ -1542,13 +1869,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Leopard hind | — | 1 | — | — | — | — |
 | Leopard shark | — | — | 1 | — | 1 | 1 |
 | Lieutenant surgeonfish | — | — | — | — | — | 2 |
+| Lighthouse lizardfish | — | — | 1 | — | 1 | — |
 | Lined butterflyfish | 4 | 6 | 4 | 10 | — | 4 |
+| Lined rockskipper | — | — | 1 | — | — | 1 |
 | Lined tamarin | — | 1 | — | — | — | — |
 | Longface emperor | — | — | 3 | — | — | 3 |
 | Longfin bannerfish | 11 | 14 | 14 | 31 | 12 | 13 |
 | Longfin batfish | 9 | — | — | — | — | — |
 | Longfin emperor | — | 3 | — | — | — | — |
 | Longnose butterflyfish | — | — | 3 | — | 3 | — |
+| Longnose hawkfish | — | — | — | — | 2 | — |
 | Longspine grouper | — | — | 1 | — | — | — |
 | Longtail silverbiddy | 7 | — | — | — | — | — |
 | Lunartail snapper | — | — | — | — | — | 2 |
@@ -1560,7 +1890,11 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Mangrove cardinalfish | — | — | — | 9 | — | — |
 | Mangrove red snapper | — | — | — | — | — | 3 |
 | Map puffer | — | — | 1 | — | 1 | — |
+| Masked triggerfish | — | — | — | — | — | 1 |
+| McCosker’s flasher wrasse | — | — | — | — | — | 7 |
 | Melon butterflyfish | — | — | — | — | 2 | 2 |
+| Meyer’s cardinalfish | 11 | — | — | — | — | — |
+| Michel’s ghostgoby | — | — | — | — | 1 | — |
 | Midnight snapper | 2 | — | — | — | — | 2 |
 | Monofin dartfish | — | — | 3 | — | — | — |
 | Moon wrasse | 6 | 6 | 7 | 18 | 6 | 5 |
@@ -1569,17 +1903,26 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Mud sleeper goby | — | — | 1 | — | — | — |
 | Mule goby | — | — | — | — | 1 | — |
 | Multispine angelfish | — | 2 | — | — | — | — |
+| Nalolo blenny | — | — | — | — | 1 | 1 |
+| Narrow-barred Spanish mackerel | 3 | — | — | — | — | — |
 | Narrowlined puffer | — | — | — | — | 1 | — |
+| Needlescaled queenfish | 6 | 6 | — | — | — | — |
 | Night surgeonfish | 4 | 4 | — | — | — | — |
 | Nocturnal goby | — | — | 1 | — | — | 1 |
+| Notchedfin threadfin bream | — | — | — | — | 5 | — |
+| Oblique monocle bream | — | — | — | — | — | 2 |
+| Oblique-banded cardinalfish | — | 3 | — | — | 3 | — |
 | Obscure damsel | — | 3 | — | — | — | — |
 | Oceanic manta ray | 1 | 1 | — | — | — | — |
 | Ocellaris clownfish | — | — | 3 | — | — | 3 |
+| Ochre-striped cardinalfish | — | — | 7 | — | — | — |
+| Okinawa pygmygoby | — | 3 | — | — | — | — |
 | Onespot demoiselle | — | — | 3 | — | 3 | — |
 | Onespot snapper | — | — | — | — | 2 | — |
 | Onestripe fusilier | 19 | 19 | 19 | — | 19 | 19 |
 | Orange-lined triggerfish | 3 | 2 | 2 | 5 | 3 | 3 |
 | Orange-spotted emperor | — | — | — | — | 2 | — |
+| Orange-spotted goby | — | — | 1 | — | — | 1 |
 | Orange-spotted grouper | — | — | — | — | 1 | — |
 | Orange-spotted sleeper | — | — | 1 | — | 1 | — |
 | Orangespotted spinefoot | — | — | 3 | — | 3 | 3 |
@@ -1587,32 +1930,45 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Oriental maori wrasse | — | — | 1 | — | — | 1 |
 | Oriental sweetlips | 8 | 9 | 11 | 19 | 10 | 10 |
 | Ornate emperor | — | — | — | — | 2 | — |
+| Ornate goby | — | — | 2 | — | 2 | — |
+| Ornate shrimpgoby | — | — | 2 | — | — | 2 |
+| Oxeye scad | — | 26 | — | — | — | — |
 | Pacific gregory | 3 | — | — | — | — | — |
 | Painted sweetlips | — | — | 3 | 3 | 3 | 3 |
+| Palette surgeonfish | — | — | 5 | — | — | — |
 | Peacock grouper | 3 | — | — | — | 2 | 3 |
+| Peacock razorfish | — | — | 1 | — | — | — |
+| Peacock shrimpgoby | — | — | — | — | 1 | — |
 | Pearly monocle bream | — | 2 | — | — | — | — |
 | Peppered butterflyfish | — | — | — | — | 2 | — |
 | Phantom bannerfish | — | — | — | — | — | 3 |
 | Philippine damsel | 2 | — | — | — | — | — |
+| Piano fangblenny | — | — | — | — | 1 | — |
 | Picasso triggerfish | — | — | 3 | — | 3 | 3 |
 | Pickhandle barracuda | 44 | 44 | 44 | — | 44 | 44 |
 | Pinecone soldierfish | — | — | — | — | 8 | — |
 | Pink squirrelfish | 3 | — | 3 | — | 3 | — |
 | Pinkbanded wrasse | — | 1 | 1 | — | — | 1 |
 | Pinkbar goby | — | — | — | — | 1 | — |
+| Pinktail triggerfish | 3 | — | — | — | — | — |
 | Pinnate batfish | — | 13 | — | — | — | — |
 | Plain cardinalfish | 5 | — | — | — | — | — |
 | Powderblue surgeonfish | 20 | 17 | 18 | — | 7 | 18 |
+| Prasites dwarfgoby | — | — | 2 | — | — | — |
 | Purple firefish | — | — | 3 | — | — | — |
 | Raccoon butterflyfish | 2 | 2 | 2 | — | 2 | 2 |
+| Raggedfin parrotfish | — | — | — | — | 2 | — |
 | Randalls fusilier | — | 10 | — | — | — | — |
 | Red barracuda | — | — | 15 | — | 15 | 15 |
 | Red bigeye | 9 | — | — | 9 | — | — |
 | Red shoulder wrasse | — | — | — | — | — | 1 |
 | Redbar anthias | — | 6 | 6 | — | — | — |
 | Redbarred sandperch | — | 1 | 1 | — | — | — |
+| Redbelly fusilier | 29 | 29 | — | — | — | — |
 | Redcoat squirrelfish | — | — | 4 | 4 | 4 | 4 |
+| Redeye goby | — | — | — | — | 6 | — |
 | Redlip parrotfish | 9 | 6 | 6 | — | 9 | 10 |
+| Redmouth grouper | — | 1 | 1 | — | — | — |
 | Redspot coral goby | — | — | 1 | — | 1 | 1 |
 | Redtooth triggerfish | 39 | 31 | — | — | — | — |
 | Regal angelfish | 1 | 1 | 1 | — | 1 | 1 |
@@ -1620,24 +1976,40 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Ring wrasse | — | — | 1 | — | — | — |
 | Ringtail surgeonfish | — | — | 3 | — | — | — |
 | Rippled coral goby | — | — | 1 | — | 1 | 1 |
+| Rockmover wrasse | — | — | — | — | 2 | — |
 | Rollands demoiselle | — | 2 | — | — | — | 2 |
+| Roundfin goby | — | — | — | — | — | 1 |
 | Roundspot surgeonfish | 2 | — | — | — | — | — |
 | Roving coralgrouper | — | — | — | 1 | — | — |
 | Russell's snapper | — | — | — | 5 | — | 5 |
+| Rusty jobfish | 2 | 2 | — | — | — | — |
 | Sabre squirrelfish | — | — | — | — | 1 | — |
 | Saddle butterflyfish | — | — | — | — | 2 | — |
 | Saddleback red anemonefish | — | — | 2 | — | — | 2 |
 | Sammara squirrelfish | — | — | 4 | 4 | 4 | 4 |
+| Samoan silverside | 28 | — | — | — | — | — |
+| Sand lizardfish | — | — | 1 | — | — | — |
+| Sand smelt | — | — | 34 | — | 34 | — |
 | Sapphire damsel | — | — | 6 | — | 6 | 6 |
 | Sawtooth barracuda | — | — | — | — | 14 | — |
 | Scaly damsel | — | 2 | — | — | — | — |
-| Scissortail fusilier | 974 | 1,191 | 464 | 1,610 | 566 | 406 |
+| Scissortail fusilier | 974 | 1,195 | 464 | 1,610 | 569 | 406 |
+| Sclater’s goby | — | — | — | — | — | 1 |
 | Sebae anemonefish | — | — | 3 | — | — | 3 |
+| Shadow goby | — | — | 1 | — | — | — |
 | Shadowfin soldierfish | — | — | 5 | — | — | — |
+| Shortfin scad | 28 | 28 | — | — | — | — |
+| Shorthead fangblenny | 1 | — | — | — | 1 | 1 |
 | Shoulderbar soldierfish | 8 | — | — | — | 8 | — |
+| Shoulderspot goby | — | — | — | — | — | 1 |
 | Sidespot goatfish | 2 | — | 2 | — | — | — |
+| Signalfin goby | — | — | — | — | 1 | 1 |
+| Silver moony | — | — | 8 | — | 8 | — |
 | Silverspot squirrelfish | 3 | 3 | 3 | — | — | 3 |
+| Silverstripe round herring | 32 | 32 | — | — | — | — |
+| Similar damselfish | — | — | 9 | — | 9 | 9 |
 | Singapore parrotfish | — | 2 | 2 | — | — | 2 |
+| Singlebar damsel | — | — | — | — | — | 1 |
 | Singular bannerfish | — | — | — | — | 2 | — |
 | Sixbar angelfish | 1 | 1 | 1 | — | 1 | 1 |
 | Sixbar wrasse | 3 | — | 3 | — | 3 | — |
@@ -1647,21 +2019,41 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Sky emperor | — | 2 | — | — | — | — |
 | Sleek unicornfish | 4 | 4 | — | — | — | — |
 | Slender cardinalfish | 8 | — | 8 | — | — | — |
+| Slender fusilier | — | 34 | — | — | — | — |
+| Slender grouper | — | — | — | — | 1 | 1 |
+| Slender pinjalo | — | — | — | — | — | 9 |
 | Slender silverbiddy | 7 | — | 7 | — | — | — |
+| Slender threadfin bream | — | — | 7 | — | — | — |
+| Small sleeper goby | — | — | 2 | — | — | — |
+| Smallspotted dart | — | — | — | — | 7 | — |
+| Smalltooth emperor | — | — | — | — | 3 | — |
+| Smith’s fangblenny | — | — | — | — | 2 | — |
 | Smoky chromis | — | — | — | — | 11 | 11 |
+| Snooty wrasse | — | — | — | — | 1 | — |
 | Spangled emperor | — | — | — | — | — | 3 |
 | Speckled butterflyfish | — | — | 2 | — | 2 | — |
+| Spinecheek goby | — | — | 1 | — | — | 1 |
 | Spot-tail dartfish | — | — | 3 | — | — | 3 |
 | Spotcheek emperor | — | 3 | — | — | — | — |
 | Spotnape butterflyfish | — | — | — | — | 2 | — |
 | Spotnape cardinalfish | — | — | — | 7 | — | — |
+| Spotted boxfish | — | — | — | — | 1 | — |
+| Spotted coral blenny | 1 | — | — | — | 1 | — |
+| Spotted dwarfgoby | — | — | — | — | 2 | 2 |
+| Spotted shrimpgoby | — | — | 2 | — | — | — |
+| Spotted-fin flaphead goby | — | — | 1 | — | — | — |
 | Squaretail coralgrouper | — | — | 1 | — | — | — |
+| Starry goby | — | — | — | — | 2 | — |
 | Starry puffer | — | — | — | — | 1 | — |
+| Starry triggerfish | — | — | — | — | — | 1 |
 | Steinitz shrimpgoby | — | — | 1 | — | — | 1 |
 | Streamlined spinefoot | — | — | — | — | — | 2 |
 | Striated surgeonfish | — | — | — | — | 3 | 3 |
+| Striped pygmygoby | 2 | — | — | — | — | — |
 | Surge damsel | — | — | — | — | 4 | 4 |
+| Surge wrasse | 3 | — | 3 | — | — | — |
 | Swallowtail cardinalfish | 10 | 10 | — | — | — | — |
+| Talang queenfish | 3 | — | — | — | — | — |
 | Ternate chromis | — | 10 | — | — | — | — |
 | Threadfin butterflyfish | 108 | 99 | 99 | 106 | 83 | 693 |
 | Threadfin cardinalfish | — | — | 7 | 7 | — | — |
@@ -1671,41 +2063,58 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Timor wrasse | — | 1 | — | — | — | — |
 | Titan triggerfish | 2 | 2 | 2 | — | 1 | 2 |
 | Tomato hind | 1 | 1 | — | — | — | — |
+| Toothing basslet | — | 2 | — | — | — | — |
+| Transparent dwarfgoby | 2 | — | — | — | — | — |
 | Triangle butterflyfish | — | — | — | — | — | 2 |
 | Tricolour parrotfish | 2 | 2 | — | — | — | 2 |
+| Tropical silverside | 26 | — | — | — | — | — |
+| Tubelip wrasse | 2 | — | — | — | 2 | — |
 | Twinspot chromis | 5 | — | — | — | — | 5 |
 | Two-lined monocle bream | — | 3 | — | — | 3 | — |
 | Two-spot banded snapper | — | 9 | — | — | — | — |
 | Two-spot red snapper | 2 | 2 | — | — | — | — |
 | Twospot bristletooth | — | — | 2 | — | 2 | — |
 | Twospot demoiselle | — | — | 2 | — | — | 2 |
+| Urchin cardinalfish | — | — | — | — | — | 7 |
+| Vagabond butterflyfish | — | — | — | — | — | 2 |
+| Vanikoro sweeper | — | 21 | — | — | — | 21 |
 | Variable-lined fusilier | 17 | 17 | 17 | — | 17 | — |
 | Variegated cardinalfish | — | 9 | — | — | — | — |
 | Vermiculate angelfish | — | — | — | — | 2 | — |
 | Vermiculated spinefoot | — | — | 4 | — | 4 | — |
+| Violet demoiselle | — | — | 13 | — | — | — |
 | Wards sleeper | — | — | 1 | — | — | — |
 | Wavy-lined grouper | 1 | — | — | — | — | — |
 | Weber chromis | — | 10 | — | — | 10 | — |
 | Wedge-tail triggerfish | — | — | 1 | — | 1 | 1 |
 | Western gregory | — | — | — | — | — | 2 |
 | Wheelers shrimpgoby | — | — | 1 | — | — | — |
+| Whip coral goby | — | — | 2 | — | 2 | — |
 | Whipfin silverbiddy | 7 | 7 | — | — | — | — |
 | White-collar butterflyfish | 13 | 13 | 22 | 35 | 14 | 17 |
 | White-edged lyretail | 1 | — | — | — | — | — |
+| White-lined dwarfgoby | — | — | 2 | — | — | 2 |
 | White-spotted puffer | — | — | 3 | 5 | — | — |
 | White-spotted rabbitfish | — | — | 7 | — | — | 7 |
 | Whitebelly damselfish | 5 | 5 | 5 | — | — | 5 |
 | Whitecheek monocle bream | — | 2 | — | — | 2 | — |
 | Whitecheek surgeonfish | — | — | — | — | 2 | — |
 | Whitefin trevally | 6 | — | 6 | 6 | — | — |
+| Whitespotted shrimpgoby | — | — | 2 | — | — | — |
 | Whitetail damsel | — | — | 4 | — | — | 4 |
+| Whitetip soldierfish | 4 | 4 | — | — | — | 4 |
 | Wideband shrimpgoby | — | 1 | 1 | — | 1 | — |
+| Winterbottom’s pygmygoby | — | — | — | — | — | 2 |
 | Wolf cardinalfish | — | 6 | — | 6 | — | — |
 | Yellow boxfish | — | — | 1 | — | 1 | 1 |
 | Yellow chromis | 5 | — | — | — | 5 | 5 |
 | Yellow longnose butterflyfish | 4 | 4 | 4 | — | 4 | 6 |
+| Yellow tilefish | 2 | — | — | — | — | 2 |
+| Yellow-banded possum wrasse | — | — | 1 | — | — | — |
 | Yellow-edged lyretail | — | — | — | 1 | — | — |
+| Yellowback anthias | 9 | — | — | — | — | 9 |
 | Yellowback fusilier | 479 | 1,062 | 1,073 | 361 | 251 | 359 |
+| Yellowback tubelip | — | — | — | — | — | 2 |
 | Yellowband fusilier | — | — | — | — | 357 | 288 |
 | Yellowbar sandperch | — | — | 1 | — | — | — |
 | Yellowbreast damsel | — | — | 3 | — | — | — |
@@ -1720,12 +2129,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowspotted trevally | 108 | 108 | 96 | 108 | 96 | 72 |
 | Yellowstripe goatfish | — | — | 3 | — | — | — |
 | Yellowstripe scad | — | — | — | 4,722 | — | — |
+| Yellowstriped cardinalfish | — | — | 9 | — | — | — |
 | Yellowtail barracuda | 522 | 522 | 1,380 | 822 | 949 | 348 |
 | Yellowtail emperor | 2 | 2 | 2 | — | — | — |
-| Yellowtail fusilier | 1,362 | 522 | 1,387 | — | — | 1,011 |
+| Yellowtail fusilier | 1,366 | 522 | 1,387 | — | — | 1,013 |
 | Yellowtail scad | 9 | — | — | — | — | — |
 | Yellowtail sergeant | — | — | 7 | — | 7 | 7 |
+| Zebra angelfish | — | — | — | — | — | 2 |
 | Zebra dartfish | — | — | 2 | — | — | — |
+| Zebra dwarfgoby | — | 2 | — | — | — | — |
+| Zigzag wrasse | — | — | 2 | — | — | — |
 | Pink anemonefish · entry / slots | 0 / 96 | — | 4 / 96 | 0 / 96 | 28 / 96 | 10 / 96 |
 | **Macro animals** | **79** | **39** | **39** | **22** | **87** | **84** |
 | Banded coral shrimp | 13 | 7 | 5 | 5 | 6 | 11 |
@@ -1755,8 +2168,9 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 22 · Anemone Reef | 23 · Koh Dok Mai | 27 · Racha Noi South Tip | 28 · Koh Haa Lagoon | 29 · Lak Siam |
 | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **18,536** | **11,185** | **17,803** | **15,412** | **15,869** |
+| **Swimmers** | **18,699** | **11,316** | **18,004** | **15,592** | **16,001** |
 | Adorned wrasse | — | — | 1 | 1 | — |
+| Afele’s dwarfgoby | — | 2 | — | — | — |
 | African basslet | — | — | — | 1 | 1 |
 | African coris | — | — | 1 | — | — |
 | African pompano | — | — | 7 | — | — |
@@ -1765,26 +2179,37 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Andaman butterflyfish | 4 | — | 2 | 6 | 6 |
 | Andaman dottyback | — | — | 1 | — | — |
 | Arabian dartfish | — | — | — | — | 3 |
+| Arc-eye hawkfish | 1 | — | — | — | — |
 | Axilspot hogfish | 1 | — | — | 1 | — |
 | Banded sergeant | — | — | — | 3 | — |
+| Barred flagtail | — | — | — | 10 | 10 |
 | Barred large-eye bream | — | — | — | 2 | — |
 | Barred thicklip | 1 | — | 1 | 1 | — |
 | Batu coris | — | — | 1 | — | 1 |
+| Beautiful dartfish | — | 7 | — | 7 | — |
+| Beautiful goby | — | — | — | 2 | — |
+| Belted dwarfgoby | — | — | 2 | — | — |
 | Bengal snapper | — | 8 | 8 | — | — |
 | Bennett’s butterflyfish | — | — | — | 2 | — |
+| Bicolor blenny | 1 | — | — | — | — |
 | Bicolor cleaner wrasse | — | 1 | — | — | — |
 | Bigeye barracuda | 7 | 7 | 7 | — | — |
+| Bigeye scad | — | — | 32 | — | — |
 | Bigeye snapper | 916 | — | — | — | — |
 | Bigeye trevally | 406 | 290 | 1,242 | 116 | 290 |
+| Biglip damselfish | 2 | — | — | — | — |
 | Bigscale soldierfish | — | — | 10 | 10 | — |
+| Bigspot blenny | — | — | — | 1 | — |
 | Black dotted sandperch | 1 | 1 | — | — | — |
 | Black pyramid butterflyfish | — | 87 | 70 | — | — |
 | Blackaxil chromis | 14 | — | — | — | 14 |
 | Blackback butterflyfish | — | — | — | — | 2 |
 | Blackbar damsel | — | — | — | 2 | 2 |
+| Blackbelly dwarfgoby | — | — | 2 | — | — |
 | Blackbelly triggerfish | 1 | — | 1 | — | — |
 | Blackeye rabbitfish | — | — | 2 | — | — |
 | Blackfin dartfish | — | — | 3 | — | — |
+| Blackflap blenny | — | — | — | 1 | — |
 | Blackspot sergeant | 4 | — | 4 | 4 | 4 |
 | Blackstriped dottyback | — | 1 | — | — | 1 |
 | Blacktail angelfish | — | 2 | — | — | — |
@@ -1793,11 +2218,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Blacktip trevally | — | — | — | 8 | — |
 | Blackwedged butterflyfish | 2 | 2 | 2 | 2 | — |
 | Blue and gold damsel | — | — | 3 | — | — |
+| Blue blanquillo | — | — | — | — | 2 |
 | Blue ribbon wrasse | — | — | — | 1 | — |
-| Blue-green chromis | 1,703 | 1,101 | 1,610 | 2,021 | 1,963 |
+| Blue-dashed blenny | — | — | — | — | 1 |
+| Blue-green chromis | 1,706 | 1,103 | 1,613 | 2,024 | 1,965 |
 | Blue-lined large-eye bream | — | 3 | 3 | — | — |
+| Blue-lined longfin | — | — | 1 | — | — |
 | Blue-ringed angelfish | 6 | 6 | 6 | — | — |
+| Blue-spotted shrimpgoby | — | — | — | — | 2 |
 | Blueband goby | 1 | — | — | 1 | — |
+| Bluechin triggerfish | 3 | — | — | — | — |
 | Blueface angelfish | — | — | — | 2 | — |
 | Blueface dottyback | — | — | — | 1 | — |
 | Bluegirdled angelfish | — | — | — | 1 | — |
@@ -1806,29 +2236,44 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Bluespotted damsel | — | — | 2 | 2 | — |
 | Bluespotted tamarin | — | — | 1 | — | — |
 | Bluestreak cleaner wrasse | 6 | 6 | 4 | 6 | 6 |
+| Bluestripe herring | — | — | 27 | — | — |
 | Bluestripe snapper | 1,427 | 797 | 359 | 1,049 | 1,007 |
+| Blunt snout damselfish | — | — | — | 1 | — |
 | Blunthead wrasse | — | 1 | — | — | — |
+| Boomerang triggerfish | — | — | — | 1 | — |
 | Brassy chub | — | — | — | — | 2 |
 | Bridled parrotfish | — | — | 2 | — | — |
 | Broadbarred coral goby | 1 | — | 1 | — | 1 |
 | Broadbarred shrimpgoby | 1 | 1 | — | — | — |
+| Broadstriped cardinalfish | — | — | — | 5 | — |
+| Brown surgeonfish | — | — | — | 5 | — |
 | Brown sweetlips | 2 | 2 | 2 | 2 | — |
 | Brown tang | 3 | 3 | 3 | 3 | 3 |
 | Brownstripe snapper | — | 6 | — | 6 | — |
+| Brushtooth lizardfish | — | — | — | — | 1 |
 | Bumpnose trevally | — | — | — | 7 | — |
 | Candycane wrasse | — | — | — | 1 | — |
+| Candystripe cardinalfish | — | 4 | — | — | — |
+| Carolines parrotfish | — | — | — | 1 | — |
 | Checkerboard wrasse | — | — | — | 6 | 6 |
 | Checkered snapper | — | 3 | — | 3 | — |
+| Chestnut blenny | — | — | — | 1 | — |
 | Chevron barracuda | 216 | 72 | 828 | — | 108 |
 | Chevron butterflyfish | — | — | — | 1 | 1 |
+| Chinamanfish | — | — | 1 | — | — |
+| Chinese trumpetfish | 1 | — | — | — | — |
+| Chiseltooth wrasse | — | 1 | — | — | — |
 | Christmas wrasse | — | 1 | — | — | — |
 | Cinnabar goatfish | — | — | — | — | 3 |
 | Citron goby | 1 | — | 1 | — | 1 |
 | Clark’s anemonefish | 3 | — | 3 | — | — |
+| Clouded lizardfish | — | — | — | 1 | 1 |
 | Cloudy dascyllus | 10 | — | 10 | 10 | 10 |
 | Cloudy grouper | — | — | 1 | — | — |
 | Convict surgeonfish | — | — | — | 31 | 37 |
+| Cook’s cardinalfish | — | — | — | — | 4 |
 | Copperband butterflyfish | 6 | 4 | 4 | 6 | 4 |
+| Coral hawkfish | — | 1 | — | 1 | — |
 | Coral hind | — | 3 | 2 | — | — |
 | Coral rabbitfish | 2 | — | 2 | 2 | 2 |
 | Crimson snapper | — | 3 | 3 | — | — |
@@ -1839,65 +2284,111 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Darkbanded fusilier | 8 | — | — | 8 | — |
 | Darkstripe snapper | 3 | 3 | — | — | — |
 | Dash-dot goatfish | 2 | 2 | 2 | 2 | 2 |
+| Decorated goby | — | — | — | 1 | 1 |
 | Deepreef chromis | — | 7 | — | — | — |
+| Delagoa threadfin bream | — | — | — | 6 | 6 |
+| Delicate blenny | — | — | — | — | 1 |
+| Delicate round herring | — | — | 36 | — | — |
 | Devil firefish | — | 1 | 1 | — | — |
+| Diadem goby | — | — | — | — | 1 |
 | Diana hogfish | — | 1 | — | — | — |
 | Disappearing wrasse | — | 1 | — | 1 | — |
 | Dory snapper | — | — | — | — | 8 |
 | Dotted butterflyfish | — | — | — | — | 2 |
+| Dotted parrotfish | 3 | — | — | — | — |
 | Dusky dottyback | — | — | 1 | — | 1 |
 | Dusky farmerfish | — | — | 3 | — | — |
+| Dusky frillgoby | — | — | — | — | 1 |
 | Dusky rabbitfish | — | — | — | 29 | 33 |
+| Dusky tilefish | — | 2 | — | — | — |
 | Duskytail grouper | — | 1 | — | — | — |
+| Dussumier’s blenny | — | 1 | — | — | — |
+| Dwarf hawkfish | — | — | — | 1 | — |
 | Eclipse hogfish | 1 | — | 1 | — | 1 |
+| Elongate coral goby | — | — | — | 2 | — |
 | Elongate unicornfish | — | — | — | 3 | — |
+| Emery’s pygmygoby | — | — | 4 | — | — |
 | Emperor angelfish | — | 3 | 3 | — | 2 |
 | Emperor red snapper | — | 2 | — | — | — |
 | Epaulette surgeonfish | — | — | 2 | — | — |
+| Exquisite fairy wrasse | 6 | 6 | — | — | — |
+| Eye-bar blenny | — | — | — | — | 1 |
+| Eyebar goby | — | — | — | — | 2 |
+| Feather goby | — | — | — | — | 1 |
+| Ferocious shrimpgoby | — | — | — | 2 | — |
 | Fire goby | — | — | — | — | 3 |
 | Five-lined cardinalfish | 9 | — | — | 9 | 9 |
+| Five-lined coral goby | 2 | — | — | 2 | — |
 | Five-lined snapper | — | — | — | 10 | — |
+| Fiveband goby | — | — | — | 1 | — |
 | Fivesaddle parrotfish | — | — | — | 2 | — |
+| Flagfin shrimpgoby | — | — | — | 2 | — |
 | Flame anthias | — | 5 | — | 5 | — |
+| Flame pygmygoby | 2 | — | — | — | — |
+| Floral wrasse | — | — | — | 1 | 1 |
 | Freckled goatfish | — | — | — | 3 | 3 |
 | Freckled goby | — | — | 1 | — | — |
+| Fringelip blenny | — | — | — | — | 1 |
+| Fusilier damselfish | — | — | 19 | — | — |
+| Gardiner’s butterflyfish | — | 2 | — | — | — |
 | Ghost cardinalfish | — | — | 4 | — | — |
 | Giant grouper | — | 1 | 1 | — | — |
 | Giant moray | 6 | 6 | 6 | 6 | 6 |
 | Giant shrimpgoby | — | — | 1 | — | — |
-| Glassfish | 9,997 | 6,329 | 9,711 | 9,444 | 9,252 |
+| Girdled reefgoby | — | — | 1 | — | — |
+| Glassfish | 10,012 | 6,337 | 9,730 | 9,460 | 9,265 |
+| Golden trevally | — | — | — | 4 | — |
 | Goldengirdled coralfish | — | — | — | 2 | — |
+| Goldlined rabbitfish | 7 | — | — | — | — |
 | Goldribbon wrasse | — | — | — | — | 1 |
+| Goldspot emperor | — | 10 | — | — | 10 |
 | Goldstripe wrasse | — | — | — | — | 1 |
 | Greasy grouper | — | 1 | — | — | — |
 | Great barracuda | — | 1 | 1 | — | — |
 | Green birdmouth wrasse | — | — | 2 | — | — |
+| Green dwarfgoby | — | — | — | — | 2 |
+| Green jobfish | — | — | 2 | — | — |
 | Half and half chromis | 4 | — | — | — | 4 |
 | Halfbarred goby | 1 | — | — | — | — |
 | Halfmoon triggerfish | — | 1 | 1 | 1 | — |
 | Hawksbill turtle | — | — | 1 | 1 | 1 |
 | Hectors goby | — | — | — | 1 | — |
+| Herre’s dwarfgoby | — | 1 | — | — | — |
 | Herring scad | — | — | 5 | — | — |
 | Highfin coralfish | — | — | 3 | 3 | — |
 | Honeycomb grouper | 3 | — | — | 3 | 3 |
+| Horn-nosed boxfish | — | 1 | — | — | 1 |
 | Humpback snapper | — | — | 2 | — | — |
 | Humpback unicornfish | — | — | 2 | — | — |
+| Humpnose bigeye bream | 8 | — | — | 8 | — |
+| Immaculate puffer | — | — | — | 1 | — |
 | Indian damselfish | 6 | — | — | 6 | — |
+| Indian dwarfgoby | — | — | — | — | 2 |
 | Indian mimic surgeonfish | — | 3 | 3 | — | — |
+| Indian sailfin anthias | 5 | — | — | — | — |
 | Indian triggerfish | — | — | 20 | — | — |
 | Indian vagabond butterflyfish | — | — | — | 2 | — |
 | Indian yellowtail angelfish | — | 2 | — | — | — |
 | Indo-Pacific sergeant | — | — | — | 38 | 41 |
 | Jansen’s wrasse | — | — | 2 | — | — |
+| Jarbua terapon | — | — | — | 7 | — |
 | Jewel damsel | 2 | — | — | 2 | — |
+| Jewelled blenny | — | — | — | 1 | 1 |
+| Johnston’s damsel | — | — | — | — | 1 |
 | Juvenile scarface damsel | — | — | — | 2 | 2 |
+| Kaleidos wrasse | — | 2 | — | — | — |
+| King soldier bream | — | — | — | 2 | — |
 | Klein’s butterflyfish | — | 3 | 3 | — | — |
+| Knight’s dottyback | 1 | 1 | — | 1 | — |
 | Koran angelfish | — | — | 1 | — | — |
+| Ladd’s goby | — | — | — | 1 | 1 |
+| Large whip goby | 2 | — | 2 | — | — |
 | Large-spotted sweetlips | — | 2 | — | — | — |
 | Large-toothed cardinalfish | 4 | 4 | — | 4 | — |
 | Latticed butterflyfish | — | — | — | 2 | 2 |
 | Latticed sandperch | — | — | 1 | — | 1 |
 | Lemon damsel | 9 | — | 9 | 9 | 9 |
+| Leopard blenny | — | — | — | 1 | 1 |
 | Leopard shark | 1 | — | — | — | — |
 | Lieutenant surgeonfish | — | 2 | — | 2 | — |
 | Lined butterflyfish | 6 | 4 | 4 | 6 | 4 |
@@ -1907,27 +2398,42 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Longface emperor | — | — | 3 | — | — |
 | Longfin bannerfish | 21 | 12 | 14 | 22 | 17 |
 | Longfin emperor | 3 | — | — | 3 | — |
+| Longrakered trevally | — | — | 5 | — | — |
+| Lubbock’s blenny | — | — | — | 1 | — |
 | Lunar fusilier | — | — | — | — | 9 |
 | Lunartail snapper | 2 | — | 2 | — | — |
 | Lyretail anthias | — | 8 | — | — | — |
+| Lyretail damsel | — | 9 | — | — | — |
 | Magnificent foxface | 2 | — | — | — | — |
 | Malabar blood snapper | 3 | — | — | — | — |
 | Mangrove cardinalfish | — | — | 9 | 9 | — |
 | Mangrove red snapper | — | — | 3 | — | — |
 | Manyspined damsel | — | — | 2 | — | 2 |
 | Map puffer | — | 1 | — | — | — |
+| McCosker’s flasher wrasse | — | 7 | — | — | — |
 | Melon butterflyfish | — | — | 2 | 2 | 2 |
+| Meyer’s cardinalfish | 11 | — | — | — | — |
+| Michel’s ghostgoby | — | 1 | — | — | — |
+| Midas blenny | — | — | 1 | — | — |
+| Mimic fangblenny | — | 1 | — | — | — |
+| Modest coral goby | 2 | — | — | 2 | — |
 | Monofin dartfish | — | 3 | 3 | — | — |
 | Moon wrasse | 11 | 6 | 6 | 9 | 10 |
 | Moontail bullseye | — | — | 5 | — | — |
 | Moorish idol | — | 4 | 4 | 6 | 6 |
+| Mozambique ghostgoby | — | 2 | — | — | — |
 | Mud sleeper goby | — | — | — | — | 1 |
 | Multispine angelfish | — | 2 | 2 | — | — |
 | Nebulous wrasse | — | — | — | 1 | 1 |
+| Neckband goby | 1 | 1 | — | — | — |
 | Nocturnal goby | — | — | 1 | — | — |
+| Notchedfin threadfin bream | — | — | — | 5 | — |
+| Oblique monocle bream | — | — | — | — | 2 |
 | Obscure damsel | — | — | — | 3 | — |
 | Oceanic manta ray | — | — | 1 | — | — |
 | Ocellaris clownfish | 3 | — | 3 | — | — |
+| Ocellate soapfish | 1 | — | — | — | — |
+| Ochre-striped cardinalfish | — | — | — | — | 7 |
 | Onespot snapper | 2 | — | — | — | — |
 | Onestripe fusilier | 19 | 19 | 19 | 19 | — |
 | Orange-lined cardinalfish | — | — | 9 | — | — |
@@ -1939,28 +2445,41 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Orbicular batfish | 76 | 62 | — | — | — |
 | Oriental sweetlips | 10 | 9 | 7 | 4 | 6 |
 | Ornate emperor | — | — | — | 2 | — |
+| Ornate goby | — | — | — | — | 2 |
+| Ornate leopard wrasse | — | — | — | 1 | — |
 | Painted sweetlips | — | — | — | 3 | — |
+| Pale sand goby | — | — | — | — | 1 |
+| Palette surgeonfish | 5 | — | — | — | 5 |
 | Peacock grouper | — | 3 | 2 | — | 3 |
+| Peacock shrimpgoby | — | — | — | 1 | — |
 | Pearly monocle bream | — | — | — | — | 2 |
 | Peppered butterflyfish | 2 | — | 2 | — | — |
 | Peters monocle bream | — | — | — | 3 | 3 |
 | Phantom bannerfish | — | 3 | — | — | — |
 | Philippine damsel | — | — | 2 | — | — |
+| Philippine dartfish | — | 8 | — | — | — |
+| Piano fangblenny | — | — | — | 1 | — |
 | Picasso triggerfish | — | — | — | 3 | 3 |
 | Pickhandle barracuda | 44 | 44 | 44 | — | — |
 | Pink ear emperor | 3 | — | — | — | 3 |
 | Pink squirrelfish | — | 3 | 3 | — | — |
 | Pinkbar goby | — | — | 1 | — | — |
+| Pinktail triggerfish | — | — | 3 | — | — |
 | Plain cardinalfish | — | — | 5 | — | — |
 | Powderblue surgeonfish | 24 | 16 | 26 | 17 | 18 |
+| Prasites dwarfgoby | — | — | — | 2 | — |
 | Purple firefish | — | — | 3 | — | — |
+| Queensland dwarfgoby | 2 | — | — | 2 | — |
 | Raccoon butterflyfish | 2 | 2 | 2 | 2 | 2 |
+| Raggedfin parrotfish | — | — | 2 | — | — |
 | Randalls fusilier | — | — | 10 | — | — |
 | Randalls sleeper | 1 | — | — | — | — |
 | Red barracuda | 15 | — | — | 15 | 15 |
 | Red shoulder wrasse | — | 1 | — | — | 1 |
+| Red-spotted blenny | — | — | — | 1 | 1 |
 | Redbarred sandperch | 1 | — | — | — | — |
 | Redcoat squirrelfish | 4 | 4 | — | 4 | 4 |
+| Redeye goby | — | — | — | 6 | — |
 | Redlip parrotfish | 10 | 2 | 4 | 10 | 10 |
 | Redspot coral goby | 1 | — | 1 | — | 1 |
 | Redtail dottyback | — | — | — | 1 | 1 |
@@ -1968,22 +2487,32 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Regal angelfish | 1 | 1 | 1 | — | — |
 | Regal demoiselle | 18 | 18 | 18 | — | — |
 | Reticulated sandperch | 1 | 1 | — | — | 1 |
+| Ringtail cardinalfish | — | — | 12 | — | — |
 | Rippled coral goby | 1 | — | 1 | — | 1 |
+| Roundfin goby | — | — | — | — | 1 |
 | Roundhead parrotfish | — | — | 3 | — | — |
 | Sabre squirrelfish | — | — | 1 | — | — |
 | Saddle butterflyfish | — | — | 2 | — | — |
 | Saddleback red anemonefish | 2 | — | 2 | — | — |
 | Sammara squirrelfish | 4 | 4 | — | 4 | — |
+| Samoan silverside | — | 28 | — | 28 | — |
+| Sand smelt | 34 | — | — | — | — |
 | Sapphire damsel | — | — | — | 6 | 6 |
 | Saw-jawed monocle bream | 2 | 2 | — | 2 | — |
 | Sawtooth barracuda | — | — | — | 14 | 14 |
-| Scissortail fusilier | 1,318 | 348 | 527 | 116 | 232 |
+| Scissortail fusilier | 1,320 | 348 | 527 | 116 | 232 |
+| Sclater’s goby | — | — | — | 1 | — |
 | Scrawled butterflyfish | — | — | — | 2 | — |
 | Sebae anemonefish | 3 | — | 3 | — | — |
+| Sebree’s dwarfgoby | — | 3 | — | 3 | 3 |
+| Shadow goby | — | — | — | — | 1 |
 | Shadowfin soldierfish | — | 5 | — | — | — |
 | Shoulderbar soldierfish | — | — | — | 8 | — |
+| Shoulderspot goby | — | — | — | — | 1 |
 | Sidespot goatfish | — | — | — | 2 | — |
 | Silverspot squirrelfish | — | 3 | 3 | — | — |
+| Similar damselfish | 9 | — | — | — | — |
+| Singlebar damsel | — | 1 | — | — | 1 |
 | Singular bannerfish | — | 2 | — | — | — |
 | Sixbar angelfish | 1 | 1 | 1 | 1 | 1 |
 | Sixbar wrasse | 3 | — | 3 | 3 | — |
@@ -1992,24 +2521,40 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Sixspot goby | — | 1 | — | — | 1 |
 | Skunk anemonefish | 3 | — | 3 | — | — |
 | Sky emperor | 2 | — | — | — | — |
+| Slender pinjalo | — | — | 9 | — | — |
 | Slender silverbiddy | — | — | — | 7 | — |
+| Slender threadfin bream | — | — | — | — | 7 |
+| Smallspotted dart | — | — | — | — | 7 |
+| Smalltooth emperor | — | — | — | 3 | — |
 | Smoky chromis | — | — | — | 11 | — |
+| Snooty wrasse | — | — | — | — | 1 |
 | Snubnose grouper | — | — | — | 1 | — |
+| Snubnose pompano | — | — | — | 5 | 5 |
 | Speckled butterflyfish | — | — | — | — | 2 |
 | Speckled sandperch | 1 | 1 | 1 | — | — |
 | Spot-tail dartfish | 3 | — | — | — | — |
+| Spotfin porcupinefish | — | 1 | — | — | — |
+| Spotted boxfish | — | — | — | 1 | — |
+| Spotted coral blenny | — | — | — | — | 1 |
+| Spotted dwarfgoby | — | — | — | — | 2 |
 | Spotted sharpnose | — | 1 | 1 | — | — |
 | Spotted unicornfish | 3 | — | — | 3 | — |
+| Spotted-fin flaphead goby | — | — | — | 1 | 1 |
 | Squaretail bristletooth | 2 | 2 | 2 | — | — |
+| Starry goby | — | — | — | 2 | — |
 | Starry puffer | 1 | — | — | 1 | — |
+| Starry triggerfish | — | — | — | — | 1 |
 | Steephead parrotfish | — | 2 | — | — | — |
 | Steinitz shrimpgoby | — | — | — | 1 | — |
 | Striated surgeonfish | — | — | — | 3 | — |
 | Stripebelly wrasse | — | — | 1 | — | 1 |
+| Striped pygmygoby | 2 | — | 2 | — | — |
 | Surge damsel | 4 | — | 4 | 4 | 4 |
+| Surge wrasse | — | — | — | — | 3 |
 | Ternate chromis | — | — | 10 | — | — |
 | Threadfin butterflyfish | 99 | 99 | 99 | 690 | 693 |
 | Threadfin cardinalfish | — | — | 7 | — | — |
+| Three-spot cardinalfish | — | — | — | 3 | — |
 | Threespot angelfish | — | 1 | — | — | — |
 | Threespot dascyllus | 23 | — | — | — | — |
 | Threespot squirrelfish | — | 1 | — | — | — |
@@ -2017,13 +2562,21 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Timor wrasse | — | — | — | 1 | — |
 | Titan triggerfish | 3 | 2 | 2 | 3 | 2 |
 | Tomato hind | — | 1 | — | — | — |
+| Toothing basslet | — | 2 | — | — | — |
+| Torpedo scad | — | — | 13 | — | — |
 | Triangle butterflyfish | — | — | — | 2 | — |
 | Tricolour parrotfish | — | 2 | — | — | 2 |
+| Twinspot cardinalfish | — | — | — | 2 | — |
 | Two spot wrasse | — | 1 | 1 | — | — |
 | Two-lined monocle bream | — | — | 3 | — | — |
 | Two-spot banded snapper | 106 | — | — | — | — |
 | Twospot demoiselle | 2 | — | — | 2 | 2 |
+| Twospot goby | — | — | — | 1 | — |
+| Urchin cardinalfish | — | 7 | — | — | — |
+| Vagabond butterflyfish | 2 | — | — | — | — |
+| Vanikoro sweeper | 21 | — | — | — | — |
 | Variable-lined fusilier | — | 17 | 17 | — | — |
+| Variegated lizardfish | — | — | — | 1 | — |
 | Vermiculate angelfish | — | — | — | 2 | 2 |
 | Vermiculated spinefoot | — | — | — | — | 4 |
 | Violet soldierfish | — | — | 10 | 10 | — |
@@ -2043,12 +2596,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Whitemargin unicornfish | — | — | — | 3 | — |
 | Whitespotted surgeonfish | — | — | 5 | — | — |
 | Whitetail damsel | 4 | — | — | 4 | 4 |
+| Winterbottom’s pygmygoby | — | 2 | — | — | — |
 | Wolf cardinalfish | — | — | 6 | — | — |
+| Y-bar shrimpgoby | — | — | — | — | 2 |
 | Yellow boxfish | 1 | 1 | — | 1 | 1 |
 | Yellow chromis | — | — | — | 5 | — |
 | Yellow longnose butterflyfish | — | 4 | 4 | — | — |
+| Yellow shrimpgoby | — | — | — | 2 | 2 |
 | Yellow-edged lyretail | — | 1 | — | — | — |
-| Yellowback fusilier | 431 | 873 | 1,439 | 359 | 1,467 |
+| Yellowback fusilier | 431 | 874 | 1,442 | 359 | 1,469 |
+| Yellowback tubelip | — | — | — | — | 2 |
 | Yellowbar sandperch | — | — | 1 | — | — |
 | Yellowbreast damsel | 3 | — | — | — | — |
 | Yellowbreast tamarin | — | — | 1 | — | — |
@@ -2059,12 +2616,17 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowmargin triggerfish | — | — | — | 6 | — |
 | Yellowspotted trevally | 108 | 420 | 888 | 24 | 60 |
 | Yellowstripe monocle bream | 2 | — | — | — | — |
+| Yellowstriped cardinalfish | 9 | — | — | — | — |
 | Yellowtail barracuda | 1,236 | 290 | 406 | 174 | 290 |
-| Yellowtail fusilier | — | — | — | 779 | — |
+| Yellowtail fusilier | — | — | — | 782 | — |
 | Yellowtail scad | — | — | — | 9 | — |
 | Yellowtail sergeant | 7 | — | 7 | 7 | 7 |
 | Yellowtail tamarin | — | — | 2 | — | — |
+| Zebra angelfish | — | 2 | — | — | — |
 | Zebra dartfish | — | — | — | 2 | 2 |
+| Zebra dwarfgoby | — | 2 | — | — | — |
+| Zigzag wrasse | — | — | — | 2 | — |
+| Zoned dwarfgoby | — | 2 | — | — | — |
 | Pink anemonefish · entry / slots | 96 / 96 | 4 / 96 | — | 96 / 96 | 62 / 96 |
 | **Macro animals** | **44** | **114** | **137** | **141** | **212** |
 | Banded coral shrimp | 4 | 13 | 13 | 11 | 26 |
@@ -2097,8 +2659,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 45 · Los Islotes | 46 · El Bajo | 47 · El Cantil |
 | --- | --- | --- | --- |
-| **Swimmers** | **11,253** | **10,435** | **9,208** |
-| Bigeye trevally | 1,404 | 1,800 | 1,869 |
+| **Swimmers** | **11,111** | **10,434** | **9,208** |
+| Bigeye trevally | 1,288 | 1,800 | 1,869 |
 | Bottlenose dolphin | — | 5 | 5 |
 | California sea lion | 8 | — | — |
 | Finescale triggerfish | 9 | 9 | 9 |
@@ -2106,23 +2668,23 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | King angelfish | 28 | 28 | 28 |
 | Leopard grouper | 8 | 8 | 8 |
 | Munk's pygmy devil ray | — | 36 | — |
-| Pacific creolefish | 2,118 | 2,420 | 2,414 |
-| Scissortail damselfish | 2,835 | 5,358 | 4,130 |
-| Silversides | 4,147 | — | — |
+| Pacific creolefish | 2,110 | 2,409 | 2,414 |
+| Scissortail damselfish | 2,840 | 5,370 | 4,130 |
+| Silversides | 4,137 | — | — |
 | Tuna | — | 72 | — |
-| Yellow snapper | 696 | 699 | 744 |
+| Yellow snapper | 683 | 697 | 744 |
 | Pink anemonefish · entry / slots | — | — | — |
 | **Macro animals** | **0** | **0** | **0** |
-| **Reef placements** | **4,900** | **3,880** | **9,420** |
+| **Reef placements** | **3,946** | **5,032** | **9,420** |
 | Soft coral | — | — | — |
-| Sea fan | 734 | 838 | 329 |
+| Sea fan | 595 | 1,073 | 329 |
 | Branching coral | — | — | 6,230 |
-| Tube sponge | 323 | 214 | 80 |
+| Tube sponge | 254 | 244 | 80 |
 | Plate or table coral | — | — | 631 |
 | Anemone | — | — | — |
-| Sea urchin | 3,302 | 2,152 | 1,263 |
-| Sea whip | 246 | 398 | 94 |
-| Massive coral | 295 | 278 | 793 |
+| Sea urchin | 2,660 | 2,827 | 1,263 |
+| Sea whip | 166 | 534 | 94 |
+| Massive coral | 271 | 354 | 793 |
 
 ## Regional references for six reef fish
 
@@ -2139,7 +2701,7 @@ The [Samaesarn Island survey](https://ph02.tci-thaijo.org/index.php/stej/article
 
 ## Profile register
 
-These are model placements for the latest expansion. Each number is a site ID in the game. Local occurrence and abundance are estimates. See [the regional checklist](regional-fishes.md), [barracudas](barracudas.md), [additional corals](thai-corals.md), [wrasses](labrids.md), [disc-shaped fish](disc-fish.md), [reef schools](reef-schools.md) and [coral growth](reef.md) for the regional references.
+These are model placements for the latest expansion. Each number is a site ID in the game. Local occurrence and abundance are estimates. See [the Andaman survey profiles](checklist.md), [the regional checklist](regional-fishes.md), [barracudas](barracudas.md), [Thai corals](thai-corals.md), [additional coral records](additional-corals.md), [wrasses](labrids.md), [disc-shaped fish](disc-fish.md), [reef schools](reef-schools.md) and [coral growth](reef.md) for the regional references.
 
 | Fish profile | Scientific name | Thai site IDs |
 | --- | --- | --- |
@@ -2263,7 +2825,7 @@ These are model placements for the latest expansion. Each number is a site ID in
 | Dash-dot goatfish | Parupeneus barberinus | 0, 1, 3, 8, 20, 21, 22, 23, 24, 26, 27, 28, 29 |
 | Indian goatfish | Parupeneus indicus | 6, 7, 12, 13, 14, 15, 16, 17, 18, 19, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43 |
 | Freckled goatfish | Upeneus tragula | 8, 10, 13, 14, 15, 16, 17, 19, 21, 26, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44 |
-| Great barracuda | Sphyraena barracuda | 0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 18, 20, 21, 23, 24, 26, 27 |
+| Great barracuda | Sphyraena barracuda | 0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 16, 18, 20, 21, 23, 24, 26, 27 |
 | Pickhandle barracuda | Sphyraena jello | 0, 1, 2, 4, 5, 6, 7, 8, 12, 13, 16, 18, 20, 21, 22, 23, 26, 27 |
 | Bigeye barracuda | Sphyraena forsteri | 0, 1, 2, 3, 4, 5, 8, 20, 21, 22, 23, 24, 25, 26, 27 |
 | Red barracuda | Sphyraena pinguis | 8, 20, 21, 22, 28, 29 |
@@ -2512,6 +3074,248 @@ These are model placements for the latest expansion. Each number is a site ID in
 | Redbarred sandperch | Parapercis schauinslandi | 5, 8, 22 |
 | Reticulated sandperch | Parapercis tetracantha | 22, 23, 29 |
 | Yellowbar sandperch | Parapercis xanthozona | 3, 8, 27 |
+| Whitetip soldierfish | Myripristis vittatus | 4, 5, 21 |
+| Redmouth grouper | Aethaloperca rogaa | 5, 8, 24 |
+| Slender grouper | Anyperodon leucogrammicus | 20, 21, 24 |
+| Barred soapfish | Diploprion bifasciatum | 3, 20, 24 |
+| Sixline soapfish | Grammistes sexlineatus | 1, 24, 26 |
+| Ocellate soapfish | Grammistops ocellatus | 0, 1, 22 |
+| Toothing basslet | Liopropoma susumi | 1, 5, 23 |
+| Bearded soapfish | Pogonoperca ocellata | 0, 5, 25 |
+| Yellowback anthias | Pseudanthias evansi | 0, 4, 21, 24 |
+| Indian sailfin anthias | Rabaulichthys stigmaticus | 5, 22, 26 |
+| Knight’s dottyback | Amsichthys knighti | 22, 23, 28 |
+| Blue-lined longfin | Plesiops caeruleolineatus | 0, 4, 27 |
+| Comet longfin | Calloplesiops altivelis | 4, 5, 25 |
+| Coral longfin | Plesiops corallicola | 4, 21, 25 |
+| Glasseye | Heteropriacanthus cruentatus | 0, 8, 25 |
+| Broadstriped cardinalfish | Apogon angustatus | 0, 3, 28 |
+| Ringtail cardinalfish | Apogon aureus | 3, 24, 26, 27 |
+| Ochre-striped cardinalfish | Apogon compressus | 1, 8, 29 |
+| Cook’s cardinalfish | Apogon cookii | 8, 25, 29 |
+| Yellowstriped cardinalfish | Apogon cyanosoma | 3, 8, 22, 25 |
+| Candystripe cardinalfish | Apogon endekataenia | 0, 3, 23 |
+| Bridled cardinalfish | Apogon frenatus | 0, 3, 24 |
+| Iridescent cardinalfish | Apogon kallopterus | 3, 5, 20 |
+| Oblique-banded cardinalfish | Apogon semiornatus | 3, 5, 20 |
+| Three-spot cardinalfish | Apogon trimaculatus | 0, 3, 28 |
+| Twinspot cardinalfish | Apogonichthyoides sialis | 1, 25, 28 |
+| Meyer’s cardinalfish | Archamia macroptera | 4, 22, 24, 25 |
+| Urchin cardinalfish | Siphamia tubifer | 3, 21, 23 |
+| Dusky tilefish | Hoplolatilus cuniculus | 8, 20, 23 |
+| Yellow tilefish | Hoplolatilus luteus | 4, 21, 24 |
+| Flagtail tilefish | Malacanthus brevirostris | 8, 21, 25 |
+| Blue blanquillo | Malacanthus latovittatus | 25, 26, 29 |
+| Island trevally | Carangoides orthogrammus | 1, 5, 24 |
+| Shortfin scad | Decapterus macrosoma | 0, 1, 4, 5 |
+| Indian scad | Decapterus russelli | 0, 1, 2, 5 |
+| Golden trevally | Gnathanodon speciosus | 1, 3, 28 |
+| Torpedo scad | Megalaspis cordyla | 1, 3, 24, 27 |
+| Talang queenfish | Scomberoides commersonianus | 0, 4 |
+| Doublespotted queenfish | Scomberoides lysan | 0, 2, 4 |
+| Needlescaled queenfish | Scomberoides tol | 4, 5, 26 |
+| Oxeye scad | Selar boops | 0, 2, 3, 5 |
+| Bigeye scad | Selar crumenophthalmus | 2, 3, 24, 27 |
+| Blackbanded trevally | Seriolina nigrofasciata | 0, 2 |
+| Smallspotted dart | Trachinotus bailloni | 20, 26, 29 |
+| Snubnose pompano | Trachinotus blochii | 24, 28, 29 |
+| Longrakered trevally | Ulua mentalis | 0, 2, 27 |
+| Rusty jobfish | Aphareus rutilans | 4, 5, 24 |
+| Green jobfish | Aprion virescens | 3, 5, 27 |
+| Slender pinjalo | Pinjalo lewisi | 21, 24, 25, 27 |
+| Sailfin snapper | Symphorichthys spilurus | 3, 25, 26 |
+| Chinamanfish | Symphorus nematophorus | 3, 5, 27 |
+| Redbelly fusilier | Caesio cuning | 3, 4, 5, 24 |
+| Mottled fusilier | Dipterygonotus balteatus | 0, 2, 3, 26 |
+| Slender fusilier | Gymnocaesio gymnoptera | 2, 5, 24, 26 |
+| Delagoa threadfin bream | Nemipterus bipunctatus | 25, 28, 29 |
+| Fork-tailed threadfin bream | Nemipterus furcosus | 20, 25, 26 |
+| Notchedfin threadfin bream | Nemipterus peronii | 20, 26, 28 |
+| Slender threadfin bream | Nemipterus zysron | 3, 8, 29 |
+| Oblique monocle bream | Scolopsis xenochrous | 21, 24, 29 |
+| Goldspot emperor | Gnathodentex aurolineatus | 20, 23, 24, 29 |
+| Blue-spotted large-eye bream | Gymnocranius microdon | 8, 20, 24 |
+| Smalltooth emperor | Lethrinus microdon | 20, 24, 28 |
+| Humpnose bigeye bream | Monotaxis grandoculis | 1, 8, 22, 28 |
+| King soldier bream | Argyrops spinifer | 8, 20, 28 |
+| Vanikoro sweeper | Pempheris vanicolensis | 0, 5, 21, 22 |
+| Silver moony | Monodactylus argenteus | 3, 8, 20, 25 |
+| Gardiner’s butterflyfish | Chaetodon gardineri | 0, 21, 23 |
+| Vagabond butterflyfish | Chaetodon vagabundus | 21, 22, 24 |
+| Zebra angelfish | Genicanthus caudovittatus | 0, 21, 23 |
+| Jarbua terapon | Terapon jarbua | 21, 26, 28 |
+| Barred flagtail | Kuhlia mugil | 3, 24, 28, 29 |
+| Biglip damselfish | Cheiloprion labiatus | 1, 8, 22 |
+| White damsel | Dischistodus perspicillatus | 3, 24, 26 |
+| Lagoon damselfish | Hemiglyphidodon plagiometopon | 4, 20, 24 |
+| Fusilier damselfish | Lepidozygus tapeinosoma | 2, 3, 4, 27 |
+| Lyretail damsel | Neopomacentrus bankieri | 23, 24, 25, 26 |
+| Violet demoiselle | Neopomacentrus violascens | 0, 3, 8, 24 |
+| Johnston’s damsel | Plectroglyphidodon johnstonianus | 24, 25, 29 |
+| Singlebar damsel | Plectroglyphidodon leucozona | 21, 23, 29 |
+| Similar damselfish | Pomacentrus similis | 8, 20, 21, 22 |
+| Gulf damselfish | Pristotis obtusirostris | 20, 24, 26 |
+| Blunt snout damselfish | Stegastes punctatus | 20, 21, 28 |
+| Bay of Bengal hogfish | Bodianus neilli | 1, 5, 8 |
+| Floral wrasse | Cheilinus chlorourus | 1, 28, 29 |
+| Snooty wrasse | Cheilinus oxycephalus | 3, 20, 29 |
+| Exquisite fairy wrasse | Cirrhilabrus exquisitus | 0, 22, 23 |
+| Andaman fairy wrasse | Cirrhilabrus joanallenae | 5, 24, 25 |
+| Zigzag wrasse | Halichoeres scapularis | 3, 8, 28 |
+| Peacock razorfish | Iniistius pavo | 8, 25, 26 |
+| Tubelip wrasse | Labrichthys unilineatus | 0, 4, 20 |
+| Yellowback tubelip | Labropsis xanthonota | 1, 21, 29 |
+| Ornate leopard wrasse | Macropharyngodon ornatus | 25, 26, 28 |
+| Rockmover wrasse | Novaculichthys taeniourus | 20, 24, 25 |
+| Celebes wrasse | Oxycheilinus celebicus | 1, 21, 25 |
+| McCosker’s flasher wrasse | Paracheilinus mccoskeri | 21, 23, 25 |
+| Chiseltooth wrasse | Pseudodax moluccanus | 3, 20, 23 |
+| Kaleidos wrasse | Pseudojuloides kaleidos | 0, 20, 23 |
+| Cryptic wrasse | Pteragogus cryptus | 1, 4, 25 |
+| Surge wrasse | Thalassoma purpureum | 4, 8, 29 |
+| Yellow-banded possum wrasse | Wetmorella nigropinnata | 8, 24, 25 |
+| Green humphead parrotfish | Bolbometopon muricatum | 1, 20, 24 |
+| Carolines parrotfish | Calotomus carolinus | 21, 24, 28 |
+| Raggedfin parrotfish | Chlorurus rhakoura | 0, 20, 27 |
+| Candelamoa parrotfish | Hipposcarus harid | 4, 24, 25 |
+| Dotted parrotfish | Scarus maculipinna | 20, 21, 22 |
+| Goldlined rabbitfish | Siganus lineatus | 0, 22, 25 |
+| Brown surgeonfish | Acanthurus nigrofuscus | 0, 20, 28 |
+| Palette surgeonfish | Paracanthurus hepatus | 8, 22, 29 |
+| Starry triggerfish | Abalistes stellatus | 21, 25, 29 |
+| Pinktail triggerfish | Melichthys vidua | 1, 4, 27 |
+| Boomerang triggerfish | Sufflamen bursa | 20, 24, 28 |
+| Masked triggerfish | Sufflamen fraenatum | 21, 25, 26 |
+| Bluechin triggerfish | Xanthichthys auromarginatus | 22, 24, 25 |
+| Immaculate puffer | Arothron immaculatus | 8, 21, 28 |
+| Spotfin porcupinefish | Diodon hystrix | 23, 24, 26 |
+| Blackblotched porcupinefish | Diodon liturosus | 20, 21, 24 |
+| Bluestripe herring | Herklotsichthys quadrimaculatus | 0, 2, 4, 27 |
+| Delicate round herring | Spratelloides delicatulus | 0, 1, 27 |
+| Silverstripe round herring | Spratelloides gracilis | 1, 3, 4, 5 |
+| Milkfish | Chanos chanos | 2, 3, 24 |
+| Tropical silverside | Atherinomorus duodecimalis | 3, 4, 24, 25 |
+| Sand smelt | Atherion elymus | 0, 8, 20, 22 |
+| Samoan silverside | Hypoatherina temminckii | 1, 4, 23, 28 |
+| Indian mackerel | Rastrelliger kanagurta | 1, 3, 5, 24 |
+| Starry goby | Asterropteryx semipunctatus | 20, 25, 28 |
+| Cocos goby | Bathygobius cocosensis | 8, 20, 25 |
+| Dusky frillgoby | Bathygobius fuscus | 20, 21, 29 |
+| Roundfin goby | Bathygobius cyclopterus | 21, 25, 29 |
+| Ladd’s goby | Bathygobius laddi | 25, 28, 29 |
+| Large whip goby | Bryaninops amplus | 21, 22, 27 |
+| Redeye goby | Bryaninops natans | 0, 20, 28 |
+| Whip coral goby | Bryaninops youngei | 8, 20, 24 |
+| Spotted-fin flaphead goby | Callogobius maculipinnis | 8, 28, 29 |
+| Feather goby | Callogobius plumatus | 8, 21, 29 |
+| Sclater’s goby | Callogobius sclateri | 21, 25, 28 |
+| Blue-spotted shrimpgoby | Cryptocentrus caeruleomaculatus | 8, 20, 29 |
+| Bluebanded shrimpgoby | Cryptocentrus cyanotaenia | 20, 24, 25 |
+| Y-bar shrimpgoby | Cryptocentrus fasciatus | 24, 26, 29 |
+| Peacock shrimpgoby | Cryptocentrus pavoninoides | 20, 25, 28 |
+| Target shrimpgoby | Cryptocentrus strigilliceps | 3, 25, 26 |
+| Saffron shrimpgoby | Ctenogobiops crocineus | 24, 25, 26 |
+| Ferocious shrimpgoby | Ctenogobiops feroculus | 3, 26, 28 |
+| Spotted shrimpgoby | Ctenogobiops pomastictus | 3, 8, 24 |
+| Afele’s dwarfgoby | Eviota afelei | 1, 4, 23 |
+| White-lined dwarfgoby | Eviota albolineata | 8, 21, 25 |
+| Herre’s dwarfgoby | Eviota herrei | 8, 20, 23 |
+| Indian dwarfgoby | Eviota indica | 1, 25, 29 |
+| Blackbelly dwarfgoby | Eviota nigriventris | 1, 5, 27 |
+| Transparent dwarfgoby | Eviota pellucida | 3, 4, 25 |
+| Green dwarfgoby | Eviota prasina | 8, 21, 29 |
+| Sebree’s dwarfgoby | Eviota sebreei | 23, 28, 29 |
+| Zebra dwarfgoby | Eviota zebrina | 0, 5, 23 |
+| Beautiful goby | Exyrias bellissimus | 20, 26, 28 |
+| Twospot goby | Fusigobius duospilus | 3, 24, 28 |
+| Shoulderspot goby | Fusigobius humeralis | 21, 24, 29 |
+| Large sand goby | Fusigobius maximus | 21, 25, 26 |
+| Pale sand goby | Fusigobius pallidus | 3, 26, 29 |
+| Signalfin goby | Fusigobius signipinnis | 20, 21, 25 |
+| Eyebar goby | Gnatholepis anjerensis | 8, 24, 29 |
+| Goldspot goby | Gnatholepis cauerensis | 21, 24, 26 |
+| Five-lined coral goby | Gobiodon quinquestrigatus | 0, 22, 28 |
+| Decorated goby | Istigobius decoratus | 20, 28, 29 |
+| Goldmann’s goby | Istigobius goldmanni | 8, 20, 26 |
+| Ornate goby | Istigobius ornatus | 8, 20, 29 |
+| Orange-spotted goby | Istigobius rigilius | 8, 21, 26 |
+| Flagfin shrimpgoby | Mahidolia mystacina | 3, 25, 28 |
+| Yellow shrimpgoby | Myersina crocatus | 26, 28, 29 |
+| Modest coral goby | Paragobiodon modestus | 0, 22, 28 |
+| Mozambique ghostgoby | Pleurosicya mossambica | 23, 24, 25 |
+| Girdled reefgoby | Priolepis cinctus | 3, 20, 27 |
+| Half-barred reefgoby | Priolepis semidoliatus | 0, 4, 20 |
+| Blackray shrimpgoby | Stonogobiops nematodes | 8, 21, 26 |
+| Emery’s pygmygoby | Trimma emeryi | 24, 26, 27 |
+| Flame pygmygoby | Trimma flammeum | 3, 22, 26 |
+| Okinawa pygmygoby | Trimma okinawae | 1, 5, 25 |
+| Striped pygmygoby | Trimma striata | 4, 22, 27 |
+| Ornate shrimpgoby | Vanderhorstia ornatissima | 8, 21, 24 |
+| Shadow goby | Yongeichthys nebulosus | 8, 25, 29 |
+| Beautiful dartfish | Parioglossus formosus | 20, 23, 28 |
+| Philippine dartfish | Parioglossus philippinus | 1, 23, 24, 25 |
+| Dussumier’s blenny | Aspidontus dussumieri | 8, 20, 23 |
+| Dusky blenny | Atrosalarias fuscus | 8, 20, 21 |
+| Red-spotted blenny | Blenniella chrysospilos | 25, 28, 29 |
+| Leopard blenny | Blenniella leopardus | 25, 28, 29 |
+| Bicolor blenny | Ecsenius bicolor | 4, 21, 22 |
+| Lubbock’s blenny | Ecsenius lubbocki | 0, 1, 28 |
+| Midas blenny | Ecsenius midas | 0, 3, 27 |
+| Nalolo blenny | Ecsenius nalolo | 20, 21, 24 |
+| Spotted coral blenny | Exallias brevis | 4, 20, 29 |
+| Lined rockskipper | Istiblennius lineatus | 8, 21, 25 |
+| Smith’s fangblenny | Meiacanthus smithi | 3, 20, 25 |
+| Mimic fangblenny | Plagiotremus phenax | 3, 23, 24 |
+| Bluestriped fangblenny | Plagiotremus rhinorhynchos | 4, 21, 24 |
+| Piano fangblenny | Plagiotremus tapeinosoma | 1, 20, 28 |
+| Jewelled blenny | Salarias fasciatus | 20, 28, 29 |
+| Fringelip blenny | Salarias sinuosus | 8, 25, 29 |
+| Dwarf hawkfish | Cirrhitichthys falco | 0, 4, 28 |
+| Coral hawkfish | Cirrhitichthys oxycephalus | 21, 23, 28 |
+| Longnose hawkfish | Oxycirrhites typus | 1, 20, 25 |
+| Arc-eye hawkfish | Paracirrhites arcatus | 1, 21, 22 |
+| Freckled hawkfish | Paracirrhites fosteri | 0, 4, 26 |
+| Kawakawa tuna | Euthynnus affinis | 1, 2, 24 |
+| Narrow-barred Spanish mackerel | Scomberomorus commerson | 1, 4, 24 |
+| Spotted boxfish | Ostracion meleagris | 20, 25, 28 |
+| Reticulate boxfish | Ostracion solorensis | 0, 1, 24 |
+| Horn-nosed boxfish | Ostracion rhinorhynchus | 23, 24, 29 |
+| Chinese trumpetfish | Aulostomus chinensis | 22, 24, 25 |
+| Bluespotted cornetfish | Fistularia commersonii | 3, 4, 24 |
+| Gracile lizardfish | Saurida gracilis | 20, 24, 26 |
+| Clouded lizardfish | Saurida nebulosa | 26, 28, 29 |
+| Sand lizardfish | Synodus dermatogenys | 3, 8, 25 |
+| Lighthouse lizardfish | Synodus jaculum | 8, 20, 25 |
+| Redmarbled lizardfish | Synodus rubromarmoratus | 3, 24, 25 |
+| Variegated lizardfish | Synodus variegatus | 25, 26, 28 |
+| Brushtooth lizardfish | Saurida undosquamis | 8, 21, 29 |
+| Downing’s shrimpgoby | Amblyeleotris downingi | 8, 24, 25 |
+| Whitespotted shrimpgoby | Cryptocentrus leucostictus | 3, 8, 25 |
+| Blackfin shrimpgoby | Cryptocentrus melanopus | 3, 8, 20 |
+| Goldbar shrimpgoby | Ctenogobiops aurocingulus | 21, 24, 25 |
+| Belted dwarfgoby | Eviota infulata | 21, 26, 27 |
+| Prasites dwarfgoby | Eviota prasites | 8, 25, 28 |
+| Spotted dwarfgoby | Eviota punctulata | 20, 21, 29 |
+| Queensland dwarfgoby | Eviota queenslandica | 3, 22, 28 |
+| Zoned dwarfgoby | Eviota zonura | 23, 24, 25 |
+| Elongate coral goby | Gobiodon prolixus | 21, 25, 28 |
+| Fiveband goby | Gobiopsis quinquecincta | 21, 25, 28 |
+| Diadem goby | Istigobius diadema | 8, 26, 29 |
+| Spinecheek goby | Oplopomus oplopomus | 8, 21, 26 |
+| Michel’s ghostgoby | Pleurosicya micheli | 20, 23, 26 |
+| Neckband goby | Priolepis nuchifasciatus | 22, 23, 24 |
+| Winterbottom’s pygmygoby | Trimma winterbottomi | 21, 23, 25 |
+| Ambanoro shrimpgoby | Vanderhorstia ambanoro | 8, 24, 25 |
+| Small sleeper goby | Valenciennea parva | 3, 8, 24 |
+| Chestnut blenny | Cirripectes castaneus | 8, 20, 28 |
+| Blackflap blenny | Cirripectes auritus | 20, 25, 28 |
+| Blue-spotted blenny | Blenniella cyanostigma | 20, 21, 25 |
+| Blue-dashed blenny | Blenniella periophthalmus | 20, 21, 29 |
+| Bigspot blenny | Crossosalarias macrospilus | 8, 25, 28 |
+| Eye-bar blenny | Ecsenius paroculus | 1, 21, 29 |
+| Delicate blenny | Glyptoparus delicatulus | 21, 25, 29 |
+| Shorthead fangblenny | Petroscirtes breviceps | 4, 20, 21 |
+| Floral fangblenny | Petroscirtes mitratus | 0, 20, 21 |
 
 
 | Coral profile | Growth form | Thai site IDs |
@@ -2526,7 +3330,7 @@ These are model placements for the latest expansion. Each number is a site ID in
 | Acropora tenuis | Branching coral | 1, 2, 24, 25, 34, 37 |
 | Acropora florida | Branching coral | 1, 2, 28, 37, 38, 39 |
 | Porites cylindrica | Branching coral | 13, 14, 16, 28, 33, 35, 39 |
-| Pocillopora damicornis | Branching coral | 2, 13, 17, 20, 21, 25, 34 |
+| Pocillopora damicornis | Branching coral | 2, 13, 17, 20, 21, 25, 34, 41, 42 |
 | Montipora aequituberculata | Plate or table coral | 6, 12, 13, 15, 35, 36 |
 | Montipora peltiformis | Plate or table coral | 1, 8, 20, 21, 25, 27, 28 |
 | Montipora foliosa | Plate or table coral | 15, 16, 18, 24, 25, 35 |
@@ -2535,14 +3339,14 @@ These are model placements for the latest expansion. Each number is a site ID in
 | Turbinaria peltata | Plate or table coral | 7, 8, 12, 20, 21, 41, 43 |
 | Turbinaria reniformis | Plate or table coral | 1, 4, 5, 24, 26, 27, 34 |
 | Porites lobata | Massive coral | 2, 8, 13, 14, 16, 25, 38, 39 |
-| Porites lutea | Massive coral | 6, 12, 17, 19, 30, 33, 36, 38 |
+| Porites lutea | Massive coral | 6, 12, 17, 19, 30, 33, 36, 38, 41, 42 |
 | Astreopora myriophthalma | Massive coral | 1, 2, 8, 20, 21, 25, 28, 34 |
 | Goniopora columna | Massive coral | 13, 17, 33, 36 |
-| Favites abdita | Massive coral | 6, 12, 16, 18, 29, 32, 35 |
-| Goniastrea retiformis | Massive coral | 13, 14, 15, 17, 19, 29, 33 |
+| Favites abdita | Massive coral | 6, 12, 16, 18, 29 |
+| Goniastrea retiformis | Massive coral | 13, 14, 17, 19, 29, 33 |
 | Platygyra daedalea | Massive coral | 6, 8, 13, 14, 16, 20, 25, 36 |
 | Acropora grandis | Branching coral | 1, 2, 13, 16, 20, 25, 36, 38, 39 |
-| Acropora muricata | Branching coral | 13, 16, 17, 21, 25, 28, 29, 33, 38, 39 |
+| Acropora muricata | Branching coral | 13, 16, 17, 21, 25, 28, 29, 33, 38, 39, 41, 42 |
 | Acropora intermedia | Branching coral | 1, 2, 13, 16, 25, 28, 29, 39 |
 | Acropora robusta | Branching coral | 1, 7, 14, 16, 20, 25, 38, 39 |
 | Acropora valida | Branching coral | 14, 15, 17, 19, 21, 28, 29, 31, 33, 36 |
@@ -2551,7 +3355,7 @@ These are model placements for the latest expansion. Each number is a site ID in
 | Acropora austera | Branching coral | 0, 1, 2, 4, 7, 16, 20, 24, 25, 39 |
 | Acropora clathrata | Branching coral | 1, 13, 14, 20, 21, 25, 29, 36, 38, 39 |
 | Acropora microphthalma | Branching coral | 13, 16, 17, 25, 28, 29, 30, 31, 33, 34, 36, 37 |
-| Pocillopora meandrina | Branching coral | 1, 7, 14, 16, 20, 24, 25, 29, 38 |
+| Pocillopora meandrina | Branching coral | 1, 14, 16, 20, 25, 29, 38 |
 | Pocillopora verrucosa | Branching coral | 0, 1, 4, 7, 13, 16, 19, 20, 21, 25, 39 |
 | Seriatopora hystrix | Branching coral | 1, 14, 15, 17, 21, 25, 28, 29, 33, 36, 39 |
 | Seriatopora caliendrum | Branching coral | 1, 2, 13, 14, 16, 20, 25, 28, 29, 38 |
@@ -2574,23 +3378,98 @@ These are model placements for the latest expansion. Each number is a site ID in
 | Pavona decussata | Plate or table coral | 13, 14, 15, 16, 17, 19, 20, 21, 25, 28, 29, 30, 32, 34, 35, 36 |
 | Pavona cactus | Plate or table coral | 13, 15, 17, 21, 28, 29, 31, 33, 34, 35, 36 |
 | Merulina ampliata | Plate or table coral | 1, 13, 14, 15, 17, 19, 21, 28, 29, 33, 34, 35, 36, 38 |
-| Astreopora gracilis | Massive coral | 8, 13, 15, 17, 21, 28, 30, 31, 32, 33, 34, 35, 36, 37 |
-| Astreopora listeri | Massive coral | 8, 13, 14, 17, 20, 28, 30, 31, 33, 34, 35, 36, 43 |
-| Porites solida | Massive coral | 13, 14, 15, 16, 17, 19, 20, 28, 29, 33, 34, 36, 38 |
-| Porites rus | Massive coral | 8, 13, 14, 15, 16, 17, 20, 21, 25, 28, 29, 31, 33, 34, 35, 36, 38 |
-| Pavona clavus | Massive coral | 1, 2, 4, 6, 7, 12, 16, 18, 20, 23, 25, 32, 37, 38, 39 |
-| Pavona varians | Massive coral | 1, 8, 13, 14, 15, 16, 17, 19, 20, 21, 25, 28, 29, 30, 31, 32, 35, 36, 38 |
-| Hydnophora microconos | Massive coral | 13, 15, 17, 28, 29, 31, 33, 34, 35, 36 |
+| Astreopora gracilis | Massive coral | 8, 15, 17, 21, 28, 30, 31, 32, 33, 34, 35, 36, 37 |
+| Astreopora listeri | Massive coral | 8, 13, 14, 17, 20, 28, 30, 33, 34, 35, 36, 43 |
+| Porites solida | Massive coral | 13, 14, 15, 16, 17, 19, 20, 25, 28, 29, 33, 34, 36, 38, 39 |
+| Porites rus | Massive coral | 8, 13, 14, 15, 16, 17, 20, 28, 29, 31, 33, 34, 35, 36, 38 |
+| Pavona clavus | Massive coral | 2, 4, 6, 7, 16, 18, 20, 23, 25, 32, 37, 38, 39 |
+| Pavona varians | Massive coral | 1, 8, 13, 14, 15, 16, 17, 19, 20, 21, 25, 28, 30, 31, 32, 35, 36, 38 |
+| Hydnophora microconos | Massive coral | 13, 15, 17, 21, 28, 29, 31, 33, 34, 35, 36 |
 | Dipsastraea favus | Massive coral | 8, 13, 14, 15, 17, 20, 21, 28, 29, 31, 33, 34, 35, 36 |
-| Dipsastraea pallida | Massive coral | 13, 15, 16, 17, 19, 20, 21, 28, 29, 30, 31, 33, 34, 35, 36, 37 |
-| Favites pentagona | Massive coral | 8, 13, 14, 15, 17, 19, 20, 21, 25, 28, 29, 33, 34, 36, 38, 39 |
+| Dipsastraea pallida | Massive coral | 13, 15, 16, 17, 19, 20, 21, 28, 29, 30, 33, 34, 35, 36, 37 |
+| Favites pentagona | Massive coral | 8, 13, 14, 15, 17, 19, 20, 21, 28, 29, 31, 33, 34, 36, 38, 39 |
 | Favites flexuosa | Massive coral | 1, 2, 4, 7, 8, 12, 13, 14, 16, 18, 19, 20, 23, 25, 32, 37, 38, 39, 42 |
-| Favites halicora | Massive coral | 8, 13, 15, 17, 20, 21, 25, 28, 29, 33, 34, 36, 38 |
-| Goniastrea pectinata | Massive coral | 8, 13, 14, 15, 16, 17, 19, 20, 21, 28, 29, 30, 31, 33, 34, 36, 38 |
-| Coelastrea aspera | Massive coral | 14, 15, 17, 19, 20, 28, 29, 33 |
-| Platygyra sinensis | Massive coral | 8, 13, 14, 16, 17, 19, 20, 21, 28, 29, 34, 35, 36, 37 |
-| Platygyra lamellina | Massive coral | 1, 6, 8, 12, 13, 14, 17, 18, 19, 20, 25, 28, 29, 30, 31, 32, 34, 36, 37, 38, 39 |
-| Leptoria phrygia | Massive coral | 2, 4, 13, 14, 16, 18, 19, 20, 21, 25, 28, 29, 38, 39 |
+| Favites halicora | Massive coral | 8, 13, 15, 17, 20, 25, 28, 29, 31, 33, 34, 35, 36, 38 |
+| Goniastrea pectinata | Massive coral | 8, 13, 14, 15, 16, 17, 19, 20, 21, 25, 28, 29, 30, 31, 33, 34, 36, 38 |
+| Coelastrea aspera | Massive coral | 14, 17, 19, 20, 29, 33, 36 |
+| Platygyra sinensis | Massive coral | 8, 13, 14, 15, 16, 17, 19, 20, 21, 28, 29, 34, 35, 36, 37 |
+| Platygyra lamellina | Massive coral | 1, 6, 8, 13, 14, 15, 17, 18, 19, 20, 25, 28, 29, 30, 31, 32, 34, 36, 37, 38, 39 |
+| Leptoria phrygia | Massive coral | 1, 2, 4, 13, 14, 16, 18, 19, 20, 21, 25, 28, 29, 38, 39 |
+| Acropora carduus | Branching coral | 25, 28, 29 |
+| Acropora echinata | Branching coral | 20, 25, 28 |
+| Acropora elseyi | Branching coral | 16, 21, 29, 36, 38 |
+| Acropora loripes | Branching coral | 7, 13, 16, 25, 29, 32, 38 |
+| Acropora subglabra | Branching coral | 17, 28, 29 |
+| Acropora vaughani | Branching coral | 30, 31, 33, 34, 36 |
+| Acropora abrotanoides | Branching coral | 1, 16, 20, 25, 39 |
+| Acropora aculeus | Branching coral | 13, 15, 21, 25, 28, 37, 39 |
+| Acropora acuminata | Branching coral | 1, 14, 19, 25, 32, 34, 38 |
+| Acropora granulosa | Branching coral | 15, 17, 19, 21, 25, 28 |
+| Acropora horrida | Branching coral | 30, 32, 33, 35, 37 |
+| Acropora latistella | Branching coral | 13, 17, 20, 29, 36, 38 |
+| Acropora listeri | Branching coral | 1, 2, 20, 25 |
+| Acropora longicyathus | Branching coral | 12, 14, 18, 20, 25, 38 |
+| Acropora lutkeni | Branching coral | 1, 16, 19, 25, 32, 38 |
+| Acropora solitaryensis | Branching coral | 14, 16, 19, 31, 38 |
+| Acropora cerealis | Branching coral | 1, 13, 16, 17, 25, 36, 39 |
+| Acropora divaricata | Branching coral | 13, 15, 17, 21, 25, 29, 33 |
+| Acropora nasuta | Branching coral | 7, 13, 16, 21, 25, 29, 36, 38, 39 |
+| Acropora subulata | Branching coral | 1, 16, 21, 25, 29, 38, 39 |
+| Montipora angulata | Branching coral | 17, 28, 29, 33 |
+| Montipora digitata | Branching coral | 13, 15, 17, 21, 25, 28, 29, 33, 36 |
+| Isopora palifera | Branching coral | 1, 13, 16, 19, 25, 32, 38 |
+| Pocillopora eydouxi | Branching coral | 1, 2, 12, 16, 18, 25, 38, 39 |
+| Psammocora contigua | Branching coral | 15, 17, 21, 28, 33 |
+| Echinopora horrida | Branching coral | 13, 15, 17, 20, 28, 35 |
+| Acropora microclados | Branching coral | 1, 2, 20, 25, 29 |
+| Acropora sarmentosa | Branching coral | 13, 15, 25, 28 |
+| Acropora samoensis | Branching coral | 1, 13, 16, 25, 29, 39 |
+| Acropora monticulosa | Branching coral | 2, 13, 16, 25, 29 |
+| Acropora secale | Branching coral | 13, 17, 29, 36, 39 |
+| Acropora valenciennesi | Branching coral | 7, 18, 19, 20, 25, 28 |
+| Acropora wallaceae | Branching coral | 20, 25, 28, 29 |
+| Acropora spicifera | Plate or table coral | 1, 7, 16, 20, 25, 29, 38 |
+| Montipora crassituberculata | Plate or table coral | 1, 12, 18, 19, 23, 25, 34, 35 |
+| Astreopora cucullata | Plate or table coral | 1, 20, 21, 25, 28, 29 |
+| Astreopora expansa | Plate or table coral | 13, 15, 17, 21, 25, 29, 33 |
+| Pavona maldivensis | Plate or table coral | 1, 2, 13, 16, 19, 25, 32, 39 |
+| Pavona explanulata | Plate or table coral | 7, 12, 18, 20, 21, 25, 30, 35 |
+| Pavona frondifera | Plate or table coral | 13, 15, 17, 21, 28, 29, 33 |
+| Leptoseris gardineri | Plate or table coral | 2, 4, 5, 6, 12, 18, 20, 23, 25, 37 |
+| Leptoseris hawaiiensis | Plate or table coral | 1, 4, 5, 7, 12, 18, 19, 20, 23, 42 |
+| Leptoseris incrustans | Plate or table coral | 1, 20, 21, 25, 29 |
+| Leptoseris explanata | Plate or table coral | 4, 5, 6, 7, 12, 18, 19, 20, 23, 42 |
+| Leptoseris mycetoseroides | Plate or table coral | 5, 12, 18, 19, 21, 23, 28, 34, 35 |
+| Montipora caliculata | Massive coral | 12, 16, 20, 25, 34 |
+| Montipora foveolata | Massive coral | 2, 7, 13, 18, 25, 32, 37 |
+| Montipora spumosa | Massive coral | 4, 14, 20, 25, 31, 34 |
+| Montipora turgescens | Massive coral | 1, 13, 16, 20, 29, 36, 39 |
+| Montipora venosa | Massive coral | 19, 21, 25, 34, 38 |
+| Montipora efflorescens | Massive coral | 1, 13, 17, 19, 25, 29, 36 |
+| Montipora informis | Massive coral | 2, 13, 16, 21, 25, 32, 37 |
+| Montipora tuberculosa | Massive coral | 8, 18, 20, 21, 30, 35, 37 |
+| Astreopora ocellata | Massive coral | 1, 15, 17, 25, 29, 33, 36 |
+| Dipsastraea lizardensis | Massive coral | 1, 13, 19, 29, 36, 38 |
+| Dipsastraea matthaii | Massive coral | 14, 16, 20, 32, 35 |
+| Dipsastraea speciosa | Massive coral | 6, 7, 14, 18, 20, 23, 30, 34, 38 |
+| Dipsastraea stelligera | Massive coral | 1, 13, 16, 19, 32, 39 |
+| Favites chinensis | Massive coral | 8, 12, 15, 17, 21, 29, 33 |
+| Goniastrea edwardsi | Massive coral | 13, 28, 29, 33, 36 |
+| Goniastrea favulus | Massive coral | 15, 17, 28, 33 |
+| Platygyra pini | Massive coral | 13, 15, 19, 21, 29, 34, 38 |
+| Platygyra verweyi | Massive coral | 17, 19, 33, 36 |
+| Oulophyllia crispa | Massive coral | 15, 17, 21, 28, 29, 34 |
+| Plesiastrea versipora | Massive coral | 8, 12, 18, 20, 23, 30, 34, 37, 43 |
+| Diploastrea heliopora | Massive coral | 2, 6, 7, 12, 13, 16, 18, 19, 20, 25, 32, 36, 37, 38, 39 |
+| Leptastrea purpurea | Massive coral | 4, 7, 8, 14, 20, 34, 35 |
+| Cyphastrea microphthalma | Massive coral | 4, 8, 18, 20, 34, 35 |
+| Cyphastrea serailia | Massive coral | 6, 7, 13, 16, 19, 21, 30, 31, 37 |
+| Lobophyllia hemprichii | Massive coral | 13, 16, 19, 29, 38 |
+| Galaxea fascicularis | Massive coral | 13, 15, 17, 21, 28, 29, 34, 36 |
+| Galaxea astreata | Massive coral | 7, 8, 14, 20, 28, 31 |
+| Pavona duerdeni | Massive coral | 2, 6, 7, 12, 18, 20, 25, 38 |
+| Coeloseris mayeri | Massive coral | 17, 20, 28, 36, 39 |
+| Hydnophora exesa | Massive coral | 14, 21, 30, 35 |
 
 
 ## Reproduce this report

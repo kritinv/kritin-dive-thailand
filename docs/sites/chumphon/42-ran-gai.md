@@ -1,6 +1,6 @@
 # Ran Gai
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 42](../../../src/sites/chumphon.js#L71)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 42](../../../src/sites/chumphon.js#L76)
 
 ## Observed on film
 
@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **3–10 m**
 
 [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · Also within the [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai) 5–15 m range. The small difference from Ran Ped is a game setting.
 
-[Fish and habitat evidence](../../new-fish.md#42--ran-gai) · [Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Reef and passage notes](../../chumphon.md#42--ran-gai) · [Coast and surface landmarks](../../coast.md#41-42--ran-ped-and-ran-gai)
+[Fish and habitat evidence](../../new-fish.md#42--ran-gai) · [Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Reef and passage notes](../../chumphon.md#42--ran-gai) · [Reef and passage notes](../../chumphon.md#41-42--coral-stands-around-the-ran-islands) · [Gulf site audit](../../gulf-audit.md#42--ran-gai) · [Coast and surface landmarks](../../coast.md#41-42--ran-ped-and-ran-gai)
 
 Additional references from the site notes
 
@@ -24,6 +24,9 @@ Additional references from the site notes
 - [Thai Scuba’s Ko Ran Kai gallery](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
 - [Thai government’s account](https://www.thailand.go.th/visit-thailand-detail/001_02_324)
 - [Thai video description](https://www.youtube.com/watch?v=iFme5958gME)
+- [Pathew field study](https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5)
+
+The scene code also cites [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/61707/nws/256) · [lemon8-app.com](https://www.lemon8-app.com/%40blueroyal.chumphon/7593919064574050834?region=th).
 
 ## Boat and descent
 
@@ -31,7 +34,7 @@ Additional references from the site notes
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/chumphon.js#L152) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
+[Entry data](../../../src/sites/chumphon.js#L164) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
 
 ## Chart route
 
@@ -45,15 +48,15 @@ Look up from the deep chamber for the heart. Daylight also enters through a nort
 
 Thai Scuba describes the cave rising from approximately 20 m to exits at 10 m. The passage layout, connection to the island and compass directions are inferred. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/chumphon.js#L132) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
+[Route data](../../../src/sites/chumphon.js#L144) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/42-ran-gai.jpg) · Use **6** for **Heart of the Sea**. A low opening in the limestone leads into a rising chamber. Look up through the heart in the roof, then explore the side windows and the anemone ridge.
+[Game preview](../../../assets/previews/42-ran-gai.jpg) · Use **6** for **Heart of the Sea**. A low opening in the limestone leads into a rising chamber. Look up through the heart in the roof, then explore the side windows and the coral canyon beyond the anemone ridge.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Shared island evidence supports mixed reef activity. The cave footage gives no independent school count.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **27,627 swimmers**, **69 macro animals** and **6,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **27,959 swimmers**, **52 macro animals** and **6,393 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 42. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

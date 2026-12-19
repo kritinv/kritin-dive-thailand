@@ -18,7 +18,7 @@ Depths under named stops are rounded samples of the simulated seabed. A chart st
 
 ## 11 · HTMS Sattakut
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) places the 49 m wreck southeast of Hin Pee Wee and describes two guns and an interior corridor. The game includes both guns and the passage but places Hin Pee Wee due north of the bow. The 14 m visibility preset exceeds this operator’s 2–10 m estimate. [School sizes](sattakut.md#11--htms-sattakut) are estimates too.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) places the 49 m wreck southeast of Hin Pee Wee and describes two guns and an interior corridor. The game includes both guns and the passage. The [reef beyond the bow](sattakut.md#11--htms-sattakut) lies just west of north. The 14 m visibility preset exceeds this operator’s 2–10 m estimate. [School sizes](sattakut.md#11--htms-sattakut) are estimates too.
 
 ## 12 · Southwest Pinnacle
 
@@ -99,6 +99,10 @@ Depths under named stops are rounded samples of the simulated seabed. A chart st
 ## 41 · Ran Ped
 
 [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) gives 5–20 m on hard-coral limestone. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai) describes fans and walls across the two islands. The game adds a recessed ledge, terraces and a fan wall, with sand approaching 22 m. The ledge shape and fan positions are inferred.
+
+## 42 · Ran Gai
+
+The [Pathew field study](https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5) reports *Porites lutea*, *Pocillopora damicornis* and *Acropora* around both Ran islands. The [limestone chamber](chumphon.md#42--ran-gai) rises toward several exits. The exterior canyon placement is an estimate.
 
 ## 43 · Koh Rong Nang
 

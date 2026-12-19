@@ -49,16 +49,17 @@ export function drawCompass(angle, site) {
 
 // The local chart has several locations stacked at different depths. Give
 // each badge space and use its drawn position for hit testing.
-function chartMarkers(site, special, k, eye, lead) {
-  const occupied = [
-    [eye.x * k, eye.z * k],
-    [site.boat[0] * k, site.boat[1] * k],
-  ];
-  if (lead) occupied.push([lead.x * k, lead.z * k]);
+function chartMarkers(site, special, k, eye, lead, offset) {
+  // Project the anchors before separating badges. Text and hit testing stay
+  // in screen coordinates even when the local ridge runs diagonally.
+  const u = Math.cos(offset) * k,
+    v = Math.sin(offset) * k;
+  const project = (x, z) => [u * x - v * z, v * x + u * z];
+  const occupied = [project(eye.x, eye.z), project(...site.boat)];
+  if (lead) occupied.push(project(lead.x, lead.z));
   const markers = [];
   function place(i, x, z, color) {
-    const anchorX = x * k,
-      anchorZ = z * k;
+    const [anchorX, anchorZ] = project(x, z);
     let px = anchorX,
       pz = anchorZ;
     search: for (let r = 0; r <= 110; r += 11) {
@@ -230,6 +231,7 @@ export function makeChart(site, floor, special, lead) {
       g.lineTo(i, 136);
       g.stroke();
     }
+    g.rotate(offset);
     if (target) {
       g.save();
       g.strokeStyle = "#8df6da";
@@ -289,9 +291,7 @@ export function makeChart(site, floor, special, lead) {
       Math.hypot(...site.boat) * 1.08,
     );
     site.chartExtent = extent;
-    // Invert both axes for a 180-degree turn. Badge lettering stays
-    // upright and pointer targets use the same coordinates as the marks.
-    const k = (offset ? -136 : 136) / extent;
+    const k = 136 / extent;
     if (target) {
       // Draw the full chart directly at its own resolution. Its marker
       // coordinates must always be recomputed for menu hit testing.
@@ -348,8 +348,9 @@ export function makeChart(site, floor, special, lead) {
     circle(g, 0, 0, 136);
     g.clip();
     g.save();
+    g.rotate(offset);
     g.translate(eye.x * k, eye.z * k);
-    g.rotate(heading + offset);
+    g.rotate(heading);
     const beam = g.createRadialGradient(0, 0, 0, 0, 0, 87);
     beam.addColorStop(0, "#ffde6fee");
     beam.addColorStop(1, "#ffe57500");
@@ -363,7 +364,7 @@ export function makeChart(site, floor, special, lead) {
     if (target) dial(g);
     let markers;
     if (target) {
-      markers = chartMarkers(site, special, k, eye, lead);
+      markers = chartMarkers(site, special, k, eye, lead, offset);
       for (const { x, z, anchorX, anchorZ, color } of markers) {
         if (x === anchorX && z === anchorZ) continue;
         g.beginPath();
@@ -392,6 +393,8 @@ export function makeChart(site, floor, special, lead) {
         g.fillText(i + 1, x, z + 0.25);
       }
     } else {
+      g.save();
+      g.rotate(offset);
       site.points.forEach(([, x, , z], i) =>
         circle(
           g,
@@ -402,12 +405,14 @@ export function makeChart(site, floor, special, lead) {
           found.has(i) ? accent : "#f2faff",
         ),
       );
+      g.restore();
     }
+    g.rotate(offset);
     if (site.boat) {
       const [bx, bz] = site.boat;
       g.save();
       g.translate(bx * k, bz * k);
-      g.rotate((site.boatHeading || 0) + offset);
+      g.rotate(site.boatHeading || 0);
       g.fillStyle = "#89f4f2";
       g.strokeStyle = "#0a3540";
       g.beginPath();
@@ -443,7 +448,7 @@ export function makeChart(site, floor, special, lead) {
       g.restore();
     }
     g.translate(eye.x * k, eye.z * k);
-    g.rotate(heading + offset);
+    g.rotate(heading);
     g.fillStyle = "#fff";
     g.strokeStyle = "#134453";
     g.beginPath();
