@@ -506,6 +506,27 @@ function sailRock(ctx, floor) {
     boulder(ctx, -12.3, -13, -6 + 5.7 * sign, 4.6, 9, 4.9, sign * 0.08);
     boulder(ctx, -17.5, -20, -6 + 5.6 * sign, 3.4, 6.8, 3, sign * 0.2);
   }
+  // Root three groups in the annulus between the chimney walls. Keep
+  // the top opening free and the seeded wall decoration reproducible.
+  const rim = generator(7006);
+  for (const arc of [0.25, 2.73, 4.55]) {
+    for (let i = 0; i < 5; i++) {
+      const theta = arc + i * 0.155 + rim() * 0.08;
+      const root = vec(...wall(28, theta, 0)).lerp(
+        vec(...wall(28, theta, 1)),
+        0.21 + 0.22 * (i % 2) + rim() * 0.08,
+      );
+      root.y -= 0.06;
+      ctx.decor.colony(
+        5,
+        root,
+        0.67 + rim() * 0.48,
+        new THREE.Color(rim() < 0.55 ? 0x99846d : 0xbeaa8c),
+        new THREE.Quaternion().setFromAxisAngle(UP, theta + rim()),
+        0.9 + rim() * 0.28,
+      );
+    }
+  }
   for (let i = 0; i < 166; i++) {
     const row = i < 39 ? 28 : Math.floor(random() * 28);
     const angle = TAU * random();
@@ -984,7 +1005,32 @@ function kingCruiser(ctx) {
       const z = sign * (9.4 + 3.4 * i);
       plate(0, -21.62, z, 23.4, 0.36, 0.21, rust);
       plate(0, -21.81, z, 23.4, 0.08, 0.44, iron);
-      plate(0, -17.87, sign * (11.1 + 2.5 * i), 20.55, 0.34, 0.26, iron);
+      const beamZ = sign * (11.1 + 2.5 * i);
+      if (sign < 0 || i === 0 || i === 7)
+        plate(0, -17.87, beamZ, 20.55, 0.34, 0.26, iron);
+      else {
+        for (const s of sides) {
+          const reach = 4.8 + 1.35 * Math.sin(2.07 * i + s);
+          plate(
+            s * (10.275 - reach / 2),
+            -17.87,
+            beamZ,
+            reach,
+            0.34,
+            0.26,
+            iron,
+          );
+          const end = vec(s * (10.275 - reach), -17.87, beamZ);
+          tube(
+            solid,
+            end,
+            end.clone().add(vec(-s, -0.56 - 0.18 * i, 0.32 * s)),
+            0.11,
+            rust,
+            0.055,
+          );
+        }
+      }
     }
     for (const side of sides) {
       tube(
@@ -1093,7 +1139,23 @@ function kingCruiser(ctx) {
           plate(x, -20.83, z, 0.37, 0.58, 0.45, iron);
         }
     }
-    plate(0, -17.58, sign * 19.8, 21.5, 0.24, 18.8, faded);
+    // The 2003 collapse exposed the passenger area. Leave a ragged
+    // opening over the aft seats. Edges and bends are inferred.
+    if (sign < 0) plate(0, -17.58, -19.8, 21.5, 0.24, 18.8, faded);
+    else {
+      for (const side of sides) {
+        plate(side * 8.2, -17.58, 19.8, 5.1, 0.24, 18.8, faded);
+        for (let i = 0; i < 5; i++) {
+          const z = 12.3 + 3.72 * i;
+          const length = 2.35 + 0.86 * Math.cos(i * 2.5 + side);
+          const angle = 0.63 + 0.25 * Math.sin(i * 1.85 + side);
+          const x = side * (5.72 - 0.5 * length * Math.cos(angle));
+          const y = -17.59 - 0.5 * length * Math.sin(angle);
+          plate(x, y, z, length, 0.17, 3.52, faded, 0, side * angle);
+          wreckEdge(x, y, z, length, 3.52, 0, side * angle, side);
+        }
+      }
+    }
     plate(sign * 10.4, -17.38, sign * 19.8, 0.28, 0.3, 18.8, rust);
     nameBoard(sign * 10.47, -20.46, -21.1, sign);
 
@@ -1121,23 +1183,36 @@ function kingCruiser(ctx) {
       }
     }
 
-    // Paired funnels with worn gold bands. The starboard one has fallen.
+    // Fallen funnels with worn gold bands lie along the surviving margins.
     const start = vec(7.7 * sign, -17.65, 21);
-    const axis = sign > 0 ? vec(-0.95, 0.29, 0) : vec(-0.05, 0.96, 0.28);
+    const axis = sign > 0 ? vec(-0.18, 0.18, 0.97) : vec(0.14, 0.18, -0.97);
     const at = (t) => start.clone().addScaledVector(axis, t);
     tube(solid, start, at(3), 1.12, 0x4b6273, 0.94, 16);
     tube(solid, at(2.99), at(3.5), 0.94, 0xd6994d, 0.93, 16);
     tube(solid, at(3.5), at(3.75), 0.93, iron, 0.91, 16);
   }
 
-  // Remnant of the wheelhouse and its tilted radar mast.
-  plate(0, -17.08, -21.8, 14.2, 0.8, 4.5, hull);
-  for (const z of [-24, -19.6])
-    for (let x = -7; x <= 7; x += 2)
-      plate(x, -15.96, z, 0.13, 1.74, 0.17, faded, z === -24 ? 0.2 : 0);
-  plate(0, -15.15, -21.9, 15.1, 0.26, 5.45, faded, 0.025, -0.036);
-  tube(solid, vec(-3, -15.2, -21), vec(-5.8, -13.4, -16), 0.24, rust, 0.13);
-  tube(solid, vec(-8, -13.61, -17), vec(-3, -13.61, -17), 0.09, iron);
+  // Flattened wheelhouse. The old upright mast used to rise to 13.4 m.
+  // Actual folds and surviving window posts are uncertain (site review 9).
+  plate(0, -17.36, -21.8, 14.2, 0.29, 4.5, hull);
+  for (const side of sides) {
+    const roll = side * 0.093;
+    const x = side * 3.74;
+    const z = -21.9 + 0.29 * side;
+    plate(x, -16.96, z, 7.39, 0.21, 5.45, faded, 0.04, roll);
+    for (let i = 0; i < 4; i++) {
+      const bx = side * (1 + i * 1.95);
+      tube(
+        solid,
+        vec(bx, -17.34, -24),
+        vec(bx + 0.47, -16.88 + (bx - x) * roll, z - 2.61),
+        0.082,
+        rust,
+      );
+    }
+  }
+  tube(solid, vec(-3, -16.93, -21), vec(-5.8, -17.23, -16), 0.24, rust, 0.13);
+  tube(solid, vec(-8, -17.17, -17), vec(-3, -17.17, -17), 0.09, iron);
   tube(decor, vec(9.2, -24.5, 37.7), vec(12, 0, 42), 0.039, 0xd6b88a);
 
   // Raking light catches the diagonal fallen rails and the soft corals
@@ -1165,7 +1240,11 @@ function kingCruiser(ctx) {
       j % 4 === 0
         ? vec(side * 11.6, -21.19, z)
         : j % 4 === 1
-          ? vec(side * (random() * 9 + 1), -17.56, z)
+          ? vec(
+              side * (z > 0 ? 5.9 + 4.4 * random() : random() * 9 + 1),
+              -17.56,
+              z,
+            )
           : j % 4 === 2
             ? vec(
                 side * random() * 10.4,
@@ -1207,7 +1286,10 @@ function kingCruiser(ctx) {
   }
   for (const z of [-28, 26, 31.8, 33.55]) {
     for (let j = 0; j < 21; j++) {
-      const x = (random() - 0.5) * 20;
+      const x =
+        z === 26
+          ? (j % 2 ? 1 : -1) * (5.91 + random() * 4.4)
+          : (random() - 0.5) * 20;
       softColony(
         ctx,
         vec(x, z > 30 ? -21.06 : -17.47, z + random() * 0.39),

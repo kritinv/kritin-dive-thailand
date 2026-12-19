@@ -20,6 +20,14 @@ const index = new Map(),
 const links = /https?:\/\/[^\s<>)\]"]+/g;
 const numeric = /^\| (\d+) \|/;
 const status = {
+  "nature-notes.md": "Marine biology references and example photography",
+  "sightings.md": "Encounter labels",
+  "shoal-records.md": "Reported schools",
+  "references-schools.md": "Andaman schooling fish observations",
+  "regional-fishes.md": "Andaman reef records",
+  "site-review.md": "Map and evidence review",
+  "barracudas.md": "Barracuda field marks",
+  "thai-corals.md": "Thai coral records",
   "credits.md": "Credits and research",
   "fish.md": "Fish reports and indexed captions",
   "fish-density.md": "Typical school sizes",

@@ -18,13 +18,20 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **10–40 m*
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) · Lower part of the range. [Big Blue](https://www.bigbluediving.com/koh-tao-dive-sites/chumphon-pinnacle-dive-site/) gives a narrower 15–30 m range. [Diving in Thailand](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/chumphon-pinnacle/) reports 10–15 m in plankton blooms.
 
-[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#6--chumphon-pinnacle) · [Location notes](../../geography.md#6--chumphon-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Map and evidence review](../../site-review.md#6--chumphon-pinnacle) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#6--chumphon-pinnacle) · [Location notes](../../geography.md#6--chumphon-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
 - [Chumphon Pinnacle](https://www.saireecottagediving.com/chumphon-pinnacle-thailand/)
 - [Sutthacheep's 2022 study](https://ph02.tci-thaijo.org/index.php/RIST/article/view/247959)
 - [transect results, pp. 30–33](https://ph02.tci-thaijo.org/index.php/RIST/article/download/247959/168341/890947#page=6)
+- [Scuba Birds](https://www.scubabirds.com/news/dive-sites-around-koh-tao-and-koh-samui-chumphon-pinnacle.html)
+- [IDC Koh Tao](https://idckohtao.com/fun-diving-koh-tao/)
+- [Koh Tao site guide](https://www.thailand-diving.org/document/Koh%20Tao%20dives%20sites.pdf#page=5)
+- [Lotus Diving](https://lotusdiving.com/chumphon-pinnacle/)
+- [Underwater Clicks](https://www.underwaterclicks.com/diving-in-koh-tao-thailand/)
+- [Private Scuba](https://www.private-scuba.com/destinations/asia/thailand/koh-tao/chumphon-pinnacle.html)
+- [IUCN assessment](https://sharkrayareas.org/portfolio-item/koh-tao-isra/)
 - [Fat Fish Movies’ two-animal sighting](https://www.youtube.com/watch?v=WVFfVrm6slk)
 - [another Chumphon Pinnacle recording](https://www.youtube.com/watch?v=lQhb9P0o5B0)
 - [Six years of Koh Tao records](https://www.sciencedirect.com/science/article/abs/pii/S0272771424003809)
@@ -41,21 +48,21 @@ Additional references from the site notes
 
 The closest game landmark is **Anemone garden**. The selected position is approximate. Actual entries vary with conditions.
 
-[Entry data](../../../src/sites/entries.js) · [thefunkyturtle.com](https://www.thefunkyturtle.com/blog/5-best-dive-sites-on-koh-tao/) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/)
+[Entry data](../../../src/sites/entries.js) · [thefunkyturtle.com](https://www.thefunkyturtle.com/blog/5-best-dive-sites-on-koh-tao/) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) · [underwaterclicks.com](https://www.underwaterclicks.com/diving-in-koh-tao-thailand/) · [lotusdiving.com](https://lotusdiving.com/chumphon-pinnacle/) · [scubabirds.com](https://www.scubabirds.com/news/dive-sites-around-koh-tao-and-koh-samui-chumphon-pinnacle.html)
 
 ## Chart route
 
-Pass the anemones and grouper ledge, then follow the western face south to Barracuda Rock.
+Head northeast from the anemones to the grouper ledge. Round the north pinnacle and return via the western arch to Barracuda Rock.
 
 1. Anemone garden · 13 m
 2. Grouper ledge · 21 m
 3. North pinnacle · 22 m
 4. West swim-through · 25 m
-5. Barracuda Rock · 10.5 m
+5. Barracuda Rock · 12.5 m
 
-Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Rock. The intervening stops are illustrative. The depths are game values. Never use this route for dive planning.
+Underwater Clicks places a grouper shelter to the northeast. Scuba Birds describes a northwest approach. The game uses the first account, the western passage reported by Lotus Diving and the southwest rocks described by Black Turtle Dive. The order is illustrative. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/routes.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/)
+[Route data](../../../src/sites/routes.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) · [underwaterclicks.com](https://www.underwaterclicks.com/diving-in-koh-tao-thailand/) · [lotusdiving.com](https://lotusdiving.com/chumphon-pinnacle/) · [scubabirds.com](https://www.scubabirds.com/news/dive-sites-around-koh-tao-and-koh-samui-chumphon-pinnacle.html)
 
 ## In the simulation
 
@@ -63,9 +70,9 @@ Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Roc
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **80%** of a very busy day in this scene. Two films show dense banks passing the wall, and the operator reports successive schools.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,342 swimmers**, **59 macro animals** and **7,077 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **62,731 swimmers**, **61 macro animals** and **7,148 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
-See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 6. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 6. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

@@ -2,6 +2,9 @@ import { reefFish } from "../fish-geometry.js";
 
 export const grouper = {
   name: "Brown-marbled grouper",
+  scientificName: "Epinephelus fuscoguttatus",
+  fieldMarks:
+    "Tiny brown spots cover much larger patches of dark and pale brown",
   gait: ["grouper", 0.085, 0.93, 0.1336],
   hovering: true,
   build: reefFish(0.174, false, true, true),

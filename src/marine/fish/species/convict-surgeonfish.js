@@ -2,6 +2,7 @@ import { reefResident, tangBody } from "../fish-families.js";
 
 export const convictSurgeonfish = reefResident({
   name: "Convict surgeonfish",
+  scientificName: "Acanthurus triostegus",
   gait: ["reef", 0.059, 0.48, 0.156],
   build: tangBody,
   length: 0.16,

@@ -33,6 +33,12 @@ export function createImpactMeter() {
   }
   return {
     reset,
+    bite(amount) {
+      if (!Number.isFinite(amount) || amount <= 0) return 0;
+      const loss = Math.min(hp, Math.floor(amount));
+      hp -= loss;
+      return loss;
+    },
     resolve,
     get hp() {
       return hp;

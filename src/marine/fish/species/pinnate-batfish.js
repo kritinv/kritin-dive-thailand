@@ -2,6 +2,8 @@ import { pinnateBatfish } from "../fish-geometry.js";
 
 export const batfish = {
   name: "Pinnate batfish",
+  scientificName: "Platax pinnatus",
+  fieldMarks: "Silver adult with two dark bars, short fins and a yellow tail",
   gait: ["batfish", 0.052, 0.45, 0.499],
   batfish: true,
   build: pinnateBatfish,

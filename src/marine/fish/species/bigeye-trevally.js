@@ -4,6 +4,9 @@ import { trevally } from "../fish-geometry.js";
 // straightens into dark scutes. The white tips belong to the median fins.
 export const jack = {
   name: "Bigeye trevally",
+  scientificName: "Caranx sexfasciatus",
+  fieldMarks:
+    "A black spot high on the gill cover and a dark row of scales near the tail",
   gait: ["trevally", 0.114, 0.41, 0.181],
   hunting: true,
   build: trevally,

@@ -3,6 +3,8 @@ import { reefResident } from "../fish-families.js";
 
 export const amberTrigger = reefResident({
   name: "Yellowmargin triggerfish",
+  scientificName: "Pseudobalistes flavimarginatus",
+  fieldMarks: "Yellow fin edges and dark stripes extending behind the eye",
   gait: ["trigger", 0.025, 0.53, 0.174],
   build: triggerBody,
   length: 0.393,

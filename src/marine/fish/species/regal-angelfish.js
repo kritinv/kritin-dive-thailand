@@ -1,8 +1,8 @@
 import { reefResident, angelBody } from "../fish-families.js";
 
-// Pygoplites diacanthus
 export const regalAngelfish = reefResident({
   name: "Regal angelfish",
+  scientificName: "Pygoplites diacanthus",
   gait: ["reef", 0.062, 0.58, 0.177],
   build: angelBody,
   length: 0.209,

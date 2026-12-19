@@ -2,6 +2,9 @@ import { reefFish } from "../fish-geometry.js";
 
 export const anemonefish = {
   name: "Pink anemonefish",
+  scientificName: "Amphiprion perideraion",
+  fieldMarks:
+    "A thin white bar behind the eye and a pale stripe along the back",
   gait: ["damsel", 0.092, 0.44, 0.1336],
   build: reefFish(0.19, false, true),
   length: 0.093,

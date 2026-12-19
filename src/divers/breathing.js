@@ -86,6 +86,9 @@ export function createBubbles(scene, divers) {
       const age = t - period * Math.floor(t / period);
       const p = b.position;
       if (age <= dt + 0.00001 && time - b.born > period - 0.3) {
+        // Newly emitted bubbles stop while the mouthpiece is out. Leave
+        // existing plumes and the guide's breathing on their own clocks.
+        if (b.rig.regulatorOut) continue;
         const pov =
           (scene.userData.viewDiver
             ? b.rig === scene.userData.viewDiver
@@ -351,7 +354,7 @@ export function createSound() {
     return { osc, ratio };
   });
   let voice;
-  function mix(above, rpm = 0, elapsed) {
+  function mix(above, rpm = 0, elapsed, regulatorOut = false) {
     const now = context.currentTime;
     const drive = ramp(rpm / 3000);
     engine.gain.setTargetAtTime(
@@ -374,12 +377,12 @@ export function createSound() {
       voice &&
       elapsed !== undefined &&
       Math.abs(elapsed - (now - voice.origin)) > 0.21;
-    if (voice && (above || drift)) {
+    if (voice && (above || drift || regulatorOut)) {
       voice.bus.gain.setTargetAtTime(0, now, 0.027);
       voice.source.stop(now + 0.19);
       voice = undefined;
     }
-    if (!above && !voice) {
+    if (!above && !voice && !regulatorOut) {
       const source = context.createBufferSource(),
         bus = channel();
       source.buffer = buf;

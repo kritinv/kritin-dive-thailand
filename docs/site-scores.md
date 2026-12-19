@@ -23,7 +23,7 @@ Each map gets four equally weighted assessments.
 
 The map shows the mean of the four assessments rounded to one decimal place. Ratings are independent of other maps and of game settings. For example, a survey can support Losin South’s branching coral without establishing the exact channels through it. Increasing fish abundance in Showcase cannot improve the evidence for those channels or establish real animal counts.
 
-See the [individual assessments](../src/sites/site-evidence.js) for each component and its in-game note. The [Gulf](gulf-audit.md) and [Andaman](andaman-audit.md) audits compare published features with the simulation. The [Baja notes](baja.md) separate local descriptions from regional sightings. The [review queue](review-queue.md) lists unresolved references. When updating a rating, check the corresponding game geometry or wildlife against the site record. Give credit only to observations that can be tied to that feature. Multiple links to a single recording count as one observation.
+See the [individual assessments](../src/sites/site-evidence.js) for each component and its in-game note. The [first ten site reviews](site-review.md) compare individual features with local reports and record conflicting accounts. The [Gulf](gulf-audit.md) and [Andaman](andaman-audit.md) audits compare published features with the simulation. The [Baja notes](baja.md) separate local descriptions from regional sightings. The [review queue](review-queue.md) lists unresolved references. When updating a rating, check the corresponding game geometry or wildlife against the site record. Give credit only to observations that can be tied to that feature. Multiple links to a single recording count as one observation.
 
 ## Site assessments
 
@@ -31,16 +31,16 @@ Each link opens the supporting record, including the sampled material, cited gui
 
 | Site | Basis and main uncertainty |
 | --- | --- |
-| [Richelieu Rock](sites/north-andaman/00-richelieu-rock.md) | Footage shows pink soft corals and dense schools. The outer rocks are estimates and the tide stays fixed. |
-| [Koh Bon West Ridge](sites/north-andaman/01-koh-bon-west-ridge.md) | Guides describe the wall and ridge. The film identifies Koh Bon but leaves the exact slope uncertain. |
-| [Koh Tachai Pinnacle](sites/north-andaman/02-koh-tachai-pinnacle.md) | The model shows one northern peak where a guide describes two. Its southern dome also sits deeper. |
-| [Elephant Head Rock](sites/north-andaman/03-elephant-head-rock.md) | Film shows a narrow granite gap. The rock window and links between passages are estimates. |
-| [Hin Daeng](sites/south-andaman/04-hin-daeng.md) | Several sources describe red soft corals. The model uses a slope for the overhang and estimates rock exposure. |
-| [Hin Muang](sites/south-andaman/05-hin-muang.md) | The purple ridge is well documented. The game crest reaches 8 m, shallower than the guide’s 10 m. |
-| [Chumphon Pinnacle](sites/chumphon/06-chumphon-pinnacle.md) | Two films show dense schools by the wall. The main summit fits the guide better than Barracuda Rock does. |
-| [Sail Rock](sites/koh-tao/07-sail-rock.md) | The chimney matches the reported 6 m and 18 m openings. Its width and side window are estimates. |
-| [Shark Point](sites/south-andaman/08-shark-point.md) | The northern beacon and striped schools have local references. The model ends after three pinnacles. |
-| [King Cruiser Wreck](sites/south-andaman/09-king-cruiser-wreck.md) | The hull and seabed follow published dimensions. Recent accounts describe more deck collapse than the game shows. |
+| [Richelieu Rock](sites/north-andaman/00-richelieu-rock.md) | The south-facing crescent and outer rock depths match local accounts. The tide stays fixed and schools move closer to the main reef. |
+| [Koh Bon West Ridge](sites/north-andaman/01-koh-bon-west-ridge.md) | The outer steps, soft corals on the ridge and plates toward the bay fit local accounts. Guides differ on the south wall depth. |
+| [Koh Tachai Pinnacle](sites/north-andaman/02-koh-tachai-pinnacle.md) | The 49 m crossing, sandy saddle and northern fan garden fit local reports. Guides count the smaller northern rocks differently. |
+| [Elephant Head Rock](sites/north-andaman/03-elephant-head-rock.md) | Three exposed rocks, the southern channel and its depth range match local accounts. The window position and northern arch remain uncertain. |
+| [Hin Daeng](sites/south-andaman/04-hin-daeng.md) | The exposed tops, north shelf, southwest drop and batfish fit local accounts. The channel widths and position of the overhang are inferred. |
+| [Hin Muang](sites/south-andaman/05-hin-muang.md) | Published ridge dimensions, purple growth and filmed snapper schools match the model. Gaps between peaks and visitor numbers remain estimates. |
+| [Chumphon Pinnacle](sites/chumphon/06-chumphon-pinnacle.md) | The western passage, southwest rocks and 40 m northern basin match local accounts. Reports differ on the bearing of the grouper ledge. |
+| [Sail Rock](sites/koh-tao/07-sail-rock.md) | The chimney openings, wall fans and shallow anemones match local accounts. Shaft width and patch boundaries remain estimates. |
+| [Shark Point](sites/south-andaman/08-shark-point.md) | The sand crossing and soft coral on the submerged peaks match several guides. Accounts differ on the third summit depth and outlying rocks. |
+| [King Cruiser Wreck](sites/south-andaman/09-king-cruiser-wreck.md) | The fallen wheelhouse and exposed stern seating follow wreck reports. The extent of the collapse and interior openings remain uncertain. |
 | [HTMS Chang](sites/koh-chang/10-htms-chang.md) | The tower, passages and deck depths are well documented. Cabin walls and ramp clearances are estimates. |
 | [HTMS Sattakut](sites/koh-tao/11-htms-sattakut.md) | Film shows gun fittings and hull growth. The game places Hin Pee Wee due north instead of northwest. |
 | [Southwest Pinnacle](sites/koh-tao/12-southwest-pinnacle.md) | The main crown fits the guide’s depth range. The distance to Secret Pinnacle is an estimate. |
@@ -71,7 +71,7 @@ Each link opens the supporting record, including the sampled material, cited gui
 | [Hin Pae](sites/chumphon/37-hin-pae.md) | Sources disagree on whether the rocks break the surface. The wooden remains are in an estimated position. |
 | [Losin Northwest](sites/losin/38-losin-northwest.md) | The shelf draws on western reef surveys. Footage cannot separate the northwest from the southern reef. |
 | [Losin South](sites/losin/39-losin-south.md) | A 2017 survey supports dense branching coral in the south. The channels and fish routes are estimates. |
-| [Hardeep · SS Suddhadib](sites/samae-san/40-hardeep-ss-suddhadib.md) | Survey images support the hull and machinery. Some openings are wider in the game and debris positions are estimates. |
+| [Hardeep · SS Suddhadib](sites/samae-san/40-hardeep-ss-suddhadib.md) | The 2024 inspection supports the broken mast, exposed machinery and southerly bow. Bottom depths vary by account and game openings are wider. |
 | [Ran Ped](sites/chumphon/41-ran-ped.md) | Guides describe a fan wall. Shared footage with Ran Gai leaves the ledge shape and fish distribution uncertain. |
 | [Ran Gai](sites/chumphon/42-ran-gai.md) | The heart opening and cave depths have local references. The game infers the island connection and side passages. |
 | [Koh Rong Nang](sites/samae-san/43-koh-rong-nang.md) | Both Nudirocks match the reported 15 m and 19 m crest depths. Their separation is an estimate. |

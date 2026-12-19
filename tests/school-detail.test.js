@@ -6,6 +6,40 @@ import { followVelocity } from "../src/marine/fish/schooling.js";
 import { sites } from "../src/sites/sites.js";
 import { createFloor } from "../src/environment/terrain.js";
 
+test("approach shoals use local species, bounded batches and the same density slider", () => {
+  for (const id of [3, 6, 40, 45, 47]) {
+    const scene = new T.Scene();
+    const site = { ...sites.find((s) => s.index === id) };
+    const marine = createMarineLife(scene, site, createFloor(site));
+    const added = scene.children.filter((o) => o.userData.approachSchool);
+    assert.ok(added.length > 0 && added.length <= 5, site.name);
+    const names = new Set(added.map((o) => o.name));
+    assert.ok(names.has(id < 45 ? "Glassfish" : "Scissortail damselfish"));
+    if (id === 6) assert.ok(names.has("Yellowstripe scad"));
+    for (const o of added) {
+      assert.ok(
+        scene.children.some(
+          (other) =>
+            other.name === o.name &&
+            other.count > 0 &&
+            !other.userData.approachSchool &&
+            other.boundingSphere !== o.boundingSphere,
+        ),
+        o.name,
+      );
+    }
+    const capacity = added.reduce((n, o) => n + o.count, 0);
+    assert.ok(capacity > 500 && capacity <= 2300);
+    const bounds = new Set(added.map((o) => o.boundingSphere));
+    const batches = scene.children.filter((o) => bounds.has(o.boundingSphere));
+    assert.equal(batches.length, added.length * 3);
+    const camera = { position: new T.Vector3() };
+    const diver = new T.Vector3(0, 100, 0);
+    marine(0, camera, diver, undefined, 0);
+    assert.ok(batches.every((o) => o.count === 0));
+  }
+});
+
 test("the trailing lens can pass through a shoal without changing its swimming poses", () => {
   const scene = new T.Scene();
   const site = { ...sites.find((s) => s.index === 6) };

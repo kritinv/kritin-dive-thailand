@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const picassoTriggerfish = reefResident({
   name: "Picasso triggerfish",
+  scientificName: "Rhinecanthus aculeatus",
   gait: ["trigger", 0.022, 0.51, 0.174],
   build: triggerBody,
   length: 0.19,

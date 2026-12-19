@@ -76,6 +76,9 @@ test("The hand light follows the glove and points at the reef independently of t
     assert.ok(lamp.lens.clone().sub(eyes).dot(lamp.axis) > 0);
     assert.equal(player.material.userData.excludeBeam, true);
   }
+  const target = new Vector3(-2.6, -9, -5);
+  lamp.update(true, false, eyes, 0, 0, camera, 0, false, target);
+  assert.ok(target.clone().sub(lamp.lens).normalize().dot(lamp.axis) > 0.99999);
   lamp.update(true, false, eyes, 0, 0, camera, 0, true);
   assert.ok(lamp.axis.z < -0.86);
   assert.equal(lamp.body.visible, false);

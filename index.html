@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
     />
-    <title>Kritin Dive · 15</title>
+    <title>Kritin Dive · 18</title>
     <style>
       /* STYLE */
     </style>
@@ -18,6 +18,7 @@
       <div id="wetLens" hidden aria-hidden="true"></div>
       <div id="impact" aria-hidden="true"></div>
       <section id="hud">
+        <aside id="identification" hidden><strong></strong><em></em><span></span><small></small></aside>
         <button
           id="place"
           title="Choose dive site"
@@ -27,7 +28,11 @@
           <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         <canvas id="compass" width="620" height="118"></canvas>
+        <div id="followLife" hidden aria-hidden="true"></div>
         <nav>
+          <button id="findLife" title="Find wildlife (/)" aria-label="Find wildlife">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6M6 10q4-5 9 0-5 5-9 0l-1-1v2z"/></svg>
+          </button>
           <button
             id="settings"
             title="Dive conditions (F)"
@@ -43,7 +48,7 @@
           <button
             id="perspective"
             aria-pressed="true"
-            title="Change camera (V)"
+            title="Change camera (Space or V)"
             aria-label="Change camera"
           >
             <svg viewBox="0 0 24 24">
@@ -53,7 +58,7 @@
               />
             </svg>
           </button>
-          <button id="light" title="Dive light (L)" aria-label="Dive light">
+          <button id="light" title="Dive light (L) · Aim with pointer" aria-label="Dive light">
             <svg viewBox="0 0 24 24">
               <path
                 d="m3 17 7-7 4 4-7 7ZM10 10l1-4 7 7-4 1M17 7l4-4m-2 7 4-1m-9-4 1-4"
@@ -125,7 +130,7 @@
         </button>
         <div id="hints">
           <span><kbd>WASD</kbd> Swim</span><span><kbd>↑ ↓</kbd> Depth</span
-          ><span><kbd>Drag</kbd> Look</span><span><kbd>V</kbd> Camera</span
+          ><span><kbd>Drag</kbd> Look</span><span><kbd>Space</kbd> Camera</span
           ><span><kbd>R</kbd> Speed</span><span><kbd>M</kbd> Regions</span>
         </div>
         <div id="touch">
@@ -153,6 +158,7 @@
             <button id="push" title="Push water and scatter nearby fish (X)">
               Push <kbd>X</kbd>
             </button>
+            <button id="regulator" title="Drop or recover regulator (N)" aria-pressed="false"><span>Reg</span><kbd>N</kbd></button>
             <button id="mask" title="Flood or clear mask (U)">
               <span>Mask</span><kbd>U</kbd>
             </button>
@@ -176,7 +182,7 @@
           <button id="route">Sites</button>
           <button id="dock">Dock</button>
           <button id="anchor">Stop</button>
-          <button id="jump">Giant stride <kbd>Space</kbd></button>
+          <button id="jump">Giant stride <kbd>Enter</kbd></button>
         </div>
         <div id="teamBar" aria-label="Distance to dive lead">
           <i aria-hidden="true"></i> Dive lead <b id="goal"></b>

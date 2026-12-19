@@ -78,6 +78,7 @@ export const mantaSwim = `
 
 export const ray = {
   name: "Oceanic manta ray",
+  scientificName: "Mobula birostris",
   build: manta,
   period: 3.23,
   pattern: `

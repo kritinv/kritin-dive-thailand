@@ -2,6 +2,9 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const eightband = reefResident({
   name: "Eight-banded butterflyfish",
+  scientificName: "Chaetodon octofasciatus",
+  fieldMarks:
+    "Thin dark bars on a pale body and a black spot at the tail base",
   gait: ["reef", 0.063, 0.63, 0.141],
   build: butterflyBody,
   length: 0.111,

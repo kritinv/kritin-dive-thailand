@@ -2,6 +2,7 @@ import { reefResident, smallWrasse } from "../fish-families.js";
 
 export const sixlineWrasse = reefResident({
   name: "Sixline wrasse",
+  scientificName: "Pseudocheilinus hexataenia",
   gait: ["wrasse", 0.048, 0.56, 0.126],
   build: smallWrasse,
   length: 0.07,

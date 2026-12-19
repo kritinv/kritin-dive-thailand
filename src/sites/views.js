@@ -11,7 +11,7 @@ export const specials = {
   1: ["West ridge shoal", -24.214, 12.852, 4.981, 5.376, -0.354],
   2: ["Pale staghorn", -1.06, 9.454, 24.419, 1.065, -0.354],
   3: ["Granite cleft", 0, 16.9, 15, 0, -0.14],
-  4: ["Crimson overhang", -25.258, 8.705, 9.418, 0.785, -0.354],
+  4: ["Crimson garden", -25.258, 8.705, 9.418, 0.785, -0.354],
   5: ["Violet shelves", -30.7, 7.606, 1.613, 0.401, -0.354],
   6: ["Scad wall", -11.8, 14, 16, -1.5707963267948966, -0.05],
   7: ["Barracuda pass", 32.082, 13.722, 12.218, 0.105, -0.354],
@@ -58,6 +58,10 @@ export const wreckViews = [
 
 const interiorViews = {
   2: [["Southern granite", -20.4, 16.9, 31, -3.08, -0.06]],
+  4: [
+    ["Western overhang", -35, 21, 8, 1.58, 0.36],
+    ["Northern canyon", -3, 15.9, -21, 0, -0.09],
+  ],
   14: [["Split granite", 6.3, 12.2, 14.5, 0, 0.02]],
   19: [["Northern caves", 27, 14.7, -37, Math.PI, -0.04]],
   23: [

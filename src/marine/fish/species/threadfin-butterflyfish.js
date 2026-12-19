@@ -2,6 +2,9 @@ import { reefFish } from "../fish-geometry.js";
 
 export const butterfly = {
   name: "Threadfin butterflyfish",
+  scientificName: "Chaetodon auriga",
+  fieldMarks:
+    "Chevron markings on white and a black eyespot near the rear of the dorsal fin",
   gait: ["reef", 0.068, 0.53, 0.1336],
   build: reefFish(0.277, false, true),
   length: 0.21,

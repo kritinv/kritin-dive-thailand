@@ -6,7 +6,7 @@ Depths under named stops are rounded samples of the simulated seabed. A chart st
 
 ## 6 · Chumphon Pinnacle
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) describes a 14 m summit with anemones and Barracuda Rock to the southwest. The game has 13.8 m under the garden stop and the outlier in that direction. Its 11.5 m outlier crest is shallower than the guide’s 14–36 m range. The [region label](geography.md#6--chumphon-pinnacle) reflects a menu choice.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) describes a 14 m summit with anemones and Barracuda Rock to the southwest. The game has 13.8 m under the garden stop and the outlier in that direction. The [two southwestern rocks](site-review.md#6--chumphon-pinnacle) have centre depths around 14.5 and 16.5 m. Their precise heights remain uncertain. The [region label](geography.md#6--chumphon-pinnacle) reflects a menu choice.
 
 ## 7 · Sail Rock
 

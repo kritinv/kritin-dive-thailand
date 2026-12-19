@@ -4,6 +4,8 @@ import { reefResident, rabbitBody } from "../fish-families.js";
 // ledges in the daytime and have disproportionately fleshy jaws.
 export const doubleBar = reefResident({
   name: "Double-barred rabbitfish",
+  scientificName: "Siganus virgatus",
+  fieldMarks: "Two broad dark diagonal bands near the head and a yellow tail",
   gait: ["reef", 0.076, 0.52, 0.156],
   build: rabbitBody,
   length: 0.238,

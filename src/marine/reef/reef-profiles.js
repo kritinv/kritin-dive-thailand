@@ -452,6 +452,29 @@ export function localGrowth(site, floor) {
       if (id === 35 && d < 9 && roll < 0.51) return plate;
       if (original === 5) return original;
       const cover = bank(x, z, phase);
+      if (id === 2 && z < -13 && d < 29 && roll < 0.5 + 0.3 * cover)
+        return roll < 0.34 ? fan : tree;
+      if (id === 1) {
+        // Koh Bon. Use the bank mask to soften the boundaries between
+        // the southern cove, cleaning ridge and northern hard-coral slope.
+        if (x > 6 && z > 20 && d < 30 && roll < 0.53 + 0.28 * cover)
+          return plate;
+        if (
+          x < -6 &&
+          Math.abs(z - 0.15 * x - 3) < 9 + 4 * cover &&
+          d < 39 &&
+          roll < 0.72
+        )
+          return roll < 0.29 ? tree : roll < 0.6 ? sponge : fan;
+        if (
+          z < -16 &&
+          x > -38 &&
+          d >= 18 &&
+          d < 28 &&
+          roll < 0.4 + 0.24 * cover
+        )
+          return roll < 0.24 ? head : branch;
+      }
       if (id === 30 && d < 11 && cover > 0.31 && roll < 0.61) return plate;
       if (id === 32 && cover > 0.39 && roll < 0.76)
         return roll < 0.51 ? whip : fan;

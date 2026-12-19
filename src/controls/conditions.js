@@ -1,4 +1,5 @@
 import { localMonth } from "../marine/encounters.js";
+import { chartOffset } from "../sites/approach.js";
 import { chumphonConditions } from "../sites/chumphon.js";
 import { samaeSanConditions } from "../sites/samae-san.js";
 import { bajaConditions } from "../sites/baja.js";
@@ -121,7 +122,7 @@ export function defaults(site) {
   };
 }
 
-export function conditionControls(container, site, settings) {
+export function conditionControls(container, site, settings, browse) {
   const specs = [
     ["fish", "Fish density", 0, 100, 1, "%"],
     ["visibility", "Visibility", 2, 50, 1, " m"],
@@ -138,21 +139,28 @@ export function conditionControls(container, site, settings) {
   const sliders = [];
   const wildlife = document.createElement("div");
   wildlife.className = "encounterControls";
-  wildlife.innerHTML = `
-    <label>Wildlife<select id="encounters">
-    <option value="showcase">Showcase</option><option value="seasonal">Seasonal</option>
-    </select></label>
-    <label>Dive month<select id="month"></select></label>`;
+  wildlife.innerHTML = `<div class="lifeHead"><span>Wildlife</span><button type="button" id="whatToSee">What to see <span aria-hidden="true">›</span></button></div>
+  <div class="toggleLife" role="group" aria-label="Wildlife mode">
+    <button type="button" data-mode="showcase">Showcase</button>
+    <button type="button" data-mode="seasonal">Seasonal</button>
+  </div>
+  <label id="monthRow">Dive month<select id="month"></select></label>`;
   container.append(wildlife);
-  const mode = wildlife.querySelector("#encounters"),
-    month = wildlife.querySelector("#month");
+  const month = wildlife.querySelector("#month");
+  const modes = wildlife.querySelectorAll("[data-mode]");
+  wildlife.querySelector("#whatToSee").onclick = browse;
   const months =
     "January February March April May June July August September October November December".split(
       " ",
     );
   months.forEach((name, i) => month.add(new Option(name, String(i + 1))));
   function displayMode() {
-    mode.value = settings.showcase ? "showcase" : "seasonal";
+    for (const b of modes)
+      b.setAttribute(
+        "aria-pressed",
+        String((b.dataset.mode === "showcase") === settings.showcase),
+      );
+    month.parentElement.hidden = settings.showcase;
     month.value = String(settings.month);
     month.disabled = settings.showcase;
     const visitors = settings.showcase
@@ -160,11 +168,11 @@ export function conditionControls(container, site, settings) {
       : "Visitors vary by dive and season.";
     note.textContent = `${visitors} Typical schools here are estimated at ${typicalFish[site.index]}% of a very busy day.`;
   }
-  mode.onchange = () => {
-    settings.showcase = mode.value === "showcase";
-    displayMode();
-    mode.blur();
-  };
+  for (const button of modes)
+    button.onclick = () => {
+      settings.showcase = button.dataset.mode === "showcase";
+      displayMode();
+    };
   month.onchange = () => {
     settings.month = Number(month.value);
     month.blur();
@@ -196,19 +204,21 @@ export function conditionControls(container, site, settings) {
       };
       row.insertBefore(resetFish, slider);
     }
+    const offset = key === "direction" ? chartOffset(site) : 0;
     const display = () => {
-      const amount =
-        (key === "current" ? settings[key].toFixed(2) : settings[key]) + unit;
+      const shown = offset ? (settings[key] + offset) % 360 : settings[key];
+      const amount = (key === "current" ? shown.toFixed(2) : shown) + unit;
       const typical =
         key === "fish" && settings.fish === typicalFish[site.index];
       if (resetFish) resetFish.hidden = typical;
       value.value = typical ? "Typical · " + amount : amount;
-      slider.value = settings[key];
+      slider.value = shown;
       slider.setAttribute("aria-label", label);
       slider.setAttribute("aria-valuetext", value.value);
     };
     slider.oninput = () => {
-      settings[key] = Number(slider.value);
+      const input = Number(slider.value);
+      settings[key] = offset ? (input - offset + 360) % 360 : input;
       display();
     };
     sliders.push(display);
@@ -226,5 +236,9 @@ export function conditionControls(container, site, settings) {
   const display = document.createElement("div");
   display.className = "row quality";
   display.innerHTML = 'Render quality <button id="quality"></button>';
-  container.append(display, note, reset);
+  const power = document.createElement("div");
+  power.className = "row power";
+  power.innerHTML =
+    'Battery Saver <button type="button" role="switch" id="savePower" aria-label="Battery Saver"></button>';
+  container.append(display, power, note, reset);
 }

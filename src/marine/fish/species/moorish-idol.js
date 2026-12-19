@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const moorishIdol = reefResident({
   name: "Moorish idol",
+  scientificName: "Zanclus cornutus",
   gait: ["reef", 0.071, 0.46, 0.141],
   build: discFish("banner", 0.277),
   length: 0.19,

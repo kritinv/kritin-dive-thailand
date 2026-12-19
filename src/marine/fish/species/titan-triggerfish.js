@@ -4,6 +4,7 @@ import { reefResident } from "../fish-families.js";
 // Distinctive mosaic-like scales, high-set eyes and contrasting fin edges.
 export const titan = reefResident({
   name: "Titan triggerfish",
+  scientificName: "Balistoides viridescens",
   gait: ["trigger", 0.026, 0.56, 0.174],
   build: triggerBody,
   length: 0.536,

@@ -2,6 +2,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 
 export const threeSpot = reefResident({
   name: "Threespot dascyllus",
+  scientificName: "Dascyllus trimaculatus",
   gait: ["damsel", 0.071, 0.62, 0.159],
   build: damselBody(true),
   length: 0.067,

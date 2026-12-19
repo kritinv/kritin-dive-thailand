@@ -2,6 +2,9 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const andaman = reefResident({
   name: "Andaman butterflyfish",
+  scientificName: "Chaetodon andamanensis",
+  fieldMarks:
+    "Bright yellow with a blue-edged black eye band and a dark spot at the tail base",
   gait: ["reef", 0.072, 0.53, 0.141],
   build: butterflyBody,
   length: 0.135,

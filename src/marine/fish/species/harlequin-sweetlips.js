@@ -2,6 +2,8 @@ import { reefResident, gruntBody } from "../fish-families.js";
 
 export const harlequin = reefResident({
   name: "Harlequin sweetlips",
+  scientificName: "Plectorhinchus chaetodonoides",
+  fieldMarks: "Adults have thick lips and dark brown spots on a pale body",
   gait: ["school", 0.091, 0.59, 0.163],
   build: gruntBody,
   length: 0.358,

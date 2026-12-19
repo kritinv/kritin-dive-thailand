@@ -113,7 +113,7 @@ export function createOptics(renderer) {
   scene.add(view);
   let target;
   const resolution = new T.Vector2();
-  return (world, camera, quality) => {
+  return (world, camera, quality, savePower = false) => {
     if (quality === "Performance") {
       target?.dispose();
       target = undefined;
@@ -123,12 +123,19 @@ export function createOptics(renderer) {
     }
     renderer.getDrawingBufferSize(resolution);
     const { x: w, y: h } = resolution;
-    if (!target || target.width !== w || target.height !== h) {
+    const samples =
+      savePower || w * h > 3600000
+        ? 0
+        : Math.min(4, renderer.capabilities.maxSamples);
+    if (
+      !target ||
+      target.samples !== samples ||
+      target.width !== w ||
+      target.height !== h
+    ) {
       target?.dispose();
       // Bound multisample memory on 4K screens. Ultra already supersamples
       // lower-resolution displays. Keep colour and depth at identical sizes.
-      const samples =
-        w * h > 3600000 ? 0 : Math.min(4, renderer.capabilities.maxSamples);
       target = new T.WebGLRenderTarget(w, h, {
         samples,
         depthTexture: new T.DepthTexture(w, h, T.UnsignedIntType),

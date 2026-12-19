@@ -89,7 +89,7 @@ export function readPosition(q, site, { reload = false } = {}) {
   const deck = vector(
     q,
     "deck",
-    [-6.17, 0.77],
+    [-6.17, 1.52],
     [-14.55, 11.34],
     angle,
     [-1.18, 1.04],
@@ -122,7 +122,7 @@ export function readPosition(q, site, { reload = false } = {}) {
         ? "inside"
         : vector(q, "helm", angle, [-0.045, 1.16]),
     third: q.get("view") !== "first",
-    light: q.get("light") === "1",
+    light: q.get("light") !== "0",
     x,
     z,
     depth,

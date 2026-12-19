@@ -54,7 +54,7 @@ Published depth band and canyon descriptions for a section of the reef. The offs
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. [Adventures in Baja](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) describes fish sheltering in two canyons. The game concentrates activity there and leaves more space outside.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#baja-california-sur) counts **7,914 swimmers**, **0 macro animals** and **9,420 reef placements** across the scene. The most common swimmer is scissortail damselfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#baja-california-sur) counts **9,208 swimmers**, **0 macro animals** and **9,420 reef placements** across the scene. The most common swimmer is scissortail damselfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ## Pending checks
 

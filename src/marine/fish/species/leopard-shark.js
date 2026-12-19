@@ -2,6 +2,9 @@ import { leopardShark } from "../fish-geometry.js";
 
 export const leopard = {
   name: "Leopard shark",
+  scientificName: "Stegostoma tigrinum",
+  fieldMarks:
+    "Also called a zebra shark, this adult has dark spots on a tan body",
   build: leopardShark,
   period: 1 / 0.56,
   spine: {

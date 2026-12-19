@@ -1,3 +1,6 @@
+import { bigeyeBarracuda } from "./barracudas/bigeye-barracuda.js";
+import { pickhandleBarracuda } from "./barracudas/pickhandle-barracuda.js";
+import { lutjanusBiguttatus } from "./reef-schools/two-spot-banded-snapper.js";
 import { kingAngel } from "./species/king-angelfish.js";
 import { finescale } from "./species/finescale-triggerfish.js";
 import { leopardGrouper } from "./species/leopard-grouper.js";
@@ -74,6 +77,7 @@ import { animalGeometry } from "./fish-geometry.js";
 import { specials } from "../../sites/views.js";
 import { swimLane, shoalRoute } from "./paths.js";
 import { createSchoolDetail, uploadSchoolBatch } from "./school-detail.js";
+import { createDefense, reaction } from "./defense.js";
 import {
   formSchool,
   steerSchool,
@@ -370,6 +374,7 @@ function writePose(out, i, position, size, bank, yaw, pitch) {
 }
 
 export function createMarineLife(scene, site, floor, collide) {
+  const defense = createDefense(floor, collide);
   const pacific = site.sea === "Gulf of California";
   const random = generator(431 + site.index);
   const [sx, depth, sz] = site.spawn;
@@ -565,6 +570,9 @@ export function createMarineLife(scene, site, floor, collide) {
             ? 0.085
             : 0.17;
     schools.push({
+      response: reaction(species),
+      losses: 0,
+      schoolRadius: mesh.boundingSphere.radius,
       visit: site.encounters?.group(
         species.name,
         count,
@@ -1953,6 +1961,19 @@ export function createMarineLife(scene, site, floor, collide) {
   // It stays beyond entry visibility and never accompanies the shark.
   if (site.index === 38) school(ray, 1, -49, 43, 2, 10.4, 28, 1.09, 67, 4.1);
 
+  // Inferred paths for the schools seen in docs/references-schools.md.
+  // Leave the exposed outer water at Hin Muang relatively clear.
+  if (site.index === 5)
+    pass(bigeyeSnapper, 159, 5.35, 1.2, 4.16, 0.41, 0, 0.32);
+  if (site.index === 0) {
+    pass(bigeyeSnapper, 145, 7.75, 1.08, 5.2, -0.42, 2, 0.46);
+    pass(lutjanusBiguttatus, 54, 8.5, 2.5, 4.9, 0.43, 4, 0.15);
+  }
+  if (site.index === 22) {
+    pass(bigeyeSnapper, 268, 6.3, 1.36, 4.88, 0.38, 1, 0.17);
+    pass(lutjanusBiguttatus, 97, 8.3, 2.28, 3.97, -0.46, 4, -0.28);
+  }
+
   // Additional species from the Thai surveys use one group per suitable
   // reef. Generate these after the established schools to preserve their
   // random sequence. The limits are habitat choices, not range records.
@@ -2008,13 +2029,213 @@ export function createMarineLife(scene, site, floor, collide) {
     }
   }
 
+  // Divers report shallow batfish, with yellow snappers over the north shelf.
+  if (site.index === 4) {
+    school(batfish, 9, 1, 14, 1.3, 4.8, 3.25, 0.24, -1);
+    school(snapper, 68, -4, -27, 0, 10.1, 5.4, -0.43, 1);
+  }
+  if (site.index === 3) {
+    const hunter = reefFish.find((f) => f.name === "Great barracuda");
+    if (hunter && !schools.some((g) => g.species === hunter))
+      school(hunter, 1, 0, 28, 0, 11, hunter.homeRadius, hunter.cruiseSpeed, 0);
+  }
+  // Richelieu. Keep these segmented routes after the seeded resident pass
+  // so changing shoal size leaves all existing encounters in place.
+  // Each point is [east, depth, south] in metres. See docs/site-review.md.
+  if (site.index === 0) {
+    // The baitfish follow the shelf edge over the southeast shoulder.
+    stream(glassfish, 2640, 1.29, 0.254, [
+      [35.1, 11.5, 24],
+      [35.3, 12.3, 21],
+      [37.5, 12.8, 18],
+      [39.1, 12.2, 14],
+      [39.4, 11.4, 9],
+      [38.7, 10, 7],
+      [37.8, 9.1, 11],
+      [37, 9.1, 14.8],
+      [35, 9.6, 18.2],
+      [33.4, 9.9, 21.5],
+      [33.4, 10.1, 24.8],
+    ]);
+    // The fusiliers sweep past in deeper water, dipping across the gap.
+    stream(fusilier, 814, 1.96, -0.71, [
+      [40.4, 12.9, 21.6],
+      [42.4, 14.5, 17.8],
+      [43.1, 15, 10],
+      [42, 13.1, 4],
+      [42.6, 10.2, -2],
+      [45, 9.3, -4],
+      [46.8, 10.2, 3],
+      [47.5, 11.4, 9],
+      [46, 12, 16.1],
+      [42.3, 10.9, 23],
+      [37, 9.6, 27.4],
+      [35.9, 9.6, 25.4],
+    ]);
+    // The largest jack school stays closer to the eastern satellite.
+    stream(jack, 330, 2.44, 0.94, [
+      [49.3, 19.1, 1.6],
+      [47.1, 17.4, 9.9],
+      [46.9, 17.6, 14.5],
+      [49.7, 18.1, 14],
+      [54.7, 20.3, 6.5],
+      [57, 21, -2.8],
+      [54, 20.8, -9],
+      [49, 19.7, -6.6],
+    ]);
+    // Bigeye snapper shelter inside the crescent away from the outer current.
+    stream(bigeyeSnapper, 440, 1.59, 0.36, [
+      [13, 12.2, 3],
+      [9.7, 11.4, 8],
+      [8.1, 11.7, 14],
+      [12.4, 13.2, 17.1],
+      [15.1, 12.8, 14],
+      [16.2, 12, 6.7],
+      [16, 11, 1],
+    ]);
+    // Intermittent clouds outside the main stream leave gaps over bare rock.
+    surround(glassfish, 20, -26, 7.6, 3.4, 0.27, 1320, 4);
+    surround(glassfish, -30, 12, 8.8, 3.2, -0.31, 1120, 4);
+    school(giantTrevally, 5, 42, 18, -1.07, 12.5, 6.8, 1.24, 1.8);
+  }
+
+  // Stagger the crossings between the descent, the featured view and
+  // two charted shoulders. Richelieu already has its own routed streams.
+  // Append after the existing encounters to leave their seeded lanes intact.
+  if (site.index !== 0) {
+    const resident = (type) => schools.some((g) => g.species === type);
+    const cloud = pacific
+      ? resident(silversides)
+        ? silversides
+        : scissorDamsel
+      : glassfish;
+    const travelling = pacific
+      ? [silversides, creole]
+      : [scad, yellowtail, scissortail, fusilier, yellowband];
+    const shoal =
+      site.index === 6 && resident(scad)
+        ? scad
+        : (local.find((type) => travelling.includes(type) && resident(type)) ??
+          travelling.find(resident) ??
+          cloud);
+    const sheltered = pacific
+      ? scissorDamsel
+      : resident(chromis)
+        ? chromis
+        : cloud;
+    const total = schools.reduce((n, g) => n + g.fish.length, 0);
+    const extra = min(2300, total * (patches < 20 ? 0.1 : 0.14));
+    const side = site.index % 2 ? 1 : -1;
+    const [, vx, vd, vz, h] = specials[site.index];
+    const point = (n) => site.points[(site.index + n) % site.points.length];
+    const [, ax, ad, az] = point(0);
+    const [, bx, bd, bz] = point(2);
+    // Keep large banks of tiny fish off the direct line of sight. For
+    // wrecks bottom() includes the superstructure and the upper hull.
+    const crossings = [
+      [cloud, 0.23, sx, depth + 1.3, sz, heading + side * 0.49, 6.6, 3.9],
+      [shoal, 0.11, sx, depth - 1.6, sz, heading - side * 0.34, 9.3, 5.6],
+      [sheltered, 0.13, vx, vd + 1.6, vz, h - side * 0.52, 5.2, 3.2],
+      [cloud, 0.28, ax, ad - 0.6, az, Math.atan2(ax, -az), 3.8, 4.4],
+      [cloud, 0.25, bx, bd + 0.4, bz, Math.atan2(bx, -bz), 4.7, 4.1],
+    ];
+    for (const [i, crossing] of crossings.entries()) {
+      const [type, share, x, d, z, bearing, range, radius] = crossing;
+      const n = Math.round(extra * share);
+      const sign = i % 2 ? -side : side;
+      for (const turn of [0, 0.51, -0.68, 1.2, -1.45, 2.3, -2.6, Math.PI]) {
+        const angle = bearing + turn * sign;
+        const u = x + sin(angle) * range;
+        const v = z - cos(angle) * range;
+        if (hypot(u, v) + 2.5 * radius > site.radius) continue;
+        // Bend away from the diver and into open water on the return.
+        if (
+          school(
+            type,
+            n,
+            u,
+            v,
+            angle + Math.PI,
+            d,
+            radius,
+            sign * min(0.76, 0.14 + 1.57 * type.length),
+            i * 1.63,
+          )
+        ) {
+          schools.at(-1).mesh.userData.approachSchool = true;
+          break;
+        }
+      }
+    }
+  }
+
+  // Concentrate a few groups at reported features, independently of the
+  // entry crossings. See docs/shoal-records.md for what the footage and
+  // dive guides actually identify. Model counts and distances are inferred.
+  switch (site.index) {
+    case 1:
+      surround(snapper, -65, -7, 20, 6.8, 0.37, 504);
+      break;
+    case 4:
+      surround(glassfish, sx, sz, depth + 1.6, 4.2, 0.22, 1320);
+      break;
+    case 5:
+      surround(bigeyeSnapper, -26, 4, 10, 5.3, 0.35, 528);
+      break;
+    case 11:
+      surround(yellowBarracuda, 4, -10, 14, 7.4, 0.53, 174);
+      break;
+    case 14:
+      surround(yellowBarracuda, -16, 4, 9.6, 7, 0.52, 156);
+      break;
+    case 16:
+      surround(snapper, 27, -12, 7.4, 6.4, 0.42, 528);
+      break;
+    case 19:
+      surround(yellowBarracuda, 37, -12, 8.4, 8.3, 0.56, 180);
+      break;
+    case 20:
+      surround(snapper, -62, 41, 11, 6.8, 0.41, 876);
+      break;
+    case 21:
+      surround(bigeyeBarracuda, 61, 38, 11.6, 7.2, 0.54, 102, 3);
+      surround(pickhandleBarracuda, -24, 37, 10.8, 8, 0.67, 78, 3);
+      break;
+    case 22:
+      surround(bigeyeSnapper, -12, 9, 9, 5, 0.41, 648);
+      break;
+    case 35:
+      surround(glassfish, -28, -11, 3.6, 3.8, 0.23, 1308);
+      break;
+    case 41:
+      surround(scad, 24, 14, 9, 5.3, 0.42, 1152);
+      break;
+    case 42:
+      surround(scad, 24, -13, 8, 5.6, 0.46, 1092);
+      break;
+    case 45:
+      surround(silversides, 25, 15, 3.2, 4.5, 0.29, 1350);
+      break;
+    case 46:
+      surround(tuna, 22, 5, 12.5, 14, 1.38, 72, 3);
+      break;
+    case 47:
+      surround(jack, 7, -50, 8, 7.2, 0.83, 186);
+      break;
+  }
+
   // Include only schools for which a clear habitat was actually found.
   // Encounter counts can change during a dive as conditions are edited.
-  const residentsHere = schools
-    .filter(({ species }) => species.reefRange)
-    .sort((a, b) => a.species.name.localeCompare(b.species.name, "en"));
-  function countAt({ fish, visit }, density) {
-    return Math.round((visit?.count() ?? fish.length) * density);
+  const residentsHere = new Map();
+  for (const group of schools) {
+    const { species } = group;
+    const name = species.name;
+    if (!residentsHere.has(name)) residentsHere.set(name, []);
+    residentsHere.get(name).push(group);
+  }
+  function countAt({ fish, visit, losses }, density) {
+    const remaining = max(0, (visit?.count() ?? fish.length) - losses);
+    return Math.round(remaining * density);
   }
 
   function update(
@@ -2026,7 +2247,9 @@ export function createMarineLife(scene, site, floor, collide) {
     trailing = false,
     focus = null,
   ) {
+    const pulse = focus ? null : scene.userData.pulse;
     if (!focus) {
+      defense.begin(time, swimmer, pulse, countAt, density);
       clock.value = time;
       chaseCamera.value = trailing;
       tendAnemones?.(swimmer, density);
@@ -2087,10 +2310,24 @@ export function createMarineLife(scene, site, floor, collide) {
         ((travel + glide - delay + (visit?.offset ?? 0)) * speed) / lane.radius;
       const bounds = mesh.boundingSphere;
       bounds.center.copy(lane.sample(angle));
+      const guarding = defense.actor?.group === group;
+      bounds.radius = guarding
+        ? max(
+            group.schoolRadius,
+            bounds.center.distanceTo(defense.actor.position) + length,
+          )
+        : group.schoolRadius;
+      const reached =
+        !large &&
+        pulse?.power > 0 &&
+        bounds.center.distanceToSquared(pulse.center) <
+          (bounds.radius + pulse.radius) ** 2;
       const distance = bounds.center.distanceTo(eye);
       const near = distance - bounds.radius;
       mesh.visible =
         !!focus ||
+        guarding ||
+        reached ||
         large ||
         (near < min(2 / (site.fog || 0.042), length * 167) &&
           (!camera.isCamera || frustum.intersectsSphere(bounds)));
@@ -2139,12 +2376,6 @@ export function createMarineLife(scene, site, floor, collide) {
           1,
         );
       }
-      const pulse = scene.userData.pulse;
-      const reached =
-        !large &&
-        pulse?.power > 0 &&
-        bounds.center.distanceToSquared(pulse.center) <
-          (bounds.radius + pulse.radius) ** 2;
       const sign = Math.sign(speed);
       const driftSpeed = 0.15 + Math.abs(speed);
       const crabSpeed = 0.38 + Math.abs(speed);
@@ -2187,7 +2418,8 @@ export function createMarineLife(scene, site, floor, collide) {
           f.heave +
           f.scatterUp +
           spread * (0.088 * bend + 0.053 * motion.climb);
-        if (reached) scatter(f, x, y, z, sb, cb, pulse, dt);
+        if (reached)
+          scatter(f, x, y, z, sb, cb, pulse, dt * group.response.scatter);
         const slope = point.slope;
         const turnWave = turnGain * cos(wave);
         // driftSpeed is strictly positive, so no quadrant check is needed.
@@ -2389,6 +2621,33 @@ export function createMarineLife(scene, site, floor, collide) {
             track[k + 7],
           );
         }
+        // Keep simulating the usual path while a triggerfish leaves it to
+        // defend its patch. On retreat it can swim back to the moving group.
+        if (group.response.territory) {
+          if (reached)
+            defense.engage(
+              group,
+              i,
+              time,
+              position,
+              yaw,
+              pitch,
+              swimmer,
+              pulse,
+            );
+          const actor = defense.actor;
+          if (actor?.group === group && actor.index === i) {
+            if (!focus) actor.lane.copy(position);
+            position.copy(actor.position);
+            yaw = actor.yaw;
+            pitch = actor.pitch;
+            bank = actor.bank;
+            target.geometry.attributes.effort.setX(
+              slot,
+              actor.phase === "display" ? 0.34 : 1,
+            );
+          }
+        }
         if (companions) {
           // Keep the unrounded host pose for remoras on the shark's belly.
           writePose(hostMatrix.elements, 0, position, size, bank, yaw, pitch);
@@ -2416,18 +2675,27 @@ export function createMarineLife(scene, site, floor, collide) {
     }
   }
 
+  update.defense = defense.take;
   update.residents = (density = 1) =>
-    residentsHere
-      .filter((group) => countAt(group, density) > 0)
-      .map((group) => group.species);
+    Array.from(residentsHere.values())
+      .filter((groups) => groups.some((group) => countAt(group, density) > 0))
+      .map((groups) => groups[0].species)
+      .sort((a, b) => a.name.localeCompare(b.name, "en"));
 
   // A menu selection may be on the other side of the map. Advance just
   // that school, bypassing distance and frustum culling for this sample.
   update.view = (name, time, camera, swimmer, flow, density = 1) => {
-    const group = residentsHere.find(
-      (entry) => entry.species.name === name && countAt(entry, density) > 0,
-    );
-    if (!group) return null;
+    const groups = residentsHere.get(name);
+    if (!groups) return null;
+    for (const group of groups) {
+      if (countAt(group, density) <= 0) continue;
+      const view = schoolView(group, time, camera, swimmer, flow, density);
+      if (view) return view;
+    }
+    return null;
+  };
+  function schoolView(group, time, camera, swimmer, flow, density) {
+    const { name } = group.species;
     update(time, camera, swimmer, flow, density, false, group);
     const mesh = group.batches?.close ?? group.mesh;
     const pose = new THREE.Matrix4();
@@ -2503,6 +2771,6 @@ export function createMarineLife(scene, site, floor, collide) {
       }
     }
     return null;
-  };
+  }
   return update;
 }

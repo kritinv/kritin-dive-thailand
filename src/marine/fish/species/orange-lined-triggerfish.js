@@ -3,6 +3,9 @@ import { reefResident } from "../fish-families.js";
 
 export const orangeTrigger = reefResident({
   name: "Orange-lined triggerfish",
+  scientificName: "Balistapus undulatus",
+  fieldMarks:
+    "Curved orange stripes on a dark body and a black patch near the tail",
   gait: ["trigger", 0.025, 0.47, 0.174],
   build: triggerBody,
   length: 0.206,

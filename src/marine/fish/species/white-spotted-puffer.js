@@ -3,6 +3,9 @@ import { reefResident } from "../fish-families.js";
 
 export const puffer = reefResident({
   name: "White-spotted puffer",
+  scientificName: "Arothron hispidus",
+  fieldMarks:
+    "White spots on the back and curved dark stripes across the pale belly",
   gait: ["puffer", 0.023, 0.51, 0.223],
   build: pufferBody,
   length: 0.307,

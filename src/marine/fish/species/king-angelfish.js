@@ -1,6 +1,8 @@
 import { reefResident, angelBody } from "../fish-families.js";
 export const kingAngel = reefResident({
   name: "King angelfish",
+  scientificName: "Holacanthus passer",
+  fieldMarks: "A single white sash behind the gills and a yellow-orange tail",
   gait: ["reef", 0.068, 0.54, 0.177],
   build: angelBody,
   length: 0.296,

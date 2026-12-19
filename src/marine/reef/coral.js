@@ -1,3 +1,4 @@
+import { reefContact } from "../../controls/reef-contact.js";
 import { coralSpecies } from "./coral-species.js";
 import { montipora } from "./forms/montipora-shelves.js";
 import { galaxea } from "./forms/galaxea.js";
@@ -1073,6 +1074,8 @@ function growthForms(site, colonies) {
     if (!forest && id === 2 && r() < (p.y > -14 ? 0.41 : 0.21) + patch)
       variant = fingers;
     variant = local(colony, select(), patch) ?? variant;
+    if (site.index === 1 && id === 4 && p.x > 6 && p.z > 20 && patch > -0.11)
+      variant = cabbage;
     if (site.index === 6 && id === 8 && p.y > -24)
       variant =
         patch > 0.036 ? poritesHelmet : patch < -0.04 ? platygyra : variant;
@@ -1087,7 +1090,12 @@ function growthForms(site, colonies) {
       if (id === 4 && stand > 0.47) variant = montipora;
       if (id === 8 && stand < -0.99) variant = galaxea;
     }
-    const candidates = guilds.get(id);
+    const candidates = guilds
+      .get(id)
+      ?.filter(
+        ({ depthRange }) =>
+          !depthRange || (-p.y >= depthRange[0] && -p.y <= depthRange[1]),
+      );
     if (
       candidates?.length &&
       p.y > -24 &&
@@ -1149,6 +1157,22 @@ export function createCoral(scene, site, floor, random) {
     if (colony.crust) crusts.push(colony);
     else colonies.push(colony);
   }
+  const labels = new Map([
+    [softCoral, "Soft coral"],
+    [seaFan, "Sea fan"],
+    [staghorn, "Staghorn coral"],
+    [tubeSponge, "Tube sponge"],
+    [plateCoral, forest ? "Table coral" : "Plate coral"],
+    [anemone, "Anemone"],
+    [urchin, "Long-spined urchin"],
+    [seaWhip, "Sea whip"],
+    [boulderCoral, "Boulder coral"],
+    [scrolls, "Scroll coral"],
+    [fingers, "Finger coral"],
+    [lobes, "Lobed coral"],
+    [leather, "Leather coral"],
+    [encrustingSponge, "Encrusting sponge"],
+  ]);
   const types = growthForms(site, colonies);
   for (let i = freeCount; i < colonies.length; i++)
     local.finish(colonies[i], true);
@@ -1270,6 +1294,13 @@ export function createCoral(scene, site, floor, random) {
       if (grow === poritesHelmet) mesh.userData.growthForm = "Porites helmet";
       if (grow === pavona) mesh.userData.growthForm = "Pavona fronds";
       if (grow === platygyra) mesh.userData.growthForm = "Platygyra maze";
+      mesh.userData.reefLabel =
+        labels.get(grow) ??
+        { 2: "Branching coral", 4: "Plate coral", 8: "Massive coral" }[
+          grow.category
+        ] ??
+        mesh.userData.growthForm ??
+        "Reef colony";
       mesh.frustumCulled = false;
       mesh.count = 0;
       mesh.setColorAt(0, new THREE.Color());
@@ -1293,6 +1324,7 @@ export function createCoral(scene, site, floor, random) {
       return { mesh, slots: [] };
     }),
   );
+  scene.userData.reefContact = reefContact(colonies, batches[2]);
   // Cull against the crown, not a large sphere around the root. This lets
   // nearby visible polyps keep detail even when swimming low over dense beds.
   const crowns = batches[2].map(({ mesh: { geometry, material } }) => {

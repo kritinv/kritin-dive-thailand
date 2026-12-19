@@ -2,6 +2,9 @@ import { reefFish } from "../fish-geometry.js";
 // Lutjanus argentiventris. Rosy face, blue suborbital stripe, gold tail.
 export const yellowSnapper = {
   name: "Yellow snapper",
+  scientificName: "Lutjanus argentiventris",
+  fieldMarks:
+    "A blue streak below the eye, a rosy head and a bright yellow tail",
   gait: ["school", 0.094, 0.41, 0.13365],
   build: reefFish(0.178, false, false, true),
   length: 0.393,

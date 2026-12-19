@@ -2,6 +2,7 @@ import { reefResident, smallWrasse } from "../fish-families.js";
 
 export const bluestreakCleanerWrasse = reefResident({
   name: "Bluestreak cleaner wrasse",
+  scientificName: "Labroides dimidiatus",
   gait: ["wrasse", 0.067, 0.39, 0.126],
   build: smallWrasse,
   length: 0.1,

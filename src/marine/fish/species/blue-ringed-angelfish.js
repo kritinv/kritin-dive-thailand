@@ -3,6 +3,9 @@ import { reefResident, angelBody } from "../fish-families.js";
 // Large Pomacanthus show swept dorsal tips and a bright rim on the gill cover.
 export const blueRing = reefResident({
   name: "Blue-ringed angelfish",
+  scientificName: "Pomacanthus annularis",
+  fieldMarks:
+    "A blue ring above the gills and curved blue stripes on a brown flank",
   gait: ["reef", 0.072, 0.51, 0.177],
   build: angelBody,
   length: 0.343,

@@ -2,6 +2,7 @@ import { reefResident, roundtailFish } from "../fish-families.js";
 
 export const tailspotWrasse = reefResident({
   name: "Tailspot wrasse",
+  scientificName: "Halichoeres melanurus",
   gait: ["wrasse", 0.043, 0.63, 0.126],
   build: roundtailFish("wrasse"),
   length: 0.108,

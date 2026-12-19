@@ -22,7 +22,7 @@ The [game preset](../../visibility.md) is **8 m**. The guide gives **5–15 m**.
 
 [Seafari Pattaya](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) · Seasonal range for the wreck. The [Thai Scuba survey](https://thai-scuba.com/wp/project/suddhadib-resurrection/) reports 6–8 m on average.
 
-[Wreck details](../../wrecks.md#40--hardeep) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#40--hardeep--ss-suddhadib) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san) · [Hull and descent line](../../hardeep.md)
+[Map and evidence review](../../site-review.md#40--hardeep--ss-suddhadib) · [Wreck details](../../wrecks.md#40--hardeep) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#40--hardeep--ss-suddhadib) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san) · [Hull and descent line](../../hardeep.md)
 
 Additional references from the site notes
 
@@ -31,6 +31,9 @@ Additional references from the site notes
 - [Dive Pattaya's site guide](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/)
 - [Thai Wreck Diver's photographs and account](https://thaiwreckdiver.com/hardeep_wreck/)
 - [Suddhadib marine life film](https://www.youtube.com/watch?v=xJrdjOCTxdg) · [0:32](https://www.youtube.com/watch?v=xJrdjOCTxdg&t=32s) · [1:05](https://www.youtube.com/watch?v=xJrdjOCTxdg&t=65s) · [1:34](https://www.youtube.com/watch?v=xJrdjOCTxdg&t=94s) · [1:52](https://www.youtube.com/watch?v=xJrdjOCTxdg&t=112s) · [2:05](https://www.youtube.com/watch?v=xJrdjOCTxdg&t=125s) · [2:24](https://www.youtube.com/watch?v=xJrdjOCTxdg&t=144s)
+- [Thai Fine Arts Department report](https://finearts.go.th/storage/contents/2024/08/file/I7K3gyXumR7tuUJKwXK17id30GxFo1KtQUTlxqo0.pdf#page=10)
+- [Royal Thai Navy episode description](https://www.youtube.com/watch?v=dueSlFBhkPM)
+- [Underwater Archaeology Division film](https://www.youtube.com/watch?v=siupUPVp0P4)
 
 ## Boat and descent
 
@@ -60,9 +63,9 @@ The gallery informs the hull layout. Interior connections and the five-stop sequ
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The mast and hold attract groups, while filmed close-ups show few fish in heavy haze.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **11,423 swimmers**, **34 macro animals** and **94 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **12,566 swimmers**, **34 macro animals** and **94 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
-See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 40. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 40. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

@@ -2,6 +2,9 @@ import { reefFish } from "../fish-geometry.js";
 
 export const yellowtail = {
   name: "Yellowtail fusilier",
+  scientificName: "Caesio teres",
+  fieldMarks:
+    "Blue sides with a wedge of yellow widening towards the yellow tail",
   gait: ["school", 0.117, 0.32, 0.1279],
   build: reefFish(0.136),
   length: 0.347,

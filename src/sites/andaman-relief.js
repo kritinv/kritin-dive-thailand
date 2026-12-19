@@ -40,7 +40,7 @@ const stacks = {
   ],
 };
 
-export const andamanIds = [2, 8, 23, 24, 26];
+export const andamanIds = [2, 4, 8, 23, 24, 26];
 
 // Multiple operators describe a signal marker on the northern rock.
 // The platform height clears the stylised dry cap added by reefCapes.
@@ -132,6 +132,7 @@ function recess(ctx, back, lip, z, width, roof, height) {
           1.22 * w * w);
     pos.setXYZ(i, x, y, z + w * width + 0.22 * folds);
   }
+  if (ctx.westFacing) geometry.rotateY(Math.PI);
   geometry.computeVertexNormals();
   ctx.solid.add(
     geometry,
@@ -184,6 +185,16 @@ export function andamanRelief(
       else if (i % 4 === 1) sponge(ctx, p, 0.68 * scale);
       else plateCoral(ctx, p, 0.66 * scale);
     }
+  }
+  if (site.index === 4) {
+    // Reverse both horizontal axes so the triangle winding still points
+    // outwards. Embed the back of this shelf in the southwest wall.
+    encrust(
+      recess({ ...ctx, westFacing: true }, 26.2, 34.2, -8, 6.2, -17.5, 10),
+      185,
+      0.73,
+    );
+    return;
   }
   if (site.index === 23) {
     encrust(recess(ctx, 28.3, 40.1, -2, 5.87, -16.45, 12), 165, 1.3);

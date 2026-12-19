@@ -2,6 +2,7 @@ import { reefResident, hindShape, hindFace } from "../fish-families.js";
 
 export const peacockGrouper = reefResident({
   name: "Peacock grouper",
+  scientificName: "Cephalopholis argus",
   gait: ["grouper", 0.081, 0.78, 0.162],
   build: hindShape,
   length: 0.38,

@@ -7,6 +7,7 @@ const redtoothBody = (loft, paired) => triggerBody(loft, paired, 0.228);
 
 export const redtoothTriggerfish = reefResident({
   name: "Redtooth triggerfish",
+  scientificName: "Odonus niger",
   gait: ["trigger", 0.024, 0.33, 0.174],
   build: redtoothBody,
   length: 0.24,

@@ -555,8 +555,8 @@ export function wheelhouse(boat, builder, fittings, site) {
   boat.add(levers);
 
   // Weathered boards in the cylinder aisle and a louvred engine hatch.
-  for (let i = 0; i < 18; i++) {
-    const x = (i - 8.5) * 0.164;
+  for (let i = 0; i < 24; i++) {
+    const x = (i - 11.5) * 0.164;
     box(
       [0xa98059, 0xb0845e, 0xc0976b, 0xa5784d][i % 4],
       x,
@@ -572,10 +572,10 @@ export function wheelhouse(boat, builder, fittings, site) {
   }
   engineHatch(builder);
   // Staggered butt joints and dark caulking in the teak walkway.
-  for (let j = 0; j < 19; j++) {
-    const x = (j - 9) * 0.164;
+  for (let j = 0; j < 25; j++) {
+    const x = (j - 12) * 0.164;
     box(0x433527, x, 1.361, 1.84, 0.006, 0.006, 11.45, 0.021);
-    if (j === 18) continue;
+    if (j === 24) continue;
     for (let i = 0; i < 3; i++) {
       const z = -3.1 + 3.49 * i + ((j * 1.28) % 3.49);
       if (z > 7.48 || (Math.abs(z - 3.63) < 0.79 && Math.abs(x) < 0.94))

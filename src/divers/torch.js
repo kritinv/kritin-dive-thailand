@@ -50,6 +50,7 @@ export function createTorch(scene, hand) {
     camera,
     time,
     macro = false,
+    target = null,
   ) {
     body.visible = on && !macro;
     if (!on) return;
@@ -81,6 +82,17 @@ export function createTorch(scene, hand) {
       .applyQuaternion(direction)
       .add(eyes)
       .addScaledVector(right, (macro ? 0.002 : 0.025) * Math.sin(1.36 * time));
+    // Use the hit under the cursor. Never aim through the diver when
+    // a third-person camera is backed against a wall.
+    if (target) {
+      axis.subVectors(target, body.position);
+      if (axis.dot(camera.getWorldDirection(right)) > 0.055) aim.copy(target);
+      else
+        aim
+          .copy(body.position)
+          .addScaledVector(axis.normalize(), 1)
+          .addScaledVector(right, 1.35);
+    }
     axis.subVectors(aim, body.position).normalize();
     body.up.set(0, 1, 0).applyQuaternion(direction);
     body.lookAt(aim);

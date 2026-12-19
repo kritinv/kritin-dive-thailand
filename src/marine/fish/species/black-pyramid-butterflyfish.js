@@ -2,6 +2,9 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const pyramid = reefResident({
   name: "Black pyramid butterflyfish",
+  scientificName: "Hemitaurichthys zoster",
+  fieldMarks:
+    "A white wedge widens towards the belly beneath a yellow dorsal patch",
   gait: ["reef", 0.077, 0.41, 0.141],
   build: butterflyBody,
   length: 0.146,

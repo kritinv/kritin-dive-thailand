@@ -24,10 +24,19 @@ The [game preset](../../visibility.md) is **11 m**. The guide gives **5–20 m**
 
 [Phuket 101](https://www.phuket101.net/the-king-cruiser-wreck/)
 
-[Wreck details](../../wrecks.md#9--king-cruiser) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#9--king-cruiser-wreck) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
+[Map and evidence review](../../site-review.md#9--king-cruiser-wreck) · [Wreck details](../../wrecks.md#9--king-cruiser) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#9--king-cruiser-wreck) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
 Additional references from the site notes
 
+- [Thai Scuba’s reconstruction of the ferry](https://thai-scuba.com/wp/project/king-cruiser-ship/)
+- [Their project notes](https://thai-scuba.com/wp/project/phuket/)
+- [Thai Wreck Diver](https://thaiwreckdiver.com/king_cruiser_wreck/)
+- [ACDC Diving](https://www.acdcdivingphuket.com/en/king-cruiser)
+- [Scuba Guide](https://scuba-guide.com/dive-sites/king-cruiser-wreck-phuket/)
+- [Kiwi Divers](https://www.kiwidivers.com/scuba-dive-packages/king-cruiser-wreck/)
+- [Dive Phuket](https://divephuket.net/th/king-cruiser-wreck/)
+- [Freedom Dive](https://www.freedomdive.com/en/dive_location/king-cruiser)
+- [Royal Thai Navy’s account of a 2022 net removal](https://www.navy.mi.th/e6fed8ce21c05dc50ec723c8d9333626)
 - [IDC Phuket](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/)
 - [The King Cruiser wreck report](https://www.thailand-diving.org/english/wreck-thailand.com/king-cruiser.php)
 
@@ -59,9 +68,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. Schools pass over the wreck and smaller groups cluster around the ladder and deck fittings.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **19,053 swimmers**, **22 macro animals** and **698 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **21,045 swimmers**, **22 macro animals** and **788 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
-See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 9. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 9. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

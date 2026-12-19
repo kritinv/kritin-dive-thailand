@@ -38,7 +38,7 @@ function finishDeck(material) {
         float aisle=smoothstep(-.55,.05,deckP.z)*(1.-smoothstep(6.87,7.74,deckP.z));
         float planks=1.-smoothstep(.012,.054,abs(deckP.y-1.363+.021*(deckP.z-1.84)));
         float timber=smoothstep(.041,.145,diffuseColor.r-diffuseColor.b);
-        float shade=smoothstep(1.24,1.48,edge)*(1.-smoothstep(1.6,1.77,edge));
+        float shade=smoothstep(1.16,1.9,edge);
         float hatch=length(max(abs(deckP.xz-vec2(0.,3.63))-vec2(.83,.73),vec2(0.)));
         float contact=1.-smoothstep(.01,.16,hatch);
         float ambient=1.-aisle*planks*(.41*shade+.23*contact);
@@ -82,7 +82,7 @@ function finishDeck(material) {
         float bench=1.-smoothstep(.0,.08,abs(deckP.y-2.295));
         float panel=length(max(abs(deckP.xz-vec2(0.,-4.09))-vec2(.51,.101),vec2(0.)));
         ambient*=1.-.52*bench*(1.-smoothstep(.02,.18,panel));
-        float glow=1.-smoothstep(.01,.62,abs(edge-1.147));
+        float glow=1.-smoothstep(.01,.62,abs(edge-1.614));
         diffuseColor.rgb*=ambient*(1.+.18*glow*aisle);
       }`,
     );
@@ -297,11 +297,11 @@ function hull(boat, { add, rod, line, box, oval, ring }) {
       [0.026, 2.25, -9],
       [0.83, 1.93, -8.14],
       [1.85, 1.62, -6.6],
-      [2.46, 1.45, -4.5],
-      [2.68, 1.39, -2],
-      [2.69, 1.26, 3.5],
-      [2.55, 1.2, 7.6],
-      [2.35, 1.13, 8.42],
+      [2.65, 1.45, -4.5],
+      [3.08, 1.39, -2],
+      [3.19, 1.26, 3.5],
+      [2.98, 1.2, 7.6],
+      [2.48, 1.13, 8.42],
       [2.17, 1.04, 8.82],
     ].map((p) => V(...p)),
   );
@@ -869,6 +869,132 @@ function sunDeck({ add, rod, box, line, oval }) {
     box(white, x + 0.147 * s, 4.13, 7.727, 0.043, 0.114, 0.007);
 }
 
+// Back-to-back tanks sit on a removable teak rack spanning the engine
+// hatch. Face harnesses into each aisle so the valves remain accessible.
+function centreStation({ add, rod, oval, box, line }) {
+  const rubber = 0x1c2933,
+    alloy = 0x8fa6b3;
+  for (const x of [-0.37, 0.37]) {
+    for (const z of [2.39, 4.84]) {
+      const base = 1.4 - 0.021 * z;
+      rod(metal, 0.042, [x, base, z], [x, 1.82, z]);
+      rod(navy, 0.063, [x, base, z], [x, base + 0.034, z]);
+    }
+    rod(metal, 0.031, [x, 1.751, 2.34], [x, 1.751, 4.89]);
+  }
+  for (let j = 0; j < 8; j++)
+    box(
+      j % 2 === 0 ? 0xb47c48 : 0xc68b56,
+      (j - 3.5) * 0.118,
+      1.815,
+      3.615,
+      0.11,
+      0.068,
+      2.68,
+    );
+  for (const z of [2.34, 3.61, 4.89]) {
+    rod(metal, 0.026, [0, 1.833, z], [0, 2.45, z]);
+    box(navy, 0, 1.756, z, 0.918, 0.058, 0.086);
+  }
+  for (const h of [2.08, 2.4]) rod(metal, 0.025, [0, h, 2.29], [0, h, 4.94]);
+  for (const s of sides) {
+    for (let i = 0; i < 4; i++) {
+      const x = 0.14 * s,
+        z = 2.605 + 0.668 * i;
+      const accent = [teal, orange, 0x60a2df, gold][(i + (s > 0 ? 2 : 0)) % 4];
+      const paint = i === 1 && s < 0 ? 0xe8b332 : metal;
+      rod(rubber, 0.114, [x, 1.849, z], [x, 1.917, z], 0.109, 16);
+      rod(paint, 0.105, [x, 1.91, z], [x, 2.487, z], 0.105, 18);
+      oval(paint, x, 2.484, z, 0.105, 0.071, 0.105);
+      for (const h of [2.04, 2.32]) {
+        rod(rubber, 0.108, [x, h, z], [x, h + 0.047, z], 0.108, 18);
+        box(alloy, x, h + 0.02, z + 0.109, 0.044, 0.05, 0.023);
+      }
+      rod(white, 0.107, [x, 2.396, z], [x, 2.465, z], 0.107, 18);
+      rod(accent, 0.108, [x, 2.412, z], [x, 2.44, z], 0.108, 18);
+      rod(alloy, 0.033, [x, 2.541, z], [x, 2.61, z]);
+      rod(metal, 0.027, [x, 2.591, z - 0.078], [x, 2.591, z + 0.078]);
+      rod(black, 0.034, [x, 2.591, z - 0.115], [x, 2.591, z - 0.057]);
+      if ((s === 1 && i === 0) || (s === -1 && i === 2)) continue;
+      const out = s * 0.33;
+      rod(alloy, 0.032, [x, 2.593, z], [out, 2.593, z]);
+      oval(black, out, 2.134, z, 0.092, 0.262, 0.212);
+      for (const k of sides) {
+        const p = z + k * 0.125;
+        oval(rubber, out, 2.285, p, 0.093, 0.231, 0.103);
+        line(black, 0.034, [
+          [out, 2.447, p],
+          [s * 0.445, 2.44, p],
+          [s * 0.48, 2.28, p],
+          [s * 0.439, 2.092, p],
+        ]);
+        box(accent, s * 0.5, 2.283, p, 0.027, 0.077, 0.064);
+        box(alloy, s * 0.505, 2.217, p, 0.04, 0.044, 0.078);
+        line(
+          k < 0 ? rubber : 0xffd32f,
+          0.012,
+          [
+            [out, 2.594, z],
+            [out, 2.55, z + k * 0.205],
+            [s * 0.408, 2.243, z + k * 0.26],
+            [s * 0.48, 1.975, z + k * 0.2],
+            [s * 0.491, 2.106, p],
+          ],
+          13,
+        );
+        oval(black, s * 0.489, 2.113, p, 0.041, 0.055, 0.055);
+        rod(
+          k < 0 ? alloy : gold,
+          0.038,
+          [s * 0.508, 2.113, p],
+          [s * 0.536, 2.113, p],
+          0.042,
+          12,
+        );
+      }
+      box(rubber, s * 0.423, 2.036, z, 0.072, 0.11, 0.347);
+      box(0x11181f, s * 0.472, 2.036, z, 0.046, 0.082, 0.092);
+    }
+    // Pairs of open-heel fins hanging from the forward and aft end bars.
+    const z = 3.615 + s * 1.354;
+    rod(metal, 0.022, [-0.429, 2.353, z], [0.429, 2.353, z]);
+    for (let i = 0; i < 4; i++) {
+      const x = (i - 1.5) * 0.208;
+      const c = i < 2 ? (s < 0 ? teal : gold) : s < 0 ? orange : sea;
+      const blade = new T.BoxGeometry(0.182, 0.498, 0.026, 4, 4, 1);
+      const a = blade.attributes.position;
+      for (let j = 0; j < a.count; j++) {
+        const u = a.getX(j),
+          v = a.getY(j);
+        a.setXYZ(
+          j,
+          u * (0.84 - 0.6 * v),
+          v + 0.043 * (1 - (u / 0.091) ** 2) * Math.max(0, -v * 4),
+          a.getZ(j) + s * (v * v * 0.54 - 0.014 * (u / 0.091) ** 2),
+        );
+      }
+      blade.computeVertexNormals();
+      add(blade.translate(x, 1.806, z + 0.033 * s), c);
+      oval(rubber, x, 2.139, z + 0.057 * s, 0.073, 0.159, 0.063);
+      line(black, 0.013, [
+        [x - 0.066, 2.162, z + 0.06 * s],
+        [x - 0.06, 2.341, z + 0.028 * s],
+        [x, 2.373, z],
+        [x + 0.06, 2.341, z + 0.028 * s],
+        [x + 0.066, 2.16, z + 0.06 * s],
+      ]);
+      for (const k of sides) {
+        line(rubber, 0.011, [
+          [x + k * 0.088, 1.566, z + 0.066 * s],
+          [x + k * 0.073, 1.805, z + 0.036 * s],
+          [x + k * 0.058, 2.039, z + 0.065 * s],
+        ]);
+        box(c, x + k * 0.061, 2.175, z + 0.093 * s, 0.023, 0.048, 0.038);
+      }
+    }
+  }
+}
+
 function deckGear({ add, rod, oval, ring, box, rail, line }) {
   // Swim platform, sturdy boarding ladder and twin handholds.
   box(navy, 0, 1.025, 8.2, 4.3, 0.17, 1.43);
@@ -916,7 +1042,7 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
         [x, y, 9.205 - y * 0.102],
         [x, y + 0.087, 9.197 - y * 0.102],
       );
-    if (s > 0) rail([2.55, 1.2, 7.6], [2.1, 1.18, 8.81]);
+    if (s > 0) rail([2.98, 1.2, 7.6], [2.1, 1.18, 8.81]);
   }
   for (let i = 0; i < 8; i++) {
     const y = -1.17 + i * 0.304,
@@ -928,9 +1054,10 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
       oval(0x516472, s * 0.463, y, z, 0.017, 0.023, 0.023);
     }
   }
-  // Two rows of cylinder racks, BCDs, coiled hoses and an aisle.
+  // Wide side benches leave room on both sides of the centre station.
+  centreStation({ add, rod, oval, box, line });
   for (const s of sides) {
-    const x = 1.92 * s;
+    const x = 2.37 * s;
     box(navy, x, 1.53, 3.53, 0.84, 0.58, 7.48);
     box(wood, x, 1.86, 3.53, 0.82, 0.1, 7.46);
     for (let i = 0; i < 10; i++) {
@@ -991,34 +1118,42 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
       if (i % 3 !== 1) {
         const a = x - s * 0.365;
         for (const k of [-1, 1]) {
-          box(0xb4cbcb, a, 2.398, z + k * 0.128, 0.031, 0.036, 0.056);
+          box(
+            [gold, teal, 0xb4cbcb, orange][i % 4],
+            a,
+            2.398,
+            z + k * 0.128,
+            0.031,
+            0.036,
+            0.056,
+          );
           box(0x354353, a, 2.335, z + k * 0.128, 0.034, 0.048, 0.061);
         }
       }
     }
     for (const z of [0.29, 2.52, 4.7, 6.89])
-      rod(white, 0.056, [2.27 * s, 1.25, z], [2.27 * s, 3.62, z]);
+      rod(white, 0.056, [2.8 * s, 1.25, z], [2.8 * s, 3.62, z]);
     for (const h of [2.1, 2.49])
-      rod(metal, 0.036, [s * 2.25, h, 0.1], [s * 2.25, h, 6.94]);
+      rod(metal, 0.036, [s * 2.72, h, 0.1], [s * 2.72, h, 6.94]);
     for (const z of [1.47, 5.6]) {
-      ring(orange, 2.315 * s, 2.59, z, 0.373, 0.095, PI / 2);
+      ring(orange, 2.85 * s, 2.59, z, 0.373, 0.095, PI / 2);
       const rope = Array.from({ length: 25 }, (_, i) => {
         const a = (i * PI) / 12,
           r = 0.475 + 0.068 * sin(a * 2) ** 2;
-        return [2.345 * s, 2.59 + r * sin(a), z + r * cos(a)];
+        return [2.88 * s, 2.59 + r * sin(a), z + r * cos(a)];
       });
       line(0xe2d6b9, 0.013, rope, 32);
       for (const side of sides) {
-        box(white, 2.318 * s, 2.59 + side * 0.374, z, 0.202, 0.201, 0.126);
-        box(white, 2.318 * s, 2.59, z + side * 0.374, 0.202, 0.126, 0.201);
+        box(white, 2.85 * s, 2.59 + side * 0.374, z, 0.202, 0.201, 0.126);
+        box(white, 2.85 * s, 2.59, z + side * 0.374, 0.202, 0.126, 0.201);
       }
     }
   }
-  box(white, 0, 3.66, 1.13, 4.94, 0.19, 12.28);
-  box(teal, 0, 3.765, 1.13, 4.98, 0.058, 12.31);
-  box(navy, 0, 3.565, 1.13, 4.99, 0.09, 12.4);
+  box(white, 0, 3.66, 1.13, 5.91, 0.19, 12.28);
+  box(teal, 0, 3.765, 1.13, 5.95, 0.058, 12.31);
+  box(navy, 0, 3.565, 1.13, 5.96, 0.09, 12.4);
   for (let i = 0; i < 11; i++)
-    box(0x446075, 0, 3.46, -4.55 + i * 1.13, 4.41, 0.11, 0.1);
+    box(0x446075, 0, 3.46, -4.55 + i * 1.13, 5.61, 0.11, 0.1);
   // Raised wheelhouse and its raked windscreens.
 
   box(white, 0, 4.41, -2.66, 4.05, 1.36, 4.06);
@@ -1083,10 +1218,10 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
       rod(metal, 0.04, [s * 1.343, 1.302, 8.708], [s * 1.697, 1.302, 8.708]);
     }
     for (const z of [1.35, 5.925]) {
-      rod(metal, 0.019, [s * 2.269, 2.925, z], [s * 2.269, 3.535, z + 0.692]);
-      rod(metal, 0.019, [s * 2.269, 2.925, z], [s * 2.269, 3.535, z - 0.692]);
+      rod(metal, 0.019, [s * 2.8, 2.925, z], [s * 2.8, 3.535, z + 0.692]);
+      rod(metal, 0.019, [s * 2.8, 2.925, z], [s * 2.8, 3.535, z - 0.692]);
     }
-    rail([s * 2.39, 3.78, -4.83], [s * 2.39, 3.78, 7.1]);
+    rail([s * 2.84, 3.78, -4.83], [s * 2.84, 3.78, 7.1]);
     box(white, s * 1.77, 4.02, 2.38, 0.78, 0.49, 5.52);
     for (const z of [0.28, 1.045, 2.51, 3.975, 5.24])
       rod(metal, 0.043, [s * 2.22, 3.77, z], [s * 2.22, 5.86, z]);
@@ -1102,24 +1237,24 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
     );
   }
   // The opening lines up with the top of the stairs on the starboard quarter.
-  rail([-2.39, 3.78, 7.1], [1.022, 3.78, 7.1]);
-  rail([1.938, 3.78, 7.1], [2.39, 3.78, 7.1]);
+  rail([-2.84, 3.78, 7.1], [1.022, 3.78, 7.1]);
+  rail([1.938, 3.78, 7.1], [2.84, 3.78, 7.1]);
   sunDeck({ add, rod, box, line, oval });
   for (const z of [1.02, 3.48]) {
     rod(white, 0.066, [0, 3.78, z], [0, 4.63, z]);
     box(wood, 0, 4.62, z, 1.04, 0.09, 1.78);
   }
-  // A fabric equipment bag under the stair and two pairs of long fins.
-  oval(navy, -1.163, 1.427, 6.56, 0.336, 0.231, 0.481);
+  // Strapped kit bag and long fins stowed at the port lockers.
+  oval(navy, -1.53, 1.427, 6.56, 0.336, 0.231, 0.481);
   for (const z of [6.36, 6.751])
     line(black, 0.027, [
-      [-1.438, 1.41, z],
-      [-1.326, 1.649, z],
-      [-1.044, 1.647, z],
-      [-0.878, 1.383, z],
+      [-1.805, 1.41, z],
+      [-1.693, 1.649, z],
+      [-1.411, 1.647, z],
+      [-1.245, 1.383, z],
     ]);
   for (let i = 0; i < 4; i++) {
-    const x = -1.91 + 0.222 * i;
+    const x = -2.33 + 0.222 * i;
     const fin = i > 1 ? gold : teal;
     const blade = new T.BoxGeometry(0.185, 0.636, 0.037);
     const p = blade.attributes.position;
@@ -1406,7 +1541,7 @@ export function createBoat(scene, site) {
       const a = t * 1.46 + p.phase,
         r = 0.5 + 0.5 * cos(a);
       const offset =
-        2.51 - Math.max(-p.z - 2, 0) * 0.23 - Math.max(p.z - 5, 0) * 0.098;
+        2.98 - Math.max(-p.z - 2, 0) * 0.31 - Math.max(p.z - 5, 0) * 0.13;
       const wake = Math.min(1, Math.abs(speed) / 7);
       const travel = wake * ((p.phase * 0.55 + t * 0.31) % 1) * 18;
       m.makeScale(

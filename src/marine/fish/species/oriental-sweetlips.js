@@ -2,6 +2,9 @@ import { reefResident, gruntBody } from "../fish-families.js";
 
 export const oriental = reefResident({
   name: "Oriental sweetlips",
+  scientificName: "Plectorhinchus vittatus",
+  fieldMarks:
+    "Black and white stripes along the sides and spots on the yellow fins",
   gait: ["school", 0.086, 0.64, 0.163],
   build: gruntBody,
   length: 0.326,

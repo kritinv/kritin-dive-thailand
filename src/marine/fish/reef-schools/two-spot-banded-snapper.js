@@ -18,8 +18,9 @@ export const lutjanusBiguttatus = schoolMember({
   coast: 0.49,
   paint: `
    color=mix(ivory,vec3(.42,.406,.322),smoothstep(-.064,.097,y));
+   if(tail) color=vec3(.97,.826,.217);
    if(!fin){
-    color=mix(color,ink,spot(.029,abs(lineY-.025)));
+    color=mix(color,vec3(.24,.17,.102),spot(.022,abs(lineY-.025)));
     color=mix(color,ivory,spot(.021,min(length(p.xy-vec2(.094,.096)),length(p.xy-vec2(-.119,.071)))));
    }
 `,

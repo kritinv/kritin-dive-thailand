@@ -2,6 +2,8 @@ import { reefResident, parrotBody } from "../fish-families.js";
 
 export const redlip = reefResident({
   name: "Redlip parrotfish",
+  scientificName: "Scarus rubroviolaceus",
+  fieldMarks: "Terminal males are green with pink edging on the scales",
   gait: ["wrasse", 0.051, 0.54, 0.178],
   build: parrotBody,
   length: 0.423,

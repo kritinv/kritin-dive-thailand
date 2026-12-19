@@ -4,6 +4,9 @@ import { scadBody } from "../fish-geometry.js";
 // there is a dark patch on the edge of the gill cover.
 export const scad = {
   name: "Yellowstripe scad",
+  scientificName: "Selaroides leptolepis",
+  fieldMarks:
+    "A yellow stripe runs from above the eye to the tail base past a dark gill spot",
   gait: ["school", 0.113, 0.44, 0.089],
   cadence: 1.43,
   schooling: true,

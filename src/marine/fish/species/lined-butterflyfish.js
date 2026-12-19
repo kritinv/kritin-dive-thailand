@@ -2,6 +2,9 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const lined = reefResident({
   name: "Lined butterflyfish",
+  scientificName: "Chaetodon lineolatus",
+  fieldMarks:
+    "A broad black eye band, narrow vertical lines and a dark patch near the tail",
   gait: ["reef", 0.075, 0.48, 0.141],
   build: butterflyBody,
   length: 0.239,

@@ -1,5 +1,6 @@
 // The background is the current scene, captured before presenting the menu.
 const icons = {
+  gear: "M8 3l-6 4 3 5 2-1v10h10V11l2 1 3-5-6-4q-4 6-8 0ZM12 6v8",
   share:
     "M9.5 14.5l5-5m-6.6 1L5 13.4a4.5 4.5 0 0 0 6.4 6.4l2.8-2.8M10 7l2.8-2.8a4.5 4.5 0 0 1 6.4 6.4l-2.9 2.9",
   chart: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16",
@@ -22,8 +23,12 @@ const controls = [
   ["Look around", "Drag"],
   ["Turn / tilt", "← → / I K"],
   ["Boost / speed", "Shift / R"],
-  ["Camera / light", "V / L"],
-  ["Push water", "X"],
+  ["Camera / light", "Space or V / L"],
+  ["Find wildlife", "/ or Z"],
+  ["Species facts", "Click / tap"],
+  ["Dive gear", "O"],
+  ["Push / fend off", "X"],
+  ["Drop / recover regulator", "N"],
   ["Flood / clear mask", "U"],
   ["Save photo / log", "C / J"],
   ["Copy dive link", "Y"],
@@ -39,7 +44,7 @@ const controls = [
   ["Take / leave helm", "G"],
   ["Engine", "I"],
   ["Walk off the stern", "W or ↑"],
-  ["Auto walk and stride", "Space"],
+  ["Auto walk and stride", "Enter"],
 ];
 export function showPause(
   box,
@@ -94,7 +99,7 @@ export function showPause(
       label +
       "</span>" +
       (key ? "<kbd>" + key + "</kbd>" : "");
-    if (key) el.dataset.shortcut = key === "Space" ? key : "Key" + key;
+    if (key) el.dataset.shortcut = key === "Enter" ? key : "Key" + key;
     el.onclick = handler;
     container.append(el);
     return el;
@@ -107,7 +112,7 @@ export function showPause(
       button(
         "boat",
         aboard ? "Giant stride" : "Board boat",
-        aboard ? "Space" : "G",
+        aboard ? "Enter" : "G",
         board,
       );
       button("surface", "Surface", "B", jumpToBoat);
@@ -119,6 +124,7 @@ export function showPause(
       });
     }
     button("log", "Dive log", ended ? "" : "J", () => menu("log"));
+    if (!ended) button("gear", "Dive gear", "O", () => menu("gear"));
     button("restart", "Restart dive", "", restart);
     footer.replaceChildren();
     if (!ended) {
@@ -132,8 +138,7 @@ export function showPause(
       ).className = "primary";
     } else
       footer.textContent =
-        (hp === 0 ? "0 HP after impact." : "Tank empty.") +
-        " Dive saved in your log.";
+        (hp === 0 ? "0 HP." : "Tank empty.") + " Dive saved in your log.";
     box.querySelector(".pauseScroll").scrollTop = 0;
   }
   function help(event) {

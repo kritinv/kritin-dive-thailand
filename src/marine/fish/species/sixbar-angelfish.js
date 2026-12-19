@@ -3,6 +3,7 @@ import { reefResident, angelBody } from "../fish-families.js";
 // Pomacanthus sexstriatus, adult
 export const sixbarAngel = reefResident({
   name: "Sixbar angelfish",
+  scientificName: "Pomacanthus sexstriatus",
   gait: ["reef", 0.065, 0.55, 0.177],
   build: angelBody,
   length: 0.318,

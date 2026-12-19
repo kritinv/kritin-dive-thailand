@@ -25,6 +25,7 @@ export function createSurge(scene) {
   cloud.visible = false;
   scene.add(cloud);
   const pulse = (scene.userData.pulse = {
+    id: 0,
     center: cloud.position,
     forward: new T.Vector3(),
     stroke: 0,
@@ -43,6 +44,7 @@ export function createSurge(scene) {
     push(time, diver, heading, pitch) {
       if (time - start < 1.32) return;
       start = time;
+      pulse.id++;
       cloud.rotation.set(pitch, -heading, 0, "YXZ");
       pulse.forward.set(0, 0, -1).applyQuaternion(cloud.quaternion);
       origin.copy(diver);

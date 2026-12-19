@@ -1,3 +1,11 @@
+import { renderLoop } from "./controls/render-loop.js";
+import { dress, outfitter, fogEnabled } from "./ui/gear.js";
+import { findOtherLife, focusMark } from "./ui/finder.js";
+import { groupedLife } from "./ui/sightings.js";
+import { populateLife } from "./ui/field-guide.js";
+import { siteRosters } from "./sites/site-inventory.js";
+import { speciesCard, closeSpecies } from "./ui/species-card.js";
+import { inspection, pickLife } from "./ui/inspection.js";
 import { createBajaAnimals } from "./marine/baja/animals.js";
 import { createImpactMeter } from "./controls/impact.js";
 import { readPosition, positionURL, copyPosition } from "./controls/share.js";
@@ -54,20 +62,64 @@ function hide(id, hidden) {
 }
 const clamp = T.MathUtils.clamp;
 const view = $("view");
+let batterySaver = true;
+try {
+  batterySaver = localStorage.getItem("kritin-dive-save-power") !== "off";
+} catch {}
+const playLoop = renderLoop((dt) => {
+  if (loading || panel || document.hidden) {
+    playLoop.stop();
+    return;
+  }
+  frame(dt);
+  if (!loading && !panel && !jumping && worldTime - lastAddress > 1.5)
+    syncAddress();
+});
 let renderer;
 try {
   renderer = new T.WebGLRenderer({
     canvas: view,
     antialias: true,
     alpha: false,
-    powerPreference: "high-performance",
+    powerPreference: batterySaver ? "low-power" : "default",
   });
 } catch (error) {
   $("loading").textContent =
     "Enable WebGL 2 in your browser to play Kritin Dive.";
   throw error;
 }
-const drawScene = createOptics(renderer);
+const renderWater = createOptics(renderer);
+const drawScene = (world, camera, mode) =>
+  renderWater(world, camera, mode, batterySaver);
+const inspect = inspection(view, $("identification"), {
+  pick(x, y) {
+    if (
+      loading ||
+      !scene ||
+      aboard ||
+      jumping ||
+      surfaceMode ||
+      panel ||
+      !$("conditions").hidden
+    )
+      return null;
+    return pickLife(
+      scene,
+      camera,
+      x,
+      y,
+      Math.min(24, settings.visibility * 1.2),
+    );
+  },
+  open(item, e) {
+    menu("species", {
+      item,
+      location: site,
+      click: { x: e.clientX, y: e.clientY },
+    });
+  },
+});
+const marker = focusMark($("followLife"));
 let surfaces;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -134,7 +186,11 @@ function setView(on) {
   thirdPerson = on;
   $("perspective").setAttribute("aria-pressed", String(on));
 }
+let fogAt = 0,
+  fogged = false;
 function clearLens(immediate = true) {
+  fogged = false;
+  $("wetLens").classList.remove("fogged");
   const lens = $("wetLens");
   if (flooded) setView(restoreThird);
   flooded = false;
@@ -148,7 +204,7 @@ $("wetLens").onanimationend = (e) => {
 };
 $("mask").onclick = () => {
   if (aboard || panel || surfaceMode || jumping) return;
-  if (flooded) {
+  if (flooded || fogged) {
     clearLens(false);
     notify("Mask cleared", 1.4);
     return;
@@ -162,6 +218,17 @@ $("mask").onclick = () => {
   $("wetLens").classList.remove("clearing");
   $("wetLens").hidden = false;
   notify("Mask flooded   ·   U to clear", 4);
+};
+function regulatorLabel() {
+  const out = divers.regulatorOut;
+  $("regulator").setAttribute("aria-pressed", String(out));
+  $("regulator").firstElementChild.textContent = out ? "Recover" : "Reg";
+}
+$("regulator").onclick = () => {
+  if (aboard || panel || surfaceMode || jumping) return;
+  const out = divers.toggleRegulator();
+  regulatorLabel();
+  notify(out ? "Regulator out · N to recover" : "Regulator recovered", 2);
 };
 $("push").onclick = () => {
   if (aboard || panel || surfaceMode || jumping) return;
@@ -228,7 +295,6 @@ function pressMotion(code) {
       "KeyE",
       "ArrowUp",
       "ArrowDown",
-      "Space",
       "ArrowLeft",
       "ArrowRight",
     ].includes(code)
@@ -238,7 +304,7 @@ function pressMotion(code) {
 }
 let preferredThird = true,
   thirdPerson = true,
-  lit = false,
+  lit = true,
   audible = false,
   multiplier = 1,
   destination = null;
@@ -254,8 +320,14 @@ try {
     localStorage.getItem("bluewater-detail");
   if (modes.includes(saved)) quality = saved;
 } catch {}
+function powerLabel() {
+  $("savePower").setAttribute("aria-checked", String(batterySaver));
+  $("savePower").textContent = batterySaver ? "On · 30 fps" : "Off";
+}
 function applyQuality() {
-  renderer.shadowMap.enabled = quality !== "Performance";
+  playLoop.cap(batterySaver);
+  renderer.shadowMap.enabled = quality !== "Performance" && !batterySaver;
+  if ($("savePower")) powerLabel();
   resize();
   if ($("quality")) $("quality").textContent = quality;
 }
@@ -278,7 +350,14 @@ function resize() {
         ? 1050000
         : 3300000;
   renderer.setPixelRatio(
-    Math.min(scale, Math.sqrt(maxPixels / (innerWidth * innerHeight))),
+    Math.min(
+      scale,
+      batterySaver ? 1.15 : Infinity,
+      Math.sqrt(
+        Math.min(maxPixels, batterySaver ? 1550000 : Infinity) /
+          (innerWidth * innerHeight),
+      ),
+    ),
   );
   renderer.setSize(innerWidth, innerHeight, false);
 }
@@ -326,6 +405,8 @@ function stage(label, percent) {
 async function start(next, fromBoat, shared = null) {
   if (loading) return;
   loading = true;
+  playLoop.stop();
+  closeSpecies();
   release();
   sound?.pause();
   $("loading").hidden = false;
@@ -339,13 +420,19 @@ async function start(next, fromBoat, shared = null) {
         progress("Loading textures", 3 + Math.round((i / n) * 13)),
       );
     }
-    await stage("Mapping the seabed", 16);
+    await stage("Loading local textures", 16);
+    await surfaces.prepare(next.index);
+    await stage("Mapping the seabed", 18);
     await buildScene(next, fromBoat, shared);
     await stage("Ready", 100);
-    previous = 0;
     $("loading").hidden = true;
     $("hud").inert = false;
     loading = false;
+    if (document.hidden) {
+      menu("pause");
+      return;
+    }
+    playLoop.start();
     if (audible) sound.play(elapsed, aboard || surfaceMode);
   } catch (error) {
     console.error(error);
@@ -371,15 +458,27 @@ async function buildScene(next, fromBoat, shared) {
   if (shared) Object.assign(settings, shared.options);
   multiplier = 1;
   $("rate").textContent = "1×";
-  lit = next.index === 40;
+  lit = true;
   $("light").setAttribute("aria-pressed", lit);
+  inspect.clear();
   site = { ...next };
   encounterSeed = shared?.seed ?? Math.floor(Math.random() * 4294967296);
   site.encounters = createEncounters(site, settings, generator(encounterSeed));
   drift.setScalar(0);
-  conditionControls($("conditions"), site, settings);
+  conditionControls($("conditions"), site, settings, () => menu("browse"));
   $("done").onclick = toggleConditions;
   $("quality").textContent = quality;
+  powerLabel();
+  $("savePower").onclick = () => {
+    batterySaver = !batterySaver;
+    try {
+      localStorage.setItem(
+        "kritin-dive-save-power",
+        batterySaver ? "on" : "off",
+      );
+    } catch {}
+    applyQuality();
+  };
   $("quality").onclick = () => {
     quality = modes[(modes.indexOf(quality) + 1) % modes.length];
     try {
@@ -437,10 +536,11 @@ async function buildScene(next, fromBoat, shared) {
   nav = createNavigation(site, floor, collide, scene);
   party = createExpedition(scene, site, floor, collide, nav);
   divers = createDivers(scene, site, floor, collide);
+  dress(divers);
   water = createWater(scene, site, renderer);
   displayMaterials(scene);
   await stage("Drawing the local chart", 72);
-  chart = makeChart(site, floor, specials[site.index]);
+  chart = makeChart(site, floor, specials[site.index], party.positions[0]);
   found = new Set();
   heading = (site.heading * Math.PI) / 180;
   pitch = site.pitch ?? -0.17;
@@ -450,6 +550,7 @@ async function buildScene(next, fromBoat, shared) {
     [-1.6, 2.55, 0.1, 0, -0.6, 3.5, 1.45, 1.9, 0.2, 2][site.index] ?? 1.2;
   swimmer.reset(heading);
   elapsed = 0;
+  fogAt = 110 + (encounterSeed % 103);
   air = 200;
   health.reset();
   displayHealth();
@@ -604,13 +705,12 @@ function move(dt) {
   const lift =
     up +
     key("KeyE") +
-    key("Space") +
     key("ArrowUp") -
     key("KeyQ") -
     key("ArrowDown") -
     key("ControlLeft");
   const fast = key("ShiftLeft") || key("ShiftRight");
-  const pace = Math.max(multiplier, fast ? 4 : 1);
+  const pace = fast ? Math.max(10, multiplier * 2) : multiplier;
   const old = testPos.copy(diver);
   swimmer.step(
     diver,
@@ -645,6 +745,7 @@ function move(dt) {
     diver.z = old.z;
   }
   diver.y = clamp(diver.y, floor(diver.x, diver.z) + 0.68, 0.22);
+  scene.userData.reefContact(diver, old);
   collide(diver);
   if (diver.y > 0.24 || diver.y < floor(diver.x, diver.z) + 0.36)
     diver.copy(old);
@@ -674,7 +775,7 @@ function move(dt) {
 }
 function updateDive(dt) {
   maxDepth = Math.max(maxDepth, -diver.y);
-  if (diver.y < 0)
+  if (diver.y < 0 && !divers.regulatorOut)
     air = Math.max(
       0,
       air - dt * 0.025 * (1 - diver.y / 10) * (1 + 0.32 * velocity.length()),
@@ -711,6 +812,7 @@ function updateLens() {
       : 58;
 }
 function zoom(on, angle = 22) {
+  marker.clear();
   macroMode = on;
   $("wide").hidden = !on;
   macroAngle = angle;
@@ -719,6 +821,8 @@ function zoom(on, angle = 22) {
 }
 let deck, vessel, party;
 function board() {
+  divers?.recoverRegulator?.();
+  inspect.clear();
   clearLens();
   zoom(false);
   jumping = 0;
@@ -745,6 +849,7 @@ function board() {
   resume();
 }
 function leaveHelm() {
+  divers?.recoverRegulator?.();
   clearLens();
   setView(preferredThird);
   surge?.reset();
@@ -871,22 +976,11 @@ function walkCamera() {
   const back = deck.onPier() ? 3.4 : 2.43 + compact * 1.07;
   const dx = -Math.sin(deck.yaw),
     dz = Math.cos(deck.yaw);
-  let length = back;
-  if (!deck.onPier() && deck.x > -0.96 && !climb) {
-    // Retract the camera before it enters the cylinder bank or wheelhouse.
-    for (let i = 1; i <= 16; i++) {
-      const x = deck.x + (dx * i * back) / 16,
-        aft = z + (dz * i * back) / 16;
-      if ((Math.abs(x) > 1.05 && aft < 7.92) || aft < -3.14) {
-        length = ((i - 1) * back) / 16;
-        break;
-      }
-    }
-  }
+  const length = deck.cameraReach(z, dx, dz, back);
   const chase = thirdPerson && !deck.driving && length > 1.06;
   scene.userData.stand(
     pos,
-    yaw,
+    yaw + deck.bodyOffset,
     chase,
     moving,
     phase,
@@ -894,7 +988,8 @@ function walkCamera() {
     0,
     climb > 0
       ? 1
-      : deck.target === "entry"
+      : deck.target === "entry" ||
+          (Math.cos(deck.yaw) < -0.85 && Math.abs(deck.x) <= 0.32)
         ? T.MathUtils.smoothstep(deck.z, 8.12, 8.68)
         : 0,
   );
@@ -909,7 +1004,8 @@ function walkCamera() {
     camera.lookAt(site.boat[0], 2.39, site.boat[1]);
   } else if (chase) {
     const aft = z + dz * length;
-    const lift = aft < 7.5 ? 0.25 : 0.64 + compact * 0.16;
+    const lift =
+      0.25 + (0.39 + compact * 0.16) * T.MathUtils.smoothstep(aft, 7.15, 8.3);
     camera.position.set(
       deck.x + dx * length,
       y + lift - 0.01 * moving * Math.sin(phase * 2),
@@ -927,7 +1023,7 @@ function walkCamera() {
     camera.rotation.set(
       deck.pitch + vessel.rotation.x,
       -yaw,
-      vessel.rotation.z * 0.7,
+      vessel.rotation.z * 0.7 + 0.009 * moving * Math.cos(phase),
       "YXZ",
     );
   }
@@ -1053,19 +1149,30 @@ function drive(dt) {
   hide("target", true);
   reading("progress", region(site));
   const h = nav.yaw + (deck.driving ? 0 : deck.yaw);
-  drawCompass((h * 180) / Math.PI);
+  drawCompass((h * 180) / Math.PI, site);
   chart(testPos.set(site.boat[0], 0, site.boat[1]), h, found);
   if (worldTime > noticeUntil) $("notice").style.opacity = 0;
 }
 function anglesAndWater() {
   scene.userData.diveLamp.body.visible = false;
+  if (divers.regulatorOut && surfaceMode) divers.recoverRegulator();
+  if (
+    $("regulator").getAttribute("aria-pressed") !== String(divers.regulatorOut)
+  )
+    regulatorLabel();
   scene.userData.updateWreck?.(worldTime, current);
   floor.cull(camera.position, settings.visibility);
   water(worldTime, camera, false, settings, drift);
   drawScene(scene, camera, quality);
 }
 function frame(dt) {
-  if (audible) sound.mix(aboard || diver.y > 0, aboard ? deck.rpm : 0, elapsed);
+  if (audible)
+    sound.mix(
+      aboard || diver.y > 0,
+      aboard ? deck.rpm : 0,
+      elapsed,
+      divers?.regulatorOut,
+    );
   if (aboard) {
     drive(dt);
     if (bajaAnimals) bajaAnimals((fishTime += dt), camera, settings.fish / 100);
@@ -1236,10 +1343,31 @@ function frame(dt) {
       );
     hide("push", surfaceMode || jumping > 0);
     hide("mask", surfaceMode || jumping > 0);
+    hide("regulator", surfaceMode || jumping > 0);
   }
   scene.userData.viewHeight = view.height;
   surge.update(elapsed, current);
   silt(elapsed, diver, swimmer, current, camera);
+  if (
+    !macroMode &&
+    !thirdPerson &&
+    !jumping &&
+    !surfaceMode &&
+    !flooded &&
+    !fogged &&
+    elapsed > fogAt &&
+    fogEnabled()
+  ) {
+    fogAt = elapsed + 172 + ((encounterSeed + Math.floor(elapsed)) % 95);
+    fogged = true;
+    $("wetLens").classList.remove("clearing");
+    $("wetLens").classList.add("fogged");
+    $("wetLens").hidden = false;
+    $("mask").firstElementChild.textContent = "Clear";
+    $("mask").setAttribute("aria-pressed", "true");
+    notify("Mask fogging · U to clear", 4);
+  }
+  if (fogged && (thirdPerson || !fogEnabled())) clearLens();
   const beam = lit && !surfaceMode && !jumping;
   scene.userData.usingLight = beam;
   divers(
@@ -1253,6 +1381,11 @@ function frame(dt) {
     current,
     camera,
   );
+  if (divers.regulatorOut && surfaceMode) divers.recoverRegulator();
+  if (
+    $("regulator").getAttribute("aria-pressed") !== String(divers.regulatorOut)
+  )
+    regulatorLabel();
   scene.userData.updateWreck?.(worldTime, current);
   floor.cull(camera.position, settings.visibility);
   scene.userData.diveLamp.update(
@@ -1264,16 +1397,33 @@ function frame(dt) {
     camera,
     elapsed,
     macroMode,
+    beam ? inspect.aim(camera, floor, macroMode, showPlayer) : null,
   );
   water(worldTime, camera, beam, settings, drift);
   coral(camera, elapsed, current);
   fishTime += dt;
   marine(fishTime, camera, diver, current, settings.fish / 100, showPlayer);
+  const event = marine.defense?.();
+  if (event) {
+    if (event.damage) displayHealth(health.bite(event.damage));
+    notify(event.message, 2.3);
+    if (!canDive()) return menu("finish");
+  }
   extras(fishTime, camera, settings.fish / 100);
   bajaAnimals?.(fishTime, camera, settings.fish / 100);
   jellies(elapsed, camera, current, settings.fish / 100);
   macro(elapsed, camera);
   drawScene(scene, camera, quality);
+  marker.draw(scene, camera, worldTime);
+  if (
+    surfaceMode ||
+    jumping ||
+    panel ||
+    $("hud").hidden ||
+    !$("conditions").hidden
+  )
+    inspect.clear();
+  else inspect.update(scene, camera, settings.visibility);
   if (!$("hud").hidden) {
     reading("depth", Math.max(0, -diver.y).toFixed(1));
     reading("time", clock(elapsed));
@@ -1286,7 +1436,7 @@ function frame(dt) {
     }
     tank.style.background = air < 50 ? "#ffb870" : "";
     reading("progress", found.size + " / " + site.points.length + " spots");
-    drawCompass((heading * 180) / Math.PI);
+    drawCompass((heading * 180) / Math.PI, site);
     chart(diver, heading, found);
   }
   if (destination !== null) {
@@ -1315,7 +1465,9 @@ function frame(dt) {
 function resume() {
   if (!canDive()) return menu("finish");
   release();
+  closeSpecies();
   panel = "";
+  if (!loading && !document.hidden) playLoop.start();
   $("overlay").hidden = true;
   $("hud").inert = false;
   if (audible && !loading) sound.play(elapsed, aboard || surfaceMode);
@@ -1372,6 +1524,9 @@ function teleport(i) {
   } else if (site.index === 40) {
     heading = [-1.9, Math.PI, 0, Math.PI, -Math.PI / 2][i];
     pitch = [-0.18, 0, -0.12, 0, -0.08][i];
+  } else if (site.index === 1 && i === 3) {
+    heading = -0.36;
+    pitch = -0.23;
   } else if (site.index === 9) heading = 0;
   else if (site.index === 7 && i < 3) heading = Math.PI / 2;
   destination = null;
@@ -1387,11 +1542,104 @@ function teleport(i) {
   );
 }
 
+function focusVisitor([label, x, d, z, yaw, tilt, angle = 63]) {
+  leaveHelm();
+  setView(false);
+  zoom(true, angle);
+  surfaceMode = false;
+  diver.set(x, -d, z);
+  collide(diver);
+  heading = yaw;
+  pitch = tilt;
+  swimmer.reset(heading);
+  destination = null;
+  resume();
+  active = true;
+  marker.start(label, worldTime);
+  notify(label, 1.8);
+}
+function jumpToLife(name) {
+  const pose = locateLife(name);
+  if (pose) {
+    focusVisitor(pose);
+    return;
+  }
+  const status =
+    $("sightingStatus") ||
+    document.querySelector(".speciesCard .also") ||
+    document.querySelector(".speciesCard article");
+  if (status) {
+    let message = status.querySelector(".unavailable");
+    if (!message) {
+      message = document.createElement("span");
+      message.className = "unavailable";
+      status.prepend(message);
+    }
+    message.textContent =
+      "No clear view right now. Try Showcase at full density, or let the school move. ";
+    message.scrollIntoView({ block: "nearest" });
+  }
+}
+function locateLife(name) {
+  const density = settings.fish / 100;
+  const pose = marine.view(name, fishTime, camera, diver, current, density);
+  if (pose) return pose;
+  const close = macro.points.find((row) => row[0] === name);
+  if (close) {
+    const [label, x, d, z, size] = close;
+    const h = Math.max(-d + 0.76, floor(x, z + 0.25) + 0.7);
+    return [
+      label,
+      x,
+      -h,
+      z + 0.25,
+      0,
+      -Math.atan2(h + d, 0.25),
+      clamp(size * 134, 7.4, 36),
+    ];
+  }
+  if (density > 0) {
+    extras(fishTime, camera, density);
+    const jelly = jellies.view();
+    if (jelly?.[0] === name) return jelly;
+    if (bajaAnimals?.counts.has(name)) return bajaAnimals.view(name);
+  }
+  return findOtherLife(name, scene, site, floor, collide, diver, density);
+}
+function openEntry(name, location, from) {
+  const box = $("panel"),
+    contents = [...box.childNodes],
+    scrolled = box.scrollTop,
+    classes = box.className,
+    last = panel,
+    closed = $("close").hidden;
+  const coral = siteRosters[location.index][2].includes(name);
+  menu("species", {
+    item: {
+      name,
+      form: coral ? name : undefined,
+      reef: coral ? name : undefined,
+    },
+    location,
+    back() {
+      closeSpecies();
+      panel = last;
+      box.className = classes;
+      box.replaceChildren(...contents);
+      box.scrollTop = scrolled;
+      $("close").hidden = closed;
+      from.focus({ preventScroll: true });
+    },
+  });
+}
 function menu(which, country) {
+  closeSpecies();
   if (loading) return;
   if (!scene) return;
   syncAddress();
   release();
+  inspect.clear();
+  playLoop.stop();
   panel = which;
   $("overlay").hidden = false;
   $("conditions").hidden = true;
@@ -1421,10 +1669,14 @@ function menu(which, country) {
     countries.setAttribute("aria-label", "Dive regions by country");
     nav.append(countries);
     for (const name of ["Thailand", "Mexico"]) {
-      action(name, () => menu("sites", name), "", countries);
+      const flag =
+        name === "Thailand"
+          ? '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#c8243d" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 3h30v14H0z"/><path fill="#303b74" d="M0 6h30v8H0z"/></svg>'
+          : '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#14825d" d="M0 0h10v20H0z"/><path fill="#df3943" d="M20 0h10v20H20z"/><path stroke="#9c763c" stroke-width="1.4" fill="none" d="M12 10q3 7 6 0m-6-3 4 1-2 3 3-1"/></svg>';
+      action(flag + name, () => menu("sites", name), "", countries);
     }
     action(
-      "Local chart",
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg>Local chart',
       () => {
         if (which !== "map") menu("map");
       },
@@ -1455,7 +1707,13 @@ function menu(which, country) {
         entries[site.index].note +
         " " +
         party.tour.note +
-        "</p><p>Guide · " +
+        '</p><p class="leadKey"><b>◆</b> Dive lead · ' +
+        Math.round(
+          party.positions[0].distanceTo(
+            aboard ? testPos.set(site.boat[0], 0, site.boat[1]) : diver,
+          ),
+        ) +
+        " m away</p><p>Route · " +
         party.tour.order.map((i) => i + 1).join(" → ") +
         " · Simulated route</p></div></div>",
     );
@@ -1569,26 +1827,31 @@ function menu(which, country) {
     );
     linkChart($("chart"), $("list"), markers, teleport);
     return;
+  } else if (which === "browse") {
+    box.className = "lifeBook";
+    box.innerHTML =
+      header("What to see") + '<section class="lifePanel"></section>';
+    populateLife(box.querySelector(".lifePanel"), site, openEntry);
+    action("Find a close-up", () => menu("macro"));
+    action("Resume dive", resume, "primary");
+    return;
+  } else if (which === "species") {
+    const { item, location, click, back } = country;
+    if (click) drawScene(scene, camera, quality);
+    const jump =
+      !click && location.index === site.index
+        ? () => jumpToLife(item.name)
+        : null;
+    speciesCard(box, { item, location, click, view, resume, back, jump });
+    return;
+  } else if (which === "gear") {
+    outfitter(box, divers, action, resume);
+    return;
   } else if (which === "macro") {
     box.classList.add("wildlife");
     box.innerHTML =
       header("Wildlife") +
       '<div class="finder"><input type="search" id="fishSearch" placeholder="Find wildlife at this site" aria-label="Search wildlife by common or scientific name" autocomplete="off" spellcheck="false"><span id="foundCount" role="status"></span></div><p class="note">Choose a close-up. Press Z to widen the view.</p><div id="sightingStatus" role="alert"></div><div id="reefGrid" class="microGrid"></div><h2 id="otherLife">Macro life and visitors</h2><div class="microGrid" id="microGrid"></div>';
-    function focusVisitor([label, x, d, z, yaw, tilt, angle = 63]) {
-      leaveHelm();
-      setView(false);
-      zoom(true, angle);
-      surfaceMode = false;
-      diver.set(x, -d, z);
-      collide(diver);
-      heading = yaw;
-      pitch = tilt;
-      swimmer.reset(heading);
-      destination = null;
-      resume();
-      active = true;
-      notify(label, 1.8);
-    }
     // Moving subjects are located again at selection time. The diver can
     // swim away immediately, just as after using a fixed chart landmark.
     function wildlifeView(locate, drifting = false) {
@@ -1613,58 +1876,47 @@ function menu(which, country) {
         settings.fish === 0
           ? "Increase fish density in Conditions to see wildlife."
           : "No close-ups marked on this dive. Try Showcase in Conditions.";
-    for (const [name, x, d, z, length] of macro.points) {
+    for (const [name, , d] of macro.points) {
       action(
         name + '<span class="detail">' + d.toFixed(1) + " m</span>",
-        () => {
-          leaveHelm();
-          zoom(true, clamp(length * 134, 7.4, 36));
-          surfaceMode = false;
-          diver.set(x, -d + 0.76, z + 0.25);
-          diver.y = Math.max(diver.y, floor(x, z + 0.25) + 0.7);
-          collide(diver);
-          heading = 0;
-          swimmer.reset(0);
-          pitch = -Math.atan2(diver.y + d, 0.25);
-          destination = null;
-          resume();
-          notify(name, 1.8);
-        },
+        () => jumpToLife(name),
         "",
         $("microGrid"),
       );
     }
-    const roster = marine.residents(settings.fish / 100);
-    for (const fish of roster) {
-      const name =
-        "<span>" +
-        fish.name +
-        (fish.scientificName ? "<em>" + fish.scientificName + "</em>" : "") +
-        "</span>";
-      action(
-        name +
-          '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
-        () => {
-          const pose = marine.view(
-            fish.name,
-            fishTime,
-            camera,
-            diver,
-            current,
-            settings.fish / 100,
-          );
-          if (pose) focusVisitor(pose);
-          else {
-            $("sightingStatus").textContent =
-              fish.name +
-              " is behind cover. Resume the dive for a few seconds and try again.";
-            $("sightingStatus").scrollIntoView({ block: "nearest" });
-          }
-        },
-        "",
-        $("reefGrid"),
-      );
+    const roster = new Map(
+      marine.residents(settings.fish / 100).map((f) => [f.name, f]),
+    );
+    const present = new Set(
+      [...$("microGrid").querySelectorAll("button")].map(
+        (b) => b.firstChild.textContent,
+      ),
+    );
+    for (const [category, members] of groupedLife(site)) {
+      for (const label of members) {
+        if (present.has(label)) continue;
+        const fish = roster.get(label);
+        const sub = [fish?.scientificName, category]
+          .filter(Boolean)
+          .join(" · ");
+        action(
+          "<span>" +
+            label +
+            "<em>" +
+            sub +
+            "</em></span>" +
+            '<span class="jumpText">Jump ↗</span>',
+          () => jumpToLife(label),
+          "",
+          $("reefGrid"),
+        );
+      }
     }
+    const guideButton = document.createElement("button");
+    guideButton.className = "seeSpecies";
+    guideButton.textContent = "What to see · Species guide  ›";
+    guideButton.onclick = () => menu("browse");
+    box.querySelector(".finder").before(guideButton);
     const search = $("fishSearch");
     const entries = [...box.querySelectorAll(".microGrid button")];
     const normalize = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -1693,9 +1945,11 @@ function menu(which, country) {
       }
     };
     filter();
+    if (country === "search") search.focus({ preventScroll: true });
     action("Back to map", () => menu("map"));
   } else if (which === "sites") {
     showAtlas(box, {
+      show: openEntry,
       country,
       site,
       aboard,
@@ -1878,6 +2132,7 @@ $("perspective").onclick = () => {
     notify(deck.external ? "Chase camera" : "Wheelhouse", 1.4);
     return;
   }
+  if (macroMode) zoom(false);
   if (flooded) clearLens();
   else {
     setView(!thirdPerson);
@@ -1907,6 +2162,7 @@ $("audio").onclick = () => {
   $("audio").setAttribute("aria-pressed", audible);
 };
 
+$("findLife").onclick = () => menu("macro", "search");
 window.onkeydown = (e) => {
   if (loading) return;
   if (e.target.type === "search" && !["Escape", "Tab"].includes(e.code)) return;
@@ -1921,6 +2177,11 @@ window.onkeydown = (e) => {
     return;
   if (e.code === "Escape" && !$("conditions").hidden) {
     toggleConditions();
+    return;
+  }
+  if (e.code === "Slash" && !e.repeat && canDive()) {
+    e.preventDefault();
+    menu("macro", "search");
     return;
   }
   if (e.code === "KeyY" && !e.repeat) {
@@ -1943,7 +2204,7 @@ window.onkeydown = (e) => {
   if (e.code === "Tab" && panel) {
     const items = [
       ...$("overlay").querySelectorAll(
-        "button:not(:disabled),a[href],input[type=search]",
+        "button:not(:disabled),a[href],input[type=search],input[type=checkbox]",
       ),
     ].filter((el) => el.getClientRects().length);
     if (items.length) {
@@ -1964,7 +2225,7 @@ window.onkeydown = (e) => {
     canDive() &&
     !e.repeat &&
     !e.shiftKey &&
-    !(e.code === "Space" && e.target.matches("button,a"))
+    !(["Space", "Enter"].includes(e.code) && e.target.matches("button,a"))
   ) {
     const shortcut = $("panel").querySelector(
       '[data-shortcut="' + e.code + '"]',
@@ -2015,7 +2276,11 @@ window.onkeydown = (e) => {
       e.code.startsWith("Arrow"))
   )
     return;
-  if (e.repeat && ["Space", "KeyG"].includes(e.code) && !keys.has(e.code)) {
+  if (
+    e.repeat &&
+    ["Space", "Enter", "KeyG"].includes(e.code) &&
+    !keys.has(e.code)
+  ) {
     e.preventDefault();
     return;
   }
@@ -2026,12 +2291,18 @@ window.onkeydown = (e) => {
       return;
     }
     if (aboard && e.code === "KeyI" && deck.driving) $("ignition").click();
-    if (aboard && e.code === "Space") {
+    if (e.code === "Space") {
+      e.preventDefault();
+      $("perspective").click();
+      return;
+    }
+    if (aboard && e.code === "Enter" && !e.target.matches("button,a,input")) {
       e.preventDefault();
       jump();
       return;
     }
     if (e.code === "KeyX") $(aboard ? "anchor" : "push").click();
+    if (!aboard && e.code === "KeyN") $("regulator").click();
     if (!aboard && e.code === "KeyU") $("mask").click();
     if (aboard && e.code === "KeyK") $("dock").click();
     if (e.code === "KeyZ") {
@@ -2047,6 +2318,7 @@ window.onkeydown = (e) => {
     }[e.code];
     if (btn) $(btn).click();
     if (e.code === "KeyH") $("hud").hidden = !$("hud").hidden;
+    if (e.code === "KeyO") menu("gear");
     if (e.code === "KeyJ") menu("log");
     if (/^Digit[1-5]$/.test(e.code)) teleport(Number(e.code.slice(-1)) - 1);
   }
@@ -2118,19 +2390,6 @@ for (const control of document.querySelectorAll("[data-key]")) {
     control.onpointerup =
       () => pointerKeys.delete(code);
 }
-let previous = 0;
-function tick(time) {
-  if (loading) {
-    previous = 0;
-    requestAnimationFrame(tick);
-    return;
-  }
-  if (!panel) frame(previous ? clamp((time - previous) / 1000, 0, 0.24) : 0);
-  if (!loading && !panel && !jumping && worldTime - lastAddress > 1.5)
-    syncAddress();
-  previous = time;
-  requestAnimationFrame(tick);
-}
 const entry = new URLSearchParams(location.search);
 const skip = entry.get("scene");
 const destinationSite = sites.find((s) => s.name === entry.get("site"));
@@ -2141,5 +2400,4 @@ const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
 start(initial, null, readPosition(entry, initial, { reload })).then(() => {
   if (loading) return;
   if (skip === "regions") menu("sites");
-  requestAnimationFrame(tick);
 });

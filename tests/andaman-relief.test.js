@@ -10,6 +10,7 @@ import { andamanIds } from "../src/sites/andaman-relief.js";
 // Test lanes in game metres, each from x, depth, z to x, depth, z.
 const routes = {
   2: [[-21.1, 17, 31, -21.6, 17, 41.5]],
+  4: [[-34, 21, 8, -30, 21, 8]],
   23: [
     [43, 19, -2, 34, 19, -2],
     [36, 13.5, 39, 26, 13.5, 39],
@@ -55,9 +56,12 @@ for (const index of andamanIds) {
       // at the arch and both cavern mouths. The collision radius must reach them.
       const mid = start.clone().lerp(end, 0.5);
       const lateral =
-        index === 23 ? new T.Vector3(0, 0, 1) : new T.Vector3(1, 0, 0);
+        index === 4 || index === 23
+          ? new T.Vector3(0, 0, 1)
+          : new T.Vector3(1, 0, 0);
       const directions = [lateral, lateral.clone().negate()];
-      if (index === 23 || index === 24) directions.push(new T.Vector3(0, 1, 0));
+      if (index === 4 || index === 23 || index === 24)
+        directions.push(new T.Vector3(0, 1, 0));
       for (const dir of directions) {
         const [hit] = new T.Raycaster(mid, dir, 0, 8).intersectObject(solid);
         assert.ok(

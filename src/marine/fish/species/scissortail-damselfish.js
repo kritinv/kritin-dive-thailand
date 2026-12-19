@@ -1,6 +1,9 @@
 import { reefFish } from "../fish-geometry.js";
 export const scissorDamsel = {
   name: "Scissortail damselfish",
+  scientificName: "Azurina atrilobata",
+  fieldMarks:
+    "Two black tail blades and often a white spot near the back of the dorsal fin",
   gait: ["damsel", 0.094, 0.61, 0.13365],
   build: reefFish(0.179),
   length: 0.112,

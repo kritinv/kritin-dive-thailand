@@ -76,6 +76,8 @@ function fusilierBody(loft, paired) {
 
 export const fusilier = {
   name: "Yellowback fusilier",
+  scientificName: "Caesio xanthonota",
+  fieldMarks: "A wide yellow back above blue sides and a silver belly",
   gait: ["school", 0.127, 0.29, 0.1119],
   build: fusilierBody,
   length: 0.31,

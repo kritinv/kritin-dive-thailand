@@ -2,6 +2,7 @@ import { whaleShark } from "../fish-geometry.js";
 
 export const whale = {
   name: "Whale shark",
+  scientificName: "Rhincodon typus",
   build: whaleShark,
   period: 1 / 0.41,
   spine: {

@@ -2,6 +2,7 @@ import { reefResident, hindShape, hindFace } from "../fish-families.js";
 
 export const coralHind = reefResident({
   name: "Coral hind",
+  scientificName: "Cephalopholis miniata",
   gait: ["grouper", 0.076, 0.85, 0.162],
   build: hindShape,
   length: 0.27,

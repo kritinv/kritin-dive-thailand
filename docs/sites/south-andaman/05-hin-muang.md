@@ -14,12 +14,16 @@ The [game preset](../../visibility.md) is **22 m**. The guide gives **15–30 m*
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-muang/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
+[Schooling fish observations](../../references-schools.md#5--hin-muang) · [Map and evidence review](../../site-review.md#5--hin-muang) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
 Additional references from the site notes
 
 - [IUCN SSC Shark Specialist Group habitat account](https://sharkrayareas.org/portfolio-item/hin-muang-hin-daeng-isra/)
 - [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-hin-daeng-hin-muang/)
+- [At 2:26 and 2:29](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=146s)
+- [Flip Flop Divers](https://www.flipflopdivers.com/hin-daeng-hin-muang)
+- [Thailand Aggressor itinerary](https://www.premierliveaboarddiving.com/assets/itineraries/Thai-Aggressor/South-Andaman.pdf#page=1)
+- [Bubble Vision’s chapter list](https://www.youtube.com/watch?v=l9p_5uUDYKI)
 
 ## Boat and descent
 
@@ -49,9 +53,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. The sampled drop shows scattered individuals in blue haze.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,682 swimmers**, **39 macro animals** and **4,946 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **16,576 swimmers**, **39 macro animals** and **4,946 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
-See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 5. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 5. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

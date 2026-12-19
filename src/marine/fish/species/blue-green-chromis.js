@@ -2,6 +2,9 @@ import { reefFish } from "../fish-geometry.js";
 
 export const chromis = {
   name: "Blue-green chromis",
+  scientificName: "Chromis viridis",
+  fieldMarks:
+    "Shimmering blue-green body with no black mark at the base of the side fin",
   gait: ["damsel", 0.083, 0.67, 0.1336],
   build: reefFish(0.166),
   length: 0.089,

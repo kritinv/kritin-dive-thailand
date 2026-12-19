@@ -2,6 +2,9 @@ import { ribbonBody } from "../fish-geometry.js";
 
 export const youngPinnate = {
   name: "Juvenile pinnate batfish",
+  scientificName: "Platax pinnatus",
+  fieldMarks:
+    "A bright orange rim outlines the dark body and long flowing fins",
   gait: ["batfish", 0.037, 0.67, 1.185],
   build: ribbonBody,
   length: 0.097,

@@ -165,4 +165,13 @@ test("regulator re-enters on the dive clock and dominates the submerged mix", (t
   sound.play(2.1, false);
   assert.equal(graph.running, true);
   assert.deepEqual(graph.sources.at(-1).started, [graph.currentTime, 2.1]);
+  const breathing = graph.sources.at(-1);
+  sound.mix(false, 0, 2.1, true);
+  assert.equal(breathing.outputs[0].gain.value, 0);
+  assert.ok(sea.gain.value > 0);
+  graph.currentTime += 0.9;
+  sound.mix(false, 0, 3, true);
+  assert.equal(graph.sources.at(-1), breathing);
+  sound.mix(false, 0, 3, false);
+  assert.deepEqual(graph.sources.at(-1).started, [graph.currentTime, 3]);
 });

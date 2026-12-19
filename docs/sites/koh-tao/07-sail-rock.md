@@ -14,10 +14,17 @@ The [game preset](../../visibility.md) is **17 m**. The guide gives **10–40 m*
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/)
 
-[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#7--sail-rock) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#7--sail-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Map and evidence review](../../site-review.md#7--sail-rock) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#7--sail-rock) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#7--sail-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
+- [Easy Divers](https://www.easydivers-thailand.com/sail-rock-the-best-dive-spot/)
+- [SSI](https://www.divessi.com/en/blog/freediving/dive-site-month-sail-rock-5336.html)
+- [Isla Tortuga](https://islatortugadivers.com/en/dive-sites/sail-rock/)
+- [Thai research report](https://elibrary.tsri.or.th/fullP/RDG5850050/RDG5850050V01/RDG5850050V01_full.pdf#page=57)
+- [Simple Life Divers](https://simplelifedivers.com/dive-sail-rock-thailand/)
+- [Thailand Liveaboards](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/sail-rock/)
+- [IUCN assessment](https://sharkrayareas.org/portfolio-item/koh-tao-isra/)
 - [Sail Rock recording dated 19 October 2017](https://www.youtube.com/watch?v=Q6PUA9fYPFg)
 - [Western Pacific guide to the Gulf species _Cyanea buitendijki_](https://cemacs.usm.my/images/Field_Guide_to_the_Jellyfish_of_Western_Pacific.pdf#page=58)
 
@@ -49,9 +56,9 @@ The guide describes both directions through the chimney. This circuit uses the u
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. A tightly packed barracuda school fills a view, with separate passes by larger fish.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **18,974 swimmers**, **57 macro animals** and **3,027 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **21,319 swimmers**, **57 macro animals** and **3,042 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
-See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 7. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 7. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

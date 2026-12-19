@@ -4,6 +4,7 @@ import { reefFish } from "../fish-geometry.js";
 // unlike the shafts on the scissortail fusilier.
 export const yellowband = {
   name: "Yellowband fusilier",
+  scientificName: "Pterocaesio chrysozona",
   gait: ["school", 0.107, 0.41, 0.0988],
   schooling: true,
   build: reefFish(0.105),

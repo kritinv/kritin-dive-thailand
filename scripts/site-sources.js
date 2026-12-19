@@ -206,6 +206,8 @@ function supplementalNotes(texts, sites) {
   // for a regional reference shared by several scenes.
   const sections = new Map();
   for (const [file, title] of [
+    ["references-schools", "Schooling fish observations"],
+    ["site-review", "Map and evidence review"],
     ["wrecks", "Wreck details"],
     ["new-fish", "Fish and habitat evidence"],
     ["reef-fish", "Regional reef fishes"],
@@ -657,7 +659,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
           "",
           "See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site " +
             site.index +
-            ". Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).",
+            ". Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).",
         );
       const { fish, forms } = wildlife(texts, area, site);
       if (area !== "Baja California Sur" && (fish.length || forms.length))

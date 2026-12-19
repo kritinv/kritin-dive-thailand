@@ -3,6 +3,7 @@ import { reefResident, smallWrasse } from "../fish-families.js";
 // Halichoeres argus, terminal colour phase
 export const argusWrasse = reefResident({
   name: "Argus wrasse",
+  scientificName: "Halichoeres argus",
   gait: ["wrasse", 0.053, 0.58, 0.126],
   build: smallWrasse,
   length: 0.112,

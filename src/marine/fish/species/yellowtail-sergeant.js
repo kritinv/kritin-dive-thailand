@@ -1,8 +1,8 @@
 import { reefResident, damselBody } from "../fish-families.js";
 
-// Abudefduf notatus
 export const yellowSergeant = reefResident({
   name: "Yellowtail sergeant",
+  scientificName: "Abudefduf notatus",
   gait: ["damsel", 0.073, 0.54, 0.159],
   build: damselBody(false, 0.216, 0.167, 0.066),
   length: 0.127,

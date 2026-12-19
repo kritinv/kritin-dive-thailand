@@ -22,4 +22,6 @@ The package includes the license texts for [Three.js](licenses/three.txt), [Manr
 
 ### Seabed detail maps
 
-The four additional 1024 × 1024 tiles in [assets/textures](../assets/textures/) are original procedural textures. Each encodes erosion, cavities and grain rather than photographed colours. The surface shader blends granite veins, karst, rubble or volcanic tuff with the existing base materials according to the site profile. The [authoring script](../scripts/bake-habitats.js) uses Sharp 0.35 to write JPEGs. Only regenerating those tiles requires Sharp. Both game builds use the checked-in files.
+Of the 32 images in [assets/textures](../assets/textures/), four are shared base maps and 28 are original 1024 × 1024 procedural detail tiles. Red describes surface relief, green encodes cavities and blue adds grain. The [renderer](../src/environment/surfaces.js) selects one detail tile per site and reuses it for similar habitats. These patterns interpret the [site references](sites/README.md). They do not establish the exact texture of any rock or the density of an organism.
+
+The two Losin maps distinguish table rims from broken branches. Koh Bon has folded sheets, Chumphon has jointed slabs and Sail Rock has long flutes. At Hardeep, shell impressions modulate the sand up close. Baja’s three settings use layered tuff, angular blocks and canyon beds. The [authoring script](../scripts/bake-habitats.js) uses Sharp 0.35 to write JPEGs. Run it without arguments for all 28 tiles or pass tile names without extensions. Both game builds use the checked-in files.

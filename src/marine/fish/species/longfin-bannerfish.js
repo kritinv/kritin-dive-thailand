@@ -3,6 +3,8 @@ import { reefResident } from "../fish-families.js";
 
 export const banner = reefResident({
   name: "Longfin bannerfish",
+  scientificName: "Heniochus acuminatus",
+  fieldMarks: "The rear black band extends past the corner of the anal fin",
   gait: ["reef", 0.067, 0.5, 0.141],
   build: discFish("banner", 0.303),
   length: 0.209,

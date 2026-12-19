@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const greenBirdmouthWrasse = reefResident({
   name: "Green birdmouth wrasse",
+  scientificName: "Gomphosus caeruleus",
   gait: ["wrasse", 0.051, 0.44, 0.133],
   build: wrasseProfile(false),
   length: 0.23,

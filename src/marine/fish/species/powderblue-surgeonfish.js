@@ -2,6 +2,9 @@ import { reefResident, tangBody } from "../fish-families.js";
 
 export const powder = reefResident({
   name: "Powderblue surgeonfish",
+  scientificName: "Acanthurus leucosternon",
+  fieldMarks:
+    "A black face and white chest with a yellow dorsal fin over blue sides",
   gait: ["reef", 0.058, 0.44, 0.156],
   build: tangBody,
   length: 0.21,

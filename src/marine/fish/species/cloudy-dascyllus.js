@@ -1,8 +1,8 @@
 import { reefResident, damselBody } from "../fish-families.js";
 
-// Dascyllus carneus
 export const cloudyDascyllus = reefResident({
   name: "Cloudy dascyllus",
+  scientificName: "Dascyllus carneus",
   gait: ["damsel", 0.074, 0.62, 0.159],
   build: damselBody(true, 0.234, 0.122, 0.022),
   length: 0.043,

@@ -1,8 +1,8 @@
 import { reefResident, rabbitBody } from "../fish-families.js";
 
-// Siganus guttatus
 export const orangeSpinefoot = reefResident({
   name: "Orangespotted spinefoot",
+  scientificName: "Siganus guttatus",
   gait: ["reef", 0.071, 0.57, 0.156],
   build: rabbitBody,
   length: 0.249,

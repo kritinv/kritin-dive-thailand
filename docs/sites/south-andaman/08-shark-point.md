@@ -18,11 +18,19 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–20 m**
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/shark-point-king-cruiser-and-koh-doc-mai/shark-point/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Wildlife notes](../../sattakut.md#8--shark-point) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
+[Map and evidence review](../../site-review.md#8--shark-point) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Wildlife notes](../../sattakut.md#8--shark-point) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
 Additional references from the site notes
 
 - [Thai Department of Marine and Coastal Resources handbook, p. 37](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37)
+- [Thai Rath](https://www.thairath.co.th/lifestyle/travel/thaitravel/2787047)
+- [Aggressor](https://media.aggressor.com/destination/Thailand)
+- [Kiwi Divers](https://www.kiwidivers.com/scuba-dive-packages/shark-point/)
+- [ACDC](https://www.acdcdivingphuket.com/en/shark-point)
+- [Sunrise Divers](https://www.sunrise-divers.com/dive-sites/shark-point-phuket/)
+- [PADI site record](https://www.padi.com/dive-site/thailand/shark-point-7/)
+- [Indepth](https://www.idcphuket.com/scuba-diving/shark-point-dive-site/)
+- [Freedom Dive](https://www.freedomdive.com/th/dive_location/shark-point)
 - [Adventure Club's Shark Point guide](https://www.adventureclubthailand.com/shark-point-phuket/)
 - [Thai Scuba](https://thai-scuba.com/wp/project/shark-point-gallery/)
 
@@ -54,9 +62,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. A yellow-striped school partly obscures a diver, with other views focused on individual animals.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **18,032 swimmers**, **39 macro animals** and **2,853 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **20,570 swimmers**, **39 macro animals** and **2,853 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
-See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 8. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 8. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

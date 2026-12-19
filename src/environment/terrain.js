@@ -161,7 +161,7 @@ export function createFloor(site) {
     const z = j * step - bound;
     for (let i = 0; i <= n; i++, k++) {
       const x = i * step - bound;
-      const depth =
+      let depth =
         site.index === 6
           ? 30.8 +
             9 * clamp((Math.hypot(x, z * 0.59) - 22) / 86) +
@@ -171,6 +171,13 @@ export function createFloor(site) {
             : site.index === 7
               ? 31 + 8 * clamp(-z / 53)
               : site.maxDepth - 0.7;
+      // At Chumphon the deeper sand lies beyond the northern outliers.
+      // Leave both the north pinnacle and the southwest saddle intact.
+      if (site.index === 6 && z < -62) {
+        const apron = T.MathUtils.smoothstep(-z, 62, 103);
+        const basin = site.maxDepth + 0.5 * noise(x * 0.03, z * 0.04);
+        depth += apron * (basin - depth);
+      }
       const seabed =
         -depth + 0.45 * noise(x * 0.17, z * 0.17) + 0.18 * noise(x, z);
       if (underShip(x, z)) {
@@ -189,7 +196,36 @@ export function createFloor(site) {
         if (q < 1)
           highest = Math.max(highest, -d + (seabed + d) * q ** (p * 0.5));
       }
-      const strength = clamp((highest - seabed) * 0.45);
+      if (site.index === 4 && z < -14 && z > -42 && Math.abs(x) < 26) {
+        // A cut in the north shelf at Hin Daeng. One main slot with a
+        // shorter parallel groove suits both published descriptions.
+        const n = -z;
+        const edge =
+          T.MathUtils.smoothstep(n, 14, 21) *
+          (1 - T.MathUtils.smoothstep(n, 32, 42)) *
+          (1 - T.MathUtils.smoothstep(Math.abs(x), 12, 26));
+        const slope = 13.5 + noise(0.26 * x, 0.21 * z);
+        const u =
+          x + 1.25 * Math.sin(0.39 * n) + 0.8 * noise(x * 0.21, z * 0.23);
+        const cut =
+          7.1 * (1 - T.MathUtils.smoothstep(Math.abs(u + 3), 1.05, 4.5)) +
+          5.7 *
+            (1 - T.MathUtils.smoothstep(Math.abs(u - 8), 0.72, 3.9)) *
+            T.MathUtils.smoothstep(n, 20, 25);
+        highest = T.MathUtils.lerp(highest, -slope - cut, edge);
+      }
+      let strength = clamp((highest - seabed) * 0.45);
+      // Tachai's two domes are connected by sand. Preserve the saddle
+      // height but thin out the exposed rock and its attached reef.
+      if (site.index === 2) {
+        const saddle = Math.hypot((x - 1) / 11, (z + 4) / 7);
+        if (saddle < 1.4)
+          strength *= T.MathUtils.smoothstep(
+            saddle + 0.08 * noise(x * 0.45, z * 0.41),
+            0.76,
+            1.17,
+          );
+      }
       weights[k] = strength;
       heights[k] =
         highest +

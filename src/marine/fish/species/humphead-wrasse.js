@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const humpheadWrasse = reefResident({
   name: "Humphead wrasse",
+  scientificName: "Cheilinus undulatus",
   gait: ["wrasse", 0.047, 0.57, 0.175],
   build: wrasseProfile(true),
   length: 0.93,

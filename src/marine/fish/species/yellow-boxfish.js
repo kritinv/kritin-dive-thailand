@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const yellowBoxfish = reefResident({
   name: "Yellow boxfish",
+  scientificName: "Ostracion cubicus",
   gait: ["boxfish", 0.014, 0.69, 0.243],
   build: boxfishBody,
   length: 0.07,

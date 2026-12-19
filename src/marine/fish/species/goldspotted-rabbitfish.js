@@ -4,6 +4,7 @@ import { reefResident, rabbitBody } from "../fish-families.js";
 // S. stellatus on the Indian Ocean side.
 export const goldRabbit = reefResident({
   name: "Goldspotted rabbitfish",
+  scientificName: "Siganus punctatus",
   gait: ["reef", 0.079, 0.49, 0.156],
   build: rabbitBody,
   length: 0.271,

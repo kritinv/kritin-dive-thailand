@@ -8,6 +8,14 @@ The percentages scale the game's own [full populations](wildlife.md). For exampl
 
 The [settings](../src/controls/conditions.js) use broad bands. Scattered fish and small groups suggest 50–55%, mixed reef activity 60–65%, and abundant or tightly packed schools 70–80%. These are illustrative choices relative to each scene's busy-day population. A higher percentage need not mean more fish than at another site. Visibility, framing and editing all affect how full a view looks. The sources lack repeated counts over known areas and seasons, so these values cannot establish real daily averages.
 
+## Shoals along the approach
+
+The 47 scenes outside Richelieu Rock include up to five extra schools between the submerged entry, the featured view and two chart landmarks. Richelieu has its own streams around the rock. These are artistic estimates for a busy Showcase dive. A count covers an entire scene. Only some of those fish will pass close enough to see at one time.
+
+The [school placement code](../src/marine/fish/marine.js) allocates about 10% extra fish at sites with fewer than 20 populated reef patches and 14% elsewhere, capped at roughly 2,300. It skips a group when a lane cannot clear the modeled bottom or wreck envelope. Elephant Head Rock admits three of the five groups. All 47 scenes together gained 233 schools and 90,501 swimmers in the placement check.
+
+Glassfish make up most of the extra Thai fish. Yellowstripe scad cross the Chumphon approach, while the Baja scenes use Pacific creolefish and scissortail damselfish, with silversides at Los Islotes. The added schools use the same density controls and seasonal rules as existing schools. No additional rare visitors are scheduled.
+
 ## Evidence for the estimates
 
 The [site records](sites/README.md) link each scene to its timestamped observations. The table follows the [first twenty sites](references-gulf.md), [Andaman sites 20–29](references-andaman.md), [outer Gulf sites](references-outer-gulf.md) and [island and patrol boat additions](references-additions.md). Aquatic life outside a sampled frame can differ substantially.
@@ -64,3 +72,9 @@ Reports add context where video framing limits the view. [MV Giamani](https://ww
 | 45 | Los Islotes | 70% | [California Diving News](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) describes dense silversides in the shallows and scattered bottom fish in the sand. |
 | 46 | El Bajo | 75% | [Cortez Club](https://cortezclub.com/dive-sites/) reports large amberjack and tuna schools. [Fish censuses](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) sampled transects, so they cannot give a whole-scene population. |
 | 47 | El Cantil | 70% | [Adventures in Baja](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) describes fish sheltering in two canyons. The game concentrates activity there and leaves more space outside. |
+
+### Concentrations at individual features
+
+The [school reports](shoal-records.md) guided a further 10,038 placements across 16 scenes. The additions include snapper by Koh Bon’s west horn, yellowtail barracuda at HTMS Sattakut, bigeye and pickhandle barracudas at Koh Bida Nai, silversides in the shallows at Los Islotes and generic tuna over the eastern drop at El Bajo. The [placement code](../src/marine/fish/marine.js) uses the local terrain to find open water. Species, spacing and numbers are interpretations when a source describes an unidentified group.
+
+The atlas **Dense schools** filter highlights 21 scenes where a report or image suggests abundant, tightly grouped or large schools. Some reports cover a pair of islands or a whole reef. Other sites also have fish. A lower count or an unselected site does not establish that schools are rare.

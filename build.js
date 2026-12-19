@@ -82,6 +82,9 @@ let result = read("index.html")
 if (web) {
   const code = asset("game.js", main.contents);
   const preload = photos
+    .filter((f) =>
+      /\/(rock|rock-normal|sand|coralline)-[A-Z0-9]+\.jpg$/.test(f.path),
+    )
     .map(
       (f) =>
         '<link rel="preload" as="image" href="./assets/' +

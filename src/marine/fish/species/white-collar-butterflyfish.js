@@ -2,6 +2,9 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const collar = reefResident({
   name: "White-collar butterflyfish",
+  scientificName: "Chaetodon collare",
+  fieldMarks:
+    "A white band behind the eye and a red patch at the base of the tail",
   gait: ["reef", 0.07, 0.55, 0.141],
   build: butterflyBody,
   length: 0.158,

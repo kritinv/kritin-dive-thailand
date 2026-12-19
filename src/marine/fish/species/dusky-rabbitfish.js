@@ -2,6 +2,9 @@ import { reefResident, rabbitBody } from "../fish-families.js";
 
 export const dusky = reefResident({
   name: "Dusky rabbitfish",
+  scientificName: "Siganus fuscescens",
+  fieldMarks:
+    "Fine pale spots on a greenish gray back that fades to silver below",
   gait: ["reef", 0.073, 0.57, 0.156],
   build: rabbitBody,
   length: 0.162,

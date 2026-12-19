@@ -5,6 +5,7 @@ const indianBody = (loft, paired) => triggerBody(loft, paired, 0.164);
 
 export const indianTriggerfish = reefResident({
   name: "Indian triggerfish",
+  scientificName: "Melichthys indicus",
   gait: ["trigger", 0.021, 0.49, 0.174],
   build: indianBody,
   length: 0.23,

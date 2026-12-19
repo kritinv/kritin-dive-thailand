@@ -1,6 +1,9 @@
 import { reefResident, hindShape, hindFace } from "../fish-families.js";
 export const leopardGrouper = reefResident({
   name: "Leopard grouper",
+  scientificName: "Mycteroperca rosacea",
+  fieldMarks:
+    "Fine rust-colored spots on a gray-brown body with irregular bars",
   gait: ["grouper", 0.078, 0.74, 0.162],
   build: hindShape,
   length: 0.622,

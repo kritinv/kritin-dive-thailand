@@ -1,3 +1,27 @@
+import tile4 from "../../assets/textures/granite-joints.jpg";
+import tile5 from "../../assets/textures/reef-cement.jpg";
+import tile6 from "../../assets/textures/shell-gravel.jpg";
+import tile7 from "../../assets/textures/silt-ripples.jpg";
+import tile8 from "../../assets/textures/coral-shingle.jpg";
+import tile9 from "../../assets/textures/sponge-holes.jpg";
+import tile10 from "../../assets/textures/pitted-crust.jpg";
+import tile11 from "../../assets/textures/plate-edges.jpg";
+import slabs from "../../assets/textures/granite-slabs.jpg";
+import honeycomb from "../../assets/textures/limestone-honeycomb.jpg";
+import shellCasts from "../../assets/textures/shell-casts.jpg";
+import fragments from "../../assets/textures/branch-fragments.jpg";
+import rims from "../../assets/textures/table-rims.jpg";
+import lettuce from "../../assets/textures/lettuce-folds.jpg";
+import blocks from "../../assets/textures/seamount-blocks.jpg";
+import tubes from "../../assets/textures/tube-mouths.jpg";
+import islands from "../../assets/textures/coralline-islands.jpg";
+import scour from "../../assets/textures/scoured-granite.jpg";
+import feldspar from "../../assets/textures/feldspar-flakes.jpg";
+import beds from "../../assets/textures/canyon-bedding.jpg";
+import flutes from "../../assets/textures/chimney-flutes.jpg";
+import channels from "../../assets/textures/karst-runoff.jpg";
+import cups from "../../assets/textures/corallite-cups.jpg";
+import discs from "../../assets/textures/buried-discs.jpg";
 import veins from "../../assets/textures/granite-veins.jpg";
 import karst from "../../assets/textures/limestone-karst.jpg";
 import tuff from "../../assets/textures/volcanic-tuff.jpg";
@@ -98,32 +122,121 @@ function fractureMap() {
   return map;
 }
 
-export async function loadSurfaces(progress) {
-  const loader = new T.TextureLoader();
+const layers = [
+  veins,
+  karst,
+  tuff,
+  chips,
+  tile4,
+  tile5,
+  tile6,
+  tile7,
+  tile8,
+  tile9,
+  tile10,
+  tile11,
+];
+export const substrate = {
+  granite: 0,
+  limestone: 1,
+  tuff: 2,
+  seamount: 2,
+  rubble: 3,
+  cleft: 4,
+  garden: 5,
+  grit: 6,
+  silt: 7,
+  thicket: 8,
+  shaded: 9,
+  amber: 9,
+  pinnacle: 10,
+  red: 10,
+  rose: 9,
+  violet: 11,
+  terrace: 11,
+};
+
+// A profile supplies the base palette. Distinctive outcrops and deposits
+// can override its detail tile without adding a sampler or a render pass.
+const localTiles = {
+  0: tubes,
+  1: lettuce,
+  2: feldspar,
+  3: scour,
+  4: islands,
+  6: slabs,
+  7: flutes,
+  12: slabs,
+  13: cups,
+  15: rims,
+  17: discs,
+  19: scour,
+  21: channels,
+  23: honeycomb,
+  24: feldspar,
+  25: fragments,
+  28: discs,
+  29: cups,
+  32: islands,
+  36: channels,
+  38: rims,
+  39: fragments,
+  40: shellCasts,
+  41: lettuce,
+  42: honeycomb,
+  43: tubes,
+  44: shellCasts,
+  46: blocks,
+  47: beds,
+};
+export function detailLayer(index) {
+  return localTiles[index] ?? layers[substrate[reefProfile(index).bed]];
+}
+export async function loadSurfaces(progress, loader = new T.TextureLoader()) {
   let ready = 0;
-  const files = [
-    rockUrl,
-    sandUrl,
-    normalUrl,
-    corallineUrl,
-    veins,
-    karst,
-    tuff,
-    chips,
-  ];
-  const [rock, sand, normal, coralline, ...strata] = await Promise.all(
+  const files = [rockUrl, sandUrl, normalUrl, corallineUrl];
+  const [rock, sand, normal, coralline] = await Promise.all(
     files.map(async (url) => {
       const texture = await loader.loadAsync(url);
       progress?.(++ready, files.length);
       return texture;
     }),
   );
-  for (const map of [rock, sand, normal, coralline, ...strata]) {
+  const strata = new Map();
+  async function prepare(index) {
+    const url = detailLayer(index);
+    const cached = strata.get(url);
+    if (cached) {
+      strata.delete(url);
+      strata.set(url, cached);
+      return;
+    }
+    const texture = await loader.loadAsync(url);
+    texture.wrapS = texture.wrapT = T.RepeatWrapping;
+    texture.anisotropy = 4;
+    strata.set(url, texture);
+    // Site changes are serialized. Keep the active site and five recently
+    // visited tiles, separate from the four always-resident base maps.
+    if (strata.size > 6) {
+      const oldest = strata.keys().next().value;
+      strata.get(oldest).dispose();
+      strata.delete(oldest);
+    }
+  }
+  for (const map of [rock, sand, normal, coralline]) {
     map.wrapS = map.wrapT = T.RepeatWrapping;
     map.anisotropy = 4;
   }
   coralline.wrapS = coralline.wrapT = T.MirroredRepeatWrapping;
-  return { rock, sand, normal, coralline, strata, fractures: fractureMap() };
+  return {
+    rock,
+    sand,
+    normal,
+    coralline,
+    strata,
+    prepare,
+    fractures: fractureMap(),
+  };
 }
 
 // Project onto the three principal planes. The same rock stays continuous
@@ -136,20 +249,15 @@ export function cover(material, images, ground = false, index) {
     shader.uniforms.bareStone = { value: pigment(bed.stone) };
     shader.uniforms.crustTone = { value: pigment(bed.crust) };
     shader.uniforms.sediment = { value: pigment(bed.sand) };
-    const type =
-      index === 45 || index === 46
-        ? 2
-        : ["rubble", "grit", "silt", "terrace", "garden", "thicket"].includes(
-              bed.bed,
-            )
-          ? 3
-          : ["limestone", "shaded", "rose", "amber", "red", "violet"].includes(
-                bed.bed,
-              )
-            ? 1
-            : 0;
-    shader.uniforms.stratum = { value: images.strata[type] };
+    shader.uniforms.stratum = { value: images.strata.get(detailLayer(index)) };
     shader.uniforms.reefCover = { value: bed.cover };
+    shader.uniforms.looseDeposit = {
+      value: [shellCasts, discs, fragments, tile6, tile7, tile8].includes(
+        detailLayer(index),
+      )
+        ? 1
+        : 0,
+    };
     shader.uniforms.stonePhoto = { value: images.rock };
     shader.uniforms.stoneNormal = { value: images.normal };
     shader.uniforms.reefCrust = { value: images.coralline };
@@ -176,6 +284,7 @@ export function cover(material, images, ground = false, index) {
       uniform vec3 crustTone;
       uniform vec3 sediment;
       uniform float reefCover;
+      uniform float looseDeposit;
       uniform sampler2D stratum;
       uniform sampler2D stonePhoto;
       uniform sampler2D stoneNormal;
@@ -291,6 +400,12 @@ export function cover(material, images, ground = false, index) {
         vec3 grains=reefDetail(sandPhoto,diveWorld.yzx*14.3,rockDx.yzx*14.3,rockDy.yzx*14.3,mixWeights.yzx);
         float mineral=crystal.g-.435;
         float grit=grains.g-.46;
+        if(looseDeposit>.5 && blend<.99) {
+          vec2 fragment=textureGrad(stratum,diveWorld.xz*.63,rockDx.xz*.63,rockDy.xz*.63).rg-.5;
+          float deposit=(fragment.r-.65*fragment.g)*(1.-blend);
+          grit+=.55*deposit;
+          relief+=closeFade*.006*deposit;
+        }
         float shell=smoothstep(.52,.68,grains.g)*smoothstep(.31,.56,crystal.r);
         float crust=smoothstep(.115,.205,crystal.r-crystal.b)*(.27+.73*coverage);
         vec3 rockDetail=vec3(1.+1.03*mineral+.59*grit)+shell*vec3(.27,.25,.21);

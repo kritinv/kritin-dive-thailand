@@ -1,8 +1,8 @@
 import { reefResident, damselBody } from "../fish-families.js";
 
-// Pomacentrus coelestis
 export const neonDamsel = reefResident({
   name: "Neon damsel",
+  scientificName: "Pomacentrus coelestis",
   gait: ["damsel", 0.088, 0.52, 0.159],
   build: damselBody(false, 0.168, 0.138, 0.047),
   length: 0.071,

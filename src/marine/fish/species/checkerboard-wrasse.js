@@ -2,6 +2,7 @@ import { reefResident, smallWrasse } from "../fish-families.js";
 
 export const checkerboardWrasse = reefResident({
   name: "Checkerboard wrasse",
+  scientificName: "Halichoeres hortulanus",
   gait: ["wrasse", 0.049, 0.55, 0.126],
   build: smallWrasse,
   length: 0.17,

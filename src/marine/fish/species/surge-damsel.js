@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Chrysiptera brownriggii, barred phase
 export const surgeDamsel = reefResident({
   name: "Surge damsel",
+  scientificName: "Chrysiptera brownriggii",
   gait: ["damsel", 0.079, 0.59, 0.159],
   build: damselBody(false, 0.184, 0.138, 0.027),
   length: 0.067,

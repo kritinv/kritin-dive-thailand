@@ -2,6 +2,9 @@ import { reefResident, wrasseBody } from "../fish-families.js";
 
 export const moon = reefResident({
   name: "Moon wrasse",
+  scientificName: "Thalassoma lunare",
+  fieldMarks:
+    "Wavy pink lines across the face and a yellow center to the tail",
   gait: ["wrasse", 0.054, 0.51, 0.132],
   build: wrasseBody,
   length: 0.219,

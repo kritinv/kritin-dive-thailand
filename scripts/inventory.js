@@ -1,3 +1,5 @@
+import { regionalFishes } from "../src/marine/fish/regional/index.js";
+import { barracudas } from "../src/marine/fish/barracudas/index.js";
 import { discResidents } from "../src/marine/fish/disc/index.js";
 import { reefSchools } from "../src/marine/fish/reef-schools/index.js";
 import { labrids } from "../src/marine/fish/labrids/index.js";
@@ -175,7 +177,13 @@ function report(results) {
       (n) => !/turtle|krait|jellyfish|sea nettle/i.test(n),
     ),
   );
-  const additions = [...labrids, ...discResidents, ...reefSchools];
+  const additions = [
+    ...labrids,
+    ...discResidents,
+    ...reefSchools,
+    ...barracudas,
+    ...regionalFishes,
+  ];
   const placedCorals = new Set(results.flatMap((s) => [...s.corals]));
   const missingFish = additions.filter((f) => !regionalFish.has(f.name));
   const missingCoral = coralSpecies.filter(
@@ -192,7 +200,7 @@ function report(results) {
     "Unplaced coral profiles",
   );
   paragraph(
-    `The Thai sites have **${regionalFish.size} swimming fish profiles** across all regions in Showcase at full density. This includes the anemonefish pool, juvenile stages and broad labels. The comparable count before this expansion was 107. See the [profile register](#profile-register) for modeled placements.`,
+    `The Thai sites have **${regionalFish.size} swimming fish profiles** across all regions in Showcase at full density. This includes the anemonefish pool, juvenile stages and broad labels. The comparable counts were 107 in build 14 and 227 in build 15. See the [profile register](#profile-register) for modeled placements.`,
   );
   paragraph(
     `Across ${results.length} playable scenes, the game uses **${animalNames.size} animal labels**. These include ${swimmerNames.length} labels for swimming animal groups, ${macroNames.length} macro labels and a separate pool for ${anemonefish.toLowerCase()} at ${localSites.length} sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.`,
@@ -317,7 +325,7 @@ function report(results) {
   lines.push("");
   paragraph("## Profile register");
   paragraph(
-    "These are model placements for the latest expansion. Each number is a site ID in the game. Local occurrence and abundance are estimates. See [wrasses](labrids.md), [disc-shaped fish](disc-fish.md), [reef schools](reef-schools.md) and [coral growth](reef.md) for the regional references.",
+    "These are model placements for the latest expansion. Each number is a site ID in the game. Local occurrence and abundance are estimates. See [the regional checklist](regional-fishes.md), [barracudas](barracudas.md), [additional corals](thai-corals.md), [wrasses](labrids.md), [disc-shaped fish](disc-fish.md), [reef schools](reef-schools.md) and [coral growth](reef.md) for the regional references.",
   );
   header(["Fish profile", "Scientific name", "Thai site IDs"]);
   for (const f of additions)
@@ -346,7 +354,7 @@ function report(results) {
     `From the game directory, run \`${command}\` to regenerate this file or \`${command} --check\` to compare it with a fresh run. The script builds terrain with stones, landmarks (seed 911), reef patches (seed 648), marine life, extra animals and macro subjects. It reads the named instance batches and the reef placement list before camera filtering. Level-of-detail meshes and contact shadows are excluded.`,
   );
   paragraph(
-    "The photo sample uses the game’s identification routine at the site spawn and heading, with a 16∶9 camera, 63° vertical field of view and animation time zero. It tests the terrain and landmark geometry. It omits the boat, companions, water effects and the opening animation offset. It is a repeatable model check, so the live opening view can differ.",
+    "The photo sample uses the game’s identification routine at the site spawn and heading, with a 16∶9 camera, 58° vertical field of view and animation time zero. It tests the terrain and landmark geometry. It omits the boat, companions, water effects and the opening animation offset. It is a repeatable model check, so the live opening view can differ.",
   );
   return lines.join("\n");
 }
@@ -378,6 +386,25 @@ const atlasData = [
       [...s.reef.values()].filter((count) => count > 0).length,
     ];
     return `  ${s.id}: [${metrics.join(", ")}],`;
+  }),
+  "};",
+  "// Showcase subjects for each site, indexed by swimmers, macro life and reef life.",
+  "export const siteRosters = {",
+  ...results.map((s) => {
+    const swimmers = [...s.swimmers.keys()];
+    if (s.capacity) swimmers.push(anemonefish);
+    const reef = [...s.reef].filter(([, n]) => n).map(([name]) => name);
+    return (
+      "  " +
+      s.id +
+      ": " +
+      JSON.stringify([
+        swimmers.sort(),
+        [...s.closeups.keys()].sort(),
+        [...reef, ...s.corals].sort(),
+      ]) +
+      ","
+    );
   }),
   "};",
   "",

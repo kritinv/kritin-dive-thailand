@@ -2,6 +2,7 @@ import { runnerBody } from "../fish-geometry.js";
 
 export const runner = {
   name: "Rainbow runner",
+  scientificName: "Elagatis bipinnulata",
   gait: ["school", 0.105, 0.24, 0.08],
   hunting: true,
   build: runnerBody,

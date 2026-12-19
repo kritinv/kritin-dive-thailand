@@ -1,8 +1,8 @@
 import { reefResident, butterflyBody } from "../fish-families.js";
 
-// Chaetodon lunula
 export const raccoonButterflyfish = reefResident({
   name: "Raccoon butterflyfish",
+  scientificName: "Chaetodon lunula",
   gait: ["reef", 0.068, 0.63, 0.141],
   build: butterflyBody,
   length: 0.167,

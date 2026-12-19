@@ -1,9 +1,9 @@
 import { discFish } from "../fish-geometry.js";
 import { reefResident } from "../fish-families.js";
 
-// Zebrasoma scopas
 export const brownTang = reefResident({
   name: "Brown tang",
+  scientificName: "Zebrasoma scopas",
   gait: ["reef", 0.065, 0.56, 0.141],
   build: discFish("scopas", 0.241),
   length: 0.171,

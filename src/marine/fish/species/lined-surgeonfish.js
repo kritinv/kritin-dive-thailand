@@ -2,6 +2,9 @@ import { reefResident, tangBody } from "../fish-families.js";
 
 export const surgeon = reefResident({
   name: "Lined surgeonfish",
+  scientificName: "Acanthurus lineatus",
+  fieldMarks:
+    "Dark edges separate the yellow and blue stripes above a white belly",
   gait: ["reef", 0.063, 0.39, 0.156],
   build: tangBody,
   length: 0.277,

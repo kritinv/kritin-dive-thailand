@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createDeck, stride, entryDuration } from "../src/boats/deck.js";
+import { Scene } from "three";
+import { createBoat } from "../src/boats/boat.js";
 import { region } from "../src/controls/navigation.js";
 import { sites } from "../src/sites/sites.js";
 import { extraViews } from "../src/sites/views.js";
@@ -11,7 +13,7 @@ function walk(deck, n, forward, side, docked) {
   return false;
 }
 
-test("A new dive starts on the aft platform. Helm and stride both use the centre aisle", () => {
+test("A new dive starts on the aft platform. Helm and stride both clear the equipment station", () => {
   const d = createDeck();
   assert.equal(d.driving, false);
   assert.equal(d.engine, false);
@@ -125,4 +127,55 @@ test("Separate selector regions and named wreck viewpoints", () => {
   for (const id of [9, 10, 11])
     assert.match(extraViews(get(id))[0][0], /grouper/);
   assert.equal(extraViews(get(40)).length, 3);
+});
+
+test("Manual and guided walks skirt both sides of the rack without blocking the stern", () => {
+  for (const guided of [false, true])
+    for (const sign of [-1, 1]) {
+      const d = createDeck();
+      d.x = sign * 0.27;
+      if (guided) d.walkTo("wheel");
+      let crossed = 0;
+      for (let i = 0; i < 400 && d.z > -2.3; i++) {
+        d.update(0.025, 1, 0, 0, false);
+        if (d.z > 2 && d.z < 5.2) {
+          assert.ok(sign * d.x >= 0.87 && sign * d.x < 1.4);
+          assert.ok(d.cameraReach(d.z, 0, -1, 2.43) > 1.06);
+          crossed++;
+        }
+      }
+      assert.ok(crossed > 40);
+      assert.equal(d.z, -2.3);
+      if (guided) d.walkTo("entry");
+      else d.yaw = Math.PI;
+      assert.ok(walk(d, 400, 1, 0, false));
+      assert.equal(d.x, 0);
+    }
+});
+
+test("A backward stride reverses foot travel, a side step rotates the body, and the rack blocks a crossing", () => {
+  const d = createDeck();
+  d.x = 1.12;
+  d.z = 3.6;
+  walk(d, 5, -1, 0, false);
+  assert.ok(d.phase < 0);
+  walk(d, 5, 0, -1, false);
+  assert.ok(d.bodyOffset < -0.4);
+  walk(d, 90, 0, -1, false);
+  assert.ok(d.x >= 0.87);
+  assert.ok(Math.abs(d.bodyOffset) < 0.01);
+  assert.ok(d.effort < 0.01);
+});
+
+test("The widened hull clears the existing waterline collision boundary", () => {
+  const scene = new Scene();
+  createBoat(scene, { boat: [0, 0] });
+  const p = scene.getObjectByName("Painted hull").geometry.attributes.position;
+  let beam = 0;
+  for (let i = 0; i < p.count; i++) {
+    const x = Math.abs(p.getX(i));
+    beam = Math.max(beam, x * 2);
+    if (p.getY(i) <= 0) assert.ok(x < 3.08);
+  }
+  assert.ok(beam >= 6.3 && beam < 6.6);
 });

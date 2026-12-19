@@ -2818,33 +2818,60 @@ kbd {
 }
 
 #conditions .encounterControls {
+  border-block: var(--line);
+  padding: 8px 0 14px;
+  margin: 0 0 12px;
+}
+#conditions .lifeHead,
+#conditions #monthRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 650 13px var(--ui);
+}
+#conditions #whatToSee {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 650 13px var(--ui);
+  padding: 6px 0;
+}
+#conditions #whatToSee span {
+  font-size: 19px;
+  line-height: 12px;
+}
+#conditions .toggleLife {
+  margin-top: 7px;
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  column-gap: 10px;
-  padding-bottom: 4px;
+  grid-template-columns: 1fr 1fr;
+  background: #001721;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
 }
-#conditions .encounterControls label {
-  color: #bcd9e1;
-  margin: 0;
-  min-width: 0;
-  font: 600 12px var(--ui);
+#conditions .toggleLife button {
+  font: 650 13px var(--ui);
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--muted);
 }
-#conditions select {
-  display: block;
-  font: 700 13px var(--ui);
-  width: 100%;
-  padding: 7px 4px;
-  margin-top: 5px;
-  background: #102f3b;
-  color: #a2eddb;
-  border: 1px solid #71d9c64d;
-  border-radius: 6px;
-  cursor: pointer;
+#conditions .toggleLife button:hover {
+  color: white;
 }
-#conditions select:disabled {
-  opacity: 0.5;
+#conditions .toggleLife button[aria-pressed="true"] {
+  background: #18434d;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px #8bf3de29;
 }
-
+#conditions #month {
+  color-scheme: dark;
+  border: var(--rim);
+  color: white;
+  border-radius: 7px;
+  background: #12313c;
+  padding: 6px 8px;
+  font: 600 13px var(--ui);
+}
 @media (max-width: 964px) {
   nav #share {
     display: none;
@@ -2934,4 +2961,820 @@ kbd {
 }
 #conditions .typicalFish:hover {
   background: #75dac925;
+}
+
+/* Dive log and atlas details */
+#panel.atlas .mapNav .country button {
+  gap: 9px;
+  padding-inline: 4px;
+}
+#panel.atlas .country svg {
+  width: 23px;
+  height: 15px;
+  stroke: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #e1fcff22;
+}
+#panel.atlas .mapNav > button {
+  gap: 8px;
+}
+#panel.atlas .mapNav > button svg {
+  width: 18px;
+  height: 18px;
+}
+#panel.atlas .mapNav button:not(.selected) {
+  color: #bfd3dd;
+}
+#panel.atlas .mapNav button.selected {
+  color: white;
+  box-shadow: inset 0 -2px #83e5d0;
+}
+#panel.atlas .mapNav button:not(.selected):hover {
+  color: var(--accent);
+  box-shadow: none;
+}
+.siteTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: calc(5px + var(--thumb) + var(--gutter));
+}
+#panel.atlas .siteTools button.siteScore {
+  margin: 0;
+}
+#panel.atlas button.openLife {
+  color: var(--muted);
+  font-size: 12px;
+  gap: 5px;
+  min-height: 27px;
+}
+#panel.atlas button.openLife[aria-expanded="true"],
+#panel.atlas button.openLife:hover {
+  color: var(--accent);
+}
+.lifePanel {
+  margin: 5px 11px 12px;
+  grid-column: 1/-1;
+  padding: 12px 14px;
+  border: var(--line);
+  border-radius: 10px;
+  background: #061c26;
+}
+.lifePanel input {
+  width: 100%;
+  border: 0;
+  border-bottom: var(--line);
+  padding: 7px 0;
+  background: none;
+  color: inherit;
+  font: 500 16px var(--ui);
+  color-scheme: dark;
+}
+#panel .lifePanel p {
+  font-size: 12px;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.lifeResults {
+  overflow: auto;
+  max-height: min(39dvh, 340px);
+  scrollbar-width: thin;
+  font-size: 13px;
+}
+.lifeResults h3 {
+  font-size: 13px;
+  color: var(--accent);
+  background: #061c26;
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 7px 0;
+}
+.lifeResults div {
+  display: flex;
+  gap: 2px 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 4px 8px 4px 0;
+}
+.lifeResults div > span {
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #a5c1cb;
+  padding-bottom: 4px;
+}
+.lifeResults em {
+  color: var(--muted);
+  font-size: 12px;
+}
+#panel .leadKey b {
+  color: #ffda66;
+}
+#identification {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  max-width: min(240px, 90vw);
+  padding: 12px 15px;
+  background: #041924ed;
+  border: var(--rim);
+  border-radius: 10px;
+  box-shadow: 0 7px 23px #00152440;
+  display: grid;
+  gap: 3px;
+  font: 550 12px/1.35 var(--ui);
+}
+#identification span {
+  white-space: pre-line;
+  line-height: 1.48;
+}
+#identification strong {
+  font-size: 15px;
+  font-weight: 720;
+}
+#identification em {
+  color: var(--accent);
+}
+#identification :empty {
+  display: none;
+}
+#identification small {
+  font-size: 11px;
+  color: var(--muted);
+}
+#panel.gearPanel {
+  width: min(100%, 480px);
+  padding: clamp(18px, 4vw, 32px);
+  background: var(--surface);
+  border: var(--rim);
+  border-radius: 16px;
+}
+.gearPanel fieldset {
+  border: 0;
+  display: flex;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 10px 1px;
+  margin: 0 0 14px;
+}
+.gearPanel legend {
+  font-weight: 680;
+  padding: 0;
+}
+#panel.gearPanel [data-swatch] {
+  height: clamp(24px, 8.5vw, 39px);
+  min-height: 0;
+  aspect-ratio: 1;
+  width: auto;
+  padding: 0;
+  border: var(--rim);
+  border-radius: 50%;
+}
+#panel.gearPanel [data-swatch]:is(:focus-visible, [aria-pressed="true"]) {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+#panel.gearPanel p {
+  font-size: 13px;
+  color: var(--muted);
+}
+#panel.gearPanel label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+#autoFog {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+#wetLens.fogged {
+  background: radial-gradient(ellipse, #e2f2ff14 18%, #ddf9ff9b 77%);
+  box-shadow: none;
+  backdrop-filter: blur(2px);
+  animation: condense 6s ease-in both;
+}
+#wetLens.fogged:before,
+#wetLens.fogged:after {
+  display: none;
+}
+@keyframes condense {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.88;
+  }
+}
+@media (max-width: 710px) {
+  #panel.atlas .mapNav .country button {
+    gap: 6px;
+  }
+  #panel.atlas .mapNav > button svg {
+    display: none;
+  }
+  #panel.atlas .country svg {
+    width: 18px;
+    height: 12px;
+  }
+  #panel.atlas {
+    grid-template-rows: 40px 43px minmax(0, 1fr);
+  }
+  .siteTools {
+    gap: 0 4px;
+  }
+  #panel.atlas .siteTools .openLife svg {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  #panel.atlas .siteScore svg:first-child {
+    width: 45px;
+  }
+  #panel.atlas .siteTools .openLife {
+    font-size: 11px;
+  }
+  #panel.atlas .siteTools button.siteScore {
+    gap: 2px;
+  }
+}
+
+#panel .lifeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 5px;
+  margin-top: 9px;
+}
+#panel .lifeFilters button {
+  border: 0;
+  border-radius: 6px;
+  min-height: 28px;
+  padding: 4px 7px;
+  width: auto;
+  color: var(--muted);
+  font: 650 12px var(--ui);
+  text-transform: none;
+  letter-spacing: 0;
+}
+#panel .lifeFilters button[aria-pressed="true"],
+#panel .lifeFilters button:hover {
+  background: #1b424a;
+  color: #a2fce9;
+}
+#panel .lifeResults > button {
+  border: 0;
+  border-bottom: var(--line);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 0;
+  min-height: 34px;
+  font: 650 13px/1.45 var(--ui);
+  color: white;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#panel .lifeResults > button:hover {
+  color: var(--accent);
+}
+.lifeResults em,
+.lifeMark {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.lifeMark {
+  margin-top: 4px;
+}
+.lifeChance {
+  font: 650 11px/1.55 var(--ui);
+  color: var(--accent);
+}
+#panel.speciesCard,
+#panel.lifeBook {
+  display: grid;
+  width: min(100%, 520px);
+  max-height: 90dvh;
+  background: #081f2a;
+  overflow: auto;
+  border: var(--rim);
+  border-radius: 18px;
+  padding: 0;
+  box-shadow: 0 24px 85px #0005;
+}
+#panel.speciesCard {
+  width: min(960px, 100%);
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+#panel.speciesCard.textOnly {
+  width: min(100%, 520px);
+  grid-template-columns: 1fr;
+}
+#panel.lifeBook {
+  padding: 22px;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 12px;
+  grid-template-rows: auto auto minmax(130px, 1fr) auto;
+}
+#panel.lifeBook :is(small, h1, .lifePanel) {
+  grid-column: 1/-1;
+}
+#panel.lifeBook .lifePanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 14px 0;
+}
+#panel.lifeBook .lifeResults {
+  max-height: min(39dvh, 390px);
+  overflow: auto;
+}
+#panel.lifeBook .primary {
+  width: 100%;
+}
+#panel.speciesCard h1,
+#panel.lifeBook h1 {
+  font: 780 clamp(23px, 3vw, 34px)/1.14 var(--ui);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  margin: 9px 0 5px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.speciesCard article {
+  padding: clamp(16px, 2.6vw, 32px);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.speciesCard em {
+  color: #b5d7e1;
+  font-size: 15px;
+}
+.speciesCard .portrait {
+  background: radial-gradient(ellipse at top left, #134d62, #061a26);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.photoFrame {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+#panel.speciesCard .photoFrame :is(canvas, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  cursor: auto;
+  margin: 0;
+}
+#panel.speciesCard .photoFrame canvas {
+  object-fit: cover;
+}
+.speciesCard .portrait figcaption {
+  font-size: 11px;
+  color: #afd1d7;
+  padding: 11px 16px;
+  max-height: 64px;
+  overflow: auto;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#panel.speciesCard .portrait figcaption a {
+  font-size: 11px;
+  font-weight: 550;
+  color: #d3e6ec;
+}
+.photoStatus,
+.compare {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 1;
+  color: #e4f4fc;
+  background: #031823df;
+  box-shadow: 0 1px 12px #00141f40;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font: 650 11px var(--ui);
+  letter-spacing: 0.02em;
+}
+.compare {
+  display: flex;
+  padding: 3px;
+}
+#panel .compare button {
+  font-size: 12px;
+  padding: 6px 12px;
+  width: auto;
+  min-height: 30px;
+  border: none;
+  border-radius: 20px;
+}
+#panel.speciesCard .compare button[aria-pressed="true"] {
+  background: #cef8ef;
+  color: #06262f;
+}
+.speciesData {
+  margin: 18px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  border-block: var(--line);
+  padding: 14px 0;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.speciesData dd {
+  margin: 0;
+  font-weight: 700;
+}
+.speciesData dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+#panel.speciesCard p {
+  font: 500 14px/1.56 var(--ui);
+  margin: 4px 0 14px;
+  letter-spacing: 0;
+}
+#panel.speciesCard h2 {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: #8be4d4;
+  margin: 12px 0 0;
+}
+#panel.speciesCard :is(p.also, p.uncertain, details),
+.speciesLinks {
+  font-size: 12px;
+  color: #adcad4;
+}
+.speciesCard details {
+  border-top: var(--line);
+  padding: 11px 0;
+}
+.speciesCard summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 660;
+  color: #e5f3f8;
+}
+.speciesCard summary:hover {
+  color: var(--accent);
+}
+#panel.speciesCard details p {
+  margin-top: 10px;
+}
+#panel.speciesCard a,
+#panel.wildlife button.seeSpecies {
+  color: var(--accent);
+  font: 650 12px var(--ui);
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+#panel.speciesCard a:hover {
+  text-decoration: underline;
+}
+#panel.wildlife button.seeSpecies {
+  border: 0;
+  min-height: 20px;
+  padding: 0 0 12px;
+}
+.speciesLinks {
+  display: flex;
+  gap: 9px 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+}
+.speciesCard footer {
+  display: flex;
+  grid-column: 1/-1;
+  align-items: center;
+  gap: 10px;
+  background: #0b2632;
+  padding: 13px 22px;
+  border-top: var(--line);
+}
+#panel.speciesCard footer button,
+#panel.lifeBook > button {
+  border: 0;
+  font: 680 14px var(--ui);
+  justify-content: center;
+  text-transform: none;
+  min-height: 40px;
+  margin: 0;
+  letter-spacing: 0;
+  border-radius: 9px;
+}
+#panel.speciesCard footer button {
+  width: auto;
+  min-width: 0;
+  padding: 9px 16px;
+}
+#panel.speciesCard footer button:not(.primary) {
+  color: #cee6ed;
+  background: #ffffff09;
+}
+#panel.speciesCard footer button:not(.primary):hover {
+  background: #ffffff16;
+}
+#panel.speciesCard footer button.primary {
+  background: var(--accent);
+  color: var(--ink);
+  margin-left: auto;
+}
+#panel.speciesCard footer button.primary:hover {
+  background: var(--accent-hover);
+}
+#panel.wildlife .finder {
+  position: sticky;
+  top: calc(-1 * clamp(18px, 3vw, 36px));
+  padding: 10px 2px;
+  background: #091e29;
+  z-index: 1;
+}
+#panel.wildlife .jumpText {
+  font-size: 12px;
+  color: #83c6bf;
+  white-space: nowrap;
+}
+#panel.wildlife button:hover .jumpText {
+  color: white;
+}
+.unavailable {
+  display: block;
+  color: #ffda9a;
+  font-size: 13px;
+}
+#followLife {
+  position: absolute;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #002136);
+  --stroke: linear-gradient(#ffdb79, #ffdb79);
+  background:
+    var(--stroke) left top,
+    var(--stroke) left top,
+    var(--stroke) right top,
+    var(--stroke) right top,
+    var(--stroke) left bottom,
+    var(--stroke) left bottom,
+    var(--stroke) right bottom,
+    var(--stroke) right bottom;
+  background-size:
+    2px 10px,
+    10px 2px;
+  background-repeat: no-repeat;
+}
+#identification:after {
+  content: "Click for facts";
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 650;
+}
+#conditions .power {
+  padding: 8px 0 0;
+}
+#savePower {
+  padding: 7px 12px;
+  border-radius: var(--button-radius);
+  font-size: 13px;
+  font-weight: 650;
+  background: #b6e9f110;
+  border: var(--rim);
+}
+#savePower[aria-checked="true"] {
+  color: var(--accent);
+}
+@media (max-width: 780px) {
+  #panel.speciesCard {
+    width: min(500px, 100%);
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(142px, 29dvh, 295px) minmax(110px, 1fr) auto;
+  }
+  #panel.speciesCard.textOnly {
+    grid-template-rows: minmax(110px, 1fr) auto;
+  }
+  .speciesCard .portrait figcaption {
+    padding: 6px;
+  }
+  .speciesCard article {
+    padding: 16px 20px;
+  }
+  .speciesCard footer {
+    padding: 10px 12px;
+    gap: 5px;
+  }
+  #panel.speciesCard footer button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  #panel.lifeBook {
+    padding: 15px;
+  }
+  #panel .lifeFilters button {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+}
+@media (max-height: 450px) {
+  #panel.speciesCard:not(.textOnly) {
+    width: 100%;
+    grid-template-columns: 40% 60%;
+    grid-template-rows: minmax(90px, 1fr) auto;
+  }
+  #panel.lifeBook {
+    display: block;
+  }
+  #panel.lifeBook .lifeResults {
+    min-height: 125px;
+  }
+}
+@media (max-width: 400px) {
+  #panel.speciesCard footer button {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  nav #photo {
+    display: none;
+  }
+}
+#regional {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.atlasMode {
+  display: flex;
+  gap: 4px;
+  margin: 16px clamp(17px, 2.2vw, 32px) 0;
+  padding: 3px;
+  background: #031620;
+  border: var(--line);
+  border-radius: 11px;
+}
+#panel.atlas .atlasMode button {
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 34px;
+  padding: 6px 8px;
+  color: #a9c4cc;
+}
+#panel.atlas .atlasMode button[aria-pressed="true"] {
+  color: #dffffb;
+  background: #1c4952;
+  box-shadow: 0 1px 3px #00141d70;
+}
+#panel.atlas .atlasMode button[aria-pressed="false"]:hover {
+  color: white;
+  background: #0b2631;
+}
+.placeHead {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#panel.atlas .schoolFilter {
+  width: auto;
+  gap: 6px;
+  padding: 6px 11px;
+  border: var(--rim);
+  border-radius: 18px;
+  min-height: 27px;
+  font-size: 12px;
+  color: #bbd7dc;
+  flex-shrink: 0;
+}
+#panel.atlas .schoolFilter svg {
+  width: 18px;
+  height: 14px;
+}
+#panel.atlas .schoolFilter[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+.siteRow[data-rank] .siteChoice:after {
+  content: attr(data-rank);
+  position: absolute;
+  top: calc(50% - 27px);
+  left: 14px;
+  padding: 1px 5px;
+  font: 700 11px var(--ui);
+  background: #021520cf;
+  color: #fff;
+  border-radius: 4px;
+  pointer-events: none;
+}
+#panel.atlas .siteDot {
+  position: absolute;
+  border: none;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+.siteDot i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #bdfaf0;
+  border: 1.5px solid #002632;
+  box-shadow: 0 0 0 2px #8be3d32b;
+  transition: transform 0.14s;
+}
+.siteDot[aria-current] i {
+  background: #ffce65;
+  box-shadow: 0 0 0 3px #fccc715e;
+}
+#panel .siteDot:is(.previewing, :focus-visible, .chosen, :hover) i {
+  background: #ffda84;
+  transform: scale(1.48);
+  box-shadow: 0 0 0 3px #ffebae42;
+}
+#panel .siteDot:is(.previewing, :focus-visible, .chosen, :hover) {
+  z-index: 2;
+}
+.siteRow:is(.previewing, .chosen) {
+  background: #1a424e80;
+  border-radius: 10px;
+}
+.dotHint {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  background: #031924ec;
+  box-shadow: 0 3px 18px #03212e66;
+  color: white;
+  max-width: 95%;
+  width: max-content;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font: 650 12px var(--ui);
+  pointer-events: none;
+}
+.shoalLink {
+  display: block;
+  grid-column: 1/-1;
+  margin: 4px 10px 8px;
+  font-size: 12px;
+  color: #9ee4d9;
+  text-decoration: none;
+}
+.shoalLink:hover {
+  text-decoration: underline;
+}
+.assessment .shoalLink {
+  margin: 10px 0 0;
+}
+@media (max-width: 710px) {
+  .atlasMode {
+    margin: 8px 14px 0;
+  }
+  #panel.atlas .atlasMode button {
+    min-height: 27px;
+    padding: 5px;
+  }
+  #panel.atlas .schoolFilter {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .dotHint {
+    top: auto;
+    bottom: 4%;
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+  #panel.atlas .siteDot {
+    width: 14px;
+    height: 14px;
+  }
 }

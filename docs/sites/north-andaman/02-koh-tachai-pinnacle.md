@@ -14,17 +14,25 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **20–40+ m
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2--koh-tachai-pinnacle) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
+[Map and evidence review](../../site-review.md#2--koh-tachai-pinnacle) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2--koh-tachai-pinnacle) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
 
 Additional references from the site notes
 
+- [Zanook Dive](https://www.zanookdive.com/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%B4%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%8A%E0%B8%B1%E0%B8%A2-tachai-pinnacle/)
+- [Sunrise Divers](https://www.sunrise-divers.com/dive-sites/koh-tachai-pinnacle/)
+- [Pirate Divers](https://piratediversinternational.com/dive-site-maps-similan-islands/koh-tachai-pinnacle/)
+- [Big Blue](https://www.bigbluedivingkhaolak.com/dive-site/koh-tachai-pinnacle/)
+- [Monkey Dive](https://www.monkeydivethailand.com/koh-tachai)
+- [Thailand Aggressor log for 31 December 2025](https://m.aggressor.com/captains-logs-view.php?id=4837)
+- [DivePhotoGuide](https://www.divephotoguide.com/underwater-photography-travel/article/underwater-photographers-guide-similan-islands-surin-islands/)
+- [IUCN assessment](https://sharkrayareas.org/portfolio-item/similan-surin-archipelago-isra/)
+- [Bubble Vision](https://www.youtube.com/watch?v=l9p_5uUDYKI)
 - [Andy’s Scuba Diving](https://andyscubadiving.com/similans-dive-sites-thailand/similans-dive-sites-koh-tachai/)
 - [The Smiling Seahorse trip report](https://www.thesmilingseahorse.com/2025/18-feb-2025-7-days-north-andaman-diving-surin-and-similan-national-parks/)
 - [schooling fish film’s chapter at 4:53](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=293s)
 - [Australian Museum](https://australian.museum/learn/animals/fishes/dogtooth-tuna-gymnosarda-unicolor-ruppell-1838/)
 - [Fishes of Australia](https://fishesofaustralia.net.au/home/species/723)
 - [identification notes](https://seatizens.sc/species/gymnosarda-unicolor-ruppell-1836/)
-- [Big Blue](https://www.bigbluedivingkhaolak.com/dive-site/koh-tachai-pinnacle/)
 
 ## Boat and descent
 
@@ -54,9 +62,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The Tachai chapter shows many silvery fish near the bottom and small groups in branching coral.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,327 swimmers**, **58 macro animals** and **3,216 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **19,854 swimmers**, **64 macro animals** and **3,354 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
-See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 2. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md) and [coral growth](../../reef.md#thai-coral-profiles).
+See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 2. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
 ### Visual references
 

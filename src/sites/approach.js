@@ -1,5 +1,9 @@
 import { entries } from "./entries.js";
 
+// Hardeep's model points its bow down local -Z. The Fine Arts Department
+// survey places the bow south. Keep physics and saved links in local axes.
+export const chartOffset = (site) => (site?.index === 40 ? 180 : 0);
+
 // Horizontal coordinates in the synthetic scene, shared between geometry,
 // dive planning AI and charts. These offsets have no GPS interpretation.
 export function lineFoot(site) {

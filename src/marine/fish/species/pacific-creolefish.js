@@ -1,7 +1,10 @@
 import { reefFish } from "../fish-geometry.js";
-// Paranthias colonus. Pale chain along the upper flanks.
+// Cephalopholis colonus (formerly Paranthias colonus). Pale chain along the upper flanks.
 export const creole = {
   name: "Pacific creolefish",
+  scientificName: "Cephalopholis colonus",
+  fieldMarks:
+    "A row of pale spots high on the red flanks below the dorsal fin",
   gait: ["school", 0.112, 0.31, 0.13365],
   build: reefFish(0.155),
   length: 0.275,

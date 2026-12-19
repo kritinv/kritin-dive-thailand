@@ -4,83 +4,83 @@
 export const siteEvidence = {
   // Richelieu Rock
   0: {
-    layout: 3,
-    depth: 2,
+    layout: 4,
+    depth: 4,
     habitat: 4,
-    wildlife: 3,
-    note: "Footage shows pink soft corals and dense schools. The outer rocks are estimates and the tide stays fixed.",
+    wildlife: 4,
+    note: "The south-facing crescent and outer rock depths match local accounts. The tide stays fixed and schools move closer to the main reef.",
   },
   // Koh Bon West Ridge
   1: {
-    layout: 3,
-    depth: 2,
-    habitat: 2,
-    wildlife: 2,
-    note: "Guides describe the wall and ridge. The film identifies Koh Bon but leaves the exact slope uncertain.",
+    layout: 4,
+    depth: 4,
+    habitat: 4,
+    wildlife: 4,
+    note: "The outer steps, soft corals on the ridge and plates toward the bay fit local accounts. Guides differ on the south wall depth.",
   },
   // Koh Tachai Pinnacle
   2: {
-    layout: 2,
-    depth: 2,
-    habitat: 2,
-    wildlife: 2,
-    note: "The model shows one northern peak where a guide describes two. Its southern dome also sits deeper.",
+    layout: 4,
+    depth: 4,
+    habitat: 4,
+    wildlife: 4,
+    note: "The 49 m crossing, sandy saddle and northern fan garden fit local reports. Guides count the smaller northern rocks differently.",
   },
   // Elephant Head Rock
   3: {
-    layout: 3,
-    depth: 2,
-    habitat: 3,
-    wildlife: 2,
-    note: "Film shows a narrow granite gap. The rock window and links between passages are estimates.",
+    layout: 4,
+    depth: 4,
+    habitat: 4,
+    wildlife: 4,
+    note: "Three exposed rocks, the southern channel and its depth range match local accounts. The window position and northern arch remain uncertain.",
   },
   // Hin Daeng
   4: {
-    layout: 3,
-    depth: 2,
+    layout: 4,
+    depth: 4,
     habitat: 4,
-    wildlife: 2,
-    note: "Several sources describe red soft corals. The model uses a slope for the overhang and estimates rock exposure.",
+    wildlife: 4,
+    note: "The exposed tops, north shelf, southwest drop and batfish fit local accounts. The channel widths and position of the overhang are inferred.",
   },
   // Hin Muang
   5: {
-    layout: 3,
-    depth: 2,
+    layout: 4,
+    depth: 4,
     habitat: 4,
-    wildlife: 2,
-    note: "The purple ridge is well documented. The game crest reaches 8 m, shallower than the guide’s 10 m.",
+    wildlife: 4,
+    note: "Published ridge dimensions, purple growth and filmed snapper schools match the model. Gaps between peaks and visitor numbers remain estimates.",
   },
   // Chumphon Pinnacle
   6: {
-    layout: 3,
-    depth: 3,
+    layout: 4,
+    depth: 4,
     habitat: 4,
     wildlife: 4,
-    note: "Two films show dense schools by the wall. The main summit fits the guide better than Barracuda Rock does.",
+    note: "The western passage, southwest rocks and 40 m northern basin match local accounts. Reports differ on the bearing of the grouper ledge.",
   },
   // Sail Rock
   7: {
-    layout: 3,
+    layout: 4,
     depth: 4,
-    habitat: 3,
-    wildlife: 3,
-    note: "The chimney matches the reported 6 m and 18 m openings. Its width and side window are estimates.",
+    habitat: 4,
+    wildlife: 4,
+    note: "The chimney openings, wall fans and shallow anemones match local accounts. Shaft width and patch boundaries remain estimates.",
   },
   // Shark Point
   8: {
-    layout: 3,
-    depth: 2,
-    habitat: 3,
+    layout: 4,
+    depth: 4,
+    habitat: 4,
     wildlife: 4,
-    note: "The northern beacon and striped schools have local references. The model ends after three pinnacles.",
+    note: "The sand crossing and soft coral on the submerged peaks match several guides. Accounts differ on the third summit depth and outlying rocks.",
   },
   // King Cruiser Wreck
   9: {
-    layout: 2,
+    layout: 3,
     depth: 4,
-    habitat: 3,
+    habitat: 4,
     wildlife: 4,
-    note: "The hull and seabed follow published dimensions. Recent accounts describe more deck collapse than the game shows.",
+    note: "The fallen wheelhouse and exposed stern seating follow wreck reports. The extent of the collapse and interior openings remain uncertain.",
   },
   // HTMS Chang
   10: {
@@ -325,10 +325,10 @@ export const siteEvidence = {
   // Hardeep · SS Suddhadib
   40: {
     layout: 4,
-    depth: 3,
+    depth: 4,
     habitat: 4,
-    wildlife: 3,
-    note: "Survey images support the hull and machinery. Some openings are wider in the game and debris positions are estimates.",
+    wildlife: 4,
+    note: "The 2024 inspection supports the broken mast, exposed machinery and southerly bow. Bottom depths vary by account and game openings are wider.",
   },
   // Ran Ped
   41: {

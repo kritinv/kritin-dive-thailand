@@ -2,7 +2,7 @@
 
 Founded by **Kritin** · [Play on Vercel](https://kritin-dive-thailand.vercel.app/) · [GitHub Pages mirror](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 48 site records](docs/sites/README.md)
 
-Explore **48 dives** across eight Thai regions and Baja California Sur. Press **M → Mexico** to reach Los Islotes, El Bajo and El Cantil. Press **Z** to search the current site by common name or scientific name where available. Select a subject for a close-up and press **Z** again to return to a wide view. In Baja, press **6** for the featured animal when present. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Space** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
+Explore **48 dives** across eight Thai regions and Baja California Sur. Press **M → Mexico** to reach Los Islotes, El Bajo and El Cantil. Press **/** or **Z** to search the current site by common name or scientific name where available. Select a subject for a close-up and press **Z** again to return to a wide view. In Baja, press **6** for the featured animal when present. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Enter** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
 
 In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for sea fans or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight.
 
@@ -10,9 +10,17 @@ In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?sit
 
 ![Chumphon Pinnacle](assets/previews/06-chumphon-pinnacle.jpg) ![Hardeep](assets/previews/40-hardeep-ss-suddhadib.jpg)
 
-**M** opens the regional map. Select the gold stars to review the [evidence for each map](docs/site-scores.md). Layout, depth, habitat and wildlife each contribute one quarter of the rating from 1 to 5. These are editorial assessments. They cannot certify positional accuracy. The loading bar advances as the game decodes textures, builds the selected site, compiles its materials and renders underwater and on deck. Percentages indicate completed stages.
+**M** opens the regional map. Pick Thailand or Mexico at the top. Sites within each region appear in descending order of evidence. Open **Wildlife** beside any site and search for a name or field mark. Hover over a fish or reef colony in the water, or tap it on a touchscreen. A yellow diamond marks the dive lead on the local chart and the minimap. Select the gold stars to review the [evidence for each map](docs/site-scores.md). Layout, depth, habitat and wildlife each contribute one quarter of the rating from 1 to 5. These are editorial assessments. They cannot certify positional accuracy. The loading bar advances as the game decodes textures, builds the selected site, compiles its materials and renders underwater and on deck. Percentages indicate completed stages.
 
-At [Ran Gai](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=0&depth=17.4&z=1.4&yaw=0&pitch=1.36&view=first&current=0), press **6** to see the heart from beneath, **7** for cup corals, **8** for the deep approach and **9** for the eastern window. **L** switches the hand light. The [cave notes](docs/chumphon.md) separate observations from the inferred layout.
+Choose **M → Top dives** for one countrywide list sorted by map evidence, with ties in catalogue order. Each dot finds the corresponding row. Neighbouring sites are offset for readability. **Dense schools** filters the list to [reports or images of tightly gathered fish](docs/shoal-records.md). Use **Regions** for local boat routes. Switching countries keeps the current view.
+
+Open **F → What to see** to browse likely highlights first. The [sighting labels](docs/sightings.md) refer to real observations. The game starts in Showcase at full density. **/** finds wildlife on the current dive. Choose a result to jump to it. Gold brackets follow a visible subject for up to five seconds. A species can be absent or obscured. **Z** widens the view again.
+
+Click or tap a fish or coral to pause. Compare **Reference** with **Your dive**. Group examples and the [offline notes](docs/nature-notes.md) can describe a broader group. In the hosted game, opening a card sends a name or image title to Wikipedia and Wikimedia Commons for the article, photo and license, without the dive URL. Images may show another location and automated matches can be imperfect. If a photo is unavailable the game keeps the local information and provides a search link. Esc resumes.
+
+The browser renders the scene locally. **F → Battery Saver** is on by default. It caps active rendering at 30 fps, limits resolution to 1.55 megapixels and disables shadow maps and offscreen multisampling. Wildlife, water optics and dive speed are unchanged. Turn it off to restore the full quality preset. The switch persists on this device. Rendering stops in paused menus and hidden tabs.
+
+At [Ran Gai](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=0&depth=17.4&z=1.4&yaw=0&pitch=1.36&view=first&current=0), press **6** to see the heart from beneath, **7** for cup corals, **8** for the deep approach and **9** for the eastern window. **L** switches the hand light. It starts on and follows your pointer. The [cave notes](docs/chumphon.md) separate observations from the inferred layout.
 
 ## Compare the reefs
 
@@ -53,7 +61,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 
 ## Try Hardeep
 
-[Start on deck by the bow](http://127.0.0.1:4179/?site=Hardeep%20%C2%B7%20SS%20Suddhadib) in third person. The descent rope leads to a steamer on its starboard side. Press **2** to look into the Cathedral, **7** to look up the line, **8** for the [two WWII bomb remnants](https://kritin-dive-thailand.vercel.app/?site=Hardeep+%C2%B7+SS+Suddhadib&x=10.65&depth=24.5&z=141.95&yaw=-0.535&pitch=-0.41&view=first&light=1) or **9** for a sandy ray habitat. **Z** opens the macro subjects, including nudibranchs on the upper steel. The lamp starts on at this wreck. For a continuous swim, press **T** and choose **Track WWII bomb remnants**. The distance indicator uses game coordinates.
+[Start on deck by the bow](http://127.0.0.1:4179/?site=Hardeep%20%C2%B7%20SS%20Suddhadib) in third person. The descent rope leads to a steamer on its starboard side. Press **2** to look into the Cathedral, **7** to look up the line, **8** for the [two WWII bomb remnants](https://kritin-dive-thailand.vercel.app/?site=Hardeep+%C2%B7+SS+Suddhadib&x=10.65&depth=24.5&z=141.95&yaw=-0.535&pitch=-0.41&view=first&light=1) or **9** for a sandy ray habitat. **Z** opens the macro subjects, including nudibranchs on the upper steel. A shared link restores the selected light setting. For a continuous swim, press **T** and choose **Track WWII bomb remnants**. The distance indicator uses game coordinates.
 
 ## Controls
 
@@ -64,15 +72,17 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Look around | Drag, turn with ← and →, or tilt with I and K |
 | Surface by the boat | B |
 | Board from the water or take and leave the helm | G |
-| Walk or enter the water | WASD on deck. Walk forward off the stern or press Space |
+| Walk or enter the water | WASD on deck. Walk forward off the stern or press Enter |
 | Start or stop engine | I at the helm. Turn on sound with the speaker button |
 | Throttle and steer | W and S, A and D. X stops and K docks |
 | Sail between sites | M, then Sail beside another site in the same region |
-| First or third person | V. Third person is the default. Scenic views use a close camera, and 0 restores the chosen perspective |
-| Push water and scatter nearby fish | X underwater or Push |
+| First or third person | Space or V. Third person is the default. Scenic views use a close camera, and 0 restores the chosen perspective |
+| Push water or fend off a charging fish | X underwater or Push |
+| Customize the wetsuit, mask frame and occasional fog | O or Dive gear |
+| Drop and recover the regulator on its hose | N or Reg, then N or Recover |
 | Flood and clear the mask | U or Mask, then U or Clear to drain it |
 | Hardeep descent line, wartime remnants and ray | 7, 8 and 9 |
-| Change speed | R cycles 1×, 2×, 4× and 8×. Shift gives a temporary boost |
+| Change speed | R cycles 1×, 2×, 4× and 8×. Hold Shift for 10× travel or 16× at the fastest setting |
 | Share this spot | Y or Copy dive link |
 | Set wildlife, month, density, water clarity, current, buoyancy and light | F |
 | Region map and local chart | M and T |
@@ -83,7 +93,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 
 The player is scaled to 1.65 m from crown to heel, with fins beyond that length. In neutral trim, breathing moves the body up and down over a 5.7-second cycle. Adjust buoyancy drift to simulate a slow rise or descent. [Typical fish density](docs/fish-density.md) varies by site between 50% and 80% of a particularly busy day. **F** lets you change it. Changing sites restores full schools. A shared position may carry an explicit override. Photos and dive logs stay in browser storage.
 
-The diver and guide use the same motion and fin-stroke functions. A water push travels in the direction of view. Small fish split around it and regroup. The mask interaction temporarily switches to first person. Fin kicks near soft sediment lift particles that drift in the local current. These effects are game approximations.
+The diver and guide use the same motion and fin-stroke functions. A water push travels in the direction of view. Small fish split around it and regroup. A close push can provoke a territorial triggerfish. Move away or aim and press **X** again during the charge to drive it off. A titan triggerfish needs two counters. A bite costs HP. Defeated fish flee for the rest of that dive. These encounters are arcade mechanics. If the mask fogs, press **U** to clear it. The regulator returns automatically after a short interval if you leave it out. The mask interaction temporarily switches to first person. Fin kicks near soft sediment lift particles that drift in the local current. These effects are game approximations.
 
 A collision at speed costs HP and briefly reddens the edges of the mask. Contact with one surface counts once until you pull clear. Zero HP ends the dive. Restarting or switching sites restores 100 HP. A share link starts a new dive at the saved position. Health is an arcade mechanic.
 
@@ -112,7 +122,7 @@ Push to `main` to publish. [GitHub Actions](.github/workflows/publish.yml) runs 
 
 See [Baja sites and animals](docs/baja.md) and [seven additional Thai reef fish](docs/thai-additions.md) for references and modeling limits.
 
-The [profile register](docs/wildlife.md#profile-register) lists placements for an additional 120 Thai fish profiles and 25 coral growth profiles. The fish draw on [wrasse, parrotfish and grouper records](docs/labrids.md), [disc-shaped reef fish](docs/disc-fish.md) and [reef schools](docs/reef-schools.md). All 45 Thai scenes use the expanded surface library. Site assignments use regional habitat evidence and do not establish local abundance.
+The [profile register](docs/wildlife.md#profile-register) lists placements for 369 additional Thai fish profiles since build 14 and 75 named coral profiles. See [Thai barracudas](docs/barracudas.md), [the regional fish checklist](docs/regional-fishes.md), [hard corals](docs/thai-corals.md) and the [film observations](docs/references-schools.md). The fish draw on [wrasse, parrotfish and grouper records](docs/labrids.md), [disc-shaped reef fish](docs/disc-fish.md) and [reef schools](docs/reef-schools.md). All 45 Thai scenes use the expanded surface library. Site assignments use regional habitat evidence and do not establish local abundance.
 
 Individual [fish](src/marine/fish/), [macro animals](src/marine/macro/species/), [other marine animals](src/marine/animals/) and [reef growth forms](src/marine/reef/forms/) are organized by model. Related animals share anatomy builders and movement code. Sizes are in metres. Model names describe a visual identification, which can be broader than a biological species.
 

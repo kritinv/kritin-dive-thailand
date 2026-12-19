@@ -75,11 +75,29 @@ test("HUD reuses the dial, tracks moving and discovered symbols and keeps chart 
   assert.equal(site.chartExtent, 151);
   assert.equal(target.images[0][0].width, 640);
   assert.equal(markers.length, 10);
+  assert.ok(
+    markers.find((m) => m.i === 0).anchorZ > 0,
+    "Hardeep bow lies south",
+  );
+  assert.ok(
+    markers.find((m) => m.i === 4).anchorZ < 0,
+    "Hardeep stern lies north",
+  );
   assert.deepEqual(
     target.labels.slice(4),
     markers.map((m) => [m.i + 1, m.x, m.z + 0.25]),
   );
   hud.hidden = false;
+  drawCompass(0, site);
+  assert.deepEqual(
+    compass.labels.findLast(([, x]) => x === 0),
+    ["S", 0, 30],
+  );
+  drawCompass(0, { index: 10 });
+  assert.deepEqual(
+    compass.labels.findLast(([, x]) => x === 0),
+    ["N", 0, 30],
+  );
   refresh();
   assert.equal(site.chartExtent, site.radius);
   assert.equal(radar.paints, 6);

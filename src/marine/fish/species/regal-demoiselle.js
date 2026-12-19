@@ -1,8 +1,8 @@
 import { reefResident, damselBody } from "../fish-families.js";
 
-// Neopomacentrus cyanomos
 export const regalDemoiselle = reefResident({
   name: "Regal demoiselle",
+  scientificName: "Neopomacentrus cyanomos",
   gait: ["damsel", 0.087, 0.53, 0.159],
   build: damselBody(false, 0.154, 0.171, 0.093),
   length: 0.088,

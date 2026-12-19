@@ -3,12 +3,13 @@ import { weatherEquipment } from "../environment/materials.js";
 import * as T from "three";
 import { createSwimmer, finStroke } from "../controls/swimming.js";
 import { createBubbles } from "./breathing.js";
+import { createRegulator } from "./regulator.js";
 
 const V = (x, y, z) => new T.Vector3(x, y, z);
 const { sin, cos, PI } = Math;
 const { clamp, smoothstep } = T.MathUtils;
 const sides = [-1, 1];
-const trimOffsets = [-0.19, 0.19, -0.38, 0.38, -0.61, 0.61];
+const trimOffsets = [-0.19, 0.19, -0.38, 0.38, -0.61, 0.61, -0.86, -1.07];
 const black = 0x182330,
   rubber = 0x303e4c,
   charcoal = 0x526270,
@@ -17,9 +18,37 @@ const black = 0x182330,
   alloy = 0xc2d0cd,
   gold = 0xffb623;
 
+// Tag the actual garment panels while the rig is built. Matching by RGB
+// would also recolour the regulator, BCD, spare air hose and boot soles.
+const neoprene = Symbol("suit"),
+  maskFrame = Symbol("mask");
+const gearDefaults = { suit: black, mask: rubber };
+function gearSetter(attribute, panels) {
+  const dye = new T.Color();
+  return (options = {}) => {
+    let changed = false;
+    for (const key of ["suit", "mask"]) {
+      let value = options[key];
+      if (value === undefined) continue;
+      if (value === null) value = gearDefaults[key];
+      if (typeof value === "string" && /^#[\da-f]{6}$/i.test(value))
+        value = parseInt(value.slice(1), 16);
+      if (!Number.isInteger(value) || value < 0 || value > 0xffffff) continue;
+      dye.setHex(value);
+      for (const [index, shade] of panels[key]) {
+        attribute.setXYZ(index, dye.r * shade, dye.g * shade, dye.b * shade);
+      }
+      changed = true;
+    }
+    if (changed) attribute.needsUpdate = true;
+  };
+}
+
 // Bind a prone diver in metres, with the eyes at the origin, back up and
 // fins along +Z. Rigid equipment follows the spine or the corresponding limb.
 function diverRig(scene, accent, name) {
+  const panels =
+    name === "Player" ? { suit: new Map(), mask: new Map() } : null;
   const pos = [],
     normal = [],
     colors = [],
@@ -42,6 +71,9 @@ function diverRig(scene, accent, name) {
   let offset;
   function add(geometry, paint) {
     const start = pos.length / 3;
+    const channel =
+      paint === neoprene ? "suit" : paint === maskFrame ? "mask" : null;
+    if (channel) paint = gearDefaults[channel];
     if (offset) geometry.translate(-offset.x, -offset.y, -offset.z);
     geometry.applyMatrix4(joint.matrixWorld);
     const { position: p, normal: n } = geometry.attributes;
@@ -80,6 +112,8 @@ function diverRig(scene, accent, name) {
       )
         light *= 0.46 + 0.54 * smoothstep(x, 0.045, 0.15);
       colors.push(c.r * light, c.g * light, c.b * light);
+      // Keep the original contact shadow even after many colour edits.
+      if (channel && panels) panels[channel].set(i + start, light);
       const tip = blades.get(joint);
       const bend = tip
         ? T.MathUtils.smoothstep(
@@ -302,7 +336,7 @@ function diverRig(scene, accent, name) {
   // Crown, occiput, cheeks and the narrower hinge of the jaw. The hood
   // turns with the mask while the lower neck remains inside the collar.
   suit(
-    black,
+    neoprene,
     [
       [-0.123, 0.001, 0.001, 0.01],
       [-0.116, 0.041, 0.052, 0.011],
@@ -340,11 +374,11 @@ function diverRig(scene, accent, name) {
     );
   }
   for (const s of sides) {
-    lens(s, rubber, -0.127, 0.051, 0.043, 0.021);
+    lens(s, maskFrame, -0.127, 0.051, 0.043, 0.021);
     lens(s, 0x1c6077, -0.14, 0.043, 0.035, 0.013);
     oval(0x8fdfeb, s * 0.055, 0.026, -0.152, 0.024, 0.003, 0.002);
     hose(
-      rubber,
+      maskFrame,
       0.011,
       [s * 0.081, 0.008, -0.11],
       [s * 0.103, 0.009, -0.014],
@@ -363,7 +397,7 @@ function diverRig(scene, accent, name) {
       [s * 0.039, -0.058, 0.104],
     );
     hose(
-      rubber,
+      maskFrame,
       0.008,
       [s * 0.095, 0.013, 0.04],
       [s * 0.077, -0.02, 0.087],
@@ -375,10 +409,23 @@ function diverRig(scene, accent, name) {
       V(0.104 * s, 0.019, -0.036),
       0.003,
     );
-    for (let k = 0; k < 3; k++)
-      box(black, s * (0.027 + 0.012 * k), -0.088, -0.158, 0.005, 0.016, 0.006);
   }
   oval(black, 0, -0.023, -0.139, 0.02, 0.027, 0.022);
+  const stageStart = { vertex: pos.length / 3, index: indices.length };
+  const secondStage = bone(head, 0.044, -0.066, -0.148);
+  secondStage.name = name + " second stage";
+  joint = secondStage;
+  offset = secondStage.position;
+  // Rubber bite tabs and hose coupling remain on the released second stage.
+  box(rubber, 0, -0.064, -0.107, 0.053, 0.019, 0.039);
+  rod(
+    charcoal,
+    V(0.032, -0.066, -0.148),
+    V(0.064, -0.066, -0.148),
+    0.015,
+    0.013,
+    12,
+  );
   rod(black, V(0, -0.064, -0.118), V(0, -0.064, -0.18), 0.045, 0.039, 24);
   rod(alloy, V(0, -0.064, -0.179), V(0, -0.064, -0.188), 0.034);
   rod(charcoal, V(0, -0.064, -0.187), V(0, -0.064, -0.192), 0.026);
@@ -389,6 +436,8 @@ function diverRig(scene, accent, name) {
     rod(black, V(x, y, -0.191), V(x, y, -0.193), 0.0035, 0.0035, 8);
   }
   for (const s of sides) {
+    for (let k = 0; k < 3; k++)
+      box(black, s * (0.027 + 0.012 * k), -0.088, -0.158, 0.005, 0.016, 0.006);
     hose(
       black,
       0.009,
@@ -408,10 +457,12 @@ function diverRig(scene, accent, name) {
       );
   }
   box(rubber, 0, -0.088, -0.144, 0.123, 0.024, 0.025);
+  const stageEnd = { vertex: pos.length / 3, index: indices.length };
+  offset = undefined;
   joint = spine;
   // Torso, jacket, weight belt, shoulder straps and side pockets.
   suit(
-    black,
+    neoprene,
     [
       [0.045, 0.071, 0.064, 0.007],
       [0.117, 0.077, 0.076, 0.003],
@@ -865,11 +916,11 @@ function diverRig(scene, accent, name) {
     [0.14, -0.119, -0.143],
     [0.044, -0.066, -0.148],
   );
-  // Blend the mouthpiece end of the primary hose into the head bone so
-  // the loop stays attached during the transition to an upright stance.
+  // The hose is fixed to the cylinder at one end and the coupling at the
+  // other. Keep the end attached as the diver turns or drops the regulator.
   for (let j = primaryStart; j < pos.length / 3; j++) {
     const blend = smoothstep(primaryUV.getX(j - primaryStart), 0.41, 0.84);
-    joints[4 * j + 1] = bones.indexOf(head);
+    joints[4 * j + 1] = bones.indexOf(secondStage);
     weights[4 * j] = 1 - blend;
     weights[4 * j + 1] = blend;
   }
@@ -905,7 +956,7 @@ function diverRig(scene, accent, name) {
       wrist = V(0.011 * s, -0.307, -0.144);
     // Rounded deltoid, upper arm and a slight hollow above the elbow.
     suit(
-      black,
+      neoprene,
       [
         [-0.29, 0.013, 0.019],
         [-0.238, 0.053, 0.061],
@@ -939,12 +990,12 @@ function diverRig(scene, accent, name) {
       0.069,
       16,
     );
-    oval(black, elbow.x, elbow.y, elbow.z, 0.051, 0.052, 0.052, 14);
+    oval(neoprene, elbow.x, elbow.y, elbow.z, 0.051, 0.052, 0.052, 14);
     const forearm = bone(arm, ...elbow);
     joint = forearm;
     offset = elbow;
     suit(
-      black,
+      neoprene,
       [
         [-0.025, 0.046, 0.045],
         [0.09, 0.05, 0.051],
@@ -1040,37 +1091,48 @@ function diverRig(scene, accent, name) {
       0.012,
     );
     offset = undefined;
-    // Solve the entry pose once in shoulder space. The right glove reaches
-    // the mask and demand valve, the left secures the waist strap.
-    const target = s > 0 ? V(-0.092, -0.181, -0.131) : V(0.103, -0.161, 0.326);
-    const span = target.length();
-    const along =
-      (elbow.lengthSq() - lower.lengthSq() + span * span) / (2 * span);
-    const axis = target.clone().normalize();
-    const outward = V(0.19 * s, -0.13, 0.113);
-    outward.addScaledVector(axis, -outward.dot(axis)).normalize();
-    const jointGoal = axis
-      .clone()
-      .multiplyScalar(along)
-      .addScaledVector(outward, Math.sqrt(elbow.lengthSq() - along * along));
-    const align = (a, b) =>
-      new T.Quaternion().setFromUnitVectors(
-        a.clone().normalize(),
-        b.normalize(),
-      );
-    const shoulderPose = align(elbow, jointGoal.clone());
-    const wristPose = align(lower, target.clone().sub(jointGoal));
-    const palmPose = align(
-      V(-0.011 * s, 0, -0.1),
-      s > 0 ? V(-0.064, 0.012, -0.109) : V(0.083, 0.014, 0.091),
-    );
-    const elbowPose = shoulderPose.clone().invert().multiply(wristPose);
-    const handPose = wristPose.clone().invert().multiply(palmPose);
+    // Solve each fixed reach once in shoulder space. Interpolate the
+    // actual shoulder, elbow and wrist angles as the glove approaches it.
+    function reach(target, palm) {
+      const span = target.length();
+      const along =
+        (elbow.lengthSq() - lower.lengthSq() + span * span) / (2 * span);
+      const axis = target.clone().normalize();
+      const outward = V(0.19 * s, -0.13, 0.113);
+      outward.addScaledVector(axis, -outward.dot(axis)).normalize();
+      const jointGoal = axis
+        .clone()
+        .multiplyScalar(along)
+        .addScaledVector(outward, Math.sqrt(elbow.lengthSq() - along * along));
+      const align = (a, b) =>
+        new T.Quaternion().setFromUnitVectors(
+          a.clone().normalize(),
+          b.normalize(),
+        );
+      const shoulderPose = align(elbow, jointGoal.clone());
+      const wristPose = align(lower, target.clone().sub(jointGoal));
+      const palmPose = align(V(-0.011 * s, 0, -0.1), palm);
+      const elbowPose = shoulderPose.clone().invert().multiply(wristPose);
+      const handPose = wristPose.clone().invert().multiply(palmPose);
+      return (strength) => {
+        arm.quaternion.slerp(shoulderPose, strength);
+        forearm.quaternion.slerp(elbowPose, strength);
+        hand.quaternion.slerp(handPose, strength);
+      };
+    }
+    const secure =
+      s > 0
+        ? reach(V(-0.092, -0.181, -0.131), V(-0.064, 0.012, -0.109))
+        : reach(V(0.103, -0.161, 0.326), V(0.083, 0.014, 0.091));
+    // Left glove closes over the corrugated low-pressure inflator.
+    const inflator =
+      s < 0 ? reach(V(0.019, -0.195, 0.149), V(-0.001, 0.021, -0.109)) : null;
+    const retrieve =
+      s > 0 ? reach(V(0.108, -0.303, -0.151), V(-0.046, 0.004, -0.119)) : null;
     function braceHands(strength, standing = 0) {
-      arm.quaternion.slerp(shoulderPose, strength);
       forearm.rotation.set(-0.58 * standing, 0, 0);
-      forearm.quaternion.slerp(elbowPose, strength);
-      hand.quaternion.identity().slerp(handPose, strength);
+      hand.quaternion.identity();
+      if (strength) secure(strength);
     }
     const thigh = bone(spine, 0.092 * s, 0, 0.763);
     const shin = bone(thigh, 0, 0, 0.42);
@@ -1079,7 +1141,7 @@ function diverRig(scene, accent, name) {
     // front and outside. The calf bulges behind the shin and tapers inward.
     const start = pos.length / 3;
     suit(
-      black,
+      neoprene,
       [
         [-0.073, 0.053, 0.067, 0.016, -s * 0.013],
         [-0.036, 0.082, 0.099, 0.021, -s * 0.005],
@@ -1146,7 +1208,10 @@ function diverRig(scene, accent, name) {
       weights[i * 4] = 1 - flex;
       weights[i * 4 + 1] = flex;
       // Abrasion panel over the kneecap fades into the flex zone.
-      if (z > 0.334 && z < 0.489 && y < -0.014) guard.toArray(colors, 3 * i);
+      if (z > 0.334 && z < 0.489 && y < -0.014) {
+        guard.toArray(colors, 3 * i);
+        panels?.suit.delete(i);
+      }
     }
     hose(
       charcoal,
@@ -1267,7 +1332,19 @@ function diverRig(scene, accent, name) {
     );
     box(accent, 0, 0.059, -0.067, 0.03, 0.016, 0.014);
     finBlade();
-    return { arm, forearm, hand, braceHands, thigh, shin, ankle, blade };
+    return {
+      arm,
+      forearm,
+      hand,
+      braceHands,
+      inflator,
+      retrieve,
+      secure,
+      thigh,
+      shin,
+      ankle,
+      blade,
+    };
   });
 
   const geometry = new T.BufferGeometry();
@@ -1293,7 +1370,19 @@ function diverRig(scene, accent, name) {
   mesh.boundingSphere = new T.Sphere(V(0, 0, 1), 1.8);
   geometry.addEventListener("dispose", () => mesh.skeleton.dispose());
   scene.add(mesh);
-  return { mesh, limbs, spine, head, phase: 0, adjustment: 0 };
+  const setGear = panels && gearSetter(geometry.attributes.color, panels);
+  return {
+    mesh,
+    limbs,
+    spine,
+    head,
+    phase: 0,
+    adjustment: 0,
+    setGear,
+    secondStage,
+    stageStart,
+    stageEnd,
+  };
 }
 
 // Two companions swim in loose formation. The second pair make independent
@@ -1636,6 +1725,7 @@ function buddyPilots(group, site, floor, collide) {
 
 export function createDivers(scene, site, floor, collide) {
   const player = diverRig(scene, 0x28d8cf, "Player");
+  const regulator = createRegulator(scene, player);
   // Metres from crown to heel with the ankle neutral, excluding fin blades.
   const restHeight = 0.123 + 0.763 + 0.42 + 0.395 + 0.055;
   player.mesh.scale.setScalar(1.65 / restHeight);
@@ -1657,6 +1747,7 @@ export function createDivers(scene, site, floor, collide) {
     mesh.visible = visible;
     if (!visible) return;
     mesh.rotation.set(PI * 0.5 * (1 - trim), -yaw, 0, "YXZ");
+    spine.scale.y = 1;
     // In a walking stance the pelvis shifts toward the planted foot. Keep
     // the torso counter-rotating under the tank rather than twisting the head.
     const shift = effort * sin(phase);
@@ -1773,11 +1864,22 @@ export function createDivers(scene, site, floor, collide) {
         tilt: 0,
       };
     }
-    const { side, turn, phase, forward } = motion;
+    const {
+      side,
+      turn,
+      phase,
+      forward,
+      vent = 0,
+      upright = 0,
+      breath = 0,
+    } = motion;
+    const scull = side * sin(phase - 0.36);
+    const back = Math.max(0, -forward);
+    spine.scale.y = 1 + 0.012 * breath;
     spine.rotation.set(
-      0,
-      -0.055 * turn,
-      0.029 * sin(phase) - 0.17 * turn - 0.12 * side,
+      0.023 * back * sin(phase - 0.49),
+      -0.055 * turn + 0.039 * scull,
+      0.029 * sin(phase) - 0.17 * turn - 0.105 * side + 0.059 * scull,
     );
     head.rotation.set(
       motion.tilt,
@@ -1786,11 +1888,30 @@ export function createDivers(scene, site, floor, collide) {
       "YXZ",
     );
     limbs.forEach(
-      ({ arm, forearm, hand, braceHands, thigh, shin, ankle, blade }, i) => {
+      (
+        {
+          arm,
+          forearm,
+          hand,
+          braceHands,
+          inflator,
+          retrieve,
+          secure,
+          thigh,
+          shin,
+          ankle,
+          blade,
+        },
+        i,
+      ) => {
         const sign = sides[i],
           k = finStroke(motion, sign);
         arm.rotation.set(
-          0.18 + 0.05 * sin(t * 1.3 + i) + 0.15 * side * sign * cos(phase),
+          0.18 +
+            0.05 * sin(t * 1.3 + i) +
+            0.15 * side * sign * cos(phase) -
+            0.35 * upright +
+            0.034 * breath,
           -0.12 * turn,
           sign * (0.09 + 0.06 * cos(t * 1.6 + i) - 0.08 * forward) +
             0.16 * side +
@@ -1799,7 +1920,11 @@ export function createDivers(scene, site, floor, collide) {
         braceHands(0);
         const relaxed = 1 - Math.min(1, Math.abs(side) + Math.abs(turn));
         forearm.rotation.y = sign * 0.32 * relaxed;
+        forearm.rotation.x = upright * (0.19 * sign * sin(phase) - 0.12);
+        forearm.rotation.z = 0.119 * scull;
         hand.rotation.x = -0.11 * relaxed;
+        hand.rotation.z = 0.22 * side * cos(phase - 0.65);
+        if (inflator && vent > 0.001) inflator(vent);
         if (i === 1 && rig === player) {
           // Raise the lamp hand, keeping the elbow bent as the wrist turns.
           rig.reach = T.MathUtils.damp(
@@ -1812,6 +1937,8 @@ export function createDivers(scene, site, floor, collide) {
           arm.rotation.z += 0.22 * rig.reach;
           forearm.rotation.y *= 1 - 0.7 * rig.reach;
           hand.rotation.x -= 0.48 * rig.reach;
+          if (player.retrieve > 0) retrieve(player.retrieve);
+          if (player.replace > 0) secure(player.replace);
         }
         if (
           rig === (scene.userData.viewDiver ?? player) &&
@@ -1821,7 +1948,7 @@ export function createDivers(scene, site, floor, collide) {
           arm.rotation.x -= 0.84 * reach;
           arm.rotation.y -= 0.72 * sign * reach;
         }
-        thigh.rotation.set(k.hip, k.spread, 0, "YXZ");
+        thigh.rotation.set(k.hip, k.spread, k.twist, "YXZ");
         shin.rotation.set(k.knee, 0, 0);
         ankle.rotation.set(k.ankle, k.toe, k.roll, "YXZ");
         blade.rotation.set(k.flex, k.sweep, 0);
@@ -1859,7 +1986,7 @@ export function createDivers(scene, site, floor, collide) {
     let trim = 0;
     if (mesh.position.y < -0.32 && !clear(pitch)) {
       for (const delta of trimOffsets) {
-        if (clear(pitch + delta)) {
+        if (Math.abs(pitch + delta) < 1.26 && clear(pitch + delta)) {
           trim = delta;
           break;
         }
@@ -1868,8 +1995,9 @@ export function createDivers(scene, site, floor, collide) {
     rig.adjustment = T.MathUtils.lerp(
       rig.adjustment,
       trim,
-      1 - Math.exp(-dt * 7),
+      1 - Math.exp(-dt * (trim ? 7 : 3.6)),
     );
+    head.rotation.x = clamp(head.rotation.x - rig.adjustment, -1.15, 0.62);
     mesh.rotation.set(pitch + rig.adjustment, -yaw, 0, "YXZ");
     mesh.updateMatrixWorld(true);
   }
@@ -1891,7 +2019,7 @@ export function createDivers(scene, site, floor, collide) {
         state.stroke,
       );
   };
-  return function update(
+  function update(
     time,
     diverPosition,
     heading,
@@ -1904,6 +2032,7 @@ export function createDivers(scene, site, floor, collide) {
   ) {
     const dt = last === null ? 0 : T.MathUtils.clamp(time - last, 0, 0.12);
     last = time;
+    regulator.update(time, camera, thirdPerson);
     const party = scene.userData.party;
     if (party?.active) {
       scene.userData.viewDiver = rigs[party.selected];
@@ -1953,5 +2082,10 @@ export function createDivers(scene, site, floor, collide) {
     if (thirdPerson) animate(player, time, dt, heading, pitch, speed, motion);
     buddies?.(time, dt, diverPosition, heading, current, animate);
     bubbles(time, current, camera);
-  };
+  }
+  update.setGear = player.setGear;
+  update.toggleRegulator = regulator.toggle;
+  update.recoverRegulator = regulator.recover;
+  Object.defineProperty(update, "regulatorOut", { get: () => regulator.out });
+  return update;
 }

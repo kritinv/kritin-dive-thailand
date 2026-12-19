@@ -2,6 +2,7 @@ import { reefResident, roundtailFish } from "../fish-families.js";
 
 export const blackspotTusk = reefResident({
   name: "Blackspot tuskfish",
+  scientificName: "Choerodon schoenleinii",
   gait: ["wrasse", 0.041, 0.62, 0.173],
   build: roundtailFish("tusk"),
   length: 0.424,

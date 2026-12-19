@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { sites } from "../src/sites/sites.js";
 import { siteEvidence } from "../src/sites/site-evidence.js";
 import { recordPath } from "../src/sites/site-record.js";
@@ -39,4 +39,31 @@ test("the four evidence categories count equally and do not depend on the amount
   assert.ok(
     mapEvidence({ index: 10 }).score > mapEvidence({ index: 33 }).score,
   );
+});
+
+test("the first ten reviews link local evidence to all four in-game assessments", () => {
+  const reviews = readFileSync(
+    new URL("../docs/site-review.md", import.meta.url),
+    "utf8",
+  )
+    .split(/^## /m)
+    .slice(1);
+  for (let id = 0; id < 10; id++) {
+    const site = sites.find((s) => s.index === id);
+    const review = reviews.find((text) =>
+      text.startsWith(id + " · " + site.name + "\n"),
+    );
+    assert.ok(review?.includes("(sites/" + recordPath(site) + ")"), site.name);
+    const values = mapEvidence(site);
+    const summary = Object.entries(aspects)
+      .map(([key, label]) => label + " " + values[key])
+      .join(" · ");
+    assert.ok(review.includes(summary), site.name);
+    const hosts = new Set(
+      [...review.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(
+        ([, url]) => new URL(url).hostname,
+      ),
+    );
+    assert.ok(hosts.size >= 2, site.name);
+  }
 });

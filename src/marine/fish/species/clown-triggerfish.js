@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const clownTriggerfish = reefResident({
   name: "Clown triggerfish",
+  scientificName: "Balistoides conspicillum",
   gait: ["trigger", 0.021, 0.52, 0.174],
   build: triggerBody,
   length: 0.31,

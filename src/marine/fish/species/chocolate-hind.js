@@ -2,6 +2,7 @@ import { reefResident, hindShape, hindFace } from "../fish-families.js";
 
 export const chocolateHind = reefResident({
   name: "Chocolate hind",
+  scientificName: "Cephalopholis boenak",
   gait: ["grouper", 0.078, 0.81, 0.162],
   build: hindShape,
   length: 0.21,

@@ -1,8 +1,8 @@
 import { reefResident, butterflyBody } from "../fish-families.js";
 
-// Chaetodon falcula
 export const blackwedgedButterflyfish = reefResident({
   name: "Blackwedged butterflyfish",
+  scientificName: "Chaetodon falcula",
   gait: ["reef", 0.066, 0.56, 0.141],
   build: butterflyBody,
   length: 0.159,

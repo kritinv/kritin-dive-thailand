@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const blueTriggerfish = reefResident({
   name: "Blue triggerfish",
+  scientificName: "Pseudobalistes fuscus",
   gait: ["trigger", 0.023, 0.39, 0.174],
   build: triggerBody,
   length: 0.16,

@@ -1,8 +1,8 @@
 import { reefResident, damselBody } from "../fish-families.js";
 
-// Abudefduf bengalensis
 export const bengalSergeant = reefResident({
   name: "Bengal sergeant",
+  scientificName: "Abudefduf bengalensis",
   gait: ["damsel", 0.081, 0.51, 0.159],
   build: damselBody(false, 0.209, 0.164, 0.039),
   length: 0.139,

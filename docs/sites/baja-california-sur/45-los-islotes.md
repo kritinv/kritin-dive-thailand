@@ -53,7 +53,7 @@ A published swim through the eastern rock from the sheltered south side. The tun
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. [California Diving News](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) describes dense silversides in the shallows and scattered bottom fish in the sand.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#baja-california-sur) counts **9,003 swimmers**, **0 macro animals** and **4,900 reef placements** across the scene. The most common swimmer is scissortail damselfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#baja-california-sur) counts **11,253 swimmers**, **0 macro animals** and **4,900 reef placements** across the scene. The most common swimmer is silversides and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ## Pending checks
 

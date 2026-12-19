@@ -3,6 +3,7 @@ import { reefResident, rabbitBody } from "../fish-families.js";
 // Siganus corallinus, adult
 export const coralRabbit = reefResident({
   name: "Coral rabbitfish",
+  scientificName: "Siganus corallinus",
   gait: ["reef", 0.073, 0.52, 0.156],
   build: rabbitBody,
   length: 0.213,

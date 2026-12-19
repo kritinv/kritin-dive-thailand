@@ -2,6 +2,9 @@ import { reefResident, angelBody } from "../fish-families.js";
 
 export const emperor = reefResident({
   name: "Emperor angelfish",
+  scientificName: "Pomacanthus imperator",
+  fieldMarks:
+    "A black eye mask and alternating blue and yellow stripes on the adult",
   gait: ["reef", 0.067, 0.55, 0.177],
   build: angelBody,
   length: 0.319,

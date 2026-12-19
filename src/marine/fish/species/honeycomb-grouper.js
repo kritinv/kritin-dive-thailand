@@ -2,6 +2,7 @@ import { reefResident, hindShape, hindFace } from "../fish-families.js";
 
 export const honeycombGrouper = reefResident({
   name: "Honeycomb grouper",
+  scientificName: "Epinephelus merra",
   gait: ["grouper", 0.074, 0.83, 0.162],
   build: hindShape,
   length: 0.19,

@@ -2,6 +2,9 @@ import { reefResident, angelBody } from "../fish-families.js";
 
 export const blacktail = reefResident({
   name: "Blacktail angelfish",
+  scientificName: "Centropyge eibli",
+  fieldMarks:
+    "Orange bars on gray sides, a ring around the eye and a black tail",
   gait: ["reef", 0.07, 0.56, 0.177],
   build: angelBody,
   length: 0.214,

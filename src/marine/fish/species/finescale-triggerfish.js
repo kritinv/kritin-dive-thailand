@@ -2,6 +2,9 @@ import { triggerBody } from "../fish-geometry.js";
 import { reefResident } from "../fish-families.js";
 export const finescale = reefResident({
   name: "Finescale triggerfish",
+  scientificName: "Balistes polylepis",
+  fieldMarks:
+    "A deep, narrow body with fine scales and mostly plain tan sides",
   gait: ["trigger", 0.034, 0.54, 0.174],
   build: triggerBody,
   length: 0.389,

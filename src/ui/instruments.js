@@ -1,5 +1,5 @@
 import { routes } from "../sites/routes.js";
-import { lineFoot, approach } from "../sites/approach.js";
+import { lineFoot, approach, chartOffset } from "../sites/approach.js";
 import { extraViews } from "../sites/views.js";
 const TAU = Math.PI * 2;
 const accent = "#91f0dc";
@@ -16,7 +16,8 @@ function invalidateLettering() {
 }
 document.fonts?.ready.then(invalidateLettering);
 document.fonts?.addEventListener?.("loadingdone", invalidateLettering);
-export function drawCompass(angle) {
+export function drawCompass(angle, site) {
+  angle += chartOffset(site);
   if (hud?.hidden || angle === paintedHeading) return;
   paintedHeading = angle;
   const g = compass;
@@ -48,11 +49,12 @@ export function drawCompass(angle) {
 
 // The local chart has several locations stacked at different depths. Give
 // each badge space and use its drawn position for hit testing.
-function chartMarkers(site, special, k, eye) {
+function chartMarkers(site, special, k, eye, lead) {
   const occupied = [
     [eye.x * k, eye.z * k],
     [site.boat[0] * k, site.boat[1] * k],
   ];
+  if (lead) occupied.push([lead.x * k, lead.z * k]);
   const markers = [];
   function place(i, x, z, color) {
     const anchorX = x * k,
@@ -80,7 +82,8 @@ function chartMarkers(site, special, k, eye) {
   return markers;
 }
 
-export function makeChart(site, floor, special) {
+export function makeChart(site, floor, special, lead) {
+  const offset = (chartOffset(site) * Math.PI) / 180;
   const layer = document.createElement("canvas"),
     n = 640;
   layer.width = layer.height = n;
@@ -208,6 +211,8 @@ export function makeChart(site, floor, special) {
     g.save();
     g.clip();
     const chartRadius = (136 * site.radius) / extent;
+    g.save();
+    g.rotate(offset);
     g.drawImage(
       layer,
       -chartRadius,
@@ -215,6 +220,7 @@ export function makeChart(site, floor, special) {
       chartRadius * 2,
       chartRadius * 2,
     );
+    g.restore();
     g.strokeStyle = "#cbffee2b";
     for (let i = -120; i < 136; i += 40) {
       g.beginPath();
@@ -270,7 +276,7 @@ export function makeChart(site, floor, special) {
   // 136-unit clip, so it can be painted together with the seabed.
   const base = document.createElement("canvas");
   const fixed = base.getContext("2d");
-  let baseExtent, baseFonts;
+  let baseExtent, baseFonts, lastGuideX, lastGuideZ;
   let lastX, lastZ, lastHeading, lastBoatX, lastBoatZ, lastYaw, lastSpots;
   return (eye, heading, found, target = null) => {
     if (!target && hud?.hidden) return;
@@ -283,7 +289,9 @@ export function makeChart(site, floor, special) {
       Math.hypot(...site.boat) * 1.08,
     );
     site.chartExtent = extent;
-    const k = 136 / extent;
+    // Invert both axes for a 180-degree turn. Badge lettering stays
+    // upright and pointer targets use the same coordinates as the marks.
+    const k = (offset ? -136 : 136) / extent;
     if (target) {
       // Draw the full chart directly at its own resolution. Its marker
       // coordinates must always be recomputed for menu hit testing.
@@ -309,6 +317,8 @@ export function makeChart(site, floor, special) {
         baseExtent = extent;
         baseFonts = fontRevision;
       } else if (
+        lastGuideX === lead?.x &&
+        lastGuideZ === lead?.z &&
         lastX === eye.x &&
         lastZ === eye.z &&
         lastHeading === heading &&
@@ -318,6 +328,8 @@ export function makeChart(site, floor, special) {
         lastSpots === spots
       )
         return;
+      lastGuideX = lead?.x;
+      lastGuideZ = lead?.z;
       lastX = eye.x;
       lastZ = eye.z;
       lastHeading = heading;
@@ -337,7 +349,7 @@ export function makeChart(site, floor, special) {
     g.clip();
     g.save();
     g.translate(eye.x * k, eye.z * k);
-    g.rotate(heading);
+    g.rotate(heading + offset);
     const beam = g.createRadialGradient(0, 0, 0, 0, 0, 87);
     beam.addColorStop(0, "#ffde6fee");
     beam.addColorStop(1, "#ffe57500");
@@ -351,7 +363,7 @@ export function makeChart(site, floor, special) {
     if (target) dial(g);
     let markers;
     if (target) {
-      markers = chartMarkers(site, special, k, eye);
+      markers = chartMarkers(site, special, k, eye, lead);
       for (const { x, z, anchorX, anchorZ, color } of markers) {
         if (x === anchorX && z === anchorZ) continue;
         g.beginPath();
@@ -395,7 +407,7 @@ export function makeChart(site, floor, special) {
       const [bx, bz] = site.boat;
       g.save();
       g.translate(bx * k, bz * k);
-      g.rotate(site.boatHeading || 0);
+      g.rotate((site.boatHeading || 0) + offset);
       g.fillStyle = "#89f4f2";
       g.strokeStyle = "#0a3540";
       g.beginPath();
@@ -409,8 +421,29 @@ export function makeChart(site, floor, special) {
       g.stroke();
       g.restore();
     }
+    if (lead) {
+      const x = lead.x * k,
+        z = lead.z * k;
+      const r = target ? 7 : 9;
+      g.save();
+      g.translate(x, z);
+      if (Math.hypot((lead.x - eye.x) * k, (lead.z - eye.z) * k) < 16)
+        circle(g, 0, 0, 15, "#ffda66");
+      g.beginPath();
+      g.moveTo(0, -r);
+      g.lineTo(r, 0);
+      g.lineTo(0, r);
+      g.lineTo(-r, 0);
+      g.closePath();
+      g.strokeStyle = "#3e2a00";
+      g.lineWidth = 2.2;
+      g.stroke();
+      g.fillStyle = "#ffda66";
+      g.fill();
+      g.restore();
+    }
     g.translate(eye.x * k, eye.z * k);
-    g.rotate(heading);
+    g.rotate(heading + offset);
     g.fillStyle = "#fff";
     g.strokeStyle = "#134453";
     g.beginPath();

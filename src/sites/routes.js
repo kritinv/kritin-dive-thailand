@@ -18,10 +18,15 @@ export const routes = {
   },
   // Koh Bon West Ridge
   1: {
-    order: [1, 2, 4, 3, 0],
-    note: "Look for mantas off West Horn before returning past the coral heads and cleaning station.",
-    sources: ["https://www.diveratlas.com/sites/koh-bon-west-ridge"],
-    basis: illustrative,
+    order: [4, 3, 0, 1, 2],
+    note: "From the coral heads, follow the south wall west past the cleaning station. Round West Horn to the northern slope.",
+    sources: [
+      "https://www.diveratlas.com/sites/koh-bon-west-ridge",
+      "https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-bon-ridge/",
+      "https://www.idcphuket.com/scuba-diving/ko-bon-west-ridge-surin/",
+    ],
+    basis:
+      "One reported route starts along the southern wall and rounds the ridge to the north. The five game stops are approximate.",
   },
   // Koh Tachai Pinnacle
   2: {
@@ -34,10 +39,15 @@ export const routes = {
   },
   // Elephant Head Rock
   3: {
-    order: [4, 3, 2, 1, 0],
-    note: "Round the outer granite, pass the northern arch and look for the window on the way south.",
-    sources: ["https://www.padi.com/dive-site/thailand/elephant-head-rock-2/"],
-    basis: illustrative,
+    order: [0, 1, 2, 3, 4],
+    note: "Follow the southern channel to the window, turn east under the granite and continue north to the arch before rounding the outer blocks.",
+    sources: [
+      "https://www.padi.com/dive-site/thailand/elephant-head-rock-2/",
+      "https://www.idcphuket.com/scuba-diving/elephant-head-rock-islands-7-8/",
+      "https://www.bigbluedivingkhaolak.com/dive-site/elephant-head-rock-hin-pusa/",
+    ],
+    basis:
+      "The southern approach, window and turn east follow published route descriptions. The final loop back around the granite is illustrative.",
   },
   // Hin Daeng
   4: {
@@ -60,12 +70,15 @@ export const routes = {
   // Chumphon Pinnacle
   6: {
     order: [0, 1, 2, 3, 4],
-    note: "Pass the anemones and grouper ledge, then follow the western face south to Barracuda Rock.",
+    note: "Head northeast from the anemones to the grouper ledge. Round the north pinnacle and return via the western arch to Barracuda Rock.",
     sources: [
       "https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/",
+      "https://www.underwaterclicks.com/diving-in-koh-tao-thailand/",
+      "https://lotusdiving.com/chumphon-pinnacle/",
+      "https://www.scubabirds.com/news/dive-sites-around-koh-tao-and-koh-samui-chumphon-pinnacle.html",
     ],
     basis:
-      "Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Rock. The intervening stops are illustrative.",
+      "Underwater Clicks places a grouper shelter to the northeast. Scuba Birds describes a northwest approach. The game uses the first account, the western passage reported by Lotus Diving and the southwest rocks described by Black Turtle Dive. The order is illustrative.",
   },
   // Sail Rock
   7: {

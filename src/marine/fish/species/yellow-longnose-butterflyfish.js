@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const yellowLongnoseButterflyfish = reefResident({
   name: "Yellow longnose butterflyfish",
+  scientificName: "Forcipiger flavissimus",
   gait: ["reef", 0.058, 0.66, 0.141],
   build: discFish("copper", 0.242),
   length: 0.18,

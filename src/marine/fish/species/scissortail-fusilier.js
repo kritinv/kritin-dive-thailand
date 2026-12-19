@@ -2,6 +2,9 @@ import { reefFish } from "../fish-geometry.js";
 
 export const scissortail = {
   name: "Scissortail fusilier",
+  scientificName: "Caesio caerulaurea",
+  fieldMarks:
+    "A gold stripe on each side and a dark streak on each fork of the tail",
   gait: ["school", 0.122, 0.38, 0.1053],
   build: reefFish(0.112),
   length: 0.265,

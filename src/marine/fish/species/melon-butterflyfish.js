@@ -1,9 +1,9 @@
 import { discFish } from "../fish-geometry.js";
 import { reefResident } from "../fish-families.js";
 
-// Chaetodon trifasciatus
 export const melonButterflyfish = reefResident({
   name: "Melon butterflyfish",
+  scientificName: "Chaetodon trifasciatus",
   gait: ["reef", 0.064, 0.58, 0.141],
   build: discFish("butterfly", 0.252),
   length: 0.126,
