@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Dascyllus reticulatus
 export const reticulateDascyllus = reefResident({
   name: "Reticulate dascyllus",
+  gait: ["damsel", 0.076, 0.61, 0.159],
   build: damselBody(true),
   length: 0.072,
   count: 14,
@@ -13,7 +14,6 @@ export const reticulateDascyllus = reefResident({
   reefRange: [2, 22],
   homeRadius: 0.87,
   cruiseSpeed: 0.132,
-  motion: 0.59,
   hovering: true,
   paint: `
   color=mix(vec3(.903,.86,.79),vec3(.439,.34,.261),smoothstep(-.142,.242,y));

@@ -18,13 +18,14 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **15–25 m*
 
 [Lanta Diver](https://lantadiver.com/diving-in-thailand/dive-sites-koh-lanta/diving-koh-haa/) · Estimate for the lagoon from the Koh Haa group.
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Shrimp observations](../../shrimp.md#28--koh-haa-lagoon) · [Wildlife notes](../../sattakut.md#28--koh-haa-lagoon) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Shrimp observations](../../shrimp.md#28--koh-haa-lagoon) · [Wildlife notes](../../sattakut.md#28--koh-haa-lagoon) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
 Additional references from the site notes
 
 - [opening chapter of Shrimps and Cleaners](https://www.youtube.com/watch?v=P1JMkPi3_oE&t=6s)
 - [species description](https://www.mcsuk.org/ocean-learning/wildlife-a-z/harlequin-shrimp/)
 - [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-haa/)
+- [PADI](https://www.padi.com/dive-site/thailand/koh-ha-lagoon/)
 
 The scene code also cites [blueplanetdivers.net](https://blueplanetdivers.net/scuba-diving/our-day-trips/day-trip-shallow-sites/koh-haa/).
 
@@ -53,6 +54,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/28-koh-haa-lagoon.jpg) · Use **6** for **Lagoon fan**. Three limestone islands frame a sheltered lagoon. Swim from the shallows at Island Three toward the sandy pass between Islands Two and Four, then explore the outer walls.
+
+The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. Small fish appear beside a fan. The second view focuses on coral polyps.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,169 swimmers**, **153 macro animals** and **11,134 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

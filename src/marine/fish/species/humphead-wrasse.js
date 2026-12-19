@@ -3,12 +3,12 @@ import { reefResident } from "../fish-families.js";
 
 export const humpheadWrasse = reefResident({
   name: "Humphead wrasse",
+  gait: ["wrasse", 0.047, 0.57, 0.175],
   build: wrasseProfile(true),
   length: 0.93,
   count: 1,
   sites: [2, 25],
   scarce: true,
-  motion: 0.471,
   paint: `
   color=mix(vec3(.247,.691,.566),vec3(.13,.372,.282),smoothstep(-.129,.175,y));
   float squiggle=x+.012*sin(82.*y)+.021*sin(28.*x+51.*y);

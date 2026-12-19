@@ -4,6 +4,7 @@ import { scadBody } from "../fish-geometry.js";
 // there is a dark patch on the edge of the gill cover.
 export const scad = {
   name: "Yellowstripe scad",
+  gait: ["school", 0.113, 0.44, 0.089],
   cadence: 1.43,
   schooling: true,
   verticalSpread: 1.08,

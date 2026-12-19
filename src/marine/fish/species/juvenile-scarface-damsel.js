@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Neoglyphidodon nigroris
 export const juvenileScarfaceDamsel = reefResident({
   name: "Juvenile scarface damsel",
+  gait: ["damsel", 0.071, 0.65, 0.159],
   build: damselBody(false, 0.21, 0.148, 0.041),
   length: 0.064,
   count: 2,
@@ -10,7 +11,6 @@ export const juvenileScarfaceDamsel = reefResident({
   reefRange: [2, 14],
   homeRadius: 0.78,
   cruiseSpeed: 0.141,
-  motion: 0.56,
   hovering: true,
   paint: `
   color=lemon;

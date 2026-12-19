@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **15–30 m*
 
 [Pattaya Dive Centre](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) · In season at the Rayong Pinnacles. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) gives 5–15 m across the wider area.
 
-[Regional reef fishes](../../reef-fish.md#32-33--rayong) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Coast and surface landmarks](../../coast.md#32-33--rayong)
+[Regional reef fishes](../../reef-fish.md#32-33--rayong) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#32--hin-phloeng) · [Coast and surface landmarks](../../coast.md#32-33--rayong)
 
 The scene code also cites [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=9) · [padi.com](https://www.padi.com/dive-site/thailand/alhambra-rock/).
 
@@ -43,6 +43,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/32-hin-phloeng.jpg) · Use **6** for **Fire Rock crest**. Red anemones give Fire Rock its name. Cross the saddle between the western and eastern peaks, then follow the steep eastern face down to the fans.
+
+The [typical fish density](../../fish-density.md) starts at **70%** of a very busy day in this scene. A wider view shows many small fish above the slope beside whips and fans.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#rayong) counts **16,507 swimmers**, **95 macro animals** and **9,870 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

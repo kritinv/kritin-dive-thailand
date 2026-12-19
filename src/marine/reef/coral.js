@@ -576,8 +576,8 @@ function tissue(shader, kind) {
       pavona: ".49*cups.r+.31*fine.r+.20*cups.g",
       platygyra: ".18+.64*smoothstep(.21,.73,cups.b)+.24*(fine.g-.45)",
       lobes: "mix(cups.b,cups.g,.17)",
-      sheet: "mix(cups.r,cups.g,.34)",
-      sponge: "mix(cups.a,fine.a,.43)",
+      sheet: ".58*cups.r+.25*cups.g+.17*fine.r",
+      sponge: ".58*cups.a+.26*fine.a+.16*clouds.g",
       soft: "mix(cups.r,cups.a,.22)",
       acropora: "mix(cups.r,fine.r,.18)",
       whip: "mix(cups.r,cups.a,.5)",
@@ -589,7 +589,7 @@ function tissue(shader, kind) {
       pavona: 12.7,
       platygyra: 4.14,
       lobes: 1.47,
-      sheet: 1.21,
+      sheet: 2.46,
       sponge: 2.41,
       soft: 4.34,
       acropora: 8.6,
@@ -598,16 +598,27 @@ function tissue(shader, kind) {
     }[kind] ?? 1.95;
   const reliefPattern =
     kind === "mushroom" ? radialSepta : kind === "dome" ? domeCups : "";
+  // On vertical faces a single flat projection turns tiny polyps into
+  // streaks. Reuse the fine detail lookup on a second axis for upright forms.
+  const upright = kind === "acropora" || kind === "sponge";
   const features =
     {
+      sheet: `
+      float raised=smoothstep(.57,.90,cups.r);
+      float hollow=1.-smoothstep(.12,.37,cups.r);
+      tissueHeight+=.22*raised-.16*hollow+.12*(fine.g-.5);
+      diffuseColor.rgb*=vec3(1.)+vec3(.18,.23,.21)*raised-.32*hollow;
+      `,
       acropora: `
       float lip=smoothstep(.59,.9,cups.r);
+      tissueHeight+=.19*lip-.23*(1.-smoothstep(.16,.43,cups.r));
       diffuseColor.rgb*=vec3(1.)+vec3(.26,.32,.4)*lip;
       `,
       sponge: `
-      float pit=1.-smoothstep(.18,.42,cups.a);
-      tissueHeight-=pit*.19;
-      diffuseColor.rgb*=vec3(1.)-vec3(.28,.38,.4)*pit;
+      float pit=1.-smoothstep(.17,.43,cups.a);
+      float rimEdge=smoothstep(.61,.85,cups.a);
+      tissueHeight+=.14*rimEdge-pit*.25+.15*(cups.g-.5);
+      diffuseColor.rgb*=vec3(1.)-vec3(.39,.49,.51)*pit+vec3(.12,.08,.04)*rimEdge;
       `,
       soft: `
       diffuseColor.rgb+=vec3(.12,.115,.085)*smoothstep(.59,.93,cups.r);
@@ -624,6 +635,7 @@ function tissue(shader, kind) {
     }[kind] ?? "";
   const varyings =
     "varying float colonySeed;\n" +
+    (upright ? "varying vec3 sideProjection;\n" : "") +
     (reliefPattern ? "varying vec3 coralLocal;\n" : "");
   shader.vertexShader =
     varyings +
@@ -632,6 +644,15 @@ function tissue(shader, kind) {
       `
       #include <begin_vertex>
       ${reliefPattern ? "coralLocal=position;" : ""}
+      ${
+        upright
+          ? `
+      sideProjection=vec3(dot(position,vec3(1.6,0.,-1.72)),
+                          dot(position,vec3(-.80,2.07,-.75)),
+                          abs(dot(objectNormal,vec3(-.33,-.56,.76))));
+      `
+          : ""
+      }
       colonySeed=fract(dot(instanceMatrix[3].xz,vec2(.781,.493)));
       float stretch=colonySeed-.5;
       transformed.x+=stretch*position.y*(.16+.095*sin(8.*position.z));
@@ -646,7 +667,14 @@ function tissue(shader, kind) {
         `
       vec2 phaseUv=vMapUv*(.94+colonySeed*.23)+vec2(.2,.73)*colonySeed;
       vec4 cups=texture2D(map,phaseUv*${frequency.toFixed(2)});
-      vec4 fine=texture2D(map,mat2(3.11,5.13,-5.13,3.11)*phaseUv);
+      ${
+        upright
+          ? `
+      vec4 fine=texture2D(map,sideProjection.xy*${kind === "acropora" ? "8.6" : "3.15"}+colonySeed);
+      cups=mix(fine,cups,smoothstep(.09,.48,sideProjection.z));
+      `
+          : `vec4 fine=texture2D(map,mat2(3.11,5.13,-5.13,3.11)*phaseUv);`
+      }
       vec4 clouds=texture2D(map,phaseUv*.219);
       float tissueHeight=${surface};
       ${reliefPattern}
@@ -876,14 +904,32 @@ function growthForms(site, colonies) {
   return types;
 }
 
+// One contiguous upload per changed attribute. A second visibility pass can
+// run before rendering, so extend any pending range until the GPU receives it.
+function markSlot(attribute, index) {
+  const size = attribute.itemSize;
+  const start = index * size;
+  const range = attribute.updateRanges[0];
+  if (!range) {
+    attribute.addUpdateRange(start, size);
+    attribute.needsUpdate = true;
+    return;
+  }
+  const end = Math.max(range.start + range.count, start + size);
+  range.start = Math.min(range.start, start);
+  range.count = end - range.start;
+}
+
 // Keep shared mesh types and three levels of detail. Refill instance
-// buffers only after the diver has moved or turned appreciably.
+// buffers only after the diver has moved, turned or changed the lens.
 export function createCoral(scene, site, floor, random) {
   const forest = site.index === 38 || site.index === 39;
   const colonies = forest
     ? losinForest(scene, site, floor, random)
     : growPatches(site, floor, random);
   if (site.index === 40) hardeepBottom(scene, floor, colonies);
+  if (scene.userData.rockColonies)
+    colonies.push(...scene.userData.rockColonies);
   const types = growthForms(site, colonies);
   scene.userData.colonies = colonies;
   scene.userData.anemones = colonies
@@ -931,6 +977,11 @@ export function createCoral(scene, site, floor, random) {
   materials.set(cabbage, materials.get(plateCoral));
   materials.set(leather, materials.get(softCoral));
   materials.set(scrolls, materials.get(plateCoral));
+  if (!forest) {
+    const branches = material.clone();
+    addCurrent(branches, seconds, flow, "acropora");
+    materials.set(staghorn, branches);
+  }
   addCurrent(material, seconds, flow, forest ? "acropora" : "stone");
   addCurrent(materials.get(tubeSponge), seconds, flow, "sponge");
   addCurrent(
@@ -985,13 +1036,20 @@ export function createCoral(scene, site, floor, random) {
           1,
         ).setUsage(THREE.DynamicDrawUsage),
       );
+      // The initial full WebGL upload can leave partial ranges queued.
+      for (const attr of [
+        mesh.instanceMatrix,
+        mesh.instanceColor,
+        mesh.geometry.attributes.coverage,
+      ])
+        attr.onUpload(attr.clearUpdateRanges);
       scene.add(mesh);
-      return mesh;
+      return { mesh, slots: [] };
     }),
   );
   // Cull against the crown, not a large sphere around the root. This lets
   // nearby visible polyps keep detail even when swimming low over dense beds.
-  const crowns = batches[2].map(({ geometry, material }) => {
+  const crowns = batches[2].map(({ mesh: { geometry, material } }) => {
     geometry.computeBoundingSphere();
     const sphere = geometry.boundingSphere.clone();
     sphere.radius += material === tentacles ? 0.27 : 0.18;
@@ -1000,16 +1058,42 @@ export function createCoral(scene, site, floor, random) {
   const origin = point(Infinity, Infinity, Infinity),
     orientation = new THREE.Quaternion();
   const frustum = new THREE.Frustum(),
+    projection = new THREE.Matrix4(),
     world = new THREE.Matrix4(),
     bounds = new THREE.Sphere();
+  // Static colonies keep their full non-uniform transforms. Scan only
+  // packed root coordinates for the distance cutoff on extensive reefs.
+  const roots = new Float64Array(3 * colonies.length);
+  const spheres = new Float64Array(5 * colonies.length);
+  for (let i = 0; i < colonies.length; i++) {
+    const c = colonies[i];
+    c.p.toArray(roots, i * 3);
+    bounds
+      .copy(crowns[c.renderIndex ?? c.speciesIndex])
+      .applyMatrix4(c.transform);
+    bounds.center.toArray(spheres, i * 5);
+    spheres[i * 5 + 3] = bounds.radius;
+    spheres[i * 5 + 4] = 1 / Math.max(0.48, c.scale * c.scale);
+  }
   const visible = [];
-  let aspect;
   function draw(colony, level, coverage) {
     if (!coverage) return;
-    const mesh = batches[level][colony.renderIndex ?? colony.speciesIndex];
-    mesh.setMatrixAt(mesh.count, colony.transform);
-    mesh.setColorAt(mesh.count, colony.tint);
-    mesh.geometry.attributes.coverage.setX(mesh.count++, coverage);
+    const { mesh, slots } =
+      batches[level][colony.renderIndex ?? colony.speciesIndex];
+    const index = mesh.count++;
+    if (slots[index] !== colony) {
+      slots[index] = colony;
+      mesh.setMatrixAt(index, colony.transform);
+      mesh.setColorAt(index, colony.tint);
+      markSlot(mesh.instanceMatrix, index);
+      markSlot(mesh.instanceColor, index);
+    }
+    const mask = mesh.geometry.attributes.coverage;
+    const value = Math.fround(coverage);
+    if (mask.array[index] !== value) {
+      mask.array[index] = value;
+      markSlot(mask, index);
+    }
   }
   let previousTime = 0;
   return function update(camera, time = 0, velocity) {
@@ -1020,12 +1104,12 @@ export function createCoral(scene, site, floor, random) {
       (1.32 + 0.78 * Math.min(1, flow.value.length() * 2));
     previousTime = time;
     if (
-      aspect === camera.aspect &&
+      projection.equals(camera.projectionMatrix) &&
       origin.distanceToSquared(camera.position) < 0.004 &&
       orientation.angleTo(camera.quaternion) < 0.035
     )
       return;
-    aspect = camera.aspect;
+    projection.copy(camera.projectionMatrix);
     origin.copy(camera.position);
     orientation.copy(camera.quaternion);
     camera.updateMatrixWorld();
@@ -1036,22 +1120,24 @@ export function createCoral(scene, site, floor, random) {
       ),
     );
     visible.length = 0;
-    for (const colony of colonies) {
-      const distance = colony.p.distanceToSquared(origin);
+    for (let i = 0; i < colonies.length; i++) {
+      const x = roots[3 * i] - origin.x;
+      const y = roots[3 * i + 1] - origin.y;
+      const z = roots[3 * i + 2] - origin.z;
+      const distance = x * x + y * y + z * z;
       if (distance > 1600) continue;
-      bounds
-        .copy(crowns[colony.renderIndex ?? colony.speciesIndex])
-        .applyMatrix4(colony.transform);
+      const offset = 5 * i;
+      bounds.center.fromArray(spheres, offset);
       // Allow for camera motion between instance buffer updates.
-      bounds.radius += 0.1 + Math.sqrt(distance) * 0.036;
+      bounds.radius = spheres[offset + 3] + (0.1 + Math.sqrt(distance) * 0.036);
       if (!frustum.intersectsSphere(bounds)) continue;
+      const colony = colonies[i];
       colony.distance =
-        bounds.center.distanceToSquared(origin) /
-        Math.max(0.48, colony.scale * colony.scale);
+        bounds.center.distanceToSquared(origin) * spheres[offset + 4];
       visible.push(colony);
     }
     visible.sort((a, b) => a.distance - b.distance);
-    for (const tier of batches) for (const mesh of tier) mesh.count = 0;
+    for (const tier of batches) for (const { mesh } of tier) mesh.count = 0;
     // Tighten transition distances in densely populated views. A shared
     // threshold keeps colonies of equal apparent size at equal detail.
     const near = Math.min(81, visible[forest ? 16 : 34]?.distance ?? 81);
@@ -1069,18 +1155,6 @@ export function createCoral(scene, site, floor, random) {
       if (opacity < 1 && level > 0) draw(c, level - 1, -opacity);
     }
     for (const tier of batches)
-      for (const mesh of tier) {
-        mesh.visible = mesh.count !== 0;
-        if (!mesh.visible) continue;
-        for (const attribute of [
-          mesh.instanceMatrix,
-          mesh.instanceColor,
-          mesh.geometry.attributes.coverage,
-        ]) {
-          attribute.clearUpdateRanges();
-          attribute.addUpdateRange(0, mesh.count * attribute.itemSize);
-          attribute.needsUpdate = true;
-        }
-      }
+      for (const { mesh } of tier) mesh.visible = mesh.count !== 0;
   };
 }

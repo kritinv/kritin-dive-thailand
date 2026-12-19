@@ -2,12 +2,12 @@ import { reefResident, smallWrasse } from "../fish-families.js";
 
 export const sixlineWrasse = reefResident({
   name: "Sixline wrasse",
+  gait: ["wrasse", 0.048, 0.56, 0.126],
   build: smallWrasse,
   length: 0.07,
   count: 2,
   sites: [0, 4, 5, 8, 20, 21, 22, 23, 25, 28, 29],
   scarce: false,
-  motion: 0.41,
   paint: `
   color=vec3(.273,.212,.546);
   float offset=y+.111*x*x;

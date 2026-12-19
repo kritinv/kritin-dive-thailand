@@ -2,6 +2,32 @@ import coast from "../../assets/maps/shoreline.txt";
 import previews from "dive-previews";
 import { region, regions } from "../controls/navigation.js";
 import { sites } from "../sites/sites.js";
+import { siteInventory } from "../sites/site-inventory.js";
+import { scoreSites } from "../sites/site-scores.js";
+
+const scores = scoreSites(sites, siteInventory);
+const starPath = Array.from(
+  { length: 5 },
+  (_, i) =>
+    `M${i * 20 + 10} 1.2l2.85 5.62 6.15.98-4.45 4.43.98 6.23L${i * 20 + 10} 15.6l-5.53 2.86.98-6.23L${i * 20 + 1} 7.8l6.15-.98Z`,
+).join("");
+const scoreKey =
+  "Game ratings compare wildlife, scenery and exploration across all sites. Each category counts equally.";
+function scoreLabel(site) {
+  const { score, wildlife, scenery, exploration } = scores.get(site.index);
+  const value = score.toFixed(1);
+  const label = `Game rating ${value} out of 5. Wildlife ${wildlife.toFixed(1)}, scenery ${scenery.toFixed(1)}, exploration ${exploration.toFixed(1)}.`;
+  const fill = Math.round(Number(value) * 20) + "%";
+  const id = "rating-" + site.index;
+  return `<span class="siteScore" role="img" title="${label}" aria-label="${label}">
+    <svg aria-hidden="true" viewBox="0 0 100 20">
+      <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x2="100">
+        <stop offset="${fill}" stop-color="currentColor"/>
+        <stop offset="${fill}" stop-color="#3c5663"/>
+      </linearGradient></defs>
+      <path fill="url(#${id})" d="${starPath}"/>
+    </svg>${value}</span>`;
+}
 
 // Representative regional centres, in longitude and latitude. The coastline
 // is clipped from Natural Earth 1:10m land and the relief is illustrative.
@@ -171,9 +197,9 @@ export function showAtlas(
       list[0].sea +
       "</small><h2>" +
       zone +
-      "</h2></div><span>" +
+      '</h2></div><span class="regionSummary">' +
       list.length +
-      " sites</span>";
+      ` sites<span class="scoreKey" role="img" aria-label="${scoreKey}" title="${scoreKey}">Game rating · 1–5</span></span>`;
     dest.replaceChildren();
     for (const o of list) {
       const row = document.createElement("div");
@@ -185,11 +211,13 @@ export function showAtlas(
       const caption =
         '<span class="siteInfo"><strong>' +
         o.name +
-        "</strong><span>" +
-        (o.index === 6 ? "Offshore · NW of Koh Tao" : type(o)) +
-        " &nbsp;·&nbsp; " +
+        '</strong><span class="siteFacts">' +
+        (o.index === 6 ? "NW of Koh Tao" : type(o)) +
+        " &nbsp;·&nbsp;" +
         o.maxDepth +
-        " m</span></span>";
+        "&nbsp;m</span>" +
+        scoreLabel(o) +
+        "</span>";
       const route = local && !playing;
       action(
         cover +

@@ -146,6 +146,10 @@ uniform vec3 underwaterSun;
 uniform vec4 vessel;
 uniform float clarity;
 uniform float torch;
+uniform vec3 lampLens;
+uniform vec3 beamAxis;
+uniform float trail;
+uniform float caveShade;
 uniform float airPass;
 uniform vec3 lagoon;
 uniform float irradiance;
@@ -173,7 +177,9 @@ vec3 diveWater(vec3 dir){
 function underwater(material, uniforms) {
   const original = material.onBeforeCompile.bind(material);
   const key = material.customProgramCacheKey();
-  material.customProgramCacheKey = () => key + "-water";
+  const self = !!material.userData.excludeBeam;
+  material.customProgramCacheKey = () =>
+    key + (self ? "-water-self" : "-water");
   material.onBeforeCompile = (shader, renderer) => {
     original(shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -233,14 +239,59 @@ function underwater(material, uniforms) {
         float shadow=(1.-smoothstep(.73,2.1+depth*.12,rim))*exp(-.06*depth);
         vec3 lit=gl_FragColor.rgb*tint*(1.04-.26*shadow+
           web*(.14+.86*openness)*(1.-shadow));
-        vec3 look=normalize(mat3(viewMatrix)*path);
-        float power=torch*smoothstep(.825,.985,-look.z)/(1.+range*range*.055);
-        // Automatic exposure reduces the hotspot for subjects within arm's reach.
-        power*=mix(.23,1.,smoothstep(.91,2.83,range));
-        // Underwater fill and a warm lamp hotspot with wide, dim spill.
+        float power=0.;
         lit*=1.09;
-        lit+=power*(1.+.58*smoothstep(.97,.999,-look.z))*gl_FragColor.rgb*vec3(1.22,.98,.79);
-        gl_FragColor.rgb=mix(diveWater(normalize(path)),lit,transmission);
+        ${
+          self
+            ? ""
+            : `
+        // Unlike a screen-space spotlight this beam originates at the
+        // glove. Geometry behind the emitter gets no reflected light.
+        if(torch>.5){
+          vec3 ray=diveWorld-lampLens;
+          float dist=max(.001,length(ray));
+          vec3 emission=ray/dist;
+          float alignment=dot(emission,beamAxis);
+          float spot=smoothstep(.924,.993,alignment);
+          float spill=smoothstep(.77,.98,alignment);
+          float incidence=abs(dot(emission,geometric)/max(length(geometric),1.e-12));
+          float attenuation=exp(-dist*.065)/(1.+dist*dist*.086);
+          power=(.72*spot+.28*spill)*attenuation*(.42+.58*incidence);
+          // The short trip from a white light restores reds lost on the
+          // sun-to-reef path. Keep the pigments and dark crevices visible.
+          vec3 tissue=gl_FragColor.rgb;
+          float gray=dot(tissue,vec3(.2126,.7152,.0722));
+          vec3 pigment=max(vec3(0.),mix(vec3(gray),tissue,1.27));
+          vec3 reflected=pigment*vec3(1.65,1.35,1.18)*exp(-vec3(.047,.013,.006)*dist);
+          lit=mix(lit,reflected+lit*.38,clamp(power*1.47,0.,1.));
+        }
+        `
+        }
+        vec3 haze=diveWater(normalize(path));
+        if(caveShade>.0){
+          float shade=caveShade*smoothstep(7.,11.,depth);
+          float outside=smoothstep(12.,17.,length(diveWorld.xz));
+          haze*=mix(1.,.16,shade*(1.-outside));
+          lit*=mix(1.,.29+.71*min(1.,power*1.85),shade*(1.-outside));
+        }
+        gl_FragColor.rgb=mix(haze,lit,transmission);
+        // Estimate the illuminated water between this surface and the
+        // camera. Stop at the closest visible fragment to avoid drawing
+        // the cone through objects, including the diver's tank.
+        if(trail>.5){
+          vec3 origin=cameraPosition-lampLens;
+          vec3 sight=normalize(path);
+          float cosine=dot(sight,beamAxis);
+          float along=dot(origin,beamAxis);
+          float t=(cosine*along-dot(origin,sight))/max(1.-cosine*cosine,.0001);
+          vec3 sampleRay=origin+clamp(t,0.,range)*sight;
+          float reach=dot(sampleRay,beamAxis);
+          float width=.034+.295*max(0.,reach);
+          vec3 radial=sampleRay-reach*beamAxis;
+          float core=exp(-dot(radial,radial)*2.4/(width*width));
+          float waterLight=core*smoothstep(.02,.26,reach)*exp(-.57*abs(reach));
+          gl_FragColor.rgb+=vec3(.22,.29,.27)*waterLight*clamp(16./clarity,.55,1.3);
+        }
         }
       `,
       );
@@ -285,6 +336,12 @@ export function createWater(scene, site, renderer) {
     lagoon: { value: new T.Vector3() },
     irradiance: { value: 1 },
     torch: { value: 0 },
+    trail: { value: 0 },
+    lampLens: { value: scene.userData.diveLamp?.lens ?? new T.Vector3() },
+    beamAxis: {
+      value: scene.userData.diveLamp?.axis ?? new T.Vector3(0, 0, -1),
+    },
+    caveShade: { value: 0 },
     diveTime: { value: 0 },
     diveNoise: { value: noiseMap(random) },
     caustics: { value: causticMap() },
@@ -366,6 +423,8 @@ export function createWater(scene, site, renderer) {
       blending: T.AdditiveBlending,
       vertexShader: `uniform float diveTime;
       uniform float torch;
+uniform vec3 lampLens;
+uniform vec3 beamAxis;
       uniform vec3 flow;
       varying float alpha;
       void main(){
@@ -375,7 +434,8 @@ export function createWater(scene, site, renderer) {
         gl_Position=projectionMatrix*mv;
         gl_PointSize=clamp(21./-mv.z,1.,6.);
         alpha=.49*(1.-smoothstep(1.,14.,length(local)))*smoothstep(.2,.7,-mv.z)*(.75+.25*sin(position.z*47.+diveTime));
-        alpha*=1.+torch*smoothstep(.91,.986,-normalize(mv.xyz).z)*1.32;
+        vec3 fromLens=local+cameraPosition-lampLens;
+        alpha*=1.+torch*smoothstep(.91,.986,dot(normalize(fromLens),beamAxis))*1.55/(1.+.08*dot(fromLens,fromLens));
       }`,
       fragmentShader: `varying float alpha;
       void main(){gl_FragColor=vec4(.69,.96,1.,alpha*(1.-smoothstep(0.,.5,length(gl_PointCoord-.5))));}`,
@@ -388,6 +448,16 @@ export function createWater(scene, site, renderer) {
   const wreck = [9, 10, 11, 40, 44].includes(site.index);
   return (t, camera, light, settings, drift) => {
     const top = camera.position.y > 0;
+    if (site.index === 42) {
+      uniforms.caveShade.value =
+        (1 -
+          T.MathUtils.smoothstep(
+            Math.hypot(camera.position.x, camera.position.z),
+            5.4,
+            13.8,
+          )) *
+        T.MathUtils.smoothstep(-camera.position.y, 10, 15);
+    }
     scene.fog.density = 1 / settings.visibility;
     uniforms.flow.value.copy(drift);
     uniforms.lagoon.value.fromArray(
@@ -400,6 +470,7 @@ export function createWater(scene, site, renderer) {
     dust.setDrawRange(0, Math.floor(settings.particles * 74));
 
     uniforms.torch.value = light ? 1 : 0;
+    uniforms.trail.value = light && scene.userData.player?.visible ? 1 : 0;
     direct.target.position.copy(camera.position);
     direct.position
       .copy(camera.position)

@@ -18,11 +18,12 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **20–40 m*
 
 [KSA Liveaboard](https://ksaliveaboard.com/divesite/east-of-eden/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Wildlife notes](../../sattakut.md#25--east-of-eden) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Wildlife notes](../../sattakut.md#25--east-of-eden) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
 
 Additional references from the site notes
 
 - [Wicked Diving](https://wickeddiving.com/wd-dive-sites/east-of-eden/)
+- [Aussie Divers](https://www.aussiediversphuket.com/dive-sites/east-of-eden-island-7/)
 
 The scene code also cites [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/east-of-eden/).
 
@@ -51,6 +52,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/25-east-of-eden.jpg) · Use **6** for **Pale tip garden**. Follow the eastern slope of Island Seven past the northern staghorn beds. A towering coral head stands halfway down the reef, above fans at the edge of the sand.
+
+The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. Numerous loosely spaced fish pass above branching coral.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **15,025 swimmers**, **121 macro animals** and **19,734 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

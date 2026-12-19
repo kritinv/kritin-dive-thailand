@@ -3,6 +3,7 @@ import { reefResident, smallWrasse } from "../fish-families.js";
 // Halichoeres chloropterus
 export const pastelGreenWrasse = reefResident({
   name: "Pastel-green wrasse",
+  gait: ["wrasse", 0.052, 0.53, 0.126],
   build: smallWrasse,
   length: 0.162,
   count: 2,
@@ -10,7 +11,6 @@ export const pastelGreenWrasse = reefResident({
   reefRange: [2, 18],
   homeRadius: 1.47,
   cruiseSpeed: 0.293,
-  motion: 0.462,
   graze: true,
   paint: `
   color=mix(vec3(.701,.862,.644),vec3(.162,.595,.441),smoothstep(-.092,.121,y));

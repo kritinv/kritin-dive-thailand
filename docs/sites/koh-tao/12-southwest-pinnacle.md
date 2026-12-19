@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **5–20 m**
 
 [Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/)
 
-[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Tuna and large visitors](../../tuna.md#12--southwest-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Tuna and large visitors](../../tuna.md#12--southwest-pinnacle) · [Gulf site audit](../../gulf-audit.md#12--southwest-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -47,6 +47,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/12-southwest-pinnacle.jpg) · Use **6** for **Summit anemones**. Seven granite summits rise through the blue. Follow the eastern ridge, then cross the open sand to the isolated Secret Pinnacle in the southeast.
+
+The [typical fish density](../../fish-density.md) starts at **75%** of a very busy day in this scene. Numerous small fish gather over the summit and a second school passes the rock.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **18,792 swimmers**, **81 macro animals** and **6,880 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

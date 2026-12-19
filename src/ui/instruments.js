@@ -3,21 +3,27 @@ import { lineFoot, approach } from "../sites/approach.js";
 import { extraViews } from "../sites/views.js";
 const TAU = Math.PI * 2;
 const accent = "#91f0dc";
+const directions = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+const hud = document.querySelector("#hud");
 const compass = document.querySelector("#compass").getContext("2d");
 const radar = document.querySelector("#radar").getContext("2d");
 
 let paintedHeading;
-document.fonts?.ready.then(() => {
+let fontRevision = 0;
+function invalidateLettering() {
   paintedHeading = undefined;
-});
+  fontRevision++;
+}
+document.fonts?.ready.then(invalidateLettering);
+document.fonts?.addEventListener?.("loadingdone", invalidateLettering);
 export function drawCompass(angle) {
-  if (angle === paintedHeading) return;
+  if (hud?.hidden || angle === paintedHeading) return;
   paintedHeading = angle;
   const g = compass;
   g.clearRect(0, 0, 620, 118);
   g.save();
   g.translate(310, 8);
-  g.font = "500 22px Condensed,sans-serif";
+  g.font = "650 18px Manrope,sans-serif";
   g.textAlign = "center";
   g.shadowColor = "#001826";
   g.shadowBlur = 6;
@@ -25,7 +31,7 @@ export function drawCompass(angle) {
     const x = (i - angle) * 6;
     g.globalAlpha = Math.max(0, 1 - (x / 305) ** 2);
     const v = ((i % 360) + 360) % 360;
-    const cardinal = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][v / 45];
+    const cardinal = directions[v / 45];
     g.fillStyle = cardinal ? accent : "#fff";
     g.fillRect(x - 1, 45, 2, cardinal ? 22 : v % 15 ? 9 : 15);
     if (v % 15 === 0) g.fillText(cardinal || v, x, 30);
@@ -93,15 +99,10 @@ export function makeChart(site, floor, special) {
         Math.abs(depth - 3 * Math.round(depth / 3)) < 0.14 ? 0.23 : 0;
       const shade = Math.min(1, (light + contour * 0.6 + relief * 0.27) * 0.93);
       const k = (j * n + i) * 4;
-      image.data.set(
-        [
-          31 + 135 * shade,
-          107 + 143 * shade,
-          125 + 109 * shade,
-          68 + 182 * shade,
-        ],
-        k,
-      );
+      image.data[k] = 31 + 135 * shade;
+      image.data[k + 1] = 107 + 143 * shade;
+      image.data[k + 2] = 125 + 109 * shade;
+      image.data[k + 3] = 68 + 182 * shade;
     }
   ctx.putImageData(image, 0, 0);
   ctx.translate(n / 2, n / 2);
@@ -142,38 +143,33 @@ export function makeChart(site, floor, special) {
     }
   }
   if (site.index === 7) ctx.strokeRect(-19, -9, 6, 6);
-  return (eye, heading, found, target = null) => {
-    const g = target ? target.getContext("2d") : radar;
-    const size = g.canvas.width,
-      scale = size / 344;
+
+  function begin(g, scale) {
     g.save();
     g.scale(scale, scale);
     g.clearRect(0, 0, 344, 344);
     g.translate(172, 172);
-    function circle(x, y, r, stroke, fill) {
-      g.beginPath();
-      g.arc(x, y, r, 0, TAU);
-      g.closePath();
-      if (fill) {
-        g.fillStyle = fill;
-        g.fill();
-      }
-      if (stroke) {
-        g.strokeStyle = stroke;
-        g.stroke();
-      }
+  }
+  function circle(g, x, y, r, stroke, fill) {
+    g.beginPath();
+    g.arc(x, y, r, 0, TAU);
+    g.closePath();
+    if (fill) {
+      g.fillStyle = fill;
+      g.fill();
     }
+    if (stroke) {
+      g.strokeStyle = stroke;
+      g.stroke();
+    }
+  }
+
+  function background(g, extent, k, target) {
     g.lineWidth = 2;
-    circle(0, 0, 170, "#cfffff88", "#01162790");
-    circle(0, 0, 136, "#b6fff444");
+    circle(g, 0, 0, 170, "#cfffff88", "#01162790");
+    circle(g, 0, 0, 136, "#b6fff444");
     g.save();
     g.clip();
-    const extent = Math.max(
-      site.index === 40 && target ? 151 : site.radius,
-      Math.hypot(eye.x, eye.z) * 1.08,
-      Math.hypot(...site.boat) * 1.08,
-    );
-    site.chartExtent = extent;
     const chartRadius = (136 * site.radius) / extent;
     g.drawImage(
       layer,
@@ -191,7 +187,6 @@ export function makeChart(site, floor, special) {
       g.lineTo(i, 136);
       g.stroke();
     }
-    const k = 136 / extent;
     if (target) {
       g.save();
       g.strokeStyle = "#8df6da";
@@ -209,8 +204,100 @@ export function makeChart(site, floor, special) {
     }
     if (lineFoot(site)) {
       const [x, z] = approach(site);
-      circle(x * k, z * k, 4.4, "#151f2c", "#ffb26e");
+      circle(g, x * k, z * k, 4.4, "#151f2c", "#ffb26e");
     }
+    g.restore();
+  }
+  function dial(g) {
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    for (let i = 0; i < 60; i++) {
+      g.save();
+      g.rotate((i * TAU) / 60);
+      g.fillStyle = "#cefff688";
+      if (i % 15 !== 0) g.fillRect(-1, -161, 2, i % 5 ? 6 : 12);
+      g.restore();
+    }
+    g.font = "650 18px Manrope,sans-serif";
+    for (let i = 0; i < 4; i++) {
+      g.fillStyle = i ? "#d5f5f5" : "#fff";
+      g.fillText(
+        "NESW"[i],
+        Math.sin((i * TAU) / 4) * 153,
+        -Math.cos((i * TAU) / 4) * 153,
+      );
+    }
+  }
+
+  // Cache at native resolution. The dial sits outside the beam's
+  // 136-unit clip, so it can be painted together with the seabed.
+  const base = document.createElement("canvas");
+  const fixed = base.getContext("2d");
+  let baseExtent, baseFonts;
+  let lastX, lastZ, lastHeading, lastBoatX, lastBoatZ, lastYaw, lastSpots;
+  return (eye, heading, found, target = null) => {
+    if (!target && hud?.hidden) return;
+    const g = target ? target.getContext("2d") : radar;
+    const size = g.canvas.width,
+      scale = size / 344;
+    const extent = Math.max(
+      site.index === 40 && target ? 151 : site.radius,
+      Math.hypot(eye.x, eye.z) * 1.08,
+      Math.hypot(...site.boat) * 1.08,
+    );
+    site.chartExtent = extent;
+    const k = 136 / extent;
+    if (target) {
+      // Draw the full chart directly at its own resolution. Its marker
+      // coordinates must always be recomputed for menu hit testing.
+      begin(g, scale);
+      background(g, extent, k, target);
+    } else {
+      const [bx, bz] = site.boat;
+      const yaw = site.boatHeading || 0;
+      let spots = 0;
+      for (let i = 0; i < site.points.length; i++)
+        if (found.has(i)) spots |= 1 << i;
+      if (
+        base.width !== size ||
+        baseExtent !== extent ||
+        baseFonts !== fontRevision
+      ) {
+        if (base.width !== size || base.height !== size)
+          base.width = base.height = size;
+        begin(fixed, scale);
+        background(fixed, extent, k, null);
+        dial(fixed);
+        fixed.restore();
+        baseExtent = extent;
+        baseFonts = fontRevision;
+      } else if (
+        lastX === eye.x &&
+        lastZ === eye.z &&
+        lastHeading === heading &&
+        lastBoatX === bx &&
+        lastBoatZ === bz &&
+        lastYaw === yaw &&
+        lastSpots === spots
+      )
+        return;
+      lastX = eye.x;
+      lastZ = eye.z;
+      lastHeading = heading;
+      lastBoatX = bx;
+      lastBoatZ = bz;
+      lastYaw = yaw;
+      lastSpots = spots;
+      g.clearRect(0, 0, size, size);
+      g.drawImage(base, 0, 0);
+      g.save();
+      g.scale(scale, scale);
+      g.translate(172, 172);
+      g.lineWidth = 2;
+    }
+    g.save();
+    circle(g, 0, 0, 136);
+    g.clip();
     g.save();
     g.translate(eye.x * k, eye.z * k);
     g.rotate(heading);
@@ -224,24 +311,7 @@ export function makeChart(site, floor, special) {
     g.fill();
     g.restore();
     g.restore();
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    for (let i = 0; i < 60; i++) {
-      g.save();
-      g.rotate((i * TAU) / 60);
-      g.fillStyle = "#cefff688";
-      if (i % 15 !== 0) g.fillRect(-1, -161, 2, i % 5 ? 6 : 12);
-      g.restore();
-    }
-    g.font = "500 22px Condensed,sans-serif";
-    for (let i = 0; i < 4; i++) {
-      g.fillStyle = i ? "#d5f5f5" : "#fff";
-      g.fillText(
-        "NESW"[i],
-        Math.sin((i * TAU) / 4) * 153,
-        -Math.cos((i * TAU) / 4) * 153,
-      );
-    }
+    if (target) dial(g);
     let markers;
     if (target) {
       markers = chartMarkers(site, special, k, eye);
@@ -256,11 +326,12 @@ export function makeChart(site, floor, special) {
         g.strokeStyle = color || "#effafa";
         g.lineWidth = 1;
         g.stroke();
-        circle(anchorX, anchorZ, 2, "#051b25", color || "#effafa");
+        circle(g, anchorX, anchorZ, 2, "#051b25", color || "#effafa");
       }
       g.lineWidth = 1.5;
       for (const { i, x, z, color } of markers) {
         circle(
+          g,
           x,
           z,
           9,
@@ -273,7 +344,14 @@ export function makeChart(site, floor, special) {
       }
     } else {
       site.points.forEach(([, x, , z], i) =>
-        circle(x * k, z * k, 6, "#051b25", found.has(i) ? accent : "#f2faff"),
+        circle(
+          g,
+          x * k,
+          z * k,
+          6,
+          "#051b25",
+          found.has(i) ? accent : "#f2faff",
+        ),
       );
     }
     if (site.boat) {

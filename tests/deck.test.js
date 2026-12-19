@@ -28,6 +28,64 @@ test("A new dive starts on the aft platform. Helm and stride both use the centre
   assert.ok(Math.cos(d.yaw) < -0.96);
 });
 
+test("Forward walking through the stern flows into a centred stride, including touch input", () => {
+  for (const docked of [false, true]) {
+    for (const [forward, side, x, yaw] of [
+      [1, 0, 0, Math.PI],
+      [0.56, 0.08, -0.22, Math.PI + 0.15],
+      [0.76, -0.07, 0.24, -Math.PI + 0.12],
+    ]) {
+      const d = createDeck();
+      Object.assign(d, { x, yaw });
+      let launched = false;
+      for (let i = 0; i < 80 && !launched; i++) {
+        const before = d.x;
+        launched = d.update(0.025, forward, side, 0, docked);
+        assert.ok(Math.abs(d.x - before) < 0.037, "no sideways snap");
+        assert.equal(d.target, "");
+      }
+      assert.ok(launched);
+      assert.equal(d.z, 8.68);
+      assert.equal(d.x, 0);
+      assert.ok(Math.cos(d.yaw) < -0.999);
+    }
+  }
+});
+
+test("Reboarding and pausing at the edge never carry the diver into the water", () => {
+  const d = createDeck();
+  d.yaw = Math.PI;
+  d.climb = 1.32;
+  assert.equal(walk(d, 52, 1, 0, false), false);
+  assert.equal(d.z, 7.96);
+  assert.equal(walk(d, 19, 1, 0, false), false);
+  const edge = d.z;
+  assert.ok(edge > 8.5);
+  assert.equal(walk(d, 100, 0, 0, false), false);
+  assert.equal(d.z, edge);
+  assert.equal(walk(d, 5, 1, 0, false), true);
+});
+
+test("Backing up, strafing, pushing against rails, and using the helm cannot launch a stride", () => {
+  const d = createDeck();
+  assert.equal(walk(d, 40, -1, 0, false), false);
+  assert.equal(d.z, 8.68);
+  d.yaw = Math.PI / 2;
+  assert.equal(walk(d, 30, 0, 1, false), false);
+  for (const side of [-1, 1]) {
+    d.x = side * 0.54;
+    d.z = 7.96;
+    d.yaw = Math.PI;
+    assert.equal(walk(d, 45, 1, 0, false), false);
+  }
+  d.walkTo("wheel");
+  assert.equal(walk(d, 280, 1, 0, false), false);
+  assert.ok(d.driving);
+  d.walkTo("");
+  d.yaw = Math.PI;
+  assert.ok(walk(d, 330, 1, 0, false));
+});
+
 test("Walk ashore, explore the pontoon and return via the gangway", () => {
   for (const target of ["entry", "wheel"]) {
     const d = createDeck();

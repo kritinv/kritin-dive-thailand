@@ -18,11 +18,12 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–20 m**
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/shark-point-king-cruiser-and-koh-doc-mai/shark-point/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Wildlife notes](../../sattakut.md#8--shark-point) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Wildlife notes](../../sattakut.md#8--shark-point) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
 Additional references from the site notes
 
 - [Adventure Club's Shark Point guide](https://www.adventureclubthailand.com/shark-point-phuket/)
+- [Thai Scuba](https://thai-scuba.com/wp/project/shark-point-gallery/)
 
 ## Boat and descent
 
@@ -49,6 +50,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/08-shark-point.jpg) · Use **6** for **Sponge slope**. Three limestone pinnacles descend to the south. Search the sand channels and reef margins for the spotted flanks of a leopard shark.
+
+The [typical fish density](../../fish-density.md) starts at **75%** of a very busy day in this scene. A yellow-striped school partly obscures a diver, with other views focused on individual animals.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **17,833 swimmers**, **37 macro animals** and **3,311 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

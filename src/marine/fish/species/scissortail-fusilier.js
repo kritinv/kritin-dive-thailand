@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const scissortail = {
   name: "Scissortail fusilier",
+  gait: ["school", 0.122, 0.38, 0.1053],
   build: reefFish(0.112),
   length: 0.265,
   period: 0.49,

@@ -2,6 +2,7 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const eightband = reefResident({
   name: "Eight-banded butterflyfish",
+  gait: ["reef", 0.063, 0.63, 0.141],
   build: butterflyBody,
   length: 0.111,
   count: 2,

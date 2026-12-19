@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **15 m**. The guide gives **10–30 m*
 
 [Pattaya Scuba Adventures](https://www.pattaya-scuba-adventures.com/scuba-diving-pattaya-thailand/pattaya-dive-sites-thailand/koh-rong-nang/) · The wider [Samae San area](https://www.freedomdive.com/en/dive_location/samaesarn) can have lower visibility. Sediment can obscure the bottom even in relatively clear water.
 
-[Fish and habitat evidence](../../new-fish.md#43--koh-rong-nang) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Island and wreck notes](../../samae-san.md#43--koh-rong-nang) · [Coast and surface landmarks](../../coast.md#43--koh-rong-nang)
+[Fish and habitat evidence](../../new-fish.md#43--koh-rong-nang) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Gulf site audit](../../gulf-audit.md#43--koh-rong-nang) · [Island and wreck notes](../../samae-san.md#43--koh-rong-nang) · [Coast and surface landmarks](../../coast.md#43--koh-rong-nang)
 
 Additional references from the site notes
 
@@ -52,7 +52,9 @@ Published reef features and rock depth bands. Bearing, span and stop order are i
 
 [Game preview](../../../assets/previews/43-koh-rong-nang.jpg) · Use **6** for **Nudirock garden**. Follow the sponge-covered northern rocks to the southern wall. Two isolated nudibranch outcrops rise from the sand beyond the reef.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **15,046 swimmers**, **99 macro animals** and **6,636 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. A loose group passes over slabs near a sediment plume.
+
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **15,046 swimmers**, **100 macro animals** and **7,397 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

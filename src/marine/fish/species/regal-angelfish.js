@@ -3,6 +3,7 @@ import { reefResident, angelBody } from "../fish-families.js";
 // Pygoplites diacanthus
 export const regalAngelfish = reefResident({
   name: "Regal angelfish",
+  gait: ["reef", 0.062, 0.58, 0.177],
   build: angelBody,
   length: 0.209,
   count: 1,
@@ -10,7 +11,6 @@ export const regalAngelfish = reefResident({
   reefRange: [6, 29],
   homeRadius: 1.96,
   cruiseSpeed: 0.228,
-  motion: 0.54,
   graze: true,
   paint: `
   color=vec3(1.,.586,.068);

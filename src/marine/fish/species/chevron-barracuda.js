@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const barracuda = {
   name: "Chevron barracuda",
+  gait: ["barracuda", 0.094, 0.91, 0.0621],
   pursuit: true,
   build: reefFish(0.066, true),
   length: 0.78,

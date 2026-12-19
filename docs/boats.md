@@ -4,7 +4,7 @@ Kritin Dive Thailand uses a fictional twin-screw dive boat with an aft boarding 
 
 ## Start a dive
 
-Choose a site with M, then use the Giant stride button or Space. One guide in yellow gear is already treading water off the stern. You step off the platform alone. The distance display updates as the guide swims a five-stop route. You always choose your own direction and depth. [PADI’s overview of entry methods](https://www.padi.com/ca/en/blog/one-small-step-choosing-correct-entry-method) and [entry demonstration](https://www.youtube.com/watch?v=wSkXRrrlUg8) informed the choice of a platform stride. All animation, entry timing and dive routes are game approximations.
+Choose a site with M and walk forward off the stern using W, ↑ or the touch stick. You can also press Space or choose Giant stride to walk to the exit automatically. One guide in yellow gear is already treading water off the stern. You step off the platform alone. The distance display updates as the guide swims a five-stop route. You always choose your own direction and depth. [PADI’s overview of entry methods](https://www.padi.com/ca/en/blog/one-small-step-choosing-correct-entry-method) and [entry demonstration](https://www.youtube.com/watch?v=wSkXRrrlUg8) informed the choice of a platform stride. All animation, entry timing and dive routes are game approximations.
 
 Hold E or Q to change depth while swimming. R changes your speed. The guide pauses at each stop. The log records only the landmarks you discover.
 

@@ -2,12 +2,12 @@ import { reefResident, hindShape, hindFace } from "../fish-families.js";
 
 export const peacockGrouper = reefResident({
   name: "Peacock grouper",
+  gait: ["grouper", 0.081, 0.78, 0.162],
   build: hindShape,
   length: 0.38,
   count: 1,
   sites: [0, 1, 3, 4, 20, 21, 23, 24, 25, 26, 27, 29],
   scarce: false,
-  motion: 0.62,
   paint:
     `
   color=mix(vec3(.498,.339,.236),vec3(.251,.197,.168),smoothstep(-.139,.105,y));

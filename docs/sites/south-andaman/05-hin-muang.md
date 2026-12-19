@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **22 m**. The guide gives **15–30 m*
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-muang/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
 ## Boat and descent
 
@@ -41,6 +41,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/05-hin-muang.jpg) · Use **6** for **Violet shelves**. Follow a narrow, east–west ridge fringed with violet corals. Watch the blue water above the pinnacles for a manta silhouette.
+
+The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. The sampled drop shows scattered individuals in blue haze.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,564 swimmers**, **33 macro animals** and **5,242 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

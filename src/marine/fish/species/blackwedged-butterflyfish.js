@@ -3,6 +3,7 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 // Chaetodon falcula
 export const blackwedgedButterflyfish = reefResident({
   name: "Blackwedged butterflyfish",
+  gait: ["reef", 0.066, 0.56, 0.141],
   build: butterflyBody,
   length: 0.159,
   count: 2,
@@ -10,7 +11,6 @@ export const blackwedgedButterflyfish = reefResident({
   reefRange: [3, 23],
   homeRadius: 1.54,
   cruiseSpeed: 0.186,
-  motion: 0.61,
   graze: true,
   paint: `
   color=ivory*(1.-.32*spot(.055,abs(fract((x+.043*y)*19.)-.5)));

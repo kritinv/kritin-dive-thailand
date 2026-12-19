@@ -2,6 +2,7 @@ import { reefResident, angelBody } from "../fish-families.js";
 
 export const blacktail = reefResident({
   name: "Blacktail angelfish",
+  gait: ["reef", 0.07, 0.56, 0.177],
   build: angelBody,
   length: 0.214,
   count: 2,

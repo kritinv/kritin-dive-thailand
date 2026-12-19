@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Neoglyphidodon melas
 export const juvenileBlackDamselfish = reefResident({
   name: "Juvenile black damselfish",
+  gait: ["damsel", 0.068, 0.67, 0.159],
   build: damselBody(false, 0.217, 0.156, 0.045),
   length: 0.066,
   count: 2,
@@ -10,7 +11,6 @@ export const juvenileBlackDamselfish = reefResident({
   reefRange: [2, 14],
   homeRadius: 0.72,
   cruiseSpeed: 0.119,
-  motion: 0.54,
   hovering: true,
   paint: `
   color=vec3(.731,.907,1.);

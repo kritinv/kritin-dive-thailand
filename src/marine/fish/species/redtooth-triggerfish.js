@@ -7,12 +7,12 @@ const redtoothBody = (loft, paired) => triggerBody(loft, paired, 0.228);
 
 export const redtoothTriggerfish = reefResident({
   name: "Redtooth triggerfish",
+  gait: ["trigger", 0.024, 0.33, 0.174],
   build: redtoothBody,
   length: 0.24,
   count: 12,
   sites: [0, 1, 2, 4, 5, 23, 24, 26, 27],
   scarce: false,
-  motion: 0.185,
   paint: `
   color=mix(vec3(.089,.125,.265),vec3(.192,.351,.635),smoothstep(-.098,.237,y+.17*x));
   color=mix(color,vec3(.193,.535,.652),smoothstep(.174,.396,x));

@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **5–10 m**
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/aow-leuk/) · At the top of the local operator’s range. [Diving in Thailand](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/aow-leuk/) also describes clearer seasons.
 
-[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#13-16-17-18--green-turtles-around-koh-tao) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Wildlife notes](../../sattakut.md#17--aow-leuk) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#13-16-17-18--green-turtles-around-koh-tao) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#17--aow-leuk) · [Wildlife notes](../../sattakut.md#17--aow-leuk) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -47,6 +47,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/17-aow-leuk.jpg) · Use **6** for **Rubble edge**. Swim the two arms of this sheltered bay. A broad stretch of sand separates the shallow north reef from the boulders at Hin Ngam.
+
+The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. A small mixed reef group contrasts with open sand.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **9,577 swimmers**, **139 macro animals** and **8,568 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

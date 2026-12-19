@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Pomacentrus coelestis
 export const neonDamsel = reefResident({
   name: "Neon damsel",
+  gait: ["damsel", 0.088, 0.52, 0.159],
   build: damselBody(false, 0.168, 0.138, 0.047),
   length: 0.071,
   count: 11,
@@ -10,7 +11,6 @@ export const neonDamsel = reefResident({
   reefRange: [2, 21],
   homeRadius: 1.12,
   cruiseSpeed: 0.165,
-  motion: 0.69,
   hovering: true,
   paint: `
   color=mix(vec3(.027,.253,.883),vec3(.032,.839,1.),smoothstep(-.139,.14,y));

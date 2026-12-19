@@ -2,6 +2,7 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const pyramid = reefResident({
   name: "Black pyramid butterflyfish",
+  gait: ["reef", 0.077, 0.41, 0.141],
   build: butterflyBody,
   length: 0.146,
   count: 29,

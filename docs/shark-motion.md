@@ -1,0 +1,9 @@
+# Shark swimming
+
+A [Ningaloo Reef tracking study](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2015.00064/full) followed two whale sharks, 4 m and 7 m long, off Western Australia. Away from the surface their mean active swimming speeds ranged from 0.58 to 0.81 m/s. Median stroke frequencies ranged from 0.35 to 0.65 Hz. The sharks sometimes glided on descents. This small sample provides a reference for movement. It cannot establish swimming speeds or encounter rates at Thai dive sites.
+
+The [whale shark profile](../src/marine/fish/species/whale-shark.js) starts at 0.41 Hz for a 5.3 m shark. The [movement code](../src/marine/fish/marine.js) sets a cruising speed near 0.77 m/s. Larger animals beat their tails more slowly. Turns and climbs increase effort, while descents can reduce the stroke to a small trailing movement. The speed, size scaling, timing and extent of each glide are animation choices.
+
+The [spine model](../src/marine/fish/shark-swim.js) uses 40 fixed-length segments. A wave travels down the body and grows toward the tail. The tail blade changes angle after the narrow tail base bends. The pectoral fins tilt independently in a turn, the gill area expands slightly, and each remora follows the bend at its position on the host. The [leopard shark](../src/marine/fish/species/leopard-shark.js) uses the same mechanism with its own proportions and timing.
+
+The [review of fish propulsion](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/undulatory-and-oscillatory-swimming/74B7173131202AE623DFD70215487D30) gives background on how body waves and fin motion propel fish. The game animates the body along a programmed path. It does not solve for water pressure or thrust. [Seasonal encounters](encounters.md) govern sightings separately.

@@ -166,7 +166,22 @@ function batch(scene, map) {
     scene.add(mesh);
     return mesh;
   }
-  return { add, commit };
+  function colony(speciesIndex, p, scale, tint, orientation, width = 1) {
+    const transform = new THREE.Matrix4().compose(
+      p,
+      orientation,
+      vec(scale * width, scale, scale),
+    );
+    (scene.userData.rockColonies ??= []).push({
+      p: p.clone(),
+      speciesIndex,
+      scale,
+      tint,
+      transform,
+      distance: 0,
+    });
+  }
+  return { add, commit, colony };
 }
 
 function tube(batch, from, to, radius, paint, tip = radius, sides = 6) {
@@ -188,87 +203,52 @@ function tube(batch, from, to, radius, paint, tip = radius, sides = 6) {
   batch.add(geometry, paint, radius * 1.55, length / 4);
 }
 
-// A fan grows in the plane normal to the flow, with successively finer forks.
+// Colonies rooted on overhangs, wreck railings and the Nudirocks use
+// the same living models and distance budgets as the surrounding reef.
+// Keep the old per-colony random stream lengths so later boulders,
+// attachments and openings do not move between builds.
+function variation(random, count) {
+  const v = random();
+  for (let i = 1; i < count; i++) random();
+  return v;
+}
 function fan({ decor, random }, origin, width, azimuth, lean = 0) {
-  const base = new THREE.Color(
+  const tint = new THREE.Color(
     [0xc74738, 0xf58d46, 0xaf4470, 0xd96c45][Math.floor(random() * 4)],
   );
-  base.multiplyScalar(2.7);
-  const tip = new THREE.Color(0xffca79).multiplyScalar(3);
-  function branch(start, angle, len, level) {
-    const end = vec(
-      Math.sin(angle) * Math.cos(azimuth),
-      Math.cos(angle),
-      Math.sin(angle) * Math.sin(azimuth),
-    )
-      .multiplyScalar(len)
-      .add(start);
-    tube(
-      decor,
-      start,
-      end,
-      0.105 * len,
-      base.clone().lerp(tip, (4 - level) * 0.21),
-      0.065 * len,
-      4,
-    );
-    if (level > 0) {
-      for (const side of [-1, 1])
-        branch(
-          end,
-          angle * 0.9 + side * (0.32 + random() * 0.5),
-          len * (0.67 + 0.17 * random()),
-          level - 1,
-        );
-    }
-  }
-  branch(origin, lean, width * 0.39, width > 1.5 ? 4 : 3);
+  const r = variation(random, width > 1.5 ? 60 : 28);
+  const orientation = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(0, -azimuth, -lean, "YXZ"),
+  );
+  decor.colony(1, origin, width * 0.79, tint, orientation, 0.84 + 0.29 * r);
 }
-
-function sponge({ decor, random }, origin, size) {
-  const paint = new THREE.Color(
-    random() < 0.4 ? 0xde9568 : 0xc55e87,
-  ).multiplyScalar(2.7);
-  for (let i = 0; i < 5; i++) {
-    const tip = origin
-      .clone()
-      .add(
-        vec(
-          random() - 0.5,
-          0.3 + random() * 0.7,
-          random() - 0.5,
-        ).multiplyScalar(size),
-      );
-    const lip = tip.clone().addScaledVector(UP, 0.035 * size);
-    tube(decor, origin, tip, 0.045 * size, paint, 0.1 * size);
-    tube(decor, tip, lip, 0.108 * size, 0xffce96, 0.091 * size);
-  }
+function sponge({ decor, random }, origin, size, axis = UP) {
+  const tint = new THREE.Color(random() < 0.4 ? 0xd08452 : 0xb74f72);
+  const orientation = new THREE.Quaternion()
+    .setFromUnitVectors(UP, axis)
+    .multiply(new THREE.Quaternion().setFromAxisAngle(UP, random() * TAU));
+  decor.colony(
+    3,
+    origin,
+    size * (0.86 + 0.36 * random()),
+    tint,
+    orientation,
+    0.68 + 0.39 * variation(random, 13),
+  );
 }
-
-function plateCoral({ decor, random }, origin, size) {
-  const color = new THREE.Color(
-    random() < 0.45 ? 0xe69551 : 0xd96768,
-  ).multiplyScalar(2.1);
-  for (let i = 0; i < 4; i++) {
-    const angle = i * 2.4;
-    const radius = size * (0.4 + random() * 0.3);
-    const coral = new THREE.CircleGeometry(radius, 11);
-    const points = coral.attributes.position;
-    for (let j = 1; j <= 11; j++)
-      points.setZ(j, radius * (0.12 + random() * 0.27));
-    points.setZ(12, points.getZ(1));
-    coral.rotateX(-Math.PI / 2).rotateZ(i * 0.21 - 0.34);
-    const center = origin
-      .clone()
-      .add(
-        vec(Math.sin(angle), i * 0.21, Math.cos(angle)).multiplyScalar(
-          radius * 0.56,
-        ),
-      );
-    coral.translate(center.x, center.y, center.z);
-    coral.computeVertexNormals();
-    decor.add(coral, color.clone().multiplyScalar(0.8 + i * 0.18));
-  }
+function plateCoral({ decor, random }, origin, size, axis = UP) {
+  const tint = new THREE.Color(random() < 0.45 ? 0xc98241 : 0xad6958);
+  const orientation = new THREE.Quaternion()
+    .setFromUnitVectors(UP, axis)
+    .multiply(new THREE.Quaternion().setFromAxisAngle(UP, random() * TAU));
+  decor.colony(
+    4,
+    origin,
+    size * (0.81 + 0.32 * random()),
+    tint,
+    orientation,
+    0.86 + 0.28 * variation(random, 46),
+  );
 }
 
 function granite(paint, x, y, z, ny) {
@@ -286,12 +266,18 @@ function granite(paint, x, y, z, ny) {
 
 // Rounded granite blocks with broad fractured faces and weathered edges.
 function boulder({ solid, random }, x, y, z, rx, ry, rz, tilt = 0, yaw = 0) {
-  const n = rx + ry + rz > 15 ? 28 : 16;
+  const n = rx + ry + rz > 15 ? 48 : 36;
   const rock = new THREE.SphereGeometry(1, n, n / 2);
   const a = rock.attributes.position;
   const exponent = 0.66 + 0.21 * random();
   const bevel = (v) => Math.sign(v) * Math.pow(Math.abs(v), exponent);
   const seed = random() * TAU;
+  const across = Math.cos(seed),
+    along = Math.sin(seed);
+  // Cut one sloping face and a shallow oblique joint into the existing
+  // envelope. The same vertices carry the collision and attached colonies.
+  const dip = 0.26 + 0.16 * across;
+  const ledge = 0.25 * along;
   for (let i = 0; i < a.count; i++) {
     const u = bevel(a.getX(i)),
       v = bevel(a.getY(i)),
@@ -300,7 +286,32 @@ function boulder({ solid, random }, x, y, z, rx, ry, rz, tilt = 0, yaw = 0) {
       1 +
       0.047 * Math.sin(seed + u * 3.2 + w) * Math.cos(v * 3 - w * 2) +
       0.028 * Math.sin(4 * v + 7 * w + seed);
-    a.setXYZ(i, u * rx * s, v * ry * s, w * rz * s);
+    const face = across * u + along * w;
+    const strike = across * w - along * u;
+    const plane = 0.78 * face + 0.62 * v;
+    const joint = Math.abs(v + dip * strike - ledge + 0.08 * face * face);
+    const split = Math.max(0, 1 - joint * 4.6);
+    // Run discontinuous secondary fractures across the top and lip.
+    // Displace in metres so a larger slab retains fine-scale chips.
+    const cross =
+      face + 0.47 * strike + 0.18 * v + 0.063 * Math.sin(strike * 9 + seed);
+    const cut = Math.max(0, 1 - Math.abs(cross + 0.14) * 7.3);
+    const flute =
+      Math.sin(12 * face + 3 * v + seed) * Math.cos(9 * strike - 6 * v);
+    const shelf =
+      0.041 *
+      Math.tanh(4.1 * Math.sin(7.3 * v + strike * 2.9 + seed)) *
+      Math.cos(face * 5.2);
+    const pit =
+      Math.sin(strike * 16 + seed + v * 7) * Math.sin(14 * face + strike * 6);
+    const relief =
+      (0.062 * flute + 0.033 * pit + shelf - 0.17 * cut * cut) /
+      Math.max(1.25, Math.min(rx, ry, rz));
+    const scale =
+      Math.min(s, 1.02 / Math.max(0.9, plane)) *
+        (1 - split * (0.076 + 0.033 * face)) +
+      relief;
+    a.setXYZ(i, u * rx * scale, v * ry * scale, w * rz * scale);
   }
   rock.rotateZ(tilt).rotateY(yaw).translate(x, y, z);
   rock.computeVertexNormals();
@@ -685,6 +696,8 @@ function moorings(decor, rocks, floor, locations) {
 function graniteGarden(ctx, blocks, density) {
   const { random } = ctx;
   const surfaces = blocks.map((args) => boulder(ctx, ...args));
+  const occupied = [];
+  const scatter = generator(11743);
   // Anchor fans on actual mesh vertices, including the sides of the channel.
   for (const [k, surface] of surfaces.entries()) {
     const [x, , z] = blocks[k];
@@ -694,11 +707,66 @@ function graniteGarden(ctx, blocks, density) {
         Math.floor((0.1 + random() * 0.55) * surface.count),
       );
       if (p.y >= -1 || p.y < -28) continue;
+      // Leave growing room at the crown. Seams have duplicate vertices.
+      if (occupied.some((other) => other.distanceToSquared(p) < 0.28)) continue;
+      occupied.push(p);
       const angle = Math.atan2(p.z - z, p.x - x);
-      if (j % 4 === 0) sponge(ctx, p, 0.72 + random() * 0.65);
+      // Grow out of the rock face. The rising component keeps broad
+      // plates angled toward the light even on the steep flanks.
+      const axis = vec(
+        (p.x - x) / blocks[k][3],
+        0.38 + (p.y - blocks[k][1]) / blocks[k][4],
+        (p.z - z) / blocks[k][5],
+      ).normalize();
+      if (j % 4 === 0) sponge(ctx, p, 0.37 + random() * 0.51, axis);
       else if (j % 4 === 1)
-        fan(ctx, p, 0.8 + random() * 1.23, angle + 0.6, 0.72);
-      else plateCoral(ctx, p, 0.5 + random() * 0.7);
+        fan(ctx, p, 0.48 + random() * 0.84, angle + 0.6, 0.72);
+      else
+        plateCoral(
+          ctx,
+          p,
+          0.37 + random() * 0.54,
+          axis.lerp(UP, 0.52).normalize(),
+        );
+    }
+    // Scatter small, uneven crusts between the large colonies. Pick
+    // neighbours along a rock seam so they appear as patches rather
+    // than evenly spaced copies of mature colonies.
+    const tints = [0x8b5746, 0xbf8064, 0xb39063, 0x894452, 0xc6a36b];
+    const row = Math.round(Math.sqrt(surface.count * 2) - 0.5);
+    for (let j = 0; j < (k < 2 ? 47 : 11); j++) {
+      const pointIndex = Math.floor((0.14 + scatter() * 0.45) * surface.count);
+      const hue = tints[Math.floor(scatter() * tints.length)];
+      const id =
+        scatter() < 0.16 ? 6 : scatter() < 0.48 ? 8 : scatter() < 0.53 ? 4 : 3;
+      const groupSize = id === 6 ? 1 : 2 + Math.floor(scatter() * 4);
+      for (let t = 0; t < groupSize; t++) {
+        const i = pointIndex + (t % 2) + Math.floor(t / 2) * row;
+        if (i >= surface.count) continue;
+        const p = vec().fromBufferAttribute(surface, i);
+        if (
+          p.y > -0.8 ||
+          p.y < -28 ||
+          occupied.some((other) => other.distanceToSquared(p) < 0.036)
+        )
+          continue;
+        const axis = vec(
+          (p.x - x) / blocks[k][3],
+          (p.y - blocks[k][1]) / blocks[k][4],
+          (p.z - z) / blocks[k][5],
+        ).normalize();
+        const rotation = new THREE.Quaternion()
+          .setFromUnitVectors(UP, axis)
+          .multiply(
+            new THREE.Quaternion().setFromAxisAngle(UP, scatter() * TAU),
+          );
+        const size =
+          id === 6 ? 0.37 + scatter() * 0.21 : 0.12 + 0.18 * scatter();
+        const tint = new THREE.Color(id === 6 ? 0x241832 : hue).multiplyScalar(
+          0.65 + 0.58 * scatter(),
+        );
+        ctx.decor.colony(id, p, size, tint, rotation, 0.88 + 0.46 * scatter());
+      }
     }
   }
 }
@@ -1242,26 +1310,42 @@ function wreckLight(material, ferry) {
   };
 }
 
+import { gulfIds, gulfRelief } from "./gulf-relief.js";
+import { andamanIds, andamanRelief } from "./andaman-relief.js";
 import { chumphonLandmarks } from "./chumphon.js";
 import { rongNang, twinShips } from "./samae-san.js";
 
 export function createLandmarks(scene, site, floor, random) {
-  const build = {
-    3: elephantHead,
-    6: chumphon,
-    7: sailRock,
-    9: kingCruiser,
-    10: chang,
-    11: sattakut,
-    21: bidaNai,
-    40: (ctx, bottom) => hardeep(ctx, shipyard(ctx), bottom),
-    41: (ctx) =>
-      chumphonLandmarks(41, ctx, { boulder, fan, sponge, plateCoral }),
-    42: (ctx) =>
-      chumphonLandmarks(42, ctx, { boulder, fan, sponge, plateCoral }),
-    43: (ctx, bottom) => rongNang(ctx, bottom, graniteGarden),
-    44: (ctx, bottom) => twinShips(ctx, bottom, { tube, sponge, fan }),
-  }[site.index];
+  const build =
+    {
+      3: elephantHead,
+      6: chumphon,
+      7: sailRock,
+      9: kingCruiser,
+      10: chang,
+      11: sattakut,
+      21: bidaNai,
+      40: (ctx, bottom) => hardeep(ctx, shipyard(ctx), bottom),
+      41: (ctx) =>
+        chumphonLandmarks(41, ctx, { boulder, fan, sponge, plateCoral }),
+      42: (ctx) =>
+        chumphonLandmarks(42, ctx, { boulder, fan, sponge, plateCoral }),
+      43: (ctx, bottom) => rongNang(ctx, bottom, graniteGarden),
+      44: (ctx, bottom) => twinShips(ctx, bottom, { tube, sponge, fan }),
+    }[site.index] ??
+    (andamanIds.includes(site.index)
+      ? (ctx, bottom) =>
+          andamanRelief(ctx, site, bottom, { boulder, fan, sponge, plateCoral })
+      : gulfIds.includes(site.index)
+        ? (ctx, bottom) =>
+            gulfRelief(ctx, site, bottom, {
+              boulder,
+              fan,
+              sponge,
+              plateCoral,
+              tube,
+            })
+        : null);
   const anchor = lineFoot(site);
   if (!build) {
     if (anchor) {
@@ -1281,6 +1365,9 @@ export function createLandmarks(scene, site, floor, random) {
   build({ solid, decor, random, fittings }, floor);
   if (cabins) fitCabins(site.index, solid, fittings, tube);
   const rocks = solid.commit();
+  if (site.index === 42) rocks.material.userData.caveWall = true;
+  if ([3, 6, 7, 14, 19, 21, 23, 24, 41, 43].includes(site.index))
+    rocks.material.userData.reefWall = true;
   if (cabins) {
     // The same plate material and ambient lighting reach the pipes and
     // screws. Their tiny details can never trap a diver in a hatch.
@@ -1309,7 +1396,13 @@ export function createLandmarks(scene, site, floor, random) {
     descentBuoy(scene, batch(scene, null), tube);
     moorings(decor, rocks, floor, [[1, 28]]);
   }
-  if (site.index >= 41 && anchor) moorings(decor, rocks, floor, [anchor]);
+  if (
+    anchor &&
+    (site.index >= 41 ||
+      gulfIds.includes(site.index) ||
+      andamanIds.includes(site.index))
+  )
+    moorings(decor, rocks, floor, [anchor]);
   decor.commit();
   return makeCollider(rocks.geometry);
 }

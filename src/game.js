@@ -1,3 +1,4 @@
+import { createImpactMeter } from "./controls/impact.js";
 import { readPosition, positionURL, copyPosition } from "./controls/share.js";
 import { createOptics, displayMaterials } from "./environment/optics.js";
 import { entries } from "./sites/entries.js";
@@ -39,6 +40,16 @@ import { createCoral } from "./marine/reef/coral.js";
 import { drawCompass, makeChart } from "./ui/instruments.js";
 
 const $ = (id) => document.getElementById(id);
+// Leave unchanged DOM nodes in place. Updating textContent on every
+// animation frame can force a relayout even when the reading is stable.
+function reading(id, value) {
+  const element = $(id);
+  if (element.textContent !== value) element.textContent = value;
+}
+function hide(id, hidden) {
+  const element = $(id);
+  if (element.hidden !== hidden) element.hidden = hidden;
+}
 const clamp = T.MathUtils.clamp;
 const view = $("view");
 let renderer;
@@ -62,6 +73,31 @@ const camera = new T.PerspectiveCamera(63, 1, 0.048, 650);
 const diver = new T.Vector3(),
   swimmer = createSwimmer(),
   velocity = swimmer.velocity;
+const health = createImpactMeter();
+const wanted = new T.Vector3();
+const canDive = () => air > 0 && health.hp > 0;
+function displayHealth(loss = 0) {
+  reading("hp", String(health.hp));
+  $("health").classList.toggle("wounded", health.hp < 100);
+  $("health").classList.toggle("critical", health.hp <= 30);
+  if (loss) {
+    notify("Impact  −" + loss + " HP", 1.2);
+    $("impact")
+      .getAnimations()
+      .forEach((a) => a.cancel());
+    $("impact").animate(
+      [
+        {
+          opacity: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? 0.32
+            : 0.88,
+        },
+        { opacity: 0 },
+      ],
+      { duration: 720, easing: "ease-out" },
+    );
+  }
+}
 const keys = new Set();
 let site,
   scene,
@@ -272,7 +308,52 @@ function dispose() {
 }
 
 let encounterSeed = 0;
-function start(next, fromBoat, shared = null) {
+let loading = false;
+function progress(stage, percent) {
+  reading("loadingStage", stage);
+  reading("loadingValue", percent + "%");
+  $("loadingFill").style.width = percent + "%";
+}
+// Yield one paint opportunity after a completed loading stage. Percentages
+// represent milestones in the build, not a download estimate or fake timer.
+function stage(label, percent) {
+  progress(label, percent);
+  return new Promise((resolve) => setTimeout(resolve, 16));
+}
+async function start(next, fromBoat, shared = null) {
+  if (loading) return;
+  loading = true;
+  release();
+  sound?.pause();
+  $("loading").hidden = false;
+  $("hud").inert = true;
+  $("overlay").hidden = true;
+  reading("loadingName", next.name);
+  try {
+    if (!surfaces) {
+      await stage("Loading textures", 3);
+      surfaces = await loadSurfaces((i, n) =>
+        progress("Loading textures", 3 + Math.round((i / n) * 13)),
+      );
+    }
+    await stage("Mapping the seabed", 16);
+    await buildScene(next, fromBoat, shared);
+    await stage("Ready", 100);
+    previous = 0;
+    $("loading").hidden = true;
+    $("hud").inert = false;
+    loading = false;
+    if (audible) sound.play(elapsed, aboard || surfaceMode);
+  } catch (error) {
+    console.error(error);
+    reading("loadingStage", "Could not load this dive.");
+    const retry = document.createElement("button");
+    retry.textContent = "Reload";
+    retry.onclick = () => location.reload();
+    $("loadingValue").replaceChildren(retry);
+  }
+}
+async function buildScene(next, fromBoat, shared) {
   if (scene) {
     save();
     dispose();
@@ -315,12 +396,23 @@ function start(next, fromBoat, shared = null) {
   floor = createFloor(site);
   silt = createSilt(scene, floor);
   floor.render(scene, (material, ground) => cover(material, surfaces, ground));
+  await stage(
+    "Building " +
+      ([9, 10, 11, 40, 44].includes(site.index)
+        ? "the wreck"
+        : site.index === 42
+          ? "the island cave"
+          : "rock formations"),
+    26,
+  );
   collide = createLandmarks(scene, site, floor, generator(911));
   if (![9, 10, 11, 40, 44].includes(site.index))
     scene.traverse((o) => {
       if (o.material?.map) cover(o.material, surfaces);
     });
+  await stage("Growing the reef", 39);
   coral = createCoral(scene, site, floor, generator(648));
+  await stage("Placing marine life", 50);
   const animalStart = scene.children.length;
   marine = createMarineLife(scene, site, floor);
   site.boat = mooring(site, floor, collide);
@@ -334,6 +426,7 @@ function start(next, fromBoat, shared = null) {
   }
   jellies = createJellies(scene, site, floor);
   macro = createMacro(scene, site, floor);
+  await stage("Preparing the boat", 63);
   site.dock = harbor(site, floor);
   boat = createBoat(scene, site);
   coast = createCoast(scene, site, floor, surfaces);
@@ -342,6 +435,7 @@ function start(next, fromBoat, shared = null) {
   divers = createDivers(scene, site, floor, collide);
   water = createWater(scene, site, renderer);
   displayMaterials(scene);
+  await stage("Drawing the local chart", 72);
   chart = makeChart(site, floor, specials[site.index]);
   found = new Set();
   heading = (site.heading * Math.PI) / 180;
@@ -353,6 +447,8 @@ function start(next, fromBoat, shared = null) {
   swimmer.reset(heading);
   elapsed = 0;
   air = 200;
+  health.reset();
+  displayHealth();
   maxDepth = 0;
   current.setScalar(0);
   active = false;
@@ -363,6 +459,22 @@ function start(next, fromBoat, shared = null) {
   noticeUntil = 0;
   $("notice").textContent = "";
   if (shared?.boat) nav.restoreMoorage(...shared.boat);
+  await stage("Preparing lights and materials", 79);
+  // Compile invisible wildlife and reef variants while the loading
+  // screen is still up, then issue a real draw at the underwater entry.
+  await renderer.compileAsync(scene, camera);
+  await stage("Rendering the reef", 90);
+  camera.position.copy(diver);
+  camera.rotation.set(pitch, -heading, 0, "YXZ");
+  camera.updateMatrixWorld();
+  coast(0, camera);
+  floor.cull(camera.position, settings.visibility);
+  water(0, camera, false, settings, drift);
+  coral(camera, 0, current);
+  marine(fishTime, camera, diver, current, settings.fish / 100);
+  extras(fishTime, camera, settings.fish / 100);
+  drawScene(scene, camera, quality);
+  await stage("Preparing the entry", 96);
   board();
   if (shared) restorePlace(shared);
   if (fromBoat) {
@@ -373,7 +485,6 @@ function start(next, fromBoat, shared = null) {
   }
   frame(0);
   syncAddress();
-  $("loading").hidden = true;
 }
 
 function restorePlace(saved) {
@@ -509,6 +620,9 @@ function move(dt) {
     settings.buoyancy * 0.01,
     macroMode ? 0.09 : 1,
   );
+  // Ignore the surface cap. It is a waterline, never an impact.
+  wanted.copy(diver);
+  wanted.y = Math.min(0.22, wanted.y);
   nav.clearHull(diver, old, dt, pace);
   if (
     Math.max(Math.abs(diver.x), Math.abs(diver.z)) > nav.bound + 18 ||
@@ -516,6 +630,8 @@ function move(dt) {
   ) {
     diver.x = old.x;
     diver.z = old.z;
+    wanted.x = old.x;
+    wanted.z = old.z;
     notify("Edge of the dive site · Turn back", 1.5);
   }
   const bed = floor(diver.x, diver.z);
@@ -527,6 +643,8 @@ function move(dt) {
   collide(diver);
   if (diver.y > 0.24 || diver.y < floor(diver.x, diver.z) + 0.36)
     diver.copy(old);
+  const damage = health.resolve(dt, wanted, diver, velocity);
+  if (damage) displayHealth(damage);
   if (diver.y >= 0.22 && velocity.y > 0) velocity.y = 0;
   if (
     lift < 0 &&
@@ -556,7 +674,7 @@ function updateDive(dt) {
       0,
       air - dt * 0.025 * (1 - diver.y / 10) * (1 + 0.32 * velocity.length()),
     );
-  if (air === 0) {
+  if (!canDive()) {
     menu("finish");
     return;
   }
@@ -680,7 +798,20 @@ function showLeadDistance() {
   const label =
     (distance < 10 ? distance.toFixed(1) : Math.round(distance)) + " m";
   if ($("goal").textContent !== label) $("goal").textContent = label;
-  $("teamBar").hidden = macroMode || (aboard && deck.driving);
+  hide("teamBar", macroMode || (aboard && deck.driving));
+  const showWreck = site.index === 40 && !jumping;
+  hide("wreckHint", !showWreck);
+  if (showWreck) {
+    const [, x, d, z] = extraViews(site)[1];
+    const p = party.positions[1];
+    const meters = Math.hypot(p.x - x, p.y + d, p.z - z);
+    reading("wreckDistance", meters < 4 ? "Here" : Math.round(meters) + " m");
+  }
+}
+function trackedPlace() {
+  return destination === "bombs"
+    ? extraViews(site)[1]
+    : site.points[destination];
 }
 function advanceParty(dt) {
   const previous = party.entering;
@@ -690,7 +821,7 @@ function advanceParty(dt) {
   jumping = party.entering ? 1 : 0;
   if (previous && !party.entering) {
     if (destination !== null) {
-      const [, x, d, z] = site.points[destination];
+      const [, x, d, z] = trackedPlace();
       heading = Math.atan2(x - diver.x, diver.z - z);
       pitch = clamp(
         Math.atan2(-d - diver.y, Math.hypot(x - diver.x, z - diver.z)),
@@ -860,6 +991,7 @@ function drive(dt) {
   camera.updateMatrixWorld();
   coast(worldTime, camera);
   anglesAndWater();
+  if ($("hud").hidden) return;
   const state =
     deck.climb > 0
       ? "Boarding"
@@ -880,38 +1012,51 @@ function drive(dt) {
                     : deck.driving
                       ? "At helm"
                       : "On deck";
-  $("driveState").textContent = state;
-  $("helm").dataset.mode = deck.driving ? "driving" : "walk";
-  $("knots").textContent = (nav.speed * 1.944).toFixed(1) + " kt";
-  $("dock").textContent = nav.docked ? "Depart" : "Dock";
-  $("ignition").hidden = !deck.driving;
-  $("ignition").textContent = deck.engine
-    ? Math.round(deck.rpm / 10) * 10 + " rpm"
-    : "Start engine";
-  $("ignition").title = deck.engine ? "Stop engine (I)" : "Start engine (I)";
-  $("takeHelm").firstChild.nodeValue = deck.driving
+  reading("driveState", state);
+  const mode = deck.driving ? "driving" : "walk";
+  if ($("helm").dataset.mode !== mode) $("helm").dataset.mode = mode;
+  reading("knots", (nav.speed * 1.944).toFixed(1) + " kt");
+  reading("dock", nav.docked ? "Depart" : "Dock");
+  hide("ignition", !deck.driving);
+  if (deck.driving) {
+    reading(
+      "ignition",
+      deck.engine ? Math.round(deck.rpm / 10) * 10 + " rpm" : "Start engine",
+    );
+    const title = deck.engine ? "Stop engine (I)" : "Start engine (I)";
+    if ($("ignition").title !== title) $("ignition").title = title;
+  }
+  const helmLabel = deck.driving
     ? "Leave helm "
     : deck.target === "wheel"
       ? "Cancel "
       : "Take helm ";
-  $("deckHelp").textContent = deck.driving
-    ? "W S throttle · A D steer · V camera"
-    : deck.onPier()
-      ? "G to return to boat"
-      : "WASD to walk · Drag to look";
-  $("anchor").hidden = !deck.driving;
-  $("steer").hidden = !deck.driving;
-  $("target").hidden = true;
-  $("progress").textContent = region(site);
+  const labelNode = $("takeHelm").firstChild;
+  if (labelNode.nodeValue !== helmLabel) labelNode.nodeValue = helmLabel;
+  reading(
+    "deckHelp",
+    deck.driving
+      ? "W S throttle · A D steer · V camera"
+      : deck.onPier()
+        ? "G to return to boat"
+        : deck.z > 6 && Math.cos(deck.yaw) < -0.85
+          ? "Walk forward to dive · W"
+          : "Walk aft to dive · WASD",
+  );
+  hide("anchor", !deck.driving);
+  hide("steer", !deck.driving);
+  hide("target", true);
+  reading("progress", region(site));
   const h = nav.yaw + (deck.driving ? 0 : deck.yaw);
   drawCompass((h * 180) / Math.PI);
   chart(testPos.set(site.boat[0], 0, site.boat[1]), h, found);
   if (worldTime > noticeUntil) $("notice").style.opacity = 0;
 }
 function anglesAndWater() {
+  scene.userData.diveLamp.body.visible = false;
   scene.userData.updateWreck?.(worldTime, current);
   floor.cull(camera.position, settings.visibility);
-  water(worldTime, camera, lit, settings, drift);
+  water(worldTime, camera, false, settings, drift);
   drawScene(scene, camera, quality);
 }
 function frame(dt) {
@@ -925,6 +1070,7 @@ function frame(dt) {
   const bearing = (settings.direction * Math.PI) / 180;
   // The plating shelters the hold from the open-water current.
   const sheltered =
+    (site.index === 42 && Math.hypot(diver.x, diver.z) < 10 && diver.y < -10) ||
     (site.index === 40 &&
       Math.abs(diver.x) < 4 &&
       Math.abs(diver.z) < 33 &&
@@ -967,9 +1113,13 @@ function frame(dt) {
   if (showPlayer && !jumping) {
     // Walk the camera arm back until the first obstruction to avoid seeing through walls.
     const chase = clamp(pitch, -1.05, 1.01);
-    let lookAhead = 0.65;
+    // Give the blade tips more room when looking down across a level
+    // body. A portrait view has extra vertical space from its wider FOV.
+    const sideOn = Math.abs(Math.sin(chase - swimmer.pitch));
+    const clearance = camera.aspect < 1 ? 0.09 : 0.39;
+    let lookAhead = 0.45;
     safeCam
-      .set(0, 1.06, 3.21)
+      .set(0, 1.04, 3.21 + clearance + 0.53 * sideOn)
       .applyEuler(new T.Euler(chase, -heading, 0, "YXZ"));
     // The stern leaves too little room for fins and a straight camera
     // arm. Swing out toward starboard until the whole diver clears the hull.
@@ -1026,7 +1176,7 @@ function frame(dt) {
           testPos.set(Math.sin(swimmer.heading), 0, -Math.cos(swimmer.heading)),
           lookAhead,
         );
-      probe.y += 0.11;
+      probe.y += surfaceMode ? 0.11 : -0.03;
       camera.lookAt(probe);
     }
   }
@@ -1057,18 +1207,31 @@ function frame(dt) {
   coast(worldTime, camera);
   boat(worldTime, 0, nav);
   nav.transform();
-  const distance = Math.hypot(diver.x - site.boat[0], diver.z - site.boat[1]);
-  const near = nav.nearBoat(diver);
-  $("board").hidden = (!surfaceMode && !near) || jumping > 0;
-  $("return").hidden = !$("board").hidden || jumping > 0;
-  $("depthPad").hidden = !!jumping;
-  $("board").textContent = near
-    ? "Climb aboard · G"
-    : "Return to boat · G  /  " + Math.round(distance) + " m";
-  $("push").hidden = $("mask").hidden = surfaceMode || jumping > 0;
+  if (!$("hud").hidden) {
+    const near = nav.nearBoat(diver);
+    const boardVisible = (surfaceMode || near) && !jumping;
+    hide("board", !boardVisible);
+    hide("return", boardVisible || jumping > 0);
+    hide("depthPad", !!jumping);
+    if (boardVisible)
+      reading(
+        "board",
+        near
+          ? "Climb aboard · G"
+          : "Return to boat · G  /  " +
+              Math.round(
+                Math.hypot(diver.x - site.boat[0], diver.z - site.boat[1]),
+              ) +
+              " m",
+      );
+    hide("push", surfaceMode || jumping > 0);
+    hide("mask", surfaceMode || jumping > 0);
+  }
   scene.userData.viewHeight = view.height;
   surge.update(elapsed, current);
   silt(elapsed, diver, swimmer, current, camera);
+  const beam = lit && !surfaceMode && !jumping;
+  scene.userData.usingLight = beam;
   divers(
     elapsed,
     diver,
@@ -1082,50 +1245,69 @@ function frame(dt) {
   );
   scene.userData.updateWreck?.(worldTime, current);
   floor.cull(camera.position, settings.visibility);
-  water(worldTime, camera, lit, settings, drift);
+  scene.userData.diveLamp.update(
+    beam,
+    showPlayer,
+    diver,
+    heading,
+    pitch,
+    camera,
+    elapsed,
+    macroMode,
+  );
+  water(worldTime, camera, beam, settings, drift);
   coral(camera, elapsed, current);
-  fishTime += dt * (active || fishTime > 3.6 ? 1 : 0.62);
+  fishTime += dt;
   marine(fishTime, camera, diver, current, settings.fish / 100);
   extras(fishTime, camera, settings.fish / 100);
   jellies(elapsed, camera, current, settings.fish / 100);
   macro(elapsed, camera);
   drawScene(scene, camera, quality);
-  $("depth").textContent = Math.max(0, -diver.y).toFixed(1);
-  $("time").textContent = clock(elapsed);
-  $("air").textContent = Math.ceil(air);
-  $("tank").style.width = air / 2 + "%";
-  $("tank").style.background = air < 50 ? "#ffb870" : "";
-  $("progress").textContent =
-    found.size + " / " + site.points.length + " spots";
-  drawCompass((heading * 180) / Math.PI);
-  chart(diver, heading, found);
+  if (!$("hud").hidden) {
+    reading("depth", Math.max(0, -diver.y).toFixed(1));
+    reading("time", clock(elapsed));
+    reading("air", String(Math.ceil(air)));
+    const tank = $("tank");
+    const level = "scaleX(" + (air / 200).toFixed(4) + ")";
+    if (tank.dataset.level !== level) {
+      tank.dataset.level = level;
+      tank.style.transform = level;
+    }
+    tank.style.background = air < 50 ? "#ffb870" : "";
+    reading("progress", found.size + " / " + site.points.length + " spots");
+    drawCompass((heading * 180) / Math.PI);
+    chart(diver, heading, found);
+  }
   if (destination !== null) {
-    const [label, x, d, z] = site.points[destination];
+    const [label, x, d, z] = trackedPlace();
     const dist = Math.hypot(x - diver.x, d + diver.y, z - diver.z);
     const angle = Math.atan2(x - diver.x, diver.z - z) - heading;
     const turn = Math.atan2(Math.sin(angle), Math.cos(angle));
-    $("target").textContent =
+    reading(
+      "target",
       (Math.abs(turn) < 0.25 ? "↑" : turn < 0 ? "←" : "→") +
-      " " +
-      label +
-      "   " +
-      Math.ceil(dist) +
-      " m · " +
-      d +
-      " m deep";
+        " " +
+        label +
+        "   " +
+        Math.ceil(dist) +
+        " m · " +
+        d +
+        " m deep",
+    );
     if (dist < 5) destination = null;
   }
-  $("target").hidden = destination === null;
+  hide("target", destination === null);
   if (worldTime > noticeUntil) $("notice").style.opacity = 0;
   if (elapsed > 10) $("hints").style.opacity = 0;
 }
 
 function resume() {
+  if (!canDive()) return menu("finish");
   release();
   panel = "";
   $("overlay").hidden = true;
   $("hud").inert = false;
-  if (audible) sound.play(elapsed, aboard || surfaceMode);
+  if (audible && !loading) sound.play(elapsed, aboard || surfaceMode);
 }
 
 function save() {
@@ -1134,6 +1316,7 @@ function save() {
 window.addEventListener("pagehide", save);
 // Keys 0 and 6 are viewpoints, separate from the five discoverable spots.
 function teleport(i) {
+  if (!canDive()) return menu("finish");
   const entry = i === -1;
   const view = entry
     ? [
@@ -1169,6 +1352,10 @@ function teleport(i) {
   } else if (site.index === 11) {
     heading = [Math.PI, 0, 0, 0, 0][i];
     pitch = [-0.16, -0.31, -0.08, -0.13, -0.35][i];
+  } else if (site.index === 42) {
+    heading = [0, 0, -0.16, -2.52, 0.35][i];
+    pitch = [0.23, 1.36, -0.44, -0.31, -0.56][i];
+    if (i === 1) setView(false);
   } else if (site.index === 40) {
     heading = [-1.9, Math.PI, 0, Math.PI, -Math.PI / 2][i];
     pitch = [-0.18, 0, -0.12, 0, -0.08][i];
@@ -1182,6 +1369,7 @@ function teleport(i) {
 }
 
 function menu(which) {
+  if (loading) return;
   if (!scene) return;
   syncAddress();
   release();
@@ -1191,7 +1379,7 @@ function menu(which) {
   conditionButton.setAttribute("aria-pressed", false);
   $("hud").hidden = false;
   $("hud").inert = true;
-  $("close").hidden = air <= 0;
+  $("close").hidden = !canDive();
   sound?.pause();
   save();
   const box = $("panel");
@@ -1220,7 +1408,7 @@ function menu(which) {
     box.innerHTML =
       '<div class="atlasBrand"><svg viewBox="0 0 44 36"><path d="M2 18C9 17 13 7 23 7s12 8 19 8M3 24c9 0 13-9 20-9 6 0 11 7 17 7M8 29c6 0 9-6 15-6 4 0 9 5 13 5"/></svg>Kritin Dive Thailand</div>';
     tabs();
-    action("×", air > 0 ? resume : () => menu("finish"), "atlasClose");
+    action("×", canDive() ? resume : () => menu("finish"), "atlasClose");
     box.lastElementChild.setAttribute("aria-label", "Close map");
     $("close").hidden = true;
   }
@@ -1285,6 +1473,17 @@ function menu(which) {
       );
       action("Teleport", () => teleport(i), "jump", row);
     });
+    if (site.index === 40)
+      action(
+        "Track WWII bomb remnants",
+        () => {
+          destination = "bombs";
+          if (aboard) jump();
+          resume();
+        },
+        "",
+        $("list"),
+      );
     if (destination !== null)
       action(
         "Stop tracking",
@@ -1405,7 +1604,7 @@ function menu(which) {
       select: start,
       sail,
       board,
-      resume: air > 0 ? resume : () => start(site),
+      resume: canDive() ? resume : () => start(site),
       action,
     });
     return;
@@ -1495,7 +1694,8 @@ function menu(which) {
       deepest: maxDepth.toFixed(1),
       found: found.size,
       aboard,
-      ended: which === "finish",
+      ended: !canDive() || which === "finish",
+      hp: health.hp,
       menu,
       board: aboard ? jump : board,
       jumpToBoat,
@@ -1509,7 +1709,7 @@ function menu(which) {
     });
     return;
   }
-  if (air > 0)
+  if (canDive())
     action(aboard ? "Back to boat" : "Resume dive", resume, "primary");
   box.scrollTop = 0;
 }
@@ -1520,6 +1720,9 @@ function action(label, fn, css = "", parent = $("panel")) {
   button.onclick = fn;
   parent.append(button);
 }
+$("wreckHint").onclick = () => {
+  if (site.index === 40 && !jumping) teleport(7);
+};
 $("return").onclick = jumpToBoat;
 $("board").onclick = board;
 $("wide").onclick = () => zoom(false);
@@ -1537,7 +1740,7 @@ $("pause").onclick = () => menu("pause");
 $("map").onclick = () => menu("sites");
 $("place").onclick = () => menu("sites");
 $("overlay").onclick = (e) => {
-  if (e.target === $("overlay") && air > 0) resume();
+  if (e.target === $("overlay") && canDive()) resume();
 };
 function photo() {
   drawScene(scene, camera, quality);
@@ -1597,7 +1800,7 @@ $("speed").onclick = () => {
 $("audio").onclick = () => {
   sound ??= createSound();
   audible = !audible;
-  if (audible) sound.play(elapsed, aboard || surfaceMode);
+  if (audible && !loading) sound.play(elapsed, aboard || surfaceMode);
   else sound.pause();
   $("soundIcon").setAttribute(
     "d",
@@ -1607,6 +1810,7 @@ $("audio").onclick = () => {
 };
 
 window.onkeydown = (e) => {
+  if (loading) return;
   if (e.target.tagName === "SELECT" && !["Escape", "KeyF"].includes(e.code))
     return;
   if (
@@ -1624,31 +1828,31 @@ window.onkeydown = (e) => {
     shareSpot();
     return;
   }
-  if (e.code === "KeyB" && !e.repeat && air > 0) {
+  if (e.code === "KeyB" && !e.repeat && canDive()) {
     jumpToBoat();
     return;
   }
   if (e.code === "Escape" || e.code === "KeyP") {
     if (!e.repeat) {
-      if (panel && air > 0) resume();
+      if (panel && canDive()) resume();
       else if (!panel) menu("pause");
     }
     return;
   }
-  if ((e.code === "KeyM" || e.code === "Tab") && air > 0) {
+  if ((e.code === "KeyM" || e.code === "Tab") && canDive()) {
     e.preventDefault();
     if (!e.repeat) panel === "sites" ? resume() : menu("sites");
     return;
   }
-  if (e.code === "KeyT" && !e.repeat && air > 0) {
+  if (e.code === "KeyT" && !e.repeat && canDive()) {
     panel === "map" ? resume() : menu("map");
     return;
   }
-  if (e.code === "Digit0" && !e.repeat && air > 0) {
+  if (e.code === "Digit0" && !e.repeat && canDive()) {
     teleport(-1);
     return;
   }
-  if (specials[site.index] && e.code === "Digit6" && !e.repeat && air > 0) {
+  if (specials[site.index] && e.code === "Digit6" && !e.repeat && canDive()) {
     teleport(5);
     return;
   }
@@ -1656,7 +1860,7 @@ window.onkeydown = (e) => {
     /^Digit[789]$/.test(e.code) &&
     extraViews(site)[Number(e.code.slice(-1)) - 7] &&
     !e.repeat &&
-    air > 0
+    canDive()
   ) {
     teleport(Number(e.code.slice(-1)) - 1);
     return;
@@ -1777,26 +1981,25 @@ for (const control of document.querySelectorAll("[data-key]")) {
 }
 let previous = 0;
 function tick(time) {
+  if (loading) {
+    previous = 0;
+    requestAnimationFrame(tick);
+    return;
+  }
   if (!panel) frame(previous ? clamp((time - previous) / 1000, 0, 0.24) : 0);
-  if (!panel && !jumping && worldTime - lastAddress > 1.5) syncAddress();
+  if (!loading && !panel && !jumping && worldTime - lastAddress > 1.5)
+    syncAddress();
   previous = time;
   requestAnimationFrame(tick);
 }
-loadSurfaces()
-  .then((images) => {
-    surfaces = images;
-    const entry = new URLSearchParams(location.search);
-    const skip = entry.get("scene");
-    const destinationSite = sites.find((s) => s.name === entry.get("site"));
-    const initial =
-      destinationSite ??
-      (skip === "chang" ? sites.find((s) => s.index === 10) : sites[0]);
-    start(initial, null, readPosition(entry, initial));
-    if (skip === "regions") menu("sites");
-    requestAnimationFrame(tick);
-  })
-  .catch((error) => {
-    $("loading").textContent =
-      "Unable to load the reef. Reload the game to try again.";
-    console.error(error);
-  });
+const entry = new URLSearchParams(location.search);
+const skip = entry.get("scene");
+const destinationSite = sites.find((s) => s.name === entry.get("site"));
+const initial =
+  destinationSite ??
+  (skip === "chang" ? sites.find((s) => s.index === 10) : sites[0]);
+start(initial, null, readPosition(entry, initial)).then(() => {
+  if (loading) return;
+  if (skip === "regions") menu("sites");
+  requestAnimationFrame(tick);
+});

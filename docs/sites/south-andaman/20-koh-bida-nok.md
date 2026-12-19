@@ -18,11 +18,12 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **5–20+ m*
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nok/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#20--koh-bida-nok) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#20--koh-bida-nok) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
 Additional references from the site notes
 
 - [Phoenix Divers](https://www.phoenixdivers-kohlanta.com/koh-lanta-dive-sites/koh-bida-nok-diving/)
+- [Scuba Cat](https://www.scubacat.com/en/eco_portal/dive_sites/phi_phi/Koh_Bidah_Nok.php)
 
 The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/).
 
@@ -51,6 +52,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/20-koh-bida-nok.jpg) · Use **6** for **Butterflyfish ledge**. Leave the sheltered southern bay for the long finger of reef on the west side. Follow the limestone wall north, then round the island to the shallow eastern plateau.
+
+The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. A pair of butterflyfish and smaller reef fish appear in two views with different clarity.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **13,714 swimmers**, **77 macro animals** and **8,294 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

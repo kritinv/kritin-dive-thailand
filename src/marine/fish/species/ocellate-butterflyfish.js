@@ -4,6 +4,7 @@ import { reefResident } from "../fish-families.js";
 // Parachaetodon ocellatus
 export const ocellateButterflyfish = reefResident({
   name: "Ocellate butterflyfish",
+  gait: ["reef", 0.07, 0.61, 0.141],
   build: discFish("ocellate", 0.272),
   length: 0.149,
   count: 2,
@@ -11,7 +12,6 @@ export const ocellateButterflyfish = reefResident({
   reefRange: [5, 23],
   homeRadius: 1.61,
   cruiseSpeed: 0.183,
-  motion: 0.68,
   hovering: true,
   paint: `
   color=ivory;

@@ -1,9 +1,125 @@
 import * as T from "three";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 
 export function generator(seed) {
   return () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
     return (seed >>> 0) / 4294967296;
+  };
+}
+
+// Weld the sphere before displacing it. The triplanar stone material needs
+// no UV seams, so neighbouring faces can share a continuous worn edge.
+function granite(detail, form, noise) {
+  const raw = new T.IcosahedronGeometry(1, detail);
+  raw.deleteAttribute("normal");
+  raw.deleteAttribute("uv");
+  const rock = mergeVertices(raw);
+  raw.dispose();
+  const pos = rock.attributes.position;
+  const tint = new T.BufferAttribute(new Float32Array(pos.count * 3), 3);
+  // A rounded cobble, a split slab and a block with two cleaved faces.
+  // Keep the broad cuts in the same places at both mesh resolutions.
+  const power = [2.14, 2.63, 2.39][form];
+  const offset = 11.35 * form;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i),
+      y = pos.getY(i),
+      z = pos.getZ(i);
+    const grain = noise(x * 1.94 + z + offset, y * 2.31 - z);
+    const chips = noise(z * 5.11 - y, x * 4.82 + y + offset);
+    const shape =
+      (Math.abs(x) ** power + Math.abs(y) ** power + Math.abs(z) ** power) **
+      (-1 / power);
+    const face =
+      form === 0
+        ? 0.88 * x + 0.34 * y - 0.33 * z
+        : form === 1
+          ? y + 0.16 * x
+          : 0.76 * z - 0.59 * x + 0.27 * y;
+    const bevel = form === 2 ? 0.83 * y + 0.57 * x : -z + 0.24 * y;
+    const radius = Math.min(
+      shape + 0.128 * grain,
+      (form === 1 ? 0.79 : 0.89) / Math.max(0.4, face),
+      0.94 / Math.max(0.4, bevel),
+    );
+    // Localised fracture along an oblique seam, with a chipped lip.
+    const seam = Math.abs(
+      x +
+        0.36 * z +
+        (0.34 - form * 0.24) * y +
+        0.07 * chips +
+        form * 0.24 -
+        0.26,
+    );
+    const cut =
+      (1 - T.MathUtils.smoothstep(seam, 0.008, 0.17)) *
+      T.MathUtils.smoothstep(y - 0.48 * z, -0.27, 0.66);
+    const r = radius + 0.036 * chips - cut * (form === 1 ? 0.144 : 0.083);
+    pos.setXYZ(i, x * r, y * r, z * r);
+    const light = 1 + 0.08 * chips - 0.38 * cut;
+    tint.setXYZ(i, light, light, light);
+  }
+  rock.setAttribute("color", tint);
+  rock.computeVertexNormals();
+  rock.computeBoundingSphere();
+  return rock;
+}
+
+// Only rebuild a family's two instance buffers when a stone crosses a
+// distance boundary. A little hysteresis keeps camera bob from flipping LOD.
+function stoneBatches(scene, material, items, form, noise) {
+  const meshes = [1, 5].map((detail) => {
+    const mesh = new T.InstancedMesh(
+      granite(detail, form, noise),
+      material,
+      items.length,
+    );
+    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    mesh.count = 0;
+    scene.add(mesh);
+    return mesh;
+  });
+  function fill() {
+    for (const mesh of meshes) mesh.count = 0;
+    for (const item of items) {
+      if (item.level < 0) continue;
+      const mesh = meshes[item.level];
+      mesh.setMatrixAt(mesh.count, item.matrix);
+      mesh.setColorAt(mesh.count++, item.color);
+    }
+    for (const mesh of meshes) {
+      mesh.visible = mesh.count > 0;
+      if (!mesh.visible) continue;
+      mesh.boundingSphere = null;
+      for (const attr of [mesh.instanceMatrix, mesh.instanceColor]) {
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0, mesh.count * attr.itemSize);
+        attr.needsUpdate = true;
+      }
+    }
+  }
+  // Macro life checks every stone's footprint before the first camera pass.
+  fill();
+  return (eye, range) => {
+    let changed = false;
+    for (const item of items) {
+      const d2 = eye.distanceToSquared(item.position);
+      const limit = range + item.radius;
+      const near = item.close + (item.level === 1 ? 0.75 : 0);
+      const level =
+        d2 < near * near
+          ? 1
+          : d2 < limit * limit ||
+              (eye.y > 0 && item.position.y + item.radius > -0.5)
+            ? 0
+            : -1;
+      if (level !== item.level) {
+        changed = true;
+        item.level = level;
+      }
+    }
+    if (changed) fill();
   };
 }
 
@@ -170,22 +286,12 @@ export function createFloor(site) {
         mesh.visible =
           mesh.geometry.boundingBox.distanceToPoint(position) < range ||
           (position.y > 0 && mesh.geometry.boundingBox.max.y > -0.5);
+      for (const update of stones) update(position, range);
     };
-    // Rounded, fractured granite outcrops break up the height field.
-    const rock = new T.IcosahedronGeometry(1, 1);
-    const pos = rock.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i),
-        y = pos.getY(i),
-        z = pos.getZ(i);
-      const r = 1 + noise(x * 2 + z, y * 2 - z) * 0.16;
-      pos.setXYZ(i, x * r, Math.sign(y) * Math.abs(y) ** 0.75 * r, z * r);
-    }
-    rock.computeVertexNormals();
-    const stones = new T.InstancedMesh(rock, new T.MeshLambertMaterial(), 1400);
-    cover(stones.material);
+    const stone = new T.MeshLambertMaterial({ vertexColors: true });
+    cover(stone);
+    const forms = [[], [], []];
     const obj = new T.Object3D();
-    let count = 0;
     for (let i = 0; i < 1400; i++) {
       const x = (random() - 0.5) * site.radius * 1.65,
         z = (random() - 0.5) * site.radius * 1.65;
@@ -197,16 +303,20 @@ export function createFloor(site) {
       obj.scale.set(r * 1.35, r * 0.72, r);
       obj.rotation.set(random() * 0.4, random() * 6.28, random() * 0.42);
       obj.updateMatrix();
-      stones.setMatrixAt(count, obj.matrix);
-      stones.setColorAt(
-        count++,
-        c
+      forms[i % forms.length].push({
+        matrix: obj.matrix.clone(),
+        position: obj.position.clone(),
+        radius: r * 1.78,
+        close: Math.min(18, 2.4 + 19 * r),
+        level: 0,
+        color: new T.Color()
           .set([0x6a5945, 0x7a7356, 0x5a503e, 0x877963][i % 4])
           .multiplyScalar(0.55 + random() * 0.6),
-      );
+      });
     }
-    stones.count = count;
-    scene.add(stones);
+    const stones = forms.map((items, form) =>
+      stoneBatches(scene, stone, items, form, noise),
+    );
   };
   return floor;
 }

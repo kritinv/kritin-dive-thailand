@@ -22,7 +22,7 @@ The [game preset](../../visibility.md) is **8 m**. The guide gives **5–15 m**.
 
 [Seafari Pattaya](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) · Seasonal range for the wreck. The [Thai Scuba survey](https://thai-scuba.com/wp/project/suddhadib-resurrection/) reports 6–8 m on average.
 
-[Wreck details](../../wrecks.md#40--hardeep) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san) · [Hull and descent line](../../hardeep.md)
+[Wreck details](../../wrecks.md#40--hardeep) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#40--hardeep--ss-suddhadib) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san) · [Hull and descent line](../../hardeep.md)
 
 Additional references from the site notes
 
@@ -57,6 +57,8 @@ The gallery informs the hull layout. Interior connections and the five-stop sequ
 ## In the simulation
 
 [Game preview](../../../assets/previews/40-hardeep-ss-suddhadib.jpg) · Use **6** for **Foremast**. The steamer rests on its starboard side. Swim along the upper hull from the bow, then look through the portholes into the forward hold known as the Cathedral.
+
+The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. The mast and hold attract groups, while filmed close-ups show few fish in heavy haze.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **11,385 swimmers**, **34 macro animals** and **94 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const yellowBarracuda = {
   name: "Yellowtail barracuda",
+  gait: ["barracuda", 0.101, 0.84, 0.0583],
   pursuit: true,
   build: reefFish(0.062, true),
   length: 0.448,

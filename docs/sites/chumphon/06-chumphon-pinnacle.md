@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **10–40 m*
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) · Lower part of the range. [Big Blue](https://www.bigbluediving.com/koh-tao-dive-sites/chumphon-pinnacle-dive-site/) gives a narrower 15–30 m range. [Diving in Thailand](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/chumphon-pinnacle/) reports 10–15 m in plankton blooms.
 
-[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Location notes](../../geography.md#6--chumphon-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6--chumphon-pinnacle) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#6--chumphon-pinnacle) · [Location notes](../../geography.md#6--chumphon-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -59,7 +59,9 @@ Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Roc
 
 [Game preview](../../../assets/previews/06-chumphon-pinnacle.jpg) · Use **6** for **Scad wall**. Swim north over the anemone gardens, then circle back along the western face to find the shoals at Barracuda Rock.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,254 swimmers**, **74 macro animals** and **7,005 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+The [typical fish density](../../fish-density.md) starts at **80%** of a very busy day in this scene. Two films show dense banks passing the wall, and the operator reports successive schools.
+
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,254 swimmers**, **74 macro animals** and **7,718 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

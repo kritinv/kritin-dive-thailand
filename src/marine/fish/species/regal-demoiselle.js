@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Neopomacentrus cyanomos
 export const regalDemoiselle = reefResident({
   name: "Regal demoiselle",
+  gait: ["damsel", 0.087, 0.53, 0.159],
   build: damselBody(false, 0.154, 0.171, 0.093),
   length: 0.088,
   count: 18,
@@ -13,7 +14,6 @@ export const regalDemoiselle = reefResident({
   reefRange: [3, 26],
   homeRadius: 1.62,
   cruiseSpeed: 0.232,
-  motion: 0.685,
   hovering: true,
   paint: `
   color=mix(vec3(.686,.693,.716),vec3(.132,.317,.405),smoothstep(-.127,.151,y));

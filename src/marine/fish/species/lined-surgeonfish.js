@@ -2,6 +2,7 @@ import { reefResident, tangBody } from "../fish-families.js";
 
 export const surgeon = reefResident({
   name: "Lined surgeonfish",
+  gait: ["reef", 0.063, 0.39, 0.156],
   build: tangBody,
   length: 0.277,
   count: 3,

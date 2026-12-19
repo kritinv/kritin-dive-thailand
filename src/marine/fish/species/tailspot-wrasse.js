@@ -2,10 +2,10 @@ import { reefResident, roundtailFish } from "../fish-families.js";
 
 export const tailspotWrasse = reefResident({
   name: "Tailspot wrasse",
+  gait: ["wrasse", 0.043, 0.63, 0.126],
   build: roundtailFish("wrasse"),
   length: 0.108,
   count: 3,
-  motion: 0.36,
   paint: `
   vec3 jade=vec3(.082,.683,.632),salmon=vec3(.879,.373,.225);
   float row=y+.045*x*x+.006*sin(21.*x);

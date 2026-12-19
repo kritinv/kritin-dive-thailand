@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const glassfish = {
   name: "Glassfish",
+  gait: ["school", 0.109, 0.67, 0.0931],
   cadence: 1.9,
   build: reefFish(0.099, true),
   length: 0.107,

@@ -2,11 +2,11 @@ import { ribbonBody } from "../fish-geometry.js";
 
 export const youngPinnate = {
   name: "Juvenile pinnate batfish",
+  gait: ["batfish", 0.037, 0.67, 1.185],
   build: ribbonBody,
   length: 0.097,
   period: 0.877,
   batfish: true,
-  styleHeight: 1.185,
   juvenile: true,
   pattern: `
     vec3 color=vec3(.039,.034,.066)+.013*sin(y*49.+x*23.);

@@ -117,6 +117,19 @@ test("surface links preserve every site’s conditions and negative starting tim
   }
 });
 
+test("links with an explicit fish density override the typical site preset", () => {
+  const q = new URLSearchParams({ site: site.name, x: "0", z: "1", depth: "9" });
+  const restore = () => ({ ...defaults(site), ...readPosition(q, site).options });
+  assert.equal(restore().fish, defaults(site).fish);
+  assert.ok(restore().fish < 100);
+  for (const fish of [100, 0, 43]) {
+    q.set("fish", String(fish));
+    assert.equal(restore().fish, fish);
+  }
+  q.set("fish", "101");
+  assert.equal(restore().fish, defaults(site).fish);
+});
+
 test("unknown maps and malformed coordinates cannot place the player", () => {
   const parse = (fields) =>
     readPosition(new URLSearchParams({ site: site.name, ...fields }), site);

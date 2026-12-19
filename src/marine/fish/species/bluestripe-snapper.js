@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const snapper = {
   name: "Bluestripe snapper",
+  gait: ["school", 0.107, 0.56, 0.1336],
   build: reefFish(0.156),
   length: 0.27,
   period: 0.58,

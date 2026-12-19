@@ -3,10 +3,10 @@ import { reefResident } from "../fish-families.js";
 
 export const orangeTrigger = reefResident({
   name: "Orange-lined triggerfish",
+  gait: ["trigger", 0.025, 0.47, 0.174],
   build: triggerBody,
   length: 0.206,
   count: 1,
-  motion: 0.19,
   paint: `
   vec3 orange=vec3(.972,.479,.088);
   float curve=x+.679*y+.54*y*y;

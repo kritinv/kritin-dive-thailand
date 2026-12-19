@@ -4,11 +4,11 @@ import { reefResident } from "../fish-families.js";
 // Distinctive mosaic-like scales, high-set eyes and contrasting fin edges.
 export const titan = reefResident({
   name: "Titan triggerfish",
+  gait: ["trigger", 0.026, 0.56, 0.174],
   build: triggerBody,
   length: 0.536,
   count: 1,
   graze: true,
-  motion: 0.19,
   paint: `
   float tile=freckles(p.xy*vec2(24.,33.),.432);
   color=mix(vec3(.265,.303,.162),vec3(.679,.642,.303),tile);

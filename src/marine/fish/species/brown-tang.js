@@ -4,6 +4,7 @@ import { reefResident } from "../fish-families.js";
 // Zebrasoma scopas
 export const brownTang = reefResident({
   name: "Brown tang",
+  gait: ["reef", 0.065, 0.56, 0.141],
   build: discFish("scopas", 0.241),
   length: 0.171,
   count: 3,
@@ -11,7 +12,6 @@ export const brownTang = reefResident({
   reefRange: [3, 19],
   homeRadius: 1.58,
   cruiseSpeed: 0.205,
-  motion: 0.62,
   graze: true,
   paint: `
   color=mix(vec3(.153,.097,.048),vec3(.769,.609,.238),smoothstep(-.192,.363,x));

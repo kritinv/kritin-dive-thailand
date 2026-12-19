@@ -2,12 +2,12 @@ import { reefResident, hindShape, hindFace } from "../fish-families.js";
 
 export const chocolateHind = reefResident({
   name: "Chocolate hind",
+  gait: ["grouper", 0.078, 0.81, 0.162],
   build: hindShape,
   length: 0.21,
   count: 1,
   sites: [6, 7, 11, 12, 14, 16, 18, 19, 30, 31, 40],
   scarce: false,
-  motion: 0.604,
   paint:
     `
   float band=abs(fract((x-.094*y+.006*sin(29.*x))*12.)-.5);

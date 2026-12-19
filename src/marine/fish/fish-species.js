@@ -1,7 +1,9 @@
 import * as THREE from "three";
 import { whale } from "./species/whale-shark.js";
 import { leopard } from "./species/leopard-shark.js";
-import { ray } from "./species/oceanic-manta-ray.js";
+import { swimmingProfile, fishSwim } from "./locomotion.js";
+import { sharkUniforms, sharkSwim } from "./shark-swim.js";
+import { ray, mantaSwim } from "./species/oceanic-manta-ray.js";
 import { fusilier } from "./species/yellowback-fusilier.js";
 import { scissortail } from "./species/scissortail-fusilier.js";
 import { yellowtail } from "./species/yellowtail-fusilier.js";
@@ -220,7 +222,7 @@ const residentPaint = `
 
 // A travelling bend passes down the spine. Adjust normals with the derivative
 // of the displacement so specular highlights turn with the caudal fin.
-function skin(species, clock) {
+function skin(species, clock, spine) {
   const residentFish = species.style !== undefined;
   const material = new THREE.MeshPhongMaterial({
     shininess: 40,
@@ -233,101 +235,33 @@ function skin(species, clock) {
     shader.uniforms.swimTime = clock;
     if (residentFish) {
       shader.uniforms.reefSpecies = { value: species.style };
-      shader.uniforms.finMotion = {
-        value: species.motion ?? 0.76,
-      };
     }
-    const swim =
-      species === ray
-        ? `
-      float span=abs(position.z)*2.;
-      float wave=phase-1.6*span+position.x*3.;
-      float lift=.26*sin(wave)*span*span;
-      float slope=sign(position.z)*.52*span*(2.*sin(wave)-1.6*span*cos(wave));
-      objectNormal.z-=slope*objectNormal.y;
-      vec3 displacement=vec3(0.,lift,-position.z*.78*lift*lift);
-    `
-        : species.tuna
-          ? `
-      // Thunniform propulsion. A small head reaction balances the
-      // sweeping peduncle. The tail follows with a delayed rotation.
-      float u=clamp((.112-position.x)/.612,0.,1.);
-      float wave=phase+position.x*5.6;
-      float sway=amplitude*(.082*u*u*sin(wave)+.009*position.x*sin(phase));
-      float slope=amplitude*(.082*u*(5.6*u*cos(wave)-3.268*sin(wave))+.009*sin(phase));
-      objectNormal.x-=slope*objectNormal.z;
-      vec3 displacement=vec3(1.22*sway*sway,0.,sway);
-    `
-          : `
-      float flex=clamp(.47-position.x,0.,1.);
-      float wave=phase+position.x*5.27;
-      float sway=amplitude*.134*flex*flex*sin(wave);
-      float slope=amplitude*.134*flex*(5.27*flex*cos(wave)-2.*sin(wave));
-      objectNormal.x-=slope*objectNormal.z;
-      vec3 displacement=vec3(1.86*sway*sway,0.,sway);
-    `;
-    const fins = [jack, spottedTrevally, giantTrevally].includes(species)
-      ? `
-      // Fold the paired pectoral fins during the power stroke and flare
-      // them in the glide. The posterior tip trails the root of the fin.
-      if(section>1.5){
-        float tip=smoothstep(.07,.186,abs(position.z));
-        float lift=phase*.68-2.3*tip;
-        float flare=.043*cos(lift)+.034*sin(burst);
-        displacement.z+=sign(position.z)*tip*flare;
-        displacement.y+=tip*(.035+.038*sin(lift));
-        displacement.x+=tip*.34*flare;
-        objectNormal.y+=tip*.17*sin(lift);
-      }else if(section>.5&&position.x>-.26){
-        float tip=smoothstep(.129,.233,abs(position.y));
-        displacement.z+=tip*.012*sin(phase+position.x*10.);
-      }else if(section<.5){
-        float gill=smoothstep(.174,.26,position.x)*(1.-smoothstep(.26,.345,position.x));
-        displacement.z+=position.z*gill*(.029+.029*sin(phase*.92));
-      }
-    `
-      : species.batfish
-        ? `
-      // Small pectoral strokes hold station. Taller juvenile fins send a
-      // travelling wave out to their soft tips independently of the tail.
-      displacement*=.38;
-      objectNormal.x+=.62*slope*objectNormal.z;
-      if(section>1.5){
-        float paddle=smoothstep(.063,.137,abs(position.z));
-        displacement.z+=sign(position.z)*paddle*.054*sin(phase*2.);
-        displacement.y+=paddle*.041*cos(phase*2.-.58);
-      } else if(section>.5){
-        float span=smoothstep(.192,${species.styleHeight.toFixed(3)},abs(position.y));
-        float waveFin=phase*1.48+position.x*7.1-abs(position.y)*4.53;
-        displacement.z+=span*${species.juvenile ? ".159" : ".047"}*sin(waveFin);
-        displacement.x+=span*.028*cos(waveFin);
-      }
-    `
-        : residentFish
-          ? `
-      // Oar-like pectoral strokes and a travelling ripple along opposed
-      // dorsal and anal fins. Triggers hold the trunk almost rigid.
-      displacement*=finMotion;
-      objectNormal.x+=(1.-finMotion)*slope*objectNormal.z;
-      if(section>1.5){
-        float tip=smoothstep(.064,.166,abs(position.z));
-        displacement.z+=sign(position.z)*.043*tip*sin(phase*1.63);
-        displacement.y+=.059*tip*cos(phase*1.63-.48);
-        displacement.x+=.029*tip*sin(phase*1.63+.31);
-      } else if(section>.5){
-        float blade=smoothstep(.09,.285,abs(position.y));
-        displacement.z+=blade*.062*(1.-finMotion)*sin(phase*2.2+position.x*19.);
-        if(position.y>.312){
-          float trail=position.y-.312;
-          displacement.z+=trail*.29*sin(phase-7.*trail);
-          displacement.y+=trail*.116*cos(phase-7.*trail);
-        }
-      }
-    `
-          : "";
+    let declarations = "",
+      swim;
+    if (spine) {
+      shader.uniforms.spine = { value: spine.bones };
+      shader.uniforms.stroke = { value: spine.controls };
+      declarations =
+        sharkUniforms +
+        "const float finRoot=" +
+        species.spine.finRoot +
+        ";\n" +
+        "const float finLength=" +
+        species.spine.finLength +
+        ";\n";
+      swim = sharkSwim;
+    } else if (species === ray) {
+      swim = mantaSwim;
+    } else {
+      shader.uniforms.gait = {
+        value: new THREE.Vector4(...swimmingProfile(species)),
+      };
+      declarations = "uniform vec4 gait; attribute vec3 effort;";
+      swim = fishSwim;
+    }
     shader.vertexShader =
       `
-      ${residentFish ? "uniform float finMotion;" : ""}
+      ${declarations}
       varying vec3 skinPoint;
       varying float skinSection;
       varying float hueShift;
@@ -344,9 +278,7 @@ function skin(species, clock) {
         float burst=pace*.154+beat.y*1.63;
         float phase=pace+beat.y+.86*sin(burst)+.31*sin(pace*.27+beat.y);
         float amplitude=.87+.17*cos(burst)+.072*sin(beat.y+pace*.071);
-        ` +
-            swim +
-            fins,
+        ` + swim,
         )
         .replace(
           "#include <begin_vertex>",

@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Pomacentrus moluccensis
 export const lemonDamsel = reefResident({
   name: "Lemon damsel",
+  gait: ["damsel", 0.08, 0.56, 0.159],
   build: damselBody(false, 0.191, 0.14, 0.032),
   length: 0.065,
   count: 9,
@@ -13,7 +14,6 @@ export const lemonDamsel = reefResident({
   reefRange: [2, 18],
   homeRadius: 0.77,
   cruiseSpeed: 0.137,
-  motion: 0.62,
   hovering: true,
   paint: `
   color=mix(vec3(1.,.931,.402),vec3(1.,.645,.03),smoothstep(-.14,.181,y));

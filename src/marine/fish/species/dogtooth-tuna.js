@@ -3,6 +3,7 @@ import { tunaPattern } from "../fish-families.js";
 
 export const dogtooth = {
   name: "Dogtooth tuna",
+  gait: ["tuna", 0.087, 0.12, 0.101],
   hunting: true,
   build: dogtoothBody,
   length: 1.12,

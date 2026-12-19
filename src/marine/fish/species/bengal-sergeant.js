@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Abudefduf bengalensis
 export const bengalSergeant = reefResident({
   name: "Bengal sergeant",
+  gait: ["damsel", 0.081, 0.51, 0.159],
   build: damselBody(false, 0.209, 0.164, 0.039),
   length: 0.139,
   count: 13,
@@ -13,7 +14,6 @@ export const bengalSergeant = reefResident({
   reefRange: [2, 21],
   homeRadius: 1.4,
   cruiseSpeed: 0.211,
-  motion: 0.61,
   hovering: true,
   paint: `
   color=mix(vec3(.916,.925,.897),vec3(.489,.581,.605),smoothstep(-.14,.206,y));

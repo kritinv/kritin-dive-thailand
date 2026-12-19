@@ -2,6 +2,7 @@ import { reefResident, rabbitBody } from "../fish-families.js";
 
 export const java = reefResident({
   name: "Java rabbitfish",
+  gait: ["reef", 0.072, 0.54, 0.156],
   build: rabbitBody,
   length: 0.259,
   count: 17,

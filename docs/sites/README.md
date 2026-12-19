@@ -23,6 +23,6 @@ Guide ranges can describe an entire island group. The simulation chooses a start
 
 ## Updating the records
 
-Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. New site sections in the wreck, wildlife, island or geography notes use `## 11 · HTMS Sattakut` with the matching game ID. Keep unverified leads in the [review queue](../review-queue.md).
+Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. The [Gulf audit](../gulf-audit.md) and other site notes use headings like `## 11 · HTMS Sattakut` with the matching game ID. The [Andaman audit](../andaman-audit.md) uses one row per site in its regional table. Keep unverified leads in the [review queue](../review-queue.md).
 
 Run `npm run inventory` after changing wildlife, then `npm run sources`. Commit the generated records together with their inputs. Run `npm run check:sources` to check the records against the notes offline. The check cannot test whether a publisher still offers a video.

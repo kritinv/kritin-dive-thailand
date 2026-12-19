@@ -3,12 +3,12 @@ import { reefResident } from "../fish-families.js";
 
 export const clownTriggerfish = reefResident({
   name: "Clown triggerfish",
+  gait: ["trigger", 0.021, 0.52, 0.174],
   build: triggerBody,
   length: 0.31,
   count: 1,
   sites: [2, 24, 26],
   scarce: true,
-  motion: 0.156,
   paint: `
   color=ink;
   if(y<.017+.37*x*x && x<.27 && x>-.269){

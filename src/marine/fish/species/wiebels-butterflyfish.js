@@ -2,6 +2,7 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const hongKong = reefResident({
   name: "Wiebel’s butterflyfish",
+  gait: ["reef", 0.067, 0.62, 0.141],
   build: butterflyBody,
   length: 0.148,
   count: 7,

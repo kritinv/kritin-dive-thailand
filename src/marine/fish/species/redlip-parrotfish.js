@@ -2,11 +2,11 @@ import { reefResident, parrotBody } from "../fish-families.js";
 
 export const redlip = reefResident({
   name: "Redlip parrotfish",
+  gait: ["wrasse", 0.051, 0.54, 0.178],
   build: parrotBody,
   length: 0.423,
   count: 3,
   graze: true,
-  motion: 0.52,
   paint: `
   color=mix(vec3(.14,.726,.493),vec3(.059,.316,.327),smoothstep(-.164,.148,x));
   if(x<.214)color+=vec3(.162,.084,.023)*freckles(p.xy*24.,.432);

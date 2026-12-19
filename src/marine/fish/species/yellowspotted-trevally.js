@@ -2,6 +2,7 @@ import { trevally } from "../fish-geometry.js";
 
 export const spottedTrevally = {
   name: "Yellowspotted trevally",
+  gait: ["trevally", 0.11, 0.49, 0.181],
   hunting: true,
   build: trevally,
   length: 0.72,

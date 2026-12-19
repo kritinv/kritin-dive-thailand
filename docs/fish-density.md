@@ -1,0 +1,61 @@
+# Typical school sizes
+
+Open **Conditions** with **F**. The fish slider starts at the site's **Typical** setting. Move it to **100%** for a particularly busy day or **0%** to hide swimming groups. **Reset site conditions** restores the local estimate. Switching sites applies the new site's estimate. A shared dive link can explicitly restore a different value.
+
+The percentages scale the game's own [full populations](wildlife.md). For example, a school of 500 at 70% has 350 members. Small groups round to whole animals, so a solitary fish can still appear. [Seasonal encounters](encounters.md) decide which groups are present. A slider value of 70% says nothing about the chance of meeting a whale shark.
+
+The [settings](../src/controls/conditions.js) use broad bands. Scattered fish and small groups suggest 50–55%, mixed reef activity 60–65%, and abundant or tightly packed schools 70–80%. These are illustrative choices relative to each scene's busy-day population. A higher percentage need not mean more fish than at another site. Visibility, framing and editing all affect how full a view looks. The sources lack repeated counts over known areas and seasons, so these values cannot establish real daily averages.
+
+## Evidence for the estimates
+
+The [site records](sites/README.md) link each scene to its timestamped observations. The table follows the [first twenty sites](references-gulf.md), [Andaman sites 20–29](references-andaman.md), [outer Gulf sites](references-outer-gulf.md) and [island and patrol boat additions](references-additions.md). Aquatic life outside a sampled frame can differ substantially.
+
+Reports add context where video framing limits the view. [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/richelieu-rock/) describes schooling activity at Richelieu Rock. [Sairee Cottage](https://www.saireecottagediving.com/chumphon-pinnacle-thailand/) describes successive groups at Chumphon Pinnacle. [Dive Happy](https://divehappy.com/diving-htms-chang-and-alahambra-rock-march-2021/) places the dense gathering at HTMS Chang outside the tower. [Underwater Clicks](https://www.underwaterclicks.com/htms-sattakut-wreck-dive-koh-tao-thailand/) reports large schools at Sattakut, and [Seafari](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) describes fish around Hardeep’s mast and hold. The [Losin evidence](fish.md) and [FreedomDIVE island guide](https://www.freedomdive.com/th/dive_location/ranped-rankai) do not resolve differences within each pair of scenes.
+
+| ID | Site | Typical | Basis and uncertainty |
+| --- | --- | ---: | --- |
+| 0 | Richelieu Rock | 80% | Small schooling fish obscure the reef edge in the film. The operator also describes schooling around the rock. |
+| 1 | Koh Bon West Ridge | 70% | The island chapter shows a packed school along the slope and looser fish farther out. The ridge location is uncertain. |
+| 2 | Koh Tachai Pinnacle | 70% | The Tachai chapter shows many silvery fish near the bottom and small groups in branching coral. |
+| 3 | Elephant Head Rock | 50% | The exposed granite channel has few visible fish. The later close-up follows a single animal. |
+| 4 | Hin Daeng | 60% | Small fish are dispersed along the slope. Buffering makes the exact sample times uncertain. |
+| 5 | Hin Muang | 55% | The sampled drop shows scattered individuals in blue haze. |
+| 6 | Chumphon Pinnacle | 80% | Two films show dense banks passing the wall, and the operator reports successive schools. |
+| 7 | Sail Rock | 75% | A tightly packed barracuda school fills a view, with separate passes by larger fish. |
+| 8 | Shark Point | 75% | A yellow-striped school partly obscures a diver, with other views focused on individual animals. |
+| 9 | King Cruiser Wreck | 75% | Schools pass over the wreck and smaller groups cluster around the ladder and deck fittings. |
+| 10 | HTMS Chang | 70% | The tower can hold large schools outside, while the filmed passages have few visible fish. |
+| 11 | HTMS Sattakut | 65% | Reports of abundant fusiliers contrast with loose groups around the guns in the films. |
+| 12 | Southwest Pinnacle | 75% | Numerous small fish gather over the summit and a second school passes the rock. |
+| 13 | White Rock | 60% | Butterflyfish gather on the slope, with scattered individuals behind the turtle. |
+| 14 | Green Rock | 60% | Small groups, pairs and isolated anemonefish occupy the sampled reef. |
+| 15 | Japanese Gardens | 55% | Scattered fish share the reef edge and sand. |
+| 16 | Shark Island | 60% | The wide view shows scattered fish. The ray close-up gives little information on schools. |
+| 17 | Aow Leuk | 55% | A small mixed reef group contrasts with open sand. |
+| 18 | Hin Wong Pinnacle | 60% | A few fish appear near the fans. Close framing limits evidence for the surrounding water. |
+| 19 | Laem Thian | 55% | Pairs and individuals occupy the close reef views. |
+| 20 | Koh Bida Nok | 60% | A pair of butterflyfish and smaller reef fish appear in two views with different clarity. |
+| 21 | Koh Bida Nai | 60% | Small blue fish gather near the wall. The short arch sequence shows little of the wider site. |
+| 22 | Anemone Reef | 60% | Dark reef fish occupy the sponge outcrop. The summit is only partly visible. |
+| 23 | Koh Dok Mai | 50% | Only a few silhouettes appear around the shaded ledge. |
+| 24 | Christmas Point | 60% | Anemonefish shelter in a group and mixed fish spread over the plates. |
+| 25 | East of Eden | 65% | Numerous loosely spaced fish pass above branching coral. |
+| 26 | Boulder City | 65% | Fish crowd a crevice, with much looser spacing in the open water. |
+| 27 | Racha Noi South Tip | 60% | Fish pass a diver in open water. The precise location relative to the pinnacles is uncertain. |
+| 28 | Koh Haa Lagoon | 55% | Small fish appear beside a fan. The second view focuses on coral polyps. |
+| 29 | Lak Siam | 60% | The regional film shows a single fish beside coral. The setting uses a mixed reef estimate because the exact site is uncertain. |
+| 30 | Shark Fin Rock | 60% | Fish cluster near plates in a mixed-site film. A site photograph shows fewer fish at the crest. |
+| 31 | Koh Chan South Point | 55% | Regional footage shows small patches in haze. The point itself is unconfirmed. |
+| 32 | Hin Phloeng | 70% | A wider view shows many small fish above the slope beside whips and fans. |
+| 33 | Koh Talu | 60% | A regional sequence shows a loose cloud of tiny fish between rocks. |
+| 34 | Hin Luk Bat | 55% | Site photos show scattered fish over plates. The shared film shows little activity in the channel. |
+| 35 | Hin Raab South | 60% | Photos show a concentration near one crest and scattered fish on the slope. |
+| 36 | Koh Ngam Yai | 65% | Yellow-tailed fish gather along the channel. The location follows the film’s dive order. |
+| 37 | Hin Pae | 65% | A loose jack school passes over smaller fish. The location follows the film’s dive order. |
+| 38 | Losin Northwest | 70% | The reef film shows jacks and fish crowding coral heads. Both sectors use the same reef-wide estimate. |
+| 39 | Losin South | 70% | The film shows open water and branching coral, with no reliable sector labels. Both sectors share the reef-wide evidence. |
+| 40 | Hardeep · SS Suddhadib | 60% | The mast and hold attract groups, while filmed close-ups show few fish in heavy haze. |
+| 41 | Ran Ped | 65% | The guide describes schools across both islands. The paired film cannot isolate differences in abundance. |
+| 42 | Ran Gai | 65% | Shared island evidence supports mixed reef activity. The cave footage gives no independent school count. |
+| 43 | Koh Rong Nang | 55% | A loose group passes over slabs near a sediment plume. |
+| 44 | Twin Ships · T94 & T95 | 55% | The sinking film gives no underwater counts. A conservative Samae San estimate stands in pending evidence. |

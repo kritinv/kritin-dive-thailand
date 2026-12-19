@@ -3,11 +3,11 @@ import { reefResident } from "../fish-families.js";
 
 export const amberTrigger = reefResident({
   name: "Yellowmargin triggerfish",
+  gait: ["trigger", 0.025, 0.53, 0.174],
   build: triggerBody,
   length: 0.393,
   count: 2,
   graze: true,
-  motion: 0.19,
   paint: `
   color=mix(vec3(.687,.693,.463),vec3(.85,.578,.416),smoothstep(.159,.421,x));
   if(x<.23)color*=.72+.28*freckles(p.xy*vec2(26.,39.),.451);

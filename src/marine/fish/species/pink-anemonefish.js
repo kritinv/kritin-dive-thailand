@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const anemonefish = {
   name: "Pink anemonefish",
+  gait: ["damsel", 0.092, 0.44, 0.1336],
   build: reefFish(0.19, false, true),
   length: 0.093,
   period: 0.31,

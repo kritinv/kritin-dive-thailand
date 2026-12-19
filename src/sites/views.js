@@ -50,11 +50,27 @@ export const specials = {
 
 export const wreckViews = [
   ["Bow descent line", 4.6, 3.6, -29.6, -2.34, 0.37],
-  ["Wartime wreckage", 10.2, 24.35, 133.6, -2.52, -0.44],
+  ["WWII bomb remnants", 10.65, 24.5, 141.95, -0.535, -0.41],
   ["Ray on the sand", 8.85, 25.94, -11.61, -0.045, -0.84],
 ];
 
 const interiorViews = {
+  2: [["Southern granite", -20.4, 16.9, 31, -3.08, -0.06]],
+  14: [["Split granite", 6.3, 12.2, 14.5, 0, 0.02]],
+  19: [["Northern caves", 27, 14.7, -37, Math.PI, -0.04]],
+  23: [
+    ["Southern cavern", 36, 13.5, 39, -1.571, 0],
+    ["East recess", 43, 19, -2, -1.571, 0],
+  ],
+  24: [["Granite arch", -20, 23.6, 2, -0.33, 0]],
+  26: [["Split slabs", -8.7, 20, -46.5, 3.142, -0.47]],
+  37: [["Wooden ribs", 33, 19.65, 55.4, 0.56, -0.44]],
+  42: [
+    ["Cup coral wall", 5.5, 13.4, 14, -0.43, 0.02],
+    ["Lower cave mouth", 0, 19.5, 16, 0, 0.18],
+    ["Eastern window", 4, 15, -1, 1.86, 0.54],
+  ],
+
   9: [["Car deck grouper", 1.8, 23.65, 26, 0, -0.149]],
   10: [["Tank deck grouper", 2.6, 25.95, 6.3, 0, -0.17]],
   11: [

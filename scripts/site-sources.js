@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { region, regions } from "../src/controls/navigation.js";
+import { defaults } from "../src/controls/conditions.js";
 import { specials } from "../src/sites/views.js";
 import { routes } from "../src/sites/routes.js";
 import { entries } from "../src/sites/entries.js";
@@ -92,7 +93,7 @@ function siteDefinitions(texts) {
 
 // The reference tables have IDs. Supplemental paragraphs predate that convention.
 // Match them by citation and fail if the matching text disappears during an edit.
-function supplementalNotes(texts) {
+function supplementalNotes(texts, sites) {
   const refs = new Map(),
     observations = new Map();
   function add(ids, content, target = refs) {
@@ -181,6 +182,7 @@ function supplementalNotes(texts) {
     ["jellyfish", "Jellyfish observations"],
     ["tuna", "Tuna and large visitors"],
     ["chumphon", "Reef and passage notes"],
+    ["gulf-audit", "Gulf site audit"],
     ["samae-san", "Island and wreck notes"],
     ["sattakut", "Wildlife notes"],
     ["geography", "Location notes"],
@@ -207,6 +209,35 @@ function supplementalNotes(texts) {
       // section with its caveats instead of crediting every link to each.
       if (ids.length === 1) add(ids, section);
     }
+  }
+  // The Andaman audit groups sites in two regional tables. Only include
+  // citations from the row for this site, even if a guide covers the region.
+  const audited = new Set();
+  for (const section of texts
+    .get("docs/andaman-audit.md")
+    .split(/^## /m)
+    .slice(1)) {
+    const area = section.split("\n")[0];
+    for (const [label, evidence, gap] of rows(section)) {
+      const match = label.match(/^(\d+) · (.+)$/);
+      if (!match) continue;
+      const id = Number(match[1]);
+      const site = sites.find((s) => s.index === id);
+      assert.equal(site?.name, match[2], "Check Andaman audit row " + label);
+      assert.equal(region(site), area, "Check audit region for " + label);
+      assert(!audited.has(id), "Duplicate Andaman audit row " + label);
+      audited.add(id);
+      add([id], evidence + " " + gap);
+      add(
+        [id],
+        link("Andaman site audit", "../../andaman-audit.md#" + slug(area)),
+        sections,
+      );
+    }
+  }
+  for (const site of sites) {
+    if (region(site).endsWith("Andaman"))
+      assert(audited.has(site.index), "Missing Andaman audit for " + site.name);
   }
   return { refs, clips, sections, observations };
 }
@@ -390,9 +421,13 @@ export function siteSources({ sites, texts, scope, coverage }) {
     "Expected one chart route per site",
   );
   const visibility = byId(texts.get("docs/visibility.md")),
+    density = byId(texts.get("docs/fish-density.md")),
     counts = byId(texts.get("docs/wildlife.md"));
   const definitions = siteDefinitions(texts);
-  const { refs, clips, sections, observations } = supplementalNotes(texts);
+  const { refs, clips, sections, observations } = supplementalNotes(
+    texts,
+    sites,
+  );
   const queue = rows(texts.get("docs/review-queue.md"));
   const home = [
     "# Dive site sources",
@@ -428,6 +463,14 @@ export function siteSources({ sites, texts, scope, coverage }) {
       const id = site.index,
         film = coverage.get(id),
         [, , preset, range, guide] = visibility.get(id);
+      const [, fishSite, typical, rationale] = density.get(id) ?? [];
+      assert.equal(fishSite, site.name, "Check fish notes for " + site.name);
+      assert.equal(
+        typical,
+        defaults(site).fish + "%",
+        "Check density for " + site.name,
+      );
+      assert(rationale, "Missing school-size evidence for " + site.name);
       assert.equal(
         visibility.get(id)[1],
         site.name,
@@ -535,6 +578,8 @@ export function siteSources({ sites, texts, scope, coverage }) {
         "",
         `[Game preview](../../${render}) · Use **6** for **${highlight}**. ${site.description}`,
         "",
+        `The [typical fish density](../../fish-density.md) starts at **${typical}** of a very busy day in this scene. ${rationale}`,
+        "",
         `In Showcase at 100% density the [inventory](../../wildlife.md#${slug(area)}) counts **${swimmers} swimmers**, **${macro} macro animals** and **${reef} reef placements** across the scene. The most common swimmer is ${leader.toLowerCase()} and the leading reef category is ${form.toLowerCase()}. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.`,
       );
       const { fish, forms } = wildlife(texts, area, site);
@@ -599,7 +644,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
     "",
     "## Updating the records",
     "",
-    "Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. New site sections in the wreck, wildlife, island or geography notes use `## 11 · HTMS Sattakut` with the matching game ID. Keep unverified leads in the [review queue](../review-queue.md).",
+    "Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. The [Gulf audit](../gulf-audit.md) and other site notes use headings like `## 11 · HTMS Sattakut` with the matching game ID. The [Andaman audit](../andaman-audit.md) uses one row per site in its regional table. Keep unverified leads in the [review queue](../review-queue.md).",
     "",
     "Run `npm run inventory` after changing wildlife, then `npm run sources`. Commit the generated records together with their inputs. Run `npm run check:sources` to check the records against the notes offline. The check cannot test whether a publisher still offers a video.",
     "",

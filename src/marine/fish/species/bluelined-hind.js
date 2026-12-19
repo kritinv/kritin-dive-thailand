@@ -2,6 +2,7 @@ import { reefResident, roundtailFish } from "../fish-families.js";
 
 export const bluelinedHind = reefResident({
   name: "Bluelined hind",
+  gait: ["grouper", 0.073, 0.75, 0.162],
   build: roundtailFish("hind"),
   length: 0.227,
   count: 1,

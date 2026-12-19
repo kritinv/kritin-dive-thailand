@@ -119,7 +119,7 @@ test("Hardeep has clear viewpoints, hull growth, sheltered groupers, one lionfis
   const camera = new T.PerspectiveCamera(58, 1.6, 0.04, 650);
   const conditions = defaults(site);
   assert.equal(conditions.visibility, 8);
-  assert.equal(conditions.fish, 100);
+  assert.equal(conditions.fish, 60);
   assert.equal(scene.getObjectByName("Red lionfish").count, 1);
   assert.equal(scene.getObjectByName("Bluespotted ribbontail ray").count, 1);
   assert.ok(
@@ -134,7 +134,6 @@ test("Hardeep has clear viewpoints, hull growth, sheltered groupers, one lionfis
     collide(q);
     assert.ok(q.distanceTo(p) < 1e-4 && p.y > floor(x, z) + 1, name);
   }
-  assert.ok(wreckViews[1][3] + 2.4 - 34 >= 100);
   camera.position.set(1, -21.5, -17);
   camera.rotation.y = -Math.PI;
   camera.updateMatrixWorld();
@@ -156,6 +155,62 @@ test("Hardeep has clear viewpoints, hull growth, sheltered groupers, one lionfis
   assert.ok(
     Math.abs(scale * (0.123 + 0.763 + 0.42 + 0.395 + 0.055) - 1.65) < 0.0001,
   );
+});
+
+test("Hardeep view 8 frames both WWII bomb remnants in default visibility", () => {
+  const site = sites.find((s) => s.index === 40);
+  const scene = new T.Scene(),
+    floor = createFloor(site);
+  createLandmarks(scene, site, floor, generator(911));
+  const [solid] = scene.children;
+  const [label, x, depth, z, yaw, pitch] = wreckViews[1];
+  assert.match(label, /bomb/i);
+
+  // Inspect the solid geometry itself. The camera is farther from the hull
+  // than either object, so using its position would miss placement errors.
+  const { position } = solid.geometry.attributes;
+  const boxes = [new T.Box3(), new T.Box3()];
+  const p = new T.Vector3();
+  for (let i = 0; i < position.count; i++) {
+    p.fromBufferAttribute(position, i);
+    if (p.z > 100) boxes[p.z > 138 ? 0 : 1].expandByPoint(p);
+  }
+  const camera = new T.PerspectiveCamera(58, 16 / 9, 0.048, 650);
+  camera.position.set(x, -depth, z);
+  camera.rotation.set(pitch, -yaw, 0, "YXZ");
+  camera.updateMatrixWorld();
+  const centers = boxes.map((box) => {
+    assert.ok(box.getSize(p).x > 1.8);
+    const center = box.getCenter(new T.Vector3());
+    const distance = Math.hypot(center.x, center.z - 34.06);
+    assert.ok(distance >= 100 && distance <= 150);
+    const ray = new T.Raycaster(
+      camera.position,
+      center.clone().sub(camera.position).normalize(),
+      0,
+      defaults(site).visibility,
+    );
+    const [hit] = ray.intersectObject(solid);
+    assert.ok(hit && box.containsPoint(hit.point));
+    for (let i = 0; i < 40; i++) {
+      ray.ray.at((hit.distance * i) / 40, p);
+      assert.ok(p.y > floor(p.x, p.z), "sand obscures the casing");
+    }
+    return center;
+  });
+  for (const [fov, aspect] of [
+    [58, 16 / 9],
+    [70, 0.46],
+  ]) {
+    camera.fov = fov;
+    camera.aspect = aspect;
+    camera.updateProjectionMatrix();
+    const projected = centers.map((c) => c.clone().project(camera));
+    assert.ok(
+      projected.every((p) => Math.abs(p.x) < 0.65 && Math.abs(p.y) < 0.65),
+    );
+    assert.ok(Math.abs(projected[0].y - projected[1].y) > 0.25);
+  }
 });
 
 import { createSilt } from "../src/divers/silt.js";

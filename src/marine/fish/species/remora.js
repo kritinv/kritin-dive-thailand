@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const remora = {
   name: "Remora",
+  gait: ["remora", 0.052, 0.83, 0.063],
   build: reefFish(0.067, true),
   period: 1.34,
   pattern: `

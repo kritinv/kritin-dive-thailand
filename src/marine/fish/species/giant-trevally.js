@@ -2,6 +2,7 @@ import { trevally } from "../fish-geometry.js";
 
 export const giantTrevally = {
   name: "Giant trevally",
+  gait: ["trevally", 0.102, 0.57, 0.181],
   hunting: true,
   build: (loft, paired) => trevally(loft, paired, true),
   length: 1.01,

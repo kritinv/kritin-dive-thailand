@@ -940,14 +940,16 @@ export function descentBuoy(scene, batch, tube) {
   };
 }
 
-// Inert scenery only. The historic accounts do not resolve an exact outline
-// or position, so place them within the reported range astern.
+// Inert scenery only. The broad distance range is from Thai Wreck Diver.
+// Arrange the two silhouettes across different ridges in the game's sand.
+// The camera faces back across both so the current carries it away from
+// the scene instead of over the nearer object in the first few seconds.
 function seabedRemains({ solid, decor, random }, floor) {
   for (const [x, z, a, broken] of [
-    [8, 136, 0.51, false],
-    [9.3, 139.4, -0.83, true],
+    [8.85, 139.45, 0.17, false],
+    [8.15, 136.3, -0.42, true],
   ]) {
-    const y = floor(x, z) + 0.154,
+    const y = floor(x, z) + 0.22,
       along = V(cos(a), 0, sin(a));
     along.y =
       (floor(x + along.x, z + along.z) - floor(x - along.x, z - along.z)) *
@@ -970,18 +972,46 @@ function seabedRemains({ solid, decor, random }, floor) {
       [0.102, 0.93],
       [0, 0.96],
     ];
-    const casing = new T.LatheGeometry(
+    // Vary rust along the surface, keeping the rounded end readable even
+    // through Hardeep's green water. The lower edge darkens into the sand.
+    const contour = new T.SplineCurve(
       section.map(([u, v]) => new T.Vector2(u, v)),
-      27,
     );
-    solid.add(casing.applyMatrix4(localToWorld), 0x73653f, 1.3, 1);
+    const casing = new T.LatheGeometry(contour.getPoints(36), 42);
+    const surface = casing.attributes.position;
+    for (let i = 0; i < surface.count; i++) {
+      const u = surface.getX(i),
+        h = surface.getZ(i),
+        t = surface.getY(i);
+      const scale =
+        1 +
+        0.016 * sin(31 * u + 41 * t) * cos(26 * h - 17 * t) +
+        0.011 * cos(71 * u + 58 * h + 65 * t);
+      surface.setXYZ(i, u * scale, t, h * scale);
+    }
+    casing.computeVertexNormals();
+    solid.add(
+      casing.applyMatrix4(localToWorld),
+      (color, u, v, w) => {
+        const stain =
+          sin(u * 8.1 + w * 4) * cos(w * 7.3 - v * 6) +
+          0.44 * sin(v * 31 - u * 23);
+        color.set(stain < -0.52 ? 0x976438 : broken ? 0x928260 : 0x6c7463);
+        color.multiplyScalar(
+          (0.89 + 0.21 * stain) *
+            (0.45 + 0.75 * T.MathUtils.smoothstep(v - floor(u, w), 0, 0.39)),
+        );
+      },
+      1.3,
+      1,
+    );
     for (const t of [-0.75, -0.12, 0.37])
       solid.add(
-        new T.TorusGeometry(0.274, 0.014, 5, 29)
+        new T.TorusGeometry(0.274, 0.014, 7, 36)
           .rotateX(PI / 2)
           .translate(0, t, 0)
           .applyMatrix4(localToWorld),
-        0x9a6944,
+        0xc38450,
       );
     for (let i = 0; i < (broken ? 3 : 4); i++) {
       const theta = (i * PI) / 2 + 0.49;
@@ -991,7 +1021,7 @@ function seabedRemains({ solid, decor, random }, floor) {
       const p = point(0.54, 0.191),
         q = point(0.78, 0.331),
         r = point(end, 0.336, broken ? 0.31 : 0.046);
-      face(solid, [p, q, r, point(end, 0.052, 0.05)], 0x90603c, 0.24, 0.37);
+      face(solid, [p, q, r, point(end, 0.052, 0.05)], 0xab7044, 0.24, 0.37);
       face(
         solid,
         [p, point(end, 0.052, 0.05), point(0.92, 0.04), point(0.55, 0.12)],
@@ -999,20 +1029,34 @@ function seabedRemains({ solid, decor, random }, floor) {
         0.3,
         0.3,
       );
-      if (!broken || i === 1) {
-        const ring = new T.CylinderGeometry(
-          0.337,
-          0.334,
-          0.142,
-          10,
-          1,
-          true,
-          theta,
-          1.57,
+      // Edges are rolled and pitted. The second silhouette is missing
+      // most of the outer band, leaving its bent plates exposed.
+      if (broken && i !== 1) continue;
+      const arc = (u, h) => {
+        const angle = theta + PI * 0.5 * u;
+        const radius =
+          0.336 +
+          0.009 * sin(7 * angle) +
+          0.006 * cos(11 * angle) +
+          (h === 0 ? 0.008 : 0);
+        return at(
+          cos(angle) * radius,
+          end + h + 0.011 * sin(15 * angle),
+          sin(angle) * radius,
         );
-        solid.add(
-          ring.translate(0, end - 0.067, 0).applyMatrix4(localToWorld),
-          0x835537,
+      };
+      for (let j = 0; j < 12; j++) {
+        const u = j / 12,
+          v = (j + 1) / 12;
+        face(
+          solid,
+          [arc(u, -0.156), arc(v, -0.156), arc(v, -0.022), arc(u, -0.022)],
+          0x9c613c,
+        );
+        face(
+          decor,
+          [arc(u, -0.022), arc(v, -0.022), arc(v, 0), arc(u, 0)],
+          0xdbaf74,
         );
       }
     }
@@ -1024,12 +1068,49 @@ function seabedRemains({ solid, decor, random }, floor) {
         [r1, t1] = section[j];
       const r = r0 + ((r1 - r0) * (t - t0)) / (t1 - t0),
         p = at(cos(theta) * r, t, sin(theta) * r);
-      decor.add(
-        new T.IcosahedronGeometry(0.014 + 0.044 * random(), 0).translate(
-          ...p.toArray(),
-        ),
-        [0x6f6639, 0x915136, 0xb88354, 0x898367][i % 4],
-      );
+      const radius = 0.009 + 0.029 * random();
+      if (p.y < floor(p.x, p.z)) continue;
+      const normal = p
+        .clone()
+        .sub(at(0, t, 0))
+        .normalize();
+      const orient = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), normal);
+      if (i % 4 === 0) {
+        // Pale, hollow shells interrupt patches of old corrosion.
+        const shell = new T.LatheGeometry(
+          [
+            [1, -0.18],
+            [0.77, 0.46],
+            [0.51, 0.76],
+            [0.34, 0.64],
+            [0, 0.13],
+          ].map(([r, h]) => new T.Vector2(r * radius, h * radius)),
+          8,
+        );
+        decor.add(
+          shell.applyQuaternion(orient).translate(...p.toArray()),
+          (color, u, v, w) => {
+            const raised =
+              ((u - p.x) * normal.x +
+                (v - p.y) * normal.y +
+                (w - p.z) * normal.z) /
+              radius;
+            color
+              .set(0xe2c691)
+              .multiplyScalar(
+                0.17 + 1.17 * T.MathUtils.smoothstep(raised, 0.14, 0.68),
+              );
+          },
+        );
+      } else {
+        decor.add(
+          new T.IcosahedronGeometry(radius, 1)
+            .scale(1.24, 0.49, 0.87)
+            .applyQuaternion(orient)
+            .translate(...p.toArray()),
+          [0x6f6639, 0x915136, 0xb88354, 0x898367][i % 4],
+        );
+      }
     }
   }
 }
@@ -1183,8 +1264,15 @@ ${corrosion}
         float seam=abs(fract((dir.x>.7?hull.y:hull.x)*.91+.008*rust.g)-.5);
         float plate=abs(fract(hull.z*.247+.45*floor(hull.y*.91))-.5);
         float rivets=length(vec2(seam,abs(fract(hull.z*4.3)-.5)*.22));
-        coating*=.74+.38*rust.g+.77*(1.-smoothstep(.009,.031,rivets));
-        coating*=.42+.58*smoothstep(.002,.018,min(seam,plate*3.1));
+        // Keep the grid of riveted hull plates off the detached props.
+        if (hull.z>100.) {
+          float flakes=smoothstep(.34,.61,crust.b*.48+stain.b*.32+pits.g*.2);
+          coating=mix(vec3(.86,.94,.79),vec3(1.85,.84,.48),flakes);
+          coating*=.61+.92*scale.g+.58*grain.g;
+        } else {
+          coating*=.74+.38*rust.g+.77*(1.-smoothstep(.009,.031,rivets));
+          coating*=.42+.58*smoothstep(.002,.018,min(seam,plate*3.1));
+        }
         float y=max(-16.2-hull.y,0.);
         vec2 ray=hull.xz+vec2(.089,.123)*y;
         float lit=max(1.-smoothstep(1.,1.93,abs(ray.y+20.5)),

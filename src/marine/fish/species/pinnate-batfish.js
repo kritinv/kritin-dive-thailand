@@ -2,8 +2,8 @@ import { pinnateBatfish } from "../fish-geometry.js";
 
 export const batfish = {
   name: "Pinnate batfish",
+  gait: ["batfish", 0.052, 0.45, 0.499],
   batfish: true,
-  styleHeight: 0.5,
   build: pinnateBatfish,
   length: 0.398,
   period: 1.15,

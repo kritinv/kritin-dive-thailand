@@ -16,7 +16,9 @@ The bow buoy's eye, bands, braided rope, short chain and weight, along with the 
 
 ## Game viewpoints
 
-Press **7** to look up the descent line at the bow. **2** leads into the Cathedral, where a grouper moves across the opening. **8** shows the two remnants on the sand. The torch switches on with **L**. The hold has one grouper in each of two sheltered sections. [Seafari](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) describes the wreck community. The count, sizes, identification and paths within the hold are game choices.
+Press **7** to look up the descent line at the bow. **2** leads into the Cathedral, where a grouper moves across the opening. The hold has one grouper in each of two sheltered sections. [Seafari](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) describes the wreck community. The count, sizes, identification and paths within the hold are game choices.
+
+Press **8** or select **WWII bomb remnants** on the local chart to see both inert props on the sand. They are well beyond the wreck's default 8 m visibility. The nearer casing has a corroded outer band and pale shells, while the one behind it has broken tail plates. **L** toggles the torch. Their arrangement in view and the local seabed contours are artistic choices.
 
 ## Additional marine life footage
 

@@ -14,9 +14,14 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **5–30 m**
 
 [Fin](https://divewithfin.com/sites/thailand/chumphon/hin-pae)
 
-[Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Coast and surface landmarks](../../coast.md#36-37--chumphon-islands)
+[Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Gulf site audit](../../gulf-audit.md#37--hin-pae) · [Coast and surface landmarks](../../coast.md#36-37--chumphon-islands)
 
-The scene code also cites [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-hin-pae/) · [thaioceanacademy.com](https://www.thaioceanacademy.com/chumphon).
+Additional references from the site notes
+
+- [Sensui](https://guide.sensuidive.com/en/dive-site-hin-pae/)
+- [2020 ecological study](https://ph02.tci-thaijo.org/index.php/RIST/article/download/241783/165511/850870#page=2)
+
+The scene code also cites [thaioceanacademy.com](https://www.thaioceanacademy.com/chumphon).
 
 ## Boat and descent
 
@@ -44,7 +49,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/37-hin-pae.jpg) · Use **6** for **Trevally ridge**. Three small rocks just break the surface north of Koh Ngam Yai. Circle their submerged base among sea whips, then explore the scattered rocks below the reef.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **17,693 swimmers**, **86 macro animals** and **9,986 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. A loose jack school passes over smaller fish. The location follows the film’s dive order.
+
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **17,693 swimmers**, **86 macro animals** and **10,000 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

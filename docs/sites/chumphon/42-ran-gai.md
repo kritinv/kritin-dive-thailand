@@ -21,35 +21,39 @@ Additional references from the site notes
 - [Freedom Dive](https://www.freedomdive.com/th/dive_location/ranped-rankai)
 - [regional tourism guide, page 38](https://www.visitsoutheastasia.travel/wp-content/uploads/2019/11/asean-connectivity.pdf#page=38)
 - [Asia Dive Site](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php)
+- [Thai Scuba’s Ko Ran Kai gallery](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
+- [Thai government’s account](https://www.thailand.go.th/visit-thailand-detail/001_02_324)
 - [Thai video description](https://www.youtube.com/watch?v=iFme5958gME)
 
 ## Boat and descent
 
-**Inferred game approach.** The boat drops you off the southern approach to the split pinnacle.
+**Inferred game approach.** The boat sits outside the deeper approach to the island cave.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/chumphon.js#L152) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Entry data](../../../src/sites/chumphon.js#L152) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
 
 ## Chart route
 
-Look through the heart from the south, then follow the northern opening around to the anemones.
+Look up from the deep chamber for the heart. Daylight also enters through a northern passage and narrower shafts.
 
-1. South sill · 12.7 m
-2. Heart of the Sea · 13 m
-3. Northern window · 12.6 m
+1. Deep cave mouth · 19.8 m
+2. Heart of the Sea · 17.4 m
+3. Northern window · 10.2 m
 4. Eastern fans · 10.6 m
-5. Anemone ridge · 5.5 m
+5. Anemone ridge · 5.3 m
 
-The illuminated passage is described off Ran Gai. Its compass alignment and stop sequence are illustrative. The depths are game values. Never use this route for dive planning.
+Thai Scuba describes the cave rising from approximately 20 m to exits at 10 m. The passage layout, connection to the island and compass directions are inferred. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/chumphon.js#L136) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Route data](../../../src/sites/chumphon.js#L132) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/42-ran-gai.jpg) · Use **6** for **Heart of the Sea**. A split pinnacle stands offshore from the island. Look for the heart-shaped opening between the two shoulders, then return over the anemone beds.
+[Game preview](../../../assets/previews/42-ran-gai.jpg) · Use **6** for **Heart of the Sea**. A low opening in the limestone leads into a rising chamber. Look up through the heart in the roof, then explore the side windows and the anemone ridge.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **24,313 swimmers**, **86 macro animals** and **11,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. Shared island evidence supports mixed reef activity. The cave footage gives no independent school count.
+
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **24,182 swimmers**, **65 macro animals** and **7,385 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

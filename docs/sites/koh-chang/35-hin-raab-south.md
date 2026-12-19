@@ -20,7 +20,7 @@ The [game preset](../../visibility.md) is **13 m**. The guide gives **5–20 m**
 
 [Local Divers Koh Chang](https://localdivers-koh-chang.com/dive-sites/) · Listed as Hin Rab South.
 
-[Regional reef fishes](../../reef-fish.md#10-34-35--koh-chang) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#35--hin-raab-south) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
+[Regional reef fishes](../../reef-fish.md#10-34-35--koh-chang) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#35--hin-raab-south) · [Wildlife notes](../../sattakut.md#35--hin-raab-south) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
 
 Additional references from the site notes
 
@@ -53,6 +53,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/35-hin-raab-south.jpg) · Use **6** for **Ruffled slope**. A low rock is surrounded by a broad garden of yellow leather coral. The shallow reef ends in a sandy shelf, with a deeper drop on the southern side.
+
+The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Photos show a concentration near one crest and scattered fish on the slope.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **14,464 swimmers**, **107 macro animals** and **14,304 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

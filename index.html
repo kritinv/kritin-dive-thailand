@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
     />
-    <title>Kritin Dive Thailand · 10</title>
+    <title>Kritin Dive Thailand · 11</title>
     <style>
       /* STYLE */
     </style>
@@ -16,6 +16,7 @@
       <canvas id="view" aria-label="Underwater dive view"></canvas>
       <div class="shade"></div>
       <div id="wetLens" hidden aria-hidden="true"></div>
+      <div id="impact" aria-hidden="true"></div>
       <section id="hud">
         <button
           id="place"
@@ -95,6 +96,14 @@
           </button>
         </nav>
         <div id="sensors">
+          <div id="health" aria-label="Diver health">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 21 3.7 12.6C-1.7 6 6.2-.1 12 6.3 17.8-.1 25.7 6 20.3 12.6Z"
+              />
+            </svg>
+            <span id="hp">100</span> HP
+          </div>
           <div class="readings">
             <div><small>Depth</small><b id="depth">0.0</b><em> m</em></div>
             <div><small>Time</small><b id="time">00:00</b></div>
@@ -161,7 +170,7 @@
           <div id="telemetry">
             <small id="driveState">At anchor</small><b id="knots">0 kt</b>
           </div>
-          <span id="deckHelp">WASD to walk · Drag to look</span>
+          <span id="deckHelp">Walk forward to dive · W</span>
           <button id="takeHelm">Take helm <kbd>G</kbd></button>
           <button id="ignition" hidden>Engine</button>
           <button id="route">Sites</button>
@@ -171,6 +180,13 @@
         </div>
         <div id="teamBar" aria-label="Distance to dive lead">
           <i aria-hidden="true"></i> Dive lead <b id="goal"></b>
+          <button
+            id="wreckHint"
+            hidden
+            title="Jump to the WWII bomb remnants (8)"
+          >
+            <kbd>8</kbd> Bombs <span id="wreckDistance"></span>
+          </button>
         </div>
         <div id="target" hidden></div>
         <div id="notice" role="status"></div>
@@ -186,7 +202,56 @@
         ></section>
       </div>
       <div id="flash"></div>
-      <div id="loading">Kritin Dive Thailand · Preparing the boat…</div>
+      <div id="loading" role="status" aria-live="polite" aria-atomic="true">
+        <svg
+          class="loadingChart"
+          viewBox="0 0 1400 880"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <path
+              id="loadingContour"
+              vector-effect="non-scaling-stroke"
+              d="M-231 38C-264-12-210-49-198-82S-166-115-144-113C-84-105-43-208 44-182S132-99 183-99C224-99 211-61 239-27S225 36 197 49C131 79 136 178 96 166S56 120-3 149C-61 177-64 130-117 124S-188 102-231 38Z"
+            />
+            <g id="loadingBank">
+              <use href="#loadingContour" transform="scale(.54)" />
+              <use href="#loadingContour" transform="rotate(4) scale(.68)" />
+              <use href="#loadingContour" transform="rotate(5) scale(.79)" />
+              <use href="#loadingContour" transform="rotate(6) scale(.88)" />
+              <use href="#loadingContour" transform="rotate(6) scale(.96)" />
+              <use href="#loadingContour" transform="rotate(5) scale(1.08)" />
+              <use href="#loadingContour" transform="rotate(3) scale(1.24)" />
+              <use href="#loadingContour" transform="scale(1.44)" />
+              <use href="#loadingContour" transform="rotate(-2) scale(1.63)" />
+              <use href="#loadingContour" transform="rotate(-2) scale(1.81)" />
+              <use href="#loadingContour" transform="rotate(-1) scale(2.02)" />
+              <use href="#loadingContour" transform="scale(2.28)" />
+            </g>
+          </defs>
+          <use href="#loadingBank" transform="translate(1294 36) rotate(-34)" />
+          <use
+            href="#loadingBank"
+            transform="translate(85 846) rotate(147) scale(1.28 1)"
+          />
+        </svg>
+        <div class="loadingReadout">
+          <svg class="loadingMark" aria-hidden="true" viewBox="0 0 44 36">
+            <path
+              d="M3 16C11 16 10 4 22 4S33 16 41 16M3 24C11 24 14 14 22 14S33 24 41 24M8 30Q22 21 36 30"
+            />
+          </svg>
+          <div id="loadingName">Kritin Dive Thailand</div>
+          <div class="loadingTrack" aria-hidden="true">
+            <div id="loadingFill"></div>
+          </div>
+          <div class="loadingDetails">
+            <span id="loadingStage">Preparing the dive</span>
+            <span id="loadingValue">0%</span>
+          </div>
+        </div>
+      </div>
     </main>
     <script>
       /* CODE */

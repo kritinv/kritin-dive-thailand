@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **10–20 m*
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/)
 
-[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Shrimp observations](../../shrimp.md#13--white-rock) · [Seasonal wildlife](../../encounters.md#13-16-17-18--green-turtles-around-koh-tao) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Wildlife notes](../../sattakut.md#13--white-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Shrimp observations](../../shrimp.md#13--white-rock) · [Seasonal wildlife](../../encounters.md#13-16-17-18--green-turtles-around-koh-tao) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#13--white-rock) · [Wildlife notes](../../sattakut.md#13--white-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -50,6 +50,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/13-white-rock.jpg) · Use **6** for **Brain coral slope**. The pale cap of Hin Kao nearly breaks the surface. Swim south through the patchwork of coral gardens and sand to the deeper boulders.
+
+The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Butterflyfish gather on the slope, with scattered individuals behind the turtle.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,279 swimmers**, **88 macro animals** and **9,048 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

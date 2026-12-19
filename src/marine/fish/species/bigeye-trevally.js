@@ -4,6 +4,7 @@ import { trevally } from "../fish-geometry.js";
 // straightens into dark scutes. The white tips belong to the median fins.
 export const jack = {
   name: "Bigeye trevally",
+  gait: ["trevally", 0.114, 0.41, 0.181],
   hunting: true,
   build: trevally,
   length: 0.54,

@@ -75,18 +75,8 @@ const licenses = [
 let result = read("index.html")
   .replace("/* STYLE */", () => read("src/ui/game.css"))
   .replace(
-    "CONDENSED_FONT",
-    font(
-      "@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal",
-    ),
-  )
-  .replace(
     "ATLAS_FONT",
     font("@fontsource-variable/manrope/files/manrope-latin-wght-normal"),
-  )
-  .replace(
-    "BODY_FONT",
-    font("@fontsource/barlow/files/barlow-latin-500-normal"),
   );
 if (web) {
   const code = asset("game.js", main.contents);
@@ -104,7 +94,7 @@ if (web) {
       /<script>\s*\/\* CODE \*\/\s*<\/script>/,
       '<script src="' + code + '"></script>',
     );
-  if (result.includes("/* CODE */") || photos.length !== 3)
+  if (result.includes("/* CODE */") || photos.length !== 4)
     throw new Error("Hosted game assets missing");
 } else {
   result = result.replace("/* CODE */", () =>

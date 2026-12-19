@@ -1,3 +1,4 @@
+import { createSharkSpine } from "./shark-swim.js";
 import {
   whale,
   leopard,
@@ -65,12 +66,30 @@ import {
 import { animalGeometry } from "./fish-geometry.js";
 import { specials } from "../../sites/views.js";
 import { swimLane, shoalRoute } from "./paths.js";
-import { formSchool, steerSchool, cruiseClock, scatter } from "./schooling.js";
+import { createSchoolDetail, uploadSchoolBatch } from "./school-detail.js";
+import {
+  formSchool,
+  steerSchool,
+  cruiseClock,
+  scatter,
+  followVelocity,
+} from "./schooling.js";
 import * as THREE from "three";
 import { generator } from "../../environment/terrain.js";
 
 const TAU = Math.PI * 2;
 const { sin, cos, min, max, hypot } = Math;
+
+// Fin effort, steering and additional tail-beat phase per fish.
+function effortBuffer(geometry, count) {
+  const buffer = new THREE.InstancedBufferAttribute(
+    new Float32Array(count * 3),
+    3,
+  );
+  buffer.setUsage(THREE.DynamicDrawUsage);
+  geometry.setAttribute("effort", buffer);
+  return buffer;
+}
 
 // Remoras shelter in the slipstream beneath the host. Their independent
 // fin strokes are instanced, and their local poses follow the shark's bend.
@@ -83,6 +102,8 @@ function addRemoras(scene, clock) {
       2,
     ),
   );
+  effortBuffer(geometry, 3);
+  const frame = new Float32Array(4);
   const mesh = new THREE.InstancedMesh(geometry, skin(remora, clock), 3);
   mesh.name = remora.name;
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -94,19 +115,20 @@ function addRemoras(scene, clock) {
     [0.09, -0.081, 0.032, 0.096],
     [-0.119, -0.068, -0.013, 0.074],
   ];
-  return (host, phase) => {
+  return (host, spine) => {
     mesh.visible = Boolean(host);
     if (!host) return;
     for (let i = 0; i < offsets.length; i++) {
       const [x, y, z, size] = offsets[i];
-      const sway = 0.134 * (0.47 - x) ** 2 * sin(phase + 5.27 * x);
       const t = clock.value * 0.86 + i * 2;
-      local.position.set(
-        x + 0.016 * sin(t),
-        y + 0.005 * cos(t),
-        z + sway + 0.009 * sin(2 * t),
+      const [cx, cz, c, s] = spine.sample(x + 0.012 * sin(t), frame);
+      const offset = z + 0.007 * sin(2 * t);
+      local.position.set(cx - s * offset, y + 0.004 * cos(t), cz + c * offset);
+      local.rotation.set(
+        0.062 * sin(t),
+        -Math.atan2(s, c) + 0.064 * cos(t),
+        0.04 * sin(t),
       );
-      local.rotation.set(0.082 * sin(t), 0.12 * cos(t), 0.05 * sin(t));
       local.scale.setScalar(size);
       local.updateMatrix();
       local.matrix.premultiply(host);
@@ -127,6 +149,7 @@ function addAnemonefish(scene, clock, floor) {
     i % 2 ? i * 0.43 : TAU / anemonefish.period,
   );
   geometry.setAttribute("beat", new THREE.InstancedBufferAttribute(beats, 2));
+  const effort = effortBuffer(geometry, count);
   const mesh = new THREE.InstancedMesh(
     geometry,
     skin(anemonefish, clock),
@@ -161,9 +184,11 @@ function addAnemonefish(scene, clock, floor) {
         );
         pose.scale.setScalar(anemonefish.length * (side ? 0.74 : 1));
         pose.updateMatrix();
+        effort.setXY(mesh.count, 1 - emerge, 0.39 + 0.19 * sin(t));
         mesh.setMatrixAt(mesh.count++, pose.matrix);
       }
     }
+    effort.needsUpdate = true;
     mesh.count = Math.round(mesh.count * density);
     mesh.visible = mesh.count > 0;
     mesh.instanceMatrix.needsUpdate = true;
@@ -418,6 +443,10 @@ export function createMarineLife(scene, site, floor) {
     habitat = bottom,
     route = null,
   ) {
+    // Preserve lane direction while bringing the approach speed closer
+    // to slow measured cruising speeds under power.
+    if (species === whale)
+      speed = Math.sign(speed) * (0.77 + 0.07 * (Math.abs(speed) - 1));
     const large =
       count === 1 && species.style === undefined && !species.batfish;
     // Even incidental batfish schools hold station between slow glides.
@@ -452,8 +481,16 @@ export function createMarineLife(scene, site, floor) {
         roaming ? "pass" : feeding ? "forage" : "school",
       );
     if (!lane) return false;
-    const geometry = animalGeometry(species.build, species.style !== undefined);
-    if (!materials.has(species)) materials.set(species, skin(species, clock));
+    const spine = species.spine ? createSharkSpine(species.spine) : null;
+    const geometry = animalGeometry(
+      species.build,
+      !!spine || species.style !== undefined,
+    );
+    const effort =
+      spine || species === ray ? null : effortBuffer(geometry, count);
+    // Separate articulated sharks cannot share the same bone uniforms.
+    if (spine || !materials.has(species))
+      materials.set(species, skin(species, clock, spine));
     const mesh = new THREE.InstancedMesh(
       geometry,
       materials.get(species),
@@ -537,6 +574,8 @@ export function createMarineLife(scene, site, floor) {
       feeding,
       variation,
       mesh,
+      batches: effort && count >= 24 ? createSchoolDetail(scene, mesh) : null,
+      track: effort ? new Float32Array(count * 8) : null,
       fish,
       lane,
       speed,
@@ -546,6 +585,8 @@ export function createMarineLife(scene, site, floor) {
       species,
       length,
       companions,
+      spine,
+      effort,
       habitat,
       hunting,
     });
@@ -1912,6 +1953,11 @@ export function createMarineLife(scene, site, floor) {
   ) {
     clock.value = time;
     const eye = camera.position;
+    // Compensate for the narrower field of view of the macro lens.
+    const zoom = Math.max(
+      1,
+      (camera.projectionMatrix?.elements[5] ?? 1) * 0.5543,
+    );
     tendAnemones?.(swimmer, density);
     if (camera.isCamera)
       frustum.setFromProjectionMatrix(
@@ -1927,6 +1973,8 @@ export function createMarineLife(scene, site, floor) {
       feeding,
       variation,
       mesh,
+      batches,
+      track,
       fish,
       lane,
       speed,
@@ -1936,10 +1984,17 @@ export function createMarineLife(scene, site, floor) {
       species,
       length,
       companions,
+      spine,
+      effort,
       habitat,
       hunting,
     } of schools) {
-      mesh.count = Math.round((visit?.count() ?? fish.length) * density);
+      const count = Math.round((visit?.count() ?? fish.length) * density);
+      mesh.count = count;
+      if (batches) {
+        batches.close.visible = batches.middle.visible = false;
+        batches.close.count = batches.middle.count = mesh.count = 0;
+      }
       if (companions && !mesh.count) companions(null, 0);
       const travel = cruiseClock(motion, time, feeding && !large);
       const rhythm = travel * cadence + motion.seed;
@@ -1959,14 +2014,18 @@ export function createMarineLife(scene, site, floor) {
         large ||
         (near < min(2 / (site.fog || 0.042), length * 167) &&
           (!camera.isCamera || frustum.intersectsSphere(bounds)));
-      if (!mesh.visible || mesh.count === 0) continue;
+      if (!mesh.visible || count === 0) continue;
       const geo = mesh.geometry;
       const { detail, medium } = geo.userData;
-      const lod = max(near, distance * (motion.ribbon ? 0.55 : 0.35)) / length;
+      const lod = near / (length * zoom);
       const schooling = species.schooling;
-      if (large || lod < (schooling ? 7 : 15)) geo.setDrawRange(0, detail);
-      else if (lod < (schooling ? 29 : 41)) geo.setDrawRange(detail, medium);
-      else geo.setDrawRange(detail + medium, 36);
+      const closeRange = (schooling ? 10 : 15) * zoom;
+      const middleRange = (schooling ? 32 : 41) * zoom;
+      if (!batches) {
+        if (large || lod < 15) geo.setDrawRange(0, detail);
+        else if (lod < 41) geo.setDrawRange(detail, medium);
+        else geo.setDrawRange(detail + medium, 36);
+      }
       nearbyDivers.length = 0;
       const margin2 = (bounds.radius + 2.6) ** 2;
       if (bounds.center.distanceToSquared(swimmer) < margin2)
@@ -1980,24 +2039,49 @@ export function createMarineLife(scene, site, floor) {
           )
             nearbyDivers.push(buddy.position);
         }
-      const dt = steerSchool(motion, time, mesh.count);
+      const elapsed = time - motion.last;
+      const dt = steerSchool(motion, time, count);
+      const tracked = elapsed > 0.25 || elapsed < 0 ? 0 : (motion.tracked ?? 0);
+      motion.tracked = count;
+      const beats = batches?.beats ?? geo.attributes.beat.array;
+      const cruise = max(0.01, Math.abs(speed));
+      // Sample one body length of the track to steer into an approaching
+      // turn. sample() shares scratch storage, so consume each heading now.
+      let curvature = 0;
+      if (spine || species === ray) {
+        const reach = (0.55 * length * Math.sign(speed)) / lane.radius;
+        const delta =
+          lane.sample(angle + reach).heading -
+          lane.sample(angle - reach).heading;
+        curvature = THREE.MathUtils.clamp(
+          Math.atan2(sin(delta), cos(delta)) * 1.3,
+          -1,
+          1,
+        );
+      }
       const pulse = scene.userData.pulse;
       const reached =
         !large &&
         pulse?.power > 0 &&
         bounds.center.distanceToSquared(pulse.center) <
           (bounds.radius + pulse.radius) ** 2;
-      const matrices = mesh.instanceMatrix.array;
       const sign = Math.sign(speed);
       const driftSpeed = 0.15 + Math.abs(speed);
       const crabSpeed = 0.38 + Math.abs(speed);
       const tick = time * (0.53 + cadence * 0.28);
       const waveTime = time * (schooling ? 0.94 : 0.61);
       const bendGain = hunting || schooling ? 0.72 : 0.41;
-      const turnGain = species.tuna ? 0.19 : hunting || schooling ? 0.64 : 0.37;
+      const turnGain =
+        spine || species === ray
+          ? 0
+          : species.tuna
+            ? 0.19
+            : hunting || schooling
+              ? 0.64
+              : 0.37;
       const yawGain = large ? 0 : species.tuna ? 0.035 : 0.12;
       const pitchGain = large ? 0 : species.tuna ? 0.023 : 0.085;
-      for (let i = 0; i < mesh.count; i++) {
+      for (let i = 0; i < count; i++) {
         const f = fish[i];
         const { size, phase, along, side, up } = f;
         const t = tick + phase;
@@ -2121,17 +2205,134 @@ export function createMarineLife(scene, site, floor) {
             -0.2,
             max(habitat(position.x, position.z) + 0.21, position.y),
           );
+        let target = mesh;
+        let slot = i;
+        if (batches) {
+          const d2 = position.distanceToSquared(eye);
+          target =
+            d2 < (size * closeRange) ** 2
+              ? batches.close
+              : d2 < (size * middleRange) ** 2
+                ? batches.middle
+                : batches.far;
+          slot = target.count++;
+          target.geometry.attributes.beat.setXY(
+            slot,
+            beats[2 * i],
+            beats[2 * i + 1],
+          );
+        }
+        if (spine || species === ray) {
+          // Heavy animals cannot flick onto a different bearing or roll
+          // like a small darting reef fish. Keep yaw continuous at ±pi.
+          const reset =
+            motion.yaw == null || !dt || Math.abs(motion.seen - time) > 0.45;
+          const alpha = reset ? 1 : 1 - Math.exp(-dt * 2.75);
+          if (reset) {
+            motion.yaw = yaw;
+            motion.pitch = pitch;
+            motion.bank = 0;
+          }
+          const offset = motion.yaw - yaw;
+          const steer = Math.atan2(sin(offset), cos(offset));
+          motion.yaw -= alpha * steer;
+          motion.pitch += alpha * (pitch - motion.pitch);
+          const turn = THREE.MathUtils.clamp(curvature + 0.7 * steer, -1, 1);
+          const roll =
+            (spine?.controls ? 0.22 : 0.45) * turn +
+            0.028 * sin(0.67 * time + phase);
+          motion.bank +=
+            (reset ? 1 : 1 - Math.exp(-dt * 1.78)) * (roll - motion.bank);
+          motion.seen = time;
+          yaw = motion.yaw;
+          pitch = motion.pitch;
+          bank = motion.bank;
+          if (spine) {
+            spine.update(
+              time,
+              geo.attributes.beat.getY(i),
+              length,
+              Math.abs(speed) * (motion.rate ?? 1),
+              pitch,
+              turn,
+            );
+            bank += 0.024 * sin(spine.controls[0] - 0.87) * spine.controls[3];
+          }
+        } else if (track) {
+          const turn = THREE.MathUtils.clamp(
+            -driftYaw * 1.28 -
+              0.46 * turnWave * sign -
+              f.scatterSide * 0.39 * sign,
+            -1,
+            1,
+          );
+          const k = i * 8;
+          const distant = target.geometry.drawRange.count === 36;
+          if (distant) {
+            // A far silhouette still beats its tail. Keep the last centre
+            // for a seamless return to the animated body.
+            track[k] = position.x;
+            track[k + 1] = position.y;
+            track[k + 2] = position.z;
+            track[k + 3] = yaw;
+            track[k + 4] = pitch;
+          } else {
+            if (
+              dt ||
+              i >= tracked ||
+              Math.abs(track[k] - position.x) +
+                Math.abs(track[k + 1] - position.y) +
+                Math.abs(track[k + 2] - position.z) >
+                0.0001
+            )
+              followVelocity(
+                track,
+                i,
+                position,
+                i < tracked ? dt : 0,
+                cruise,
+                yaw,
+                pitch + 0.32 * peck,
+                crab,
+                f.alarm,
+                turn,
+                beats[2 * i],
+              );
+            yaw = track[k + 3];
+            pitch = track[k + 4] - 0.32 * peck;
+            bank -= track[k + 6] * 0.22;
+          }
+          target.geometry.attributes.effort.setXYZ(
+            slot,
+            distant ? 0 : track[k + 5],
+            distant ? 0 : track[k + 6],
+            track[k + 7],
+          );
+        }
         if (companions) {
           // Keep the unrounded host pose for remoras on the shark's belly.
           writePose(hostMatrix.elements, 0, position, size, bank, yaw, pitch);
           mesh.setMatrixAt(i, hostMatrix);
-          companions(
-            hostMatrix,
-            (time * TAU) / whale.period + geo.attributes.beat.getY(i),
+          companions(hostMatrix, spine);
+        } else
+          writePose(
+            target.instanceMatrix.array,
+            slot * 16,
+            position,
+            size,
+            bank,
+            yaw,
+            pitch,
           );
-        } else writePose(matrices, i * 16, position, size, bank, yaw, pitch);
       }
-      mesh.instanceMatrix.needsUpdate = true;
+      if (batches) {
+        uploadSchoolBatch(batches.close);
+        uploadSchoolBatch(batches.middle);
+        uploadSchoolBatch(batches.far);
+      } else {
+        if (effort) effort.needsUpdate = true;
+        mesh.instanceMatrix.needsUpdate = true;
+      }
     }
   };
 }

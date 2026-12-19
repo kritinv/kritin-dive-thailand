@@ -26,16 +26,23 @@ function simulation(id) {
   return { site, scene, floor, collide };
 }
 
-test("every dive is listed under one region and starts on a busy day", () => {
+test("every dive has a region and a site-specific typical school size", () => {
   assert.equal(regions.length, 8);
   assert.equal(sites.length, 45);
   assert.equal(new Set(sites.map((s) => s.index)).size, 45);
   for (const site of sites) {
     assert.ok(regions.includes(region(site)));
     assert.equal(site.points.length, 5);
-    assert.equal(defaults(site).fish, 100);
+    const { fish, showcase } = defaults(site);
+    assert.ok(Number.isInteger(fish) && fish >= 50 && fish < 100, site.name);
+    assert.equal(showcase, false);
     assert.ok(defaults(site).visibility > 0);
   }
+  assert.ok(defaults(siteFor(6)).fish > defaults(siteFor(3)).fish);
+  const altered = defaults(siteFor(6));
+  altered.fish = 100;
+  assert.equal(defaults(siteFor(6)).fish, 80);
+  assert.equal(defaults(siteFor(10)).fish, 70);
   for (const name of regions)
     assert.ok(sites.filter((s) => region(s) === name).length >= 2);
 });
@@ -164,6 +171,9 @@ test("fish control scales the two preview sites all the way down and back up", (
     update(1, camera);
     const full = count();
     assert.ok(full > 100);
+    const typical = defaults(site).fish / 100;
+    update(1, camera, camera.position, stillWater, typical);
+    assert.ok(Math.abs(count() / full - typical) < 0.05, site.name);
     update(1, camera, camera.position, stillWater, 0);
     assert.equal(count(), 0);
     assert.deepEqual(

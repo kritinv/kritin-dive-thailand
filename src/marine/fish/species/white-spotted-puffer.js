@@ -3,10 +3,10 @@ import { reefResident } from "../fish-families.js";
 
 export const puffer = reefResident({
   name: "White-spotted puffer",
+  gait: ["puffer", 0.023, 0.51, 0.223],
   build: pufferBody,
   length: 0.307,
   count: 1,
-  motion: 0.19,
   cruiseSpeed: 0.138,
   hovering: true,
   paint: `

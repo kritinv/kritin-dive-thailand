@@ -2,9 +2,18 @@ import { point, up } from "./colony-math.js";
 
 const { cos, sin, PI } = Math;
 
-// Only the near mesh takes this path. Sample the same curved centreline
-// for the surface and each daughter branch, so even deep forks stay joined.
-export function acroporaBranch(ring, a, b, base, tip, shade, light) {
+// Medium and near meshes share the same curved centreline for the stem
+// and every daughter branch. Only near views resolve the individual cups.
+export function acroporaBranch(
+  ring,
+  a,
+  b,
+  base,
+  tip,
+  shade,
+  light,
+  detail = 2,
+) {
   const axis = b.clone().sub(a);
   const length = axis.length();
   axis.normalize();
@@ -14,10 +23,21 @@ export function acroporaBranch(ring, a, b, base, tip, shade, light) {
     .cross(Math.abs(axis.y) > 0.98 ? point(1, 0, 0) : up)
     .normalize();
   const front = side.clone().cross(axis);
-  const sides = base > 0.027 && length > 0.2 ? 9 : base > 0.016 ? 7 : 6;
-  const steps = length > 0.4 ? 8 : length > 0.19 ? 5 : 3;
-  const sway = length * (0.04 + 0.035 * sin(seed));
-  const bend = length * (0.045 + 0.032 * cos(3 * seed));
+  const trunk = base > 0.027 && length > 0.2;
+  const sides =
+    detail === 1 ? (trunk ? 5 : 4) : trunk ? 9 : base > 0.016 ? 7 : 6;
+  const steps =
+    detail === 1
+      ? length > 0.19
+        ? 2
+        : 1
+      : length > 0.4
+        ? 8
+        : length > 0.19
+          ? 5
+          : 3;
+  const sway = length * (0.047 + 0.043 * sin(seed));
+  const bend = length * (0.051 + 0.041 * cos(3 * seed));
   const kink = length * 0.017 * cos(seed * 7);
   function centre(t) {
     const arc = sin(t * PI),
@@ -43,7 +63,7 @@ export function acroporaBranch(ring, a, b, base, tip, shade, light) {
       const angle = a + twist;
       const knot = Math.max(0, cos(angle * 3 + twist * 9 + seed)) ** 4;
       const radius =
-        r * (1 + roughness * (0.18 * knot + 0.074 * sin(angle * 2 + seed)));
+        r * (1 + roughness * (0.235 * knot + 0.092 * sin(angle * 2 + seed)));
       const x = cos(angle) * radius,
         z = sin(angle) * radius;
       const { right, face } = axes;
@@ -73,11 +93,16 @@ export function acroporaBranch(ring, a, b, base, tip, shade, light) {
   layer(
     end(0.62),
     crown,
-    tip * 0.81,
+    tip * (detail === 1 ? 0.62 : 0.81),
     Math.max(2.29, light * 1.27),
     rotation + 0.68,
     0.15,
   );
+  if (detail === 1) {
+    const apex = end(1);
+    ring(sides, last, () => [apex.x, apex.y, apex.z, light * 1.7], true);
+    return centre;
+  }
   layer(
     end(0.94),
     crown,
@@ -100,7 +125,7 @@ export function acroporaBranch(ring, a, b, base, tip, shade, light) {
       .addScaledVector(face, sin(angle));
     const radius = taper(t);
     const size =
-      Math.min(0.0056, radius * 0.32) * (0.87 + 0.22 * cos(3.4 * j - seed));
+      Math.min(0.0064, radius * 0.38) * (0.92 + 0.22 * cos(3.4 * j - seed));
     const foot = centre(t).addScaledVector(radial, radius * 0.7);
     const rim = foot
       .clone()

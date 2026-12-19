@@ -4,6 +4,7 @@
 
 - The coastline in [shoreline.txt](../assets/maps/shoreline.txt) comes from the public-domain [Natural Earth 1:10m land polygons](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/). Regional markers are representative. Relief and offshore shading are illustrative.
 - [Rock 04](https://polyhaven.com/a/rock_04) and [Coast Sand 03](https://polyhaven.com/a/coast_sand_03) from Poly Haven supply the terrain images under [CC0](https://polyhaven.com/license).
+- [Coralline cover](../assets/textures/coralline.jpg) is an original generated texture made with OpenAI image generation. The renderer projects it across the limestone and reef surfaces. Gallery photographs were visual references only.
 - The renderer uses [Three.js](https://threejs.org/) under MIT. [Manrope](https://fontsource.org/fonts/manrope), [Barlow](https://fontsource.org/fonts/barlow) and [Barlow Condensed](https://fontsource.org/fonts/barlow-condensed) are distributed by Fontsource under the SIL Open Font License. The offline build includes the package license texts.
 - Previews are game renders. Fish, reef colonies, divers, boats, wrecks and island scenery are procedural models. Breathing sounds are synthesized. Public film and photographic references remain with their creators. The source package includes observations and links.
 

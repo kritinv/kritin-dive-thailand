@@ -14,11 +14,11 @@ The [game preset](../../visibility.md) is **15 m**. The guide gives **3–15 m**
 
 [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · Clear end of the range at Ngam Yai.
 
-[Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Wildlife notes](../../sattakut.md#36--koh-ngam-yai) · [Coast and surface landmarks](../../coast.md#36-37--chumphon-islands)
+[Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Gulf site audit](../../gulf-audit.md#36--koh-ngam-yai) · [Wildlife notes](../../sattakut.md#36--koh-ngam-yai) · [Coast and surface landmarks](../../coast.md#36-37--chumphon-islands)
 
 Additional references from the site notes
 
-- [PADI's Rhino Island entry](https://www.padi.com/dive-site/thailand/koh-ngam-yai/)
+- [Sensui Dive Center’s PADI listing](https://www.padi.com/dive-site/thailand/koh-ngam-yai/)
 
 The scene code also cites [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-ko-ngam-yai/) · [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-ngam-yai-and-ko-ngam-noi).
 
@@ -47,6 +47,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/36-koh-ngam-yai.jpg) · Use **6** for **Yellowtail channel**. At the south end of a long limestone island, blocks have tumbled from the cliffs into shallow water. Follow the coral-covered boulders out toward the sand.
+
+The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. Yellow-tailed fish gather along the channel. The location follows the film’s dive order.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **14,957 swimmers**, **66 macro animals** and **7,891 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

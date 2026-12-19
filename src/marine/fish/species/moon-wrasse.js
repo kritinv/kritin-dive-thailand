@@ -2,10 +2,10 @@ import { reefResident, wrasseBody } from "../fish-families.js";
 
 export const moon = reefResident({
   name: "Moon wrasse",
+  gait: ["wrasse", 0.054, 0.51, 0.132],
   build: wrasseBody,
   length: 0.219,
   count: 3,
-  motion: 0.52,
   cruiseSpeed: 0.412,
   wideTurns: true,
   paint: `

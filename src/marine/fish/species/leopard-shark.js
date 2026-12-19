@@ -3,7 +3,21 @@ import { leopardShark } from "../fish-geometry.js";
 export const leopard = {
   name: "Leopard shark",
   build: leopardShark,
-  period: 2.3,
+  period: 1 / 0.56,
+  spine: {
+    hz: 0.56,
+    size: 2.45,
+    idle: 0.18,
+    range: 0.49,
+    shoulder: 0.16,
+    head: 0.11,
+    wave: 8.9,
+    flex: 0.82,
+    blade: 0.04,
+    turn: 1.05,
+    finRoot: 0.047,
+    finLength: 0.108,
+  },
   pattern: `
     float latitude = atan(y+.002,max(.0001,z));
     vec2 uv=vec2(x*38.,latitude*1.96);

@@ -2,6 +2,7 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const andaman = reefResident({
   name: "Andaman butterflyfish",
+  gait: ["reef", 0.072, 0.53, 0.141],
   build: butterflyBody,
   length: 0.135,
   count: 2,

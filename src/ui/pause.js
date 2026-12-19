@@ -31,14 +31,15 @@ const controls = [
   ["Site / chart", "Tab / T"],
   ["Entry / landmarks", "0 / 1–5"],
   ["Site highlight", "6"],
-  ["Line / debris / ray", "7 / 8 / 9"],
+  ["Descent line / bombs / ray", "7 / 8 / 9"],
   ["Surface / board", "B / G"],
   ["Stop / dock boat", "X / K"],
   ["Steer / throttle", "A D / W S"],
   ["Walk on deck", "W A S D"],
   ["Take / leave helm", "G"],
   ["Engine", "I"],
-  ["Giant stride", "Space"],
+  ["Walk off the stern", "W or ↑"],
+  ["Auto walk and stride", "Space"],
 ];
 export function showPause(
   box,
@@ -51,6 +52,7 @@ export function showPause(
     found,
     aboard,
     ended,
+    hp,
     menu,
     board,
     jumpToBoat,
@@ -127,7 +129,10 @@ export function showPause(
         resume,
         footer,
       ).className = "primary";
-    } else footer.textContent = "Dive saved in your log.";
+    } else
+      footer.textContent =
+        (hp === 0 ? "0 HP after impact." : "Tank empty.") +
+        " Dive saved in your log.";
     box.querySelector(".pauseScroll").scrollTop = 0;
   }
   function help() {
@@ -139,6 +144,9 @@ export function showPause(
             : [],
         )
         .filter(([, key]) => key !== "7 / 8 / 9" || site.index === 40)
+        .concat(
+          site.index === 42 ? [["Cup wall / cave / window", "7 / 8 / 9"]] : [],
+        )
         .map(([label, key]) => "<div>" + label + "<kbd>" + key + "</kbd></div>")
         .join("") +
       "<aside>" +

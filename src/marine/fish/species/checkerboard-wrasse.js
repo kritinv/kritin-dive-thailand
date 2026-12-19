@@ -2,12 +2,12 @@ import { reefResident, smallWrasse } from "../fish-families.js";
 
 export const checkerboardWrasse = reefResident({
   name: "Checkerboard wrasse",
+  gait: ["wrasse", 0.049, 0.55, 0.126],
   build: smallWrasse,
   length: 0.17,
   count: 2,
   sites: [0, 3, 8, 20, 21, 24, 25, 28, 29],
   scarce: false,
-  motion: 0.432,
   paint: `
   color=mix(vec3(.11,.257,.272),vec3(.762,.907,.822),freckles(p.xy*vec2(27.,43.),.4));
   if(x>.19)color=mix(vec3(.087,.679,.559),vec3(.93,.482,.173),

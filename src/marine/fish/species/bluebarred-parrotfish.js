@@ -4,11 +4,11 @@ import { reefResident, parrotBody } from "../fish-families.js";
 // markings and a fused, pale beak. Moon wrasse have a deeply forked tail.
 export const bluebar = reefResident({
   name: "Bluebarred parrotfish",
+  gait: ["wrasse", 0.055, 0.55, 0.178],
   build: parrotBody,
   length: 0.385,
   count: 4,
   graze: true,
-  motion: 0.52,
   paint: `
   vec3 seaGreen=vec3(.084,.641,.601);
   color=mix(vec3(.965,.728,.349),seaGreen,smoothstep(-.047,.092,y));

@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **17 m**. The guide gives **10–20 m*
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/laem-thian/)
 
-[Fish and habitat evidence](../../new-fish.md#19--laem-thian) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Jellyfish observations](../../jellyfish.md#19--laem-thian) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Fish and habitat evidence](../../new-fish.md#19--laem-thian) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Jellyfish observations](../../jellyfish.md#19--laem-thian) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#19--laem-thian) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -49,7 +49,9 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/19-laem-thian.jpg) · Use **6** for **Bannerfish gully**. Cross the maze of granite gullies on the north side of the headland. Round the cape toward the offshore pinnacle and finish in the sheltered southern bay.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **12,278 swimmers**, **140 macro animals** and **4,155 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. Pairs and individuals occupy the close reef views.
+
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **12,278 swimmers**, **140 macro animals** and **4,252 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

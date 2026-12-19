@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **15–30+ m
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/richelieu-rock/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Shrimp observations](../../shrimp.md#0--richelieu-rock) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Shrimp observations](../../shrimp.md#0--richelieu-rock) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
 
 Additional references from the site notes
 
@@ -46,6 +46,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/00-richelieu-rock.jpg) · Use **6** for **Soft coral garden**. A horseshoe of purple soft corals opens to the south. Swim out to the eastern rock, then follow the wall around the sheltered lagoon.
+
+The [typical fish density](../../fish-density.md) starts at **80%** of a very busy day in this scene. Small schooling fish obscure the reef edge in the film. The operator also describes schooling around the rock.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **24,183 swimmers**, **71 macro animals** and **9,499 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

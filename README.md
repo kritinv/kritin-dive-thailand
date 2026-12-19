@@ -2,13 +2,17 @@
 
 Founded by **Kritin** · [Play on Vercel](https://kritin-dive-thailand.vercel.app/) · [GitHub Pages mirror](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 45 site records](docs/sites/README.md)
 
-Explore **45 dive sites** in eight Thai regions. Each new site starts aboard **Kritin’s Fin & Tonic**. Press **Space** for a giant stride. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
+Explore **45 dive sites** in eight Thai regions. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Space** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
 
 In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for sea fans or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight.
 
 [HTMS Sattakut](https://kritinv.github.io/kritin-dive-thailand/?site=HTMS%20Sattakut) has a busy stern, yellow fusilier schools and two rooms where groupers can shelter. Press **0** for a wide wreck view and **7** or **8** for the two interiors. [The boat guide](docs/boats.md) explains the crew, movement, docking and shortcuts.
 
 ![Chumphon Pinnacle](assets/previews/06-chumphon-pinnacle.jpg) ![Hardeep](assets/previews/40-hardeep-ss-suddhadib.jpg)
+
+**M** opens the regional map. Gold stars compare [playable content on a 1–5 scale](docs/site-scores.md). The scores weigh wildlife, scenery and exploration equally. They are calculated from the game inventory. The loading bar advances as the game decodes textures, builds the selected site, compiles its materials and renders underwater and on deck. Percentages indicate completed stages.
+
+At [Ran Gai](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=0&depth=17.4&z=1.4&yaw=0&pitch=1.36&view=first&current=0), press **6** to see the heart from beneath, **7** for cup corals, **8** for the deep approach and **9** for the eastern window. **L** switches the hand light. The [cave notes](docs/chumphon.md) separate observations from the inferred layout.
 
 ## Share a dive
 
@@ -38,7 +42,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 
 ## Try Hardeep
 
-[Start on deck by the bow](http://127.0.0.1:4179/?site=Hardeep%20%C2%B7%20SS%20Suddhadib) in third person. The descent rope leads to a steamer on its starboard side. Press **2** to look into the Cathedral, **7** to look up the line, **8** for the two wartime remnants or **9** for a sandy ray habitat. **Z** opens the macro subjects, including nudibranchs on the upper steel. The lamp starts on at this wreck.
+[Start on deck by the bow](http://127.0.0.1:4179/?site=Hardeep%20%C2%B7%20SS%20Suddhadib) in third person. The descent rope leads to a steamer on its starboard side. Press **2** to look into the Cathedral, **7** to look up the line, **8** for the [two WWII bomb remnants](https://kritin-dive-thailand.vercel.app/?site=Hardeep+%C2%B7+SS+Suddhadib&x=10.65&depth=24.5&z=141.95&yaw=-0.535&pitch=-0.41&view=first&light=1) or **9** for a sandy ray habitat. **Z** opens the macro subjects, including nudibranchs on the upper steel. The lamp starts on at this wreck. For a continuous swim, press **T** and choose **Track WWII bomb remnants**. The distance indicator uses game coordinates.
 
 ## Controls
 
@@ -49,7 +53,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Look around | Drag, turn with ← and →, or tilt with I and K |
 | Surface by the boat | B |
 | Board from the water or take and leave the helm | G |
-| Walk or enter the water | WASD on deck. Space starts a giant stride |
+| Walk or enter the water | WASD on deck. Walk forward off the stern or press Space |
 | Start or stop engine | I at the helm. Turn on sound with the speaker button |
 | Throttle and steer | W and S, A and D. X stops and K docks |
 | Sail between sites | M, then Sail beside another site in the same region |
@@ -66,9 +70,11 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Macro view, torch, photo and dive log | Z, L, C and J |
 | Hide instruments or pause | H and Esc |
 
-The player is scaled to 1.65 m from crown to heel, with fins beyond that length. In neutral trim, breathing moves the body up and down over a 5.7-second cycle. Adjust buoyancy drift to simulate a slow rise or descent. Fish settings start at 100% for a particularly busy day at each site. Selecting a different site restores that site's defaults. Photos and dive logs stay in browser storage.
+The player is scaled to 1.65 m from crown to heel, with fins beyond that length. In neutral trim, breathing moves the body up and down over a 5.7-second cycle. Adjust buoyancy drift to simulate a slow rise or descent. [Typical fish density](docs/fish-density.md) varies by site between 50% and 80% of a particularly busy day. **F** lets you change it. Switching sites restores local estimates. A shared position may carry an explicit override. Photos and dive logs stay in browser storage.
 
 The diver and guide use the same motion and fin-stroke functions. A water push travels in the direction of view. Small fish split around it and regroup. The mask interaction temporarily switches to first person. Fin kicks near soft sediment lift particles that drift in the local current. These effects are game approximations.
+
+A collision at speed costs HP and briefly reddens the edges of the mask. Contact with one surface counts once until you pull clear. Zero HP ends the dive. Restarting or switching sites restores 100 HP. A share link starts a new dive at the saved position. Health is an arcade mechanic.
 
 ## What the scenes represent
 
@@ -76,6 +82,8 @@ The game uses metre-scale procedural geometry with reconstructed viewpoints. Fis
 
 Water conditions, animal numbers, growth forms and local charts are estimates. The terrain, wreck interiors, shorelines and boat passages are approximations. Camera colour grading, lighting, tides and season all affect the references. **This is a game. Never use it for dive planning, wreck navigation or training.**
 
+- The [Gulf audit](docs/gulf-audit.md), [Andaman audit](docs/andaman-audit.md) and [Ran Gai notes](docs/chumphon.md) cover the evidence and open questions for each site.
+- [Bony fish](docs/fin-motion.md), [sharks](docs/shark-motion.md) and [mantas](docs/manta-motion.md) use separate swimming models.
 - [Geography and moorings](docs/geography.md), [coasts](docs/coast.md), [wreck interiors](docs/wrecks.md) and [shoals, groupers and turtles](docs/sattakut.md) explain how the references influenced each model.
 - [Wildlife inventory and site previews](docs/wildlife.md) maps each animal label, reef category and featured viewpoint to the scenes. Run `npm run inventory` after changing habitats or placement and `npm run check:inventory` to verify the committed report.
 - [Sites 0–19](docs/references-gulf.md), [sites 20–29](docs/references-andaman.md) [sites 30–40](docs/references-outer-gulf.md) and [sites 41–44](docs/references-additions.md) include footage observations, timestamps and location uncertainties.
@@ -99,7 +107,7 @@ Individual [fish](src/marine/fish/species/), [macro animals](src/marine/macro/sp
 | --- | --- |
 | assets/maps | Clipped coastline used by the region selector |
 | assets/previews | In-game JPEGs named by stable site ID and name |
-| assets/textures | Rock and sand surfaces and rock normal map |
+| assets/textures | Rock, sand and coralline surfaces and rock normal map |
 | docs/sites | Regional indexes and 45 individual site records with footage, reports, visibility, entry and route notes |
 | src/sites | Entries, guided routes, site definitions, five landmarks per site, focus cameras, terrain features and wreck models |
 | src/marine/fish | Body geometry, species definitions, material shaders, school placement, paths and neighbour steering |

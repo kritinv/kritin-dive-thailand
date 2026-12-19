@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const yellowBoxfish = reefResident({
   name: "Yellow boxfish",
+  gait: ["boxfish", 0.014, 0.69, 0.243],
   build: boxfishBody,
   length: 0.07,
   count: 1,
@@ -11,7 +12,6 @@ export const yellowBoxfish = reefResident({
     31, 40, 41, 42,
   ],
   scarce: true,
-  motion: 0.108,
   paint: `
   vec2 grid=vec2(x,y+.41*z)*vec2(9.,10.);
   color=mix(vec3(.994,.844,.091),ink,freckles(grid,.244));

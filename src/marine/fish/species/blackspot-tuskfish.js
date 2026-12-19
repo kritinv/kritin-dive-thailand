@@ -2,10 +2,10 @@ import { reefResident, roundtailFish } from "../fish-families.js";
 
 export const blackspotTusk = reefResident({
   name: "Blackspot tuskfish",
+  gait: ["wrasse", 0.041, 0.62, 0.173],
   build: roundtailFish("tusk"),
   length: 0.424,
   count: 1,
-  motion: 0.36,
   paint: `
   vec3 lagoon=vec3(.077,.641,.864);
   color=mix(vec3(.836,.795,.432),vec3(.157,.417,.344),smoothstep(-.112,.157,y));

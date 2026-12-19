@@ -4,6 +4,7 @@ import { reefResident } from "../fish-families.js";
 // Chaetodon trifasciatus
 export const melonButterflyfish = reefResident({
   name: "Melon butterflyfish",
+  gait: ["reef", 0.064, 0.58, 0.141],
   build: discFish("butterfly", 0.252),
   length: 0.126,
   count: 2,
@@ -11,7 +12,6 @@ export const melonButterflyfish = reefResident({
   reefRange: [2, 16],
   homeRadius: 1.17,
   cruiseSpeed: 0.167,
-  motion: 0.57,
   graze: true,
   paint: `
   color=mix(vec3(1.,.842,.467),vec3(.71,.77,.876),smoothstep(-.178,.172,y));

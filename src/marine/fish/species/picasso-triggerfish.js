@@ -3,12 +3,12 @@ import { reefResident } from "../fish-families.js";
 
 export const picassoTriggerfish = reefResident({
   name: "Picasso triggerfish",
+  gait: ["trigger", 0.022, 0.51, 0.174],
   build: triggerBody,
   length: 0.19,
   count: 1,
   sites: [8, 20, 21, 28, 29],
   scarce: false,
-  motion: 0.17,
   paint: `
   color=mix(ivory,vec3(.674,.588,.414),smoothstep(-.069,.05,y));
   if(x<-.331 || skinSection>.5)color=vec3(.687,.742,.708);

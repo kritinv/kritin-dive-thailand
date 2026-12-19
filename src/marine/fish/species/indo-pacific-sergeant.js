@@ -2,6 +2,7 @@ import { reefResident, sergeantPaint, sergeantBody } from "../fish-families.js";
 
 export const indoSergeant = reefResident({
   name: "Indo-Pacific sergeant",
+  gait: ["damsel", 0.082, 0.48, 0.159],
   build: sergeantBody,
   length: 0.143,
   count: 13,

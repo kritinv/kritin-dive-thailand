@@ -3,12 +3,12 @@ import { reefResident } from "../fish-families.js";
 
 export const blueTriggerfish = reefResident({
   name: "Blue triggerfish",
+  gait: ["trigger", 0.023, 0.39, 0.174],
   build: triggerBody,
   length: 0.16,
   count: 1,
   sites: [0, 2, 24, 25],
   scarce: true,
-  motion: 0.171,
   paint: `
   vec2 cells=vec2(17.*x+sin(27.*y),24.*y+sin(24.*x));
   float net=abs(mottling(cells)+.074*cos(78.*y+sin(57.*x)));

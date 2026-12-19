@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const grouper = {
   name: "Brown-marbled grouper",
+  gait: ["grouper", 0.085, 0.93, 0.1336],
   hovering: true,
   build: reefFish(0.174, false, true, true),
   length: 1.12,

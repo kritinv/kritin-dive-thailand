@@ -2,6 +2,7 @@ import { reefResident, smallWrasse } from "../fish-families.js";
 
 export const bluestreakCleanerWrasse = reefResident({
   name: "Bluestreak cleaner wrasse",
+  gait: ["wrasse", 0.067, 0.39, 0.126],
   build: smallWrasse,
   length: 0.1,
   count: 2,
@@ -10,7 +11,6 @@ export const bluestreakCleanerWrasse = reefResident({
     23, 24, 25, 26, 27, 28, 29,
   ],
   scarce: false,
-  motion: 0.693,
   paint: `
   color=mix(vec3(.213,.692,.96),ivory,smoothstep(-.315,.312,x));
   float band=abs(y-.018-.021*sin(x*7.)+.41*max(0.,x-.326));

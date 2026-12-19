@@ -14,11 +14,12 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **10–20 m*
 
 [Big Blue Diving](https://www.bigbluediving.com/koh-tao-dive-sites/hin-wong-pinnacle/)
 
-[Fish and habitat evidence](../../new-fish.md#18--hin-wong-pinnacle) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#13-16-17-18--green-turtles-around-koh-tao) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Wildlife notes](../../sattakut.md#18--hin-wong-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Fish and habitat evidence](../../new-fish.md#18--hin-wong-pinnacle) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#13-16-17-18--green-turtles-around-koh-tao) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#18--hin-wong-pinnacle) · [Wildlife notes](../../sattakut.md#18--hin-wong-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
 - [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/banded-sea-krait/)
+- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/hin-wong-pinnacle/)
 - [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/hawksbill-sea-turtle/)
 
 The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/hin-wong/).
@@ -48,6 +49,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/18-hin-wong-pinnacle.jpg) · Use **6** for **Fan and whips**. Start above the flat southern summit. The long ridge splits into rocky fingers in the north, with patches of soft coral on the deeper ledges.
+
+The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. A few fish appear near the fans. Close framing limits evidence for the surrounding water.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **13,496 swimmers**, **100 macro animals** and **7,758 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

@@ -30,25 +30,64 @@ const boatFinish = `
   normal=normalize(normal+vec3(.054*grain,.053*scratches,.035*salt)*fine);
 `;
 const diverFinish = `
-  float fabric=1.-smoothstep(.03,.17,max(diffuseColor.r,diffuseColor.b));
-  float weave=sin((p.z+p.x)*1209.)*sin((p.z-p.x)*1080.)*fine;
-  float rub=stipple(p*vec3(88.,112.,58.));
-  float scratch=stipple(p*vec3(352.,411.,38.))*fine;
-  diffuseColor.rgb*=1.+.17*rub+.127*scratch+fabric*.27*weave;
-  float edge=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
-  diffuseColor.rgb+=vec3(.029,.038,.044)*fabric*(.64+rub)*(.32+edge*edge);
-  normal=normalize(normal+vec3(.039*weave,.047*scratch,.041*rub)*fine);
+  // Surface detail stays in bind space as the skinned limbs turn. Resolve
+  // the finer weave only when its thread spacing exceeds the pixel footprint.
+  float cloth = 1.-step(.5,equipmentKind);
+  float glass = step(2.5,equipmentKind);
+  float metal = step(1.5,equipmentKind)-glass;
+  float rubber = 1.-cloth-glass-metal;
+  float micro = 1.-smoothstep(.00065,.003,px);
+  float threads = sin((p.z+p.x+.35*p.y)*1420.)*
+                  sin((p.z-p.x-.66*p.y)*1240.)*micro;
+  float wear = stipple(p*vec3(82.,86.,49.));
+  float creases = stipple(p*vec3(29.,32.,112.));
+  float scratch = stipple(p*vec3(363.,411.,38.))*fine;
+  float rub = stipple(p*vec3(46.,43.,11.));
+  vec3 eyeDir = normalize(vViewPosition);
+  float edge = 1.-clamp(dot(normal,eyeDir),0.,1.);
+  float fresnel = edge*edge*edge;
+  float grain = (wear+.56*scratch)*fine;
+  float scrape = smoothstep(.21,.42,scratch+.1*rub);
+  float scuff = .012*scrape+.003*rub;
+  diffuseColor.rgb *= 1.+cloth*(.34*threads+.32*grain+.17*creases)
+    +metal*(.06*wear+.13*scratch-.23*scrape)
+    +rubber*(.12*rub+.26*grain);
+  diffuseColor.rgb += vec3(.79,.92,1.)*(cloth*(.002+.016*fresnel)
+    +rubber*(scuff+.012*edge*edge)+metal*.045*scrape);
+  // Project the bumps through screen derivatives of the animated surface.
+  // A bend then rotates the grain with its glove or knee.
+  vec3 dx=-dFdx(vViewPosition),dy=-dFdy(vViewPosition);
+  vec3 du=cross(dy,normal),dv=cross(normal,dx);
+  float jacobian=dot(dx,du);
+  float relief=cloth*(threads*.000097+creases*.00094+grain*.00031)
+    +rubber*(grain*.00024+scuff*.00072)+metal*scratch*.000125;
+  vec3 gradient=du*dFdx(relief)+dv*dFdy(relief);
+  normal=normalize(normal-gradient*sign(jacobian)/max(abs(jacobian),1.e-10));
+  // Different finishes share one draw. Narrow highlights follow the tank
+  // and wet lens. A rubber pocket or fabric hood scatters the same light.
+  vec3 reflected=reflect(-eyeDir,normal)*mat3(viewMatrix);
+  float horizon=smoothstep(-.09,.43,reflected.y);
+  float sheen=pow(max(0.,dot(reflected,normalize(vec3(.14,.78,.44)))),17.);
+  vec3 waterSky=mix(vec3(.019,.034,.039),vec3(.39,.69,.84),horizon);
+  diffuseColor.rgb += (metal*(.075+.19*fresnel)+glass*(.26+.49*fresnel))
+    *waterSky+vec3(.84,.95,1.)*sheen*(.16*metal+.24*glass);
+  specularStrength*=.28*cloth+.76*rubber+2.4*metal+3.2*glass;
 `;
 export function weatherEquipment(material, kind) {
   material.customProgramCacheKey = () => "finish-" + kind;
   material.onBeforeCompile = (shader) => {
     shader.vertexShader =
+      (kind === "diver"
+        ? "attribute float finish; varying float equipmentKind;\n"
+        : "") +
       "varying vec3 equipmentPoint;\n" +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\nequipmentPoint=position;",
+        "#include <begin_vertex>\nequipmentPoint=position;" +
+          (kind === "diver" ? " equipmentKind=finish;" : ""),
       );
     shader.fragmentShader =
+      (kind === "diver" ? "varying float equipmentKind;\n" : "") +
       grain +
       shader.fragmentShader.replace(
         "#include <normal_fragment_maps>",

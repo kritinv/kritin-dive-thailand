@@ -1,5 +1,6 @@
 import * as T from "three";
 import rockUrl from "../../assets/textures/rock.jpg";
+import corallineUrl from "../../assets/textures/coralline.jpg";
 import sandUrl from "../../assets/textures/sand.jpg";
 import normalUrl from "../../assets/textures/rock-normal.jpg";
 import { generator } from "./terrain.js";
@@ -92,16 +93,23 @@ function fractureMap() {
   return map;
 }
 
-export async function loadSurfaces() {
+export async function loadSurfaces(progress) {
   const loader = new T.TextureLoader();
-  const [rock, sand, normal] = await Promise.all(
-    [rockUrl, sandUrl, normalUrl].map((url) => loader.loadAsync(url)),
+  let ready = 0;
+  const files = [rockUrl, sandUrl, normalUrl, corallineUrl];
+  const [rock, sand, normal, coralline] = await Promise.all(
+    files.map(async (url) => {
+      const texture = await loader.loadAsync(url);
+      progress?.(++ready, files.length);
+      return texture;
+    }),
   );
-  for (const map of [rock, sand, normal]) {
+  for (const map of [rock, sand, normal, coralline]) {
     map.wrapS = map.wrapT = T.RepeatWrapping;
     map.anisotropy = 4;
   }
-  return { rock, sand, normal, fractures: fractureMap() };
+  coralline.wrapS = coralline.wrapT = T.MirroredRepeatWrapping;
+  return { rock, sand, normal, coralline, fractures: fractureMap() };
 }
 
 // Project onto the three principal planes. The same rock stays continuous
@@ -111,6 +119,14 @@ export function cover(material, images, ground = false) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.stonePhoto = { value: images.rock };
     shader.uniforms.stoneNormal = { value: images.normal };
+    shader.uniforms.reefCrust = { value: images.coralline };
+    shader.uniforms.encrusted = {
+      value: material.userData.caveWall
+        ? 1
+        : material.userData.reefWall
+          ? 0.61
+          : 0,
+    };
     shader.uniforms.stoneCuts = { value: images.fractures };
     shader.uniforms.sandPhoto = { value: images.sand };
     if (ground) {
@@ -125,6 +141,8 @@ export function cover(material, images, ground = false) {
       `
       uniform sampler2D stonePhoto;
       uniform sampler2D stoneNormal;
+      uniform sampler2D reefCrust;
+      uniform float encrusted;
       uniform sampler2D stoneCuts;
       uniform sampler2D sandPhoto;
       ${ground ? "varying float stoneFactor;" : ""}
@@ -181,6 +199,23 @@ export function cover(material, images, ground = false) {
         diffuseColor.rgb*=mix(vec3(1.),vec3(.13,.18,.21),shade);
         diffuseColor.rgb*=vec3(1.)+lip*cutFade*vec3(.31,.28,.21);
         relief=cutFade*(.0028*lip-.041*cuts.r);
+        // High light and shade contrast in pitted limestone. Keep exposed
+        // stone on the less colonized faces of the reef.
+        float band=coat.b*.34+coat.r*.38+stone.g*.29;
+        float waterMask=1.-smoothstep(-1.35,-.04,diveWorld.y);
+        float bio=waterMask*cutFade*mix(.57*smoothstep(.419,.64,band),.89,encrusted);
+        if(bio>.008){
+          vec3 colony=diveWorld*.68+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
+          vec3 growth=reefDetail(reefCrust,colony,rockDx*.68,rockDy*.68,planes);
+          float cavity=dot(growth,vec3(.42,.49,.09));
+          float light=mix(.32+.46*stone.r,.91+.33*stone.g,encrusted);
+          vec3 mineralBase=diffuseColor.rgb;
+          vec3 bloom=growth*growth*light*(.62+.47*stone.r);
+          bloom*=mix(vec3(.56,.84,.85),vec3(1.24,.97,.96),smoothstep(.32,.62,band));
+          bloom*=mix(1.,.28,shade);
+          diffuseColor.rgb=mix(mineralBase,bloom,bio);
+          relief+=bio*(cavity-.4)*.0058;
+        }
       }
       if(closeFade>0.){
         vec3 crystal=reefDetail(stonePhoto,diveWorld.zxy*5.8,rockDx.zxy*5.8,rockDy.zxy*5.8,mixWeights.zxy);

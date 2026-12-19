@@ -37,6 +37,8 @@ function colonyMesh(grow, detail) {
       const [x, y, z, light] = vertex((TAU * i) / count);
       positions.push(x, y, z);
       if (grow === anemone) uv.push(x + 0.32 * y, z - 0.08 * y);
+      else if (grow === plateCoral)
+        uv.push(2.35 * x + 0.4 * y, 2.35 * z - 0.7 * y);
       else if (grow === boulderCoral || grow === lobes || grow === leather)
         uv.push(x + 0.26 * y, z - 0.35 * y);
       else uv.push(2.3 * x + z, 2.3 * y + 1.7 * z);
@@ -64,8 +66,8 @@ function colonyMesh(grow, detail) {
   }
 
   function branch(a, b, base, tip, shade, light, sides = 3, rounded = false) {
-    if (detail === 2 && axial)
-      return acroporaBranch(ring, a, b, base, tip, shade, light);
+    if (detail && axial)
+      return acroporaBranch(ring, a, b, base, tip, shade, light, detail);
     const axis = b.clone().sub(a).normalize();
     const right = point(0, 0, 0)
       .crossVectors(axis, Math.abs(axis.z) < 0.9 ? point(0, 0, 1) : up)

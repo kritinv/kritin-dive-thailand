@@ -4,6 +4,7 @@ import { reefResident } from "../fish-families.js";
 // Heniochus diphreutes. The rear stripe reaches the angled anal fin.
 export const schoolingBanner = reefResident({
   name: "Schooling bannerfish",
+  gait: ["reef", 0.073, 0.45, 0.141],
   build: discFish("schoolingBanner", 0.308),
   length: 0.174,
   count: 14,

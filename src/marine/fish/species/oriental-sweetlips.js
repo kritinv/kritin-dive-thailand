@@ -2,6 +2,7 @@ import { reefResident, gruntBody } from "../fish-families.js";
 
 export const oriental = reefResident({
   name: "Oriental sweetlips",
+  gait: ["school", 0.086, 0.64, 0.163],
   build: gruntBody,
   length: 0.326,
   count: 3,

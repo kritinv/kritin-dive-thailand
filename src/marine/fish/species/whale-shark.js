@@ -3,7 +3,21 @@ import { whaleShark } from "../fish-geometry.js";
 export const whale = {
   name: "Whale shark",
   build: whaleShark,
-  period: 5.5,
+  period: 1 / 0.41,
+  spine: {
+    hz: 0.41,
+    size: 5.3,
+    idle: 0.42,
+    range: 0.62,
+    shoulder: 0.275,
+    head: 0.083,
+    wave: 6.68,
+    flex: 0.59,
+    blade: 0.24,
+    turn: 0.84,
+    finRoot: 0.066,
+    finLength: 0.156,
+  },
   pattern: `
     // Rings of spots on dark skin, interrupted by lighter transverse bars.
     float latitude = atan(y+.005, max(.0001,z));

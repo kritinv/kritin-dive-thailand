@@ -2,6 +2,7 @@ import { reefResident, gruntBody } from "../fish-families.js";
 
 export const harlequin = reefResident({
   name: "Harlequin sweetlips",
+  gait: ["school", 0.091, 0.59, 0.163],
   build: gruntBody,
   length: 0.358,
   count: 1,

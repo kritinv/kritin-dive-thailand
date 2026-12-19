@@ -3,6 +3,7 @@ import { reefResident, damselBody } from "../fish-families.js";
 // Pomacentrus alleni
 export const allensDamsel = reefResident({
   name: "Allen’s damsel",
+  gait: ["damsel", 0.079, 0.55, 0.159],
   build: damselBody(false, 0.158, 0.152, 0.054),
   length: 0.066,
   count: 10,
@@ -10,7 +11,6 @@ export const allensDamsel = reefResident({
   reefRange: [3, 19],
   homeRadius: 1.05,
   cruiseSpeed: 0.161,
-  motion: 0.63,
   hovering: true,
   paint: `
   color=mix(vec3(.058,.297,.783),vec3(.031,.818,1.),smoothstep(-.142,.131,y));

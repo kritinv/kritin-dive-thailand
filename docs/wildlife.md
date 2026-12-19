@@ -2,9 +2,9 @@
 
 Across 45 playable scenes, the game uses **130 animal labels**. These include 106 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 35 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
 
-The scenes contain **764,334 swimmers**, **3,663 macro animals** and **353,693 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
+The scenes contain **764,203 swimmers**, **3,644 macro animals** and **355,822 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
 
-Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib. The reef column counts seabed colonies separately. Additional modeled fittings and hand-placed growth on wrecks are excluded.
+Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib. The reef column counts free-standing colonies and those rooted on landmark meshes. Static decorative fittings and small modeled crusts are excluded.
 
 ## Compare sites
 
@@ -14,31 +14,31 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | [Richelieu Rock](../assets/previews/00-richelieu-rock.jpg) | Soft coral garden | 24,183 | 71 | 9,499 | Glassfish | Soft coral | Whale shark |
 | 1 | [Koh Bon West Ridge](../assets/previews/01-koh-bon-west-ridge.jpg) | West ridge shoal | 17,166 | 34 | 6,335 | Glassfish | Plate or table coral | Oceanic manta ray |
-| 2 | [Koh Tachai Pinnacle](../assets/previews/02-koh-tachai-pinnacle.jpg) | Pale staghorn | 17,175 | 60 | 4,755 | Glassfish | Branching coral | Oceanic manta ray |
-| 3 | [Elephant Head Rock](../assets/previews/03-elephant-head-rock.jpg) | Granite cleft | 10,206 | 36 | 1,595 | Glassfish | Plate or table coral | Yellowback fusilier |
+| 2 | [Koh Tachai Pinnacle](../assets/previews/02-koh-tachai-pinnacle.jpg) | Pale staghorn | 17,175 | 60 | 4,867 | Glassfish | Branching coral | Oceanic manta ray |
+| 3 | [Elephant Head Rock](../assets/previews/03-elephant-head-rock.jpg) | Granite cleft | 10,206 | 36 | 3,268 | Glassfish | Plate or table coral | Yellowback fusilier |
 | 4 | [Hin Daeng](../assets/previews/04-hin-daeng.jpg) | Crimson overhang | 14,334 | 62 | 8,418 | Glassfish | Soft coral | Oceanic manta ray |
 | 5 | [Hin Muang](../assets/previews/05-hin-muang.jpg) | Violet shelves | 13,564 | 33 | 5,242 | Glassfish | Soft coral | Oceanic manta ray |
-| 6 | [Chumphon Pinnacle](../assets/previews/06-chumphon-pinnacle.jpg) | Scad wall | 60,254 | 74 | 7,005 | Yellowstripe scad | Anemone | Yellowspotted trevally |
-| 7 | [Sail Rock](../assets/previews/07-sail-rock.jpg) | Barracuda pass | 18,916 | 62 | 3,178 | Glassfish | Anemone | Whale shark |
+| 6 | [Chumphon Pinnacle](../assets/previews/06-chumphon-pinnacle.jpg) | Scad wall | 60,254 | 74 | 7,718 | Yellowstripe scad | Anemone | Yellowspotted trevally |
+| 7 | [Sail Rock](../assets/previews/07-sail-rock.jpg) | Barracuda pass | 18,916 | 62 | 3,438 | Glassfish | Anemone | Whale shark |
 | 8 | [Shark Point](../assets/previews/08-shark-point.jpg) | Sponge slope | 17,833 | 37 | 3,311 | Glassfish | Soft coral | Hawksbill turtle |
-| 9 | [King Cruiser Wreck](../assets/previews/09-king-cruiser-wreck.jpg) | Broken rails | 19,014 | 22 | 114 | Glassfish | Soft coral | Bluestripe snapper |
-| 10 | [HTMS Chang](../assets/previews/10-htms-chang.jpg) | Tower shoal | 34,498 | 18 | 34 | Glassfish | Sea urchin | Pinnate batfish |
+| 9 | [King Cruiser Wreck](../assets/previews/09-king-cruiser-wreck.jpg) | Broken rails | 19,014 | 22 | 698 | Glassfish | Plate or table coral | Bluestripe snapper |
+| 10 | [HTMS Chang](../assets/previews/10-htms-chang.jpg) | Tower shoal | 34,498 | 18 | 1,008 | Glassfish | Plate or table coral | Pinnate batfish |
 | 11 | [HTMS Sattakut](../assets/previews/11-htms-sattakut.jpg) | Bow battery | 25,058 | 44 | 1,132 | Glassfish | Branching coral | Bluestripe snapper |
 | 12 | [Southwest Pinnacle](../assets/previews/12-southwest-pinnacle.jpg) | Summit anemones | 18,792 | 81 | 6,880 | Glassfish | Anemone | Whale shark |
 | 13 | [White Rock](../assets/previews/13-white-rock.jpg) | Brain coral slope | 14,279 | 88 | 9,048 | Glassfish | Branching coral | Bluestripe snapper |
-| 14 | [Green Rock](../assets/previews/14-green-rock.jpg) | Granite crown | 14,251 | 70 | 3,974 | Glassfish | Sea urchin | Yellowtail barracuda |
+| 14 | [Green Rock](../assets/previews/14-green-rock.jpg) | Granite crown | 14,251 | 69 | 4,103 | Glassfish | Sea urchin | Yellowtail barracuda |
 | 15 | [Japanese Gardens](../assets/previews/15-japanese-gardens.jpg) | Overlapping plates | 12,789 | 86 | 10,202 | Glassfish | Plate or table coral | Longfin batfish |
 | 16 | [Shark Island](../assets/previews/16-shark-island.jpg) | Sand pocket | 13,302 | 76 | 7,735 | Glassfish | Soft coral | Blacktip reef shark |
 | 17 | [Aow Leuk](../assets/previews/17-aow-leuk.jpg) | Rubble edge | 9,577 | 139 | 8,568 | Glassfish | Branching coral | Glassfish |
 | 18 | [Hin Wong Pinnacle](../assets/previews/18-hin-wong-pinnacle.jpg) | Fan and whips | 13,496 | 100 | 7,758 | Glassfish | Soft coral | Scissortail fusilier |
-| 19 | [Laem Thian](../assets/previews/19-laem-thian.jpg) | Bannerfish gully | 12,278 | 140 | 4,155 | Glassfish | Plate or table coral | Banded sea krait |
+| 19 | [Laem Thian](../assets/previews/19-laem-thian.jpg) | Bannerfish gully | 12,278 | 140 | 4,252 | Glassfish | Plate or table coral | Banded sea krait |
 | 20 | [Koh Bida Nok](../assets/previews/20-koh-bida-nok.jpg) | Butterflyfish ledge | 13,714 | 77 | 8,294 | Glassfish | Plate or table coral | Leopard shark |
-| 21 | [Koh Bida Nai](../assets/previews/21-koh-bida-nai.jpg) | Southwest arch | 13,879 | 61 | 9,181 | Glassfish | Plate or table coral | Hawksbill turtle |
+| 21 | [Koh Bida Nai](../assets/previews/21-koh-bida-nai.jpg) | Southwest arch | 13,879 | 61 | 9,933 | Glassfish | Plate or table coral | Hawksbill turtle |
 | 22 | [Anemone Reef](../assets/previews/22-anemone-reef.jpg) | Sea fan outcrop | 15,052 | 41 | 7,319 | Glassfish | Anemone | Orbicular batfish |
-| 23 | [Koh Dok Mai](../assets/previews/23-koh-dok-mai.jpg) | Whip coral wall | 9,942 | 93 | 9,460 | Glassfish | Plate or table coral | Blacktail angelfish |
-| 24 | [Christmas Point](../assets/previews/24-christmas-point.jpg) | Anemone terrace | 12,933 | 125 | 4,334 | Glassfish | Soft coral | Orbicular batfish |
+| 23 | [Koh Dok Mai](../assets/previews/23-koh-dok-mai.jpg) | Whip coral wall | 9,942 | 93 | 9,523 | Glassfish | Plate or table coral | Blacktail angelfish |
+| 24 | [Christmas Point](../assets/previews/24-christmas-point.jpg) | Anemone terrace | 12,933 | 127 | 4,469 | Glassfish | Soft coral | Orbicular batfish |
 | 25 | [East of Eden](../assets/previews/25-east-of-eden.jpg) | Pale tip garden | 15,025 | 121 | 19,734 | Glassfish | Branching coral | Threadfin butterflyfish |
-| 26 | [Boulder City](../assets/previews/26-boulder-city.jpg) | Glassfish crevice | 16,444 | 120 | 1,553 | Glassfish | Sea urchin | Bigeye trevally |
+| 26 | [Boulder City](../assets/previews/26-boulder-city.jpg) | Glassfish crevice | 16,444 | 120 | 1,590 | Glassfish | Sea urchin | Bigeye trevally |
 | 27 | [Racha Noi South Tip](../assets/previews/27-racha-noi-south-tip.jpg) | Silver pass | 15,243 | 100 | 4,571 | Glassfish | Soft coral | Hawksbill turtle |
 | 28 | [Koh Haa Lagoon](../assets/previews/28-koh-haa-lagoon.jpg) | Lagoon fan | 13,169 | 153 | 11,134 | Glassfish | Soft coral | Hawksbill turtle |
 | 29 | [Lak Siam](../assets/previews/29-lak-siam.jpg) | Shallow garden | 13,713 | 215 | 22,838 | Glassfish | Branching coral | Yellowback fusilier |
@@ -49,14 +49,14 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 34 | [Hin Luk Bat](../assets/previews/34-hin-luk-bat.jpg) | Blue ledge | 15,467 | 53 | 9,772 | Glassfish | Plate or table coral | Hawksbill turtle |
 | 35 | [Hin Raab South](../assets/previews/35-hin-raab-south.jpg) | Ruffled slope | 14,464 | 107 | 14,304 | Glassfish | Soft coral | Bluestripe snapper |
 | 36 | [Koh Ngam Yai](../assets/previews/36-koh-ngam-yai.jpg) | Yellowtail channel | 14,957 | 66 | 7,891 | Glassfish | Branching coral | Hawksbill turtle |
-| 37 | [Hin Pae](../assets/previews/37-hin-pae.jpg) | Trevally ridge | 17,693 | 86 | 9,986 | Glassfish | Soft coral | Whale shark |
+| 37 | [Hin Pae](../assets/previews/37-hin-pae.jpg) | Trevally ridge | 17,693 | 86 | 10,000 | Glassfish | Soft coral | Whale shark |
 | 38 | [Losin Northwest](../assets/previews/38-losin-northwest.jpg) | Acropora shelf | 19,277 | 59 | 17,548 | Glassfish | Branching coral | Green sea turtle |
 | 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 17,922 | 84 | 17,715 | Glassfish | Branching coral | Blue-ringed angelfish |
 | 40 | [Hardeep · SS Suddhadib](../assets/previews/40-hardeep-ss-suddhadib.jpg) | Foremast | 11,385 | 34 | 94 | Glassfish | Tube sponge | — |
-| 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Sea fan gallery | 23,121 | 77 | 7,871 | Glassfish | Anemone | Bluebarred parrotfish |
-| 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 24,313 | 86 | 11,689 | Glassfish | Anemone | Bluebarred parrotfish |
-| 43 | [Koh Rong Nang](../assets/previews/43-koh-rong-nang.jpg) | Nudirock garden | 15,046 | 99 | 6,636 | Glassfish | Sea urchin | Green sea turtle |
-| 44 | [Twin Ships · T94 & T95](../assets/previews/44-twin-ships-t94-t95.jpg) | T94 windows | 14,529 | 42 | 156 | Glassfish | Plate or table coral | Yellowtail fusilier |
+| 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Sea fan gallery | 23,121 | 77 | 7,980 | Glassfish | Anemone | Bluebarred parrotfish |
+| 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 24,182 | 65 | 7,385 | Glassfish | Anemone | Bluebarred parrotfish |
+| 43 | [Koh Rong Nang](../assets/previews/43-koh-rong-nang.jpg) | Nudirock garden | 15,046 | 100 | 7,397 | Glassfish | Sea urchin | Green sea turtle |
+| 44 | [Twin Ships · T94 & T95](../assets/previews/44-twin-ships-t94-t95.jpg) | T94 windows | 14,529 | 42 | 176 | Glassfish | Tube sponge | Yellowtail fusilier |
 
 ## How to read the counts
 
@@ -120,27 +120,27 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowtail barracuda | 522 | 174 | 522 | 406 | 1,084 |
 | Yellowtail fusilier | 894 | 792 | 306 | 1,500 | 2,540 |
 | Pink anemonefish · entry / slots | 96 / 96 | 26 / 96 | 0 / 96 | 26 / 96 | — |
-| **Macro animals** | **134** | **128** | **34** | **99** | **42** |
-| Banded coral shrimp | 21 | 8 | 1 | 15 | 5 |
-| Blue sea star | — | 6 | — | 4 | — |
-| Hypselodoris infucata | 15 | 11 | 6 | 12 | 5 |
-| Hypselodoris tryoni | 15 | 12 | 7 | 6 | 7 |
-| Jorunna funebris | 22 | 30 | 7 | 13 | 7 |
-| Phyllidia ocellata | 18 | — | — | 11 | — |
-| Phyllidiella nigra | 13 | 15 | 5 | 10 | 8 |
-| Phyllidiella pustulosa | 9 | 15 | 7 | 13 | 8 |
-| Pteraeolidia semperi | 10 | 12 | — | 7 | — |
-| Tiled sea star | 11 | 19 | 1 | 8 | 2 |
-| **Reef placements** | **14,332** | **7,771** | **94** | **6,636** | **156** |
+| **Macro animals** | **134** | **128** | **34** | **100** | **42** |
+| Banded coral shrimp | 21 | 8 | 1 | 16 | 5 |
+| Blue sea star | — | 6 | — | 3 | — |
+| Hypselodoris infucata | 15 | 11 | 6 | 14 | 5 |
+| Hypselodoris tryoni | 15 | 12 | 7 | 4 | 7 |
+| Jorunna funebris | 22 | 30 | 7 | 16 | 7 |
+| Phyllidia ocellata | 18 | — | — | 15 | — |
+| Phyllidiella nigra | 13 | 15 | 5 | 5 | 8 |
+| Phyllidiella pustulosa | 9 | 15 | 7 | 11 | 8 |
+| Pteraeolidia semperi | 10 | 12 | — | 10 | — |
+| Tiled sea star | 11 | 19 | 1 | 6 | 2 |
+| **Reef placements** | **14,332** | **7,771** | **94** | **7,397** | **176** |
 | Soft coral | 1,705 | 2,818 | 23 | 300 | 9 |
-| Sea fan | 290 | 796 | 2 | 433 | 5 |
+| Sea fan | 290 | 796 | 2 | 476 | 5 |
 | Branching coral | 2,259 | 948 | — | 584 | — |
-| Tube sponge | 337 | 291 | 31 | 732 | 36 |
-| Plate or table coral | 1,651 | 1,022 | 4 | 595 | 51 |
+| Tube sponge | 337 | 291 | 31 | 897 | 56 |
+| Plate or table coral | 1,651 | 1,022 | 4 | 837 | 51 |
 | Anemone | 4,701 | 493 | 5 | 1,392 | — |
-| Sea urchin | 2,646 | 1,026 | 22 | 2,067 | 30 |
+| Sea urchin | 2,646 | 1,026 | 22 | 2,090 | 30 |
 | Sea whip | 291 | 258 | 7 | 185 | 22 |
-| Massive coral | 452 | 119 | — | 348 | 3 |
+| Massive coral | 452 | 119 | — | 636 | 3 |
 
 ## Rayong
 
@@ -266,12 +266,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Phyllidiella nigra | 4 | — | — |
 | Phyllidiella pustulosa | 2 | 8 | 15 |
 | Tiled sea star | 1 | 6 | 13 |
-| **Reef placements** | **34** | **9,772** | **14,304** |
+| **Reef placements** | **1,008** | **9,772** | **14,304** |
 | Soft coral | 6 | 785 | 6,259 |
-| Sea fan | — | 329 | 312 |
+| Sea fan | 226 | 329 | 312 |
 | Branching coral | — | 307 | 503 |
-| Tube sponge | 5 | 171 | 734 |
-| Plate or table coral | — | 3,964 | 4,417 |
+| Tube sponge | 356 | 171 | 734 |
+| Plate or table coral | 397 | 3,964 | 4,417 |
 | Anemone | 8 | 3,385 | 533 |
 | Sea urchin | 11 | 283 | 613 |
 | Sea whip | 4 | 246 | 157 |
@@ -281,21 +281,21 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 6 · Chumphon Pinnacle | 36 · Koh Ngam Yai | 37 · Hin Pae | 41 · Ran Ped | 42 · Ran Gai |
 | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **60,254** | **14,957** | **17,693** | **23,121** | **24,313** |
+| **Swimmers** | **60,254** | **14,957** | **17,693** | **23,121** | **24,182** |
 | Bengal sergeant | — | 13 | 13 | 13 | 13 |
 | Bigeye snapper | — | — | — | 1,626 | — |
-| Bigeye trevally | 2,908 | 1,024 | 1,488 | 232 | 1,222 |
+| Bigeye trevally | 2,908 | 1,024 | 1,488 | 232 | 1,062 |
 | Blue-green chromis | 1,357 | 1,377 | 1,581 | 1,938 | 1,632 |
 | Blue-ringed angelfish | 10 | 8 | 12 | 10 | 12 |
-| Bluebarred parrotfish | 19 | 26 | 28 | 21 | 25 |
+| Bluebarred parrotfish | 19 | 26 | 28 | 21 | 19 |
 | Bluelined hind | 4 | — | — | — | — |
 | Bluestreak cleaner wrasse | 8 | — | — | — | — |
-| Bluestripe snapper | 499 | 287 | 431 | 359 | 1,870 |
+| Bluestripe snapper | 499 | 287 | 431 | 359 | 1,906 |
 | Box jellyfish | 2 | — | — | — | — |
 | Brown-marbled grouper | 2 | — | — | — | — |
-| Chevron barracuda | 554 | 144 | 894 | 180 | 72 |
+| Chevron barracuda | 554 | 144 | 894 | 180 | 108 |
 | Chocolate hind | 4 | — | — | — | — |
-| Copperband butterflyfish | 10 | 10 | 12 | 12 | 12 |
+| Copperband butterflyfish | 10 | 10 | 12 | 12 | 10 |
 | Double-barred rabbitfish | — | 10 | — | — | 12 |
 | Eight-banded butterflyfish | — | — | — | 12 | — |
 | Giant trevally | 6 | — | — | — | — |
@@ -304,10 +304,10 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Hawksbill turtle | — | 1 | — | — | — |
 | Honeycomb grouper | 4 | — | — | — | — |
 | Indo-Pacific sergeant | — | — | — | 86 | — |
-| Java rabbitfish | 66 | 89 | 126 | 73 | 77 |
+| Java rabbitfish | 66 | 89 | 126 | 73 | 89 |
 | Lemon damsel | 9 | — | — | — | — |
-| Lined butterflyfish | 8 | 10 | 12 | 8 | 12 |
-| Longfin bannerfish | 43 | 34 | 43 | 32 | 30 |
+| Lined butterflyfish | 8 | 10 | 12 | 8 | 10 |
+| Longfin bannerfish | 43 | 34 | 43 | 32 | 36 |
 | Longfin batfish | 48 | — | — | — | — |
 | Moon wrasse | 15 | 16 | 19 | 15 | 20 |
 | Neon damsel | 11 | — | — | — | — |
@@ -316,49 +316,49 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Regal demoiselle | 18 | 18 | 18 | 18 | 18 |
 | Remora | 3 | — | 3 | 3 | — |
 | Reticulate dascyllus | 14 | 14 | 14 | 14 | 14 |
-| Scissortail fusilier | 3,212 | 1,018 | 406 | 348 | 290 |
-| Threadfin butterflyfish | 107 | 828 | 81 | 99 | 72 |
+| Scissortail fusilier | 3,212 | 1,018 | 406 | 348 | 348 |
+| Threadfin butterflyfish | 107 | 828 | 81 | 99 | 81 |
 | Threespot dascyllus | 33 | — | — | 41 | 46 |
 | Titan triggerfish | 5 | 4 | 6 | 5 | 5 |
 | Tuna | 4 | — | — | — | — |
 | Whale shark | 1 | — | 1 | 1 | — |
 | White-eyed moray | 6 | 6 | 6 | 6 | 5 |
 | Yellow boxfish | 1 | — | — | 1 | 1 |
-| Yellowback fusilier | 728 | 323 | 1,529 | 359 | 431 |
+| Yellowback fusilier | 728 | 323 | 1,529 | 359 | 359 |
 | Yellowband fusilier | — | — | — | 3,056 | 2,490 |
 | Yellowmargin triggerfish | 10 | 8 | 12 | 10 | 10 |
-| Yellowspotted trevally | 258 | 72 | 96 | 60 | 60 |
+| Yellowspotted trevally | 258 | 72 | 96 | 60 | 72 |
 | Yellowstripe scad | 35,390 | — | — | 4,690 | 5,674 |
-| Yellowtail barracuda | 1,900 | 290 | 1,416 | 348 | 464 |
+| Yellowtail barracuda | 1,900 | 290 | 1,416 | 348 | 406 |
 | Yellowtail fusilier | 2,490 | 993 | — | — | — |
-| Pink anemonefish · entry / slots | 96 / 96 | 52 / 96 | 66 / 96 | 16 / 96 | 96 / 96 |
-| **Macro animals** | **74** | **66** | **86** | **77** | **86** |
-| Banded coral shrimp | 8 | 6 | 6 | 14 | 14 |
-| Blue sea star | — | 5 | 7 | 3 | 2 |
+| Pink anemonefish · entry / slots | 96 / 96 | 52 / 96 | 66 / 96 | 16 / 96 | 18 / 96 |
+| **Macro animals** | **74** | **66** | **86** | **77** | **65** |
+| Banded coral shrimp | 8 | 6 | 6 | 14 | 15 |
+| Blue sea star | — | 5 | 7 | 3 | 3 |
 | Doriprismatica atromarginata | — | 4 | — | — | — |
 | Goniobranchus fidelis | — | 9 | — | — | — |
 | Goniobranchus sinensis | — | 10 | — | — | — |
 | Hypselodoris cf. kanga | 6 | — | — | — | — |
-| Hypselodoris infucata | — | — | 10 | 7 | 10 |
-| Hypselodoris tryoni | 10 | — | 9 | 6 | 8 |
-| Jorunna funebris | 12 | 12 | 10 | 12 | 12 |
+| Hypselodoris infucata | — | — | 10 | 7 | 5 |
+| Hypselodoris tryoni | 10 | — | 9 | 6 | 6 |
+| Jorunna funebris | 12 | 12 | 10 | 12 | 10 |
 | Maxima clam | — | — | 4 | — | — |
 | Phyllidia elegans | — | 5 | — | — | — |
-| Phyllidia ocellata | 9 | — | 10 | 10 | 9 |
-| Phyllidiella nigra | 7 | — | 6 | 9 | 10 |
-| Phyllidiella pustulosa | 7 | 8 | — | 5 | 7 |
-| Pteraeolidia semperi | 8 | — | 10 | 7 | 8 |
-| Tiled sea star | 7 | 7 | 14 | 4 | 6 |
-| **Reef placements** | **7,005** | **7,891** | **9,986** | **7,871** | **11,689** |
-| Soft coral | 456 | 1,332 | 2,562 | 685 | 582 |
-| Sea fan | 81 | 205 | 974 | 726 | 316 |
-| Branching coral | 248 | 3,253 | 1,657 | 796 | 1,036 |
-| Tube sponge | 225 | 103 | 603 | 280 | 287 |
-| Plate or table coral | 852 | 1,179 | 1,635 | 1,857 | 1,128 |
-| Anemone | 3,835 | 418 | 1,789 | 2,439 | 7,425 |
-| Sea urchin | 1,038 | — | — | 531 | 408 |
-| Sea whip | 209 | 225 | 451 | 228 | 177 |
-| Massive coral | 61 | 1,176 | 315 | 329 | 330 |
+| Phyllidia ocellata | 9 | — | 10 | 10 | 8 |
+| Phyllidiella nigra | 7 | — | 6 | 9 | 4 |
+| Phyllidiella pustulosa | 7 | 8 | — | 5 | 5 |
+| Pteraeolidia semperi | 8 | — | 10 | 7 | 6 |
+| Tiled sea star | 7 | 7 | 14 | 4 | 3 |
+| **Reef placements** | **7,718** | **7,891** | **10,000** | **7,980** | **7,385** |
+| Soft coral | 456 | 1,332 | 2,562 | 685 | 383 |
+| Sea fan | 146 | 205 | 974 | 771 | 278 |
+| Branching coral | 248 | 3,253 | 1,657 | 796 | 796 |
+| Tube sponge | 385 | 103 | 611 | 295 | 215 |
+| Plate or table coral | 1,109 | 1,179 | 1,641 | 1,906 | 990 |
+| Anemone | 3,835 | 418 | 1,789 | 2,439 | 4,172 |
+| Sea urchin | 1,061 | — | — | 531 | 226 |
+| Sea whip | 209 | 225 | 451 | 228 | 103 |
+| Massive coral | 269 | 1,176 | 315 | 329 | 222 |
 
 ## Koh Tao
 
@@ -422,14 +422,14 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowtail barracuda | 1,562 | 984 | 1,518 | 406 | 1,416 | 232 |
 | Yellowtail fusilier | 918 | 2,960 | 1,098 | 612 | — | — |
 | Pink anemonefish · entry / slots | 0 / 96 | 0 / 96 | 96 / 96 | 6 / 96 | 24 / 96 | 8 / 96 |
-| **Macro animals** | **62** | **44** | **81** | **88** | **70** | **86** |
+| **Macro animals** | **62** | **44** | **81** | **88** | **69** | **86** |
 | Banded coral shrimp | 10 | 8 | 19 | 8 | 3 | 7 |
 | Blue sea star | — | — | — | 6 | 1 | 4 |
 | Doriprismatica atromarginata | — | — | — | 5 | 10 | 7 |
 | Durban dancing shrimp | — | — | — | 5 | 7 | — |
 | Goniobranchus fidelis | — | — | — | 9 | 6 | 6 |
 | Goniobranchus sinensis | — | — | — | 8 | 6 | 9 |
-| Hypselodoris cf. kanga | 13 | — | 9 | 5 | 3 | 7 |
+| Hypselodoris cf. kanga | 13 | — | 9 | 5 | 2 | 7 |
 | Hypselodoris infucata | — | 4 | — | 3 | 6 | 12 |
 | Hypselodoris tryoni | 5 | 6 | 4 | — | — | — |
 | Jorunna funebris | 9 | 12 | 14 | 10 | 10 | 10 |
@@ -441,12 +441,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Pteraeolidia semperi | 3 | — | 8 | — | — | — |
 | Skunk cleaner shrimp | — | — | — | 2 | 2 | — |
 | Tiled sea star | 3 | 3 | 6 | 4 | 6 | 2 |
-| **Reef placements** | **3,178** | **1,132** | **6,880** | **9,048** | **3,974** | **10,202** |
+| **Reef placements** | **3,438** | **1,132** | **6,880** | **9,048** | **4,103** | **10,202** |
 | Soft coral | 170 | 82 | 745 | 459 | — | — |
-| Sea fan | 164 | — | 96 | 102 | 48 | — |
+| Sea fan | 263 | — | 96 | 102 | 76 | — |
 | Branching coral | 566 | 394 | 294 | 4,009 | 697 | 2,825 |
-| Tube sponge | 206 | 38 | 292 | 113 | 105 | 253 |
-| Plate or table coral | 433 | 302 | 1,444 | 1,848 | 584 | 5,391 |
+| Tube sponge | 283 | 38 | 292 | 113 | 147 | 253 |
+| Plate or table coral | 517 | 302 | 1,444 | 1,848 | 643 | 5,391 |
 | Anemone | 798 | 64 | 3,239 | 773 | 808 | 375 |
 | Sea urchin | 590 | 173 | 248 | 1,026 | 1,160 | 340 |
 | Sea whip | 77 | — | 355 | — | 101 | — |
@@ -528,12 +528,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Phyllidiella pustulosa | 6 | — | 5 | 12 |
 | Pteraeolidia semperi | — | — | 14 | — |
 | Tiled sea star | 2 | 9 | 3 | 12 |
-| **Reef placements** | **7,735** | **8,568** | **7,758** | **4,155** |
+| **Reef placements** | **7,735** | **8,568** | **7,758** | **4,252** |
 | Soft coral | 2,361 | — | 2,143 | 281 |
-| Sea fan | 281 | — | 514 | 217 |
+| Sea fan | 281 | — | 514 | 229 |
 | Branching coral | 1,560 | 4,090 | 314 | 752 |
-| Tube sponge | 260 | — | 330 | 83 |
-| Plate or table coral | 1,033 | 2,287 | 760 | 1,385 |
+| Tube sponge | 260 | — | 330 | 123 |
+| Plate or table coral | 1,033 | 2,287 | 760 | 1,430 |
 | Anemone | 1,303 | 802 | 1,358 | — |
 | Sea urchin | 282 | 684 | — | 515 |
 | Sea whip | 173 | — | 2,126 | 213 |
@@ -678,32 +678,32 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowtail barracuda | 464 | 232 | 522 | 58 | 348 | 406 |
 | Yellowtail fusilier | 816 | 534 | 714 | 462 | 612 | 43 |
 | Pink anemonefish · entry / slots | 14 / 96 | 0 / 96 | 12 / 96 | — | 10 / 96 | 0 / 96 |
-| **Macro animals** | **71** | **34** | **60** | **36** | **125** | **121** |
-| Banded coral shrimp | 9 | 7 | 11 | 3 | 13 | 9 |
-| Blue sea star | 1 | 2 | 1 | 1 | 3 | 7 |
-| Doriprismatica atromarginata | — | 4 | 6 | 3 | 12 | 12 |
+| **Macro animals** | **71** | **34** | **60** | **36** | **127** | **121** |
+| Banded coral shrimp | 9 | 7 | 11 | 3 | 12 | 9 |
+| Blue sea star | 1 | 2 | 1 | 1 | 4 | 7 |
+| Doriprismatica atromarginata | — | 4 | 6 | 3 | 13 | 12 |
 | Goniobranchus fidelis | 2 | — | — | — | — | — |
-| Goniobranchus geminus | 5 | 3 | 6 | 3 | 14 | 10 |
+| Goniobranchus geminus | 5 | 3 | 6 | 3 | 13 | 10 |
 | Harlequin shrimp | 2 | — | — | — | — | — |
 | Hypselodoris emma | 5 | 2 | 5 | 2 | 13 | 20 |
 | Hypselodoris infucata | 5 | — | — | — | — | — |
 | Maxima clam | — | — | — | — | — | 8 |
-| Phyllidia coelestis | 4 | 3 | 5 | 2 | 4 | 19 |
+| Phyllidia coelestis | 4 | 3 | 5 | 2 | 5 | 19 |
 | Phyllidia ocellata | 5 | 2 | 4 | — | — | 12 |
-| Phyllidia varicosa | 13 | 6 | 8 | 14 | 26 | 6 |
-| Phyllidiella pustulosa | 8 | 4 | 4 | 4 | 15 | — |
+| Phyllidia varicosa | 13 | 6 | 8 | 14 | 25 | 6 |
+| Phyllidiella pustulosa | 8 | 4 | 4 | 4 | 16 | — |
 | Pteraeolidia semperi | 6 | — | — | — | — | — |
-| Tiled sea star | 6 | 1 | 10 | 4 | 25 | 18 |
-| **Reef placements** | **9,499** | **6,335** | **4,755** | **1,595** | **4,334** | **19,734** |
+| Tiled sea star | 6 | 1 | 10 | 4 | 26 | 18 |
+| **Reef placements** | **9,499** | **6,335** | **4,867** | **3,268** | **4,469** | **19,734** |
 | Soft coral | 5,731 | 364 | 605 | 168 | 1,583 | 4,216 |
-| Sea fan | 535 | 448 | 368 | 284 | 1,005 | 836 |
+| Sea fan | 535 | 448 | 404 | 417 | 1,038 | 836 |
 | Branching coral | 393 | 2,298 | 1,842 | 245 | 336 | 9,464 |
-| Tube sponge | 373 | 82 | 215 | 118 | 406 | 1,187 |
-| Plate or table coral | 465 | 2,388 | 884 | 599 | 406 | 1,955 |
+| Tube sponge | 373 | 82 | 241 | 507 | 440 | 1,187 |
+| Plate or table coral | 465 | 2,388 | 934 | 1,139 | 474 | 1,955 |
 | Anemone | 1,287 | 297 | 209 | — | 486 | 652 |
-| Sea urchin | 438 | — | — | 145 | — | — |
+| Sea urchin | 438 | — | — | 190 | — | — |
 | Sea whip | 277 | 86 | 218 | 36 | 112 | 390 |
-| Massive coral | — | 372 | 414 | — | — | 1,034 |
+| Massive coral | — | 372 | 414 | 566 | — | 1,034 |
 
 | Model or measurement | 26 · Boulder City |
 | --- | --- |
@@ -754,21 +754,21 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowtail barracuda | 522 |
 | Pink anemonefish · entry / slots | — |
 | **Macro animals** | **120** |
-| Banded coral shrimp | 16 |
-| Blue sea star | 5 |
-| Doriprismatica atromarginata | 10 |
-| Goniobranchus geminus | 15 |
-| Hypselodoris emma | 16 |
-| Phyllidia coelestis | 10 |
-| Phyllidia varicosa | 16 |
-| Phyllidiella pustulosa | 12 |
-| Tiled sea star | 20 |
-| **Reef placements** | **1,553** |
+| Banded coral shrimp | 12 |
+| Blue sea star | 4 |
+| Doriprismatica atromarginata | 15 |
+| Goniobranchus geminus | 10 |
+| Hypselodoris emma | 12 |
+| Phyllidia coelestis | 14 |
+| Phyllidia varicosa | 20 |
+| Phyllidiella pustulosa | 11 |
+| Tiled sea star | 22 |
+| **Reef placements** | **1,590** |
 | Soft coral | 138 |
-| Sea fan | 260 |
+| Sea fan | 270 |
 | Branching coral | 258 |
-| Tube sponge | 161 |
-| Plate or table coral | — |
+| Tube sponge | 169 |
+| Plate or table coral | 19 |
 | Anemone | — |
 | Sea urchin | 399 |
 | Sea whip | 337 |
@@ -861,16 +861,16 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Phyllidiella pustulosa | 4 | 1 | 1 | 3 | — | — |
 | Pteraeolidia semperi | 5 | 2 | 2 | 1 | 8 | 7 |
 | Tiled sea star | 3 | 3 | 2 | 5 | 7 | 5 |
-| **Reef placements** | **8,418** | **5,242** | **3,311** | **114** | **8,294** | **9,181** |
+| **Reef placements** | **8,418** | **5,242** | **3,311** | **698** | **8,294** | **9,933** |
 | Soft coral | 4,955 | 2,936 | 1,253 | 51 | 1,740 | 436 |
-| Sea fan | 117 | 118 | 204 | 5 | 1,587 | 255 |
+| Sea fan | 117 | 118 | 204 | 139 | 1,587 | 351 |
 | Branching coral | 246 | — | — | — | 1,040 | 2,999 |
-| Tube sponge | 69 | 91 | 250 | 15 | 413 | 378 |
-| Plate or table coral | 1,930 | 1,958 | 162 | 19 | 1,799 | 3,374 |
+| Tube sponge | 69 | 91 | 250 | 165 | 413 | 690 |
+| Plate or table coral | 1,930 | 1,958 | 162 | 319 | 1,799 | 3,550 |
 | Anemone | 468 | — | 887 | 7 | 890 | 442 |
-| Sea urchin | — | — | 144 | 17 | — | 899 |
+| Sea urchin | — | — | 144 | 17 | — | 921 |
 | Sea whip | 115 | 72 | 89 | — | 117 | — |
-| Massive coral | 518 | 67 | 322 | — | 708 | 398 |
+| Massive coral | 518 | 67 | 322 | — | 708 | 544 |
 
 | Model or measurement | 22 · Anemone Reef | 23 · Koh Dok Mai | 27 · Racha Noi South Tip | 28 · Koh Haa Lagoon | 29 · Lak Siam |
 | --- | --- | --- | --- | --- | --- |
@@ -954,12 +954,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Phyllidiella pustulosa | 4 | 8 | 12 | — | — |
 | Pteraeolidia semperi | 3 | 7 | 9 | 14 | 14 |
 | Tiled sea star | 5 | 7 | 13 | 10 | 19 |
-| **Reef placements** | **7,319** | **9,460** | **4,571** | **11,134** | **22,838** |
+| **Reef placements** | **7,319** | **9,523** | **4,571** | **11,134** | **22,838** |
 | Soft coral | 581 | 2,763 | 2,005 | 4,192 | — |
-| Sea fan | 600 | 213 | 1,433 | 871 | 2,273 |
+| Sea fan | 600 | 232 | 1,433 | 871 | 2,273 |
 | Branching coral | 110 | — | — | 1,834 | 11,630 |
-| Tube sponge | 661 | 705 | 337 | — | 556 |
-| Plate or table coral | — | 3,790 | 365 | 1,139 | 4,795 |
+| Tube sponge | 661 | 718 | 337 | — | 556 |
+| Plate or table coral | — | 3,821 | 365 | 1,139 | 4,795 |
 | Anemone | 5,094 | 225 | — | 2,409 | 1,840 |
 | Sea urchin | 209 | 250 | — | 255 | — |
 | Sea whip | 45 | 470 | 431 | — | 299 |

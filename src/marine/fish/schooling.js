@@ -212,3 +212,63 @@ export function scatter(f, x, y, z, sb, cb, pulse, dt) {
   f.scatterSide += dt * force * 2.8 * tangent;
   f.scatterUp += dt * force * 1.8 * lift;
 }
+
+// Track the final centres, including curvature, neighbour separation,
+// diver avoidance and scatters. A tangent at the lane centre alone misses
+// those lateral and vertical velocities. Pose history is indexed by fish,
+// independent of a fish's current slot in the rendering buffers.
+export function followVelocity(
+  state,
+  i,
+  p,
+  dt,
+  speed,
+  yaw,
+  pitch,
+  crab,
+  alarm,
+  turn,
+  beat,
+) {
+  const k = i * 8;
+  const dx = p.x - state[k],
+    dy = p.y - state[k + 1],
+    dz = p.z - state[k + 2];
+  state[k] = p.x;
+  state[k + 1] = p.y;
+  state[k + 2] = p.z;
+  const d2 = dx * dx + dy * dy + dz * dz;
+  const reset = !dt || d2 > (dt * (speed * 4 + 2.8)) ** 2;
+  if (reset) {
+    state[k + 3] = yaw;
+    state[k + 4] = pitch;
+    state[k + 5] = alarm;
+    state[k + 6] = turn;
+    return;
+  }
+  const velocity = sqrt(d2) / dt;
+  let kick = alarm;
+  if (velocity > 0.03) {
+    const targetYaw = Math.atan2(-dz, dx) - clamp(crab, 0.12);
+    const targetPitch = Math.atan2(dy, sqrt(dx * dx + dz * dz));
+    const error = targetYaw - state[k + 3];
+    // The closest equivalent angle avoids a full spin at the heading seam.
+    const delta = error - Math.round(error / (2 * Math.PI)) * 2 * Math.PI;
+    const blend = 1 - exp(-dt * (19 + 16 * alarm));
+    state[k + 3] += clamp(delta * blend, dt * 9);
+    state[k + 4] += (targetPitch - state[k + 4]) * blend;
+    turn = clamp(turn * 0.35 - delta * 1.75, 1);
+    kick = max(
+      kick,
+      min(1, abs(delta) * 1.12 + max(0, velocity / speed - 1) * 0.78),
+    );
+  }
+  const damping = 1 - exp(-12 * dt);
+  state[k + 5] += (kick - state[k + 5]) * damping;
+  state[k + 6] += (turn - state[k + 6]) * damping;
+  // Add strokes as a turn tightens and let the tail coast on a slowdown.
+  state[k + 7] +=
+    beat *
+    dt *
+    clamp(0.48 * state[k + 5] + 0.51 * (velocity / speed - 1), 0.71);
+}

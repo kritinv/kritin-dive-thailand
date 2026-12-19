@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const yellowtail = {
   name: "Yellowtail fusilier",
+  gait: ["school", 0.117, 0.32, 0.1279],
   build: reefFish(0.136),
   length: 0.347,
   period: 0.54,

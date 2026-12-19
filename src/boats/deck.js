@@ -48,6 +48,7 @@ export function createDeck() {
     if (d.driving) return;
     const oldX = d.x,
       oldZ = d.z;
+    let stepOff = false;
     if (d.target) {
       // Walk the pontoon, boarding bridge and centre aisle in order.
       const pier = d.onPier();
@@ -77,8 +78,28 @@ export function createDeck() {
     } else {
       d.yaw += turn * dt * 1.85;
       const step = (1.46 * dt) / Math.max(1, Math.hypot(side, forward));
-      d.x += step * (forward * Math.sin(d.yaw) + side * Math.cos(d.yaw));
-      d.z += step * (side * Math.sin(d.yaw) - forward * Math.cos(d.yaw));
+      const sin = Math.sin(d.yaw),
+        cos = Math.cos(d.yaw);
+      d.x += step * (forward * sin + side * cos);
+      d.z += step * (side * sin - forward * cos);
+      // The ladder grips sit at x = ±0.43 m. Walking forward between
+      // them lines up the last step with the centre of the stride animation.
+      // Tie the correction to actual input so releasing the stick stops it.
+      if (
+        d.z > ramp &&
+        d.z > oldZ &&
+        Math.abs(oldX) <= 0.32 &&
+        !turn &&
+        cos < -0.85 &&
+        forward > 0 &&
+        Math.abs(side) < forward * 0.5
+      ) {
+        const advance = d.z - oldZ;
+        const correction = Math.atan2(sin, -cos);
+        d.yaw += clamp(correction, -advance, advance);
+        d.x = oldX - clamp(oldX, -advance * 0.65, advance * 0.65);
+        stepOff = d.z >= stern && d.x === 0 && Math.abs(correction) <= advance;
+      }
     }
     if (
       docked &&
@@ -107,7 +128,7 @@ export function createDeck() {
       10,
       dt,
     );
-    return false;
+    return stepOff;
   };
   return d;
 }

@@ -13,6 +13,8 @@ export function lineFoot(site) {
   );
 }
 export function approach(site) {
+  // Keep the daylight opening clear of the keel. This anchorage is inferred.
+  if (site.index === 42) return [9.8, 24];
   const anchor = lineFoot(site);
   if (anchor) {
     const [x, z] = anchor;

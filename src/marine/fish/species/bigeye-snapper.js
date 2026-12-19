@@ -5,6 +5,7 @@ import { reefFish, pectorals } from "../fish-geometry.js";
 // near-horizontal gold lines below. Clear pectorals, bright yellow tail.
 export const bigeyeSnapper = {
   name: "Bigeye snapper",
+  gait: ["school", 0.103, 0.61, 0.1298],
   length: 0.224,
   period: 0.48,
   build: reefFish(0.138),

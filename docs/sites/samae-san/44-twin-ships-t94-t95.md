@@ -14,16 +14,16 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–30 m**
 
 [No Limit Dive](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/) · Conditions vary with tide and plankton. The surface footage of the sinking provides no underwater visibility measurement.
 
-[Fish and habitat evidence](../../new-fish.md#44--twin-ships) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Island and wreck notes](../../samae-san.md#44--twin-ships--t94--t95) · [Coast and surface landmarks](../../coast.md#44--twin-ships)
+[Fish and habitat evidence](../../new-fish.md#44--twin-ships) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#44--twin-ships--t94-and-t95) · [Island and wreck notes](../../samae-san.md#44--twin-ships--t94--t95) · [Coast and surface landmarks](../../coast.md#44--twin-ships)
 
 Additional references from the site notes
 
 - [Dream Team Divers](https://www.dreamteamdivers.com/dive-sites/t94%26t95)
 - [No Limit Dive's T94 and T95 section](https://nolimitdive.com/wreck-diving-pattaya/)
-- [Royal Thai Navy placement video description](https://www.youtube.com/watch?v=I9NH8cm5kvY)
 - [Blue Culture Diving](https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan)
-- [Underwater Clicks](https://www.underwaterclicks.com/new-wreck-dive-sites-in-koh-tao-and-pattaya/)
 - [Seafari](https://seafari.co.th/wreck-diving-pattaya/)
+- [Royal Thai Navy placement video description](https://www.youtube.com/watch?v=I9NH8cm5kvY)
+- [Underwater Clicks](https://www.underwaterclicks.com/new-wreck-dive-sites-in-koh-tao-and-pattaya/)
 - [The September 2024 interior dive report and video](https://nabejizo.me/2024/09/22/diving-462/)
 
 ## Boat and descent
@@ -52,7 +52,9 @@ Published length, beam and approximate separation. Hull headings and route are i
 
 [Game preview](../../../assets/previews/44-twin-ships-t94-t95.jpg) · Use **6** for **T94 windows**. Two former patrol boats stand upright across a sandy channel. Look through the open wheelhouses and follow the stern rails to the numbered bows.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **14,529 swimmers**, **42 macro animals** and **156 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+The [typical fish density](../../fish-density.md) starts at **55%** of a very busy day in this scene. The sinking film gives no underwater counts. A conservative Samae San estimate stands in pending evidence.
+
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **14,529 swimmers**, **42 macro animals** and **176 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

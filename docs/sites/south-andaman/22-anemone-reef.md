@@ -18,9 +18,13 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–20 m**
 
 [Phuket 101](https://www.phuket101.net/anemone-reef/)
 
-[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
-The scene code also cites [sunrise-divers.com](https://www.sunrise-divers.com/dive-sites/anemone-reef-phuket/) · [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/anemone-reef/).
+Additional references from the site notes
+
+- [Kiwi Divers](https://www.kiwidivers.com/scuba-dive-packages/anemone-reef/)
+
+The scene code also cites [sunrise-divers.com](https://www.sunrise-divers.com/dive-sites/anemone-reef-phuket/).
 
 ## Boat and descent
 
@@ -47,6 +51,8 @@ The site references provide context for the landmarks. The five-stop order is il
 ## In the simulation
 
 [Game preview](../../../assets/previews/22-anemone-reef.jpg) · Use **6** for **Sea fan outcrop**. A submerged limestone ridge runs north to south. Explore the anemones on the northern crown, then drop over the edge to the fans and the sandy foot of the reef.
+
+The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Dark reef fish occupy the sponge outcrop. The summit is only partly visible.
 
 In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,052 swimmers**, **41 macro animals** and **7,319 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 

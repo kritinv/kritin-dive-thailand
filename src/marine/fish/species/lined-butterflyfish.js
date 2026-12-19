@@ -2,6 +2,7 @@ import { reefResident, butterflyBody } from "../fish-families.js";
 
 export const lined = reefResident({
   name: "Lined butterflyfish",
+  gait: ["reef", 0.075, 0.48, 0.141],
   build: butterflyBody,
   length: 0.239,
   count: 2,

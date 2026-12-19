@@ -2,6 +2,7 @@ import { reefFish } from "../fish-geometry.js";
 
 export const chromis = {
   name: "Blue-green chromis",
+  gait: ["damsel", 0.083, 0.67, 0.1336],
   build: reefFish(0.166),
   length: 0.089,
   period: 0.303,

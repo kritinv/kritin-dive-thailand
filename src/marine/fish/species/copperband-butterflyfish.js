@@ -3,6 +3,7 @@ import { reefResident } from "../fish-families.js";
 
 export const copper = reefResident({
   name: "Copperband butterflyfish",
+  gait: ["reef", 0.061, 0.68, 0.141],
   build: discFish("copper", 0.253),
   length: 0.171,
   count: 2,

@@ -1,3 +1,4 @@
+import { createTorch } from "./torch.js";
 import { weatherEquipment } from "../environment/materials.js";
 import * as T from "three";
 import { createSwimmer, finStroke } from "../controls/swimming.js";
@@ -7,6 +8,7 @@ const V = (x, y, z) => new T.Vector3(x, y, z);
 const { sin, cos, PI } = Math;
 const { clamp, smoothstep } = T.MathUtils;
 const sides = [-1, 1];
+const trimOffsets = [-0.19, 0.19, -0.38, 0.38, -0.61, 0.61];
 const black = 0x182330,
   rubber = 0x303e4c,
   charcoal = 0x526270,
@@ -21,6 +23,7 @@ function diverRig(scene, accent, name) {
   const pos = [],
     normal = [],
     colors = [],
+    finishes = [],
     indices = [],
     weights = [],
     joints = [],
@@ -44,11 +47,39 @@ function diverRig(scene, accent, name) {
     const { position: p, normal: n } = geometry.attributes;
     const c = new T.Color(paint);
     if (paint === accent) c.multiplyScalar(1.68);
+    // The whole diver still uses one skinned draw. Material identity lets
+    // the surface shader distinguish neoprene, rubber, metal and mask glass.
+    const finish =
+      paint === alloy || paint === piping
+        ? 2
+        : paint === 0x1c6077
+          ? 3
+          : paint === webbing || (paint === black && !blades.has(joint))
+            ? 0
+            : 1;
     const id = bones.indexOf(joint);
     for (let i = 0; i < p.count; i++) {
       pos.push(p.getX(i), p.getY(i), p.getZ(i));
       normal.push(n.getX(i), n.getY(i), n.getZ(i));
-      colors.push(c.r, c.g, c.b);
+      finishes.push(finish);
+      // Occupied space under the cylinder and between the legs receives
+      // very little skylight. Bake the contact falloff into the wetsuit.
+      const x = Math.abs(p.getX(i)),
+        y = p.getY(i),
+        z = p.getZ(i);
+      let light = 1;
+      if (z > 0.74 && z < 1.55 && finish === 0)
+        light *= 0.57 + 0.43 * smoothstep(x, 0.01, 0.08);
+      if (
+        joint === spine &&
+        z > 0.2 &&
+        z < 0.67 &&
+        y > 0.07 &&
+        y < 0.21 &&
+        finish < 2
+      )
+        light *= 0.46 + 0.54 * smoothstep(x, 0.045, 0.15);
+      colors.push(c.r * light, c.g * light, c.b * light);
       const tip = blades.get(joint);
       const bend = tip
         ? T.MathUtils.smoothstep(
@@ -108,6 +139,34 @@ function diverRig(scene, accent, name) {
   // Off-centre sections follow the posture and the changing volume of the
   // suit. Arms and gloves use fractional distances along their own bones.
   function suit(color, sections, n = 12, from, to) {
+    // Round transitions between the fitted sections without smoothing
+    // across changes of joint. Keep the original ring stations exactly.
+    if (n >= 12 && sections.length > 3) {
+      const expanded = [];
+      for (let j = 0; j < sections.length - 1; j++) {
+        const a = sections[j],
+          b = sections[j + 1];
+        const prev = sections[j - 1] ?? a,
+          next = sections[j + 2] ?? b;
+        const row = [(a[0] + b[0]) * 0.5];
+        for (let k = 1; k <= 4; k++) {
+          const l = a[k] ?? 0,
+            r = b[k] ?? 0;
+          const delta = r - l,
+            before = l - (prev[k] ?? 0),
+            after = (next[k] ?? 0) - r;
+          const m =
+            delta * before > 0 ? (2 * delta * before) / (delta + before) : 0;
+          const q =
+            delta * after > 0 ? (2 * delta * after) / (delta + after) : 0;
+          row.push((l + r) * 0.5 + (m - q) * 0.125);
+        }
+        expanded.push(a, row);
+      }
+      expanded.push(sections[sections.length - 1]);
+      sections = expanded;
+      n += 6;
+    }
     const pts = [],
       tris = [];
     for (const [j, [z, rx, ry, y = 0, x = 0]] of sections.entries()) {
@@ -135,6 +194,106 @@ function diverRig(scene, accent, name) {
       g.translate(...from);
     }
     add(g, color);
+  }
+
+  // A flexible channel fin with two open vents, a shorter central web and
+  // thick rails. Build both sides and bridge the edges, including each vent,
+  // so the kick can expose the sole without showing a paper-thin sheet.
+  function finBlade() {
+    const rows = [
+      [0.084, 0.054],
+      [0.124, 0.064],
+      [0.177, 0.075],
+      [0.207, 0.08],
+      [0.228, 0.083],
+      [0.238, 0.085],
+      [0.249, 0.087],
+      [0.269, 0.089],
+      [0.278, 0.09],
+      [0.296, 0.093],
+      [0.326, 0.096],
+      [0.362, 0.099],
+      [0.406, 0.102],
+      [0.462, 0.106],
+      [0.51, 0.109],
+      [0.547, 0.112],
+      [0.568, 0.113],
+      [0.583, 0.111],
+      [0.592, 0.105],
+    ];
+    const half = [
+      0.08, 0.19, 0.25, 0.33, 0.39, 0.44, 0.54, 0.65, 0.72, 0.83, 0.88, 0.91,
+      0.96, 1,
+    ];
+    const columns = [...half.map((u) => -u).reverse(), 0, ...half];
+    const stride = columns.length,
+      layer = stride * rows.length;
+    const vertices = [],
+      triangles = [],
+      tints = [];
+    const panel = new T.Color(accent).multiplyScalar(0.86);
+    const rail = new T.Color(black),
+      channel = new T.Color(rubber);
+    function filled(i, j) {
+      if (i < 0 || i >= stride - 1 || j < 0 || j >= rows.length - 1)
+        return false;
+      const u = Math.abs((columns[i] + columns[i + 1]) * 0.5);
+      return !(j >= 5 && j <= 7 && u > 0.25 && u < 0.72);
+    }
+    for (const side of [1, -1])
+      for (const [j, [z, w]] of rows.entries()) {
+        for (const [i, u] of columns.entries()) {
+          const t = Math.abs(u);
+          const outside = smoothstep(t, 0.85, 0.98);
+          const channelEdge = 1 - smoothstep(Math.abs(t - 0.39), 0.01, 0.067);
+          const tip = smoothstep(z, 0.428, 0.592);
+          const end = z - (0.018 + 0.006 * cos(5 * t)) * (1 - t) * tip;
+          const cut = j >= 5 && j <= 8 ? 0.013 * (0.5 - t) : 0;
+          const centre = 0.008 - 0.079 * (end - 0.09) - 0.008 * (1 - t * t);
+          const thickness =
+            0.003 +
+            0.009 * outside +
+            0.004 * channelEdge +
+            0.004 * (1 - smoothstep(z, 0.126, 0.277));
+          vertices.push(
+            u * w,
+            centre + side * thickness * (1 - 0.64 * tip),
+            end + cut,
+          );
+          const tint =
+            t >= 0.88 || t === 0.39
+              ? rail
+              : t < 0.19 || t === 0.83
+                ? channel
+                : panel;
+          tints.push(tint);
+          if (!filled(i, j)) continue;
+          const a = j * stride + i + (side < 0 ? layer : 0),
+            b = a + stride;
+          if (side === 1) triangles.push(a, b, b + 1, a, b + 1, a + 1);
+          else triangles.push(a, b + 1, b, a, a + 1, b + 1);
+        }
+      }
+    function bridge(a, b) {
+      triangles.push(b, a, a + layer, b, a + layer, b + layer);
+    }
+    for (let j = 0; j < rows.length - 1; j++)
+      for (let i = 0; i < stride - 1; i++) {
+        if (!filled(i, j)) continue;
+        const a = j * stride + i,
+          b = a + stride;
+        if (!filled(i - 1, j)) bridge(a, b);
+        if (!filled(i, j + 1)) bridge(b, b + 1);
+        if (!filled(i + 1, j)) bridge(b + 1, a + 1);
+        if (!filled(i, j - 1)) bridge(a + 1, a);
+      }
+    const blade = new T.BufferGeometry();
+    blade.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+    blade.setIndex(triangles);
+    blade.computeVertexNormals();
+    const base = colors.length;
+    add(blade, rubber);
+    tints.forEach((tint, i) => tint.toArray(colors, base + 3 * i));
   }
 
   const head = bone(spine);
@@ -220,10 +379,34 @@ function diverRig(scene, accent, name) {
       box(black, s * (0.027 + 0.012 * k), -0.088, -0.158, 0.005, 0.016, 0.006);
   }
   oval(black, 0, -0.023, -0.139, 0.02, 0.027, 0.022);
-  rod(black, V(0, -0.064, -0.118), V(0, -0.064, -0.18), 0.045, 0.039);
+  rod(black, V(0, -0.064, -0.118), V(0, -0.064, -0.18), 0.045, 0.039, 24);
   rod(alloy, V(0, -0.064, -0.179), V(0, -0.064, -0.188), 0.034);
   rod(charcoal, V(0, -0.064, -0.187), V(0, -0.064, -0.192), 0.026);
-  rod(accent, V(0, -0.064, -0.192), V(0, -0.064, -0.195), 0.012);
+  rod(accent, V(0, -0.064, -0.192), V(0, -0.064, -0.195), 0.012, 0.012, 18);
+  for (let i = 0; i < 12; i++) {
+    const x = 0.021 * cos((i * PI) / 6),
+      y = -0.064 + 0.021 * sin((i * PI) / 6);
+    rod(black, V(x, y, -0.191), V(x, y, -0.193), 0.0035, 0.0035, 8);
+  }
+  for (const s of sides) {
+    hose(
+      black,
+      0.009,
+      [0, -0.086, -0.158],
+      [s * 0.043, -0.092, -0.152],
+      [s * 0.061, -0.089, -0.136],
+      [s * 0.072, -0.083, -0.113],
+    );
+    for (let j = 0; j < 4; j++)
+      rod(
+        charcoal,
+        V(s * (0.04 + j * 0.006), -0.098, -0.148 + j * 0.004),
+        V(s * (0.04 + j * 0.006), -0.085, -0.148 + j * 0.004),
+        0.002,
+        0.002,
+        6,
+      );
+  }
   box(rubber, 0, -0.088, -0.144, 0.123, 0.024, 0.025);
   joint = spine;
   // Torso, jacket, weight belt, shoulder straps and side pockets.
@@ -249,12 +432,97 @@ function diverRig(scene, accent, name) {
     ],
     18,
   );
-  oval(black, 0, 0.061, 0.411, 0.213, 0.116, 0.305);
+  oval(black, 0, 0.061, 0.411, 0.213, 0.116, 0.305, 18);
   for (const s of sides) {
-    oval(rubber, s * 0.163, 0.029, 0.425, 0.085, 0.145, 0.281, 12);
-    oval(black, s * 0.177, -0.014, 0.527, 0.082, 0.134, 0.166);
-    box(charcoal, s * 0.245, 0.017, 0.503, 0.029, 0.113, 0.139);
-    box(accent, s * 0.261, 0.017, 0.473, 0.006, 0.085, 0.017);
+    // The back bladder narrows at the shoulder and wraps around the ribs.
+    // Each stitched pocket follows the hip instead of protruding as a box.
+    suit(
+      rubber,
+      [
+        [0.148, 0.015, 0.018, 0.077, s * 0.148],
+        [0.175, 0.041, 0.046, 0.083, s * 0.149],
+        [0.221, 0.062, 0.083, 0.071, s * 0.159],
+        [0.284, 0.076, 0.111, 0.056, s * 0.162],
+        [0.365, 0.083, 0.136, 0.037, s * 0.16],
+        [0.415, 0.082, 0.137, 0.031, s * 0.161],
+        [0.474, 0.074, 0.141, 0.026, s * 0.163],
+        [0.537, 0.075, 0.13, 0.019, s * 0.166],
+        [0.59, 0.077, 0.111, 0.018, s * 0.165],
+        [0.641, 0.069, 0.084, 0.011, s * 0.153],
+        [0.669, 0.044, 0.048, 0.004, s * 0.143],
+        [0.677, 0.003, 0.003, 0.001, s * 0.142],
+      ],
+      22,
+    );
+    suit(
+      black,
+      [
+        [0.365, 0.014, 0.023, 0.012, s * 0.197],
+        [0.387, 0.038, 0.081, -0.004, s * 0.199],
+        [0.42, 0.048, 0.111, -0.011, s * 0.201],
+        [0.494, 0.058, 0.122, -0.017, s * 0.202],
+        [0.566, 0.059, 0.117, -0.024, s * 0.201],
+        [0.612, 0.054, 0.098, -0.031, s * 0.195],
+        [0.635, 0.039, 0.065, -0.03, s * 0.183],
+        [0.646, 0.003, 0.004, -0.026, s * 0.18],
+      ],
+      18,
+    );
+    // Bound zipper tape, teeth, slide and stitched pull cord.
+    hose(
+      webbing,
+      0.009,
+      [s * 0.219, 0.068, 0.411],
+      [s * 0.24, 0.073, 0.479],
+      [s * 0.248, 0.067, 0.552],
+      [s * 0.221, 0.053, 0.607],
+    );
+    for (let i = 0; i < 10; i++) {
+      const t = i / 9;
+      rod(
+        piping,
+        V(s * (0.232 + 0.015 * t), 0.081 - 0.007 * t, 0.472 + 0.009 * i),
+        V(s * (0.241 + 0.015 * t), 0.079 - 0.007 * t, 0.472 + 0.009 * i),
+        0.0015,
+        0.0015,
+        5,
+      );
+    }
+    box(alloy, s * 0.246, 0.076, 0.514, 0.017, 0.008, 0.018);
+    hose(
+      accent,
+      0.004,
+      [s * 0.238, 0.079, 0.518],
+      [s * 0.254, 0.087, 0.537],
+      [s * 0.261, 0.076, 0.561],
+      [s * 0.247, 0.075, 0.578],
+    );
+    hose(
+      charcoal,
+      0.004,
+      [s * 0.228, 0.006, 0.395],
+      [s * 0.257, -0.012, 0.487],
+      [s * 0.262, -0.023, 0.553],
+      [s * 0.243, -0.028, 0.61],
+    );
+    // Low-profile side D-ring attached to a folded loop of webbing.
+    hose(
+      webbing,
+      0.01,
+      [s * 0.207, 0.104, 0.329],
+      [s * 0.23, 0.098, 0.338],
+      [s * 0.234, 0.084, 0.372],
+    );
+    hose(
+      alloy,
+      0.0037,
+      [s * 0.22, 0.097, 0.345],
+      [s * 0.248, 0.103, 0.346],
+      [s * 0.259, 0.088, 0.352],
+      [s * 0.242, 0.073, 0.377],
+      [s * 0.219, 0.086, 0.375],
+      [s * 0.22, 0.097, 0.345],
+    );
     hose(
       rubber,
       0.033,
@@ -335,11 +603,11 @@ function diverRig(scene, accent, name) {
     box(charcoal, 0.163 * s, -0.043, 0.677, 0.07, 0.091, 0.068);
   // Single aluminium cylinder, tank bands, boot, valve and stage-one block.
   function cylinder(color, a, b, r, s = r) {
-    rod(color, V(0, 0.231, a), V(0, 0.231, b), r, s, 32);
+    rod(color, V(0, 0.231, a), V(0, 0.231, b), r, s, 48);
   }
   const cylinderPaint = accent === gold ? 0xfac736 : alloy;
   cylinder(cylinderPaint, 0.23, 0.778, 0.097);
-  oval(cylinderPaint, 0, 0.231, 0.232, 0.097, 0.097, 0.077, 16);
+  oval(cylinderPaint, 0, 0.231, 0.232, 0.097, 0.097, 0.077, 32);
   cylinder(black, 0.741, 0.802, 0.102, 0.098);
   cylinder(charcoal, 0.797, 0.805, 0.087);
   cylinder(webbing, 0.805, 0.807, 0.073);
@@ -360,18 +628,80 @@ function diverRig(scene, accent, name) {
   }
   cylinder(alloy, 0.725, 0.731, 0.098);
   cylinder(0x222929, 0.282, 0.289, 0.098);
-  box(0xeae6ce, 0, 0.328, 0.448, 0.055, 0.003, 0.094);
-  box(0x258597, 0, 0.331, 0.417, 0.043, 0.002, 0.02);
-  for (let i = 0; i < 5; i++)
-    box(
-      charcoal,
-      0,
-      0.331,
-      0.439 + i * 0.01,
-      0.028 + 0.009 * sin(i * 6.8),
-      0.002,
-      0.003,
+  // Curved service label and fleet stencil follow the cylinder radius.
+  // The lettering uses the same lit mesh as the tank even in the offline build.
+  function label(color, x, z, width, height, r) {
+    add(
+      new T.CylinderGeometry(
+        r,
+        r,
+        height,
+        Math.max(2, Math.ceil(width * 137)),
+        1,
+        true,
+        (x - width * 0.5) / r,
+        width / r,
+      )
+        .rotateX(-PI / 2)
+        .translate(0, 0.231, z),
+      color,
     );
+  }
+  label(0xeae6ce, 0, 0.437, 0.067, 0.096, 0.0977);
+  label(0x247c91, 0, 0.404, 0.059, 0.021, 0.098);
+  for (let i = 0; i < 5; i++)
+    label(
+      charcoal,
+      -0.004,
+      0.426 + i * 0.01,
+      0.036 + 0.012 * sin(i * 6.8),
+      0.0028,
+      0.0982,
+    );
+  label(black, 0, 0.545, 0.144, 0.046, 0.0979);
+  label(accent, 0, 0.577, 0.144, 0.006, 0.098);
+  const glyphs = {
+    K: [
+      [0, 0, 0, 1],
+      [0, 0.55, 1, 0],
+      [0.28, 0.4, 1, 1],
+    ],
+    R: [
+      [0, 0, 0, 1],
+      [0, 0, 0.8, 0],
+      [0.8, 0, 1, 0.12],
+      [1, 0.12, 1, 0.4],
+      [1, 0.4, 0.8, 0.5],
+      [0.8, 0.5, 0, 0.5],
+      [0.4, 0.5, 1, 1],
+    ],
+    I: [
+      [0.5, 0, 0.5, 1],
+      [0.2, 0, 0.8, 0],
+      [0.2, 1, 0.8, 1],
+    ],
+    T: [
+      [0, 0, 1, 0],
+      [0.5, 0, 0.5, 1],
+    ],
+    N: [
+      [0, 1, 0, 0],
+      [0, 0, 1, 1],
+      [1, 1, 1, 0],
+    ],
+  };
+  for (const [j, key] of [..."KRITIN"].entries()) {
+    function ink(x, y) {
+      const a = ((j - 2.5) * 0.021 + (x - 0.5) * 0.013) / 0.099;
+      return V(
+        0.099 * sin(a),
+        0.231 + 0.099 * cos(a),
+        0.545 + 0.025 * (y - 0.5),
+      );
+    }
+    for (const [x, y, u, v] of glyphs[key])
+      rod(0xe5e7d9, ink(x, y), ink(u, v), 0.00175, 0.00175, 5);
+  }
   for (const z of [0.31, 0.615]) {
     cylinder(black, z, z + 0.053, 0.104);
     cylinder(webbing, z + 0.006, z + 0.047, 0.105);
@@ -397,9 +727,131 @@ function diverRig(scene, accent, name) {
   }
   cylinder(accent, 0.238, 0.269, 0.099);
   cylinder(alloy, 0.108, 0.187, 0.028);
-  rod(alloy, V(-0.061, 0.23, 0.135), V(0.078, 0.23, 0.135), 0.024);
-  rod(black, V(0.055, 0.23, 0.135), V(0.105, 0.23, 0.135), 0.032);
-  box(rubber, 0, 0.22, 0.092, 0.083, 0.066, 0.048);
+  // Valve spindle, textured handwheel, yoke, DIN ports and hose ferrules.
+  cylinder(0x839799, 0.163, 0.18, 0.045);
+  cylinder(black, 0.156, 0.162, 0.036);
+  cylinder(alloy, 0.148, 0.157, 0.033);
+  rod(alloy, V(-0.067, 0.23, 0.135), V(0.074, 0.23, 0.135), 0.024, 0.024, 20);
+  rod(charcoal, V(-0.08, 0.23, 0.135), V(-0.064, 0.23, 0.135), 0.016, 0.021, 6);
+  rod(black, V(0.058, 0.23, 0.135), V(0.105, 0.23, 0.135), 0.032, 0.032, 24);
+  for (let i = 0; i < 12; ++i) {
+    const phi = (i * PI) / 6;
+    const y = 0.23 + 0.032 * cos(phi),
+      z = 0.135 + 0.032 * sin(phi);
+    rod(rubber, V(0.066, y, z), V(0.101, y, z), 0.004, 0.004, 6);
+  }
+  rod(alloy, V(0.104, 0.23, 0.135), V(0.108, 0.23, 0.135), 0.012, 0.012, 8);
+  hose(
+    alloy,
+    0.007,
+    [-0.028, 0.235, 0.096],
+    [-0.029, 0.249, 0.137],
+    [-0.018, 0.271, 0.137],
+    [0.019, 0.271, 0.137],
+    [0.03, 0.249, 0.137],
+    [0.028, 0.235, 0.096],
+  );
+  rod(charcoal, V(0, 0.256, 0.137), V(0, 0.291, 0.137), 0.009, 0.009, 12);
+  rod(rubber, V(0, 0.281, 0.137), V(0, 0.301, 0.137), 0.023, 0.025, 10);
+  rod(alloy, V(-0.048, 0.228, 0.097), V(0.048, 0.228, 0.097), 0.028, 0.028, 12);
+  for (const s of sides) {
+    rod(
+      charcoal,
+      V(0.032 * s, 0.229, 0.097),
+      V(0.051 * s, 0.229, 0.097),
+      0.025,
+      0.023,
+      14,
+    );
+    rod(
+      alloy,
+      V(0.05 * s, 0.229, 0.097),
+      V(0.062 * s, 0.229, 0.097),
+      0.017,
+      0.017,
+      6,
+    );
+    rod(
+      black,
+      V(0.061 * s, 0.229, 0.097),
+      V(0.075 * s, 0.23, 0.108),
+      0.012,
+      0.012,
+      10,
+    );
+    rod(
+      alloy,
+      V(0.017 * s, 0.245, 0.098),
+      V(0.021 * s, 0.257, 0.105),
+      0.009,
+      0.009,
+      6,
+    );
+  }
+  // Pressure gauge clipped to the lower left side. The HP line runs under
+  // the bladder and stays clear of the bent elbow.
+  hose(
+    black,
+    0.007,
+    [-0.031, 0.217, 0.095],
+    [-0.077, 0.183, 0.154],
+    [-0.109, 0.14, 0.32],
+    [-0.135, 0.132, 0.539],
+    [-0.222, 0.092, 0.655],
+    [-0.252, 0.02, 0.63],
+    [-0.255, -0.038, 0.574],
+  );
+  rod(
+    alloy,
+    V(-0.255, -0.041, 0.579),
+    V(-0.255, -0.045, 0.56),
+    0.011,
+    0.011,
+    8,
+  );
+  rod(
+    black,
+    V(-0.248, -0.049, 0.523),
+    V(-0.271, -0.049, 0.523),
+    0.036,
+    0.036,
+    20,
+  );
+  rod(
+    piping,
+    V(-0.271, -0.049, 0.523),
+    V(-0.274, -0.049, 0.523),
+    0.03,
+    0.03,
+    20,
+  );
+  rod(
+    0xc2d6ba,
+    V(-0.274, -0.049, 0.523),
+    V(-0.275, -0.049, 0.523),
+    0.026,
+    0.026,
+    20,
+  );
+  for (let i = 0; i < 13; ++i) {
+    const a = 0.9 + i * 0.37;
+    rod(
+      i === 0 ? 0xc64324 : black,
+      V(-0.276, -0.049 + 0.02 * cos(a), 0.523 + 0.02 * sin(a)),
+      V(-0.276, -0.049 + 0.024 * cos(a), 0.523 + 0.024 * sin(a)),
+      0.0012,
+      0.0012,
+      4,
+    );
+  }
+  rod(
+    black,
+    V(-0.277, -0.049, 0.523),
+    V(-0.277, -0.053, 0.505),
+    0.0017,
+    0.0007,
+    6,
+  );
   const primaryStart = pos.length / 3;
   const primaryUV = hose(
     webbing,
@@ -511,7 +963,35 @@ function diverRig(scene, accent, name) {
     rod(rubber, band, band.clone().lerp(wrist, 0.77), 0.047);
     if (s === -1) {
       box(rubber, band.x, band.y + 0.044, band.z, 0.068, 0.025, 0.065);
-      box(0x6dfbd5, band.x, band.y + 0.058, band.z, 0.048, 0.006, 0.046);
+      box(0x113038, band.x, band.y + 0.058, band.z, 0.052, 0.006, 0.049);
+      for (let j = 0; j < 7; j++)
+        box(
+          j < 5 ? 0x6dfbd5 : charcoal,
+          band.x - 0.017 + 0.0055 * j,
+          band.y + 0.061,
+          band.z + 0.014,
+          0.004,
+          0.002,
+          0.006,
+        );
+      box(
+        0x6dfbd5,
+        band.x - 0.006,
+        band.y + 0.061,
+        band.z - 0.005,
+        0.025,
+        0.002,
+        0.008,
+      );
+      for (const side of sides)
+        rod(
+          piping,
+          V(band.x + side * 0.033, band.y + 0.046, band.z),
+          V(band.x + side * 0.038, band.y + 0.046, band.z),
+          0.006,
+          0.006,
+          8,
+        );
     }
     const lower = wrist.clone().sub(elbow);
     const hand = bone(forearm, ...lower);
@@ -628,6 +1108,34 @@ function diverRig(scene, accent, name) {
       ],
       16,
     );
+    // Folded seam follows the hamstring into a ribbed flex panel with the
+    // same thigh-to-shin skinning as the wetsuit underneath it.
+    hose(
+      rubber,
+      0.0034,
+      [s * 0.052, 0.116, 0.053],
+      [s * 0.051, 0.094, 0.124],
+      [s * 0.045, 0.071, 0.214],
+      [s * 0.033, 0.064, 0.296],
+      [s * 0.027, 0.052, 0.346],
+      [s * 0.03, 0.039, 0.429],
+      [s * 0.036, 0.064, 0.521],
+      [s * 0.029, 0.081, 0.567],
+      [s * 0.021, 0.06, 0.658],
+      [s * 0.012, 0.045, 0.742],
+    );
+    for (let j = 0; j < 5; j++) {
+      const z = 0.37 + 0.018 * j,
+        y = 0.058 - 0.002 * cos(j * PI * 0.55);
+      hose(
+        rubber,
+        0.0034,
+        [-0.041, y - 0.016, z],
+        [-0.018, y - 0.002, z + 0.004],
+        [0.018, y - 0.002, z + 0.004],
+        [0.041, y - 0.016, z],
+      );
+    }
     const kneeBone = bones.indexOf(shin);
     const guard = new T.Color(rubber);
     for (let i = start; i < pos.length / 3; i++) {
@@ -659,58 +1167,106 @@ function diverRig(scene, accent, name) {
       ],
       16,
     );
+    suit(
+      webbing,
+      [
+        [0.305, 0.041, 0.047, 0.007],
+        [0.337, 0.039, 0.044, 0.003],
+      ],
+      18,
+    );
+    suit(
+      charcoal,
+      [
+        [0.306, 0.042, 0.048, 0.007],
+        [0.31, 0.0418, 0.0478, 0.006],
+      ],
+      18,
+    );
     const ankle = bone(shin, 0, 0, 0.395);
     const blade = bone(ankle, 0, 0, 0.184);
     blades.set(ankle, bones.indexOf(blade));
     joint = ankle;
-    oval(rubber, 0, 0.007, 0.032, 0.054, 0.062, 0.119);
-    oval(black, 0, -0.019, 0.122, 0.063, 0.054, 0.123);
-    for (const edge of sides) {
-      box(rubber, edge * 0.058, 0.004, 0.088, 0.018, 0.041, 0.053);
-      box(piping, edge * 0.068, 0.004, 0.087, 0.005, 0.023, 0.034);
-      box(webbing, edge * 0.072, 0.005, 0.087, 0.006, 0.019, 0.022);
-    }
-    hose(
-      charcoal,
-      0.014,
-      [-0.062, -0.01, 0.128],
-      [-0.057, 0.026, 0.008],
-      [0, 0.04, -0.018],
-      [0.057, 0.026, 0.008],
-      [0.062, -0.01, 0.128],
+    // Molded foot pocket, rounded toe and an open heel with a bungee pull.
+    suit(
+      rubber,
+      [
+        [-0.049, 0.026, 0.034, 0.001],
+        [-0.035, 0.047, 0.052, 0.003],
+        [0.004, 0.054, 0.06, 0.004],
+        [0.042, 0.058, 0.061, -0.001],
+        [0.075, 0.062, 0.06, -0.009],
+        [0.119, 0.064, 0.052, -0.018],
+        [0.18, 0.061, 0.04, -0.022],
+        [0.224, 0.05, 0.024, -0.021],
+        [0.241, 0.031, 0.014, -0.017],
+        [0.244, 0.001, 0.002, -0.016],
+      ],
+      16,
     );
-    suit(new T.Color(accent).multiplyScalar(0.68), [
-      [0.077, 0.057, 0.016],
-      [0.198, 0.083, 0.015, -0.009],
-      [0.42, 0.108, 0.011, -0.025],
-      [0.575, 0.115, 0.006, -0.036],
-      [0.591, 0.109, 0.002, -0.036],
-    ]);
     for (const edge of sides) {
+      const x = edge * 0.059;
+      rod(
+        black,
+        V(x, 0.004, 0.088),
+        V(x * 1.2, 0.004, 0.088),
+        0.021,
+        0.019,
+        16,
+      );
+      rod(
+        piping,
+        V(x * 1.19, 0.004, 0.088),
+        V(x * 1.25, 0.004, 0.088),
+        0.013,
+        0.013,
+        14,
+      );
+      rod(
+        charcoal,
+        V(x * 1.25, 0.004, 0.088),
+        V(x * 1.29, 0.004, 0.088),
+        0.008,
+        0.008,
+        8,
+      );
       hose(
         black,
-        0.014,
-        [edge * 0.051, 0, 0.09],
-        [edge * 0.083, -0.008, 0.2],
-        [edge * 0.104, -0.025, 0.418],
-        [edge * 0.113, -0.036, 0.58],
+        0.006,
+        [edge * 0.052, 0.002, 0.101],
+        [edge * 0.061, -0.003, 0.14],
+        [edge * 0.056, -0.01, 0.194],
+        [edge * 0.048, -0.012, 0.228],
       );
       hose(
-        rubber,
-        0.008,
-        [edge * 0.045, 0.011, 0.187],
-        [edge * 0.035, -0.009, 0.353],
-        [edge * 0.036, -0.031, 0.551],
+        charcoal,
+        0.004,
+        [edge * 0.021, 0.055, 0.013],
+        [edge * 0.028, 0.044, 0.065],
+        [edge * 0.022, 0.032, 0.111],
+        [edge * 0.009, 0.012, 0.181],
       );
     }
     hose(
-      webbing,
-      0.007,
-      [0, 0.005, 0.188],
-      [0, -0.008, 0.314],
-      [0, -0.024, 0.491],
-      [0, -0.03, 0.566],
+      black,
+      0.013,
+      [-0.069, 0.006, 0.085],
+      [-0.061, 0.018, -0.024],
+      [0, 0.027, -0.061],
+      [0.061, 0.018, -0.024],
+      [0.069, 0.006, 0.085],
     );
+    hose(
+      charcoal,
+      0.008,
+      [-0.027, 0.028, -0.055],
+      [-0.024, 0.052, -0.064],
+      [0, 0.059, -0.068],
+      [0.024, 0.052, -0.064],
+      [0.027, 0.028, -0.055],
+    );
+    box(accent, 0, 0.059, -0.067, 0.03, 0.016, 0.014);
+    finBlade();
     return { arm, forearm, hand, braceHands, thigh, shin, ankle, blade };
   });
 
@@ -718,6 +1274,7 @@ function diverRig(scene, accent, name) {
   geometry.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
   geometry.setAttribute("normal", new T.Float32BufferAttribute(normal, 3));
   geometry.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute("finish", new T.Uint8BufferAttribute(finishes, 1));
   geometry.setAttribute("skinIndex", new T.Uint16BufferAttribute(joints, 4));
   geometry.setAttribute("skinWeight", new T.Float32BufferAttribute(weights, 4));
   geometry.setIndex(indices);
@@ -1186,6 +1743,8 @@ export function createDivers(scene, site, floor, collide) {
   const rigs = [group[0], player, ...group.slice(1)];
   for (const rig of rigs) rig.mesh.scale.copy(player.mesh.scale);
   scene.userData.player = player.mesh;
+  player.mesh.material.userData.excludeBeam = true;
+  scene.userData.diveLamp = createTorch(scene, player.limbs[1].hand);
   scene.userData.buddies = group.map((rig) => rig.mesh);
   const bubbles = createBubbles(scene, [player, ...group]);
   const buddies =
@@ -1241,6 +1800,19 @@ export function createDivers(scene, site, floor, collide) {
         const relaxed = 1 - Math.min(1, Math.abs(side) + Math.abs(turn));
         forearm.rotation.y = sign * 0.32 * relaxed;
         hand.rotation.x = -0.11 * relaxed;
+        if (i === 1 && rig === player) {
+          // Raise the lamp hand, keeping the elbow bent as the wrist turns.
+          rig.reach = T.MathUtils.damp(
+            rig.reach ?? 0,
+            scene.userData.usingLight ? 1 : 0,
+            8,
+            dt,
+          );
+          arm.rotation.x += 0.56 * rig.reach;
+          arm.rotation.z += 0.22 * rig.reach;
+          forearm.rotation.y *= 1 - 0.7 * rig.reach;
+          hand.rotation.x -= 0.48 * rig.reach;
+        }
         if (
           rig === (scene.userData.viewDiver ?? player) &&
           scene.userData.pulse?.stroke
@@ -1257,30 +1829,37 @@ export function createDivers(scene, site, floor, collide) {
     );
     // Probe the rigid pack, knees and moving blades, then adjust trim near
     // the sand, the surface, or an overhang while keeping the head fixed.
-    function clear(y, p) {
-      mesh.rotation.set(p, -y, 0, "YXZ");
-      mesh.updateMatrixWorld(true);
-      for (const d of [0.39, 0.79]) {
-        probe.set(0, 0, d).applyMatrix4(spine.matrixWorld);
-        if (obstructed(probe)) return false;
-      }
-      for (const { ankle, shin } of limbs) {
-        probe.setFromMatrixPosition(shin.matrixWorld);
-        if (obstructed(probe)) return false;
-        for (const d of [0, 0.3, 0.6]) {
-          if (d === 0.6)
-            probe.set(0, 0, 0.416).applyMatrix4(ankle.children[0].matrixWorld);
-          else probe.set(0, 0, d).applyMatrix4(ankle.matrixWorld);
-          if (obstructed(probe)) return false;
-        }
+    function clear(candidate) {
+      mesh.rotation.set(candidate, -yaw, 0, "YXZ");
+      // Update each parent before its probe. A blocked pack skips both legs.
+      // Only the final pose needs the arms, head and inverse bind matrix.
+      mesh.updateWorldMatrix(false, false);
+      spine.updateWorldMatrix(false, false);
+      if (obstructed(probe.set(0, 0, 0.39).applyMatrix4(spine.matrixWorld)))
+        return false;
+      if (obstructed(probe.set(0, 0, 0.79).applyMatrix4(spine.matrixWorld)))
+        return false;
+      for (const { thigh, shin, ankle, blade } of limbs) {
+        thigh.updateWorldMatrix(false, false);
+        shin.updateWorldMatrix(false, false);
+        if (obstructed(probe.setFromMatrixPosition(shin.matrixWorld)))
+          return false;
+        ankle.updateWorldMatrix(false, false);
+        if (obstructed(probe.setFromMatrixPosition(ankle.matrixWorld)))
+          return false;
+        if (obstructed(probe.set(0, 0, 0.3).applyMatrix4(ankle.matrixWorld)))
+          return false;
+        blade.updateWorldMatrix(false, false);
+        if (obstructed(probe.set(0, 0, 0.416).applyMatrix4(blade.matrixWorld)))
+          return false;
       }
       return true;
     }
     // Trim around obstructions smoothly. No 180 degree flip at a wall.
     let trim = 0;
-    if (mesh.position.y < -0.32 && !clear(yaw, pitch)) {
-      for (const delta of [-0.19, 0.19, -0.38, 0.38, -0.61, 0.61]) {
-        if (clear(yaw, pitch + delta)) {
+    if (mesh.position.y < -0.32 && !clear(pitch)) {
+      for (const delta of trimOffsets) {
+        if (clear(pitch + delta)) {
           trim = delta;
           break;
         }
