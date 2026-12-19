@@ -1117,7 +1117,11 @@ function frame(dt) {
     // body. A portrait view has extra vertical space from its wider FOV.
     const sideOn = Math.abs(Math.sin(chase - swimmer.pitch));
     const clearance = camera.aspect < 1 ? 0.09 : 0.39;
-    let lookAhead = 0.45;
+    // When looking down, the near blade can fill the lower edge before
+    // the diver levels out. Shift the aim smoothly back towards the tank
+    // instead of zooming out or chasing each individual kick.
+    const downward = T.MathUtils.smoothstep(-chase, 0.05, 0.72);
+    let lookAhead = 0.45 - downward * (0.46 + 0.38 * sideOn);
     safeCam
       .set(0, 1.04, 3.21 + clearance + 0.53 * sideOn)
       .applyEuler(new T.Euler(chase, -heading, 0, "YXZ"));
@@ -1176,7 +1180,7 @@ function frame(dt) {
           testPos.set(Math.sin(swimmer.heading), 0, -Math.cos(swimmer.heading)),
           lookAhead,
         );
-      probe.y += surfaceMode ? 0.11 : -0.03;
+      probe.y += surfaceMode ? 0.11 : -0.03 - 0.19 * downward;
       camera.lookAt(probe);
     }
   }
@@ -1258,7 +1262,7 @@ function frame(dt) {
   water(worldTime, camera, beam, settings, drift);
   coral(camera, elapsed, current);
   fishTime += dt;
-  marine(fishTime, camera, diver, current, settings.fish / 100);
+  marine(fishTime, camera, diver, current, settings.fish / 100, showPlayer);
   extras(fishTime, camera, settings.fish / 100);
   jellies(elapsed, camera, current, settings.fish / 100);
   macro(elapsed, camera);

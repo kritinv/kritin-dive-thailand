@@ -367,6 +367,7 @@ export function createMarineLife(scene, site, floor) {
   const [sx, depth, sz] = site.spawn;
   const heading = (site.heading * Math.PI) / 180;
   const clock = { value: 0 };
+  const chaseCamera = { value: false };
   const position = new THREE.Vector3();
   const hostMatrix = new THREE.Matrix4();
   const schools = [];
@@ -490,7 +491,7 @@ export function createMarineLife(scene, site, floor) {
       spine || species === ray ? null : effortBuffer(geometry, count);
     // Separate articulated sharks cannot share the same bone uniforms.
     if (spine || !materials.has(species))
-      materials.set(species, skin(species, clock, spine));
+      materials.set(species, skin(species, clock, spine, chaseCamera));
     const mesh = new THREE.InstancedMesh(
       geometry,
       materials.get(species),
@@ -1950,8 +1951,10 @@ export function createMarineLife(scene, site, floor) {
     swimmer = camera.position,
     flow,
     density = 1,
+    trailing = false,
   ) {
     clock.value = time;
+    chaseCamera.value = trailing;
     const eye = camera.position;
     // Compensate for the narrower field of view of the macro lens.
     const zoom = Math.max(

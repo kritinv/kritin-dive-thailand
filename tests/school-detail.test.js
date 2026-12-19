@@ -6,6 +6,32 @@ import { followVelocity } from "../src/marine/fish/schooling.js";
 import { sites } from "../src/sites/sites.js";
 import { createFloor } from "../src/environment/terrain.js";
 
+test("the trailing lens can pass through a shoal without changing its swimming poses", () => {
+  const scene = new T.Scene();
+  const site = { ...sites.find((s) => s.index === 6) };
+  const marine = createMarineLife(scene, site, createFloor(site));
+  const school = scene.children.find(
+    (o) => o.name === "Yellowback fusilier" && o.count >= 50,
+  );
+  const camera = { position: new T.Vector3() };
+  const diver = new T.Vector3(0, 100, 0);
+  const shader = { ...T.ShaderLib.phong, uniforms: {} };
+  school.material.onBeforeCompile(shader);
+  marine(0, camera, diver);
+  camera.position.copy(school.boundingSphere.center);
+  const poses = (trailing) => {
+    marine(0, camera, diver, undefined, 1, trailing);
+    assert.equal(shader.uniforms.chaseCamera.value, trailing);
+    return scene.children
+      .filter((o) => o.boundingSphere === school.boundingSphere && o.count)
+      .map((o) => o.instanceMatrix.array.slice(0, o.count * 16));
+  };
+  const first = poses(false);
+  assert.ok(first.length);
+  assert.deepEqual(poses(true), first);
+  assert.deepEqual(poses(false), first);
+});
+
 test("the nose tracks lateral motion, kicks accelerate and yaw crosses the seam smoothly", () => {
   const p = new T.Vector3();
   const state = new Float32Array(8);

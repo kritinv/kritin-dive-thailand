@@ -222,7 +222,7 @@ const residentPaint = `
 
 // A travelling bend passes down the spine. Adjust normals with the derivative
 // of the displacement so specular highlights turn with the caudal fin.
-function skin(species, clock, spine) {
+function skin(species, clock, spine, chaseCamera = { value: false }) {
   const residentFish = species.style !== undefined;
   const material = new THREE.MeshPhongMaterial({
     shininess: 40,
@@ -233,6 +233,7 @@ function skin(species, clock, spine) {
     residentFish ? "reef-fish" : species.name;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.swimTime = clock;
+    shader.uniforms.chaseCamera = chaseCamera;
     if (residentFish) {
       shader.uniforms.reefSpecies = { value: species.style };
     }
@@ -265,6 +266,8 @@ function skin(species, clock, spine) {
       varying vec3 skinPoint;
       varying float skinSection;
       varying float hueShift;
+      uniform bool chaseCamera;
+      flat varying float lensCoverage;
       attribute float section;
       uniform float swimTime;
       attribute vec2 beat;
@@ -287,14 +290,34 @@ function skin(species, clock, spine) {
         skinSection=section;
         hueShift=sin(beat.y);
         transformed += displacement;
+        // In the trailing view the lens is several metres behind the
+        // swimmer. A whole fish can cross its near plane. Mask by instance
+        // centre so fins, eyes and body pass the lens as a single animal.
+        lensCoverage=1.;
+        #ifdef USE_INSTANCING
+          if(chaseCamera){
+            float bodyLength=length(instanceMatrix[0].xyz);
+            if(bodyLength<1.2){
+              float range=distance(instanceMatrix[3].xyz,cameraPosition);
+              lensCoverage=smoothstep(.18+.50*bodyLength,.40+.82*bodyLength,range);
+            }
+          }
+        #endif
       `,
         );
     shader.fragmentShader =
+      "flat varying float lensCoverage;\n" +
       markings +
       (residentFish ? residentPaint : "") +
       shader.fragmentShader.replace(
         "#include <color_fragment>",
         `
+      // Stable subpixel coverage retains opaque depth ordering in dense
+      // schools without changing the path, timing or alarm of any fish.
+      if(lensCoverage<1.){
+        float threshold=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+        if(lensCoverage<=threshold) discard;
+      }
       vec3 p=skinPoint;
       // Local pigment variation across flanks while preserving fin and eye
       // landmarks. Separate left and right sides using the lateral coordinate.
