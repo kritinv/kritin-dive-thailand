@@ -237,7 +237,8 @@ export function followVelocity(
   state[k] = p.x;
   state[k + 1] = p.y;
   state[k + 2] = p.z;
-  const d2 = dx * dx + dy * dy + dz * dz;
+  const horizontal2 = dx * dx + dz * dz;
+  const d2 = horizontal2 + dy * dy;
   const reset = !dt || d2 > (dt * (speed * 4 + 2.8)) ** 2;
   if (reset) {
     state[k + 3] = yaw;
@@ -246,21 +247,43 @@ export function followVelocity(
     state[k + 6] = turn;
     return;
   }
-  const velocity = sqrt(d2) / dt;
+  const invDt = 1 / dt;
+  const velocity = sqrt(d2) * invDt;
   let kick = alarm;
   if (velocity > 0.03) {
-    const targetYaw = Math.atan2(-dz, dx) - clamp(crab, 0.12);
-    const targetPitch = Math.atan2(dy, sqrt(dx * dx + dz * dz));
-    const error = targetYaw - state[k + 3];
-    // The closest equivalent angle avoids a full spin at the heading seam.
-    const delta = error - Math.round(error / (2 * Math.PI)) * 2 * Math.PI;
     const blend = 1 - exp(-dt * (19 + 16 * alarm));
-    state[k + 3] += clamp(delta * blend, dt * 9);
-    state[k + 4] += (targetPitch - state[k + 4]) * blend;
-    turn = clamp(turn * 0.35 - delta * 1.75, 1);
+    // Near vertical, yaw acts as a roll. An almost motionless horizontal
+    // projection can flip its bearing by 180 degrees between two frames.
+    // Hold the previous heading within 4 degrees of vertical, then ease
+    // back to full steering by 18 degrees.
+    let yawStep = 0;
+    if (horizontal2 > 0.005 * d2) {
+      const targetYaw = Math.atan2(-dz, dx) - clamp(crab, 0.12);
+      const error = targetYaw - state[k + 3];
+      const delta = error - Math.round(error / (2 * Math.PI)) * 2 * Math.PI;
+      yawStep = clamp(delta * blend, dt * 9);
+      if (horizontal2 < 0.095 * d2) {
+        const t = (horizontal2 / d2 - 0.005) / 0.09;
+        yawStep *= t * t * (3 - 2 * t);
+      }
+    }
+    const targetPitch = Math.atan2(dy, sqrt(horizontal2));
+    const pitchStep = clamp((targetPitch - state[k + 4]) * blend, dt * 7.5);
+    state[k + 3] += yawStep;
+    state[k + 4] += pitchStep;
+    // Drive the fins from the angular speed actually achieved. Raw angle
+    // errors grow at lower frame rates. An abrupt dive needs a tail kick
+    // too, without applying an asymmetric rudder stroke.
+    const yawRate = yawStep * invDt;
+    turn = clamp(turn * 0.35 - yawRate * 0.108, 1);
     kick = max(
       kick,
-      min(1, abs(delta) * 1.12 + max(0, velocity / speed - 1) * 0.78),
+      min(
+        1,
+        abs(yawRate) * 0.069 +
+          abs(pitchStep) * invDt * 0.055 +
+          max(0, velocity / speed - 1) * 0.78,
+      ),
     );
   }
   const damping = 1 - exp(-12 * dt);

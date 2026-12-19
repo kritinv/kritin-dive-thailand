@@ -74,7 +74,7 @@ const interiorViews = {
   42: [
     ["Cup coral wall", 5.5, 13.4, 14, -0.43, 0.02],
     ["Lower cave mouth", 0, 19.5, 16, 0, 0.18],
-    ["Eastern window", 4, 15, -1, 1.86, 0.54],
+    ["Light Cave", 5.6, 14.1, -1.82, 1.25, 0.5],
   ],
 
   9: [["Car deck grouper", 1.8, 23.65, 26, 0, -0.149]],

@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 48 scenes. The repository cites **1167 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 48 scenes. The repository cites **1174 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -86,6 +86,7 @@ The game has 48 scenes. The repository cites **1167 distinct links** after combi
 | [australian.museum](https://australian.museum/learn/animals/fishes/regal-demoiselle-neopomacentrus-cyanomos/) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/spotted-rabbitfish-siganus-punctatus/) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/why-are-they-called-triggerfishes/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [authors.library.caltech.edu](https://authors.library.caltech.edu/records/jkjy2-gb368) | See source notes | [Diving audio notes](sound.md) |
 | [bajadiving.com](https://bajadiving.com/isla-espiritu-santo/) | See source notes | [Baja California Sur site notes](baja.md) |
 | [bangtaodive.com](https://bangtaodive.com/southtip-racha-noi/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L126) |
 | [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/TE888.pdf#page=18) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L184) |
@@ -103,6 +104,7 @@ The game has 48 scenes. The repository cites **1167 distinct links** after combi
 | [changdiving.com](https://changdiving.com/en/posts/marine-life-koh-chang/marine-life-green-sea-turtle/) | See source notes | [Wildlife notes](sattakut.md) · [Encounter labels](sightings.md) |
 | [changdiving.com](https://changdiving.com/en/posts/straight-talk/htms-chang-wreck-penetration/) | See source notes | [Wreck notes](wrecks.md) |
 | [changdiving.com](https://changdiving.com/th/dive-sites/htms-chang-wreck/) | See source notes | [Map and evidence review](site-review.md) |
+| [chillpainai.com](https://chillpainai.com/products/4382) | See source notes | [Chumphon reef notes](chumphon.md) · [Reported schools](shoal-records.md) · [chumphon.js](../src/sites/chumphon.js#L185) · [shoal-records.js](../src/sites/shoal-records.js#L193) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2021/09/ONEP_V04.pdf#page=192) | See source notes | [Tuna and large visitors](tuna.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/02/File_vertebrate_Fish_03_070266.pdf#page=113) | See source notes | [Barracuda field marks](barracudas.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
@@ -477,6 +479,7 @@ The game has 48 scenes. The repository cites **1167 distinct links** after combi
 | [lotusdiving.com](https://lotusdiving.com/chumphon-pinnacle/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L77) |
 | [luna-diving-thailand.com](https://luna-diving-thailand.com/dive-sites/similan-islands/boulder-city/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L248) |
 | [m.aggressor.com](https://m.aggressor.com/captains-logs-view.php?id=4837) | See source notes | [Map and evidence review](site-review.md) |
+| [manoa.hawaii.edu](https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/pressure) | See source notes | [Diving audio notes](sound.md) |
 | [marinebiodiversity.org.bd](https://marinebiodiversity.org.bd/species/pterocaesio-chrysozona/) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
 | [media.aggressor.com](https://media.aggressor.com/destination/Thailand) | See source notes | [Map and evidence review](site-review.md) |
 | [media.fisheries.noaa.gov](https://media.fisheries.noaa.gov/2021-04/Biological%20Report_HWCH_081420_updated_508.pdf#page=14) | See source notes | [Baja California Sur site notes](baja.md) · [humpback-whale.js](../src/marine/baja/humpback-whale.js#L5) |
@@ -507,6 +510,7 @@ The game has 48 scenes. The repository cites **1167 distinct links** after combi
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L148) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L4) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/lionfish-facts.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/pressure.html) | See source notes | [Diving audio notes](sound.md) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/sponge.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/starfish.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [peerj.com](https://peerj.com/articles/2357/) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L196) |
@@ -518,6 +522,7 @@ The game has 48 scenes. The repository cites **1167 distinct links** after combi
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/RIST/article/view/264181) | See source notes | [Macro and reef evidence](reef.md) |
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/stej/article/download/250138/169664/1014924#page=10) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/stej/article/view/250138) | See source notes | [Credits and research](credits.md) · [Fish reports and indexed captions](fish.md) · [Inventory reference](wildlife.md) |
+| [phuengluangchumphon.com](https://phuengluangchumphon.com/ontour/) | See source notes | [Chumphon reef notes](chumphon.md) · [Encounter labels](sightings.md) · [chumphon.js](../src/sites/chumphon.js#L186) |
 | [picture-worl.org](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [picture-worl.org](https://picture-worl.org/actinopterygien-nouvelle-caledonie-9c-pseudobalistes-fuscus-bloch-schneider-18013.html) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [piratediversinternational.com](https://piratediversinternational.com/dive-site-maps-similan-islands/koh-tachai-pinnacle/) | See source notes | [Map and evidence review](site-review.md) |
@@ -537,12 +542,14 @@ The game has 48 scenes. The repository cites **1167 distinct links** after combi
 | [pure.rug.nl](https://pure.rug.nl/ws/files/856546696/1-s2.0-S0141113621002610-main.pdf#page=9) | See source notes | [Macro and reef evidence](reef.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf) | See source notes | [Macro and reef evidence](reef.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf#page=4) | See source notes | [Geography notes](geography.md) |
+| [ratchakitcha.soc.go.th](https://ratchakitcha.soc.go.th/documents/17171908.pdf#page=17) | See source notes | [Chumphon reef notes](chumphon.md) |
 | [reeflife.org](https://reeflife.org/species/halichoeres-chloropterus/) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [repository.seafdec.or.th](https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5) | See source notes | [Chumphon reef notes](chumphon.md) · [Gulf site audit](gulf-audit.md) · [chumphon.js](../src/sites/chumphon.js#L11) |
 | [resource.isvr.soton.ac.uk](https://resource.isvr.soton.ac.uk/staff/pubs/PubPDFs/2023-Roche_et_al_%28Ambient%20bubble%20acoustics%20-%20in%20Noisy%20Oceans%29%20-%202023%20-%20Bayrakci%20-%20Ambient%20Bubble%20Acoustics.pdf#page=4) | See source notes | [Diving audio notes](sound.md) |
 | [s2.smu.edu](https://s2.smu.edu/propulsion/Pages/undulatory.htm) | See source notes | [Bony fish motion](fin-motion.md) |
 | [sanctuaries.noaa.gov](https://sanctuaries.noaa.gov/magazine/4/sharks-in-sanctuaries/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L17) |
 | [sawasdee-divers.com](https://sawasdee-divers.com/krabi-dive-sites/phi-phi-islands-dive-sites/) | See source notes | [Encounter labels](sightings.md) |
+| [science.srru.ac.th](https://science.srru.ac.th/kochasarn-files/files/WJr1tnCaOCAkJsBZKLVAOrFehRFuAGadEosMXZsF80OfN3bXqckgAaUWteJj.pdf#page=1) | See source notes | [Chumphon reef notes](chumphon.md) |
 | [scuba-guide.com](https://scuba-guide.com/dive-sites/king-cruiser-wreck-phuket/) | See source notes | [Map and evidence review](site-review.md) |
 | [sea-bees.com](https://sea-bees.com/big-fish-dive-responsibly/) | See source notes | [Encounter labels](sightings.md) |
 | [sea-ex.com](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) | See source notes | [Visibility guide](visibility.md) |

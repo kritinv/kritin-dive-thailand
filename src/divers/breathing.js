@@ -17,52 +17,65 @@ export function createBubbles(scene, divers) {
       offset: (j === 0 ? 0 : j * 1.38) + Math.floor(i / perBreath) * cycle,
       delay: 2.65 + random() * 1.84,
       angle: random() * 6.283,
-      radius: 0.0023 + 0.021 * random() ** 2.6,
+      radius: 0.0011 + 0.016 * random() ** 3.05,
+      originPressure: 1,
+      jetX: 0,
+      jetZ: 0,
       position: new T.Vector3(),
     })),
   );
   const n = particles.length,
     geometry = new T.BufferGeometry();
   const positions = new Float32Array(n * 3),
-    sizes = new Float32Array(n);
+    sizes = new Float32Array(n),
+    phases = new Float32Array(n);
   geometry.setAttribute("position", new T.BufferAttribute(positions, 3));
   geometry.setAttribute("size", new T.BufferAttribute(sizes, 1));
+  geometry.setAttribute("phase", new T.BufferAttribute(phases, 1));
   const material = new T.ShaderMaterial({
     uniforms: { sight: { value: 18 }, resolution: { value: 900 } },
     transparent: true,
     depthWrite: false,
     vertexShader: `
-      attribute float size;
+      attribute float size,phase;
       uniform float sight,resolution;
-      varying vec2 distortion;
+      varying vec4 shape;
       varying float alpha;
       void main(){
         vec4 mv=modelViewMatrix*vec4(position,1.);
         gl_Position=projectionMatrix*mv;
         float distance=max(.04,-mv.z);
-        gl_PointSize=clamp(size*projectionMatrix[1][1]*resolution/distance,1.4,108.);
-        float pressure=sin(2131.*size+position.y*7.1);
-        distortion=vec2(.14*pressure,.13+.14*pressure+min(.26,size*11.));
+        float diameter=size*projectionMatrix[1][1]*resolution/distance;
+        gl_PointSize=clamp(diameter,1.6,88.);
+        // Tiny beads stay round. Large air pockets flatten, tilt and wobble.
+        float flattening=smoothstep(.0013,.014,size);
+        float wobble=sin(phase);
+        shape=vec4(flattening*(.32+.17*wobble),flattening*.24*cos(phase*.81),
+                   flattening*.07*sin(phase*1.21),.26*sin(phase*.45));
         float haze=distance/sight;
-        alpha=smoothstep(.07,.28,distance)*exp(-.66*haze-.53*haze*haze);
+        alpha=smoothstep(.09,.27,distance)*exp(-.66*haze-.53*haze*haze)
+              *smoothstep(.18,1.35,diameter);
       }`,
     fragmentShader: `
       varying float alpha;
-      varying vec2 distortion;
+      varying vec4 shape;
       void main(){
-        vec2 q=(gl_PointCoord*2.-1.)*1.11;
-        q.y+=q.x*distortion.x;
-        q.y*=1.+distortion.y;
-        q.y+=distortion.x*sin(4.*q.x)+.084*cos(3.*q.x);
-        float d=length(q),aa=clamp(fwidth(d),.017,.31);
+        vec2 q=(gl_PointCoord*2.-1.)*1.08;
+        q.y=q.y*(1.+shape.x)+q.x*shape.y;
+        q.y+=shape.z*(1.-4.*q.x*q.x);
+        q.x+=shape.z*q.y*q.y;
+        float d=length(q),aa=clamp(fwidth(d),.014,.33);
         if(d>1.)discard;
-        float edge=smoothstep(.67-aa,.92,d);
-        float rim=smoothstep(.57-aa,.73,d)*(1.-edge);
-        float glint=1.-smoothstep(.05,.26,length((q-vec2(-.26,-.57))*vec2(.65,1.6)));
-        float second=1.-smoothstep(.016,.19,length(q-vec2(.45,.51)));
-        float light=(.53-.45*q.y)*edge+glint+second*.68+.12;
-        vec3 rgb=mix(vec3(.01,.12,.19),vec3(.85,.97,1.),light);
-        gl_FragColor=vec4(rgb,alpha*(.07+.28*rim+.77*edge+glint+second*.53)*(1.-smoothstep(1.-aa,1.,d)));
+        // Internal reflection begins near the water-to-air critical angle.
+        float edge=smoothstep(.73-aa,.79+aa,d);
+        float arc=1.-smoothstep(.018,.074+aa,abs(d-.85-shape.z));
+        float top=clamp(.40-.56*q.y+shape.w*q.x,0.,1.);
+        float glint=1.-smoothstep(.025,.17+aa,length((q-vec2(-.23+shape.w,-.6))*vec2(.56,1.6)));
+        float bottom=1.-smoothstep(.025,.13+aa,length((q-vec2(.32-shape.w,.66))*vec2(.73,1.6)));
+        float light=clamp(.04+edge*top+arc*(.36+.25*top)+glint+bottom*.79,0.,1.);
+        vec3 rgb=mix(vec3(.012,.08,.12),vec3(.88,.98,1.),light);
+        float opacity=.022+.47*edge+.28*arc+.81*glint+.57*bottom;
+        gl_FragColor=vec4(rgb,alpha*min(1.,opacity)*(1.-smoothstep(1.-aa,1.,d)));
       }`,
   });
   const cloud = new T.Points(geometry, material);
@@ -70,6 +83,7 @@ export function createBubbles(scene, divers) {
   cloud.renderOrder = 4;
   cloud.name = "Regulator bubbles";
   scene.add(cloud);
+  const port = new T.Vector3();
   let previous = 0;
   return (time, current, camera) => {
     const dt = Math.min(0.25, Math.max(0, time - previous));
@@ -80,9 +94,9 @@ export function createBubbles(scene, divers) {
     material.uniforms.resolution.value = scene.userData.viewHeight || 900;
     const rim = 0.34 * Math.tan((camera.fov * Math.PI) / 360);
     let count = 0;
+    const period = history * cycle;
     for (const b of particles) {
-      const t = time + b.offset - b.delay,
-        period = history * cycle;
+      const t = time + b.offset - b.delay;
       const age = t - period * Math.floor(t / period);
       const p = b.position;
       if (age <= dt + 0.00001 && time - b.born > period - 0.3) {
@@ -104,30 +118,43 @@ export function createBubbles(scene, divers) {
           pov ? -0.34 : -0.183,
         ).applyMatrix4(source.matrixWorld);
         if (p.y > -0.085) continue;
+        // Freeze the regulator's lateral direction at the instant of release.
+        port.setFromMatrixColumn(source.matrixWorld, 0).normalize();
+        b.jetX = b.side * port.x;
+        b.jetZ = b.side * port.z;
+        b.originPressure = 10.06 - p.y;
         b.born = time - age;
       }
       const life = time - b.born;
-      if (life > period - 0.2 || p.y > -0.04) continue;
-      const rise = 0.31 + b.radius * 9 + 0.37 * Math.exp(-life * 1.5);
+      if (life < 0 || life > period - 0.2 || p.y > -0.04) continue;
+      const burst = Math.exp(-life * 2.1);
+      const rise = 0.24 + b.radius * 10 + 0.49 * burst;
       const step = Math.min(dt, Math.max(0, life));
       p.y += rise * step;
-      const a = life * 5 + b.angle;
-      p.x +=
-        step *
-        (current.x +
-          0.21 * Math.cos(a) +
-          0.178 * b.side * Math.exp(-life * 0.56));
-      p.z += step * (current.z + 0.21 * Math.sin(1.37 * a));
+      if (p.y > -0.04) continue;
+      const a = life * (7.4 - 212 * b.radius) + b.angle;
+      const drift = 0.043 + 9 * b.radius;
+      p.x += step * (current.x + drift * Math.cos(a) + 0.42 * burst * b.jetX);
+      p.z +=
+        step * (current.z + drift * Math.sin(1.37 * a) + 0.42 * burst * b.jetZ);
       p.toArray(positions, 3 * count);
+      phases[count] = 1.75 * a;
+      // Isothermal gas approximation. Pressure varies with depth and
+      // volume with radius cubed. Fade the oldest particles near pool reuse.
       sizes[count++] =
         b.radius *
-        (1 + 0.014 * life) *
-        (0.96 + 0.11 * Math.sin(2 * a)) *
+        Math.cbrt(b.originPressure / (10.06 - p.y)) *
         Math.min(1, period - 0.2 - life);
     }
     geometry.setDrawRange(0, count);
-    geometry.attributes.position.needsUpdate =
-      geometry.attributes.size.needsUpdate = true;
+    for (const key of ["position", "size", "phase"]) {
+      const data = geometry.attributes[key];
+      data.clearUpdateRanges();
+      if (count) {
+        data.addUpdateRange(0, count * data.itemSize);
+        data.needsUpdate = true;
+      }
+    }
     cloud.visible = camera.position.y < 0;
   };
 }

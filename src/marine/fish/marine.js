@@ -1865,25 +1865,33 @@ export function createMarineLife(scene, site, floor, collide) {
     surround(bigeyeSnapper, 26, 12, 9.4, 4.2, 0.39, 528);
   }
   if (site.index === 42) {
-    // The local operator reports a shoal in the cave. Scad and group
-    // size are illustrative. The lower passage and skylight stay clear.
+    // Blue Royal lists a shoal in Light Cave, separately from the heart.
+    // Scad are an island-pair proxy. Counts and routes are illustrative.
     stream(
       scad,
       320,
       0.38,
       0.32,
       [
-        [-2.7, 16.3, -0.4],
-        [-1.8, 15.9, -1.9],
-        [0.3, 15.7, -2.4],
-        [1.8, 15.8, -1.7],
-        [2.4, 16.5, -0.65],
-        [1.5, 16.8, 0.3],
-        [-0.55, 16.5, -0.13],
-        [-1.7, 16.4, 0.7],
+        [6.44, 12.97, -2.6],
+        [7.14, 12.31, -3.76],
+        [8.46, 12.02, -4.03],
+        [9.57, 12.19, -3.68],
+        [10.11, 12.41, -2.77],
+        [9.54, 12.63, -1.89],
+        [8.18, 12.8, -2.18],
+        [7.13, 13.1, -1.73],
       ],
       0.115,
     );
+    // A pair works along the lower wall, away from the centre of the shoal.
+    stream(hongKong, 2, 0.09, 0.145, [
+      [7.21, 13.67, -4.33],
+      [8.36, 13.46, -4.55],
+      [9.21, 13.62, -4.34],
+      [8.71, 13.86, -3.95],
+      [7.63, 13.78, -3.82],
+    ]);
     // A larger curtain across the approach.
     stream(scad, 4780, 1.12, 0.54, [
       [-8, 6.7, 17],

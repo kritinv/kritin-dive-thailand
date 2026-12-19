@@ -24,3 +24,4 @@ Regional studies and identification guides inform the model selection. Their cov
 - [Koh Tao marine-life guide](https://www.blackturtledive.com/koh-tao-marine-life/)
 - [regional tourism guide, page 38](https://www.visitsoutheastasia.travel/wp-content/uploads/2019/11/asean-connectivity.pdf#page=38)
 - [MCOT footage covering both islands](https://www.youtube.com/watch?v=8_O-SIGtPVE)
+- [FreedomDIVE](https://www.freedomdive.com/th/dive_location/ranped-rankai)

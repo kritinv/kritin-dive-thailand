@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Raycaster, Scene, Vector3 } from "three";
+import { Matrix4, Raycaster, Scene, Vector3 } from "three";
+import { createMarineLife } from "../src/marine/fish/marine.js";
+import { createExtras } from "../src/marine/extras.js";
 import { createFloor, generator } from "../src/environment/terrain.js";
 import { createCoast } from "../src/environment/coast.js";
 import { harbor } from "../src/environment/ocean.js";
@@ -107,7 +109,49 @@ const routes = {
     [0, 17, 0],
     [0, 6, 0],
   ],
+  "Light Cave skylight": [
+    [8, 13, -2.6],
+    [8.85, 6, -3.5],
+  ],
 };
+
+test("the Light Cave school and residents occupy a separate vault from the heart", () => {
+  const life = new Scene();
+  const marine = createMarineLife(life, site, floor);
+  const extras = createExtras(life, site, floor);
+  const camera = { position: point([5.6, 14.1, -1.82]) };
+  const vault = point([8.3, 12.7, -2.7]);
+  const matrix = new Matrix4();
+  const p = new Vector3();
+  for (const t of [0, 4, 11, 18, 23]) {
+    marine(t, camera);
+    extras(t, camera);
+    const counts = new Map();
+    for (const mesh of life.children) {
+      if (!mesh.isInstancedMesh || !mesh.visible) continue;
+      if (
+        ![
+          "Yellowstripe scad",
+          "Red lionfish",
+          "Wiebel’s butterflyfish",
+        ].includes(mesh.name)
+      )
+        continue;
+      for (let i = 0; i < mesh.count; i++) {
+        mesh.getMatrixAt(i, matrix);
+        p.setFromMatrixPosition(matrix);
+        if (p.distanceToSquared(heart) < 3 ** 2)
+          assert.fail(mesh.name + " reached the heart view");
+        if (p.distanceToSquared(vault) > 3.8 ** 2) continue;
+        counts.set(mesh.name, (counts.get(mesh.name) ?? 0) + 1);
+        if (mesh.name !== "Yellowstripe scad") clear(p);
+      }
+    }
+    assert.equal(counts.get("Yellowstripe scad"), 320);
+    assert.equal(counts.get("Wiebel’s butterflyfish"), 2);
+    assert.equal(counts.get("Red lionfish"), 1);
+  }
+});
 
 for (const [name, route] of Object.entries(routes)) {
   test("Ran Gai diver can swim through the " + name, () => {

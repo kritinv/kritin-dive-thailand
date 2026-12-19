@@ -1,7 +1,62 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formSchool, steerSchool } from "../src/marine/fish/schooling.js";
+import {
+  followVelocity,
+  formSchool,
+  steerSchool,
+} from "../src/marine/fish/schooling.js";
 import { swimLane } from "../src/marine/fish/paths.js";
+
+test("a vertical dart keeps its heading and kicks into the dive without rolling", () => {
+  for (const direction of [1, -1]) {
+    const state = new Float32Array(8);
+    const p = { x: 0, y: -10, z: 0 };
+    const tick = (dt) =>
+      followVelocity(state, 0, p, dt, 0.45, -1.5, 0, 0, 0, 0, 12);
+    tick(0);
+    for (let i = 0; i < 90; i++) {
+      p.y += (direction * 0.45) / 60;
+      // Match a trajectory with tiny horizontal jitter from the lane sampler.
+      p.x = i % 2 ? 1e-6 : 0;
+      const previous = state[4];
+      tick(1 / 60);
+      assert.equal(state[3], -1.5);
+      assert.equal(state[6], 0);
+      assert.ok(Math.abs(state[4] - previous) <= 7.5 / 60 + 1e-6);
+      if (i === 8) assert.ok(state[5] > 0.2);
+    }
+    assert.ok(Math.abs(state[4] - (direction * Math.PI) / 2) < 0.001);
+    assert.ok(state[5] < 0.001);
+    // Turn and settle back into level swimming after the vertical pass.
+    for (let i = 0; i < 60; i++) {
+      p.x += 0.45 / 60;
+      tick(1 / 60);
+    }
+    assert.ok(Math.abs(state[3]) < 0.001 && Math.abs(state[4]) < 0.001);
+  }
+});
+
+test("a sustained turn produces the same steering and tail effort across frame rates", () => {
+  function swim(fps) {
+    const state = new Float32Array(8);
+    const p = { x: 0, y: -5, z: 0 };
+    const tick = (dt) =>
+      followVelocity(state, 0, p, dt, 0.45, 0, 0, 0, 0, 0, 12);
+    tick(0);
+    for (let i = 0; i < fps * 2; i++) {
+      const angle = (2 * i) / fps;
+      p.x += (Math.cos(angle) * 0.45) / fps;
+      p.z += (Math.sin(angle) * 0.45) / fps;
+      tick(1 / fps);
+    }
+    return state;
+  }
+  const low = swim(20),
+    high = swim(120);
+  assert.ok(low[5] > 0.1 && low[6] > 0.15);
+  assert.ok(Math.abs(low[5] - high[5]) < 0.001);
+  assert.ok(Math.abs(low[6] - high[6]) < 0.001);
+});
 
 test("passes, feeding routes and schools vary in curvature and clear the slope", () => {
   const bottom = (x, z) =>

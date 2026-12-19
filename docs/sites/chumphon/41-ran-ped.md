@@ -34,7 +34,7 @@ The scene code also cites [repository.seafdec.or.th](https://repository.seafdec.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/chumphon.js#L188) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Entry data](../../../src/sites/chumphon.js#L190) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
 
 ## Chart route
 

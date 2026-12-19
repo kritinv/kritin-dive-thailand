@@ -343,8 +343,8 @@ export const siteEvidence = {
     layout: 4,
     depth: 4,
     habitat: 4,
-    wildlife: 3,
-    note: "The island area, rising cave and coral mix have local sources. Side passages and the species in the cave school are inferred.",
+    wildlife: 4,
+    note: "Local reports place a shoal, butterflyfish and lionfish around Light Cave. The shoal species and the passage to the heart are estimates.",
   },
   // Koh Rong Nang
   43: {

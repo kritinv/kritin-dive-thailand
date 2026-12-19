@@ -4,7 +4,7 @@ The Thai sites have **722 swimming fish profiles** across all regions in Showcas
 
 Across 48 playable scenes, the game uses **763 animal labels**. These include 739 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 35 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
 
-The scenes contain **908,554 swimmers**, **3,908 macro animals** and **286,650 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
+The scenes contain **908,557 swimmers**, **3,908 macro animals** and **286,639 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
 
 Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib. The reef column counts free-standing colonies and those rooted on landmark meshes. Static decorative fittings and small modeled crusts are excluded.
 
@@ -56,7 +56,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 20,586 | 125 | 14,694 | Glassfish | Branching coral | Blue-ringed angelfish |
 | 40 | [Hardeep · SS Suddhadib](../assets/previews/40-hardeep-ss-suddhadib.jpg) | Foremast | 12,566 | 34 | 94 | Glassfish | Tube sponge | — |
 | 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Sea fan gallery | 24,037 | 39 | 6,267 | Glassfish | Anemone | Bluebarred parrotfish |
-| 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 27,804 | 68 | 8,303 | Glassfish | Anemone | Bluebarred parrotfish |
+| 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 27,807 | 68 | 8,292 | Glassfish | Anemone | Bluebarred parrotfish |
 | 43 | [Koh Rong Nang](../assets/previews/43-koh-rong-nang.jpg) | Nudirock garden | 17,187 | 111 | 6,076 | Glassfish | Sea urchin | Green sea turtle |
 | 44 | [Twin Ships · T94 & T95](../assets/previews/44-twin-ships-t94-t95.jpg) | T94 windows | 16,023 | 42 | 176 | Glassfish | Tube sponge | Yellowtail fusilier |
 | 45 | [Los Islotes](../assets/previews/45-los-islotes.jpg) | Sea lion cove | 11,111 | 0 | 3,946 | Silversides | Sea urchin | California sea lion |
@@ -315,7 +315,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 6 · Chumphon Pinnacle | 36 · Koh Ngam Yai | 37 · Hin Pae | 41 · Ran Ped | 42 · Ran Gai |
 | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **62,731** | **17,118** | **20,053** | **24,037** | **27,804** |
+| **Swimmers** | **62,731** | **17,118** | **20,053** | **24,037** | **27,807** |
 | Barcheek coral trout | 1 | — | — | — | — |
 | Bengal sergeant | — | 13 | 13 | 13 | 13 |
 | Bigeye snapper | — | — | — | 1,524 | — |
@@ -374,7 +374,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Orbicular batfish | 7 | — | — | — | — |
 | Pacific gregory | 3 | — | — | — | — |
 | Pickhandle barracuda | 44 | — | — | — | — |
-| Red lionfish | 1 | 1 | — | — | — |
+| Red lionfish | 1 | 1 | — | — | 1 |
 | Redbreast Maori wrasse | 1 | — | — | — | — |
 | Regal demoiselle | 18 | 18 | 18 | 18 | 18 |
 | Remora | 3 | — | 3 | 3 | — |
@@ -398,6 +398,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | White-streaked grouper | 1 | — | — | — | — |
 | Whitespotted grouper | 1 | — | — | — | — |
 | Whitetail damsel | 4 | 4 | 4 | 4 | 4 |
+| Wiebel’s butterflyfish | — | — | — | — | 2 |
 | Yellow boxfish | 1 | — | — | 1 | 1 |
 | Yellowback fusilier | 728 | 323 | 1,782 | 323 | 359 |
 | Yellowband fusilier | — | — | — | 3,105 | 2,490 |
@@ -427,12 +428,12 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Phyllidiella pustulosa | 6 | 8 | — | 4 | 9 |
 | Pteraeolidia semperi | 5 | — | 13 | 6 | 5 |
 | Tiled sea star | 5 | 10 | 8 | 3 | 10 |
-| **Reef placements** | **7,148** | **3,359** | **6,590** | **6,267** | **8,303** |
+| **Reef placements** | **7,148** | **3,359** | **6,590** | **6,267** | **8,292** |
 | Soft coral | 294 | 367 | 1,239 | 172 | 172 |
-| Sea fan | 109 | 119 | 1,181 | 606 | 178 |
+| Sea fan | 109 | 119 | 1,181 | 606 | 175 |
 | Branching coral | 125 | 846 | 703 | 673 | 1,261 |
-| Tube sponge | 390 | 54 | 350 | 112 | 448 |
-| Plate or table coral | 870 | 721 | 725 | 1,182 | 472 |
+| Tube sponge | 390 | 54 | 350 | 112 | 447 |
+| Plate or table coral | 870 | 721 | 725 | 1,182 | 465 |
 | Anemone | 3,906 | 384 | 1,672 | 2,916 | 5,061 |
 | Sea urchin | 955 | — | — | 327 | 211 |
 | Sea whip | 128 | 114 | 326 | 83 | 83 |

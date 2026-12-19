@@ -70,8 +70,12 @@ export function acroporaBranch(
     const right = direction.clone().cross(front).normalize();
     return { direction, right, face: right.clone().cross(direction) };
   }
+  // Rounded terminal buds and narrower, longer axial tips occur on the
+  // same colony. Vary the shoulder without moving any fork attachments.
+  const fullness = cos(seed * 2.17);
+  const neck = tip * (0.9 + 0.21 * fullness);
   const taper = (t) =>
-    base * (1 - t) + tip * t + 0.11 * base * sin(t * PI) * cos(4 * t + seed);
+    base * (1 - t) + neck * t + 0.12 * base * sin(t * PI) * cos(4 * t + seed);
   let last;
   function layer(p, axes, r, brightness, twist, roughness) {
     last = ring(sides, last, (a) => {
@@ -104,12 +108,16 @@ export function acroporaBranch(
   }
   // Rounded shoulders taper into a small ivory lip and an inset aperture.
   const crown = frame(1);
-  const end = (h) => b.clone().addScaledVector(crown.direction, h * tip);
+  const end = (h) =>
+    b
+      .clone()
+      .addScaledVector(crown.direction, h * tip * (1.08 - 0.24 * fullness))
+      .addScaledVector(crown.right, h * h * tip * 0.18 * sin(seed));
   layer(
     end(0.62),
     crown,
-    tip * (detail === 1 ? 0.62 : 0.81),
-    Math.max(2.29, light * 1.27),
+    neck * ((detail === 1 ? 0.64 : 0.8) + 0.08 * fullness),
+    Math.max(2.19, light * 1.27) * (1 + 0.15 * sin(seed * 1.8)),
     rotation + 0.68,
     0.15,
   );
@@ -121,12 +129,12 @@ export function acroporaBranch(
   layer(
     end(0.94),
     crown,
-    tip * 0.41,
-    Math.max(3.34, light * 1.58),
+    neck * (0.45 + 0.09 * fullness),
+    Math.max(3.22, light * 1.58) * (1 + 0.11 * sin(seed * 1.8)),
     rotation + 0.68,
     0.07,
   );
-  const mouth = end(0.79);
+  const mouth = end(0.68);
   ring(sides, last, () => [mouth.x, mouth.y, mouth.z, light * 0.24], true);
 
   // Short outward-facing radial corallites catch light along the flanks.
@@ -139,18 +147,25 @@ export function acroporaBranch(
       .multiplyScalar(cos(angle))
       .addScaledVector(face, sin(angle));
     const radius = taper(t);
-    const size =
-      Math.min(0.0064, radius * 0.38) * (0.92 + 0.22 * cos(3.4 * j - seed));
+    // Let a subset of the radial cups grow into short, upturned spurs.
+    // Four sides keep the shoulder ring within the near mesh budget.
+    const vigour = sin(seed * 1.67 + j * 4.71);
+    const spur = vigour > 0.4 && length > 0.065 && radial.y > -0.56;
+    const facets = spur ? 4 : 5;
+    const size = spur
+      ? Math.min(0.013, radius * (0.56 + 0.15 * vigour))
+      : Math.min(0.0072, radius * 0.4) * (0.92 + 0.22 * cos(3.4 * j - seed));
     const foot = centre(t).addScaledVector(radial, radius * 0.7);
     const rim = foot
       .clone()
-      .addScaledVector(radial, radius * 0.35 + size)
-      .addScaledVector(direction, size * 1.45);
+      .addScaledVector(radial, radius * 0.35 + size * (spur ? 2.55 : 1))
+      .addScaledVector(direction, size * (spur ? 1.9 + vigour : 1.45));
+    if (spur) rim.y += size * (1.2 + vigour);
     const transverse = radial.clone().cross(direction);
     const along = transverse.clone().cross(rim.clone().sub(foot)).normalize();
     const value = shade + (light - shade) * t;
     function cup(p, r, gain, previous) {
-      return ring(5, previous, (angle) => {
+      return ring(facets, previous, (angle) => {
         const v = p
           .clone()
           .addScaledVector(transverse, cos(angle) * r)
@@ -158,9 +173,20 @@ export function acroporaBranch(
         return [v.x, v.y, v.z, value * gain];
       });
     }
-    const lip = cup(rim, size * 0.72, 1.62, cup(foot, size * 1.38, 0.63));
-    const pore = rim.lerp(foot, 0.2);
-    ring(5, lip, () => [pore.x, pore.y, pore.z, value * 0.18], true);
+    let collar = cup(foot, size * 1.38, 0.63);
+    if (spur) {
+      const shoulder = foot.clone().lerp(rim, 0.77);
+      shoulder.addScaledVector(radial, size * 0.31);
+      collar = cup(shoulder, size * 0.81, 1.49, collar);
+    }
+    const lip = cup(
+      rim,
+      size * (spur ? 0.46 : 0.72),
+      spur ? 2.35 : 1.62,
+      collar,
+    );
+    const pore = rim.lerp(foot, spur ? 0.059 : 0.2);
+    ring(facets, lip, () => [pore.x, pore.y, pore.z, value * 0.18], true);
   }
   return centre;
 }

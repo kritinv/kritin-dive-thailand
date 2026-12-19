@@ -189,8 +189,8 @@ export const shoalRecords = {
   },
   42: {
     dense: true,
-    text: "The two islands share reports of schooling fusiliers and scad.",
-    url: "https://www.freedomdive.com/th/dive_location/ranped-rankai",
+    text: "Local trips report a school inside Light Cave. Scad are a stand-in for the unidentified fish.",
+    url: "https://chillpainai.com/products/4382",
   },
   43: {
     text: "A loose group of fork-tailed fish passes above a pale rock slab.",

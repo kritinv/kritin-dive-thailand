@@ -108,6 +108,44 @@ test("first-person regulator bubbles enter from beneath the frame at several fie
   }
 });
 
+test("exhaust follows the port axis at release, drifts independently and expands with depth change", () => {
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(58, 1.65, 0.04, 650);
+  camera.position.set(0, -12, 0);
+  camera.rotation.y = Math.PI / 2;
+  const rig = { mesh: { visible: false } };
+  const update = createBubbles(scene, [rig]);
+  const cloud = scene.getObjectByName("Regulator bubbles").geometry;
+  const current = new T.Vector3();
+  for (let i = 0; i <= 270; i++) update(i / 60, current, camera);
+  const { position, size } = cloud.attributes;
+  const count = cloud.drawRange.count;
+  const sample = () =>
+    Array.from({ length: count }, (_, i) => ({
+      x: position.getX(i),
+      y: position.getY(i),
+      z: position.getZ(i),
+      r: size.getX(i),
+    }));
+  const before = sample();
+  assert.ok(count > 200);
+  assert.ok(before.filter((p) => p.z < -0.17).length > count / 4);
+  assert.ok(before.filter((p) => p.z > 0.17).length > count / 4);
+  rig.regulatorOut = true;
+  camera.position.x = 30;
+  camera.rotation.y = 0;
+  current.x = 0.22;
+  for (let i = 271; i <= 390; i++) update(i / 60, current, camera);
+  assert.equal(cloud.drawRange.count, count);
+  sample().forEach((p, i) => {
+    const start = before[i];
+    assert.ok(p.x - start.x > 0.25 && p.x - start.x < 0.65);
+    assert.ok(p.y > start.y && p.r > start.r);
+    const ratio = (p.r / start.r) ** 3;
+    assert.ok(Math.abs(ratio - (10.06 - start.y) / (10.06 - p.y)) < 1e-5);
+  });
+});
+
 test("Hardeep has clear viewpoints, hull growth, sheltered groupers, one lionfish and a ray", () => {
   const site = { ...sites.find((s) => s.index === 40) };
   const scene = new T.Scene(),

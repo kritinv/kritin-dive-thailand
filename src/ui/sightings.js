@@ -92,6 +92,7 @@ record([36], "Recorded", "Soft coral", "Hawksbill turtle");
 record([37], "Regular", "Anemone", "Sea whip");
 record([37], "Occasional", "Whale shark");
 record([42], "Regular", "Anemone");
+record([42], "Recorded", "Wiebel’s butterflyfish", "Pink anemonefish");
 record([46], "Recorded", "Pacific creolefish", "Finescale triggerfish");
 record([47], "Recorded", "Yellow snapper", "Sea fan");
 

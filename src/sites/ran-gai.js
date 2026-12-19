@@ -27,6 +27,10 @@ const tunnels = [
   passage([1.4, -13, -8], [2, -9.8, -15], 1.73),
   passage([1.2, -16.4, 0], [8, -13, -2.6], 1.85),
   passage([8, -13, -2.6], [15, -10, -6], 1.75),
+  // The operator names a separate Light Cave stop. Its bearing, scale and
+  // connection to the eastern gallery are inferred. See docs/chumphon.md.
+  passage([8, -12.7, -2.6], [8.85, -6, -3.5], 1.29),
+  passage([9.4, -12.7, -2.15], [10.25, -6, -2.62], 0.52),
   passage([-2, -16, 2], [-6, -13.9, 5.2], 1.72),
   passage([-6, -14, 5.2], [-6.9, -6, 6], 1.36),
   passage([4, -16, 2.3], [6.5, -7, 4.4], 0.69),
@@ -66,8 +70,16 @@ function field(x, y, z) {
     (norm((x - 3.7) / 6, (y + 19) / 10.4, (z + 7.3) / 6.5) - 1) * 6,
     0.9,
   );
+  // A separate vault keeps the school under a shaft of daylight, clear
+  // of the sightline through the heart. Retain a side opening to blue water.
+  if (x > 1 && z < 5) {
+    const east = norm((x - 8.4) / 5.7, (y + 13.5) / 6.3, (z + 2.75) / 5.4);
+    shell = smooth(shell, (east - 1) * 5, 1.15);
+  }
   if (shell > 1.35) return shell;
   let opening = (norm(x / 5.32, (y + 16.85) / 4.5, z / 5.98) - 1) * 4.5;
+  const vault = norm((x - 8.3) / 3.72, (y + 12.7) / 3, (z + 2.7) / 3.13);
+  opening = smooth(opening, (vault - 1) * 3, 0.67);
   for (const cut of tunnels) opening = smooth(opening, cut(x, y, z), 0.89);
   opening = smooth(opening, skylight(x, y, z), 0.74);
   const rock = -smooth(-shell, opening, 0.68);

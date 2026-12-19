@@ -94,7 +94,7 @@ export const chumphonSites = [
     sea,
     habitat: 12,
     description:
-      "A low opening in the limestone leads into a rising chamber. Look up through the heart in the roof, then explore the side windows and the coral canyon beyond the anemone ridge.",
+      "Look up through the heart in the limestone roof. In Light Cave, follow the school through shafts of sunlight and look for a lionfish under the ledge.",
     radius: 154,
     maxDepth: 24,
     spawn: [0, 10.8, 20],
@@ -175,13 +175,15 @@ export const chumphonRoutes = {
   },
   42: {
     order: [0, 1, 2, 3, 4],
-    note: "Look up from the deep chamber for the heart. Daylight also enters through a northern passage and narrower shafts.",
+    note: "Look up from the deep chamber for the heart. Follow the eastern passage to Light Cave to see the shoal.",
     basis:
-      "Thai Scuba describes the cave rising from approximately 20 m to exits at 10 m. The passage layout, connection to the island and compass directions are inferred.",
+      "Thai Scuba reports a rise from about 20 m to 10 m. Operators distinguish the heart and Light Cave. Their connecting tunnel and relative bearings are inferred.",
     sources: [
       rockGuide,
       pairedGuide,
       "https://thai-scuba.com/wp/project/ko-ran-kai-gallery/",
+      "https://chillpainai.com/products/4382",
+      "https://phuengluangchumphon.com/ontour/",
     ],
   },
 };

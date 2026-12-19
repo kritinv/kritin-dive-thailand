@@ -31,7 +31,7 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 
 ### Thailand
 
-14 of 45 maps score at least four stars.
+15 of 45 maps score at least four stars.
 
 | Rank | Dive site | Map accuracy | Layout | Depth | Habitat | Wildlife | Main uncertainty |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -44,7 +44,7 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 | 7 | [Koh Tachai Pinnacle](sites/north-andaman/02-koh-tachai-pinnacle.md) | 4.0 | 4 | 4 | 4 | 4 | The 49 m crossing, sandy saddle and northern fan garden fit local reports. Guides count the smaller northern rocks differently. |
 | 8 | [Hin Muang](sites/south-andaman/05-hin-muang.md) | 4.0 | 4 | 4 | 4 | 4 | Published ridge dimensions, purple growth and filmed snapper schools match the model. Gaps between peaks and visitor numbers remain estimates. |
 | 9 | [Losin South](sites/losin/39-losin-south.md) | 4.0 | 4 | 4 | 4 | 4 | Surveys support the southern apron, branching stands and abundant small fish. Channel positions and counts in individual schools are estimated. |
-| 10 | [Ran Gai](sites/chumphon/42-ran-gai.md) | 3.8 | 4 | 4 | 4 | 3 | The island area, rising cave and coral mix have local sources. Side passages and the species in the cave school are inferred. |
+| 10 | [Ran Gai](sites/chumphon/42-ran-gai.md) | 4.0 | 4 | 4 | 4 | 4 | Local reports place a shoal, butterflyfish and lionfish around Light Cave. The shoal species and the passage to the heart are estimates. |
 | 11 | [Elephant Head Rock](sites/north-andaman/03-elephant-head-rock.md) | 4.0 | 4 | 4 | 4 | 4 | Three exposed rocks, the southern channel and its depth range match local accounts. The window position and northern arch remain uncertain. |
 | 12 | [Hardeep · SS Suddhadib](sites/samae-san/40-hardeep-ss-suddhadib.md) | 4.0 | 4 | 4 | 4 | 4 | The 2024 inspection supports the broken mast, exposed machinery and southerly bow. Bottom depths vary by account and game openings are wider. |
 | 13 | [Shark Point](sites/south-andaman/08-shark-point.md) | 4.0 | 4 | 4 | 4 | 4 | The sand crossing and soft coral on the submerged peaks match several guides. Accounts differ on the third summit depth and outlying rocks. |

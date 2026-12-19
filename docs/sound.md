@@ -10,6 +10,12 @@ Seven different draws and exhausts form a 39.9-second loop. Each breath lasts 5.
 
 The surface mix uses waves, wake and two engine voices driven by boat RPM. Underwater, these fade away to a quiet 280 Hz low-pass sea bed beneath the regulator. The water-entry splash is a separate, brief sound.
 
+## Visible exhaust
+
+Each bubble starts with a short sideways impulse from the diver’s exhaust port. It then moves independently in the current. The shader varies the outline and reflection with bubble size and phase. The round and flattened shapes draw on [observations of single bubbles in clean water](https://authors.library.caltech.edu/records/jkjy2-gb368). The rise speeds, wobble and burst distribution are visual approximations for a regulator plume.
+
+The game uses [NOAA’s pressure increment](https://oceanservice.noaa.gov/facts/pressure.html) of one atmosphere per 10.06 m. Holding temperature fixed, [Boyle’s law](https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/pressure) gives the volume ratio. The radius scales with its cube root. This approximation omits gas exchange, breakup and merging.
+
 ## Measurements
 
 These are digital levels of the 24 kHz regulator buffer, averaged over both channels and all seven cycles. They measure the signal before speaker volume controls.

@@ -20,7 +20,7 @@ Click or tap a fish or coral to pause. Compare **Reference** with **Your dive**.
 
 The browser renders the scene locally. **F → Battery Saver** is on by default. It caps active rendering at 30 fps, limits resolution to 1.55 megapixels and disables shadow maps and offscreen multisampling. Wildlife, water optics and dive speed are unchanged. Turn it off to restore the full quality preset. The switch persists on this device. Rendering stops in paused menus and hidden tabs.
 
-At [Ran Gai](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=0&depth=17.4&z=1.4&yaw=0&pitch=1.36&view=first&current=0), press **6** to see the heart from beneath, **7** for cup corals, **8** for the deep approach and **9** for the eastern window. **L** switches the hand light. It starts on and follows your pointer. The [cave notes](docs/chumphon.md) separate observations from the inferred layout.
+At [Ran Gai](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=0&depth=17.4&z=1.4&yaw=0&pitch=1.36&view=first&current=0), press **6** to see the heart from beneath, **7** for cup corals, **8** for the deep approach and **9** for [Light Cave](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=5.6&depth=14.1&z=-1.82&yaw=1.25&pitch=0.5&view=first&current=0). Look under the school for a pair of butterflyfish and a hovering lionfish. **L** switches the hand light. It starts on and follows your pointer. The [cave notes](docs/chumphon.md) separate observations from the inferred layout.
 
 ## Compare the reefs
 

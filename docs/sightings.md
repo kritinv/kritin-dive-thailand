@@ -61,6 +61,7 @@ The links to individual [site files](sites/README.md) below include the footage,
 | Koh Ngam Yai (36) | [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) lists soft corals and hawksbill turtles. |
 | Hin Pae (37) | [Sensui](https://sensuidive.com/divesites/) describes abundant whips, anemones and occasional whale shark sightings. [PADI](https://www.padi.com/dive-site/thailand/hin-pae/) also reports anemones. |
 | Ran Ped and Ran Gai (41, 42) | [Klukfoon’s Ran Ped stop](https://www.klukfoontour.com/kohranped) includes anemones. [Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) identifies extensive anemones at Ran Gai. Shared footage cannot separate the two islands. |
+| Ran Gai (42) | [Phuengluang](https://phuengluangchumphon.com/ontour/) names the local butterflyfish and pink anemonefish around Light Cave. The [Thai name comparison](chumphon.md#42--ran-gai) supports the butterflyfish identification. The operator names lionfish as a group, leaving the red lionfish model unconfirmed. |
 | Koh Rong Nang (43) | [The first film sample](sites/samae-san/43-koh-rong-nang.md) shows urchins among rubble. |
 
 ## Named fish in school reports

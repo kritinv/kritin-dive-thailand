@@ -19,6 +19,24 @@ export const redLionfish = {
     if ([6, 7, 12, 14, 16, 18, 31, 34, 36, 38].includes(site.index))
       return [pocket(site, floor, anchors, 0.337)];
     const lions = [];
+    if (site.index === 42) {
+      // Local accounts identify lionfish around the Light Cave. Hover
+      // beneath the near lip, back away when a diver approaches the ledge.
+      lions.push((body, t, eye, gesture, i) => {
+        const x = 7.7 + 0.34 * sin(t * 0.27);
+        const y = -13.62 + 0.09 * sin(t * 0.59);
+        const range = Math.hypot(eye.x - x, eye.y - y, eye.z + 1.12);
+        const retreat = Math.max(0, 1 - range / 1.7);
+        body.position.set(x, y - 0.13 * retreat, -1.12 + 0.21 * retreat);
+        body.rotation.set(
+          0.07 * sin(t * 0.69),
+          1.56 + 0.49 * cos(t * 0.27),
+          -0.18,
+        );
+        body.scale.setScalar(0.296);
+        gesture.setXY(i, t * 1.65 + 0.34 * retreat, 0);
+      });
+    }
     if (site.index === 44) {
       // T95 cabin. Fan the pectorals while keeping the silhouette in
       // the window opposite the T94 grouper.
