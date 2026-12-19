@@ -20,7 +20,7 @@ import { urchin } from "./forms/long-spined-urchin.js";
 
 // Build one shared mesh per species and detail level. Rings may flare, fold
 // back inwards (the inside of a sponge) or follow a branching skeleton.
-function colonyMesh(grow, detail) {
+function colonyMesh(grow, detail, siteIndex = -1) {
   const axial = grow === staghorn || grow === antlers || grow === tableAcropora;
   const positions = [],
     colors = [],
@@ -101,12 +101,6 @@ function colonyMesh(grow, detail) {
     }
     section(b, tip, light);
     if (rounded) {
-      if (detail === 2 && grow === softCoral)
-        section(
-          b.clone().addScaledVector(axis, tip * 0.69),
-          tip * 0.76,
-          light * 1.18,
-        );
       section(b.clone().addScaledVector(axis, tip * 0.96), 0, light * 1.37);
     }
   }
@@ -131,7 +125,8 @@ function colonyMesh(grow, detail) {
       if (i > 0) indices.push(k - 2, k - 1, k, k - 1, k + 1, k);
     });
   }
-  grow(detail, ring, branch, tentacle);
+  if (grow === softCoral) grow(detail, ring, branch, siteIndex);
+  else grow(detail, ring, branch, tentacle, siteIndex);
   const geometry = new THREE.BufferGeometry();
   geometry.setIndex(indices);
   geometry.setAttribute(

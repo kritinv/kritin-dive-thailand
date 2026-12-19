@@ -16,6 +16,11 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **15–30 m*
 
 [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
+Additional references from the site notes
+
+- [IUCN SSC Shark Specialist Group habitat account](https://sharkrayareas.org/portfolio-item/hin-muang-hin-daeng-isra/)
+- [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-hin-daeng-hin-muang/)
+
 ## Boat and descent
 
 **Inferred game approach.** You approach the red coral wall from open water.
@@ -44,11 +49,11 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Small fish are dispersed along the slope. Buffering makes the exact sample times uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **14,334 swimmers**, **62 macro animals** and **8,418 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **14,334 swimmers**, **72 macro animals** and **7,859 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
-The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.
 
 - Redtooth triggerfish · [*Odonus niger*](https://doris.ffessm.fr/Especes/Odonus-niger-Baliste-bleu-2276)
 - Peacock grouper · [*Cephalopholis argus*](https://fishider.org/en/guide/osteichthyes/serranidae)
@@ -59,8 +64,8 @@ The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled ma
 - Moorish idol · [*Zanclus cornutus*](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225)
 - Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
 - Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
-- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
-- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

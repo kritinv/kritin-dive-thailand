@@ -1,4 +1,5 @@
 import * as T from "three";
+import { reefProfile } from "../marine/reef/reef-profiles.js";
 import rockUrl from "../../assets/textures/rock.jpg";
 import corallineUrl from "../../assets/textures/coralline.jpg";
 import sandUrl from "../../assets/textures/sand.jpg";
@@ -114,9 +115,15 @@ export async function loadSurfaces(progress) {
 
 // Project onto the three principal planes. The same rock stays continuous
 // across shelves, overhangs and near-vertical walls without stretching UVs.
-export function cover(material, images, ground = false) {
+export function cover(material, images, ground = false, index) {
+  const bed = reefProfile(index);
+  const pigment = (hex) => new T.Color(hex);
   material.customProgramCacheKey = () => (ground ? "floor" : "stone");
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.bareStone = { value: pigment(bed.stone) };
+    shader.uniforms.crustTone = { value: pigment(bed.crust) };
+    shader.uniforms.sediment = { value: pigment(bed.sand) };
+    shader.uniforms.reefCover = { value: bed.cover };
     shader.uniforms.stonePhoto = { value: images.rock };
     shader.uniforms.stoneNormal = { value: images.normal };
     shader.uniforms.reefCrust = { value: images.coralline };
@@ -139,6 +146,10 @@ export function cover(material, images, ground = false) {
     }
     shader.fragmentShader =
       `
+      uniform vec3 bareStone;
+      uniform vec3 crustTone;
+      uniform vec3 sediment;
+      uniform float reefCover;
       uniform sampler2D stonePhoto;
       uniform sampler2D stoneNormal;
       uniform sampler2D reefCrust;
@@ -174,10 +185,24 @@ export function cover(material, images, ground = false) {
       vec3 sand=texture2D(sandPhoto,diveWorld.xz*.32).rgb;
       float ripple=sin(diveWorld.x*16.+diveWorld.z*4.+3.*sin(diveWorld.z*.95));
       vec3 gravel=sand*(.93+.08*ripple)*1.72;
+      // Fine silt and pale coral rubble have different albedos. Keep
+      // tonal information from the mesh, including the shoals at Hardeep.
+      gravel*=clamp(sediment/vec3(.737,.638,.402),.42,1.52);
       vec3 coat=texture2D(diveNoise,pos.xz*.15+pos.y*.062).rgb;
       float coverage=smoothstep(.57,.68,coat.g*.65+stone.g*.32+coat.r*.12);
       vec3 algae=mix(vec3(1.58,.65,.72),vec3(1.68,1.37,1.29),smoothstep(.32,.6,coat.b));
-      diffuseColor.rgb *= mix(gravel,stone*stone*4.7*mix(vec3(1.),algae,coverage),blend);
+      // Exposed ridges retain their mineral colour. On the shaded flanks
+      // growth follows uneven seams at decimetre and metre scales.
+      float slopeMask=1.-smoothstep(.27,.98,axis.y);
+      vec3 surfacePatch=texture2D(diveNoise,pos.xz*.34+pos.y*vec2(.19,-.32)).rgb;
+      float stain=smoothstep(.32,.73,coat.g*.48+stone.r*.21+surfacePatch.b*.31);
+      float colonyMask=clamp(reefCover*(.47+.54*slopeMask+.56*stain),0.,1.);
+      vec3 rockTone=mix(bareStone,crustTone,.69*colonyMask*stain);
+      vec3 parent=diffuseColor.rgb;
+      float value=dot(parent,vec3(.26,.61,.13));
+      vec3 painted=mix(parent,rockTone*(.31+4.9*value),.77);
+      vec3 rocky=painted*stone*stone*4.65*mix(vec3(1.),algae,.62*coverage);
+      diffuseColor.rgb=mix(parent*gravel,rocky,blend);
 
       // Macro photographs of the ground can span only a few centimetres.
       // A second projection brings out mineral seams, coralline patches and
@@ -203,7 +228,8 @@ export function cover(material, images, ground = false) {
         // stone on the less colonized faces of the reef.
         float band=coat.b*.34+coat.r*.38+stone.g*.29;
         float waterMask=1.-smoothstep(-1.35,-.04,diveWorld.y);
-        float bio=waterMask*cutFade*mix(.57*smoothstep(.419,.64,band),.89,encrusted);
+        float island=smoothstep(.38,.65,band+.12*(surfacePatch.g-.5));
+        float bio=waterMask*cutFade*mix(colonyMask*island,.87,max(.0,encrusted*.92));
         if(bio>.008){
           vec3 colony=diveWorld*.68+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
           vec3 growth=reefDetail(reefCrust,colony,rockDx*.68,rockDy*.68,planes);
@@ -212,6 +238,9 @@ export function cover(material, images, ground = false) {
           vec3 mineralBase=diffuseColor.rgb;
           vec3 bloom=growth*growth*light*(.62+.47*stone.r);
           bloom*=mix(vec3(.56,.84,.85),vec3(1.24,.97,.96),smoothstep(.32,.62,band));
+          // Preserve pale mouths and deep pores independently of pigment.
+          float colored=smoothstep(.044,.29,max(growth.r,growth.b)-growth.g);
+          bloom*=mix(vec3(1.),.45+crustTone*2.8,.67*colored);
           bloom*=mix(1.,.28,shade);
           diffuseColor.rgb=mix(mineralBase,bloom,bio);
           relief+=bio*(cavity-.4)*.0058;

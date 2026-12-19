@@ -22,6 +22,7 @@ The [game preset](../../visibility.md) is **25 m**. The guide gives **20–30 m*
 
 Additional references from the site notes
 
+- [*Acropora hyacinthus* model reference](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-hyacinthus/?version=0.01)
 - [2020 survey of six coastal stations in the lower Gulf of Thailand](https://dmcrth.dmcr.go.th/attachment/dw/download.php?WP=rUqjMT0mqmMZG22DM7y04TyerPMjA20mqmuZAJ1CM5O0hJatrTDo7o3Q#page=1)
 - [Western Pacific field guide](https://ioc-westpac.org/wp-content/uploads/2022/09/Field-Guide-to-the-Jellyfish-of-Western-Pacific.pdf#page=117)
 - [NIWA jellyfish guide](https://webstatic.niwa.co.nz/static/web/MarineIdentificationGuidesandFactSheets/Jiggling_Jellyfish_Version2.1_ESNZ.pdf#page=17)
@@ -53,20 +54,20 @@ The survey describes habitats in different reef sectors. The northwest stop orde
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/38-losin-northwest.jpg) · Use **6** for **Acropora shelf**. On the northwest side of Losin, table corals spread across a wide shelf. Follow the western ridges from the central rock to the outer fan gardens.
+[Game preview](../../../assets/previews/38-losin-northwest.jpg) · Use **6** for **Boulder coral shelf**. On the northwest side of Losin, table corals spread across a wide shelf. Follow the western ridges from the central rock to the outer fan gardens.
 
 The [typical fish density](../../fish-density.md) starts at **70%** of a very busy day in this scene. The reef film shows jacks and fish crowding coral heads. Both sectors use the same reef-wide estimate.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **19,277 swimmers**, **59 macro animals** and **17,548 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **19,277 swimmers**, **120 macro animals** and **4,602 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is massive coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
-The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.
 
 - Yellowband fusilier · [*Pterocaesio chrysozona*](https://fishesofaustralia.net.au/home/species/542)
 - Rainbow runner · [*Elagatis bipinnulata*](https://australian.museum/learn/animals/fishes/rainbow-runner-elagatis-bipinnulata-quoy-gaimard-1825/)
-- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
-- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
 
 ## Pending checks

@@ -53,12 +53,19 @@ export function carpetTexture() {
   return map;
 }
 
-export function anemone(detail, ring, branch, tentacle) {
+export function anemone(detail, ring, branch, tentacle, site = -1) {
+  // Vary oral-disc folds and tip inflation, keeping the same attachment
+  // point and shelter height used by the little resident fish.
+  const bulbous = [14, 32, 42].includes(site);
+  const trailing = [6, 18, 22].includes(site);
+  const lobes = bulbous ? 5 : trailing ? 4 : 3;
+  const turn = site * 1.7;
   const sides = [8, 14, 26][detail];
   // The scalloped oral disc folds over the body, with a slight central dip.
-  const fold = (a) => 0.062 * Math.cos(a * 3 + 0.7) + 0.023 * Math.sin(a * 5);
+  const fold = (a) =>
+    0.062 * Math.cos(a * lobes + turn) + 0.023 * Math.sin(a * 5);
   const radius = (a) =>
-    0.456 + 0.051 * Math.sin(3 * a) + 0.026 * Math.sin(5 * a);
+    0.456 + 0.051 * Math.sin(lobes * a + turn) + 0.026 * Math.sin(5 * a);
   const surface = (a, r) => 0.163 + 0.086 * Math.sin(3.2 * r) + fold(a) * r;
   let last = ring(sides, undefined, (a) => [
     Math.cos(a) * 0.27,
@@ -95,10 +102,10 @@ export function anemone(detail, ring, branch, tentacle) {
     }
   }
   ring(sides, last, () => [0, 0.163, 0, 0.19], true);
-  const random = generator(4300);
+  const random = generator(4300 + 59 * site);
   // Golden-angle spacing keeps tips dense without visible rings. Lower
   // levels reuse the same first strands to avoid popping during a transition.
-  const count = [9, 53, 326][detail],
+  const count = [14, 71, 355][detail],
     steps = [2, 3, 9][detail];
   for (let i = 0; i < count; i++) {
     const a = i * 2.39996 + 0.19 * random();
@@ -107,7 +114,9 @@ export function anemone(detail, ring, branch, tentacle) {
     );
     const x = radius(a) * r * Math.cos(a),
       z = radius(a) * r * Math.sin(a);
-    const h = 0.126 + 0.128 * random() - 0.046 * r;
+    const h =
+      (0.126 + 0.128 * random() - 0.046 * r) *
+      (trailing ? 1.23 : bulbous ? 0.88 : 1);
     const w = [0.014, 0.0094, 0.0063][detail] * (0.75 + 0.65 * random());
     const curl = random() * TAU,
       bulb = 0.5 + 0.5 * Math.sin(curl * 5.3),
@@ -124,7 +133,9 @@ export function anemone(detail, ring, branch, tentacle) {
         z * spread + Math.sin(curl) * bend + 0.029 * t * Math.cos(4 * t + curl);
       const y =
         surface(a, r) - 0.037 + h * t + (tip ? w * (1.16 + bulb * 0.48) : 0);
-      const swell = bulb * THREE.MathUtils.smoothstep(t, 0.73, 0.995);
+      const swell = bulbous
+        ? (0.74 + bulb) * Math.exp(-72 * (t - 0.81) ** 2)
+        : bulb * THREE.MathUtils.smoothstep(t, 0.73, 0.995);
       path.push({
         p: point(px, y, pz),
         t: tip ? 1 : 0.955 * t,

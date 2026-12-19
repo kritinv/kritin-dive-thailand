@@ -1,6 +1,28 @@
 import * as THREE from "three";
 import { generator } from "../../../environment/terrain.js";
 
+// Give the fan a coherent architecture at every distance. A wide, open
+// network fills the Similan boulder gaps. Other sites have narrower upright
+// or curled fans. The precise arc and folds are interpretive.
+// https://www.divetheworldthailand.com/similan-islands-diving-sites.php
+function habit(site) {
+  const seed = ((site ?? 0) + 1) * 2.74;
+  const broad = [0, 24, 26, 27].includes(site);
+  const upright = [18, 31, 41].includes(site);
+  return {
+    seed,
+    span: broad ? 1.36 : upright ? 0.94 : 1.19 + 0.16 * Math.cos(seed),
+    width: broad ? 1.13 : upright ? 0.88 : 1 + 0.13 * Math.sin(seed),
+    rise: broad ? 0.14 : upright ? 0.41 : 0.245 + 0.08 * Math.sin(seed),
+    curl: broad ? 0.078 : upright ? 0.129 : 0.098 + 0.025 * Math.cos(seed),
+    ribs: broad ? [1, 2, 3, 4, 5, 6, 7] : [1, 3, 4, 5, 7],
+  };
+}
+
+function ribEnd(column, seed) {
+  return 0.51 + Math.sin(3.4 * column + seed) * 0.095;
+}
+
 // A pleated gorgonian. Fine interlocking branches are baked into its
 // curved membrane so the same delicate silhouette survives at every scale.
 export function fanTexture(siteIndex) {
@@ -9,7 +31,8 @@ export function fanTexture(siteIndex) {
   const width = 768,
     height = 512;
   const pixels = new Uint8Array(width * height * 4);
-  const random = generator(55);
+  const { seed, ribs } = habit(siteIndex);
+  const random = generator(55 + (siteIndex ?? 0) * 3083);
   const bud = generator(449);
   // Bake individual polyps on the outer twigs without changing the seeded
   // branch paths. Each has a pale raised lip and a darker feeding opening.
@@ -98,29 +121,45 @@ export function fanTexture(siteIndex) {
       p = q;
     }
   }
-  const stems = spotted ? 17 : peach ? 31 : 26;
+  const stems = spotted ? 14 : peach ? 24 : 18 + Math.round(3 * Math.cos(seed));
   for (let i = 0; i < stems; i++) {
-    const x = ((i + 0.5) * width) / stems;
+    const x = ((i + 0.27 + random() * 0.46) * width) / stems;
     tendril(
       [x, 38 + random() * 18],
       (random() - 0.5) * 0.11,
-      49 + random() * 14,
-      peach ? 6.15 : 5.1,
+      46 + random() * 16,
+      peach ? 5.05 : 4.38,
       0,
     );
     stroke([x, 0], [x, 62], 17, spotted ? 3 : 120);
   }
-  if (peach || spotted) {
-    // Break the straight boundary where the outer twigs reach the UV edge.
-    for (let y = 0; y < height; y++) {
-      const edge = 16 + 9 * Math.cos(0.12 * y) + 5 * Math.sin(0.38 * y);
-      const row = width * y;
-      pixels.fill(0, row * 4, (row + Math.ceil(edge)) * 4);
-      pixels.fill(
-        0,
-        (row + width - Math.ceil(32 - edge)) * 4,
-        (row + width) * 4,
-      );
+  // The central strokes meet the 3D ribs at precisely the same UVs.
+  // The ribs taper to smaller branches rather than ending in cut stubs.
+  for (const column of ribs) {
+    const x = (column * width) / 8;
+    const end = height * ribEnd(column, seed);
+    for (let y = 0; y < end; y += 6) {
+      const t = y / end;
+      stroke([x, y], [x, y + 6], 9.5 - 6.4 * t, spotted ? 11 : 131 + 70 * t);
+    }
+  }
+  // Preserve open gaps between branchlets. Colour the clear texels so
+  // a distant mip level averages the local pigment instead of black.
+  for (let y = 0; y < height; y++) {
+    const edge = 16 + 8 * Math.cos(0.12 * y) + 5 * Math.sin(0.38 * y);
+    for (let x = 0; x < width; x++) {
+      const n = (y * width + x) * 4;
+      if (
+        x < edge ||
+        x > width - 32 + edge ||
+        y > height - 12 - 9 * Math.cos(x * 0.13)
+      )
+        pixels[n + 3] = 0;
+      if (!pixels[n + 3]) {
+        pixels[n] = spotted ? 44 : 183;
+        pixels[n + 1] = spotted ? 43 : 155;
+        pixels[n + 2] = spotted ? 46 : peach ? 170 : 142;
+      }
     }
   }
   const texture = new THREE.DataTexture(pixels, width, height);
@@ -132,30 +171,100 @@ export function fanTexture(siteIndex) {
 }
 
 export function seaFan(detail, siteIndex) {
-  const geometry = new THREE.PlaneGeometry(
-    1,
-    1,
-    [8, 14, 24][detail],
-    [3, 6, 12][detail],
-  );
-  const { position, uv } = geometry.attributes;
-  const colors = [];
-  for (let i = 0; i < position.count; i++) {
-    const t = uv.getY(i),
-      a = (uv.getX(i) - 0.5) * 2.57;
-    const r =
+  const { span, width, rise, curl, seed, ribs } = habit(siteIndex);
+  const { sin, cos } = Math;
+  const columns = [8, 16, 32][detail];
+  const rows = [4, 8, 16][detail];
+  const positions = [],
+    uv = [],
+    colors = [],
+    indices = [];
+  const { Vector3 } = THREE;
+  function surface(u, t) {
+    const a = (2 * u - 1) * span;
+    const radius =
       0.022 +
-      0.94 * t * (1 + 0.076 * Math.sin(8 * a) + 0.045 * Math.cos(15 * a));
-    const x = Math.sin(a) * r;
-    const y = Math.cos(a) * r + 0.24 * t - 0.065;
+      t *
+        (0.941 +
+          0.064 * sin(8 * a + seed) +
+          0.053 * cos(13 * a) +
+          0.097 * sin(3 * a - seed));
+    const x = sin(a) * radius * width + 0.075 * t * t * sin(seed);
+    const y = cos(a) * radius + rise * t - 0.055;
     const z =
-      (0.1 * Math.sin(5 * a + 3 * t) + 0.074 * Math.sin(13 * a + 1.6 * t)) * r;
-    if (siteIndex === 0) position.setXYZ(i, x * 1.18, y, z * 0.74);
-    else position.setXYZ(i, x, y, z);
-    const value = 0.23 + t * 2.2;
-    if (siteIndex === 18) colors.push(value * 0.84, value, value * 1.13);
-    else colors.push(value * 1.29, value, value * 0.91);
+      curl *
+      radius *
+      (sin(4 * a + 3 * t + seed) + 0.62 * sin(10 * a + t) + t * cos(a - seed));
+    return new Vector3(x, y, z);
   }
+  function vertex(p, u, t, shade) {
+    positions.push(p.x, p.y, p.z);
+    uv.push(u, t);
+    if (siteIndex === 18) colors.push(shade * 0.84, shade, shade * 1.13);
+    else colors.push(shade * 1.29, shade, shade * 0.91);
+  }
+  for (let row = 0; row <= rows; row++) {
+    for (let col = 0; col <= columns; col++) {
+      const u = col / columns,
+        t = row / rows;
+      const i = row * (columns + 1) + col;
+      vertex(surface(u, t), u, t, 0.35 + 1.94 * t);
+      if (row && col) {
+        const j = i - columns - 1;
+        indices.push(j - 1, j, i, j - 1, i, i - 1);
+      }
+    }
+  }
+  // Keep the skeleton round in profile, including when looking down the
+  // edge of a fan. Sample the sheet vertices so the two surfaces share
+  // their arc, growth direction and current animation without extra draws.
+  if (detail) {
+    const sides = detail === 2 ? 6 : 4;
+    for (const column of ribs) {
+      const u = column / 8;
+      const steps = Math.round(rows * ribEnd(column, seed));
+      let previous;
+      for (let row = 0; row <= steps; row++) {
+        const t = row / rows;
+        const centre = surface(u, t);
+        const tangent = surface(u, t + 0.01)
+          .sub(surface(u, t - 0.01))
+          .normalize();
+        const side = new Vector3(tangent.y, -tangent.x, 0).normalize();
+        const front = side.clone().cross(tangent);
+        const radius =
+          0.002 + (column === 4 ? 0.027 : 0.017) * (1 - row / steps);
+        const first = positions.length / 3;
+        for (let i = 0; i < sides; i++) {
+          const a = (2 * Math.PI * i) / sides;
+          const p = centre
+            .clone()
+            .addScaledVector(side, radius * cos(a))
+            .addScaledVector(front, radius * sin(a));
+          vertex(p, u, t, 0.62 + 1.94 * t);
+          if (row) {
+            const j = (i + 1) % sides;
+            indices.push(
+              previous + i,
+              first + i,
+              first + j,
+              previous + i,
+              first + j,
+              previous + j,
+            );
+          }
+        }
+        previous = first;
+      }
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setIndex(indices);
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
   return geometry;

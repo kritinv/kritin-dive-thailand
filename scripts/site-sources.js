@@ -151,7 +151,19 @@ function supplementalNotes(texts, sites) {
   select([35], outer, /^- \[Hin Raab South/);
   select([38, 39], outer, /^At Losin,/);
   select([40], outer, /^The \[Thai Scuba gallery|^\[Seafari’s Hardeep/);
-  select([40], "reef", /Underwater Clicks/);
+  // Keep regional habitat accounts with the sites they describe. Shape
+  // references for widely used models come from the reef inventory below.
+  select([0, 8], "reef", /^- \*\*Richelieu Rock and Shark Point\./);
+  select([4, 5], "reef", /^- \*\*Hin Daeng and Hin Muang\./);
+  select([6, 13], "reef", /^- \*\*Chumphon Pinnacle and White Rock\./);
+  select([23], "reef", /^- \*\*Koh Dok Mai\./);
+  select([43], "reef", /^- \*\*Koh Rong Nang\./);
+  select([27], "reef", /^- \*\*Racha Noi South Tip\./);
+  select([31], "reef", /^- \*\*Koh Chan South Point\./);
+  select([32], "reef", /^- \*\*Hin Phloeng\./);
+  select([35], "reef", /^- \*\*Hin Raab South\./);
+  select([38, 39], "reef", /^\[Losin footage\]/);
+  select([40], "reef", /^The \[wreck references\]/);
   add([40], texts.get("docs/hardeep.md"));
   // Keep shared footage explicitly separate from site-specific evidence.
   const clips = new Map();
@@ -588,7 +600,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
           "",
           "### Visual references",
           "",
-          "The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.",
+          "The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.",
           "",
           ...fish.map(([name, ref]) => "- " + name + " · " + ref),
           ...forms.map(

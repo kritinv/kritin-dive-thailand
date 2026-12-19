@@ -54,11 +54,11 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Dark reef fish occupy the sponge outcrop. The summit is only partly visible.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,052 swimmers**, **41 macro animals** and **7,319 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,052 swimmers**, **44 macro animals** and **7,220 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
-The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.
 
 - Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
 - Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
@@ -66,7 +66,7 @@ The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled ma
 - Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
 - Threespot dascyllus · [Dascyllus trimaculatus](https://doris.ffessm.fr/Especes/Dascyllus-trimaculatus-Demoiselle-a-trois-points-2208)
 - Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
-- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

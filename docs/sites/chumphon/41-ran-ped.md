@@ -54,19 +54,19 @@ The hard coral and fan habitats are reported. The recess position and circuit ar
 
 The [typical fish density](../../fish-density.md) starts at **65%** of a very busy day in this scene. The guide describes schools across both islands. The paired film cannot isolate differences in abundance.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **23,121 swimmers**, **77 macro animals** and **7,980 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **23,121 swimmers**, **70 macro animals** and **6,626 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
-The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.
 
 - Yellowband fusilier · [*Pterocaesio chrysozona*](https://fishesofaustralia.net.au/home/species/542)
 - Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
 - Indo-Pacific sergeant · [Abudefduf vaigiensis](https://doris.ffessm.fr/Especes/Abudefduf-vaigiensis-Poisson-bagnard-2109)
 - Threespot dascyllus · [Dascyllus trimaculatus](https://doris.ffessm.fr/Especes/Dascyllus-trimaculatus-Demoiselle-a-trois-points-2208)
 - Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
-- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
-- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
 
 ## Pending checks

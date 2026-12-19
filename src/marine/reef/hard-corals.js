@@ -1,7 +1,15 @@
 // Compact hard-corals use the same ring builder and instancing budgets
 // as the existing nine habitat categories. Measurements are in metres
 // before the per-colony transform. See docs/reef.md for observations.
-import { colonyMesh } from "./colony-models.js";
+import {
+  colonyMesh,
+  plateCoral,
+  staghorn,
+  fingers,
+  scrolls,
+  boulderCoral,
+  lobes,
+} from "./colony-models.js";
 import { mushroom, radialSepta } from "./forms/mushroom-coral.js";
 import { cauliflower } from "./forms/cauliflower-coral.js";
 import { cabbage } from "./forms/cabbage-coral.js";
@@ -22,9 +30,78 @@ export {
   pavona,
 };
 
+// Profiles follow the sampled reef views in docs/references-*.md. They
+// describe local silhouettes, not measured dimensions or species IDs.
+// The root stays buried. Apply the same continuous displacement at every
+// detail level so adjoining branches and the two faces of a leaf stay put.
+function shapeColony(geometry, grow, index) {
+  if (index === undefined) return;
+  let width = 1,
+    height = 1,
+    lean = 0,
+    ripple = 0;
+  if (
+    grow === plateCoral ||
+    grow === cabbage ||
+    grow === scrolls ||
+    grow === pavona
+  ) {
+    if (index === 5 || index === 12) {
+      // Project over a shelf at Hin Muang and Southwest Pinnacle.
+      width = 1.21;
+      height = 0.91;
+      lean = 0.41;
+    } else if ([24, 27, 30, 34].includes(index)) {
+      // Low, overlapping plates with scalloped margins.
+      width = 1.17;
+      height = 0.72;
+      ripple = 0.017;
+    } else if (index === 15 || index === 35) {
+      // Ruffled tiers at Japanese Gardens, more upright at Hin Raab.
+      width = index === 15 ? 1.09 : 0.88;
+      height = index === 15 ? 0.89 : 1.23;
+      ripple = index === 15 ? 0.044 : 0.024;
+    } else return;
+  } else if (grow === staghorn || grow === cauliflower || grow === fingers) {
+    if (index === 33 || index === 13) {
+      width = 1.07;
+      height = index === 33 ? 0.63 : 0.81;
+    } else if (index === 2 || index === 25 || index === 28) {
+      width = index === 2 ? 0.91 : 1.13;
+      height = index === 2 ? 1.07 : 0.96;
+      lean = 0.19;
+    } else return;
+  } else if (grow === lobes || grow === boulderCoral) {
+    if (index === 2 || index === 36) {
+      width = 1.16;
+      height = 0.76;
+    } else if (index === 8 || index === 35) {
+      height = index === 35 ? 1.18 : 1.03;
+      ripple = 0.045;
+    } else return;
+  } else return;
+
+  const { position } = geometry.attributes;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i),
+      y = position.getY(i),
+      z = position.getZ(i);
+    const crown = Math.max(0, y);
+    const ridge = ripple * Math.sin(13 * x + 5 * z) * Math.cos(12 * z - 3 * x);
+    position.setXYZ(
+      i,
+      width * x + lean * crown,
+      y + (height - 1) * crown + Math.min(1, 4 * crown) * ridge,
+      Math.sqrt(width) * z,
+    );
+  }
+  geometry.computeVertexNormals();
+}
+
 // Bake texture coordinates into the shared geometry at each detail level.
-export function regionalMesh(grow, detail) {
+export function regionalMesh(grow, detail, site) {
   const geometry = colonyMesh(grow, detail);
+  shapeColony(geometry, grow, site?.index);
   const { position, uv } = geometry.attributes;
   if (grow === poritesHelmet || grow === platygyra) {
     for (let i = 0; i < position.count; i++) {

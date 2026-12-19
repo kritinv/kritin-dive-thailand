@@ -1,20 +1,22 @@
 const { cos, sin, sqrt } = Math;
 
 // Each row sets the fraction of blade height, pigment and half-thickness.
-const bladeSides = [8, 18, 44];
+// Resolve the curves of the leaf edges before spending triangles at the root.
+const bladeSides = [12, 32, 76];
 const bladeRows = bladeSides.map((_, detail) => [
-  [0, 0.21, 0.013],
-  ...(detail ? [[0.39, 0.49, 0.005]] : []),
-  ...(detail === 2 ? [[0.71, 0.82, 0.003]] : []),
-  [0.941, 1.04, 0.0025],
-  [1, 1.52, 0.00008],
+  [0, 0.22, 0.012],
+  ...(detail === 2 ? [[0.24, 0.37, 0.007]] : []),
+  ...(detail ? [[0.56, 0.56, 0.005]] : []),
+  ...(detail === 2 ? [[0.79, 0.78, 0.003]] : []),
+  ...(detail ? [[0.948, 1.02, 0.002]] : []),
+  [1, 1.92, 0.00008],
 ]);
 
-// Vertical, two-sided fronds. A narrow elliptical cross-section follows a
-// pleated midline. The folds run to the scalloped, light-catching margin.
+// Vertical, two-sided fronds. A pleat bends each leaf around its midrib.
+// The growing edge has a broad shoulder and a finer, irregular scallop.
 export function pavona(detail, ring) {
   const count = bladeSides[detail];
-  for (let leaf = 0; leaf < 7; leaf++) {
+  for (let leaf = 0; leaf < (detail ? 7 : 5); leaf++) {
     const a = leaf * 2.39996,
       c = cos(a),
       s = sin(a),
@@ -26,20 +28,20 @@ export function pavona(detail, ring) {
         const u = cos(v),
           edge = 1 - u * u;
         const fold =
-          0.027 * sin(5.5 * u + leaf + 0.85 * t) +
-          0.009 * sin(10 * u - 0.6 * leaf);
+          0.036 * sin(5.1 * u + leaf + 1.3 * t) +
+          0.012 * sin(9 * u - 0.6 * leaf);
         const scallop =
-          0.046 * cos(6 * u + leaf * 3.1) + 0.012 * sin(14 * u + leaf);
+          0.031 * cos(5.3 * u + leaf * 3.1) + 0.01 * sin(12 * u + leaf);
         const radial =
-          spread * (0.39 + 0.69 * t) +
-          (0.054 * u * u + fold) * t -
+          spread * (0.33 + 0.74 * t) +
+          (0.093 * u * u + fold + 0.037 * sin(2.7 * leaf) * u) * t -
           sin(v) * thickness;
-        const width = u * (0.094 + 0.11 * t);
+        const width = u * (0.085 + 0.147 * t) + 0.043 * t * sin(a + t);
         return [
           c * radial - s * width,
-          t * (h + scallop + 0.074 * edge) - 0.037,
+          t * (h + scallop + 0.087 * edge - 0.11 * u ** 4) - 0.037,
           s * radial + c * width,
-          light * (0.9 + 0.13 * edge + fold * 3.3),
+          light * (0.84 + 0.17 * edge + fold * 3.3),
         ];
       });
     }
@@ -57,7 +59,7 @@ export function mapPavona({ position, uv }, detail) {
     const [t] = rows[row % rows.length];
     uv.setXY(
       i,
-      leaf * 0.72 + u * (0.11 + 0.094 * t),
+      leaf * 0.72 + u * (0.085 + 0.147 * t),
       t * 0.48 + 0.002 * sin(4 * u + leaf),
     );
   }

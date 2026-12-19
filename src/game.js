@@ -395,7 +395,7 @@ async function buildScene(next, fromBoat, shared) {
   surge = createSurge(scene);
   floor = createFloor(site);
   silt = createSilt(scene, floor);
-  floor.render(scene, (material, ground) => cover(material, surfaces, ground));
+  floor.render(scene, (material, ground) => cover(material, surfaces, ground, site.index));
   await stage(
     "Building " +
       ([9, 10, 11, 40, 44].includes(site.index)
@@ -408,7 +408,7 @@ async function buildScene(next, fromBoat, shared) {
   collide = createLandmarks(scene, site, floor, generator(911));
   if (![9, 10, 11, 40, 44].includes(site.index))
     scene.traverse((o) => {
-      if (o.material?.map) cover(o.material, surfaces);
+      if (o.material?.map) cover(o.material, surfaces, false, site.index);
     });
   await stage("Growing the reef", 39);
   coral = createCoral(scene, site, floor, generator(648));

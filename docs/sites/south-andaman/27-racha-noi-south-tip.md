@@ -22,6 +22,7 @@ The [game preset](../../visibility.md) is **22 m**. The guide gives **10–40 m*
 
 Additional references from the site notes
 
+- [Local Dive Thailand](https://www.localdivethailand.com/phuket-diving-sites/the-racha-islands/racha-noi-south-tip/)
 - [PADI's Aussie Reef entry](https://www.padi.com/dive-site/thailand/aussie-reef-racha-noi/)
 
 The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/south-tip/).
@@ -54,11 +55,11 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Fish pass a diver in open water. The precise location relative to the pinnacles is uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,243 swimmers**, **100 macro animals** and **4,571 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,243 swimmers**, **137 macro animals** and **2,827 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
-The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.
 
 - Redtooth triggerfish · [*Odonus niger*](https://doris.ffessm.fr/Especes/Odonus-niger-Baliste-bleu-2276)
 - Indian triggerfish · [*Melichthys indicus*](https://fishesofaustralia.net.au/home/species/5198)
@@ -69,6 +70,6 @@ The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled ma
 - Moorish idol · [*Zanclus cornutus*](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225)
 - Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
 - Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
-- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

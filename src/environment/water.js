@@ -152,6 +152,7 @@ uniform float trail;
 uniform float caveShade;
 uniform float airPass;
 uniform vec3 lagoon;
+uniform vec3 attenuation;
 uniform float irradiance;
 vec3 diveWater(vec3 dir){
   float day=exp(min(0.,cameraPosition.y+7.)*(.023+.064/clarity));
@@ -231,7 +232,10 @@ function underwater(material, uniforms) {
         float shine=.61*first.r+.39*second;
         float lightPath=smoothstep(.1,2.8,depth)*exp(-depth*(.031+.40/clarity));
         float web=(shine-.149)*2.18*lightPath;
-        vec3 tint=exp(-vec3(.029,.009,.004)*max(depth-2.,0.)-vec3(.044,.008,.003)*range);
+        // Clear ocean water, green inshore water and suspended sediment
+        // affect blue/green transmission differently. Retain pigment up
+        // close. The lamp still follows its own shorter optical path.
+        vec3 tint=exp(-attenuation*(max(depth-2.,0.)+vec3(1.44,1.04,.98)*range));
         vec3 geometric=cross(dFdx(diveWorld),dFdy(diveWorld));
         float openness=max(0.,dot(geometric,underwaterSun)/max(1e-12,length(geometric)));
         vec2 underHull=mat2(vessel.w,-vessel.z,vessel.z,vessel.w)*(source-vessel.xy);
@@ -334,6 +338,7 @@ export function createWater(scene, site, renderer) {
   const uniforms = {
     flow: { value: new T.Vector3() },
     lagoon: { value: new T.Vector3() },
+    attenuation: { value: new T.Vector3() },
     irradiance: { value: 1 },
     torch: { value: 0 },
     trail: { value: 0 },
@@ -462,6 +467,15 @@ uniform vec3 beamAxis;
     uniforms.flow.value.copy(drift);
     uniforms.lagoon.value.fromArray(
       tint.setHex(settings.color, T.LinearSRGBColorSpace).toArray(),
+    );
+    // Display-space approximation. The site water preset sets the hue,
+    // while the adjustable visibility still controls contrast distance.
+    const coastal = T.MathUtils.smoothstep(tint.g - tint.b, -0.36, 0.12);
+    const sediment = T.MathUtils.smoothstep(settings.particles, 23, 86);
+    uniforms.attenuation.value.set(
+      0.02 + 0.006 * sediment,
+      0.0108 - 0.0063 * coastal,
+      0.0029 + 0.0118 * coastal + 0.0047 * sediment,
     );
     uniforms.irradiance.value = Math.sqrt(settings.sun / 88);
     direct.intensity = top ? 2.6 : settings.sun * 0.031;

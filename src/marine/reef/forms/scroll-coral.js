@@ -1,35 +1,36 @@
-// Folded leaves grow from a common base. Their cross-sections flatten
-// toward each crest, leaving open channels between the curled margins.
+const { sin, cos, sqrt } = Math;
+
+// Short upright sheets wind back on themselves. Trace one side of each
+// curled leaf from left to right, then return along its shaded reverse.
 export function scrolls(detail, ring) {
-  const n = [6, 12, 27][detail];
-  for (let i = 0; i < [5, 9, 9][detail]; i++) {
-    const a = i * 2.4,
-      s = Math.sin(a),
-      c = Math.cos(a),
-      r = 0.39 * Math.sqrt(i / 8);
-    const h = 0.54 - 0.58 * r + 0.078 * Math.sin(i * 3.74);
+  const segments = [10, 22, 56][detail];
+  const layers = [2, 4, 7][detail];
+  for (let i = 0; i < (detail ? 9 : 7); i++) {
+    const a = i * 2.39996;
+    const spread = 0.338 * sqrt(i / 8);
+    const height = 0.53 - 0.49 * spread + 0.063 * sin(i * 4.81);
+    const width = 0.166 + 0.045 * sin(i * 1.74);
     let last;
-    const layer = (t, w, shade) => {
-      last = ring(n, last, (v) => {
-        const leaf = 0.24 * Math.cos(v) * (0.43 + 0.6 * t);
-        const fold =
-          (0.075 * Math.sin(v) + 0.02 * Math.cos(5 * v + 3 * t + i)) * w;
-        const radial = r * (0.44 + 0.69 * t) + fold + 0.79 * leaf * leaf;
-        const scallop =
-          0.06 * Math.sin(4 * v + i) + 0.017 * Math.cos(9 * v - 2 * i);
+    for (let j = 0; j < layers; j++) {
+      const t = 1 - (1 - j / (layers - 1)) ** 1.69;
+      last = ring(segments, last, (v) => {
+        const u = cos(v);
+        const edge = 0.037 * sin(5.1 * u + a) + 0.015 * cos(12 * u - 2 * a);
+        const twist = a + 0.32 * t * sin(i * 6.85) + 0.15 * u;
+        const angle = u * (1.12 + 1.04 * t) + 0.31 * sin(i + 3.4 * u);
+        const radius =
+          width * (0.43 + 0.57 * t) +
+          (0.026 * sin(8 * u + t + i) + 0.017 * cos(12 * u - i)) * t -
+          sin(v) * (0.0001 + 0.011 * (1 - t));
+        const radial = spread * (0.62 + 0.58 * t);
+        const h = height * (1 - 0.2 * u * u) + edge;
         return [
-          c * radial - s * leaf,
-          (h + scallop) * t - 0.036,
-          s * radial + c * leaf,
-          shade * (0.95 + 0.14 * Math.cos(6 * v)),
+          radial * cos(a) + radius * cos(twist + angle),
+          h * t - 0.042,
+          radial * sin(a) + radius * sin(twist + angle),
+          0.22 + t * (0.77 + 0.14 * cos(13 * u + i)) + 1.35 * t ** 31,
         ];
       });
-    };
-    layer(0, 0.38, 0.18);
-    if (detail) layer(0.64, 0.84, 0.58);
-    if (detail === 2) layer(0.94, 0.99, 0.94);
-    layer(1, 1, 1.92);
-    layer(detail ? 0.94 : 0.37, 0.72, detail ? 0.91 : 0.42);
-    if (detail) layer(0.38, 0.26, 0.26);
+    }
   }
 }

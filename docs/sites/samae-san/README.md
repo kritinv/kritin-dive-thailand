@@ -18,6 +18,8 @@ Regional studies and identification guides inform the model selection. Their cov
 
 - [Samaesarn Island survey](https://ph02.tci-thaijo.org/index.php/stej/article/view/250138)
 - [Thai Scuba photo archive](https://thai-scuba.com/wp/project/nudibranchs/)
+- [Pattaya Dive Centre](https://www.divecentrepattaya.com/News/koh-chan-samae-san-thailand-dive-sites-review/)
+- [Thai Ocean Academy](https://www.thaioceanacademy.com/rayongdive)
 - [REEF’s regional identification material](https://www.reef.org/sites/default/files/2018CIPthailand.pdf)
 - [Thai Ocean Academy](https://www.thaioceanacademy.com/samaesarndive)
 - [Pattaya Dive Centre](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/)

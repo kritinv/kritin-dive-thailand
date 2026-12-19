@@ -1,0 +1,66 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  fingers,
+  plateCoral,
+  scrolls,
+  staghorn,
+  tableAcropora,
+} from "../src/marine/reef/colony-models.js";
+import {
+  cabbage,
+  pavona,
+  regionalMesh,
+} from "../src/marine/reef/hard-corals.js";
+
+function shape(grow, detail, index) {
+  const mesh = regionalMesh(grow, detail, { index });
+  mesh.computeBoundingBox();
+  return mesh;
+}
+
+test("folded and finger corals keep their crown and a buried foot through all detail levels", () => {
+  for (const grow of [plateCoral, scrolls, cabbage, fingers, pavona]) {
+    const heights = [0, 1, 2].map((detail) => {
+      const mesh = shape(grow, detail, 35);
+      assert.ok(mesh.index.count / 3 <= [160, 1400, 7000][detail]);
+      assert.ok(mesh.boundingBox.min.y < 0);
+      assert.ok(mesh.attributes.normal.array.every(Number.isFinite));
+      return mesh.boundingBox.max.y;
+    });
+    assert.ok(Math.max(...heights) - Math.min(...heights) < 0.09, grow.name);
+  }
+});
+
+test("local growth profiles change shape consistently at every viewing distance", () => {
+  for (const detail of [0, 1, 2]) {
+    const low = shape(plateCoral, detail, 34);
+    const high = shape(plateCoral, detail, 35);
+    assert.ok(low.boundingBox.max.y < high.boundingBox.max.y * 0.76);
+    assert.ok(low.boundingBox.max.x > high.boundingBox.max.x * 1.2);
+    assert.deepEqual(low.index.array, high.index.array);
+    const bush = shape(staghorn, detail, 33);
+    const branching = shape(staghorn, detail, 2);
+    assert.ok(bush.boundingBox.max.y < branching.boundingBox.max.y * 0.7);
+    assert.equal(bush.boundingBox.min.y, branching.boundingBox.min.y);
+  }
+});
+
+test("the tabular crown has a broad canopy, a narrow stem and tips at its rim", () => {
+  for (const detail of [1, 2]) {
+    const mesh = shape(tableAcropora, detail, 39);
+    const p = mesh.attributes.position;
+    let stem = 0,
+      canopy = 0,
+      rim = 0;
+    for (let i = 0; i < p.count; i++) {
+      const radius = Math.hypot(p.getX(i), p.getZ(i));
+      const height = p.getY(i);
+      if (height < 0.16) stem = Math.max(stem, radius);
+      if (height > 0.28) canopy = Math.max(canopy, radius);
+      if (radius > 0.47 && height > 0.43) rim++;
+    }
+    assert.ok(stem > 0 && canopy > 4 * stem);
+    assert.ok(rim > 0);
+  }
+});

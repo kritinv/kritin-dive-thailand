@@ -1,45 +1,46 @@
-const { cos, sin, exp } = Math;
+const { cos, sin, sqrt } = Math;
 
-// Contorted unifacial sheets in a nested rosette. Each tier opens at a
-// different azimuth and the lower surface darkens towards the shared base.
+// Successive fronds wrap partway around the rosette and leave channels
+// between the free edges. The inner fronds stand up, the outer ones flare.
 export function cabbage(detail, ring) {
-  const n = [7, 16, 38][detail];
-  for (let i = 0; i < 3; i++) {
-    const phase = i * 2.24,
-      radius = 0.46 - i * 0.139,
-      h = 0.268 + 0.073 * i;
+  const n = [10, 20, 44][detail];
+  const rows = [2, 5, 9][detail];
+  for (let i = 0; i < (detail ? 7 : 4); i++) {
+    // Keep the outer silhouette and one heart leaf even at a distance.
+    const leaf = !detail && i === 3 ? 6 : i;
+    const phase = leaf * 2.39996;
+    const inner = leaf / 6;
+    const reach = 0.447 - 0.332 * inner;
+    const height = 0.258 + 0.219 * inner;
     let last;
-    const layer = (t, thickness, light) => {
-      last = ring(n, last, (a) => {
-        const fold = cos(4 * a + phase + t * 0.85) + 0.57 * sin(7 * a - phase);
-        const notch = exp(-6.1 * (1 - cos(a - phase)));
-        const margin = 0.013 * sin(13 * a + phase) * t * t * t;
-        const slope = sin(a + phase) * 0.03;
-        const rad =
-          radius * (0.21 + 0.79 * t * t) +
-          (0.029 * fold - 0.077 * notch) * t +
-          thickness;
+    for (let j = 0; j < rows; j++) {
+      // Concentrate the last few rows at the rolled, pale margin.
+      const t = 1 - (1 - j / (rows - 1)) ** 1.62;
+      const flare = t * (0.24 + 0.76 * t);
+      const curl = t * (1 - 0.68 * inner);
+      last = ring(n, last, (v) => {
+        const u = cos(v);
+        const a = phase + u * (0.64 + 0.58 * t + 0.29 * inner) + 0.22 * t;
+        const scallop =
+          0.029 * sin(8 * u + phase) +
+          0.013 * cos(15 * u - 0.8 * phase) +
+          0.006 * sin(24 * u + leaf);
+        const fold =
+          0.036 * sin(6 * u + 0.81 * t + leaf) + 0.012 * cos(12 * u + phase);
+        // A thin oval cross-section joins both surfaces at each side.
+        const offset = -sin(v) * (0.00011 + 0.014 * sqrt(1 - t));
+        const radius =
+          reach * (0.16 + 0.84 * flare) +
+          fold * t * (1 - 0.29 * inner) +
+          offset * cos(curl);
         const y =
-          h * t -
-          0.047 +
-          (slope + 0.046 * fold - 0.17 * notch) * t * t +
-          margin;
-        return [
-          cos(a) * rad + 0.042 * t * cos(phase),
-          y,
-          sin(a) * rad + 0.023 * t * sin(phase),
-          light * (1 + 0.11 * fold - 0.23 * notch),
-        ];
+          -0.043 +
+          height * t * (1 + 0.54 * curl * (1 - t) - 0.43 * u * u) +
+          t * t * (scallop + 0.041 * u * sin(phase)) -
+          offset * sin(curl);
+        const light = 0.21 + t * t * (0.83 + 0.11 * sin(v) + 2.8 * fold);
+        return [radius * cos(a), y, radius * sin(a), light + 1.03 * t ** 39];
       });
-    };
-    layer(0, 0.01, 0.27);
-    if (detail) layer(0.53, 0.013, 0.45);
-    if (detail === 2) layer(0.85, 0.013, 0.75);
-    layer(0.979, 0.012, 0.89);
-    layer(1, 0.003, 1.61);
-    if (detail) layer(0.974, -0.003, 1.06);
-    if (detail === 2) layer(0.83, -0.003, 0.93);
-    layer(0.42, -0.004, 0.56);
-    ring(n, last, () => [0, 0.013, 0, 0.22], true);
+    }
   }
 }

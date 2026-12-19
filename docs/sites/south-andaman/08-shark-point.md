@@ -22,6 +22,7 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–20 m**
 
 Additional references from the site notes
 
+- [Thai Department of Marine and Coastal Resources handbook, p. 37](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37)
 - [Adventure Club's Shark Point guide](https://www.adventureclubthailand.com/shark-point-phuket/)
 - [Thai Scuba](https://thai-scuba.com/wp/project/shark-point-gallery/)
 
@@ -53,11 +54,11 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The [typical fish density](../../fish-density.md) starts at **75%** of a very busy day in this scene. A yellow-striped school partly obscures a diver, with other views focused on individual animals.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **17,833 swimmers**, **37 macro animals** and **3,311 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **17,833 swimmers**, **39 macro animals** and **2,853 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
-The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.
 
 - Picasso triggerfish · [*Rhinecanthus aculeatus*](https://www.guamreeflife.com/species-id-v2/reef-fishes/odd-shaped-swimmers/triggerfishes/)
 - Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
@@ -69,7 +70,7 @@ The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled ma
 - Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
 - Yellow longnose butterflyfish · [*Forcipiger flavissimus*](https://fishesofaustralia.net.au/home/species/2410)
 - Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
-- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

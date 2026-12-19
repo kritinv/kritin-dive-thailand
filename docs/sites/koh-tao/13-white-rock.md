@@ -18,6 +18,8 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **10–20 m*
 
 Additional references from the site notes
 
+- [Sutthacheep's 2022 study](https://ph02.tci-thaijo.org/index.php/RIST/article/view/247959)
+- [transect results, pp. 30–33](https://ph02.tci-thaijo.org/index.php/RIST/article/download/247959/168341/890947#page=6)
 - [Sairee Cottage Diving’s photographer](https://www.saireecottagediving.com/cleaner-shrimpunderwater-photography-koh-tao-paddys-blog-6/)
 - [Aquarium of the Pacific](https://www.aquariumofpacific.org/onlinelearningcenter/species/pacific_cleaner_shrimp)
 - [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/durban-dancing-shrimp/)
@@ -53,19 +55,19 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The [typical fish density](../../fish-density.md) starts at **60%** of a very busy day in this scene. Butterflyfish gather on the slope, with scattered individuals behind the turtle.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,279 swimmers**, **88 macro animals** and **9,048 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,279 swimmers**, **91 macro animals** and **6,736 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
-The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.
 
 - Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
 - Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)
 - Yellow boxfish · [*Ostracion cubicus*](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/)
 - Tailspot wrasse · [Halichoeres melanurus](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-53-halichoeres-melanurus-bleeker-1851.html)
 - Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
-- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
-- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

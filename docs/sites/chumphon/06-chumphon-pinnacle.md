@@ -23,6 +23,8 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **10–40 m*
 Additional references from the site notes
 
 - [Chumphon Pinnacle](https://www.saireecottagediving.com/chumphon-pinnacle-thailand/)
+- [Sutthacheep's 2022 study](https://ph02.tci-thaijo.org/index.php/RIST/article/view/247959)
+- [transect results, pp. 30–33](https://ph02.tci-thaijo.org/index.php/RIST/article/download/247959/168341/890947#page=6)
 - [Fat Fish Movies’ two-animal sighting](https://www.youtube.com/watch?v=WVFfVrm6slk)
 - [another Chumphon Pinnacle recording](https://www.youtube.com/watch?v=lQhb9P0o5B0)
 - [Six years of Koh Tao records](https://www.sciencedirect.com/science/article/abs/pii/S0272771424003809)
@@ -61,11 +63,11 @@ Black Turtle Dive describes anemone beds and the southwest swim to Barracuda Roc
 
 The [typical fish density](../../fish-density.md) starts at **80%** of a very busy day in this scene. Two films show dense banks passing the wall, and the operator reports successive schools.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,254 swimmers**, **74 macro animals** and **7,718 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **60,254 swimmers**, **59 macro animals** and **7,077 reef placements** across the scene. The most common swimmer is yellowstripe scad and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
-The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes explain the modeled markings, shapes and local colours. These visual references cover animal labels and reef categories used here. They cannot confirm a local sighting.
 
 - Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
 - Chocolate hind · [*Cephalopholis boenak*](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-81-cephalopholis-boenak-bloch-1790.html)
@@ -74,8 +76,8 @@ The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled ma
 - Threespot dascyllus · [Dascyllus trimaculatus](https://doris.ffessm.fr/Especes/Dascyllus-trimaculatus-Demoiselle-a-trois-points-2208)
 - Bluelined hind · [Cephalopholis formosa](https://myfishgallery.com/marine-life/bluelined-hind/)
 - Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
-- Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
-- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
+- Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

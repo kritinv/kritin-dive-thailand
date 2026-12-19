@@ -14,6 +14,17 @@ In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?sit
 
 At [Ran Gai](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=0&depth=17.4&z=1.4&yaw=0&pitch=1.36&view=first&current=0), press **6** to see the heart from beneath, **7** for cup corals, **8** for the deep approach and **9** for the eastern window. **L** switches the hand light. The [cave notes](docs/chumphon.md) separate observations from the inferred layout.
 
+## Compare the reefs
+
+These links open underwater in first person with the current turned off. Switch the lamp with **L** or change perspective with **V**. The [habitat notes](docs/reef.md#how-the-reefs-differ) explain the reference material and the artistic choices.
+
+- [Hin Daeng](https://kritin-dive-thailand.vercel.app/?site=Hin+Daeng&x=-25.258&depth=8.705&z=9.418&yaw=0.785&pitch=-0.354&view=first&current=0&seed=42&month=1) · Tall red soft corals
+- [Hin Muang](https://kritin-dive-thailand.vercel.app/?site=Hin+Muang&x=-30.7&depth=7.606&z=1.613&yaw=0.401&pitch=-0.354&view=first&current=0&seed=42&month=1) · Spreading violet crowns
+- [Japanese Gardens](https://kritin-dive-thailand.vercel.app/?site=Japanese+Gardens&x=-4.12&depth=3.573&z=-27.16&yaw=0.977&pitch=-0.39&view=first&current=0&seed=42&month=1) · Thin folded plates
+- [Hin Phloeng](https://kritin-dive-thailand.vercel.app/?site=Hin+Phloeng&x=11.4&depth=3.15&z=5.9&yaw=0.36&pitch=-0.36&view=first&current=0&seed=42&month=1) · Eastern anemone bed
+- [Losin Northwest](https://kritin-dive-thailand.vercel.app/?site=Losin+Northwest&x=0&depth=6.48&z=14&yaw=3.09&pitch=-0.302&view=first&current=0&seed=42&month=1) · Rounded coral heads
+- [Losin South](https://kritin-dive-thailand.vercel.app/?site=Losin+South&x=-11&depth=6.87&z=7&yaw=0&pitch=-0.35&view=first&current=0&seed=42&month=1) · Branching thickets
+
 ## Share a dive
 
 Press **Y** or choose **Copy dive link** in the pause menu. The link opens at your current spot with the same site, conditions, wildlife draw and camera direction. On a boat, it restores the mooring and deck view with the engine stopped. A link with only a site name starts on the boat. Try the [Losin staghorn forest](https://kritin-dive-thailand.vercel.app/?site=Losin+South&x=-11&depth=6.87&z=7&yaw=0&pitch=-0.35&view=first).

@@ -5,7 +5,7 @@ import { point, forkSides } from "../colony-math.js";
 // long axial branches with short, upward-facing daughter branches. All
 // three meshes share the same skeleton, even beyond individual tip range.
 export function antlers(detail, ring, branch) {
-  const n = [7, 12, 24][detail];
+  const n = [5, 12, 28][detail];
   let last;
   for (const [r, y, light] of [
     [0.43, -0.09, 0.15],
@@ -13,6 +13,8 @@ export function antlers(detail, ring, branch) {
     [0.27, 0.214, 0.34],
     [0, 0.286, 0.42],
   ]) {
+    // Beyond branch detail the low foot is almost completely occluded.
+    if (!detail && y === 0.214) continue;
     last = ring(
       n,
       last,
@@ -37,8 +39,9 @@ export function antlers(detail, ring, branch) {
       z = Math.sin(a) * r;
     const base = point(0.38 * x, 0.01, 0.38 * z);
     const tip = point(x, height, z);
-    const shade = 0.98 + random() * 0.5;
-    const width = [0.055, 0.036, 0.03][detail];
+    const shade = 0.78 + random() * 0.61;
+    const width =
+      [0.048, 0.035, 0.03][detail] * (1 + 0.095 * Math.cos(i * 4.81));
     const stem = branch(
       base,
       tip,
@@ -47,8 +50,9 @@ export function antlers(detail, ring, branch) {
       0.18,
       shade,
       [3, 4, 5][detail],
-      detail > 0,
+      true,
     );
+    const twigs = [i % 5 === 0 ? 1 : 0, i % 4 === 0 ? 3 : 2, 5][detail];
     for (let j = 0; j < 5; j++) {
       const turn = a + j * 2.398 + random() * 0.57;
       const len = 0.121 + random() * 0.138;
@@ -59,7 +63,7 @@ export function antlers(detail, ring, branch) {
       const end = start
         .clone()
         .add(point(dx + 0.095 * x, len * 1.36, dz + 0.095 * z));
-      if (j >= [i % 3 === 0 ? 1 : 0, 2, 5][detail]) continue;
+      if (j >= twigs) continue;
       const twig = branch(
         start,
         end,
@@ -68,13 +72,13 @@ export function antlers(detail, ring, branch) {
         0.53,
         shade * 1.68,
         detail === 2 ? 4 : 3,
-        detail > 0,
+        true,
       );
       if (detail !== 2) continue;
       for (const s of forkSides) {
         // Vary terminal fork density without consuming the shared scaffold's
         // random sequence. Leave some lower twigs with only one daughter.
-        if (j >= 2 && s * Math.sin(4.29 * i + 8.97 * j) > 0.55) continue;
+        if (j >= 3 && s * Math.sin(4.29 * i + 8.97 * j) > 0.79) continue;
         const noise = Math.sin(9.37 * i + 3.54 * j + s);
         const p = twig((s < 0 ? 0.36 : 0.61) + 0.109 * noise);
         const q = p

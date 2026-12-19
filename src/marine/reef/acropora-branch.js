@@ -24,8 +24,21 @@ export function acroporaBranch(
     .normalize();
   const front = side.clone().cross(axis);
   const trunk = base > 0.027 && length > 0.2;
+  // Spend most of the facets on load-bearing stems. Short terminal forks
+  // need only one curved joint, leaving room for a finer silhouette.
+  const sprig = base <= 0.016 && length < 0.165;
   const sides =
-    detail === 1 ? (trunk ? 5 : 4) : trunk ? 9 : base > 0.016 ? 7 : 6;
+    detail === 1
+      ? trunk
+        ? 5
+        : 4
+      : trunk
+        ? 9
+        : sprig
+          ? 5
+          : base > 0.016
+            ? 7
+            : 6;
   const steps =
     detail === 1
       ? length > 0.19
@@ -35,7 +48,9 @@ export function acroporaBranch(
         ? 8
         : length > 0.19
           ? 5
-          : 3;
+          : sprig
+            ? 2
+            : 3;
   const sway = length * (0.047 + 0.043 * sin(seed));
   const bend = length * (0.051 + 0.041 * cos(3 * seed));
   const kink = length * 0.017 * cos(seed * 7);

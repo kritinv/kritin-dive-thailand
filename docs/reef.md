@@ -33,6 +33,26 @@ Site assignments, depths and counts are illustrative. Regional records inform th
 
 The [wreck references](hardeep.md) show growth on the upper steel. [Underwater Clicks](https://www.underwaterclicks.com/diving-samae-san-sattahip-thailand/) reports nudibranchs on the wreck. These sources do not identify all five modeled species there. The game distributes 21 additional animals on the upper port plating, prioritizing the edges of three breaks that admit light to the interior. It samples the actual steel triangles and checks the camera path. The five nudibranch shortcuts lead to the hull. The shrimp and tiled star shortcuts remain on nearby rock.
 
+## How the reefs differ
+
+Press **0** for the entry view or **6** for the site's highlight. Compare the reef with **L** off and on. A nearby lamp brings out warm pigments that fade with depth and distance. The [45 site profiles](../src/marine/reef/reef-profiles.js) specify rock, encrusting growth and sediment separately from the water colour. The [site records](sites/README.md) link each scene to film samples and identify shots shared between sites.
+
+The [placement model](../src/marine/reef/coral.js) groups neighbouring colonies into patches. Depth and slope favour different forms on a shallow crown and a steep face. Open rock interrupts the canopy. A spacing check lets branches interlock and shelves overlap while leaving room for large domes. The wrecks use separate attachment rules. The shapes, colours, spacing and depth transitions are estimates. Camera settings, artificial light and sediment all affect how a reef looks on film.
+
+### Contrasts to look for
+
+- **Richelieu Rock and Shark Point.** The [Thai Department of Marine and Coastal Resources handbook, p. 37](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37) describes soft corals and fans on submerged Andaman rocks. [Sampled footage](references-gulf.md) informed Richelieu's pink clusters and peach fans, and Shark Point's orange growth among rounded brown heads.
+- **Hin Daeng and Hin Muang.** The [IUCN SSC Shark Specialist Group habitat account](https://sharkrayareas.org/portfolio-item/hin-muang-hin-daeng-isra/) identifies the characteristic red and purple soft corals. [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-hin-daeng-hin-muang/) describes mixed colours, hard corals and deeper fans. The game gives Hin Daeng taller, warmer trees and Hin Muang broader lilac crowns. Their proportions are artistic choices.
+- **Chumphon Pinnacle and White Rock.** [Sutthacheep's 2022 study](https://ph02.tci-thaijo.org/index.php/RIST/article/view/247959) and [transect results, pp. 30–33](https://ph02.tci-thaijo.org/index.php/RIST/article/download/247959/168341/890947#page=6) document massive *Porites* at both pinnacles. Look below Chumphon's olive anemone bed for ochre heads and dark tubes. At White Rock, cream-tipped branches share the slope with domes. The sampled transects cover only part of each reef.
+- **Racha Noi South Tip.** [Local Dive Thailand](https://www.localdivethailand.com/phuket-diving-sites/the-racha-islands/racha-noi-south-tip/) describes current-scoured granite with sheltered pockets of growth. [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/racha-islands-dive-sites/racha-noi-south-tip/) reports purple soft coral and less cover on the steep eastern side.
+- **Koh Chan South Point.** [Pattaya Dive Centre](https://www.divecentrepattaya.com/News/koh-chan-samae-san-thailand-dive-sites-review/) describes sponges on shallow heads and fans and whips on larger headland rocks. The [regional film](references-outer-gulf.md) cannot place individual colonies here.
+- **Hin Phloeng.** [Thai Ocean Academy](https://www.thaioceanacademy.com/rayongdive) describes orange-red anemones on the eastern rocks and large plates to the west. The [film samples](references-outer-gulf.md) also show whip stands and a pink-red fan. The transition between these communities is inferred.
+- **Hin Raab South.** [Chang Diving](https://changdiving.com/en/dive-sites/hin-raab-south/) reports yellow soft corals, whips and purple staghorn. The game mixes these with upright tan folds and pale margins from [local photographs](references-outer-gulf.md#site-photographs). The main film also covers Hin Luk Bat.
+- **Koh Dok Mai.** [Sharkey Scuba](https://www.sharkeyscuba.com/Articles/trip-reports/Koh-Doc-Mai.htm) describes a limestone wall with soft corals, fans, sponges and whips. Clusters of pink and orange soft trees follow the modeled rock faces.
+- **Koh Rong Nang.** [Pattaya Scuba Adventures](https://www.pattaya-scuba-adventures.com/scuba-diving-pattaya-thailand/pattaya-dive-sites-thailand/koh-rong-nang/) describes sponges and fans on the northern rocks. The game puts ochre and brown clusters on the outcrops and keeps sand exposed between them.
+
+[Small wall patches](../src/marine/reef/wall-growth.js) use the area and orientation of the rendered faces. The low sponge with several openings is a visual approximation shared across nine scenes. Its exact form, colours and settlement are inferred. These small decorative clusters are excluded from the inventory. Larger sponges and the soft trees at Koh Dok Mai are counted.
+
 ## Reef inventory
 
 Each colony keeps its original `speciesIndex` for the [wildlife inventory](wildlife.md). Several growth forms share a category. The separate `renderIndex` is a local mesh slot and can vary between scenes.
@@ -41,21 +61,21 @@ Each colony keeps its original `speciesIndex` for the [wildlife inventory](wildl
 | --- | --- | --- |
 | 0 | Soft coral | Cauliflower branches and a folded [leather cap](https://aquarium.org/animals/sarcophyton-coral/) with a narrow stalk and individual crown polyps |
 | 1 | Sea fan | Reticulated fans including broad peach and dark, pale-tipped forms |
-| 2 | Branching coral | Staghorn, Losin antlers, compact cauliflower bushes and stout [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/) |
+| 2 | Branching coral | [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/), Losin antlers, compact cauliflower bushes and stout [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/) |
 | 3 | Tube sponge | Hollow fluted barrels with pitted walls |
-| 4 | Plate or table coral | Mushroom disks, cabbage coral, overlapping shelves, scalloped *Pavona* fronds, upright [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/) and Losin tables |
+| 4 | Plate or table coral | Mushroom disks, cabbage coral, [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/), scalloped *Pavona* fronds, [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/), [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/) and Losin tables |
 | 5 | Anemone | Current-driven carpets with contrasting tentacle tips |
 | 6 | Sea urchin | Dark long-spined urchins |
 | 7 | Sea whip | Slender clustered whips |
 | 8 | Massive coral | Thick-walled domes, *Porites* helmets, *Platygyra* maze corals, rounded heads and [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/) |
 
-Folded colonies are particularly common at Japanese Gardens, Hin Luk Bat and Hin Raab South. The latter two follow [photographs of the Koh Chang reefs](references-outer-gulf.md#site-photographs). Losin retains its dedicated branching forest and table distribution.
+The mostly horizontal tiers of *Turbinaria reniformis* and the curling, sometimes upright fronds of *T. frondens* informed the plate silhouettes. Compare the low scalloped shelves of Hin Luk Bat, broad ruffles at Japanese Gardens and taller folds at Hin Raab South. The table links are visual references. Similar shapes occur in several species.
 
 The shared texture stores cups with radial ridges, honeycomb walls, winding valleys and tissue pores. Each material combines different channels at three scales. The same filtered pattern perturbs the lighting up close. Colony positions seed differences in the stem shape and the alignment of the surface texture. Three detail levels share each growth form and crossfade as the diver approaches.
 
 ### Regional hard corals
 
-The seven models in [hard-corals.js](../src/marine/reef/hard-corals.js) reuse existing habitat placements. Each changes the shape, pigmentation or texture of a subset of the original colonies. The percentages in the renderer are visual choices. The survey areas extend beyond the playable sites, and a growth form alone cannot establish species identity.
+The [hard coral models](../src/marine/reef/hard-corals.js) vary the spread, height and tilt of selected colonies by site. The percentages in the renderer are visual choices. The survey areas extend beyond the playable sites, and a growth form alone cannot establish species identity.
 
 - **Mushroom disks** sit on gentler reef surfaces around Koh Tao, Rayong and Koh Chang. Their free-living form has one elongated mouth, an undercut margin and alternating radial ridges based on [*Fungia fungites*](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/fungia-fungites/). The plate category describes the outline here. Each disk models a solitary polyp.
 - **Thick-walled domes** replace some of the larger massive corals in the Koh Tao area. [Scott and colleagues, table 2](https://www.scesap.org/ce_archive/ce2017/scott2017a.pdf#page=10) recorded *Diploastrea*, *Fungia* and *Pocillopora* among the island’s hard corals. The [*Diploastrea heliopora* description](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/diploastrea-heliopora/) informed the rounded envelope, low cones, small openings and muted green or cream pigment.
@@ -63,6 +83,10 @@ The seven models in [hard-corals.js](../src/marine/reef/hard-corals.js) reuse ex
 - **Cauliflower bushes** have short, crowded forklets and lateral bumps based on [*Pocillopora* morphology](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pocillopora-damicornis/). A [Phuket study](https://doi.org/10.1002/ece3.10724) highlights the difficulty of assigning a species from the shape. At Losin the game mixes a few bushes into the antlers and increases their share on exposed eastern slopes. [Yucharoen and colleagues](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) describe that contrast between the dense western and southern stands and the exposed east.
 
 ### Losin Northwest and Losin South · 38 and 39
+
+[Losin footage](references-outer-gulf.md) shows tan lobes, pale rubble and a slope of fine dark branches. The film does not identify the sectors. The game emphasises broad ochre heads and tables in the northwest and taller branching thickets in the south. The [*Acropora hyacinthus* model reference](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-hyacinthus/?version=0.01) informed the broad table canopy with upright tips. *A. muricata* informed the separate, cylindrical branches of the thickets.
+
+The August 2017 survey found 77–97% live cover at four southern and western stations and 45–52% at two eastern stations. These are historical transect measurements. The lower figures apply to the east, and neither range gives the cover of an entire game scene.
 
 [Yucharoen and colleagues, figures 2 and 3](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) identified *Porites lutea* as a dominant species at Losin and recorded large *Porites* on the windward east. Look for **cream and ochre helmets** on the eastern slope of each scene, with scattered examples among the western antlers. The smooth crown, tightly packed cups and recessed foot follow the [*P. lutea* description](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lutea/). The proportion of helmets varies with simulated exposure. The survey does not locate individual heads.
 
@@ -73,8 +97,6 @@ The seven models in [hard-corals.js](../src/marine/reef/hard-corals.js) reuse ex
 - **Scalloped fronds** occupy shallow ledges down to 12 m, especially at Japanese Gardens and Aow Leuk. Seven pleated, two-sided blades spread from each colony. Fine rows follow the curved edges as in the [*Pavona cactus* morphology reference](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207312). The green-brown blades narrow to a pale growing margin.
 - **Maze corals** appear less frequently, among massive heads down to 18 m. Look for low, uneven crowns with brown ridges and green-grey valleys. The winding walls and irregular septa follow [*Platygyra daedalea*](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/platygyra-daedalea/).
 
-The three forms use the existing texture and three detail levels. A before-and-after generation check across the 11 Koh Tao and Losin scenes found unchanged colony counts, placement and category signatures, and matching random-generator state after placement. The new meshes had finite attributes and valid vertex indices at all three detail levels.
-
 ## Verification
 
-All 41 scenes generated finite mesh attributes. The placement check found all 16 nudibranch labels with close-up shortcuts. At Koh Bon and Hin Muang the game now selects a smaller blue sea star when a broad, clear patch is unavailable. Both stars and all five Hardeep nudibranch shortcuts passed collision, line-of-sight and photo identification checks with the macro camera. Fish can still swim through the view.
+Run `npm test` to check the [reef meshes](../tests/coral.test.js), [hard coral profiles](../tests/hard-corals.test.js) and [soft coral crowns and fan openings](../tests/soft-coral.test.js) across viewing distances. Run `npm run check:inventory` to compare the generated populations of all 45 scenes with the [wildlife inventory](wildlife.md). That check counts placements. It cannot measure how much living coral covers a real reef.

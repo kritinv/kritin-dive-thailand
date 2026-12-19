@@ -11,6 +11,9 @@ import {
   radialSepta,
   domeCups,
 } from "./hard-corals.js";
+import { wallGrowth } from "./wall-growth.js";
+import { encrustingSponge } from "./forms/encrusting-sponge.js";
+import { localGrowth, reefProfile, separateCrowns } from "./reef-profiles.js";
 import { growth, softColors, anemoneBeds, localPalettes } from "./habitats.js";
 import {
   TAU,
@@ -309,9 +312,12 @@ function losinForest(scene, site, floor, random) {
       const speciesIndex =
         deep > 0.21 && random() < deep * 0.43
           ? 1
-          : random() < 0.066 + 0.643 * exposure + (bank < -1.4 ? 0.33 : 0)
+          : random() <
+              (northwest ? 0.226 : 0.036) +
+                0.643 * exposure +
+                (bank < -1.4 ? 0.33 : 0)
             ? 8
-            : random() < (northwest ? 0.17 : 0.082) + (bank > 1.2 ? 0.376 : 0)
+            : random() < (northwest ? 0.27 : 0.057) + (bank > 1.2 ? 0.376 : 0)
               ? 4
               : 2;
       const scale =
@@ -353,7 +359,9 @@ function losinForest(scene, site, floor, random) {
   return colonies;
 }
 
-function growPatches(site, floor, random) {
+function growPatches(site, floor, random, local) {
+  const zoneRoll = generator(7920 + site.index);
+  const { pigments } = reefProfile(site.index);
   const colonies = [];
   const choose = (array) => array[Math.floor(random() * array.length)];
   const [density, typicalSize, ...weights] =
@@ -376,6 +384,12 @@ function growPatches(site, floor, random) {
         Math.cos(x * 0.51 + z * 0.22) +
         Math.sin(z * 0.66 - x * 0.19) +
         0.51 * Math.cos(depth * 0.84);
+      // Both pinnacles also carry soft trees on the wall along the approach.
+      const wall =
+        site.index === 4
+          ? Math.abs(x + 23 - 2.4 * sin(0.29 * z)) < 6 && z < 31 && z > 6
+          : Math.abs(z - 6 + 2.1 * cos(0.3 * x)) < 6 && x > -51 && x < -22;
+      if (wall && cover > -1.41 && random() < 0.81) return 0;
       if (distance < 5.5 || cover > 0.97) {
         if (random() < 0.76) return 0;
       } else if (cover < -0.32) {
@@ -414,7 +428,12 @@ function growPatches(site, floor, random) {
   const [sx, depth, sz] = site.spawn;
   const entry = point(sx, -depth, sz);
   function patch(x, z, bed = false, largeFan = false) {
-    const speciesIndex = largeFan ? 1 : bed ? 5 : community(x, z, -floor(x, z));
+    const depth = -floor(x, z);
+    const speciesIndex = largeFan
+      ? 1
+      : bed
+        ? 5
+        : local.zone(x, z, depth, community(x, z, depth), zoneRoll());
     if (speciesIndex < 0) return;
     if (
       fanRoot &&
@@ -429,6 +448,7 @@ function growPatches(site, floor, random) {
       !bed &&
       carpet &&
       site.index !== 28 &&
+      (site.index !== 32 || (x > 4 && depth < 7)) &&
       floor(x, z) > 3 - carpet.depth &&
       speciesIndex !== 6 &&
       random() > (site.index === 22 ? 0.19 : 0.056)
@@ -442,7 +462,7 @@ function growPatches(site, floor, random) {
       paletteForSite = [0xf2a537, 0xe58a31, 0xeeb552];
     if (speciesIndex === 2 && site.index === 29)
       paletteForSite = [0xe4b447, 0xe1aa58, 0xd28635];
-    const color = choose(paletteForSite);
+    const color = choose(pigments[speciesIndex] ?? paletteForSite);
     const whipStand = site.index === 18 && speciesIndex === 7;
     const count = whipStand
       ? 4
@@ -539,6 +559,13 @@ function growPatches(site, floor, random) {
         const px = x + random() * 0.47,
           pz = z + random() * 0.47;
         const y = floor(px, pz);
+        // Keep avenues of whip coral and fans between the red hosts.
+        if (
+          site.index === 32 &&
+          (px < 2 ||
+            Math.cos(px * 0.52 + pz * 0.29) + 0.7 * Math.sin(pz * 0.86) < -0.43)
+        )
+          continue;
         if (y < -carpet.depth || y > -0.6 || !floor.rock(px, pz)) continue;
         if (site.index === 28 && Math.sin(px * 0.39) + Math.cos(pz * 0.32) < 1)
           continue;
@@ -571,11 +598,11 @@ function growPatches(site, floor, random) {
 function tissue(shader, kind) {
   const surface =
     {
-      massive: "mix(cups.g,cups.b,smoothstep(.32,.76,colonySeed))",
+      massive: ".64*cups.g+.23*cups.r+.13*fine.a",
       porites: ".52+.53*(cups.r-.5)+.32*(cups.g-.5)+.13*(fine.a-.5)",
       pavona: ".49*cups.r+.31*fine.r+.20*cups.g",
       platygyra: ".18+.64*smoothstep(.21,.73,cups.b)+.24*(fine.g-.45)",
-      lobes: "mix(cups.b,cups.g,.17)",
+      lobes: ".61*cups.r+.25*cups.g+.14*fine.a",
       sheet: ".58*cups.r+.25*cups.g+.17*fine.r",
       sponge: ".58*cups.a+.26*fine.a+.16*clouds.g",
       soft: "mix(cups.r,cups.a,.22)",
@@ -584,14 +611,14 @@ function tissue(shader, kind) {
     }[kind] ?? "cups.r";
   const frequency =
     {
-      massive: 1.98,
-      porites: 32.5,
+      massive: 7.85,
+      porites: 11.38,
       pavona: 12.7,
       platygyra: 4.14,
-      lobes: 1.47,
+      lobes: 3.91,
       sheet: 2.46,
-      sponge: 2.41,
-      soft: 4.34,
+      sponge: 1.97,
+      soft: 2.13,
       acropora: 8.6,
       stone: 5.14,
       whip: 2.71,
@@ -600,9 +627,19 @@ function tissue(shader, kind) {
     kind === "mushroom" ? radialSepta : kind === "dome" ? domeCups : "";
   // On vertical faces a single flat projection turns tiny polyps into
   // streaks. Reuse the fine detail lookup on a second axis for upright forms.
-  const upright = kind === "acropora" || kind === "sponge";
+  const upright = ["acropora", "sponge", "soft", "lobes"].includes(kind);
   const features =
     {
+      massive: `
+      float pits=smoothstep(.32,.67,cups.g);
+      diffuseColor.rgb*=vec3(.74,.71,.67)+pits*vec3(.38,.42,.45);
+      tissueHeight+=.19*(pits-.5);
+      `,
+      porites: `
+      float spots=smoothstep(.49,.79,clouds.a);
+      tissueHeight+=.19*(cups.g-.5)+.11*(spots-.6);
+      diffuseColor.rgb*=vec3(.78,.83,.87)+spots*vec3(.41,.34,.27);
+      `,
       sheet: `
       float raised=smoothstep(.57,.90,cups.r);
       float hollow=1.-smoothstep(.12,.37,cups.r);
@@ -621,7 +658,10 @@ function tissue(shader, kind) {
       diffuseColor.rgb*=vec3(1.)-vec3(.39,.49,.51)*pit+vec3(.12,.08,.04)*rimEdge;
       `,
       soft: `
-      diffuseColor.rgb+=vec3(.12,.115,.085)*smoothstep(.59,.93,cups.r);
+      // Fine calyces on the terminal sprays, with paler radiating edges.
+      float flower=smoothstep(.54,.89,cups.r)*smoothstep(.39,1.2,polypLight);
+      diffuseColor.rgb*=vec3(.79)+.41*flower+.45*(cups.a-.45);
+      tissueHeight+=.32*flower+.22*(cups.a-.42);
       `,
       platygyra: `
       vec3 valley=vec3(.67,1.38,1.04), wall=vec3(1.26,.92,.71);
@@ -634,7 +674,7 @@ function tissue(shader, kind) {
     `,
     }[kind] ?? "";
   const varyings =
-    "varying float colonySeed;\n" +
+    "varying float colonySeed; varying float polypLight;\n" +
     (upright ? "varying vec3 sideProjection;\n" : "") +
     (reliefPattern ? "varying vec3 coralLocal;\n" : "");
   shader.vertexShader =
@@ -653,10 +693,23 @@ function tissue(shader, kind) {
       `
           : ""
       }
+      polypLight=color.g;
       colonySeed=fract(dot(instanceMatrix[3].xz,vec2(.781,.493)));
       float stretch=colonySeed-.5;
       transformed.x+=stretch*position.y*(.16+.095*sin(8.*position.z));
       transformed.z+=stretch*.12*position.x;
+      ${
+        kind === "soft"
+          ? `
+      // Small, correlated differences in flowering and spread, fixed to
+      // the branch through camera motion, current and changes of detail.
+      float bud=smoothstep(.78,1.82,polypLight);
+      float asymmetry=sin(dot(position,vec3(12.6,7.9,8.7))+colonySeed*6.28);
+      transformed.y+=bud*.018*asymmetry;
+      transformed.xz+=bud*position.xz*(.10*asymmetry+.16*stretch);
+      `
+          : ""
+      }
     `,
     );
   shader.fragmentShader =
@@ -675,14 +728,44 @@ function tissue(shader, kind) {
       `
           : `vec4 fine=texture2D(map,mat2(3.11,5.13,-5.13,3.11)*phaseUv);`
       }
-      vec4 clouds=texture2D(map,phaseUv*.219);
+      vec4 clouds=texture2D(map,phaseUv*.407);
+      // Overlapping growth patches and small scars on living tissue. UVs
+      // stay local through current deformation and change of viewing angle.
+      vec4 speck=texture2D(map,phaseUv*.831+vec2(.1,.4)*colonySeed);
+      float fleck=(speck.g-.47)*.31+(speck.a-.46)*.57;
       float tissueHeight=${surface};
       ${reliefPattern}
       ${features}
-      float mottled=(clouds.b-.5)*.33+(clouds.g-.5)*.37;
+      float mottled=(clouds.b-.5)*.14+(clouds.g-.5)*.48+fleck;
+      tissueHeight+=.097*fleck;
       diffuseColor.rgb*=max(.19,.32+.82*tissueHeight+.23*(fine.a-.45)+mottled);
       diffuseColor.rgb*=vec3(1.+.45*mottled,1.,1.-.69*mottled);
     `,
+      )
+      .replace(
+        "#include <color_fragment>",
+        `
+        #include <color_fragment>
+        ${
+          kind === "soft"
+            ? `
+          float tipWash=smoothstep(1.17,2.73,polypLight);
+          diffuseColor.rgb+=vec3(1.,.86,.68)*(.27*tipWash+.28*flower);
+          diffuseColor.rgb*=1.+.21*tipWash;
+        `
+            : kind === "sheet" || kind === "pavona"
+              ? `
+          float thinLip=smoothstep(1.46,2.19,polypLight+fleck*.35);
+          diffuseColor.rgb+=vec3(.46,.36,.22)*thinLip*(.75+.39*colonySeed);
+        `
+              : kind === "sponge"
+                ? `
+          float osculum=smoothstep(1.13,1.51,polypLight);
+          diffuseColor.rgb+=vec3(.26,.17,.103)*osculum*(.77+.31*colonySeed);
+        `
+                : ""
+        }
+        `,
       )
       .replace(
         "#include <normal_fragment_maps>",
@@ -769,9 +852,9 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         #include <color_fragment>
         if(filament>.5){
           vec3 tip=${lavender ? "vec3(1.48,1.12,2.22)" : "vec3(1.84,1.55,1.21)"};
-          float cap=smoothstep(.79,.994,vMapUv.x);
+          float cap=smoothstep(.86,.998,vMapUv.x);
           float glint=max(0.,1.-abs(rim+.34)*3.7);
-          float tipTint=.52+.23*fract(vMapUv.y*7.83);
+          float tipTint=.31+.28*fract(vMapUv.y*7.83);
           diffuseColor.rgb=mix(diffuseColor.rgb,tip,cap*tipTint);
           diffuseColor.rgb*=1.09-.48*rim*rim+.1*(fibers.r-.38);
           diffuseColor.rgb+=tip*(.018+.09*cap)*glint*glint;
@@ -787,10 +870,10 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         "#include <color_fragment>",
         `
         #include <color_fragment>
-        float tip=smoothstep(.53,1.55,vColor.g);
+        float tip=smoothstep(1.76,2.94,polypLight);
         diffuseColor.rgb *= vec3(1.31,1.13,.96);
         vec3 growingEdge=mix(vec3(1.52,1.45,1.32),vec3(1.92,1.58,1.23),colonySeed);
-        diffuseColor.rgb=mix(diffuseColor.rgb,growingEdge*(.67+.57*tissueHeight),tip*.7);
+        diffuseColor.rgb=mix(diffuseColor.rgb,growingEdge*(.67+.57*tissueHeight),tip*.43);
         `,
       );
     } else if (kind === "whip" || kind === "soft" || kind === "fan") {
@@ -893,13 +976,18 @@ function growthForms(site, colonies) {
     if (!forest && id === 2 && r() < (p.y > -14 ? 0.41 : 0.21) + patch)
       variant = fingers;
     variant = local(colony, select(), patch) ?? variant;
+    if (site.index === 6 && id === 8 && p.y > -24)
+      variant =
+        patch > 0.036 ? poritesHelmet : patch < -0.04 ? platygyra : variant;
+    if (id === 4 && site.index === 15 && p.y > -12)
+      variant = patch > 0.015 ? pavona : patch > -0.09 ? scrolls : undefined;
     if (!variant) continue;
-    if (tints.has(variant)) colony.tint.lerp(tints.get(variant), 0.59);
+    if (tints.has(variant)) colony.tint.lerp(tints.get(variant), 0.22);
 
     if (!variants.has(variant)) variants.set(variant, types.push(variant) - 1);
     colony.renderIndex = variants.get(variant);
-    if (variant === leather) colony.tint.lerp(leatherTint, 0.69);
-    if (variant === fingers) colony.tint.lerp(fingerTint, 0.31);
+    if (variant === leather) colony.tint.lerp(leatherTint, 0.32);
+    if (variant === fingers) colony.tint.lerp(fingerTint, 0.17);
   }
   return types;
 }
@@ -924,17 +1012,35 @@ function markSlot(attribute, index) {
 // buffers only after the diver has moved, turned or changed the lens.
 export function createCoral(scene, site, floor, random) {
   const forest = site.index === 38 || site.index === 39;
-  const colonies = forest
+  const local = localGrowth(site, floor);
+  const generated = forest
     ? losinForest(scene, site, floor, random)
-    : growPatches(site, floor, random);
+    : growPatches(site, floor, random, local);
+  for (const colony of generated) local.finish(colony, false);
+  let colonies = separateCrowns(generated, site.index);
+  const freeCount = colonies.length;
   if (site.index === 40) hardeepBottom(scene, floor, colonies);
   if (scene.userData.rockColonies)
     colonies.push(...scene.userData.rockColonies);
+  const crusts = [];
+  for (const colony of wallGrowth(scene, site.index)) {
+    if (colony.crust) crusts.push(colony);
+    else colonies.push(colony);
+  }
   const types = growthForms(site, colonies);
+  for (let i = freeCount; i < colonies.length; i++)
+    local.finish(colonies[i], true);
   scene.userData.colonies = colonies;
   scene.userData.anemones = colonies
     .filter((c) => c.speciesIndex === 5 && c.scale > 0.8)
     .map((c) => point(0, 0.37, 0).applyMatrix4(c.transform));
+  // Small encrusting patches share draw budgets, but do not count as
+  // standalone barrels in the inventory or displace macro subjects.
+  if (crusts.length) {
+    const renderIndex = types.push(encrustingSponge) - 1;
+    for (const cluster of crusts) cluster.renderIndex = renderIndex;
+    colonies = colonies.concat(crusts);
+  }
   const material = new THREE.MeshLambertMaterial({
     vertexColors: true,
     side: THREE.DoubleSide,
@@ -974,6 +1080,7 @@ export function createCoral(scene, site, floor, random) {
     addCurrent(variant, seconds, flow, kind);
     materials.set(form, variant);
   }
+  materials.set(encrustingSponge, materials.get(tubeSponge));
   materials.set(cabbage, materials.get(plateCoral));
   materials.set(leather, materials.get(softCoral));
   materials.set(scrolls, materials.get(plateCoral));
@@ -998,7 +1105,7 @@ export function createCoral(scene, site, floor, random) {
     seconds,
     flow,
     "anemone",
-    site.index === 18 || site.index === 24,
+    site.index === 12 || site.index === 18 || site.index === 24,
   );
   addCurrent(materials.get(seaWhip), seconds, flow, "whip");
   addCurrent(materials.get(softCoral), seconds, flow, "soft");
@@ -1013,7 +1120,9 @@ export function createCoral(scene, site, floor, random) {
             ? colonyMesh(antlers, detail)
             : forest && grow === plateCoral
               ? colonyMesh(tableAcropora, detail)
-              : regionalMesh(grow, detail),
+              : grow === softCoral || grow === anemone
+                ? colonyMesh(grow, detail, site.index)
+                : regionalMesh(grow, detail, site),
         materials.get(grow) ?? material,
         capacity,
       );
@@ -1073,7 +1182,7 @@ export function createCoral(scene, site, floor, random) {
       .applyMatrix4(c.transform);
     bounds.center.toArray(spheres, i * 5);
     spheres[i * 5 + 3] = bounds.radius;
-    spheres[i * 5 + 4] = 1 / Math.max(0.48, c.scale * c.scale);
+    spheres[i * 5 + 4] = 1 / Math.max(c.crust ? 0.09 : 0.48, c.scale * c.scale);
   }
   const visible = [];
   function draw(colony, level, coverage) {
@@ -1140,8 +1249,8 @@ export function createCoral(scene, site, floor, random) {
     for (const tier of batches) for (const { mesh } of tier) mesh.count = 0;
     // Tighten transition distances in densely populated views. A shared
     // threshold keeps colonies of equal apparent size at equal detail.
-    const near = Math.min(81, visible[forest ? 16 : 34]?.distance ?? 81);
-    const mid = Math.min(324, visible[forest ? 121 : 222]?.distance ?? 324);
+    const near = Math.min(81, visible[forest ? 20 : 44]?.distance ?? 81);
+    const mid = Math.min(324, visible[forest ? 135 : 230]?.distance ?? 324);
     const far = Math.min(1500, visible[1300]?.distance ?? 1500);
     for (let i = 0; i < visible.length && i < 1300; i++) {
       const c = visible[i],
@@ -1149,7 +1258,7 @@ export function createCoral(scene, site, floor, random) {
       if (d >= far) break;
       const level = d < near ? 2 : d < mid ? 1 : 0;
       const end = level === 2 ? near : level === 1 ? mid : far;
-      const start = forest && level > 0 ? 0.81 : 0.68;
+      const start = level > 0 ? 0.87 : 0.71;
       const opacity = 1 - THREE.MathUtils.smoothstep(d, start * end, end);
       draw(c, level, opacity);
       if (opacity < 1 && level > 0) draw(c, level - 1, -opacity);
