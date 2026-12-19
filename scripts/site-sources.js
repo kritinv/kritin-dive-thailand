@@ -47,10 +47,27 @@ function timedLinks({ times, url }) {
 // Losin's shared geometry and the two dedicated models have separate citations.
 function siteDefinitions(texts) {
   const definitions = new Map();
-  for (const name of ["sites", "gulf", "andaman", "outer-gulf"]) {
+  for (const name of [
+    "sites",
+    "gulf",
+    "andaman",
+    "outer-gulf",
+    "chumphon",
+    "samae-san",
+  ]) {
     const file = "src/sites/" + name + ".js";
     const source = texts.get(file);
     const lines = source.split("\n");
+    const dataFile = (type) => {
+      const header = lines.findIndex(
+        (s) => s.startsWith("export const ") && s.endsWith(type + " = {"),
+      );
+      return header < 0
+        ? "../../../src/sites/" + type.toLowerCase() + ".js"
+        : "../../../" + file + "#L" + (header + 1);
+    };
+    const entryFile = dataFile("Entries");
+    const routeFile = dataFile("Routes");
     for (const [i, line] of lines.entries()) {
       const id = line.match(/^\s+index: (\d+),/);
       if (!id) continue;
@@ -64,6 +81,8 @@ function siteDefinitions(texts) {
       if (+id[1] === 21) comments.push(texts.get("src/sites/landmarks.js"));
       definitions.set(+id[1], {
         location: "../../../" + file + "#L" + (i + 1),
+        entryFile,
+        routeFile,
         guides: comments.join("\n").match(urls) ?? [],
       });
     }
@@ -155,6 +174,12 @@ function supplementalNotes(texts) {
   const sections = new Map();
   for (const [file, title] of [
     ["wrecks", "Wreck details"],
+    ["new-fish", "Fish and habitat evidence"],
+    ["shrimp", "Shrimp observations"],
+    ["jellyfish", "Jellyfish observations"],
+    ["tuna", "Tuna and large visitors"],
+    ["chumphon", "Reef and passage notes"],
+    ["samae-san", "Island and wreck notes"],
     ["sattakut", "Wildlife notes"],
     ["geography", "Location notes"],
     ["coast", "Coast and surface landmarks"],
@@ -229,13 +254,23 @@ function regionalSources(texts, area) {
     "reef",
     "credits",
     "references-outer-gulf",
+    "new-fish",
+    "chumphon",
+    "samae-san",
   ].flatMap((name) => linksFrom(texts.get("docs/" + name + ".md")));
   const selected = [/REEF’s regional/, /Thai Scuba photo archive/];
   if (area.endsWith("Andaman"))
     selected.push(/Satapoomin/, /Andaman damselfish/);
   if (area === "North Andaman") selected.push(/Similan park list/);
   if (area === "South Andaman") selected.push(/Mu Ko Lanta trip report/);
-  if (area === "Samae San") selected.push(/Samaesarn Island survey/);
+  if (area === "Samae San")
+    selected.push(
+      /Samaesarn Island survey|Thai Ocean Academy|Pattaya Dive Centre|Royal Thai Navy placement/,
+    );
+  if (area === "Chumphon")
+    selected.push(
+      /regional tourism guide, page 38|^FreedomDIVE$|^MCOT footage/,
+    );
   if (area === "Losin") selected.push(/Losin field measurements/);
   if (area === "Koh Chang")
     selected.push(
@@ -245,8 +280,10 @@ function regionalSources(texts, area) {
     selected.push(
       /Koh Tao reef checklist|Koh Tao inventory|Koh Tao sighting|Koh Tao marine-life/,
     );
+  const seen = new Set();
   return reports
     .filter(({ label }) => selected.some((pattern) => pattern.test(label)))
+    .filter(({ url }) => !seen.has(url) && seen.add(url))
     .map(({ md }) => md);
 }
 
@@ -264,7 +301,7 @@ function sourceLinks(site, sources) {
     .join(" · ");
 }
 
-function descent(site) {
+function descent(site, entryFile) {
   const entry = entries[site.index];
   assert(
     entry?.note &&
@@ -299,13 +336,12 @@ function descent(site) {
     "",
     landmark + " " + evidence,
     "",
-    "[Entry data](../../../src/sites/entries.js) · " +
-      sourceLinks(site, entry.sources),
+    link("Entry data", entryFile) + " · " + sourceLinks(site, entry.sources),
     "",
   ];
 }
 
-function guidedRoute(site) {
+function chartRoute(site, routeFile) {
   const route = routes[site.index];
   assert(
     route?.note && route.basis && route.sources?.length,
@@ -322,7 +358,7 @@ function guidedRoute(site) {
     "Each landmark must appear once in " + site.name,
   );
   return [
-    "## Guided route",
+    "## Chart route",
     "",
     route.note,
     "",
@@ -334,8 +370,7 @@ function guidedRoute(site) {
     route.basis +
       " The depths are game values. Never use this route for dive planning.",
     "",
-    "[Route data](../../../src/sites/routes.js) · " +
-      sourceLinks(site, route.sources),
+    link("Route data", routeFile) + " · " + sourceLinks(site, route.sources),
     "",
   ];
 }
@@ -350,7 +385,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
   assert.equal(
     Object.keys(routes).length,
     sites.length,
-    "Expected one guided route per site",
+    "Expected one chart route per site",
   );
   const visibility = byId(texts.get("docs/visibility.md")),
     counts = byId(texts.get("docs/wildlife.md"));
@@ -407,7 +442,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
         preview.startsWith("[" + site.name + "]("),
         "Mismatched wildlife record for " + site.name,
       );
-      const { location, guides } = definitions.get(id);
+      const { location, guides, entryFile, routeFile } = definitions.get(id);
       const outer = film.location === "references-outer-gulf.md";
       const precision = scope[id] ?? "Named site";
       const note = outer ? film.cells[4] : film.cells.slice(3).join(" ");
@@ -492,8 +527,8 @@ export function siteSources({ sites, texts, scope, coverage }) {
       const render = preview.slice(preview.indexOf("](") + 2, -1);
       page.push(
         "",
-        ...descent(site),
-        ...guidedRoute(site),
+        ...descent(site, entryFile),
+        ...chartRoute(site, routeFile),
         "## In the simulation",
         "",
         `[Game preview](../../${render}) · Use **6** for **${highlight}**. ${site.description}`,
@@ -520,7 +555,10 @@ export function siteSources({ sites, texts, scope, coverage }) {
           ),
         );
       const pending = queue.filter(([subject]) =>
-        site.name.startsWith(subject.split(",")[0]),
+        subject
+          .split(",")[0]
+          .split(" and ")
+          .some((s) => site.name.startsWith(s)),
       );
       if (pending.length)
         page.push(
@@ -553,13 +591,13 @@ export function siteSources({ sites, texts, scope, coverage }) {
     "",
     "## Reading the evidence",
     "",
-    "Each timestamp opens the sampled moment in the original film. A named site still leaves the camera position uncertain. Island chapters, regional footage and mixed-site films offer weaker evidence. The Losin sectors share reef footage. Video colour depends on camera processing and light.",
+    "Each timestamp opens the sampled moment in the original film. A named site still leaves the camera position uncertain. Island chapters, regional footage and mixed-site films offer weaker evidence. The Losin sectors share reef footage. Ran Ped and Ran Gai share a film with undetermined shot locations. The Twin Ships footage shows the sinking from the surface. Video colour depends on camera processing and light.",
     "",
     "Guide ranges can describe an entire island group. The simulation chooses a starting visibility in metres, which players can adjust independently of fish density. Game counts describe all generated placements at full density, including animals outside the camera view. These reconstructions are unsuitable for dive planning.",
     "",
     "## Updating the records",
     "",
-    "Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. New site sections in the wreck, wildlife or geography notes use `## 11 · HTMS Sattakut` with the matching game ID. Keep unverified leads in the [review queue](../review-queue.md).",
+    "Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. New site sections in the wreck, wildlife, island or geography notes use `## 11 · HTMS Sattakut` with the matching game ID. Keep unverified leads in the [review queue](../review-queue.md).",
     "",
     "Run `npm run inventory` after changing wildlife, then `npm run sources`. Commit the generated records together with their inputs. Run `npm run check:sources` to check the records against the notes offline. The check cannot test whether a publisher still offers a video.",
     "",

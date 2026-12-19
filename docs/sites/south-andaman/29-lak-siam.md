@@ -26,13 +26,13 @@ The [game preset](../../visibility.md) is **17 m**. The guide gives **10–30+ m
 
 ## Boat and descent
 
-**Inferred game approach.** The group enters off the middle of the long eastern reef.
+**Inferred game approach.** You enter off the middle of the long eastern reef.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) · [diveandrelax.com](https://www.diveandrelax.com/wp-content/uploads/dive-site-maps/koh-rok-lak-siam-map-720x540-1.jpg)
 
-## Guided route
+## Chart route
 
 Follow the sea fans south to the drop and return north to the fire coral garden.
 

@@ -1,262 +1,102 @@
-import * as T from "three";
+import { Vector3, MathUtils } from "three";
 import { stride, entryDuration } from "../boats/deck.js";
 import { routes } from "../sites/routes.js";
 import { createTeam } from "./team.js";
 
-const { smoothstep, lerp } = T.MathUtils;
-const { PI } = Math;
-export const roles = ["Dive lead", "Diver 1", "Diver 2", "Diver 3", "Diver 4"];
-export const colors = ["#ffca37", "#43e6ca", "#ff7647", "#d0ed60", "#70bbff"];
-const stations = [
-  [-1.04, 5.41],
-  [1.04, 5.15],
-  [-1.04, 3.28],
-  [1.04, 2.18],
-];
-const formation = [
-  [-0.82, 15.5],
-  [0, 12.64],
-  [-2.25, 13.2],
-  [2.25, 13.2],
-  [1.15, 15.1],
-];
-// Stagger the entries. The group checks in at the surface before descending
-// together, then hands over to the site's underwater navigation.
-const gap = 1.53;
-const gathering = gap * 4 + 2.41;
-const descent = gathering + 5.4;
-const vector = () => new T.Vector3();
+// The guide is a swimmer from the first frame. Only the short physical
+// step off the platform owns the player's position. There is no autopilot.
 export function createExpedition(scene, site, floor, collide, nav) {
   const tour = routes[site.index];
   const team = createTeam(site, floor, collide, nav, tour.order);
   const vessel = scene.getObjectByName("Dive boat");
-  const times = roles.map(() => 0),
-    splashes = roles.map(() => false);
-  const positions = roles.map(vector),
-    launches = roles.map(vector),
-    arrivals = roles.map(vector);
-  const waiting = roles.map(() => null),
-    active = roles.map(() => null);
-  const stern = vector(),
-    basis = vector(),
-    probe = vector();
-  const group = {
+  const guide = new Vector3(),
+    player = new Vector3();
+  const launch = new Vector3(),
+    landing = new Vector3();
+  const sea = new Vector3();
+  let splashDone = false;
+  const party = {
     selected: 1,
-    auto: true,
-    active: false,
-    positions,
-    waiting,
-    states: active,
-    team,
+    active: true,
+    positions: [guide, player],
+    waiting: [null, null],
+    states: [null, null],
     tour,
     clock: 0,
-    locked: false,
     entering: false,
-    phase: "On deck",
-    stage: false,
-    followLook: 0,
   };
-  scene.userData.party = group;
-  function station(i) {
-    return stations[i < group.selected ? i : i - 1];
+  scene.userData.party = party;
+  function positionGuide() {
+    const [x, z] = nav.jump(),
+      c = Math.cos(nav.yaw),
+      s = Math.sin(nav.yaw);
+    for (const r of [1, 0.7, 0.38, 0]) {
+      guide.set(
+        x - r * (2.4 * c + 2.65 * s),
+        0.11,
+        z + r * (2.65 * c - 2.4 * s),
+      );
+      if (
+        floor(guide.x, guide.z) < -3 &&
+        !nav.underHull(guide.x, guide.z) &&
+        !site.coastBlocked(guide.x, guide.z, 0.6)
+      )
+        break;
+    }
+    team.reset();
   }
-  group.board = () => {
-    group.active = false;
-    group.entering = group.locked = group.stage = false;
-    group.phase = "On deck";
-    group.clock = 0;
-    group.states = active;
-    active.fill(null);
-    waiting.fill(null);
-    team.reset();
+  party.board = () => {
+    party.entering = false;
+    party.waiting[1] = null;
+    party.clock = 0;
+    positionGuide();
   };
-  group.deck = (time, deck) => {
-    for (let i = 0; i < roles.length; i++) {
-      if (i === group.selected) continue;
-      const [x, z] = station(i);
-      const offset = Math.max(0, 1 - Math.abs(z - deck.z) / 1.4);
-      const lean = 0.032 * Math.sin(1.57 * time + 1.28 * i);
-      const y = 2.914 - 0.021 * z + 0.009 * Math.sin(0.93 * time + i);
-      positions[i].set(x + Math.sign(x) * offset * 0.066, y, z);
-      vessel.localToWorld(positions[i]);
-      scene.userData.stand(
-        positions[i],
-        nav.yaw - Math.sign(x) * 2.42 + lean,
-        true,
-        0,
-        time + i,
-        0,
-        0,
-        0,
-        i,
-        lean,
-      );
-    }
+  party.deck = (dt, time, pos) => {
+    player.copy(pos);
+    party.states = team.step(dt, time, party.positions, 1, sea, nav.yaw, true);
   };
-  group.start = (skip = false) => {
-    group.active = true;
-    group.entering = group.locked = group.stage = !skip;
-    group.clock = skip ? descent : -1.78;
-    group.followLook = 0;
-    group.phase = skip ? "Explore" : "Group entry";
-    group.states = active;
-    active.fill(null);
-    waiting.fill(null);
-    splashes.fill(false);
-    team.reset();
+  party.cancel = () => {
+    party.waiting[1] = null;
+    party.entering = false;
+  };
+  party.start = () => {
+    party.clock = 0;
+    party.entering = true;
+    splashDone = false;
+    vessel.localToWorld(launch.set(0, 2.69, 8.68));
     const [x, z] = nav.jump();
-    stern.set(x, 0, z);
-    const order = [0, 1, 2, 3, 4];
-    if (group.selected > 1)
-      [order[1], order[group.selected]] = [group.selected, 1];
-    const side = vector().set(Math.cos(nav.yaw), 0, Math.sin(nav.yaw));
-    const aft = vector().set(-Math.sin(nav.yaw), 0, Math.cos(nav.yaw));
-    for (let i = 0; i < 5; i++) {
-      const rank = order.indexOf(i);
-      times[i] = gap * rank;
-      const [a, b] = formation[rank];
-      launches[i].set(
-        rank === 0 && group.selected !== 0 ? -0.85 : 0,
-        2.69,
-        8.68,
-      );
-      vessel.localToWorld(launches[i]);
-      const p = arrivals[i];
-      for (const scale of [1, 0.68, 0.35, 0]) {
-        p.copy(stern)
-          .addScaledVector(side, a * scale)
-          .addScaledVector(aft, (b - 11.35) * scale);
-        if (
-          !site.coastBlocked(p.x, p.z, 0.46) &&
-          floor(p.x, p.z) < -3.9 &&
-          !nav.underHull(p.x, p.z)
-        )
-          break;
+    landing.set(x, -0.92, z);
+  };
+  party.step = (dt, time, diver, current, heading, splash) => {
+    if (party.entering) {
+      party.clock = Math.min(entryDuration, party.clock + dt);
+      const t = party.clock;
+      const pose = stride(t, launch.y, landing.y);
+      diver.lerpVectors(launch, landing, pose.travel);
+      diver.y = pose.height;
+      party.waiting[1] = {
+        heading: nav.yaw + Math.PI,
+        split: pose.split,
+        brace: 1 - MathUtils.smoothstep(t, 0.64, entryDuration),
+        trim: pose.trim,
+      };
+      if (!splashDone && pose.height <= 1.43) {
+        splashDone = true;
+        scene.userData.splash(diver.x, diver.z);
+        splash();
       }
-      p.y = Math.max(-3.8, floor(p.x, p.z) + 1.06);
-      collide(p);
-      positions[i].copy(p);
+      if (t >= entryDuration) party.cancel();
     }
-    if (skip) group.auto = false;
+    player.copy(diver);
+    party.states = team.step(
+      dt,
+      time,
+      party.positions,
+      1,
+      current,
+      heading,
+      false,
+    );
   };
-  group.step = (dt, time, diver, current, heading, splash) => {
-    group.clock += dt;
-    const clock = group.clock,
-      selected = group.selected;
-    const myTime = clock - times[selected];
-    group.myTime = myTime;
-    const headingOut = nav.yaw + PI;
-    if (group.stage && clock < descent) {
-      const sink = smoothstep(clock, gathering, descent);
-      group.entering = myTime < entryDuration;
-      group.phase = group.entering
-        ? "Group entry"
-        : clock < gathering
-          ? "Regroup at surface"
-          : "Descend together";
-      for (let i = 0; i < 5; i++) {
-        if (i === selected && !group.locked && !group.auto) {
-          positions[i].copy(diver);
-          waiting[i] = null;
-          continue;
-        }
-        const t = clock - times[i],
-          p = positions[i];
-        if (t < 0) {
-          const [x, z] = i === selected ? [0, 8.68] : station(i);
-          const duration = Math.max(0.01, (8.68 - z) / 2.06);
-          const u = 1 + Math.min(0, Math.max(-1, t / duration));
-          const aft = lerp(z, 8.68, u);
-          const lane = i === 0 && i !== selected ? -0.85 : 0;
-          const cross = smoothstep(u, 0, 0.48);
-          const lateral = lerp(x, lane, cross);
-          p.set(
-            lateral,
-            2.69 + (0.224 - 0.021 * aft) * smoothstep(7.86 - aft, 0, 0.49),
-            aft,
-          );
-          vessel.localToWorld(p);
-          waiting[i] = {
-            heading: headingOut - Math.sign(x) * 0.72 * (1 - cross),
-            effort: i === selected ? 0 : smoothstep(u, 0, 0.2),
-            phase: (aft - z) * 6.3,
-            brace: smoothstep(t, -0.55, -0.15),
-          };
-        } else if (t < entryDuration) {
-          const pose = stride(t, launches[i].y, -0.92);
-          basis.lerpVectors(stern, arrivals[i], 0.44);
-          p.lerpVectors(launches[i], basis, pose.travel);
-          p.y = pose.height;
-          waiting[i] = {
-            heading: headingOut,
-            split: pose.split,
-            brace: 1,
-            trim: 0,
-          };
-          if (!splashes[i] && p.y < 1.41) {
-            splashes[i] = true;
-            scene.userData.splash(p.x, p.z);
-            splash(i === selected);
-          }
-        } else {
-          p.lerpVectors(
-            stern,
-            arrivals[i],
-            lerp(0.44, 1, smoothstep(t, entryDuration, entryDuration + 2.19)),
-          );
-          p.y =
-            lerp(
-              -0.92,
-              0.105,
-              smoothstep(t, entryDuration, entryDuration + 0.94),
-            ) +
-            0.044 * Math.sin(clock * 2 + i);
-          p.y = lerp(p.y, arrivals[i].y, sink);
-          probe.copy(p);
-          collide(probe);
-          if (probe.y < 0.24 && !nav.underHull(probe.x, probe.z)) p.copy(probe);
-          const yaw =
-            headingOut +
-            (i === 0
-              ? PI * (1 - smoothstep(clock, gathering - 1, gathering + 1.2))
-              : 0);
-          waiting[i] = {
-            heading: yaw,
-            trim: smoothstep(sink, 0.48, 1),
-            phase: time * 2 + i,
-            effort: 0.09,
-            brace: 0,
-          };
-        }
-      }
-      if (!group.entering) group.locked = false;
-    } else {
-      group.stage = group.entering = group.locked = false;
-      waiting.fill(null);
-      if (!group.auto) positions[selected].copy(diver);
-      group.states = team.step(
-        dt,
-        time,
-        positions,
-        group.auto ? -1 : selected,
-        current,
-        heading,
-      );
-      group.phase = team.complete
-        ? "Route complete"
-        : selected === 0
-          ? "Lead the dive"
-          : "Follow lead";
-    }
-    if (group.locked || group.auto) diver.copy(positions[selected]);
-  };
-  group.swap = (diver) => {
-    if (group.locked || group.stage) return false;
-    if (group.active) positions[group.selected].copy(diver);
-    group.selected = (group.selected + 1) % 5;
-    if (group.active) diver.copy(positions[group.selected]);
-    group.followLook = 0;
-    return true;
-  };
-  return group;
+  return party;
 }

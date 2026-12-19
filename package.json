@@ -8,7 +8,8 @@
     "inventory": "node scripts/inventory.js",
     "check:inventory": "node scripts/inventory.js --check",
     "sources": "node scripts/sources.js",
-    "check:sources": "node scripts/sources.js --check"
+    "check:sources": "node scripts/sources.js --check",
+    "verify": "npm test && npm run check:inventory && npm run check:sources"
   },
   "dependencies": {
     "three": "0.180.0"

@@ -1,6 +1,6 @@
 # Koh Bon West Ridge
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 1](../../../src/sites/sites.js#L197)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 1](../../../src/sites/sites.js#L199)
 
 ## Observed on film
 
@@ -14,17 +14,21 @@ The [game preset](../../visibility.md) is **26 m**. The guide gives **20–30 m*
 
 [Diver Atlas](https://www.diveratlas.com/sites/koh-bon-west-ridge)
 
-[Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Tuna and large visitors](../../tuna.md#1--koh-bon-west-ridge) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+
+Additional references from the site notes
+
+- [Similan Diving Tours](https://www.similandivingtours.com/dive-sites/koh-bon-and-koh-tachai/koh-bon)
 
 ## Boat and descent
 
-**Inferred game approach.** The boat drops the group in open water off the west ridge.
+**Inferred game approach.** The boat drops you in open water off the west ridge.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [diveratlas.com](https://www.diveratlas.com/sites/koh-bon-west-ridge)
 
-## Guided route
+## Chart route
 
 Look for mantas off West Horn before returning past the coral heads and cleaning station.
 
@@ -42,12 +46,13 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/01-koh-bon-west-ridge.jpg) · Use **6** for **West ridge shoal**. The limestone wall gives way to a long submerged ridge. Look for giant mantas gliding above the cleaning station to the west.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **17,210 swimmers**, **34 macro animals** and **6,335 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#north-andaman) counts **17,107 swimmers**, **34 macro animals** and **6,335 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
 The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
 
+- Rainbow runner · [*Elagatis bipinnulata*](https://australian.museum/learn/animals/fishes/rainbow-runner-elagatis-bipinnulata-quoy-gaimard-1825/)
 - Redtooth triggerfish · [*Odonus niger*](https://doris.ffessm.fr/Especes/Odonus-niger-Baliste-bleu-2276)
 - Indian triggerfish · [*Melichthys indicus*](https://fishesofaustralia.net.au/home/species/5198)
 - Peacock grouper · [*Cephalopholis argus*](https://fishider.org/en/guide/osteichthyes/serranidae)

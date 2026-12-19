@@ -28,8 +28,8 @@ function simulation(id) {
 
 test("every dive is listed under one region and starts on a busy day", () => {
   assert.equal(regions.length, 8);
-  assert.equal(sites.length, 41);
-  assert.equal(new Set(sites.map((s) => s.index)).size, 41);
+  assert.equal(sites.length, 45);
+  assert.equal(new Set(sites.map((s) => s.index)).size, 45);
   for (const site of sites) {
     assert.ok(regions.includes(region(site)));
     assert.equal(site.points.length, 5);
@@ -177,7 +177,7 @@ test("fish control scales the two preview sites all the way down and back up", (
   }
 });
 
-test("docks, inter-site passages, in-water exits and keel clearance at all 41 entries", () => {
+test("docks, inter-site passages, in-water exits and keel clearance at all 45 entries", () => {
   for (const next of sites) {
     const { site, scene, floor, collide } = simulation(next.index);
     site.dock = harbor(site, floor);
@@ -239,7 +239,7 @@ test("docks, inter-site passages, in-water exits and keel clearance at all 41 en
 
 import { specials } from "../src/sites/views.js";
 
-test("the 41 highlight views and the Hardeep cargo passage stay accessible", () => {
+test("the 45 highlight views and the Hardeep cargo passage stay accessible", () => {
   assert.equal(Object.keys(specials).length, sites.length);
   for (const site of sites) {
     const { collide, floor } = simulation(site.index);

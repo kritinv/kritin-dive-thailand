@@ -18,9 +18,16 @@ The [game preset](../../visibility.md) is **23 m**. The guide gives **20–30 m*
 
 [Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Same island evidence as the northwest sector. The difference of 2 m is a design choice.
 
-[Wildlife notes](../../sattakut.md#39--losin-south) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+[Jellyfish observations](../../jellyfish.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#39--losin-south) · [Coast and surface landmarks](../../coast.md#38-39--losin)
 
-The scene code also cites [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin).
+Additional references from the site notes
+
+- [lower Gulf survey](https://dmcrth.dmcr.go.th/attachment/dw/download.php?WP=rUqjMT0mqmMZG22DM7y04TyerPMjA20mqmuZAJ1CM5O0hJatrTDo7o3Q#page=1)
+- [regional field guide](https://ioc-westpac.org/wp-content/uploads/2022/09/Field-Guide-to-the-Jellyfish-of-Western-Pacific.pdf#page=65)
+- [whale shark reports](https://www.freedomdive.com/en/dive_location/losin)
+- [trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks)
+
+The scene code also cites [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3).
 
 ## Boat and descent
 
@@ -30,7 +37,7 @@ No specific landmark is established for this entry. The references describe the 
 
 [Entry data](../../../src/sites/entries.js) · [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin)
 
-## Guided route
+## Chart route
 
 Round the south rim, then rise over the western flats into the branching coral field.
 
@@ -48,7 +55,7 @@ The survey describes habitats in different reef sectors. The southern stop order
 
 [Game preview](../../../assets/previews/39-losin-south.jpg) · Use **6** for **Staghorn forest**. Approach Losin from the south across fields of branching coral. Beyond the broad plateau, low rocky fingers descend into open water on the southwest slope.
 
-At full density the [inventory](../../wildlife.md#losin) counts **18,045 swimmers**, **84 macro animals** and **17,715 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#losin) counts **17,879 swimmers**, **84 macro animals** and **17,715 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
@@ -63,5 +70,6 @@ The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled ma
 ## Pending checks
 
 - [Michael Newman’s film](https://www.youtube.com/watch?v=_3ZHZsF00mc) · Description reviewed. No confirmed dive frame during the playback attempt. Verify which parts of the reef are visible.
+- [September 2009 trip](https://www.youtube.com/watch?v=TE3VWlAo7Ks) · Check whether the shots identify a sector of the reef or show diagnostic markings on the manta.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

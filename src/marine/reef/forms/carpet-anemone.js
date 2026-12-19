@@ -1,0 +1,122 @@
+import * as THREE from "three";
+import { generator } from "../../../environment/terrain.js";
+import { TAU, point } from "../colony-math.js";
+
+// The dense layer of short tentacles under the long moving ones. Bake the
+// minute occlusion and ivory tips into two channels of a seamless texture
+// so the whole summit remains textured far beyond the individual strands.
+export function carpetTexture() {
+  const n = 512,
+    data = new Uint8Array(n * n * 4);
+  const random = generator(713);
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = 12 + random() * 16;
+  }
+  function dab(x, y, radius, shade, ivory) {
+    for (let j = Math.floor(y - radius); j <= y + radius; j++)
+      for (let i = Math.floor(x - radius); i <= x + radius; i++) {
+        const d = ((i - x) ** 2 + (j - y) ** 2) / (radius * radius);
+        if (d >= 1) continue;
+        const k = 4 * ((j & (n - 1)) * n + (i & (n - 1)));
+        data[k] = shade * (1 - 0.63 * d);
+        data[k + 1] = ivory * (1 - d);
+      }
+  }
+  for (let i = 0; i < 6500; i++) {
+    const x = random() * n,
+      y = random() * n;
+    const radius = 1.1 + random() * 1.25;
+    const angle =
+      Math.sin((TAU * y) / n) * 1.27 +
+      Math.sin((TAU * x * 3) / n) * 0.83 +
+      random() * 1.15;
+    const bend = random() * 1.6 - 0.8;
+    const length = 10 + random() * 18;
+    const brightness = 62 + random() * 99;
+    const tip = 100 + random() * 150;
+    for (let j = 0; j <= 16; j++) {
+      const t = j / 16,
+        a = angle + bend * Math.sin(t * 3.1);
+      const u = x + Math.cos(a) * t * length,
+        v = y + Math.sin(a) * t * length;
+      if (j === 16) dab(u, v, radius * 1.12, 224, tip);
+      else dab(u, v, radius, brightness * (0.42 + t * 0.58), 0);
+    }
+  }
+  const map = new THREE.DataTexture(data, n, n);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.magFilter = THREE.LinearFilter;
+  map.minFilter = THREE.LinearMipmapLinearFilter;
+  map.generateMipmaps = true;
+  map.anisotropy = 4;
+  map.needsUpdate = true;
+  return map;
+}
+
+export function anemone(detail, ring, branch, tentacle) {
+  const sides = [8, 14, 26][detail];
+  // The scalloped oral disc folds over the body, with a slight central dip.
+  const fold = (a) => 0.062 * Math.cos(a * 3 + 0.7) + 0.023 * Math.sin(a * 5);
+  const radius = (a) =>
+    0.456 + 0.051 * Math.sin(3 * a) + 0.026 * Math.sin(5 * a);
+  const surface = (a, r) => 0.163 + 0.086 * Math.sin(3.2 * r) + fold(a) * r;
+  let last = ring(sides, undefined, (a) => [
+    Math.cos(a) * 0.27,
+    -0.24,
+    Math.sin(a) * 0.27,
+    0.11,
+  ]);
+  function layer(r, h, light) {
+    last = ring(sides, last, (a) => [
+      Math.cos(a) * radius(a) * r,
+      surface(a, r) + h,
+      Math.sin(a) * radius(a) * r,
+      light,
+    ]);
+  }
+  layer(1, -0.055, 0.44);
+  if (detail) layer(0.98, 0.004, 0.83);
+  layer(0.71, 0, 1.09);
+  if (detail === 2) layer(0.39, 0, 0.97);
+  ring(sides, last, () => [0, 0.163, 0, 0.36], true);
+  const random = generator(4300);
+  // Golden-angle spacing keeps tips dense without visible rings. Lower
+  // levels reuse the same first strands to avoid popping during a transition.
+  const count = [9, 53, 326][detail],
+    steps = [2, 3, 9][detail];
+  for (let i = 0; i < count; i++) {
+    const a = i * 2.39996 + 0.19 * random();
+    const r = Math.sqrt(
+      0.023 + 0.951 * ((i * 0.754877666 + random() * 0.083) % 1),
+    );
+    const x = radius(a) * r * Math.cos(a),
+      z = radius(a) * r * Math.sin(a);
+    const h = 0.126 + 0.128 * random() - 0.046 * r;
+    const w = [0.014, 0.0094, 0.0063][detail] * (0.75 + 0.65 * random());
+    const curl = random() * TAU,
+      bulb = 0.5 + 0.5 * Math.sin(curl * 5.3),
+      shade = 0.57 + random() * 0.54;
+    const path = [];
+    for (let j = 0; j <= steps + 1; j++) {
+      const tip = j > steps;
+      const t = Math.min(j / steps, 1);
+      const bend = 0.036 * t * Math.sin(t * 4.86 + curl);
+      const spread = 1 + 0.214 * t;
+      const px =
+        x * spread + Math.cos(curl) * bend + 0.028 * Math.sin(t * Math.PI);
+      const pz =
+        z * spread + Math.sin(curl) * bend + 0.029 * t * Math.cos(4 * t + curl);
+      const y =
+        surface(a, r) - 0.037 + h * t + (tip ? w * (1.16 + bulb * 0.48) : 0);
+      const swell = bulb * THREE.MathUtils.smoothstep(t, 0.73, 0.995);
+      path.push({
+        p: point(px, y, pz),
+        t: tip ? 1 : 0.955 * t,
+        radius:
+          w * (tip ? 0.32 : 1.22 - 0.48 * Math.sin(t * 2.85) + 0.58 * swell),
+        light: shade * (0.29 + 0.87 * t + 0.49 * t * t),
+      });
+    }
+    tentacle(path, curl);
+  }
+}

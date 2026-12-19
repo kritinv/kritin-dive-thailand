@@ -16,8 +16,6 @@ const icons = {
 };
 const controls = [
   ["Swim", "W A S D"],
-  ["Follow lead / explore", "Y"],
-  ["Switch diver", "N"],
   ["Ascend / descend", "E / Q or ↑ ↓"],
   ["Look around", "Drag"],
   ["Turn / tilt", "← → / I K"],

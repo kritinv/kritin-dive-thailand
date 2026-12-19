@@ -30,13 +30,13 @@ The scene code also cites [divecentrepattaya.com](https://www.divecentrepattaya.
 
 ## Boat and descent
 
-**Inferred game approach.** The group starts off the bay before rounding the headland.
+**Inferred game approach.** You start off the bay before rounding the headland.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [divecentrepattaya.com](https://www.divecentrepattaya.com/News/koh-chan-samae-san-thailand-dive-sites-review/)
 
-## Guided route
+## Chart route
 
 Follow the fans to the southern spur and turn back past the fallen cliff slabs.
 

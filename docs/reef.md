@@ -1,6 +1,6 @@
 # Reef growth and nudibranch field notes
 
-Open **Macro life** with **Z** to visit a close-up subject. Press **Z** again to widen the view. The 41 scenes share 16 nudibranch models plus two sea stars, a giant clam and a banded coral shrimp. The models are original procedural geometry. Photographs informed the designs and remain on their publishers’ sites.
+Open **Macro life** with **Z** to visit a close-up subject. Press **Z** again to widen the view. The 45 scenes draw from [16 nudibranch models, two sea stars, a giant clam and four shrimp](../src/marine/macro/species/). Find the individual [reef models](../src/marine/reef/forms/) by growth form. The models are original procedural geometry. Photographs informed the designs and remain on their publishers’ sites.
 
 ## Nudibranchs
 
@@ -43,11 +43,11 @@ Each colony keeps its original `speciesIndex` for the [wildlife inventory](wildl
 | 1 | Sea fan | Reticulated fans including broad peach and dark, pale-tipped forms |
 | 2 | Branching coral | Staghorn, Losin antlers, compact cauliflower bushes and stout [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/) |
 | 3 | Tube sponge | Hollow fluted barrels with pitted walls |
-| 4 | Plate or table coral | Mushroom disks, cabbage coral, overlapping shelves, upright [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/) and Losin tables |
+| 4 | Plate or table coral | Mushroom disks, cabbage coral, overlapping shelves, scalloped *Pavona* fronds, upright [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/) and Losin tables |
 | 5 | Anemone | Current-driven carpets with contrasting tentacle tips |
 | 6 | Sea urchin | Dark long-spined urchins |
 | 7 | Sea whip | Slender clustered whips |
-| 8 | Massive coral | Thick-walled domes, rounded heads and [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/) with honeycomb or winding surface grooves |
+| 8 | Massive coral | Thick-walled domes, *Porites* helmets, *Platygyra* maze corals, rounded heads and [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/) |
 
 Folded colonies are particularly common at Japanese Gardens, Hin Luk Bat and Hin Raab South. The latter two follow [photographs of the Koh Chang reefs](references-outer-gulf.md#site-photographs). Losin retains its dedicated branching forest and table distribution.
 
@@ -55,12 +55,25 @@ The shared texture stores cups with radial ridges, honeycomb walls, winding vall
 
 ### Regional hard corals
 
-The four models in [hard-corals.js](../src/marine/reef/hard-corals.js) reuse existing habitat placements. Each changes the shape, pigmentation or texture of a subset of the original colonies. The percentages in the renderer are visual choices. The survey areas extend beyond the playable sites, and a growth form alone cannot establish species identity.
+The seven models in [hard-corals.js](../src/marine/reef/hard-corals.js) reuse existing habitat placements. Each changes the shape, pigmentation or texture of a subset of the original colonies. The percentages in the renderer are visual choices. The survey areas extend beyond the playable sites, and a growth form alone cannot establish species identity.
 
 - **Mushroom disks** sit on gentler reef surfaces around Koh Tao, Rayong and Koh Chang. Their free-living form has one elongated mouth, an undercut margin and alternating radial ridges based on [*Fungia fungites*](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/fungia-fungites/). The plate category describes the outline here. Each disk models a solitary polyp.
 - **Thick-walled domes** replace some of the larger massive corals in the Koh Tao area. [Scott and colleagues, table 2](https://www.scesap.org/ce_archive/ce2017/scott2017a.pdf#page=10) recorded *Diploastrea*, *Fungia* and *Pocillopora* among the island’s hard corals. The [*Diploastrea heliopora* description](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/diploastrea-heliopora/) informed the rounded envelope, low cones, small openings and muted green or cream pigment.
 - **Cabbage coral** grows as folded, nested sheets in shallower parts of the eastern Gulf and southern Andaman scenes. The grey-green, curled leaves follow [*Turbinaria mesenterina*](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-mesenterina/). [Krabi reef-flat observations](https://ph02.tci-thaijo.org/index.php/RIST/article/view/264181) support this type in the southern Andaman. [The Mu Ko Samet and Mu Ko Chang survey](https://ph02.tci-thaijo.org/index.php/RIST/article/view/245003) recorded juvenile *Turbinaria*, *Fungia* and *Pocillopora*. Juvenile recruitment provides regional evidence only.
 - **Cauliflower bushes** have short, crowded forklets and lateral bumps based on [*Pocillopora* morphology](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pocillopora-damicornis/). A [Phuket study](https://doi.org/10.1002/ece3.10724) highlights the difficulty of assigning a species from the shape. At Losin the game mixes a few bushes into the antlers and increases their share on exposed eastern slopes. [Yucharoen and colleagues](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) describe that contrast between the dense western and southern stands and the exposed east.
+
+### Losin Northwest and Losin South · 38 and 39
+
+[Yucharoen and colleagues, figures 2 and 3](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) identified *Porites lutea* as a dominant species at Losin and recorded large *Porites* on the windward east. Look for **cream and ochre helmets** on the eastern slope of each scene, with scattered examples among the western antlers. The smooth crown, tightly packed cups and recessed foot follow the [*P. lutea* description](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lutea/). The proportion of helmets varies with simulated exposure. The survey does not locate individual heads.
+
+### Koh Tao reefs · 13–19
+
+[Scott and colleagues, table 2](https://www.scesap.org/ce_archive/ce2017/scott2017a.pdf#page=10) reported *Pavona* at 20.6% and *Platygyra* at 1.0% in the 2014 island survey. [Monchanin and colleagues](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf) also found substantial differences between natural reefs and artificial substrates. These regional observations guide which forms are common. The colony counts and species examples below are illustrative.
+
+- **Scalloped fronds** occupy shallow ledges down to 12 m, especially at Japanese Gardens and Aow Leuk. Seven pleated, two-sided blades spread from each colony. Fine rows follow the curved edges as in the [*Pavona cactus* morphology reference](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207312). The green-brown blades narrow to a pale growing margin.
+- **Maze corals** appear less frequently, among massive heads down to 18 m. Look for low, uneven crowns with brown ridges and green-grey valleys. The winding walls and irregular septa follow [*Platygyra daedalea*](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/platygyra-daedalea/).
+
+The three forms use the existing texture and three detail levels. A before-and-after generation check across the 11 Koh Tao and Losin scenes found unchanged colony counts, placement and category signatures, and matching random-generator state after placement. The new meshes had finite attributes and valid vertex indices at all three detail levels.
 
 ## Verification
 

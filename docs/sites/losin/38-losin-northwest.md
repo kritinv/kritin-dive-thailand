@@ -18,19 +18,26 @@ The [game preset](../../visibility.md) is **25 m**. The guide gives **20–30 m*
 
 [Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Island estimate. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/losin) gives a lower island range of 10–20 m.
 
-[Wildlife notes](../../sattakut.md#38--losin-northwest) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+[Jellyfish observations](../../jellyfish.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#38--losin-northwest) · [Coast and surface landmarks](../../coast.md#38-39--losin)
+
+Additional references from the site notes
+
+- [2020 survey of six coastal stations in the lower Gulf of Thailand](https://dmcrth.dmcr.go.th/attachment/dw/download.php?WP=rUqjMT0mqmMZG22DM7y04TyerPMjA20mqmuZAJ1CM5O0hJatrTDo7o3Q#page=1)
+- [Western Pacific field guide](https://ioc-westpac.org/wp-content/uploads/2022/09/Field-Guide-to-the-Jellyfish-of-Western-Pacific.pdf#page=117)
+- [NIWA jellyfish guide](https://webstatic.niwa.co.nz/static/web/MarineIdentificationGuidesandFactSheets/Jiggling_Jellyfish_Version2.1_ESNZ.pdf#page=17)
+- [September 2009 trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks)
 
 The scene code also cites [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3).
 
 ## Boat and descent
 
-**Inferred game approach.** The boat drops the group over the northwest shelf within sight of the reef rock.
+**Inferred game approach.** The boat drops you over the northwest shelf within sight of the reef rock.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin)
 
-## Guided route
+## Chart route
 
 Follow the western ridge out to the fans and return over the table corals.
 
@@ -48,7 +55,7 @@ The survey describes habitats in different reef sectors. The northwest stop orde
 
 [Game preview](../../../assets/previews/38-losin-northwest.jpg) · Use **6** for **Acropora shelf**. On the northwest side of Losin, table corals spread across a wide shelf. Follow the western ridges from the central rock to the outer fan gardens.
 
-At full density the [inventory](../../wildlife.md#losin) counts **19,222 swimmers**, **59 macro animals** and **17,548 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#losin) counts **19,234 swimmers**, **59 macro animals** and **17,548 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
@@ -63,5 +70,6 @@ The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled ma
 ## Pending checks
 
 - [Michael Newman’s film](https://www.youtube.com/watch?v=_3ZHZsF00mc) · Description reviewed. No confirmed dive frame during the playback attempt. Verify which parts of the reef are visible.
+- [September 2009 trip](https://www.youtube.com/watch?v=TE3VWlAo7Ks) · Check whether the shots identify a sector of the reef or show diagnostic markings on the manta.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

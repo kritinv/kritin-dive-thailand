@@ -31,6 +31,14 @@ const status = {
   "wrecks.md": "Wreck notes",
   "geography.md": "Geography notes",
   "coast.md": "Coast and surface references",
+  "chumphon.md": "Chumphon reef notes",
+  "samae-san.md": "Samae San reef and wreck notes",
+  "new-fish.md": "Island and patrol boat wildlife",
+  "shrimp.md": "Shrimp references",
+  "sound.md": "Diving audio notes",
+  "jellyfish.md": "Jellyfish references",
+  "tuna.md": "Tuna and large visitors",
+  "references-additions.md": "Chumphon and Samae San observations",
 };
 function collect(file) {
   const content = readFileSync(file, "utf8");
@@ -129,6 +137,9 @@ const scope = {
   37: "Dive order",
   38: "Reef-wide",
   39: "Reef-wide",
+  41: "Mixed islands",
+  42: "Mixed islands",
+  44: "Scuttling footage",
 };
 for (const s of sites.toSorted((a, b) => a.index - b.index)) {
   const record = coverage.get(s.index);

@@ -1,6 +1,6 @@
 # Elephant Head Rock
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 3](../../../src/sites/sites.js#L274)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 3](../../../src/sites/sites.js#L276)
 
 ## Observed on film
 
@@ -18,17 +18,17 @@ The [game preset](../../visibility.md) is **23 m**. The guide gives **15–40 m*
 
 [PADI](https://www.padi.com/dive-site/thailand/elephant-head-rock-2/)
 
-[Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
 
 ## Boat and descent
 
-**Reported approach.** The boat drops the group beside the granite for a descent without a fixed line.
+**Reported approach.** The boat drops you beside the granite for a descent without a fixed line.
 
 No specific landmark is established for this entry. The selected position is approximate. Actual entries vary with conditions.
 
 [Entry data](../../../src/sites/entries.js) · [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/elephant-head/)
 
-## Guided route
+## Chart route
 
 Round the outer granite, pass the northern arch and look for the window on the way south.
 
@@ -46,7 +46,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/03-elephant-head-rock.jpg) · Use **6** for **Granite cleft**. Trace the narrow channels between enormous granite boulders. Find a small rock window inside the southern passage and an arch beyond it.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **10,505 swimmers**, **36 macro animals** and **1,595 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#north-andaman) counts **10,167 swimmers**, **36 macro animals** and **1,595 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -1,6 +1,10 @@
+import { chumphonViews } from "./chumphon.js";
+import { samaeSanViews } from "./samae-san.js";
 // Curated game cameras [label, east, depth, south, heading, pitch].
 // Angles are in radians. These are illustrative views, not coordinates from a survey.
 export const specials = {
+  ...chumphonViews,
+  ...samaeSanViews,
   0: ["Soft coral garden", 31.807, 8.156, 22.137, 4.52, -0.354],
   1: ["West ridge shoal", -24.214, 12.852, 4.981, 5.376, -0.354],
   2: ["Pale staghorn", -1.06, 9.454, 24.419, 1.065, -0.354],

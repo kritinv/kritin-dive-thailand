@@ -1,6 +1,6 @@
 # King Cruiser Wreck
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 9](../../../src/sites/sites.js#L414)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 9](../../../src/sites/sites.js#L416)
 
 ## Observed on film
 
@@ -39,7 +39,7 @@ The closest game landmark is **Stern winch**. The selected position is approxima
 
 [Entry data](../../../src/sites/entries.js) · [phuket101.net](https://www.phuket101.net/the-king-cruiser-wreck/) · [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/king-cruiser-wreck/)
 
-## Guided route
+## Chart route
 
 Explore the stern winch and car deck, then come back from the anchors over the bridge and roof.
 

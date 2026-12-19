@@ -1,3 +1,5 @@
+import { chumphonConditions } from "../sites/chumphon.js";
+import { samaeSanConditions } from "../sites/samae-san.js";
 // Typical visibility with good-day fish presets, not forecasts. Visibility is the approximate
 // horizontal range at which object contrast has fallen to about one quarter.
 // [visibility, current m/s, direction of flow, surface colour, sunlight, suspended particles]
@@ -44,6 +46,7 @@ const presets = [
   [23, 0.28, 230, 0x1753bc, 95, 28],
   [8, 0.38, 195, 0x43acaa, 91, 87],
 ];
+Object.assign(presets, chumphonConditions, samaeSanConditions);
 export function defaults(site) {
   const [visibility, current, bearing, color, sun, particles] =
     presets[site.index];

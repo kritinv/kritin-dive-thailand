@@ -64,7 +64,13 @@ export function identify(scene, camera) {
         Math.abs(ndc.y) > 0.83
       )
         continue;
-      const score = size / (distance * (0.16 + ndc.x ** 2 + ndc.y ** 2));
+      // A close subject at the reticle should win over a much larger fish behind it.
+      const focus =
+        distance < 1.25 && Math.max(Math.abs(ndc.x), Math.abs(ndc.y)) < 0.36
+          ? 2.2
+          : 1;
+      const score =
+        (focus * size) / (distance * (0.16 + ndc.x ** 2 + ndc.y ** 2));
       candidates.push({
         score,
         size,

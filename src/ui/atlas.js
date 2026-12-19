@@ -16,13 +16,15 @@ const centres = {
   "South Andaman": [99.02, 7.48, "south"],
 };
 const type = (site) => {
-  if ([9, 10, 11, 40].includes(site.index)) return "Wreck";
+  if (site.index === 42) return "Swim-through";
+  if ([9, 10, 11, 40, 44].includes(site.index)) return "Wreck";
   if ([6, 2, 12, 18, 7, 0, 4, 5, 8, 32, 37].includes(site.index))
     return "Pinnacle";
-  if ([3, 14, 19, 21, 24, 26, 27, 30].includes(site.index)) return "Boulders";
+  if ([3, 14, 19, 21, 24, 26, 27, 30, 43].includes(site.index))
+    return "Boulders";
   if ([15, 17, 28, 29, 33, 35, 38, 39].includes(site.index))
     return "Coral garden";
-  if ([1, 23, 31, 36].includes(site.index)) return "Wall";
+  if ([1, 23, 31, 36, 41].includes(site.index)) return "Wall";
   return "Reef";
 };
 let map;

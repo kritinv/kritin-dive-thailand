@@ -39,3 +39,15 @@ The [Koh Chan photograph](https://divepattaya.com/koh-chan-dive-site-samae-san-t
 ## 38, 39 · Losin
 
 [The published field study, page 3](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3) describes the small offshore rock. The [Lighthouse Directory entry for Ko Losin](https://www.ibiblio.org/lighthouse/thase.htm) describes a white square framework on a dark base with a white stripe. The two approaches place a roughly ten-metre representation on the same central reef feature. The dimensions of individual members, the railing and the fixed daytime lamp are illustrative. No operational signal is simulated. Both game scenes omit the beach village and trees and retain an artificial rocky landing for the return boat.
+
+## 41, 42 · Ran Ped and Ran Gai
+
+[Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) describes the limestone islands. The game gives each a narrow shore and places their main ridges on different sides. Heights and tree cover are illustrative. The [sampled views](references-additions.md) are underwater and cannot establish a coastline.
+
+## 43 · Koh Rong Nang
+
+The [island guide](https://www.pattaya-scuba-adventures.com/scuba-diving-pattaya-thailand/pattaya-dive-sites-thailand/koh-rong-nang/) describes a rocky reef close to Koh Chuang. The game carries the muted scrub and rocky shore from the Samae San region into this scene. The reef views supply no measurement of land elevation.
+
+## 44 · Twin Ships
+
+At [3:55 in the scuttling footage](https://www.youtube.com/watch?v=shixhgJQu7g&t=235s), wooded hills rise behind the vessel. The game uses two wooded slopes with a low gap. The orientation and distance of the shore are illustrative.

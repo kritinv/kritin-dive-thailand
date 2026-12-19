@@ -28,13 +28,13 @@ The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/koh
 
 ## Boat and descent
 
-**Inferred game approach.** The entry faces the sheltered southern bay before the group moves west.
+**Inferred game approach.** The entry faces the sheltered southern bay before you move west.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nok/)
 
-## Guided route
+## Chart route
 
 Follow Finger Reef north along the wall and return by the eastern plateau to the bay.
 

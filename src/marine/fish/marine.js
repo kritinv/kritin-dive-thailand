@@ -7,6 +7,8 @@ import {
   yellowtail,
   yellowband,
   runner,
+  tuna,
+  dogtooth,
   glassfish,
   scad,
   chromis,
@@ -18,12 +20,16 @@ import {
   spottedTrevally,
   giantTrevally,
   grouper,
-  batfish,
+  batfish as pinnate,
+  longfin,
+  orbicular,
+  youngPinnate,
   anemonefish,
   remora,
   butterfly,
   residents,
   banner,
+  schoolingBanner,
   copper,
   hongKong,
   lined,
@@ -242,6 +248,10 @@ function reefResidents(site) {
         moon,
         tailspotWrasse,
       ], // Hardeep
+      [bluebar, moon, copper, eightband, indoSergeant, threeSpot], // Ran Ped
+      [threeSpot, bluebar, doubleBar, banner, blueRing, harlequin], // Ran Gai
+      [bluebar, copper, doubleBar, blueRing, indoSergeant, moon], // Rong Nang
+      [java, scissorSergeant, bluelinedHind, puffer, moon], // Twin Ships
     ][site.index] ?? [];
   const common =
     site.sea === "Andaman Sea"
@@ -270,7 +280,7 @@ function reefResidents(site) {
           lined,
           amberTrigger,
         ];
-  const wreck = site.index === 40 || (site.index >= 9 && site.index <= 11);
+  const wreck = [9, 10, 11, 40, 44].includes(site.index);
   const regional = residents.filter((fish) => fish.sites?.includes(site.index));
   const local = regional.filter((fish) => !fish.scarce);
   const pool = [
@@ -304,8 +314,36 @@ export function createMarineLife(scene, site, floor) {
   const projection = new THREE.Matrix4();
   const nearbyDivers = [];
   const tendAnemones = addAnemonefish(scene, clock, floor);
+  // Most local guides only identify the genus. Distinguish the common
+  // school by regional records, then add smaller site-specific encounters.
+  // See docs/tuna.md for identification limits.
+  const batfish = [1, 3, 8, 21, 22, 23, 24, 26, 32, 38, 39].includes(site.index)
+    ? orbicular
+    : [5, 10, 19, 30, 34].includes(site.index)
+      ? pinnate
+      : longfin;
 
   function bottom(x, z) {
+    // Exclude the arched rock faces and the twin cabins from the random
+    // placement pass. The sheltered wreck encounters use separate paths.
+    if (site.index === 41 && x > 3 && x < 34 && z > -24 && z < 17)
+      return max(-4.5, floor(x, z));
+    if (site.index === 42 && Math.abs(x) < 13 && Math.abs(z) < 13)
+      return max(-3, floor(x, z));
+    if (
+      site.index === 43 &&
+      (hypot(x - 21, z - 3) < 5 ||
+        hypot(x - 31, z - 14) < 5 ||
+        hypot(x + 6, z + 25) < 9 ||
+        hypot(x + 6, z - 27) < 7)
+    )
+      return max(floor(x, z) + 3.5, -20);
+    if (
+      site.index === 44 &&
+      Math.abs(Math.abs(x) - 15) < 4.4 &&
+      Math.abs(z) < 18.2
+    )
+      return Math.abs(z) < 7 ? -8.6 : -14;
     if (site.index === 40 && x > -10 && x < 19 && Math.abs(z) < 37)
       return -14.7;
     if (site.index === 21 && x >= -56 && x <= -31 && z >= 35 && z <= 45)
@@ -344,23 +382,20 @@ export function createMarineLife(scene, site, floor) {
     habitat = bottom,
     route = null,
   ) {
-    const large = count === 1 && species.style === undefined;
+    const large =
+      count === 1 && species.style === undefined && !species.batfish;
+    // Even incidental batfish schools hold station between slow glides.
+    if (species.batfish) speed = Math.sign(speed) * min(Math.abs(speed), 0.32);
     const spread = route
       ? route.width
       : large
         ? 0
         : min(radius * 0.26, 0.576 * length * Math.sqrt(count));
-    const hunting =
-      species === jack ||
-      species === runner ||
-      species === giantTrevally ||
-      species === spottedTrevally;
-    const pursuit =
-      hunting || species === barracuda || species === yellowBarracuda;
-    const hovering =
-      species === batfish || species === puffer || species === grouper;
+    const hunting = species.hunting;
+    const pursuit = hunting || species.pursuit;
+    const hovering = species.batfish || species.hovering;
     const roaming = large || pursuit;
-    const feeding = species.graze || hovering || count < 8;
+    const feeding = !species.tuna && (species.graze || hovering || count < 8);
     const clearance = species.graze
       ? 0.58 + 0.72 * spread
       : large
@@ -420,7 +455,7 @@ export function createMarineLife(scene, site, floor) {
         along:
           (offset * (route ? route.span * 1.04 : spread * 4.9)) / lane.radius,
         side: arc * cos(azimuth),
-        up: arc * (species === scad ? 1.08 : 0.67) * sin(azimuth),
+        up: arc * (species.verticalSpread ?? 0.67) * sin(azimuth),
       });
     }
     geometry.setAttribute(
@@ -437,11 +472,7 @@ export function createMarineLife(scene, site, floor) {
         ? 0.42
         : pursuit
           ? 0.88
-          : species === scad
-            ? 1.43
-            : species === glassfish
-              ? 1.9
-              : 0.92;
+          : (species.cadence ?? 0.92);
     const variation = species.graze
       ? 0.78
       : hovering
@@ -498,11 +529,14 @@ export function createMarineLife(scene, site, floor) {
   encounters[32] = [whale, 4.9, -1.13, 8.6, 0.24, -0.2];
   encounters[34] = [whale, 4.45, -1.06, 7.8, -0.3, -0.68];
   encounters[37] = [whale, 5.7, 1.04, 8.3, -0.35, 0.18];
-  encounters[38] = [ray, 4.3, -1.15, 7.3, -0.06, -0.42];
-  encounters[39] = [whale, 5.3, 1.14, 8.2, 0.32, -0.06];
+  // Both Losin maps depict a good day at one reef. The shark crosses
+  // near the shelf during the descent and then heads out over deeper water.
+  encounters[38] = [whale, 6.2, -1.1, 9.3, 2.8, -0.5, 16];
+  encounters[39] = [whale, 5.3, 1.14, 8.2, -2.8, -0.5, 19];
+  encounters[41] = [whale, 4.96, 1.08, 8.3, 1.28, -1.8];
   const encounter = encounters[site.index];
   if (encounter) {
-    const [species, length, speed, range, angle, dy] = encounter;
+    const [species, length, speed, range, angle, dy, arrival = 2.3] = encounter;
     const radius = max(8, length * 2.4);
     let found = false;
     for (const shift of [
@@ -529,7 +563,7 @@ export function createMarineLife(scene, site, floor) {
         depth + dy,
         radius,
         speed,
-        2.3,
+        arrival,
         length,
       );
       if (found) break;
@@ -1075,12 +1109,17 @@ export function createMarineLife(scene, site, floor) {
     [yellowBarracuda, jack, fusilier, barracuda],
     [scissortail, chromis, yellowtail, jack],
     [fusilier, chromis, jack, batfish],
+    null, // Hardeep uses the dedicated wreck paths.
+    [yellowband, scad, bigeyeSnapper, chromis],
+    [scad, yellowband, snapper, jack],
+    [schoolingBanner, yellowtail, chromis, bigeyeSnapper],
+    [yellowtail, batfish, jack, yellowBarracuda],
   ][site.index] ?? [snapper, fusilier, yellowtail, jack];
   if (site.index >= 12 && site.index !== 40) {
     const sign = site.index % 2 ? 1 : -1;
     pass(
       local[0],
-      local[0] === butterfly ? 8 : 78,
+      local[0] === butterfly ? 8 : local[0].batfish ? 13 : 78,
       6,
       1.3,
       5,
@@ -1090,7 +1129,7 @@ export function createMarineLife(scene, site, floor) {
     );
     pass(
       local[1],
-      local[1] === butterfly ? 6 : 54,
+      local[1] === butterfly ? 6 : local[1].batfish ? 10 : 54,
       10,
       -1.2,
       7,
@@ -1105,7 +1144,7 @@ export function createMarineLife(scene, site, floor) {
       depth + 2,
       8,
       sign * 0.6,
-      local[2] === butterfly ? 22 : 280,
+      local[2] === butterfly ? 22 : local[2].batfish ? 34 : 280,
     );
     surround(glassfish, sx, sz, depth + 1.3, 6.2, 0.32, 820);
     if ([20, 21, 22, 26].includes(site.index))
@@ -1157,6 +1196,10 @@ export function createMarineLife(scene, site, floor) {
     [jack, 5, 0.89, 5.12, 32],
     [yellowtail, 72, 0.55, 5.33, 31],
     [glassfish, 0, 0, 0, 13],
+    [yellowband, 382, 0.43, 4.2, 31],
+    [scad, 642, -0.58, 4.7, 32],
+    [schoolingBanner, 28, 0.32, 4, 27],
+    [yellowtail, 0, 0, 0, 16],
   ][site.index];
   if (number) {
     const [, vx, vd, vz, h, pitch] = specials[site.index];
@@ -1229,9 +1272,11 @@ export function createMarineLife(scene, site, floor) {
           ? 278
           : type === chromis
             ? 51
-            : type === batfish
-              ? 26
-              : 102;
+            : type.batfish
+              ? 9
+              : type === schoolingBanner
+                ? 17
+                : 102;
       const r =
         type === glassfish ? 2.55 : type === chromis ? 1.4 : 5.8 + random() * 4;
       const speed =
@@ -1373,14 +1418,11 @@ export function createMarineLife(scene, site, floor) {
           : Math.round(species.count * (0.78 + 0.55 * random()));
     const speed =
       (random() < 0.5 ? -1 : 1) *
-      (species === moon
-        ? 0.412
-        : species === puffer
-          ? 0.138
-          : (species.graze ? 0.089 : 0.116) +
-            species.length * 0.376 +
-            random() * 0.044);
-    const r = (species === moon || num > 11 ? 2.4 : 1.04) + random() * 1.23;
+      (species.cruiseSpeed ??
+        (species.graze ? 0.089 : 0.116) +
+          species.length * 0.376 +
+          random() * 0.044);
+    const r = (species.wideTurns || num > 11 ? 2.4 : 1.04) + random() * 1.23;
     const entry = j < 6;
     const byPoint = j >= 6 && j < 6 + site.points.length * 3;
     let cx = sx,
@@ -1638,6 +1680,133 @@ export function createMarineLife(scene, site, floor) {
   if (site.index === 21)
     school(yellowband, 288, 32, 21, 0.18, 4.1, 5.3, -0.48, 3);
 
+  // See docs/new-fish.md. The paired islets share species records. In
+  // game, currents carry the densest schools over different features.
+  if (site.index === 41) {
+    stream(yellowband, 1780, 1.17, 0.49, [
+      [-21, 5.1, 24],
+      [-12, 5.8, 28],
+      [-3, 5.6, 27],
+      [7, 5.1, 24],
+      [9, 4.55, 20],
+      [2, 4.86, 19],
+      [-8, 4.82, 20],
+      [-18, 4.6, 19],
+      [-23, 4.92, 21],
+    ]);
+    stream(scad, 3820, 1.25, -0.51, [
+      [-5, 8.4, 34],
+      [3, 8.1, 32],
+      [11, 9.1, 34],
+      [14, 9.9, 40],
+      [9, 9.5, 44],
+      [-2, 8.9, 43],
+      [-11, 8.4, 39],
+      [-10, 7.8, 36],
+    ]);
+    surround(bigeyeSnapper, 26, 12, 9.4, 4.2, 0.39, 528);
+  }
+  if (site.index === 42) {
+    // A curtain across the approach with the tunnel itself kept open.
+    stream(scad, 4780, 1.12, 0.54, [
+      [-8, 6.7, 17],
+      [-3, 8.1, 15],
+      [3, 8.36, 15.5],
+      [8, 7.22, 17.4],
+      [10, 6.47, 20.8],
+      [5, 6.99, 23.4],
+      [-3, 7.82, 23.3],
+      [-10, 6.84, 21.1],
+    ]);
+    stream(yellowband, 1620, 1.17, -0.49, [
+      [-9, 6.8, -19],
+      [-4, 7.4, -16],
+      [3, 8.83, -15.6],
+      [9, 7.76, -18],
+      [9.3, 7.1, -22],
+      [4, 8.1, -24.5],
+      [-2.8, 7.38, -25],
+      [-9, 7.13, -23.5],
+    ]);
+    surround(snapper, 25, -9, 10.35, 5.5, 0.35, 610);
+  }
+  if (site.index === 43) {
+    surround(schoolingBanner, 18, 19, 10.4, 4.9, 0.34, 124, 5);
+    surround(yellowtail, 22, 4, 11.2, 6.4, -0.49, 781);
+    school(grouper, 1, 25.2, 10, 0, 17.58, 2.38, 0.16, 0, 0.68);
+  }
+  if (site.index === 44) {
+    // Opposing schools run along the channel, then split at the bows.
+    // Leave room for the masts and open wheelhouses.
+    for (const sign of [-1, 1]) {
+      stream(yellowtail, sign < 0 ? 1180 : 874, 1.16, sign * 0.52, [
+        [sign * 8, 12.7, -8],
+        [sign * 9, 13.55, 4],
+        [sign * 11, 13.1, 14],
+        [sign * 16, 12.3, 18.9],
+        [sign * 21, 12.1, 14],
+        [sign * 21.6, 11.95, -6],
+        [sign * 19, 12.2, -16.6],
+        [sign * 12.3, 12.9, -19],
+        [sign * 8.8, 12.8, -15],
+      ]);
+      stream(glassfish, 684, 0.47, 0.21, [
+        [sign * 10.4, 15.6, -6],
+        [sign * 10.3, 15.38, -3],
+        [sign * 10.45, 15.2, -1],
+        [sign * 9.25, 15.7, -1.6],
+        [sign * 8.9, 16, -4],
+        [sign * 9.1, 15.64, -7],
+      ]);
+      school(batfish, 11, sign * 7.4, -5, 0, 11.6, 2.4, 0.24, 0);
+      school(java, 14, sign * 7, 7, 0, 14.7, 1.9, 0.22, 0);
+    }
+    school(yellowBarracuda, 154, 3, -6, 0, 8.8, 8.4, 0.63, 1);
+    school(jack, 46, 1, 4, 0.85, 10.3, 5.8, -0.74, 1.7);
+    shelter(-15, 15.45, 1, 0.78, 0.28, 0.77, 0.12);
+  }
+
+  // Occasional second age classes and species alongside the regular reef
+  // schools. Each juvenile occupies a separate small shelter at the reef,
+  // with a bottom-following path and a slow rocking motion.
+  if ([15, 17, 35].includes(site.index)) {
+    const distance = site.index === 15 ? 4.3 : 2.7;
+    for (const offset of [0.57, -0.57, 1.32, -1.32, 2.68, -2.68]) {
+      const bearing = heading + offset;
+      const x = sx + sin(bearing) * distance,
+        z = sz - cos(bearing) * distance;
+      if (-bottom(x, z) > 10) continue;
+      if (school(youngPinnate, 1, x, z, bearing, 9.1, 0.67, 0.071, 1.3)) break;
+    }
+  }
+  if (site.index === 1) pass(runner, 14, 12, -2, 11, 1.04, 6.4, 0.74);
+  if (site.index === 2) pass(longfin, 13, 7, 1.2, 4.6, 0.24, 2.3, -0.92);
+  if (site.index === 6)
+    school(orbicular, 7, 11, 17, 0.43, 11.9, 3.4, -0.21, 3, 0.298);
+  if (site.index === 7)
+    school(orbicular, 9, -27, 1, 0.36, 11.7, 4.1, 0.24, 1, 0.312);
+  if (site.index === 10)
+    school(longfin, 8, 12, 2, 0.39, 13.8, 4.1, -0.23, 7, 0.284);
+  if (site.index === 11)
+    school(orbicular, 5, 6, -17, 0.13, 15.6, 3.1, 0.19, 3, 0.283);
+  if (site.index === 12) {
+    pass(longfin, 18, 6.2, 1.1, 4.3, 0.21, 4, 0.42);
+    pass(runner, 21, 9, -1.7, 10, 1.24, 15, -0.39);
+  }
+  if (site.index === 15) pass(longfin, 4, 5.1, 0.8, 2.5, 0.22, 3.1, 0.63);
+  if (site.index === 24) pass(orbicular, 12, 5.4, 0.9, 3.7, 0.24, 4, 0.11);
+  if ([25, 26].includes(site.index))
+    pass(schoolingBanner, 18, 6.5, 0.8, 4.1, 0.32, 4.8, 0.2);
+  if (site.index === 33) pass(orbicular, 5, 4.5, 0.6, 3.1, 0.23, 2.1, -0.38);
+  if (site.index === 38) pass(longfin, 7, 6, 1.4, 3.8, 0.23, 3, 0.61);
+  // Pelagics use long, terrain-checked crossings, with no grazing stops.
+  // Keep these additions after the seeded reef schools. See docs/tuna.md.
+  if (site.index === 2) school(dogtooth, 6, -3, 25, 2.94, 7.25, 19, 1.72, 22);
+  if (site.index === 6) school(tuna, 4, -4, 15, -2.9, 9.6, 22, -1.54, 16);
+  // A single manta takes the long offshore arc past the western ridge.
+  // It stays beyond entry visibility and never accompanies the shark.
+  if (site.index === 38) school(ray, 1, -49, 43, 2, 10.4, 28, 1.09, 67, 4.1);
+
   return function update(
     time,
     camera,
@@ -1696,7 +1865,7 @@ export function createMarineLife(scene, site, floor) {
       const geo = mesh.geometry;
       const { detail, medium } = geo.userData;
       const lod = max(near, distance * (motion.ribbon ? 0.55 : 0.35)) / length;
-      const schooling = species === scad || species === yellowband;
+      const schooling = species.schooling;
       if (large || lod < (schooling ? 7 : 15)) geo.setDrawRange(0, detail);
       else if (lod < (schooling ? 29 : 41)) geo.setDrawRange(detail, medium);
       else geo.setDrawRange(detail + medium, 36);
@@ -1750,7 +1919,9 @@ export function createMarineLife(scene, site, floor) {
           spread * (0.088 * bend + 0.053 * motion.climb);
         if (reached) scatter(f, x, y, z, sb, cb, pulse, dt);
         const slope = point.slope;
-        const turnWave = (hunting || schooling ? 0.64 : 0.37) * cos(wave);
+        const turnWave =
+          (species.tuna ? 0.19 : hunting || schooling ? 0.64 : 0.37) *
+          cos(wave);
         const driftYaw =
           Math.atan2(
             f.vSide + 0.36 * f.fleeSide - 0.22 * f.scatterSide,
@@ -1774,7 +1945,7 @@ export function createMarineLife(scene, site, floor) {
           crab +
           driftYaw +
           (speed < 0 ? Math.PI : 0) +
-          (large ? 0 : 0.12 * cos(t)) +
+          (large ? 0 : (species.tuna ? 0.035 : 0.12) * cos(t)) +
           0.29 * turnWave * Math.sign(speed);
         // Grazers repeatedly dip their snouts toward the rock. The same
         // pulse lowers the body, with clearance for the coral below it.
@@ -1782,14 +1953,15 @@ export function createMarineLife(scene, site, floor) {
         const pitch =
           Math.atan(slope) * Math.sign(speed) +
           driftPitch +
-          (large ? 0 : 0.085 * cos(t + 1)) +
+          (large ? 0 : (species.tuna ? 0.023 : 0.085) * cos(t + 1)) +
           0.12 * turnWave -
           0.546 * peck;
         pose.position.set(x, y - 0.16 * peck, z);
         // Part around the diver, then rejoin the shoal. The local lateral
         // and vertical offsets also turn the fish into the avoidance curve.
-        const bank =
-          species === ray
+        const bank = species.juvenile
+          ? 0.24 * sin(0.89 * time + phase) + 0.11 * cos(time * 1.39 + phase)
+          : species === ray
             ? Math.sign(speed) * (0.27 + 0.18 * sin(a + site.index))
             : 0.065 * sin(a + phase) + 0.19 * bend + 0.36 * driftYaw;
         if (nearbyDivers.length) {

@@ -22,7 +22,7 @@ The [game preset](../../visibility.md) is **8 m**. The guide gives **5–15 m**.
 
 [Seafari Pattaya](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) · Seasonal range for the wreck. The [Thai Scuba survey](https://thai-scuba.com/wp/project/suddhadib-resurrection/) reports 6–8 m on average.
 
-[Wreck details](../../wrecks.md#40--hardeep) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san) · [Hull and descent line](../../hardeep.md)
+[Wreck details](../../wrecks.md#40--hardeep) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san) · [Hull and descent line](../../hardeep.md)
 
 Additional references from the site notes
 
@@ -40,7 +40,7 @@ The closest game landmark is **Bow chain**. The selected position is approximate
 
 [Entry data](../../../src/sites/entries.js) · [divepattaya.com](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/) · [nolimitdive.com](https://nolimitdive.com/explore-the-hardeep-wreck-in-samae-san/)
 
-## Guided route
+## Chart route
 
 Trace the steamer from the bow chain past the Cathedral and engine room to the aft cabin.
 

@@ -823,13 +823,16 @@ export function createDivers(scene, site, floor, collide) {
     });
     mesh.updateMatrixWorld(true);
   };
-  const group = [gold, 0xfa6735, 0xdded54, 0x2685da].map((c, i) => {
+  const group = (
+    scene.userData.party ? [gold] : [gold, 0xfa6735, 0xdded54, 0x2685da]
+  ).map((c, i) => {
     const rig = diverRig(scene, c, "Buddy " + (i + 1));
     rig.phase = i * 1.7;
     return rig;
   });
   const rigs = [group[0], player, ...group.slice(1)];
   for (const rig of rigs) rig.mesh.scale.copy(player.mesh.scale);
+  scene.userData.player = player.mesh;
   scene.userData.buddies = group.map((rig) => rig.mesh);
   const bubbles = createBubbles(scene, [player, ...group]);
   const buddies =
@@ -932,6 +935,24 @@ export function createDivers(scene, site, floor, collide) {
     mesh.rotation.set(pitch + rig.adjustment, -yaw, 0, "YXZ");
     mesh.updateMatrixWorld(true);
   }
+  scene.userData.drawGuide = (time, dt) => {
+    const party = scene.userData.party;
+    const rig = rigs[0],
+      state = party.states[0];
+    rig.mesh.position.copy(party.positions[0]);
+    rig.mesh.visible =
+      rig.mesh.position.distanceToSquared(party.positions[1]) < 60 ** 2;
+    if (state && rig.mesh.visible)
+      animate(
+        rig,
+        time,
+        dt,
+        state.heading,
+        state.pitch,
+        state.speed,
+        state.stroke,
+      );
+  };
   return function update(
     time,
     diverPosition,
@@ -973,8 +994,7 @@ export function createDivers(scene, site, floor, collide) {
           rig.mesh.visible = visible;
           rig.mesh.position.copy(pos);
           if (!visible) continue;
-          if (self && !party.auto)
-            animate(rig, time, dt, heading, pitch, speed, motion);
+          if (self) animate(rig, time, dt, heading, pitch, speed, motion);
           else if (pilot)
             animate(
               rig,

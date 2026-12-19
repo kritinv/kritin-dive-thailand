@@ -10,53 +10,51 @@ import { createLandmarks } from "../src/sites/landmarks.js";
 import { sites } from "../src/sites/sites.js";
 import { routes } from "../src/sites/routes.js";
 
-const formation = [
-  [-0.82, 15.5],
-  [0, 12.64],
-  [-2.25, 13.2],
-  [2.25, 13.2],
-  [1.15, 15.1],
-];
-function crew([x, z], floor) {
-  return formation.map(
-    ([a, b]) =>
-      new Vector3(x + a, Math.max(-3.8, floor(x + a, z + b) + 1.06), z + b),
-  );
+function entry([x, z]) {
+  return [new Vector3(x - 2.4, -0.29, z + 14), new Vector3(x, 2.8, z + 8.4)];
 }
 
-test("manual controls leave the selected swimmer untouched across handovers", () => {
-  const floor = () => -40;
-  const team = createTeam(
-    { points: [["Reef", 20, 12, 5]] },
-    floor,
-    () => {},
-    {},
-    [0],
-  );
-  const positions = crew([0, 0], floor),
-    current = new Vector3(0.18, 0, 0.08);
-  let time = 0;
-  for (const selected of [1, 0, 4, 2, 3]) {
-    const start = positions.map((p) => p.clone());
-    for (let frame = 0; frame < 60; frame++) {
-      const poses = team.step(1 / 40, time, positions, selected, current, 0.67);
-      time += 1 / 40;
-      assert.equal(poses.length, 5);
-      assert.ok(positions[selected].equals(start[selected]));
-      for (let i = 0; i < 5; i++)
-        if (i !== selected) {
-          assert.ok(Number.isFinite(poses[i].stroke.phase));
-          assert.ok(
-            Number.isFinite(poses[i].heading + poses[i].pitch + poses[i].speed),
-          );
-        }
-    }
-    assert.ok(positions.some((p, i) => p.distanceTo(start[i]) > 0.25));
+test("one guide treads water clear of the jump and waits for the manual diver", () => {
+  const floor = () => -30,
+    site = { points: [["Reef", 13, 12, 5]] };
+  const team = createTeam(site, floor, () => {}, { buoy: [0, 0] }, [0]);
+  const positions = entry([0, 0]),
+    [guide, player] = positions;
+  const current = new Vector3(0.19, 0, 0.08);
+  const start = guide.clone(),
+    deck = player.clone();
+  const dt = 1 / 30;
+  let effort = 0;
+  for (let i = 0; i < 1800; i++) {
+    const poses = team.step(dt, i * dt, positions, 1, current, 0.67, true);
+    assert.equal(poses.length, 2);
+    assert.equal(poses[1], null);
+    assert.ok(deck.equals(player));
+    assert.ok(Number.isFinite(poses[0].stroke.phase));
+    effort = Math.max(effort, Math.abs(poses[0].stroke.side));
+    assert.ok(guide.y > -0.65 && guide.y < 0.22);
+    assert.ok(guide.distanceTo(start) < 1.64);
+    assert.ok(Math.hypot(guide.x, guide.z - 11.35) > 2.1);
+    assert.equal(team.count, 0);
   }
+  assert.ok(effort > 0.08);
+  player.set(0, -0.12, 11.35);
+  const entered = player.clone();
+  for (let i = 0; i < 30 * 65; i++) {
+    team.step(dt, 60 + i * dt, positions, 1, current, 0.19, false);
+    if (i < 145) assert.ok(guide.y > -0.55);
+    assert.ok(entered.equals(player));
+  }
+  assert.ok(team.complete);
+  assert.ok(guide.distanceTo(new Vector3(13, -12, 5)) < 1.3);
+  team.reset();
+  assert.equal(team.count, 0);
+  assert.equal(team.target, 0);
+  assert.ok(!team.complete);
 });
 
-test("the guide descends by the line and clears a ledge before turning", () => {
-  const floor = (x, z) => (Math.abs(x) < 2 && z > 14 ? -11 : -30);
+test("the guide clears a ledge along the line and turns independently of the player", () => {
+  const floor = (x, z) => (Math.abs(x) < 3 && z > 14 ? -11 : -30);
   const team = createTeam(
     { index: 6, points: [["Target", 18, 15, 4]] },
     floor,
@@ -64,63 +62,82 @@ test("the guide descends by the line and clears a ledge before turning", () => {
     { buoy: [0, 0] },
     [0],
   );
-  const positions = crew([0, 0], floor),
+  const positions = entry([0, 0]),
     current = new Vector3();
   let descended = false;
-  for (let i = 0; i < 1600 && !team.complete; i++) {
-    team.step(0.05, i * 0.05, positions, -1, current, 0);
+  for (let i = 0; i < 3600 && !team.complete; i++) {
+    positions[1].set(150, -14, 150 + i * 0.02);
+    const player = positions[1].clone();
+    team.step(1 / 30, i / 30, positions, 1, current, -0.7, false);
     const { x, y, z } = positions[0];
     if (y < -9 && Math.abs(x + 0.82) < 1 && Math.abs(z - 15.5) < 1)
       descended = true;
     assert.ok(y >= floor(x, z) + 0.68);
+    assert.ok(player.equals(positions[1]));
   }
   assert.ok(descended && team.complete);
-  team.reset();
-  assert.equal(team.count, 0);
-  assert.equal(team.target, 0);
 });
 
-// Use the same floor, solid hulls, navigable openings, boat position and
-// current presets as the game. Skip the shoreline renderer and entry poses.
+// Integrate the same floor, solid hulls, navigable openings, boat position
+// and current presets used in the game, without the shoreline renderer.
 for (const source of sites) {
-  test("guided route visits all five stops at " + source.name, () => {
+  test("solo guide visits every stop at " + source.name, () => {
     const site = { ...source },
       scene = new Scene();
     const floor = createFloor(site),
       collide = createLandmarks(scene, site, floor, generator(911));
-    site.dock = harbor(site, floor);
     site.boat = mooring(site, floor, collide);
+    site.dock = harbor(site, floor);
     site.coastBlocked = () => false;
     const nav = createNavigation(site, floor, collide, scene);
     const { order } = routes[site.index],
       team = createTeam(site, floor, collide, nav, order);
-    const positions = crew(nav.buoy, floor),
-      previous = positions.map((p) => p.clone());
-    const { current, direction } = defaults(site),
-      a = (direction * Math.PI) / 180;
-    const flow = new Vector3(),
-      visited = [];
+    const positions = entry(nav.buoy),
+      [guide, player] = positions;
+    const old = guide.clone(),
+      probe = new Vector3(),
+      manual = player.clone();
+    const { direction, current } = defaults(site);
+    const a = (direction * Math.PI) / 180,
+      flow = new Vector3();
     const dt = 1 / 30;
-    for (let t = 0; t < 800 && !team.complete; t += dt) {
+    let previousHeading,
+      lastStop = -Infinity;
+    const visited = [];
+    for (let frame = 0; frame < 800 * 30 && !team.complete; frame++) {
+      const t = frame * dt;
+      const aboard = t < 5;
+      if (frame === 150) player.set(site.boat[0], -0.12, site.boat[1] + 11.35);
+      manual.copy(player);
       const speed = current * (1 + 0.16 * Math.sin(0.49 * t));
       flow.set(Math.sin(a) * speed, 0, -Math.cos(a) * speed);
       const target = team.target;
-      team.step(dt, t, positions, -1, flow, 0);
-      if (team.count > visited.length) {
+      const [pose] = team.step(dt, t, positions, 1, flow, 0, aboard);
+      assert.ok(player.equals(manual));
+      assert.ok(guide.distanceTo(old) < dt * 3, "continuous motion");
+      if (previousHeading != null)
+        assert.ok(
+          Math.abs(previousHeading - pose.heading) < dt * 1.47,
+          "bounded turns",
+        );
+      previousHeading = pose.heading;
+      old.copy(guide);
+      assert.ok(guide.y >= floor(guide.x, guide.z) + 0.67 && guide.y <= 0.22);
+      assert.ok(guide.y <= -2 || !nav.underHull(guide.x, guide.z));
+      if (frame % 12 === 0) {
+        probe.copy(guide);
+        collide(probe);
+        assert.ok(probe.distanceTo(guide) < 0.001);
+      }
+      if (visited.length < team.count) {
         visited.push(target);
         const [, x, d, z] = site.points[target];
-        assert.ok(positions[0].distanceTo(new Vector3(x, -d, z)) < 3.1);
-      }
-      for (const [i, p] of positions.entries()) {
-        assert.ok(p.distanceTo(previous[i]) < dt * 3, "continuous motion");
-        previous[i].copy(p);
-        assert.ok(p.y >= floor(p.x, p.z) + 0.67 && p.y <= 0.22);
-        assert.ok(p.y <= -2 || !nav.underHull(p.x, p.z));
+        assert.ok(guide.distanceTo(new Vector3(x, -d, z)) < 3.1);
+        assert.ok(t - lastStop > 4, "time to inspect the stop");
+        lastStop = t;
       }
     }
     assert.deepEqual(visited, order);
     assert.ok(team.complete);
-    for (const p of positions)
-      assert.ok(p.distanceTo(positions[0]) < 14, "team reached final stop");
   });
 }

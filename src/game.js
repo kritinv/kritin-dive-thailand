@@ -1,6 +1,6 @@
 import { entries } from "./sites/entries.js";
 import { createDeck } from "./boats/deck.js";
-import { createExpedition, roles, colors } from "./divers/expedition.js";
+import { createExpedition } from "./divers/expedition.js";
 import { createSilt } from "./divers/silt.js";
 import { showPause } from "./ui/pause.js";
 import { createSurge } from "./divers/surge.js";
@@ -8,6 +8,7 @@ import { specials, extraViews } from "./sites/views.js";
 import { showAtlas } from "./ui/atlas.js";
 import { createNavigation, region, regions } from "./controls/navigation.js";
 import { createCoast } from "./environment/coast.js";
+import { createJellies } from "./marine/jellyfish.js";
 import { createMacro } from "./marine/macro.js";
 import { createBoat } from "./boats/boat.js";
 import { createExtras } from "./marine/extras.js";
@@ -160,6 +161,7 @@ conditionButton.onclick = toggleConditions;
 let nav,
   coast,
   macro,
+  jellies,
   aboard = false,
   macroMode = false,
   macroAngle = 22,
@@ -258,7 +260,8 @@ function dispose() {
       for (const m of [].concat(o.material)) {
         assets.add(m);
         if (m.map) assets.add(m.map);
-        if (m.uniforms?.diveNoise) assets.add(m.uniforms.diveNoise.value);
+        for (const uniform of Object.values(m.uniforms ?? {}))
+          if (uniform.value?.isTexture) assets.add(uniform.value);
       }
   });
   for (const item of assets) item.dispose();
@@ -300,7 +303,7 @@ function start(next, fromBoat) {
   silt = createSilt(scene, floor);
   floor.render(scene, (material, ground) => cover(material, surfaces, ground));
   collide = createLandmarks(scene, site, floor, generator(911));
-  if (![9, 10, 11, 40].includes(site.index))
+  if (![9, 10, 11, 40, 44].includes(site.index))
     scene.traverse((o) => {
       if (o.material?.map) cover(o.material, surfaces);
     });
@@ -316,6 +319,7 @@ function start(next, fromBoat) {
     mesh.userData.population = mesh.count;
     enhanceFish(mesh.material);
   }
+  jellies = createJellies(scene, site, floor);
   macro = createMacro(scene, site, floor);
   site.dock = harbor(site, floor);
   boat = createBoat(scene, site);
@@ -362,7 +366,7 @@ function notify(text, seconds = 3.5) {
 }
 
 function move(dt) {
-  if (party.auto || party.locked) {
+  if (party.entering) {
     if (diver.y < 0) updateDive(dt);
     return;
   }
@@ -489,7 +493,8 @@ function board() {
   surfaceMode = true;
   deck = createDeck();
   party.board();
-  party.auto = true;
+  deck.yaw = Math.PI;
+  deck.pitch = -0.29;
   if (elapsed > 0) deck.climb = 1.32;
   vessel = scene.getObjectByName("Dive boat");
   $("depth").textContent = "0.0";
@@ -507,12 +512,7 @@ function leaveHelm() {
   setView(preferredThird);
   surge?.reset();
   if (nav) nav.anchor();
-  if (party && aboard) party.start(true);
-  if (party) {
-    party.auto = false;
-    party.stage = party.locked = party.entering = false;
-    party.waiting.fill(null);
-  }
+  party?.cancel();
   zoom(false);
   aboard = false;
   jumping = 0;
@@ -551,9 +551,7 @@ function jump() {
   $("notice").style.opacity = 0;
 }
 function launchStride() {
-  const auto = party.auto && destination === null;
   leaveHelm();
-  party.auto = auto;
   party.start();
   active = true;
   surfaceMode = true;
@@ -563,106 +561,18 @@ function launchStride() {
   $("hints").style.opacity = 0;
   $("notice").style.opacity = 0;
 }
-function showMission() {
-  const self = party.selected;
-  const goal = site.points[party.team.target][0];
-  const station = party.team.count;
-  $("member").querySelector("span").textContent = roles[self];
-  $("member").style.setProperty("--role", colors[self]);
-  $("member").disabled = party.stage;
-  $("follow").querySelector("span").textContent = party.auto
-    ? self === 0
-      ? "Auto lead"
-      : "Follow lead"
-    : "Free swim";
-  $("follow").setAttribute("aria-pressed", String(party.auto));
-  $("goal").textContent = aboard
-    ? deck.driving
-      ? ""
-      : "5 divers · " + goal
-    : party.stage
-      ? party.phase
-      : party.team.complete
-        ? "Route complete · 5/5"
-        : !party.auto && self !== 0
-          ? "Lead · " + Math.round(diver.distanceTo(party.positions[0])) + " m"
-          : station + 1 + "/5 · " + goal;
+function showLeadDistance() {
+  const distance = party.positions[1].distanceTo(party.positions[0]);
+  const label =
+    (distance < 10 ? distance.toFixed(1) : Math.round(distance)) + " m";
+  if ($("goal").textContent !== label) $("goal").textContent = label;
   $("teamBar").hidden = macroMode || (aboard && deck.driving);
 }
-function follow(on) {
-  if (on === party.auto) return;
-  party.auto = on;
-  party.followLook = 0;
-  if (!aboard) {
-    swimmer.reset(heading, pitch);
-    if (on) destination = null;
-  }
-  showMission();
-}
-$("follow").onclick = () => follow(!party.auto);
-$("member").onclick = () => {
-  if (!party.swap(diver)) return;
-  if (!aboard) {
-    heading = party.states[party.selected]?.heading ?? heading;
-    swimmer.reset(heading, 0);
-    pitch = -0.12;
-    destination = null;
-    clearLens();
-    zoom(false);
-  }
-  showMission();
-  notify(
-    roles[party.selected] +
-      "   ·   " +
-      (party.selected === 0 ? "Lead the group" : "Follow the yellow tank"),
-    2,
-  );
-};
 function advanceParty(dt) {
-  const manual =
-    swim ||
-    strafe ||
-    up ||
-    [
-      "KeyW",
-      "KeyS",
-      "KeyA",
-      "KeyD",
-      "KeyQ",
-      "KeyE",
-      "Space",
-      "ArrowUp",
-      "ArrowDown",
-      "ControlLeft",
-    ].some(held);
-  if (!party.locked && manual) follow(false);
-  if (party.auto && !party.locked) {
-    const turn = Number(held("ArrowRight")) - Number(held("ArrowLeft"));
-    const tilt = Number(held("KeyI")) - Number(held("KeyK"));
-    if (turn || tilt) {
-      party.followLook = worldTime + 3;
-      heading += turn * dt * 1.05;
-      pitch = clamp(pitch + tilt * dt * 0.85, -1.54, 1.54);
-    }
-  }
   const previous = party.entering;
-  const rate =
-    party.auto && !party.stage
-      ? Math.max(multiplier, held("ShiftLeft") || held("ShiftRight") ? 4 : 1)
-      : 1;
-  const n = Math.max(1, Math.ceil(dt * rate * 30));
-  for (let i = 0; i < n; i++) {
-    party.step(
-      (dt * rate) / n,
-      elapsed - dt + ((i + 1) * dt) / n,
-      diver,
-      current,
-      heading,
-      (self) => {
-        if (audible && self) sound.splash();
-      },
-    );
-  }
+  party.step(dt, worldTime + dt, diver, current, heading, () => {
+    if (audible) sound.splash();
+  });
   jumping = party.entering ? 1 : 0;
   if (previous && !party.entering) {
     if (destination !== null) {
@@ -676,25 +586,7 @@ function advanceParty(dt) {
     }
     swimmer.reset(heading);
   }
-  if (party.auto && !jumping && worldTime > party.followLook) {
-    const lead = party.positions[0];
-    const state = party.states[party.selected];
-    const watchLead = party.selected !== 0 && lead.distanceToSquared(diver) > 1;
-    const target = watchLead
-      ? Math.atan2(lead.x - diver.x, diver.z - lead.z)
-      : (state?.heading ?? heading);
-    const turn = target - heading;
-    heading +=
-      Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-dt * 2.7));
-    const angle = watchLead
-      ? Math.atan2(
-          lead.y - diver.y,
-          Math.hypot(lead.x - diver.x, lead.z - diver.z),
-        )
-      : (state?.pitch ?? 0);
-    pitch = T.MathUtils.damp(pitch, clamp(angle - 0.09, -0.89, 0.76), 3, dt);
-  }
-  showMission();
+  showLeadDistance();
 }
 function sail(kind, next) {
   if (!aboard) board();
@@ -848,9 +740,10 @@ function drive(dt) {
     camera.fov = fov;
     camera.updateProjectionMatrix();
   }
-  party.deck(worldTime, deck);
-  showMission();
   walkCamera();
+  party.deck(dt, worldTime, scene.userData.player.position);
+  scene.userData.drawGuide(worldTime, dt);
+  showLeadDistance();
   camera.updateMatrixWorld();
   coast(worldTime, camera);
   anglesAndWater();
@@ -909,7 +802,7 @@ function anglesAndWater() {
   renderer.render(scene, camera);
 }
 function frame(dt) {
-  if (audible) sound.mix(aboard || diver.y > 0, aboard ? deck.rpm : 0);
+  if (audible) sound.mix(aboard || diver.y > 0, aboard ? deck.rpm : 0, elapsed);
   if (aboard) {
     drive(dt);
     worldTime += dt;
@@ -983,38 +876,32 @@ function frame(dt) {
       probe
         .copy(diver)
         .addScaledVector(
-          testPos.set(
-            Math.sin(party.auto ? heading : swimmer.heading),
-            0,
-            -Math.cos(party.auto ? heading : swimmer.heading),
-          ),
+          testPos.set(Math.sin(swimmer.heading), 0, -Math.cos(swimmer.heading)),
           0.65,
         );
       probe.y += 0.11;
       camera.lookAt(probe);
     }
   }
-  if (
-    party.stage &&
-    thirdPerson &&
-    party.clock < 8.5 &&
-    (party.locked || party.auto)
-  ) {
-    // Observe each buddy clear the step before settling into the chase view.
-    const mix = T.MathUtils.smoothstep(party.clock, 6.92, 8.5);
+  if (jumping && thirdPerson) {
+    // A continuous shoulder camera follows the stride through the waterline.
+    // Keep the camera clear of the transom as the diver passes the platform.
+    const t = party.clock;
     const c = Math.cos(nav.yaw),
       s = Math.sin(nav.yaw);
-    const [x, z] = site.boat;
-    const height = 3.04 - 1.31 * T.MathUtils.smoothstep(party.clock, 1, 7);
-    const wide = camera.aspect < 1 ? 6.1 : 4.5;
-    const watch = safeCam.set(
-      x + wide * c - 13.4 * s,
-      height,
-      z + wide * s + 13.4 * c,
+    const turn = T.MathUtils.smoothstep(t, 0, 0.52);
+    const sink = T.MathUtils.smoothstep(t, 0.47, 1.19);
+    const offset = 1.42 * turn * (1 - sink);
+    const behind = T.MathUtils.lerp(2.43, 1.13, turn);
+    camera.position.set(
+      diver.x + c * offset + s * behind,
+      T.MathUtils.lerp(3.01, -0.42, sink) + 0.2 * Math.sin(5 * t),
+      diver.z + s * offset - c * behind,
     );
-    camera.position.lerp(watch, 1 - mix);
     camera.lookAt(
-      testPos.set(x - s * 10.34, 1.19, z + c * 10.34).lerp(diver, mix),
+      testPos
+        .copy(diver)
+        .add(safeCam.set(-s * 0.68, -0.96 * (1 - sink) - 0.12, c * 0.68)),
     );
     showPlayer = true;
   }
@@ -1024,8 +911,7 @@ function frame(dt) {
   nav.transform();
   const distance = Math.hypot(diver.x - site.boat[0], diver.z - site.boat[1]);
   const near = nav.nearBoat(diver);
-  $("board").hidden =
-    (!surfaceMode && !near) || jumping > 0 || (party.stage && party.auto);
+  $("board").hidden = (!surfaceMode && !near) || jumping > 0;
   $("return").hidden = !$("board").hidden || jumping > 0;
   $("depthPad").hidden = !!jumping;
   $("board").textContent = near
@@ -1053,6 +939,7 @@ function frame(dt) {
   fishTime += dt * (active || fishTime > 3.6 ? 1 : 0.62);
   marine(fishTime, camera, diver, current, settings.fish / 100);
   extras(fishTime, camera);
+  jellies(elapsed, camera, current, settings.fish / 100);
   macro(elapsed, camera);
   for (const mesh of animals) {
     const n = mesh.userData.population;
@@ -1246,7 +1133,6 @@ function menu(which) {
             -1.3,
             1.3,
           );
-          follow(false);
           destination = i;
           resume();
         },
@@ -1321,6 +1207,28 @@ function menu(which) {
     box.innerHTML =
       header("Macro life") +
       '<p>Jump to a close view. Press Z again to return to your normal field of view.</p><div class="microGrid" id="microGrid"></div>';
+    const jelly = settings.fish > 0 && jellies.view();
+    if (jelly)
+      action(
+        jelly[0] + '<span class="detail">Drifting</span>',
+        () => {
+          const [label, x, d, z, yaw, tilt] = jellies.view() ?? jelly;
+          leaveHelm();
+          setView(false);
+          zoom(true, 56);
+          surfaceMode = false;
+          diver.set(x, -d, z);
+          collide(diver);
+          heading = yaw;
+          pitch = tilt + 0.055;
+          swimmer.reset(heading);
+          destination = null;
+          resume();
+          notify(label, 1.8);
+        },
+        "",
+        $("microGrid"),
+      );
     for (const [name, x, d, z, length] of macro.points) {
       action(
         name + '<span class="detail">' + d.toFixed(1) + " m</span>",
@@ -1615,14 +1523,6 @@ window.onkeydown = (e) => {
     return;
   }
   if (!e.repeat) {
-    if (e.code === "KeyN") {
-      $("member").click();
-      return;
-    }
-    if (e.code === "KeyY") {
-      $("follow").click();
-      return;
-    }
     if (e.code === "KeyG") {
       if (jumping) return;
       aboard ? takeHelm() : board();
@@ -1680,7 +1580,6 @@ view.onpointermove = (e) => {
     orbit += (e.clientX - drag.x) * 0.005;
     lookDown = clamp(lookDown + (e.clientY - drag.y) * 0.004, -0.045, 1.16);
   } else {
-    party.followLook = worldTime + 4;
     const sensitivity = macroMode ? camera.fov * 0.000058 : 0.004;
     heading += (e.clientX - drag.x) * sensitivity;
     pitch = clamp(pitch - (e.clientY - drag.y) * sensitivity, -1.54, 1.54);

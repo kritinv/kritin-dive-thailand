@@ -26,7 +26,7 @@ No specific landmark is established for this entry. The references describe the 
 
 [Entry data](../../../src/sites/entries.js) · [divewithfin.com](https://divewithfin.com/sites/thailand/chumphon/hin-pae)
 
-## Guided route
+## Chart route
 
 Start over the deep rubble and circle the reef past the western sea whips.
 

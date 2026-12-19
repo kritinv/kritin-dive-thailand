@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **5–20 m**
 
 [Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/shark-island-dive-site/)
 
-[Wildlife notes](../../sattakut.md#16--shark-island) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Wildlife notes](../../sattakut.md#16--shark-island) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -24,13 +24,13 @@ The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/sha
 
 ## Boat and descent
 
-**Inferred game approach.** The group enters off the western ledge of the islet.
+**Inferred game approach.** You enter off the western ledge of the islet.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/shark-island-dive-site/)
 
-## Guided route
+## Chart route
 
 Round the southern point and southeast slope before following the east side to the north garden.
 
@@ -48,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/16-shark-island.jpg) · Use **6** for **Sand pocket**. Circle the granite islet from the shallow coral garden. The southeastern boulders give way to a long sandy slope.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **13,650 swimmers**, **76 macro animals** and **7,735 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#koh-tao) counts **13,228 swimmers**, **76 macro animals** and **7,735 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

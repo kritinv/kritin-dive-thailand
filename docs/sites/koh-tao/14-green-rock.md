@@ -14,7 +14,14 @@ The [game preset](../../visibility.md) is **15 m**. The guide gives **5–15 m**
 
 [Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/)
 
-[Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Fish and habitat evidence](../../new-fish.md#14--green-rock) · [Shrimp observations](../../shrimp.md#14--green-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+Additional references from the site notes
+
+- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/banded-sea-krait/)
+- [Scuba Birds](https://www.scubabirds.com/news/dive-sites-of-koh-tao-green-rock.html)
+- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/durban-dancing-shrimp/)
+- [Aquarium of the Pacific profile](https://www.aquariumofpacific.org/onlinelearningcenter/species/pacific_cleaner_shrimp)
 
 The scene code also cites [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/green-rock/) · [kohtaothailand.com](https://kohtaothailand.com/dive-sites/green-rock/).
 
@@ -26,7 +33,7 @@ No specific landmark is established for this entry. The references describe the 
 
 [Entry data](../../../src/sites/entries.js) · [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/)
 
-## Guided route
+## Chart route
 
 Look for triggerfish pits on the way to Blue Rock and return along the gully to Nang Yuan.
 
@@ -44,7 +51,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/14-green-rock.jpg) · Use **6** for **Granite crown**. Granite blocks form narrow gullies off Koh Nang Yuan. Look north for the sandy triggerfish nesting area and northwest for the deeper Blue Rock.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **14,181 swimmers**, **61 macro animals** and **3,974 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#koh-tao) counts **14,182 swimmers**, **70 macro animals** and **3,974 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea urchin. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

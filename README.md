@@ -1,8 +1,10 @@
 # Kritin Dive Thailand
 
-Founded by **Kritin** · [Play on GitHub Pages](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 41 site records](docs/sites/README.md)
+Founded by **Kritin** · [Play on GitHub Pages](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 45 site records](docs/sites/README.md)
 
-Board **Kritin’s Fin & Tonic**, take the helm or join a five-person dive. Explore 41 scenes across eight Thai regions. Press **Space** for a giant stride. The team enters in sequence and descends together. Follow the yellow tank or take control with WASD. **Y** resumes the guided tour and **N** changes divers.
+Explore **45 dive sites** in eight Thai regions. Every dive starts aboard **Kritin’s Fin & Tonic**. Press **Space** for a giant stride. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
+
+In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for sea fans or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight.
 
 [HTMS Sattakut](https://kritinv.github.io/kritin-dive-thailand/?site=HTMS%20Sattakut) has a busy stern, yellow fusilier schools and groupers in two rooms. Press **0** for a wide wreck view and **7** or **8** for the two interiors. [The boat guide](docs/boats.md) explains the crew, movement, docking and shortcuts.
 
@@ -39,9 +41,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Look around | Drag, turn with ← and →, or tilt with I and K |
 | Surface by the boat | B |
 | Board from the water or take and leave the helm | G |
-| Walk or enter the water | WASD on deck. Space starts a group giant stride |
-| Follow the guide or explore | Y toggles automatic swimming. Manual input takes control |
-| Play as any group member | N cycles through four divers and the guide |
+| Walk or enter the water | WASD on deck. Space starts a giant stride |
 | Start or stop engine | I at the helm. Turn on sound with the speaker button |
 | Throttle and steer | W and S, A and D. X stops and K docks |
 | Sail between sites | M, then Sail beside another site in the same region |
@@ -59,7 +59,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 
 The player is scaled to 1.65 m from crown to heel, with fins beyond that length. In neutral trim, breathing moves the body up and down over a 5.7-second cycle. Adjust buoyancy drift to simulate a slow rise or descent. Fish settings start at 100% for a particularly busy day at each site. Selecting a different site restores that site's defaults. Photos and dive logs stay in browser storage.
 
-The diver and four companions use the same motion and fin-stroke functions. A water push travels in the direction of view. Small fish split around it and regroup. The mask interaction temporarily switches to first person. Fin kicks near soft sediment lift particles that drift in the local current. These effects are game approximations.
+The diver and guide use the same motion and fin-stroke functions. A water push travels in the direction of view. Small fish split around it and regroup. The mask interaction temporarily switches to first person. Fin kicks near soft sediment lift particles that drift in the local current. These effects are game approximations.
 
 ## What the scenes represent
 
@@ -69,10 +69,20 @@ Water conditions, animal numbers, growth forms and local charts are estimates. T
 
 - [Geography and moorings](docs/geography.md), [coasts](docs/coast.md), [wreck interiors](docs/wrecks.md) and [shoals, groupers and turtles](docs/sattakut.md) explain how the references influenced each model.
 - [Wildlife inventory and site previews](docs/wildlife.md) maps each animal label, reef category and featured viewpoint to the scenes. Run `npm run inventory` after changing habitats or placement and `npm run check:inventory` to verify the committed report.
-- [Sites 0–19](docs/references-gulf.md), [sites 20–29](docs/references-andaman.md) and [sites 30–40](docs/references-outer-gulf.md) include footage observations, timestamps and location uncertainties.
+- [Sites 0–19](docs/references-gulf.md), [sites 20–29](docs/references-andaman.md) [sites 30–40](docs/references-outer-gulf.md) and [sites 41–44](docs/references-additions.md) include footage observations, timestamps and location uncertainties.
 - The [source index](docs/sources.md) groups film samples, visibility presets and links by site. The [review queue](docs/review-queue.md) records pending leads. Run `npm run sources` after changing sources and `npm run check:sources` to verify the index.
 - [Hardeep](docs/hardeep.md), [fish](docs/fish.md), [reef growth and nudibranchs](docs/reef.md) and [water visibility](docs/visibility.md) explain which model choices have supporting evidence.
 - [Research and asset credits](docs/credits.md) covers external sources, models and licenses.
+
+## Publishing
+
+Push to `main` to publish. [GitHub Actions](.github/workflows/publish.yml) runs the gameplay tests, checks the wildlife inventory and source records, builds the single-file game and publishes `dist` to GitHub Pages. Pull requests run the checks without publishing. The [Vercel configuration](vercel.json) runs the same checks before building and serves only `dist`.
+
+[Regulator audio](docs/sound.md), [shrimp](docs/shrimp.md), [tuna and visiting sharks](docs/tuna.md) and [jellyfish](docs/jellyfish.md) have dedicated modeling notes. At Chumphon Pinnacle, Sail Rock, Laem Thian and both Losin sites, press **Z** to look for a passing jellyfish.
+
+## Models
+
+Individual [fish](src/marine/fish/species/), [macro animals](src/marine/macro/species/), [other marine animals](src/marine/animals/) and [reef growth forms](src/marine/reef/forms/) are organized by model. Related animals share anatomy builders and movement code. Sizes are in metres. Model names describe a visual identification, which can be broader than a biological species.
 
 ## Project layout
 
@@ -81,7 +91,7 @@ Water conditions, animal numbers, growth forms and local charts are estimates. T
 | assets/maps | Clipped coastline used by the region selector |
 | assets/previews | In-game JPEGs named by stable site ID and name |
 | assets/textures | Rock and sand surfaces and rock normal map |
-| docs/sites | Regional indexes and 41 individual site records with footage, reports, visibility, entry and route notes |
+| docs/sites | Regional indexes and 45 individual site records with footage, reports, visibility, entry and route notes |
 | src/sites | Entries, guided routes, site definitions, five landmarks per site, focus cameras, terrain features and wreck models |
 | src/marine/fish | Body geometry, species definitions, material shaders, school placement, paths and neighbour steering |
 | src/marine/reef | Colony geometry, regional palettes, habitat distributions and current animation |

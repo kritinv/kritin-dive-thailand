@@ -1,7 +1,7 @@
 import { Vector3 as V, MathUtils } from "three";
 import { createSwimmer } from "../controls/swimming.js";
 
-const { clamp, smoothstep } = MathUtils;
+const { clamp } = MathUtils;
 const { sin, cos, hypot, min, max, atan2 } = Math;
 const bearing = (x, z) => atan2(x, -z);
 
@@ -150,29 +150,20 @@ export function createTeam(site, floor, collide, nav, order) {
   // Pass above the stern cannon. Its chart marker sits on the breech.
   if (site.index === 11 && order.includes(3)) goals[order.indexOf(3)].y = -20.2;
   const portals = (openings[site.index] ?? []).map(point);
-  const heading = (nav.yaw ?? 0) + Math.PI;
-  const pilots = Array.from({ length: 5 }, (_, i) => {
-    const swimmer = createSwimmer(i * 1.13);
-    return {
-      swimmer,
-      heading,
-      pitch: 0,
-      speed: 0,
-      stroke: swimmer.stroke,
-      goal: new V(),
-      trail: [],
-      scan: 0,
-      catchup: [],
-      retry: 0,
-    };
-  });
+
+  const swimmer = createSwimmer(1.37);
+  const guide = { heading: 0, pitch: 0, stroke: swimmer.stroke, speed: 0 };
+  // The caller owns the player's movement, camera and animation in slot 1.
+  const poses = [guide, null];
   const probe = new V(),
     checked = new V(),
     old = new V(),
-    velocity = new V(),
-    delta = new V(),
     attempted = new V();
-  let count, path, held, watch, progress, previous, line;
+  const velocity = new V(),
+    water = new V(),
+    surface = new V(),
+    anchor = new V();
+  let count, path, held, watch, progress, line, ready, joined, waiting, look;
 
   function blocked(p, clearance = 0.68) {
     if (
@@ -192,44 +183,74 @@ export function createTeam(site, floor, collide, nav, order) {
       if (blocked(probe.lerpVectors(from, to, i / n), 0.71)) return false;
     return true;
   }
+
   function reset() {
-    count = held = watch = 0;
-    previous = -1;
+    count = held = watch = joined = 0;
     path = [];
     progress = Infinity;
-    // A guided start at a buoy follows its line first. Probe the full
-    // descent so a mast or projecting ledge can shorten this first leg.
+    ready = false;
+    waiting = true;
     line = null;
-    if (nav.buoy && [6, 10, 11, 40].includes(site.index)) {
-      const [x, z] = nav.buoy;
-      const top = new V(x - 0.82, -3.8, z + 15.5);
-      const depth = site.index === 6 ? 13 : site.index === 40 ? 14 : 17;
-      for (let d = depth; d >= 5; d--) {
-        const endpoint = new V(top.x, -d, top.z);
-        if (clear(top, endpoint)) {
-          line = endpoint;
-          break;
-        }
-      }
-    }
-    const heading = (nav.yaw ?? 0) + Math.PI;
-    for (const [i, p] of pilots.entries()) {
-      p.swimmer.reset(heading);
-      p.swimmer.stroke.phase = i * 1.32;
-      p.heading = heading;
-      p.pitch = p.speed = p.scan = 0;
-      p.trail.length = p.catchup.length = p.retry = 0;
-    }
+    // Face the boarding platform from the port side of the stern.
+    look = (nav.yaw ?? 0) + 0.54;
+    swimmer.reset(look, 0.87);
+    guide.heading = look;
+    guide.pitch = 0.87;
+    guide.speed = 0;
   }
   reset();
 
-  function route(p, dt, manual) {
+  function beginDescent(p) {
+    waiting = false;
+    // Keep the guide near the mooring when present. At sites without a
+    // line or after a boat trip, make a short free descent at the entry.
+    const [x, z] = nav.buoy ?? [Infinity, Infinity];
+    const byLine =
+      [6, 10, 11, 40].includes(site.index) &&
+      hypot(x - 0.82 - p.x, z + 15.5 - p.z) < 5;
+    const depth = byLine
+      ? site.index === 6
+        ? 13
+        : site.index === 40
+          ? 14
+          : 17
+      : 3.8;
+    for (let d = depth; d > 1; d -= 1) {
+      const end = byLine ? new V(x - 0.82, -d, z + 15.5) : new V(p.x, -d, p.z);
+      if (clear(p, end)) {
+        line = end;
+        break;
+      }
+    }
+  }
+  function route(p, dt, time, aboard) {
+    if (!ready) {
+      ready = true;
+      anchor.copy(p);
+      if (p.y < -1.1) {
+        waiting = false;
+        swimmer.reset(look);
+      }
+    }
+    if (waiting) {
+      if (!aboard) joined += dt;
+      if (joined < 6) {
+        // Tread water off the port quarter, leaving the stern open for
+        // the player's stride. No dependence on the player's heading.
+        const h = nav.yaw ?? 0;
+        const dx = -0.45 * sin(time * 0.39),
+          dz = 0.39 * cos(time * 0.41);
+        surface.set(
+          anchor.x + dx * cos(h) - dz * sin(h),
+          0.09 + 0.04 * sin(time * 1.57),
+          anchor.z + dx * sin(h) + dz * cos(h),
+        );
+        return surface;
+      }
+      beginDescent(p);
+    }
     if (line) {
-      if (
-        manual ||
-        hypot(line.x - p.x, line.z - p.z) > 5 ||
-        p.y <= line.y + 0.6
-      )
+      if (p.y <= line.y + 0.42 || hypot(line.x - p.x, line.z - p.z) > 5)
         line = null;
       else return line;
     }
@@ -237,13 +258,13 @@ export function createTeam(site, floor, collide, nav, order) {
     if (count === goals.length) return end;
     if (p.distanceToSquared(end) < 2.2 ** 2 && clear(p, end)) {
       count++;
-      held = 2.8;
+      held = 4.6 + 1.63 * (1 + sin(3.7 * count + (site.index ?? 0)));
+      look = swimmer.heading;
       path = [];
       progress = Infinity;
       watch = 0;
       return end;
     }
-    if (manual) return end;
     if (held > 0) {
       held -= dt;
       return goals[count - 1];
@@ -270,88 +291,17 @@ export function createTeam(site, floor, collide, nav, order) {
     return path[0];
   }
 
-  function follow(i, positions, guide, time, h) {
-    const pilot = pilots[i],
-      p = positions[i],
-      head = positions[guide],
-      trail = pilots[guide].trail;
-    if (time < pilot.scan) return;
-    pilot.scan = time + 0.23;
-    const separated = p.distanceToSquared(head) > 81;
-    if (!separated || clear(p, head)) pilot.catchup.length = 0;
-    else if (time > pilot.retry) {
-      pilot.catchup = plan(p.clone(), head.clone(), portals, clear);
-      pilot.retry = time + 8;
-    }
-    while (
-      pilot.catchup.length &&
-      p.distanceToSquared(pilot.catchup[0]) < 0.6 ** 2
-    )
-      pilot.catchup.shift();
-    if (pilot.catchup.length) {
-      pilot.goal.copy(pilot.catchup[0]);
-      return;
-    }
-    const offset = (i <= 2 ? 2.5 : 5.1) + 0.23 * sin(0.31 * time + i);
-    let length = 0;
-    const goal = pilot.goal.copy(head);
-    for (let k = trail.length - 1; k >= 0; k--) {
-      const distance = goal.distanceTo(trail[k]);
-      if (length + distance > offset) {
-        goal.lerp(trail[k], (offset - length) / distance);
-        break;
-      }
-      goal.copy(trail[k]);
-      length += distance;
-    }
-    if (length < 0.1 && trail.length < 3) {
-      goal.x -= sin(h) * offset;
-      goal.z += cos(h) * offset;
-    }
-    const spread = (i % 2 ? 1 : -1) * (1.42 + 0.26 * sin(0.66 * time + i));
-    delta.set(
-      goal.x + cos(h) * spread,
-      goal.y + 0.27 * sin(0.45 * time + i),
-      goal.z + sin(h) * spread,
-    );
-    if (clear(goal, delta) && clear(p, delta)) goal.copy(delta);
-    else if (!clear(p, goal)) {
-      // Follow the actual path around blind corners, in single file.
-      for (let k = trail.length - 1; k >= 0; k -= 4) {
-        if (clear(p, trail[k])) {
-          goal.copy(trail[k]);
-          break;
-        }
-      }
-    }
-  }
-
-  function swim(i, positions, dt, current) {
-    const pilot = pilots[i],
-      s = pilot.swimmer,
-      p = positions[i];
-    const dist = p.distanceTo(pilot.goal);
-    const pace =
-      (i === 0 ? 1.06 : dist > 5 ? 1.58 : 1.24) +
-      max(0, current.length() - 0.38) * 1.3;
+  function swim(p, goal, dt, current, time) {
+    const s = swimmer;
+    const dist = p.distanceTo(goal);
+    const pace = 1.06 + max(0, current.length() - 0.38) * 1.3;
+    const resting = (held > 0 || count === goals.length) && dist < 0.83;
     velocity
-      .subVectors(pilot.goal, p)
+      .subVectors(goal, p)
       .multiplyScalar(1.13)
-      .clampLength(0, pace * 0.83);
-    if (i !== 0)
-      for (let j = 0; j < positions.length; j++) {
-        if (i === j) continue;
-        delta.subVectors(p, positions[j]);
-        const d = delta.length();
-        if (d < 1.85)
-          velocity.addScaledVector(
-            delta,
-            ((1 - smoothstep(d, 0.52, 1.85)) * 0.84) / max(d, 0.05),
-          );
-      }
-    // Rise early when a companion cuts inside a bend or a slope blocks
-    // a diagonal step between two clearance probes on the guide's leg.
-    if (i || (dist > 1 && p.y < floor(p.x, p.z) + 0.87)) {
+      .clampLength(0, waiting ? 0.37 : line ? 0.63 : pace * 0.83);
+    // Rise early if a steep face interrupts a diagonal approach.
+    if (!waiting && dist > 1 && p.y < floor(p.x, p.z) + 0.87) {
       const bed = max(
         floor(p.x, p.z),
         floor(p.x + velocity.x, p.z + velocity.z),
@@ -362,7 +312,14 @@ export function createTeam(site, floor, collide, nav, order) {
     velocity.sub(current);
     const h = s.heading;
     const horizontal = hypot(velocity.x, velocity.z);
-    const yaw = horizontal > 0.13 ? bearing(velocity.x, velocity.z) : h;
+    const yaw =
+      waiting || resting
+        ? look + 0.46 * sin(time * 0.67)
+        : horizontal > 0.13
+          ? bearing(velocity.x, velocity.z)
+          : h;
+    // Allow the same breath cycle as the player during a hover.
+    if (resting && Math.abs(velocity.y) < 0.14) velocity.y = 0;
     const forward = velocity.x * sin(h) - velocity.z * cos(h);
     const across =
       velocity.x * cos(h) + velocity.z * sin(h) - 0.45 * s.stroke.turn;
@@ -371,7 +328,9 @@ export function createTeam(site, floor, collide, nav, order) {
       p,
       dt,
       yaw,
-      clamp(velocity.y * 0.6, -0.51, 0.48),
+      resting
+        ? -0.34 + 0.08 * sin(0.9 * time)
+        : clamp(velocity.y * 0.6, -0.51, 0.48),
       clamp(forward / (pace * (forward < 0 ? 0.46 : 0.92)), -0.77, 1),
       clamp(across / (pace * 0.52), -0.94, 0.94),
       clamp(velocity.y / (pace * 0.82), -0.96, 0.96),
@@ -390,58 +349,28 @@ export function createTeam(site, floor, collide, nav, order) {
         }
       }
     }
-    pilot.heading = s.heading;
-    pilot.pitch = s.pitch;
-    pilot.speed = s.velocity.length();
-  }
 
-  function step(dt, time, positions, selected, current, playerHeading) {
-    const manual = selected === 0;
-    const target = route(positions[0], dt, manual);
-    const lead = pilots[0];
-    lead.goal.copy(target);
-    if (
-      selected > 0 &&
-      positions[0].distanceToSquared(positions[selected]) > 225
-    )
-      lead.goal.copy(positions[0]);
-    // Ease off when the last pair queues behind a narrow doorway. Keep
-    // some forward motion so the guide never plugs the exit.
-    if (
-      selected === -1 &&
-      positions.some((p) => p.distanceToSquared(positions[0]) > 100)
-    )
-      lead.goal.sub(positions[0]).clampLength(0, 0.24).add(positions[0]);
-    for (let i = 0; i < 5; i++) {
-      const pilot = pilots[i],
-        p = positions[i];
-      if (i === 0 || i === selected) {
-        const trail = pilot.trail;
-        if (!trail.length || trail.at(-1).distanceToSquared(p) > 0.45 ** 2) {
-          if (trail.length && trail.at(-1).distanceToSquared(p) > 36)
-            trail.length = 0;
-          if (trail.length > 50) trail.shift();
-          trail.push(p.clone());
-        }
-      }
-      if (i === selected) {
-        pilot.heading = playerHeading;
-        pilot.speed = 0;
-        continue;
-      }
-      if (i === previous) {
-        pilot.swimmer.reset(pilot.heading);
-        pilot.scan = 0;
-        if (!i) path = [];
-      }
-      if (i) {
-        const guide = selected > 0 && i === (selected % 4) + 1 ? selected : 0;
-        follow(i, positions, guide, time, pilots[guide].heading);
-      }
-      swim(i, positions, dt, current);
+    guide.heading = s.heading;
+    guide.pitch = s.pitch;
+    guide.speed = s.velocity.length();
+  }
+  function step(
+    dt,
+    time,
+    positions,
+    _selected,
+    current = water,
+    _heading,
+    aboard = positions[1].y > 0.25,
+  ) {
+    const p = positions[0];
+    const n = max(1, Math.ceil(dt * 30));
+    for (let k = 1; k <= n; k++) {
+      const t = time - dt + (dt * k) / n;
+      const goal = route(p, dt / n, t, aboard);
+      swim(p, goal, dt / n, current, t);
     }
-    previous = selected;
-    return pilots;
+    return poses;
   }
   return {
     step,

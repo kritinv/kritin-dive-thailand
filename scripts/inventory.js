@@ -13,6 +13,7 @@ import { createLandmarks } from "../src/sites/landmarks.js";
 import { createCoral } from "../src/marine/reef/coral.js";
 import { createMarineLife } from "../src/marine/fish/marine.js";
 import { createExtras } from "../src/marine/extras.js";
+import { createJellies } from "../src/marine/jellyfish.js";
 import { createMacro } from "../src/marine/macro.js";
 import { identify } from "../src/ui/logbook.js";
 
@@ -78,6 +79,7 @@ function census(site) {
   const marine = createMarineLife(scene, site, floor);
   site.boat = mooring(site, floor, collide);
   const extras = createExtras(scene, site, floor);
+  const jellies = createJellies(scene, site, floor);
   const animals = namedSince(start);
   const swimmers = countMeshes(animals.filter((m) => m.name !== anemonefish));
   const local = animals.find((m) => m.name === anemonefish);
@@ -112,6 +114,7 @@ function census(site) {
   coral(camera, 0, flow);
   marine(0, camera, camera.position, flow, 1);
   extras(0, camera);
+  jellies(0, camera, flow, 1);
   macro(0, camera);
   scene.updateMatrixWorld();
   const subject = identify(scene, camera)?.name ?? "—";
@@ -165,7 +168,7 @@ function report(results) {
   );
   paragraph("## Compare sites");
   paragraph(
-    "IDs match the game data. Swimmers include fish, sharks, rays and turtles with fixed population sizes. The leading swimmer and reef form have the most instances in their respective groups. The photo column gives one subject selected at the entry position in a standardized camera test.",
+    "IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyfish with fixed population sizes. The leading swimmer and reef form have the most instances in their respective groups. The photo column gives one subject selected at the entry position in a standardized camera test.",
   );
   header([
     "ID",

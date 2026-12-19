@@ -41,7 +41,16 @@ const growth = [
   [0.38, 1.09, 3, 2, 8, 1, 3, 1, 0, 2, 11],
   [0.31, 1.26, 5, 7, 3, 4, 3, 3, 0, 3, 2],
 ];
+Object.assign(growth, {
+  41: [0.34, 1.02, 3, 10, 3, 4, 7, 5, 2, 3, 5], // Ran Ped ledges and fans
+  42: [0.32, 0.95, 2, 4, 4, 3, 4, 11, 1, 2, 4], // Ran Gai, more anemones
+  43: [0.25, 0.94, 1, 5, 2, 8, 2, 3, 6, 2, 4], // Rong Nang, sponges and urchins
+  44: [0.065, 0.71, 1, 1, 0, 6, 1, 0, 1, 2, 1], // sand and steel
+});
 const softColors = {
+  41: [0xe8a25e, 0xe29d7a, 0xb57255, 0xdebd8b],
+  42: [0xcc8053, 0xba8b76, 0xdec099],
+  43: [0xe49770, 0xb88763, 0xd89e77],
   35: [0xf5cb52, 0xe0b363, 0xebb651],
   0: [0xe998b7, 0xbc7cbb, 0xd572a3, 0xbd9eca],
   4: [0xce4b39, 0xdc6748, 0xb53335, 0xdb7962],
@@ -56,6 +65,17 @@ const softColors = {
   28: [0xe98bb1, 0xc7a3de, 0xec9a5e],
 };
 const anemoneBeds = {
+  41: {
+    depth: 9,
+    spacing: 0.81,
+    colors: [0xd79c58, 0xb48748, 0xd4b360, 0xb1a164],
+  },
+  42: {
+    depth: 12,
+    spacing: 0.61,
+    colors: [0xe6b25d, 0xc99459, 0xceb672, 0xe5c184, 0xb88148],
+  },
+  43: { depth: 7, spacing: 1.05, colors: [0xa88c6c, 0x98916a, 0xb5906e] },
   32: {
     depth: 12,
     spacing: 0.81,
@@ -82,6 +102,9 @@ const anemoneBeds = {
 
 // Close-up references and player times are listed in references-gulf.md.
 const localPalettes = {
+  41: { 1: [0xe29c60, 0xb96b54, 0xcf8e69, 0xeaad83], 4: [0x99815c, 0xc69e73] },
+  42: { 1: [0xc37a55, 0xd28354, 0xb98675], 8: [0xb19775, 0x766042] },
+  43: { 3: [0xbc8461, 0xb79176, 0x925744], 8: [0x90774e, 0x987f5d] },
   0: { 1: [0xdca687, 0xeac4a9, 0xe1a08c] },
   2: { 2: [0xb69974, 0x9e866d], 8: [0x977754, 0xb7a178] },
   4: { 4: [0xad8b68, 0xb39d75], 8: [0x8d7859, 0xa2936b] },

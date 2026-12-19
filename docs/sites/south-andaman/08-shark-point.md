@@ -1,6 +1,6 @@
 # Shark Point
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 8](../../../src/sites/sites.js#L379)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 8](../../../src/sites/sites.js#L381)
 
 ## Observed on film
 
@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–20 m**
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/shark-point-king-cruiser-and-koh-doc-mai/shark-point/)
 
-[Wildlife notes](../../sattakut.md#8--shark-point) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Wildlife notes](../../sattakut.md#8--shark-point) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
 
 Additional references from the site notes
 
@@ -32,7 +32,7 @@ The closest game landmark is **North garden**. The selected position is approxim
 
 [Entry data](../../../src/sites/entries.js) · [padi.com](https://www.padi.com/dive-site/thailand/shark-point-7/) · [adventureclubthailand.com](https://www.adventureclubthailand.com/shark-point-phuket/)
 
-## Guided route
+## Chart route
 
 Head south along the sand channel and return over the soft corals to the north garden.
 

@@ -1,6 +1,6 @@
 # HTMS Sattakut
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 11](../../../src/sites/sites.js#L85)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 11](../../../src/sites/sites.js#L87)
 
 ## Observed on film
 
@@ -22,7 +22,7 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**
 
 [Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/htms-sattakut-wreck-dive-site/)
 
-[Wreck details](../../wrecks.md#11--htms-sattakut) · [Wildlife notes](../../sattakut.md#11--htms-sattakut) · [Location notes](../../geography.md#11--htms-sattakut) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Wreck details](../../wrecks.md#11--htms-sattakut) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Wildlife notes](../../sattakut.md#11--htms-sattakut) · [Location notes](../../geography.md#11--htms-sattakut) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -42,7 +42,7 @@ The closest game landmark is **Stern cannon**. Black Turtle Dive describes a ste
 
 [Entry data](../../../src/sites/entries.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) · [private-scuba.com](https://www.private-scuba.com/destinations/asia/thailand/koh-tao/htms-sattakut.html) · [kohtaothailand.com](https://kohtaothailand.com/dive-sites/htms-sattakut/) · [conservationdiver.com](https://conservationdiver.com/moorings/)
 
-## Guided route
+## Chart route
 
 Start at the stern cannon, follow the ship to the bow gun and finish on Hin Pee Wee.
 
@@ -60,7 +60,7 @@ Black Turtle Dive describes the stern-to-bow progression and continuation north 
 
 [Game preview](../../../assets/previews/11-htms-sattakut.jpg) · Use **6** for **Bow battery**. Find the bow gun, then drop to the main passage. The granite summit of Hin Pee Wee rises just north of the wreck.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **24,995 swimmers**, **44 macro animals** and **1,132 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#koh-tao) counts **25,000 swimmers**, **44 macro animals** and **1,132 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

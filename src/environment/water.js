@@ -2,6 +2,102 @@ import { createSurface, atmosphere } from "./ocean.js";
 import * as T from "three";
 import { generator } from "./terrain.js";
 
+// Sample the derivatives of a periodic wind wave spectrum once. Integer
+// frequencies tile exactly. Mipmaps then average unresolved ripples toward
+// a flat normal instead of turning them into distant, flickering highlights.
+let rippleData;
+function rippleMap() {
+  const n = 256;
+  if (!rippleData) {
+    const random = generator(5308);
+    const slopes = new Float32Array(n * n * 3);
+    const cosine = Float32Array.from({ length: n }, (_, i) =>
+      Math.cos((i * Math.PI * 2) / n),
+    );
+    let power = 0;
+    for (let wave = 0; wave < 96; wave++) {
+      const bearing = 0.48 + (random() + random() - 1) * 1.84;
+      const f = 4 * 12 ** random();
+      const kx = Math.round(f * Math.cos(bearing)),
+        kz = Math.round(f * Math.sin(bearing));
+      const phase = (random() * n) | 0;
+      const amplitude = 0.55 + random() * 0.45;
+      power += amplitude * amplitude * 0.5;
+      const dx = (amplitude * kx) / f,
+        dz = (amplitude * kz) / f;
+      for (let j = 0, i = 0; j < n; j++) {
+        let step = phase + j * kz;
+        for (let x = 0; x < n; x++, step += kx) {
+          const c = cosine[step & 255];
+          slopes[i++] += dx * c;
+          slopes[i++] += dz * c;
+          slopes[i++] += amplitude * cosine[(step + 64) & 255];
+        }
+      }
+    }
+    const bytes = new Uint8ClampedArray(n * n * 4);
+    const scale = 51 / Math.sqrt(power);
+    for (let i = 0; i < n * n; i++) {
+      for (let j = 0; j < 3; j++)
+        bytes[i * 4 + j] = 127.5 + slopes[i * 3 + j] * scale;
+      bytes[i * 4 + 3] = random() * 255;
+    }
+    rippleData = new Uint8Array(bytes.buffer);
+  }
+  const map = new T.DataTexture(rippleData, n, n);
+  map.wrapS = map.wrapT = T.RepeatWrapping;
+  map.magFilter = T.LinearFilter;
+  map.minFilter = T.LinearMipmapLinearFilter;
+  map.generateMipmaps = true;
+  map.needsUpdate = true;
+  return map;
+}
+
+// The boat already emits spray for each giant stride. Preserve the particle
+// emitter and pass the same world-space impacts to the moving interface.
+function surfaceMotion(scene, site, uniforms) {
+  const boat = scene.getObjectByName("Dive boat");
+  const vessel = new T.Vector4(1e4, 1e4, 0, 1);
+  const impacts = Array.from({ length: 4 }, () => new T.Vector3(0, 0, -100));
+  let slot = 0,
+    lastTime = -1;
+  const splash = scene.userData.splash;
+  if (splash)
+    scene.userData.splash = (x, z) => {
+      splash(x, z);
+      impacts[slot].set(x, z, uniforms.diveTime.value);
+      slot = (slot + 1) % impacts.length;
+    };
+  Object.assign(uniforms, {
+    vessel: { value: vessel },
+    headway: { value: 0 },
+    impacts: { value: impacts },
+    ripples: { value: rippleMap() },
+    clarity: { value: 16 },
+  });
+  return (t, settings) => {
+    uniforms.clarity.value = settings.visibility;
+    if (!boat) return;
+    const { x, z } = boat.position;
+    const yaw = site.boatHeading ?? 0;
+    const dt = t - lastTime;
+    const displacement = Math.hypot(x - vessel.x, z - vessel.y);
+    if (lastTime < 0 || dt < 0 || displacement > 4) uniforms.headway.value = 0;
+    else if (dt > 0) {
+      const forward =
+        (x - vessel.x) * Math.sin(yaw) - (z - vessel.y) * Math.cos(yaw);
+      uniforms.headway.value = T.MathUtils.damp(
+        uniforms.headway.value,
+        T.MathUtils.clamp(forward / (dt * 7), -1, 1),
+        4,
+        dt,
+      );
+    }
+    vessel.set(x, z, Math.sin(yaw), Math.cos(yaw));
+    lastTime = t;
+  };
+}
+
 function noiseMap(random) {
   const n = 256;
   const raw = Float32Array.from({ length: n * n }, random);
@@ -43,25 +139,29 @@ const waterFunctions = `
 uniform sampler2D diveNoise;
 uniform float diveTime;
 uniform vec3 diveSun;
+uniform vec3 underwaterSun;
+uniform vec4 vessel;
+uniform float clarity;
 uniform float torch;
 uniform float airPass;
 uniform vec3 lagoon;
 uniform float irradiance;
 vec3 diveWater(vec3 dir){
-  float day=exp(min(0.,cameraPosition.y+9.)*.029);
-  float facing=max(dot(dir,diveSun),0.);
+  float day=exp(min(0.,cameraPosition.y+7.)*(.023+.064/clarity));
+  float facing=max(dot(dir,underwaterSun),0.);
   float shallow=smoothstep(-.94,.88,dir.y);
-  vec3 sea=mix(lagoon*vec3(.08,.14,.24),lagoon,shallow);
-  sea+=vec3(.03,.18,.14)*smoothstep(-.08,.85,dir.y);
-  sea+=vec3(.35,.42,.36)*pow(facing,7.);
+  vec3 sea=mix(lagoon*vec3(.08,.14,.21),lagoon*vec3(.84,1.19,.93),shallow);
+  sea+=vec3(.03,.16,.11)*smoothstep(-.08,.85,dir.y);
+  sea+=vec3(.36,.42,.36)*pow(facing,8.);
   // The sun and each viewing ray define a plane. Vary the scattered
   // sunlight by that plane's angle to form continuous shafts below the waves.
-  vec3 lateral=normalize(cross(diveSun,vec3(0.,1.,0.)));
-  float a=atan(dot(dir,lateral),dot(dir,cross(diveSun,lateral)));
-  vec2 q=vec2(a*.61+cameraPosition.x*.004,diveTime*.009+cameraPosition.z*.004);
-  float light=texture2D(diveNoise,q).b*.47+texture2D(diveNoise,q*vec2(2.8,-.62)).g*.33+texture2D(diveNoise,q*4.9).g*.2;
-  sea+=vec3(.4,.88,.85)*(light-.39)*(.11+.49*facing*facing);
-  return sea*day*irradiance+vec3(texture2D(diveNoise,gl_FragCoord.xy/256.).r-.5)*.022;
+  vec2 lightSlope=underwaterSun.xz/underwaterSun.y;
+  vec2 radial=dir.xz-dir.y*lightSlope;
+  vec2 span=radial/max(.06,length(radial));
+  vec2 q=(cameraPosition.xz-cameraPosition.y*lightSlope)*.016+diveTime*vec2(.004,.008);
+  float light=texture2D(diveNoise,q+span*.33).b*.52+texture2D(diveNoise,q*.61+span*.8).g*.32+texture2D(diveNoise,q+span*1.79).g*.16;
+  sea+=vec3(.55,.94,.89)*(light-.44)*(.048+.35*facing*facing)*smoothstep(.01,.19,length(radial));
+  return sea*day*irradiance+vec3(texture2D(diveNoise,gl_FragCoord.xy/256.).r-.5)*.009;
 }
 `;
 
@@ -97,20 +197,33 @@ function underwater(material, uniforms) {
         vec3 path=diveWorld-cameraPosition;
         if(airPass>.5){
           if(diveWorld.y<-.03) discard;
+        }else if(cameraPosition.y<0.&&diveWorld.y>.12){
+          // The refraction pass already supplies the air side of the boat.
+          // A second, straight sight line would ghost across the underside.
+          discard;
         }else if(cameraPosition.y>0.&&diveWorld.y>0.){
           gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.78,.91,.96),smoothstep(64.,480.,length(path))*.23);
         }else{
-        float range=length(path);
+        // Only the submerged part of a sight line loses contrast in water.
+        float wetFraction=clamp(max(-cameraPosition.y,-diveWorld.y)/max(.0001,abs(path.y)),0.,1.);
+        float range=length(path)*wetFraction;
         float depth=max(-diveWorld.y,0.);
         float k=fogDensity*range;
         float transmission=exp(-.72*k-.59*k*k);
-        vec2 w=(diveWorld.xz-diveWorld.y*diveSun.xz)*.082;
+        vec2 source=diveWorld.xz-diveWorld.y*underwaterSun.xz/underwaterSun.y;
+        vec2 w=source*.082;
         vec2 twist=texture2D(diveNoise,w*.28+vec2(.003,.009)*diveTime).gb;
         vec2 a=texture2D(diveNoise,w*.71+twist*.19+vec2(.006,.009)*diveTime).bg;
         vec2 b=texture2D(diveNoise,w*.87-twist*.13-vec2(.007,.013)*diveTime).bg;
         float shine=pow(max(0.,1.-abs(a.x-b.x)*3.6),4.)*.62+pow(max(0.,1.-abs(a.y-b.y)*5.4),3.)*.38;
         vec3 tint=exp(-vec3(.029,.009,.004)*max(depth-2.,0.)-vec3(.044,.008,.003)*range);
-        vec3 lit=gl_FragColor.rgb*tint*(1.04+(.92*shine-.08)*exp(-.05*depth));
+        vec3 geometric=cross(dFdx(diveWorld),dFdy(diveWorld));
+        float openness=max(0.,dot(geometric,underwaterSun)/max(1e-12,length(geometric)));
+        vec2 underHull=mat2(vessel.w,-vessel.z,vessel.z,vessel.w)*(source-vessel.xy);
+        float rim=length(max(abs(underHull)-vec2(1.,7.1),0.));
+        float shadow=(1.-smoothstep(.73,2.1+depth*.12,rim))*exp(-.06*depth);
+        vec3 lit=gl_FragColor.rgb*tint*(1.04-.26*shadow+
+          (1.07*shine-.075)*(.13+.87*openness)*(1.-shadow)*exp(-.05*depth));
         vec3 look=normalize(mat3(viewMatrix)*path);
         float power=torch*smoothstep(.825,.985,-look.z)/(1.+range*range*.055);
         // Automatic exposure reduces the hotspot for subjects within arm's reach.
@@ -137,6 +250,8 @@ export function createWater(scene, site, renderer) {
     0.83,
     -Math.cos(theta) * 0.68,
   ).normalize();
+  const underwaterSun = sun.clone().multiplyScalar(1 / 1.333);
+  underwaterSun.y = Math.sqrt(1 - underwaterSun.x ** 2 - underwaterSun.z ** 2);
   scene.fog = new T.FogExp2(0x006e92, site.fog);
   scene.add(new T.HemisphereLight(0xe5fcff, 0x527481, 1.43));
   const direct = new T.DirectionalLight(0xfffae9, 2.65);
@@ -164,11 +279,13 @@ export function createWater(scene, site, renderer) {
     diveTime: { value: 0 },
     diveNoise: { value: noiseMap(random) },
     diveSun: { value: sun },
+    underwaterSun: { value: underwaterSun },
   };
   uniforms.airPass = { value: 0 };
   scene.getObjectByName("Dive boat")?.traverse((o) => {
     if (o.material && !o.material.transparent) o.material.fog = true;
   });
+  const motion = surfaceMotion(scene, site, uniforms);
   const surface = createSurface(scene, uniforms, renderer);
   const mats = new Set();
   scene.traverse((o) => {
@@ -195,21 +312,12 @@ export function createWater(scene, site, renderer) {
       varying vec3 ray;
       void main(){
         vec3 d=normalize(ray);
-        vec3 rgb=diveWater(d);
-        if(d.y>.015){
-          vec2 w=(cameraPosition.xz+d.xz*(-cameraPosition.y+.5)/d.y)*.045;
-          vec2 uv=w*vec2(.52,1.34);
-          vec2 twist=texture2D(diveNoise,.32*w+vec2(.002,-.011)*diveTime).gb;
-          vec2 a=texture2D(diveNoise,uv+twist*.24+vec2(.008,.009)*diveTime).bg;
-          vec2 b=texture2D(diveNoise,uv*2.03-twist*.1-vec2(.012,.013)*diveTime).bg;
-          float fresnel=pow(max(dot(d,diveSun),0.),6.);
-          float waves=(a.x+b.x+a.y+b.y)*.25;
-          float reflectance=smoothstep(.37,.82,waves+fresnel*.26);
-          vec3 waterline=mix(rgb*.64,vec3(.81,1.,.97),reflectance);
-          rgb=mix(rgb,waterline,smoothstep(.06,.53,d.y)*exp(.042*cameraPosition.y));
-          rgb+=vec3(.75,.9,.78)*pow(max(dot(d,diveSun),0.),60.)*exp(.05*cameraPosition.y);
-        }
-        if(cameraPosition.y>0.){
+        vec3 rgb;
+        if(cameraPosition.y<=0.){
+          rgb=diveWater(d);
+          float glare=pow(max(dot(d,underwaterSun),0.),54.);
+          rgb+=vec3(.59,.82,.73)*glare*exp(cameraPosition.y*(.042+.32/clarity))*irradiance;
+        }else{
           rgb=daylight(d);
           float angle=atan(d.x,d.z);
           vec2 coast=vec2(sin(angle),cos(angle))*.62+${(site.index * 0.117).toFixed(3)};
@@ -219,13 +327,17 @@ export function createWater(scene, site, renderer) {
             vec3 land=mix(vec3(.21,.39,.38),vec3(.53,.69,.72),.35+.43*hills);
             rgb=mix(land,rgb,smoothstep(ridge-.002,ridge,d.y));
           }
-          if(d.y<0.)rgb=vec3(.29,.56,.68);
+          if(d.y<0.)rgb=mix(vec3(.54,.74,.85),vec3(.78,.887,.96),smoothstep(.0,.01,-d.y));
+          rgb*=.54+.46*irradiance;
         }
         gl_FragColor=vec4(rgb,1.);
       }`,
     }),
   );
   sky.renderOrder = -5;
+  sky.material.addEventListener("dispose", () =>
+    uniforms.ripples.value.dispose(),
+  );
   scene.add(sky);
 
   const dust = new T.BufferGeometry();
@@ -264,7 +376,7 @@ export function createWater(scene, site, renderer) {
   scene.add(specks);
   const tint = new T.Color();
   const fill = scene.children.find((o) => o.isHemisphereLight);
-  const wreck = [9, 10, 11, 40].includes(site.index);
+  const wreck = [9, 10, 11, 40, 44].includes(site.index);
   return (t, camera, light, settings, drift) => {
     const top = camera.position.y > 0;
     scene.fog.density = 1 / settings.visibility;
@@ -280,9 +392,12 @@ export function createWater(scene, site, renderer) {
 
     uniforms.torch.value = light ? 1 : 0;
     direct.target.position.copy(camera.position);
-    direct.position.copy(camera.position).addScaledVector(sun, 65);
+    direct.position
+      .copy(camera.position)
+      .addScaledVector(top ? sun : underwaterSun, 65);
     sky.position.copy(camera.position);
     uniforms.diveTime.value = t;
+    motion(t, settings);
     surface(camera);
   };
 }

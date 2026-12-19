@@ -1,6 +1,6 @@
 # Koh Tachai Pinnacle
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L236)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L238)
 
 ## Observed on film
 
@@ -14,7 +14,16 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **20–40+ m
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/)
 
-[Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Tuna and large visitors](../../tuna.md#2--koh-tachai-pinnacle) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+
+Additional references from the site notes
+
+- [Andy’s Scuba Diving](https://andyscubadiving.com/similans-dive-sites-thailand/similans-dive-sites-koh-tachai/)
+- [The Smiling Seahorse trip report](https://www.thesmilingseahorse.com/2025/18-feb-2025-7-days-north-andaman-diving-surin-and-similan-national-parks/)
+- [schooling fish film’s chapter at 4:53](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=293s)
+- [Australian Museum](https://australian.museum/learn/animals/fishes/dogtooth-tuna-gymnosarda-unicolor-ruppell-1838/)
+- [Fishes of Australia](https://fishesofaustralia.net.au/home/species/723)
+- [identification notes](https://seatizens.sc/species/gymnosarda-unicolor-ruppell-1836/)
 
 ## Boat and descent
 
@@ -24,7 +33,7 @@ The closest game landmark is **The dome**. The selected position is approximate.
 
 [Entry data](../../../src/sites/entries.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/)
 
-## Guided route
+## Chart route
 
 Cross the saddle to North Peak, then follow the fans back to the dome.
 
@@ -42,7 +51,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/02-koh-tachai-pinnacle.jpg) · Use **6** for **Pale staghorn**. Cross the sandy saddle between twin granite peaks. The shallower southern dome is ringed by boulders, sea fans and hunting trevally.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **17,097 swimmers**, **60 macro animals** and **4,755 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#north-andaman) counts **17,116 swimmers**, **60 macro animals** and **4,755 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
@@ -64,5 +73,9 @@ The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled ma
 - Branching coral · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
 - Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+## Pending checks
+
+- [Dogtooth tuna chapter](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=293s) · The chapter label identifies Koh Tachai. Check the visible tail beats and turning behaviour.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

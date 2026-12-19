@@ -1,6 +1,6 @@
 # Richelieu Rock
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 0](../../../src/sites/sites.js#L156)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 0](../../../src/sites/sites.js#L158)
 
 ## Observed on film
 
@@ -14,7 +14,12 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **15–30+ m
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/richelieu-rock/)
 
-[Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Shrimp observations](../../shrimp.md#0--richelieu-rock) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+
+Additional references from the site notes
+
+- [Indepth Dive Centre Phuket](https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/)
+- [Marine Conservation Society account](https://www.mcsuk.org/ocean-learning/wildlife-a-z/harlequin-shrimp/)
 
 ## Boat and descent
 
@@ -24,7 +29,7 @@ The closest game landmark is **Eastern garden**. The selected position is approx
 
 [Entry data](../../../src/sites/entries.js) · [diverace.com](https://diverace.com/dive-with-us-in-the-similan-islands-11-richelieu-rock/) · [idcphuket.com](https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/)
 
-## Guided route
+## Chart route
 
 Circle the outer horseshoe from Satellite Rock, then cross the lagoon to the eastern garden.
 
@@ -42,7 +47,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/00-richelieu-rock.jpg) · Use **6** for **Soft coral garden**. A horseshoe of purple soft corals opens to the south. Swim out to the eastern rock, then follow the wall around the sheltered lagoon.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **24,162 swimmers**, **69 macro animals** and **9,499 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#north-andaman) counts **24,162 swimmers**, **71 macro animals** and **9,499 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

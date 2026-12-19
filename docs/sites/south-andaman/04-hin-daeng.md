@@ -1,6 +1,6 @@
 # Hin Daeng
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 4](../../../src/sites/sites.js#L305)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 4](../../../src/sites/sites.js#L307)
 
 ## Observed on film
 
@@ -18,13 +18,13 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **15–30 m*
 
 ## Boat and descent
 
-**Inferred game approach.** The group approaches the red coral wall from open water.
+**Inferred game approach.** You approach the red coral wall from open water.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-daeng/)
 
-## Guided route
+## Chart route
 
 Start along the southwest drop, round the northern spur and finish among the three outcrops.
 

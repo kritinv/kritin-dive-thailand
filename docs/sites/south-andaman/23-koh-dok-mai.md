@@ -14,19 +14,19 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**
 
 [Indepth Dive Centre](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/) · The operator associates 5 m with strong current and 20 m with calm water. [Phuket 101](https://www.phuket101.net/koh-dok-mai/) gives 3–10 m.
 
-[Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
 
 The scene code also cites [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/koh-doc-mai/) · [acdcdivingphuket.com](https://www.acdcdivingphuket.com/en/koh-doc-mai).
 
 ## Boat and descent
 
-**Inferred game approach.** The group enters in open water off the east wall.
+**Inferred game approach.** You enter in open water off the east wall.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [idcphuket.com](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/)
 
-## Guided route
+## Chart route
 
 Follow the east wall north and round the west garden and outer boulders to the south corner.
 
@@ -44,7 +44,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/23-koh-dok-mai.jpg) · Use **6** for **Whip coral wall**. A tall limestone island divides two very different reefs. The eastern face falls almost vertically to sand, while the west side descends in a series of coral ledges.
 
-At full density the [inventory](../../wildlife.md#south-andaman) counts **10,032 swimmers**, **93 macro animals** and **9,460 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#south-andaman) counts **9,906 swimmers**, **93 macro animals** and **9,460 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

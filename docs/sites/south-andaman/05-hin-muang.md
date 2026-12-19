@@ -1,6 +1,6 @@
 # Hin Muang
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 5](../../../src/sites/sites.js#L344)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 5](../../../src/sites/sites.js#L346)
 
 ## Observed on film
 
@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **22 m**. The guide gives **15–30 m*
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-muang/)
 
-[Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
+[Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles)
 
 ## Boat and descent
 
@@ -24,7 +24,7 @@ The closest game landmark is **Western shelf**. The selected position is approxi
 
 [Entry data](../../../src/sites/entries.js) · [idcphuket.com](https://www.idcphuket.com/scuba-diving/hin-muang-dive-site-ko-lanta/)
 
-## Guided route
+## Chart route
 
 Follow the ridge east, then return over the saddle to the violet corals and shallow peak.
 

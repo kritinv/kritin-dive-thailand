@@ -14,19 +14,19 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **15–30 m*
 
 [Pattaya Dive Centre](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) · In season at the Rayong Pinnacles. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) gives 5–15 m across the wider area.
 
-[Coast and surface landmarks](../../coast.md#32-33--rayong)
+[Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Coast and surface landmarks](../../coast.md#32-33--rayong)
 
 The scene code also cites [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=9) · [padi.com](https://www.padi.com/dive-site/thailand/alhambra-rock/).
 
 ## Boat and descent
 
-**Inferred game approach.** The boat drops the group off the saddle between the two peaks.
+**Inferred game approach.** The boat drops you off the saddle between the two peaks.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [divecentrepattaya.com](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/)
 
-## Guided route
+## Chart route
 
 Cross the southern saddle between the two slopes and finish above Fire Rock.
 
@@ -44,7 +44,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/32-hin-phloeng.jpg) · Use **6** for **Fire Rock crest**. Red anemones give Fire Rock its name. Cross the saddle between the western and eastern peaks, then follow the steep eastern face down to the fans.
 
-At full density the [inventory](../../wildlife.md#rayong) counts **16,788 swimmers**, **95 macro animals** and **9,870 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#rayong) counts **16,485 swimmers**, **95 macro animals** and **9,870 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

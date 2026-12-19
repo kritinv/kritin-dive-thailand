@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **5–10 m**
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/aow-leuk/) · At the top of the local operator’s range. [Diving in Thailand](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/aow-leuk/) also describes clearer seasons.
 
-[Wildlife notes](../../sattakut.md#17--aow-leuk) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Wildlife notes](../../sattakut.md#17--aow-leuk) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
@@ -24,13 +24,13 @@ The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/aow
 
 ## Boat and descent
 
-**Inferred game approach.** The bay has several recorded moorings. The group starts over open sand.
+**Inferred game approach.** The bay has several recorded moorings. You start over open sand.
 
 No specific landmark is established for this entry. Historical records show moorings in this area. Their locations and present condition remain unconfirmed.
 
 [Entry data](../../../src/sites/entries.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/aow-leuk/) · [conservationdiver.com](https://conservationdiver.com/moorings/)
 
-## Guided route
+## Chart route
 
 Cross the sand to Hin Ngam, then follow the opposite arm back into the bay.
 
@@ -48,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/17-aow-leuk.jpg) · Use **6** for **Rubble edge**. Swim the two arms of this sheltered bay. A broad stretch of sand separates the shallow north reef from the boulders at Hin Ngam.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **9,520 swimmers**, **139 macro animals** and **8,568 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#koh-tao) counts **9,521 swimmers**, **139 macro animals** and **8,568 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

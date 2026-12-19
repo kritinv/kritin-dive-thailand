@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **20–40 m*
 
 [KSA Liveaboard](https://ksaliveaboard.com/divesite/east-of-eden/)
 
-[Wildlife notes](../../sattakut.md#25--east-of-eden) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
+[Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Wildlife notes](../../sattakut.md#25--east-of-eden) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman)
 
 Additional references from the site notes
 
@@ -34,7 +34,7 @@ No specific landmark is established for this entry. The references describe the 
 
 [Entry data](../../../src/sites/entries.js) · [ksaliveaboard.com](https://ksaliveaboard.com/divesite/east-of-eden/)
 
-## Guided route
+## Chart route
 
 Visit the southern fans, then pass the great coral head on the way to the northern staghorns.
 
@@ -52,7 +52,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/25-east-of-eden.jpg) · Use **6** for **Pale tip garden**. Follow the eastern slope of Island Seven past the northern staghorn beds. A towering coral head stands halfway down the reef, above fans at the edge of the sand.
 
-At full density the [inventory](../../wildlife.md#north-andaman) counts **14,966 swimmers**, **121 macro animals** and **19,734 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#north-andaman) counts **14,984 swimmers**, **121 macro animals** and **19,734 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

@@ -145,9 +145,11 @@ export function enhanceFish(material) {
     const bony = `if(sectionId>.5 || skinPos.x<-.34){${finRays}}else{${scaleRows}}`;
     const pattern = /shark|manta ray|ribbontail/i.test(name)
       ? sharkSkin
-      : /turtle|moray/i.test(name)
-        ? softSkin
-        : bony;
+      : /dogtooth tuna/i.test(name)
+        ? `if(sectionId>.5){${finRays}}else if(skinPos.x>.126){${scaleRows}}else{${softSkin}}`
+        : /turtle|moray|krait/i.test(name)
+          ? softSkin
+          : bony;
     shader.fragmentShader =
       textureFunctions +
       source

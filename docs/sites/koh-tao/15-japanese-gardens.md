@@ -14,7 +14,11 @@ The [game preset](../../visibility.md) is **18 m**. The guide gives **2–20 m**
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) · Clear day. The operator gives 10 m as the average.
 
-[Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Fish and habitat evidence](../../new-fish.md#15--japanese-gardens) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+Additional references from the site notes
+
+- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/banded-sea-krait/)
 
 The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/japanese-gardens-2/) · [kohtaothailand.com](https://kohtaothailand.com/dive-sites/japanese-gardens/).
 
@@ -26,7 +30,7 @@ No specific landmark is established for this entry. Historical records show moor
 
 [Entry data](../../../src/sites/entries.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) · [conservationdiver.com](https://conservationdiver.com/moorings/)
 
-## Guided route
+## Chart route
 
 Trace the outer edge from the southern garden, then weave between coral heads toward the sandbar.
 
@@ -44,7 +48,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/15-japanese-gardens.jpg) · Use **6** for **Overlapping plates**. East of the Nang Yuan sandbar, shallow coral heads stand like islands in pale sand. Follow the winding gaps to the deeper eastern fringe.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **12,730 swimmers**, **86 macro animals** and **10,202 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#koh-tao) counts **12,736 swimmers**, **86 macro animals** and **10,202 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

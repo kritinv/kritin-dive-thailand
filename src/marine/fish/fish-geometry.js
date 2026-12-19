@@ -543,14 +543,23 @@ function tailFin(loft, span, notch) {
 // The fins contribute much of the outline of a laterally flattened fish.
 // Vary the forehead, protruding snout, fin sweep and caudal notch by family.
 function discFish(family, height) {
-  const banner = family === "banner",
+  const schooling = family === "schoolingBanner";
+  const banner = family === "banner" || schooling,
     copper = family === "copper";
   const tang = family === "tang",
     angel = family === "angel";
   const rabbit = family === "rabbit",
     forked = tang || rabbit;
   const width = angel ? 0.105 : forked ? 0.084 : 0.069;
-  const forehead = angel ? 0.393 : banner ? 0.322 : copper ? 0.307 : 0.351;
+  const forehead = angel
+    ? 0.393
+    : schooling
+      ? 0.353
+      : banner
+        ? 0.322
+        : copper
+          ? 0.307
+          : 0.351;
   const beak = copper ? 0.372 : banner ? 0.414 : 0.458;
   return (loft, paired) => {
     const h = height;
@@ -563,8 +572,8 @@ function discFish(family, height) {
         [-0.041, h * 0.934, -h * 0.945, width * 0.92],
         [0.072, h, -h, width],
         [0.175, h * 0.938, -h * 0.928, width * 0.97],
-        [0.251, h * 0.798, -h * 0.783, width * 0.91],
-        [forehead, h * 0.427, -h * 0.475, width * 0.71],
+        [0.251, h * 0.798, -h * (schooling ? 0.868 : 0.783), width * 0.91],
+        [forehead, h * 0.427, -h * (schooling ? 0.566 : 0.475), width * 0.71],
         [(beak + forehead) * 0.5, h * 0.19, -h * 0.29, width * 0.46],
         [
           beak,
@@ -605,7 +614,12 @@ function discFish(family, height) {
     );
     loft(
       [
-        [-h * 1.088, angel ? -0.218 : -0.088, angel ? -0.36 : -0.151, 0.002],
+        [
+          -h * (schooling ? 1.17 : 1.088),
+          angel ? -0.218 : schooling ? -0.194 : -0.088,
+          angel ? -0.36 : schooling ? -0.227 : -0.151,
+          0.002,
+        ],
         [-h * 1.04, -0.034, angel ? -0.298 : -0.195, 0.006],
         [-h * 0.819, 0.079, -0.269, 0.013],
         [-h * 0.52, 0.108, -0.303, 0.015],
@@ -990,6 +1004,95 @@ function elongatedFish(family) {
   };
 }
 
+// Round-faced adult longfins have a tall, swept median fin pair.
+// The orbicular's crown and brow follow a much rounder contour.
+// A young P. pinnatus is dominated by two trailing blades.
+function plataxBody(loft, paired, height, round, juvenile = false) {
+  const arc = round ? 0.386 : 0.349;
+  loft(
+    [
+      [-0.378, 0.055, -0.06, 0.016],
+      [-0.319, 0.149, -0.153, 0.039],
+      [-0.238, 0.238, -0.258, 0.058],
+      [-0.118, arc * 0.88, -arc * 0.883, 0.076],
+      [0.024, arc, -arc, 0.091],
+      [0.144, arc * 0.96, -arc * 0.934, 0.095],
+      [0.244, arc * 0.852, -arc * 0.795, 0.087],
+      [0.331, round ? 0.242 : 0.205, -0.227, 0.072],
+      [0.397, 0.125, -0.16, 0.055],
+      [0.46, 0.032, -0.095, 0.026],
+      [0.5, -0.016, -0.053, 0.009],
+    ],
+    "x",
+    14,
+  );
+  loft(
+    [
+      [-0.5, 0.098, -0.098, 0.004],
+      [-0.484, 0.121, -0.118, 0.008],
+      [-0.429, 0.112, -0.108, 0.013],
+      [-0.365, 0.068, -0.066, 0.018],
+    ],
+    "x",
+    8,
+  );
+  for (const sign of [1, -1]) {
+    const h = height * (sign > 0 ? 1 : 0.92),
+      drift = juvenile ? 0.19 : 0.025;
+    const fins = [
+      [0.139 * sign, 0.134, -0.324, 0.014],
+      [0.282 * sign, 0.175, -0.302, 0.014],
+      [
+        (0.292 + 0.27 * (h - 0.292)) * sign,
+        round ? 0.118 : 0.171,
+        -0.281,
+        0.012,
+      ],
+      [
+        (0.292 + 0.62 * (h - 0.292)) * sign,
+        round ? 0.031 : 0.043,
+        -0.249 - drift * 0.4,
+        0.01,
+      ],
+      [
+        (0.292 + 0.87 * (h - 0.292)) * sign,
+        -0.086 - drift * 0.8,
+        -0.224 - drift * 0.83,
+        0.008,
+      ],
+      [h * sign, -0.179 - drift, -0.206 - drift, 0.002],
+    ];
+    loft(sign > 0 ? fins : fins.reverse(), "y", 12);
+  }
+  paired(
+    [
+      [0.066, 0.228, 0.064, 0.023, -0.076],
+      [0.112, 0.085, -0.024, 0.013, -0.119],
+      [0.14, -0.03, -0.053, 0.004, -0.133],
+    ],
+    8,
+  );
+  // Narrow paired pelvic fins trail below the belly.
+  for (const sign of [-1, 1])
+    loft(
+      [
+        [juvenile ? -0.736 : -0.454, 0.035, 0.02, 0.002, sign * 0.037],
+        [-0.388, 0.142, 0.034, 0.006, sign * 0.032],
+        [-0.266, 0.211, 0.123, 0.009, sign * 0.021],
+      ],
+      "y",
+      8,
+    );
+}
+function longfinBody(loft, paired) {
+  plataxBody(loft, paired, 0.603, false);
+}
+function orbicularBody(loft, paired) {
+  plataxBody(loft, paired, 0.455, true);
+}
+function ribbonBody(loft, paired) {
+  plataxBody(loft, paired, 1.185, false, true);
+}
 function pinnateBatfish(loft, paired) {
   loft([
     [-0.368, 0.065, -0.071, 0.013],
@@ -1219,7 +1322,111 @@ function runnerBody(loft, paired) {
   );
 }
 
+// Scombrids have a stiff, tapering trunk, narrow caudal peduncle and
+// crescent tail. Dogtooth tuna have the longer jaw and a slimmer trunk.
+// The second loft is the tail for the low-detail silhouette.
+function tunaBody(loft, paired, dogtooth = false) {
+  const girth = dogtooth ? 1 : 1.18;
+  loft(
+    [
+      [-0.355, 0.011, -0.012, 0.008],
+      [-0.325, 0.013, -0.014, 0.009],
+      [-0.286, 0.019, -0.019, 0.013],
+      [-0.213, 0.033, -0.032, 0.023],
+      [-0.14, 0.047, -0.045, 0.036],
+      [-0.06, 0.063, -0.064, 0.05],
+      [0.04, 0.079, -0.081, 0.062],
+      [0.136, 0.087, -0.088, 0.067],
+      [0.228, 0.084, -0.083, 0.066],
+      [0.302, 0.074, -0.074, 0.056],
+      [0.371, 0.055, -0.059, 0.041],
+      [0.429, 0.035, -0.04, 0.03],
+      [0.467, 0.017, -0.026, 0.018],
+      [0.491, 0.008, -0.013, 0.009],
+      [0.5, 0.001, -0.004, 0.002],
+    ].map(([x, hi, lo, w]) => {
+      const k = x < -0.14 || x > 0.302 ? 1 : girth;
+      return [x, hi * k, lo * k, w * k];
+    }),
+    "x",
+    16,
+  );
+  const blade = [
+    [0, -0.332, -0.385, 0.011],
+    [0.036, -0.358, -0.398, 0.007],
+    [0.077, -0.395, -0.426, 0.005],
+    [0.127, -0.449, -0.467, 0.003],
+    [0.16, -0.492, -0.5, 0.001],
+  ];
+  loft(
+    [
+      ...blade
+        .slice(1)
+        .reverse()
+        .map(([y, ...v]) => [-y, ...v]),
+      ...blade,
+    ],
+    "y",
+    8,
+  );
+  // Horizontal keels catch light on either side of the tail stock.
+  paired(
+    [
+      [0.007, -0.267, -0.38, 0.005],
+      [0.014, -0.292, -0.364, 0.003],
+      [0.023, -0.326, -0.357, 0.001],
+    ],
+    6,
+  );
+  paired(
+    [
+      [0.052, 0.279, 0.217, 0.015, -0.013],
+      [0.078, 0.206, 0.156, 0.01, -0.027],
+      [0.098, 0.122, 0.094, 0.005, -0.035],
+      [0.101, 0.077, 0.073, 0.001, -0.035],
+    ],
+    8,
+  );
+  // Broad first dorsal slopes back towards the second.
+  loft(
+    [
+      [0.067 * girth, 0.242, -0.015, 0.008],
+      [0.086 * girth, 0.221, 0.043, 0.005],
+      [0.114 * girth, 0.191, 0.127, 0.004],
+      [0.143 * girth, 0.161, 0.153, 0.001],
+    ],
+    "y",
+    8,
+  );
+  for (const side of [1, -1]) {
+    const fin = (rings) => loft(side === 1 ? rings : rings.reverse(), "y", 6);
+    const offset = side < 0 ? -0.016 : 0;
+    fin([
+      [0.043 * side, -0.005 + offset, -0.138 + offset, 0.006],
+      [0.074 * side, -0.029 + offset, -0.108 + offset, 0.004],
+      [0.106 * side, -0.077 + offset, -0.116 + offset, 0.003],
+      [0.137 * side, -0.124 + offset, -0.131 + offset, 0.001],
+    ]);
+    const count = dogtooth ? (side === 1 ? 7 : 6) : 8;
+    for (let i = 0; i < count; i++) {
+      const t = i / (count - 1),
+        x = -0.147 - 0.157 * t,
+        y = 0.043 - 0.03 * t;
+      fin([
+        [side * y, x + 0.011, x - 0.011, 0.003],
+        [side * (y + 0.013), x - 0.004, x - 0.016, 0.002],
+        [side * (y + 0.019), x - 0.017, x - 0.021, 0.0007],
+      ]);
+    }
+  }
+}
+function dogtoothBody(loft, paired) {
+  tunaBody(loft, paired, true);
+}
+
 export {
+  tunaBody,
+  dogtoothBody,
   runnerBody,
   animalGeometry,
   whaleShark,
@@ -1235,6 +1442,9 @@ export {
   pufferBody,
   elongatedFish,
   pinnateBatfish,
+  longfinBody,
+  orbicularBody,
+  ribbonBody,
   trevally,
   scadBody,
 };

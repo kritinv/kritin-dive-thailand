@@ -62,6 +62,10 @@ const shoreProfiles = [
   ["shoal", 5, -0.25, 0, 0.03], // Losin NW
   ["shoal", 5, 0.24, 0, 0.03], // Losin S
   ["dry", 21, -0.35, 7, 0.48], // Hardeep
+  ["karst", 34, -0.48, 4, 0.2], // Ran Ped
+  ["karst", 38, 0.32, 2, 0.19], // Ran Gai
+  ["dry", 28, -0.29, 6, 0.52], // Rong Nang
+  ["saddle", 32, 0.26, 8, 0.35], // Twin Ships
 ];
 
 function shoreStyle(id) {

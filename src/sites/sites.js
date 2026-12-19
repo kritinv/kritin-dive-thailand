@@ -1,3 +1,5 @@
+import { chumphonSites } from "./chumphon.js";
+import { samaeSanSites } from "./samae-san.js";
 import { outerSites } from "./outer-gulf.js";
 import { andamanSites } from "./andaman.js";
 import { gulfSites } from "./gulf.js";
@@ -443,4 +445,6 @@ export const sites = [
   ...gulfSites,
   ...andamanSites,
   ...outerSites,
+  ...chumphonSites,
+  ...samaeSanSites,
 ];

@@ -24,13 +24,13 @@ The scene code also cites [guide.sensuidive.com](https://guide.sensuidive.com/en
 
 ## Boat and descent
 
-**Inferred game approach.** The group starts off the southern boulders below the island cliffs.
+**Inferred game approach.** You start off the southern boulders below the island cliffs.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-ko-ngam-yai/)
 
-## Guided route
+## Chart route
 
 Visit the sand beyond the southern boulders and follow the western spur back toward the cliff.
 

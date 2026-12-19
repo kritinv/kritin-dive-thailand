@@ -28,13 +28,13 @@ The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/sou
 
 ## Boat and descent
 
-**Inferred game approach.** The boat drops the group beside the northern end of the granite chain.
+**Inferred game approach.** The boat drops you beside the northern end of the granite chain.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
 [Entry data](../../../src/sites/entries.js) · [divephukettoday.com](https://www.divephukettoday.com/phuket-dive-sites/racha-noi/racha-noi-south-tip/) · [phuketdivetours.com](https://www.phuketdivetours.com/racha-noi-island/)
 
-## Guided route
+## Chart route
 
 Follow the fan garden down the south ridge and look for mantas on the return to the north ledge.
 

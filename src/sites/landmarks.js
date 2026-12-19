@@ -1242,6 +1242,9 @@ function wreckLight(material, ferry) {
   };
 }
 
+import { chumphonLandmarks } from "./chumphon.js";
+import { rongNang, twinShips } from "./samae-san.js";
+
 export function createLandmarks(scene, site, floor, random) {
   const build = {
     3: elephantHead,
@@ -1252,6 +1255,12 @@ export function createLandmarks(scene, site, floor, random) {
     11: sattakut,
     21: bidaNai,
     40: (ctx, bottom) => hardeep(ctx, shipyard(ctx), bottom),
+    41: (ctx) =>
+      chumphonLandmarks(41, ctx, { boulder, fan, sponge, plateCoral }),
+    42: (ctx) =>
+      chumphonLandmarks(42, ctx, { boulder, fan, sponge, plateCoral }),
+    43: (ctx, bottom) => rongNang(ctx, bottom, graniteGarden),
+    44: (ctx, bottom) => twinShips(ctx, bottom, { tube, sponge, fan }),
   }[site.index];
   const anchor = lineFoot(site);
   if (!build) {
@@ -1264,7 +1273,7 @@ export function createLandmarks(scene, site, floor, random) {
   }
   const solid = batch(
     scene,
-    weathering(random, [9, 10, 11, 40].includes(site.index)),
+    weathering(random, [9, 10, 11, 40, 44].includes(site.index)),
   );
   const decor = batch(scene, null);
   const cabins = [9, 10, 11].includes(site.index);
@@ -1300,6 +1309,7 @@ export function createLandmarks(scene, site, floor, random) {
     descentBuoy(scene, batch(scene, null), tube);
     moorings(decor, rocks, floor, [[1, 28]]);
   }
+  if (site.index >= 41 && anchor) moorings(decor, rocks, floor, [anchor]);
   decor.commit();
   return makeCollider(rocks.geometry);
 }

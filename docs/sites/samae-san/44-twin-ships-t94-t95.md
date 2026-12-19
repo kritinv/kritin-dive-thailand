@@ -1,0 +1,71 @@
+# Twin Ships · T94 & T95
+
+[Samae San](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 44](../../../src/sites/samae-san.js#L51)
+
+## Observed on film
+
+[Twin Ships · T94 & T95](https://www.youtube.com/watch?v=shixhgJQu7g&t=28s) · [0:28](https://www.youtube.com/watch?v=shixhgJQu7g&t=28s), [3:55](https://www.youtube.com/watch?v=shixhgJQu7g&t=235s) · [Frame notes](../../references-additions.md)
+
+**Scuttling footage.** At 0:28 the listing grey wheelhouse has rectangular windows, rails around the roof and mast crossbars. At 3:55 the bow is underwater, the grey cabin remains visible and wooded hills line the background. This news report shows the scuttling. It cannot establish the wrecks’ final positions, remaining fittings, growth or fish abundance today.
+
+## Visibility and site references
+
+The [game preset](../../visibility.md) is **12 m**. The guide gives **5–30 m**. Conditions vary.
+
+[No Limit Dive](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/) · Conditions vary with tide and plankton. The surface footage of the sinking provides no underwater visibility measurement.
+
+[Fish and habitat evidence](../../new-fish.md#44--twin-ships) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Island and wreck notes](../../samae-san.md#44--twin-ships--t94--t95) · [Coast and surface landmarks](../../coast.md#44--twin-ships)
+
+Additional references from the site notes
+
+- [Dream Team Divers](https://www.dreamteamdivers.com/dive-sites/t94%26t95)
+- [No Limit Dive's T94 and T95 section](https://nolimitdive.com/wreck-diving-pattaya/)
+- [Royal Thai Navy placement video description](https://www.youtube.com/watch?v=I9NH8cm5kvY)
+- [Blue Culture Diving](https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan)
+- [Underwater Clicks](https://www.underwaterclicks.com/new-wreck-dive-sites-in-koh-tao-and-pattaya/)
+- [Seafari](https://seafari.co.th/wreck-diving-pattaya/)
+- [The September 2024 interior dive report and video](https://nabejizo.me/2024/09/22/diving-462/)
+
+## Boat and descent
+
+**Inferred game approach.** You descend in open water just off the stern quarter of T94.
+
+No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+
+[Entry data](../../../src/sites/samae-san.js#L112) · [blueculturediving.com](https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan) · [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/) · [nolimitdive.com](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/)
+
+## Chart route
+
+Pass T94’s bridge and cross the sand off its stern to the T95 wheelhouse and mast.
+
+1. T94 bow · 15 m
+2. T94 wheelhouse · 15.3 m
+3. Stern crossing · 16 m
+4. T95 wheelhouse · 15.3 m
+5. T95 mast · 10.8 m
+
+Published length, beam and approximate separation. Hull headings and route are illustrative. Reports differ on bottom depth. The depths are game values. Never use this route for dive planning.
+
+[Route data](../../../src/sites/samae-san.js#L90) · [blueculturediving.com](https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan) · [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/) · [nolimitdive.com](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/)
+
+## In the simulation
+
+[Game preview](../../../assets/previews/44-twin-ships-t94-t95.jpg) · Use **6** for **T94 windows**. Two former patrol boats stand upright across a sandy channel. Look through the open wheelhouses and follow the stern rails to the numbered bows.
+
+At full density the [inventory](../../wildlife.md#samae-san) counts **14,487 swimmers**, **42 macro animals** and **156 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+
+### Visual references
+
+The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
+
+- Scissortail sergeant · [Abudefduf sexfasciatus](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-7a-abudefduf-sexfasciatus-lacepede-18014.html)
+- Bluelined hind · [Cephalopholis formosa](https://myfishgallery.com/marine-life/bluelined-hind/)
+- Soft coral · [leather cap](https://aquarium.org/animals/sarcophyton-coral/)
+- Plate or table coral · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
+- Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+
+## Pending checks
+
+- [Interior report and embedded video](https://nabejizo.me/2024/09/22/diving-462/) · Match wreck numbers, openings and mast sections underwater. The sampled news frames show the vessels during sinking.
+
+[Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

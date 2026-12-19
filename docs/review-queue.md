@@ -11,6 +11,11 @@ The [source index](sources.md) links to observations for each site. An indexed f
 | Koh Talu, Rayong | [Thailand travel segment](https://www.youtube.com/watch?v=VRg7hVOlPhA) | No confirmed dive frame during the playback attempt. Look for shallow hard coral and lagoon depth cues. |
 | Banded coral shrimp | [Shrimp reference](https://www.youtube.com/watch?v=5Rf2nh8SHiU) | Listed beside the model. No timestamped visual observation recorded. |
 | Hardeep | [Marine life at the wreck](https://www.youtube.com/watch?v=xJrdjOCTxdg) | Selected shots reviewed. Check the intervening sequences for identifiable wreck sections and continuous fish trajectories. |
+| Ran Ped and Ran Gai | [MCOT island trip](https://www.youtube.com/watch?v=8_O-SIGtPVE) | Find separately identified island sequences for the reef and pinnacle. The shared samples lack precise locations. |
+| Koh Rong Nang | [Blue-spotted ray](https://www.youtube.com/watch?v=sPsWotT6t-A) | Verify the animal and substrate against the original clip. |
+| Twin Ships | [Interior report and embedded video](https://nabejizo.me/2024/09/22/diving-462/) | Match wreck numbers, openings and mast sections underwater. The sampled news frames show the vessels during sinking. |
+| Koh Tachai Pinnacle | [Dogtooth tuna chapter](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=293s) | The chapter label identifies Koh Tachai. Check the visible tail beats and turning behaviour. |
+| Losin | [September 2009 trip](https://www.youtube.com/watch?v=TE3VWlAo7Ks) | Check whether the shots identify a sector of the reef or show diagnostic markings on the manta. |
 
 ## Coverage gaps
 

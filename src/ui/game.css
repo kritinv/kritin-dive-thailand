@@ -2154,98 +2154,51 @@ kbd {
 }
 #teamBar {
   position: absolute;
+  top: calc(var(--edge) + 74px);
   left: var(--edge);
-  top: calc(var(--edge) + 75px);
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 5px;
-  align-items: center;
-  color: #e8fbff;
-  font:
-    620 12px/1.25 Manrope,
-    sans-serif;
-}
-#teamBar button,
-#teamBar #goal {
   display: flex;
-  gap: 7px;
   align-items: center;
-  background: #071e2cd6;
-  border-radius: 8px;
-  padding: 9px 11px;
-  border: 1px solid #d4f1f832;
+  gap: 8px;
+  pointer-events: none;
+  background: linear-gradient(105deg, #041522ba, #041b2f88);
+  border-radius: 6px;
+  padding: 7px 11px;
+  font:
+    600 12px/1.3 Manrope,
+    sans-serif;
+  color: #eaf7fc;
 }
-#teamBar button:hover,
-#teamBar button[aria-pressed="true"] {
-  color: #91f0dc;
-  background: #072f3cdd;
-}
-#teamBar button:disabled {
-  opacity: 0.78;
-  cursor: default;
+#teamBar[hidden] {
+  display: none;
 }
 #teamBar i {
-  display: block;
-  width: 8px;
-  height: 8px;
-  background: var(--role);
-  border-radius: 100%;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #ffc941;
+  box-shadow: 0 0 7px #e5b43378;
 }
-#teamBar kbd {
-  font:
-    600 10px Manrope,
-    sans-serif;
-  opacity: 0.72;
-}
-#teamBar #goal {
-  grid-column: 1/-1;
-  justify-self: start;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  padding: 6px 10px;
-}
-#teamBar #goal:empty {
-  display: none;
+#goal {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
 }
 @media (max-width: 760px), (max-height: 500px) {
   #teamBar {
-    top: calc(var(--edge) + 50px);
+    top: calc(var(--edge) + 51px);
     font-size: 11px;
-    gap: 3px;
-  }
-  #teamBar button {
-    padding: 7px 8px;
-  }
-  #teamBar kbd {
-    display: none;
-  }
-  #teamBar #goal {
-    font-size: 10px;
-    padding: 5px 7px;
-    max-width: 170px;
+    gap: 6px;
   }
 }
 @media (max-width: 650px) {
-  #game #teamBar {
-    top: calc(var(--edge) + 51px);
-  }
-  #teamBar #goal {
-    max-width: 148px;
-  }
   #game #notice {
-    top: calc(var(--edge) + 131px);
+    top: calc(var(--edge) + 98px);
     bottom: auto;
   }
   #game #compass {
     display: none;
   }
 }
-@media (max-height: 440px) {
-  #teamBar #goal {
-    display: none;
-  }
-}
-
 #game #board {
   top: auto;
   bottom: 17%;

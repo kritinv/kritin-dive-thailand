@@ -20,7 +20,7 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**
 
 [Local Divers Koh Chang](https://localdivers-koh-chang.com/dive-sites/)
 
-[Wildlife notes](../../sattakut.md#34--hin-luk-bat) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
+[Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Wildlife notes](../../sattakut.md#34--hin-luk-bat) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
 
 The scene code also cites [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites.html) · [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang).
 
@@ -32,7 +32,7 @@ No specific landmark is established for this entry. The references describe the 
 
 [Entry data](../../../src/sites/entries.js) · [thai-scuba.com](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) · [localdivers-koh-chang.com](https://localdivers-koh-chang.com/dive-sites/)
 
-## Guided route
+## Chart route
 
 Circle the northern crown and slip through the west cut toward the anemones.
 
@@ -50,7 +50,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/34-hin-luk-bat.jpg) · Use **6** for **Blue ledge**. Circle the exposed rock and its ring of coral. Narrow cuts between the great boulders lead out through the anemones to the sand.
 
-At full density the [inventory](../../wildlife.md#koh-chang) counts **15,788 swimmers**, **53 macro animals** and **9,772 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#koh-chang) counts **15,420 swimmers**, **53 macro animals** and **9,772 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

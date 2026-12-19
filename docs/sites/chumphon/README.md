@@ -9,6 +9,8 @@ Select a site to compare its game settings with the observations behind it. The 
 | 6 | [Chumphon Pinnacle](06-chumphon-pinnacle.md) | [0:01](https://www.youtube.com/watch?v=OgFlU6xMm0M&t=1s), [1:37](https://www.youtube.com/watch?v=OgFlU6xMm0M&t=97s), [4:02](https://www.youtube.com/watch?v=OgFlU6xMm0M&t=242s), [6:28](https://www.youtube.com/watch?v=OgFlU6xMm0M&t=388s) | Named site | 16 m | [10–40 m](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) |
 | 37 | [Hin Pae](37-hin-pae.md) | [6:13](https://www.youtube.com/watch?v=SixyQPqRpic&t=373s), [7:00](https://www.youtube.com/watch?v=SixyQPqRpic&t=420s) | Dive order | 19 m | [5–30 m](https://divewithfin.com/sites/thailand/chumphon/hin-pae) |
 | 36 | [Koh Ngam Yai](36-koh-ngam-yai.md) | [1:33](https://www.youtube.com/watch?v=SixyQPqRpic&t=93s), [2:21](https://www.youtube.com/watch?v=SixyQPqRpic&t=141s) | Dive order | 15 m | [3–15 m](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) |
+| 42 | [Ran Gai](42-ran-gai.md) | [1:13](https://www.youtube.com/watch?v=iFme5958gME&t=73s), [1:50](https://www.youtube.com/watch?v=iFme5958gME&t=110s), [2:27](https://www.youtube.com/watch?v=iFme5958gME&t=147s) | Mixed islands | 10 m | [3–10 m](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) |
+| 41 | [Ran Ped](41-ran-ped.md) | [1:13](https://www.youtube.com/watch?v=iFme5958gME&t=73s), [1:50](https://www.youtube.com/watch?v=iFme5958gME&t=110s), [2:27](https://www.youtube.com/watch?v=iFme5958gME&t=147s) | Mixed islands | 9 m | [3–10 m](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) |
 
 ## Regional references
 
@@ -20,3 +22,6 @@ Regional studies and identification guides inform the model selection. Their cov
 - [Koh Tao sighting records](https://en.seaslug.world/locations/1444)
 - [REEF’s regional identification material](https://www.reef.org/sites/default/files/2018CIPthailand.pdf)
 - [Koh Tao marine-life guide](https://www.blackturtledive.com/koh-tao-marine-life/)
+- [regional tourism guide, page 38](https://www.visitsoutheastasia.travel/wp-content/uploads/2019/11/asean-connectivity.pdf#page=38)
+- [MCOT footage covering both islands](https://www.youtube.com/watch?v=8_O-SIGtPVE)
+- [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai)

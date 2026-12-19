@@ -3,6 +3,10 @@ import {
   cabbage,
   honeycombDome,
   cauliflower,
+  poritesHelmet,
+  pavona,
+  platygyra,
+  regionalMesh,
   regionalForms,
   radialSepta,
   domeCups,
@@ -568,6 +572,9 @@ function tissue(shader, kind) {
   const surface =
     {
       massive: "mix(cups.g,cups.b,smoothstep(.32,.76,colonySeed))",
+      porites: ".52+.53*(cups.r-.5)+.32*(cups.g-.5)+.13*(fine.a-.5)",
+      pavona: ".49*cups.r+.31*fine.r+.20*cups.g",
+      platygyra: ".18+.64*smoothstep(.21,.73,cups.b)+.24*(fine.g-.45)",
       lobes: "mix(cups.b,cups.g,.17)",
       sheet: "mix(cups.r,cups.g,.34)",
       sponge: "mix(cups.a,fine.a,.43)",
@@ -577,6 +584,9 @@ function tissue(shader, kind) {
   const frequency =
     {
       massive: 1.98,
+      porites: 32.5,
+      pavona: 12.7,
+      platygyra: 4.14,
       lobes: 1.47,
       sheet: 1.21,
       sponge: 2.41,
@@ -585,6 +595,18 @@ function tissue(shader, kind) {
     }[kind] ?? 1.95;
   const reliefPattern =
     kind === "mushroom" ? radialSepta : kind === "dome" ? domeCups : "";
+  const features =
+    {
+      platygyra: `
+      vec3 valley=vec3(.67,1.38,1.04), wall=vec3(1.26,.92,.71);
+      diffuseColor.rgb*=mix(valley,wall,smoothstep(.24,.69,cups.b));
+    `,
+      pavona: `
+      float bladePhase=phaseUv.y*139. + .12*(clouds.r-.5);
+      float ridge=abs(fract(bladePhase)-.5)-.25;
+      tissueHeight+=ridge*.42*(1.-smoothstep(.14,.67,fwidth(bladePhase)));
+    `,
+    }[kind] ?? "";
   const varyings =
     "varying float colonySeed;\n" +
     (reliefPattern ? "varying vec3 coralLocal;\n" : "");
@@ -613,6 +635,7 @@ function tissue(shader, kind) {
       vec4 clouds=texture2D(map,phaseUv*.219);
       float tissueHeight=${surface};
       ${reliefPattern}
+      ${features}
       float mottled=(clouds.b-.5)*.33+(clouds.g-.5)*.37;
       diffuseColor.rgb*=max(.19,.32+.82*tissueHeight+.23*(fine.a-.45)+mottled);
       diffuseColor.rgb*=vec3(1.+.45*mottled,1.,1.-.69*mottled);
@@ -768,6 +791,9 @@ function growthForms(site, colonies) {
     [cabbage, new THREE.Color(0x92a37c)],
     [honeycombDome, new THREE.Color(0xb5b593)],
     [cauliflower, new THREE.Color(0xc99c83)],
+    [poritesHelmet, new THREE.Color(0xc9b06b)],
+    [pavona, new THREE.Color(0xa49969)],
+    [platygyra, new THREE.Color(0x9b9d72)],
   ]);
   const r = generator(10473 + site.index);
   const folded = site.index === 35 || site.index === 34 || site.index === 15;
@@ -846,6 +872,9 @@ export function createCoral(scene, site, floor, random) {
   for (const [form, kind] of [
     [mushroom, "mushroom"],
     [honeycombDome, "dome"],
+    [poritesHelmet, "porites"],
+    [pavona, "pavona"],
+    [platygyra, "platygyra"],
   ]) {
     if (!types.includes(form)) continue;
     const variant = material.clone();
@@ -886,7 +915,7 @@ export function createCoral(scene, site, floor, random) {
             ? colonyMesh(antlers, detail)
             : forest && grow === plateCoral
               ? colonyMesh(tableAcropora, detail)
-              : colonyMesh(grow, detail),
+              : regionalMesh(grow, detail),
         materials.get(grow) ?? material,
         capacity,
       );
@@ -894,6 +923,9 @@ export function createCoral(scene, site, floor, random) {
       if (grow === cabbage) mesh.userData.growthForm = "Cabbage coral";
       if (grow === cauliflower) mesh.userData.growthForm = "Cauliflower bush";
       if (grow === honeycombDome) mesh.userData.growthForm = "Diploastrea dome";
+      if (grow === poritesHelmet) mesh.userData.growthForm = "Porites helmet";
+      if (grow === pavona) mesh.userData.growthForm = "Pavona fronds";
+      if (grow === platygyra) mesh.userData.growthForm = "Platygyra maze";
       mesh.frustumCulled = false;
       mesh.count = 0;
       mesh.setColorAt(0, new THREE.Color());

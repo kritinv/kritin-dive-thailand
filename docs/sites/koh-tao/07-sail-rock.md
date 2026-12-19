@@ -1,6 +1,6 @@
 # Sail Rock
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 7](../../../src/sites/sites.js#L117)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 7](../../../src/sites/sites.js#L119)
 
 ## Observed on film
 
@@ -14,7 +14,12 @@ The [game preset](../../visibility.md) is **17 m**. The guide gives **10–40 m*
 
 [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/)
 
-[Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Jellyfish observations](../../jellyfish.md#7--sail-rock) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+Additional references from the site notes
+
+- [Sail Rock recording dated 19 October 2017](https://www.youtube.com/watch?v=Q6PUA9fYPFg)
+- [Western Pacific guide to the Gulf species _Cyanea buitendijki_](https://cemacs.usm.my/images/Field_Guide_to_the_Jellyfish_of_Western_Pacific.pdf#page=58)
 
 ## Boat and descent
 
@@ -24,7 +29,7 @@ No specific landmark is established for this entry. The selected position is app
 
 [Entry data](../../../src/sites/entries.js) · [diveoneclub.com](https://diveoneclub.com/en/dive-sites/sail-rock-koh-phangan-thailand)
 
-## Guided route
+## Chart route
 
 Visit the two outer pinnacles, then follow the chimney from the lower opening past the window.
 
@@ -42,7 +47,7 @@ The guide describes both directions through the chimney. This circuit uses the u
 
 [Game preview](../../../assets/previews/07-sail-rock.jpg) · Use **6** for **Barracuda pass**. Look for the lower entrance on the northwest wall. The chimney opens onto a window midway up, with a second exit in the shallows.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **18,867 swimmers**, **62 macro animals** and **3,178 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#koh-tao) counts **18,860 swimmers**, **62 macro animals** and **3,178 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 

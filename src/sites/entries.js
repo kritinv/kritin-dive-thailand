@@ -1,3 +1,5 @@
+import { chumphonEntries } from "./chumphon.js";
+import { samaeSanEntries } from "./samae-san.js";
 import { routes } from "./routes.js";
 
 // A point identifies the closest modeled landmark to a published descent
@@ -23,13 +25,15 @@ function historicLine(id, note) {
 }
 
 export const entries = {
+  ...chumphonEntries,
+  ...samaeSanEntries,
   0: reported(
     0,
     "A buoy line at the southeast tip leads toward the eastern garden.",
     "https://diverace.com/dive-with-us-in-the-similan-islands-11-richelieu-rock/",
     "https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/",
   ),
-  1: inferred(1, "The boat drops the group in open water off the west ridge."),
+  1: inferred(1, "The boat drops you in open water off the west ridge."),
   2: reported(
     0,
     "The line leads toward the shallow dome on the main pinnacle.",
@@ -39,12 +43,12 @@ export const entries = {
     point: null,
     line: false,
     basis: "reported",
-    note: "The boat drops the group beside the granite for a descent without a fixed line.",
+    note: "The boat drops you beside the granite for a descent without a fixed line.",
     sources: [
       "https://thailandliveaboards.com/thailand-dive-sites/similan-islands/elephant-head/",
     ],
   },
-  4: inferred(4, "The group approaches the red coral wall from open water."),
+  4: inferred(4, "You approach the red coral wall from open water."),
   5: reported(
     0,
     "A western mooring provides a starting point along the ridge.",
@@ -92,28 +96,25 @@ export const entries = {
     "The main pinnacle line leads to the central crown.",
     "https://how2scuba.com/destinations/koh-tao/sites/southwest-pinnacle/",
   ),
-  13: inferred(
-    13,
-    "The group enters near the gap between the two reef sections.",
-  ),
+  13: inferred(13, "You enter near the gap between the two reef sections."),
   14: inferred(14, "The descent approaches the granite from the south side."),
   15: historicLine(
     15,
     "The bay has several recorded moorings. This entry uses the sheltered garden side.",
   ),
-  16: inferred(16, "The group enters off the western ledge of the islet."),
+  16: inferred(16, "You enter off the western ledge of the islet."),
   17: historicLine(
     17,
-    "The bay has several recorded moorings. The group starts over open sand.",
+    "The bay has several recorded moorings. You start over open sand.",
   ),
   18: historicLine(
     18,
     "Older records list two lines on rock. This approach starts near the southern summit.",
   ),
-  19: inferred(19, "The group approaches the northern gullies from the boat."),
+  19: inferred(19, "You approach the northern gullies from the boat."),
   20: inferred(
     20,
-    "The entry faces the sheltered southern bay before the group moves west.",
+    "The entry faces the sheltered southern bay before you move west.",
   ),
   21: inferred(
     21,
@@ -124,7 +125,7 @@ export const entries = {
     "The mooring is described at the shallow northern end of the reef.",
     "https://www.kiwidivers.com/scuba-dive-packages/anemone-reef/",
   ),
-  23: inferred(23, "The group enters in open water off the east wall."),
+  23: inferred(23, "You enter in open water off the east wall."),
   24: inferred(
     24,
     "Reports differ on the buoy. This entry uses an open-water drop by the granite.",
@@ -143,7 +144,7 @@ export const entries = {
   ),
   27: inferred(
     27,
-    "The boat drops the group beside the northern end of the granite chain.",
+    "The boat drops you beside the northern end of the granite chain.",
     "https://www.phuketdivetours.com/racha-noi-island/",
   ),
   28: reported(
@@ -151,20 +152,14 @@ export const entries = {
     "Boats moor inside the lagoon. The coral head marks the game descent.",
     "https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-haa/",
   ),
-  29: inferred(29, "The group enters off the middle of the long eastern reef."),
+  29: inferred(29, "You enter off the middle of the long eastern reef."),
   30: inferred(
     30,
     "The descent begins on the sheltered side of the rock near the garden.",
   ),
-  31: inferred(
-    31,
-    "The group starts off the bay before rounding the headland.",
-  ),
-  32: inferred(
-    32,
-    "The boat drops the group off the saddle between the two peaks.",
-  ),
-  33: inferred(33, "The group enters off the western shore near Hin Saphan."),
+  31: inferred(31, "You start off the bay before rounding the headland."),
+  32: inferred(32, "The boat drops you off the saddle between the two peaks."),
+  33: inferred(33, "You enter off the western shore near Hin Saphan."),
   34: inferred(
     34,
     "The approach starts on the south side of the boulder reef.",
@@ -175,12 +170,12 @@ export const entries = {
   ),
   36: inferred(
     36,
-    "The group starts off the southern boulders below the island cliffs.",
+    "You start off the southern boulders below the island cliffs.",
   ),
   37: inferred(37, "The entry faces the three small rocks from the south."),
   38: inferred(
     38,
-    "The boat drops the group over the northwest shelf within sight of the reef rock.",
+    "The boat drops you over the northwest shelf within sight of the reef rock.",
   ),
   39: inferred(
     39,

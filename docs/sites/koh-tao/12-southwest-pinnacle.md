@@ -14,7 +14,11 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **5–20 m**
 
 [Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/)
 
-[Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+[Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Tuna and large visitors](../../tuna.md#12--southwest-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
+
+Additional references from the site notes
+
+- [Big Blue Diving](https://www.bigbluediving.com/blog/fun-diving-for-freedivers/)
 
 The scene code also cites [kohtaothailand.com](https://kohtaothailand.com/dive-sites/southwest-pinnacle/) · [blackturtledive.com](https://www.blackturtledive.com/blog/3-best-deep-dive-sites-on-koh-tao/).
 
@@ -26,7 +30,7 @@ The closest game landmark is **Anemone crown**. The selected position is approxi
 
 [Entry data](../../../src/sites/entries.js) · [how2scuba.com](https://how2scuba.com/destinations/koh-tao/sites/southwest-pinnacle/)
 
-## Guided route
+## Chart route
 
 Cross the sand from the southern towers to Secret Pinnacle, then return to the anemone crown.
 
@@ -44,12 +48,13 @@ The site references provide context for the landmarks. The five-stop order is il
 
 [Game preview](../../../assets/previews/12-southwest-pinnacle.jpg) · Use **6** for **Summit anemones**. Seven granite summits rise through the blue. Follow the eastern ridge, then cross the open sand to the isolated Secret Pinnacle in the southeast.
 
-At full density the [inventory](../../wildlife.md#koh-tao) counts **18,688 swimmers**, **81 macro animals** and **6,880 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+At full density the [inventory](../../wildlife.md#koh-tao) counts **18,727 swimmers**, **81 macro animals** and **6,880 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ### Visual references
 
 The [fish](../../fish.md) and [reef](../../reef.md) notes explain the modeled markings and shapes. The following references cover models present in this scene. They cannot confirm a local sighting.
 
+- Rainbow runner · [*Elagatis bipinnulata*](https://australian.museum/learn/animals/fishes/rainbow-runner-elagatis-bipinnulata-quoy-gaimard-1825/)
 - Honeycomb grouper · [*Epinephelus merra*](https://indiabiodiversity.org/species/show/232249)
 - Chocolate hind · [*Cephalopholis boenak*](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-81-cephalopholis-boenak-bloch-1790.html)
 - Bluestreak cleaner wrasse · [*Labroides dimidiatus*](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html)

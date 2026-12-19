@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
     />
-    <title>Kritin Dive Thailand · 08</title>
+    <title>Kritin Dive Thailand · 09</title>
     <style>
       /* STYLE */
     </style>
@@ -158,14 +158,8 @@
           <button id="anchor">Stop</button>
           <button id="jump">Giant stride <kbd>Space</kbd></button>
         </div>
-        <div id="teamBar">
-          <button id="member" title="Switch diver (N)">
-            <i></i><span>Diver 1</span> <kbd>N</kbd>
-          </button>
-          <button id="follow" title="Follow the dive leader or swim freely (Y)">
-            <span>Follow lead</span> <kbd>Y</kbd>
-          </button>
-          <span id="goal"></span>
+        <div id="teamBar" aria-label="Distance to dive lead">
+          <i aria-hidden="true"></i> Dive lead <b id="goal"></b>
         </div>
         <div id="target" hidden></div>
         <div id="notice" role="status"></div>
