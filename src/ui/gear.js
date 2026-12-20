@@ -18,6 +18,7 @@ export function fogEnabled() {
 }
 export function dress(divers) {
   divers.setGear(gear);
+  document.getElementById("maskRim").style.color = gear.mask;
 }
 export function outfitter(box, divers, action, resume) {
   box.className = "gearPanel";

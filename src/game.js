@@ -1,5 +1,6 @@
 import previews from "dive-previews";
 import { createHookRig } from "./controls/reef-hook.js";
+import { maskFov, maskImmersion, pupilOffset } from "./controls/mask-view.js";
 import {
   createChaseClearance,
   chaseArm,
@@ -148,6 +149,7 @@ let surfaces;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 const camera = new T.PerspectiveCamera(63, 1, 0.048, 650);
+let immersion = 0;
 const diver = new T.Vector3(),
   swimmer = createSwimmer(),
   velocity = swimmer.velocity;
@@ -363,8 +365,7 @@ const pad = (x) => String(Math.floor(x)).padStart(2, "0");
 const clock = (x) => pad(x / 60) + ":" + pad(x % 60);
 function resize() {
   camera.aspect = innerWidth / innerHeight;
-  updateLens();
-  camera.updateProjectionMatrix();
+  updateLens(true);
   const scale =
     quality === "Ultra"
       ? Math.max(devicePixelRatio, 1.5)
@@ -883,23 +884,29 @@ function updateDive(dt) {
   });
 }
 
-function updateLens() {
+function updateLens(force = false) {
+  const wet = maskImmersion(-diver.y, aboard, thirdPerson, macroMode);
+  if (wet === immersion && !force) return;
+  if (wet !== immersion) {
+    const rim = $("maskRim");
+    rim.hidden = !wet;
+    rim.style.opacity = String(wet);
+    immersion = wet;
+  }
   camera.fov = macroMode
     ? Math.min(
         macroAngle > 52 ? 67 : 56,
         macroAngle / Math.min(camera.aspect, 1),
       )
-    : camera.aspect < 1
-      ? 70
-      : 58;
+    : maskFov(camera.aspect, immersion);
+  camera.updateProjectionMatrix();
 }
 function zoom(on, angle = 22) {
   marker.clear();
   macroMode = on;
   $("wide").hidden = !on;
   macroAngle = angle;
-  updateLens();
-  camera.updateProjectionMatrix();
+  updateLens(true);
 }
 let deck,
   vessel,
@@ -954,9 +961,9 @@ function board() {
   divers?.recoverRegulator?.();
   inspect.clear();
   clearLens();
-  zoom(false);
   jumping = 0;
   aboard = true;
+  zoom(false);
   destination = null;
   orbit = 0;
   lookDown = 0.22;
@@ -1457,6 +1464,8 @@ function frame(dt, background = false) {
     0.006 * Math.sin(elapsed * 0.54),
     "YXZ",
   );
+  updateLens();
+  if (immersion) camera.translateZ(pupilOffset * immersion);
   let showPlayer = thirdPerson && !macroMode;
   if (showPlayer && !jumping) {
     // Walk the camera arm back until the first obstruction to avoid seeing through walls.

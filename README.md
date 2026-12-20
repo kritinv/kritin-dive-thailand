@@ -104,7 +104,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Start or stop engine | I at the helm. Sound starts on first interaction. The speaker remembers your mute setting |
 | Throttle and steer | W and S, A and D. X stops and K docks |
 | Sail between sites | M, then Sail beside another site in the same region |
-| First or third person | Space or V. First person is the default. Shared links remember the selected view. Scenic views use a close camera, and 0 restores the chosen perspective |
+| First or third person | Space or V. First person starts with a [flat dive mask](docs/boats.md#looking-through-the-mask) that magnifies the underwater view. Shared links remember the selected view. Scenic views use a close camera, and 0 restores the chosen perspective |
 | Push water or fend off a charging fish | X in the water or Push water |
 | Customize the wetsuit, mask frame and occasional fog | O or Dive gear |
 | Drop and recover the regulator on its hose | N, then N to recover |

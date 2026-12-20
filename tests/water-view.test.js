@@ -5,6 +5,58 @@ import { createSurge } from "../src/divers/surge.js";
 import { createTorch } from "../src/divers/torch.js";
 import { createSurface } from "../src/environment/ocean.js";
 import { createOptics } from "../src/environment/optics.js";
+import {
+  maskFov,
+  maskImmersion,
+  pupilOffset,
+} from "../src/controls/mask-view.js";
+
+test("a flat mask magnifies a distant subject and lessens that effect close to the glass", () => {
+  const aspect = 16 / 9;
+  const dry = new T.PerspectiveCamera(maskFov(aspect, 0), aspect, 0.048, 650);
+  const wet = new T.PerspectiveCamera(maskFov(aspect, 1), aspect, 0.048, 650);
+  wet.rotateY(0.72);
+  dry.rotateY(0.72);
+  wet.translateZ(pupilOffset);
+  dry.updateMatrixWorld();
+  wet.updateMatrixWorld();
+  for (const distance of [0.28, 1, 10]) {
+    const point = dry.localToWorld(new T.Vector3(0.012, 0.01, -distance));
+    const projection = point.clone().project(wet);
+    const magnification = projection.x / point.clone().project(dry).x;
+    const apparent = 0.03 + (distance - 0.03) * 0.75;
+    assert.ok(Math.abs(magnification - distance / apparent) < 1e-9);
+    const ray = new T.Raycaster();
+    ray.setFromCamera(projection, wet);
+    assert.ok(ray.ray.distanceToPoint(point) < 1e-9);
+  }
+});
+
+test("only a submerged first-person camera uses the mask, including during a stride", () => {
+  for (const view of [
+    [true, false, false],
+    [false, true, false],
+    [false, false, true],
+  ]) {
+    assert.equal(maskImmersion(5, ...view), 0);
+  }
+  const wet = (d) => maskImmersion(d, false, false, false);
+  assert.equal(wet(-0.02), 0);
+  assert.equal(wet(0), 0);
+  assert.ok(Math.abs(wet(0.07) - 0.5) < 1e-8);
+  assert.equal(wet(0.14), 1);
+  assert.equal(wet(45), 1);
+  for (const aspect of [9 / 19, 1, 4 / 3, 16 / 9, 21 / 9, 32 / 9]) {
+    const air = maskFov(aspect, 0),
+      water = maskFov(aspect, 1);
+    assert.equal(air, aspect < 1 ? 70 : 58);
+    assert.ok(air > maskFov(aspect, 0.5) && maskFov(aspect, 0.5) > water);
+    const horizontal =
+      (Math.atan(Math.tan((water * Math.PI) / 360) * aspect) * 360) / Math.PI;
+    assert.ok(horizontal <= 85.0001);
+    if (aspect >= 16 / 9) assert.ok(horizontal >= 70);
+  }
+});
 
 test("the first-person stroke reaches into both sides of the mask with the light on the wrist", () => {
   const scene = new T.Scene(),
@@ -15,6 +67,9 @@ test("the first-person stroke reaches into both sides of the mask with the light
   assert.ok(!hands.visible);
   for (const [fov, aspect, y] of [
     [58, 1.68, -10],
+    [maskFov(16 / 9, 1), 16 / 9, -10],
+    [maskFov(0.46, 1), 0.46, -10],
+    [maskFov(21 / 9, 1), 21 / 9, -10],
     [70, 0.46, 0.22],
     [22, 1.5, -17],
   ]) {

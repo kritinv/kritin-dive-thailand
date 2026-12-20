@@ -14,6 +14,14 @@ Choose a site with M and walk forward off the stern using W, ↑ or the touch st
 
 Hold E or Q to change depth while swimming. R changes your speed. The guide pauses at each stop. The log records only the landmarks you discover.
 
+## Looking through the mask
+
+In first person, the view narrows as the mask passes underwater. Nearby fish and hand signals look larger. The dark skirt is soft at the edges, and its trim follows the frame colour in Dive gear. Space switches to an external camera. Macro views use their own lenses.
+
+[ScubaLab's pool comparison](https://www.scubadiving.com/gear/accessories/10-frameless-masks) reports horizontal fields of 70–85° and vertical fields of 65–75° for the masks it tested. The game caps the horizontal field at 85°. A 16∶9 screen frames about 73° horizontally and 45° vertically underwater. A portrait screen crops more from the sides. The screen shows only part of the available field.
+
+The [flat-port calculation](https://www.scubageek.com/articles/wwwbigr) depends on eye relief and subject distance. The game assumes a 3 cm air gap and a water-to-air refractive index ratio of 4/3. A 1 cm shift of the camera behind the eye accounts for the weaker magnification close to the glass. The projection approximates central rays. It omits off-axis distortion, differences between the two eyes and individual mask fit. The blend through the first 14 cm of immersion smooths the transition at the surface.
+
 ## Finning and following the guide
 
 [Try the third-person swim at Chumphon Pinnacle](../README.md#controls). Hold **W** for a few seconds, then try **S** to reverse or **Q** to descend feet first. The underwater camera sits off the right shoulder on wide screens. It frames the range of a complete kick so the lens stays steady while the fins move. On a phone it pulls back towards the center. Nearby rock or the guide can still shorten the view.
