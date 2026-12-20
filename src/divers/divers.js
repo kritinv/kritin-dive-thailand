@@ -1,3 +1,4 @@
+import { headModel } from "./head.js";
 import { createTorch } from "./torch.js";
 import { weatherEquipment } from "../environment/materials.js";
 import * as T from "three";
@@ -69,7 +70,7 @@ function diverRig(scene, accent, name) {
   const blades = new Map();
   let joint = spine;
   let offset;
-  function add(geometry, paint) {
+  function add(geometry, paint, surface, end, sides, rings) {
     const start = pos.length / 3;
     const channel =
       paint === neoprene ? "suit" : paint === maskFrame ? "mask" : null;
@@ -93,7 +94,7 @@ function diverRig(scene, accent, name) {
     for (let i = 0; i < p.count; i++) {
       pos.push(p.getX(i), p.getY(i), p.getZ(i));
       normal.push(n.getX(i), n.getY(i), n.getZ(i));
-      finishes.push(finish);
+      finishes.push(surface ?? finish);
       // Occupied space under the cylinder and between the legs receives
       // very little skylight. Bake the contact falloff into the wetsuit.
       const x = Math.abs(p.getX(i)),
@@ -114,6 +115,13 @@ function diverRig(scene, accent, name) {
       colors.push(c.r * light, c.g * light, c.b * light);
       // Keep the original contact shadow even after many colour edits.
       if (channel && panels) panels[channel].set(i + start, light);
+      if (end) {
+        const t = Math.floor(i / sides) / (rings - 1);
+        const curl = T.MathUtils.smoothstep(t, 0.23, 1);
+        joints.push(id, bones.indexOf(end), 0, 0);
+        weights.push(1 - curl, curl, 0, 0);
+        continue;
+      }
       const tip = blades.get(joint);
       const bend = tip
         ? T.MathUtils.smoothstep(
@@ -127,12 +135,13 @@ function diverRig(scene, accent, name) {
     }
     for (const i of geometry.index.array) indices.push(i + start);
   }
-  function oval(color, x, y, z, w, h, d, detail = 10) {
+  function oval(color, x, y, z, w, h, d, detail = 10, surface) {
     add(
       new T.SphereGeometry(1, detail, Math.ceil(detail * 0.7))
         .scale(w, h, d)
         .translate(x, y, z),
       color,
+      surface,
     );
   }
   function box(color, x, y, z, w, h, d) {
@@ -332,31 +341,19 @@ function diverRig(scene, accent, name) {
 
   const head = bone(spine);
   joint = head;
-  // Hood, glass mask, silicone skirt, mouthpiece and purge button.
-  // Crown, occiput, cheeks and the narrower hinge of the jaw. The hood
-  // turns with the mask while the lower neck remains inside the collar.
-  suit(
-    neoprene,
-    [
-      [-0.123, 0.001, 0.001, 0.01],
-      [-0.116, 0.041, 0.052, 0.011],
-      [-0.098, 0.066, 0.084, 0.011],
-      [-0.073, 0.084, 0.104, 0.009],
-      [-0.04, 0.097, 0.118, 0.008],
-      [0, 0.101, 0.12, 0.009],
-      [0.028, 0.099, 0.114, 0.007],
-      [0.058, 0.092, 0.101, 0.002],
-      [0.085, 0.077, 0.084, -0.011],
-      [0.106, 0.059, 0.058, -0.029],
-      [0.117, 0.028, 0.031, -0.045],
-      [0.12, 0.002, 0.002, -0.047],
-    ],
-    20,
-    V(),
-    V(0, -1, 0),
-  );
-  oval(0xba8861, 0, -0.024, -0.073, 0.086, 0.088, 0.054, 16);
-  box(black, 0, 0.006, -0.102, 0.185, 0.089, 0.064);
+  const flowHair = headModel({
+    add,
+    bone,
+    head,
+    oval,
+    hose,
+    box,
+    maskFrame,
+    accent,
+    player: name === "Player",
+  });
+  // A soft silicone skirt seals the two lenses against the cheekbones.
+  oval(black, 0, 0.006, -0.1, 0.094, 0.049, 0.027, 18);
   function lens(s, color, z, width, height, depth) {
     const glass = new T.SphereGeometry(1, 20, 12);
     const a = glass.attributes.position;
@@ -376,39 +373,7 @@ function diverRig(scene, accent, name) {
   for (const s of sides) {
     lens(s, maskFrame, -0.127, 0.051, 0.043, 0.021);
     lens(s, 0x1c6077, -0.14, 0.043, 0.035, 0.013);
-    oval(0x8fdfeb, s * 0.055, 0.026, -0.152, 0.024, 0.003, 0.002);
-    hose(
-      maskFrame,
-      0.011,
-      [s * 0.081, 0.008, -0.11],
-      [s * 0.103, 0.009, -0.014],
-      [s * 0.085, 0.021, 0.076],
-      [0, 0.03, 0.129],
-    );
-    box(accent, 0.104 * s, 0.009, -0.049, 0.012, 0.032, 0.025);
-    // Hood seams and split mask strap behind the crown.
-    hose(
-      charcoal,
-      0.0026,
-      [s * 0.048, 0.082, -0.068],
-      [s * 0.057, 0.102, 0.004],
-      [s * 0.047, 0.078, 0.086],
-      [s * 0.033, 0.019, 0.121],
-      [s * 0.039, -0.058, 0.104],
-    );
-    hose(
-      maskFrame,
-      0.008,
-      [s * 0.095, 0.013, 0.04],
-      [s * 0.077, -0.02, 0.087],
-      [0, -0.022, 0.127],
-    );
-    rod(
-      piping,
-      V(0.104 * s, 0.001, -0.036),
-      V(0.104 * s, 0.019, -0.036),
-      0.003,
-    );
+    oval(0x8fdfeb, s * 0.06, 0.029, -0.147, 0.011, 0.001, 0.001);
   }
   oval(black, 0, -0.023, -0.139, 0.02, 0.027, 0.022);
   const stageStart = { vertex: pos.length / 3, index: indices.length };
@@ -1376,6 +1341,7 @@ function diverRig(scene, accent, name) {
     limbs,
     spine,
     head,
+    flowHair,
     phase: 0,
     adjustment: 0,
     setGear,
@@ -1879,7 +1845,7 @@ export function createDivers(scene, site, floor, collide) {
     spine.rotation.set(
       0.023 * back * sin(phase - 0.49),
       -0.055 * turn + 0.039 * scull,
-      0.029 * sin(phase) - 0.17 * turn - 0.105 * side + 0.059 * scull,
+      0.012 * breath - 0.13 * turn - 0.085 * side + 0.044 * scull,
     );
     head.rotation.set(
       motion.tilt,
@@ -1950,7 +1916,9 @@ export function createDivers(scene, site, floor, collide) {
         }
         thigh.rotation.set(k.hip, k.spread, k.twist, "YXZ");
         shin.rotation.set(k.knee, 0, 0);
-        ankle.rotation.set(k.ankle, k.toe, k.roll, "YXZ");
+        // Compensate knee bend first. With the shin near vertical the
+        // outward turn must still swing the tip across the horizontal.
+        ankle.rotation.set(k.ankle, k.toe, k.roll, "XYZ");
         blade.rotation.set(k.flex, k.sweep, 0);
       },
     );
@@ -2033,6 +2001,8 @@ export function createDivers(scene, site, floor, collide) {
     const dt = last === null ? 0 : T.MathUtils.clamp(time - last, 0, 0.12);
     last = time;
     regulator.update(time, camera, thirdPerson);
+    for (const rig of rigs)
+      rig.flowHair(time, current, speed, motion?.turn ?? 0);
     const party = scene.userData.party;
     if (party?.active) {
       scene.userData.viewDiver = rigs[party.selected];

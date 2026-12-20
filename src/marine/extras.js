@@ -37,9 +37,12 @@ export function createExtras(scene, site, floor) {
   const anchors = [near, ...site.points.map((point) => point.slice(1))];
 
   for (const model of species) {
-    const motions = model.motions(site, floor, anchors).filter(Boolean);
+    const motions = model
+      .motions(site, floor, anchors, scene.userData.reefContact)
+      .filter(Boolean);
     if (!motions.length) continue;
     const mesh = animal(scene, model, motions.length);
+    if (model.den) mesh.userData.den = true;
     groups.push({
       mesh,
       motions,
@@ -49,7 +52,7 @@ export function createExtras(scene, site, floor) {
   return function update(time, camera, density = 1) {
     for (const { mesh, motions, visit } of groups) {
       const gesture = mesh.geometry.attributes.gesture;
-      const perShelter = /moray/i.test(mesh.name);
+      const perShelter = mesh.userData.den;
       const capacity = perShelter
         ? motions.length
         : (visit?.count() ?? motions.length);

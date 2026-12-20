@@ -25,6 +25,7 @@ record([0], "Seasonal", "Glassfish");
 record([0], "Occasional", "Whale shark");
 record([1, 2, 4, 5], "Seasonal", "Oceanic manta ray");
 record([1], "Regular", "Soft coral");
+record([2], "Recorded", "Giant moray");
 record([3], "Regular", "Great barracuda", "Sea fan");
 record([4, 5], "Regular", "Soft coral");
 record([6, 7, 12], "Seasonal", "Whale shark");
@@ -71,7 +72,10 @@ record([16], "Recorded", "Titan triggerfish", "Green sea turtle");
 record([18], "Recorded", "Sea fan", "Sea whip", "Pink anemonefish", "Anemone");
 record([19], "Recorded", "Blue-ringed angelfish");
 record([23], "Regular", "Soft coral");
-record([24, 41], "Recorded", "Anemone");
+record([24], "Recorded", "Anemone");
+record([41], "Regular", "Anemone");
+record([41], "Recorded", "Black coral");
+record([41], "Recorded", "Pink anemonefish", "Sea fan");
 record([25, 28, 33], "Recorded", "Branching coral");
 record([26], "Regular", "Sea fan", "Giant moray");
 record(
@@ -101,18 +105,36 @@ record([14, 19], "Recorded", "Yellowtail barracuda");
 record([21], "Recorded", "Bigeye barracuda", "Pickhandle barracuda");
 record([46], "Recorded", "Tuna");
 record([47], "Recorded", "Bigeye trevally");
+record([48, 49, 51], "Recorded", "Grey reef shark");
+record([48, 51], "Recorded", "Whitetip reef shark");
+record([48], "Recorded", "Soft coral");
+record([49], "Recorded", "Bigeye trevally", "Plate or table coral");
+record([50], "Recorded", "Glassfish", "Sea fan");
 
 export function likelihood(site, name) {
   return reports.get(site.index)?.get(name) ?? "Unknown";
 }
 
+record([52], "Rare", "Scalloped hammerhead shark");
+record(
+  [52],
+  "Recorded",
+  "Grey reef shark",
+  "Whitetip reef shark",
+  "Bigeye trevally",
+);
+
 const highlights = [
+  "Scalloped hammerhead shark",
   "Humpback whale",
   "Whale shark",
   "Oceanic manta ray",
   "California sea lion",
   "Munk's pygmy devil ray",
   "Bottlenose dolphin",
+  "Grey reef shark",
+  "Whitetip reef shark",
+  "Ocellated eagle ray",
   "Leopard shark",
   "Blacktip reef shark",
   "Hawksbill turtle",

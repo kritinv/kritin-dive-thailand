@@ -418,6 +418,49 @@ const profiles = [
       8: [0xb18735, 0x8e7c39, 0x997555],
     },
   ],
+  [
+    "limestone",
+    tree,
+    fan,
+    20,
+    { 0: [0xda6959, 0xff9553, 0xfbc690], 1: [0xa65336, 0xb7705c] },
+  ],
+  [
+    "thicket",
+    plate,
+    branch,
+    17,
+    { 2: [0xd4b59c, 0xc5adc1, 0x9d897f], 4: [0xf4d297, 0xb9935c, 0xb49278] },
+  ],
+  [
+    "garden",
+    branch,
+    fan,
+    10,
+    { 1: [0xb34232, 0xf07f32, 0xd9743f], 2: [0xe7dca6, 0xa8a362, 0x87774b] },
+  ],
+  [
+    "seamount",
+    head,
+    sponge,
+    14,
+    {
+      1: [0xc44e26, 0xca6628],
+      3: [0xce433b, 0xf48747],
+      8: [0xbd995a, 0x958351],
+    },
+  ],
+  [
+    "limestone",
+    head,
+    plate,
+    18,
+    {
+      2: [0xdfc68c, 0xb28d66, 0xd4b79b],
+      4: [0xb99867, 0xe7c782, 0xb49989],
+      8: [0x88814a, 0x9a834a, 0xa99373],
+    },
+  ],
 ];
 
 export function reefProfile(index) {

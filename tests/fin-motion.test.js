@@ -55,3 +55,32 @@ test("bony fish share one vertex program while each draw keeps its own gait", ()
   assert.ok(fish.tuna.gait[2] < fish.barracuda.gait[2]);
   assert.ok(fish.titan.gait[1] < fish.jack.gait[1]);
 });
+
+import { enhanceFish, surfaceTraits } from "../src/marine/fish/scales.js";
+import { createSharkSpine } from "../src/marine/fish/shark-swim.js";
+
+test("all resident fish have finite surface controls and sharks skip the bony-fish overlay", () => {
+  const profiles = new Set(),
+    bodies = new Set();
+  for (const species of fish.residents) {
+    const [surface, ...traits] = surfaceTraits(species.name);
+    profiles.add(traits.join());
+    assert.ok(traits.every(Number.isFinite), species.name);
+    if (!species.spine) continue;
+    const mat = fish.skin(
+      species,
+      { value: 0 },
+      createSharkSpine(species.spine),
+    );
+    enhanceFish(mat, species.name);
+    const shader = { ...ShaderLib.phong, uniforms: {} };
+    mat.onBeforeCompile(shader);
+    assert.equal(surface, "denticle", species.name);
+    assert.ok(shader.fragmentShader.includes("float keel="));
+    assert.ok(!shader.fragmentShader.includes("float scales=cos("));
+    if (species.shape === "shark") bodies.add(species.build);
+    mat.dispose();
+  }
+  assert.ok(profiles.size >= 7);
+  assert.equal(bodies.size, 3);
+});

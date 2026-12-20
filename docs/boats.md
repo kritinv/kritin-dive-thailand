@@ -1,6 +1,6 @@
 # Kritin’s Fin & Tonic
 
-Kritin Dive Thailand uses a fictional twin-screw dive boat with an aft boarding platform, two side benches, a double-sided centre rack, a walkable wheelhouse, a gangway and an upper deck. Engine harmonics, throttle levers, propellers, wake and rudder feedback track the simulated operating state. Audio starts muted. The gauges and local chart describe the game world.
+Kritin Dive uses a fictional twin-screw dive boat with an aft boarding platform, two side benches, a double-sided centre rack, a walkable wheelhouse, a gangway and an upper deck. Engine harmonics, throttle levers, propellers, wake and rudder feedback track the simulated operating state. Audio starts on interaction and remembers your mute setting. The gauges and local chart describe the game world.
 
 ## The working deck
 
@@ -10,9 +10,17 @@ The hull widens to about 6.4 m at the gunwales. Ten cylinders sit along each sid
 
 ## Start a dive
 
-Choose a site with M and walk forward off the stern using W, ↑ or the touch stick. You can also press Enter or choose Giant stride to walk to the exit automatically. One guide in yellow gear is already treading water off the stern. You step off the platform alone. The distance display updates as the guide swims a five-stop route. You always choose your own direction and depth. [PADI’s overview of entry methods](https://www.padi.com/ca/en/blog/one-small-step-choosing-correct-entry-method) and [entry demonstration](https://www.youtube.com/watch?v=wSkXRrrlUg8) informed the choice of a platform stride. All animation, entry timing and dive routes are game approximations.
+Choose a site with M and walk forward off the stern using W, ↑ or the touch stick. You can also press Enter or choose Giant stride to walk to the exit automatically. One guide in yellow gear is already treading water off the stern. You step off the platform alone. The distance display updates as the guide visits the five landmarks and scenic viewpoints. [PADI’s overview of entry methods](https://www.padi.com/ca/en/blog/one-small-step-choosing-correct-entry-method) and [entry demonstration](https://www.youtube.com/watch?v=wSkXRrrlUg8) informed the choice of a platform stride. All animation, entry timing and dive routes are game approximations.
 
 Hold E or Q to change depth while swimming. R changes your speed. The guide pauses at each stop. The log records only the landmarks you discover.
+
+## Finning and following the guide
+
+Press V to see your fins. Hold W and watch both heels rise. The blades turn out nearly level, flex as they sweep together and then stay still while you glide. Both you and the guide accelerate during the inward sweep. At cruising speed the game uses about 2.4 seconds per cycle. Release W to coast or press S to brake and draw the fins out and forward for a back kick. A and D shift your weight into a sideways stroke. A helicopter turn combines a forward stroke on one side with a reverse stroke on the other.
+
+[Natalie Gibb’s illustrated sequence](https://www.liveabout.com/how-to-frog-kick-2963290) and [SDI’s fin kick diagram](https://www.tdisdi.com/sdi-diver-news/choosing-the-right-kick/) informed the knee bend, blade angle and glide. The [Unified Team Diving manual, pp. 34–37](https://aquatec.wordpress.com/wp-content/uploads/2012/02/procedurespreviewv1_1.pdf#page=9), [DAN Europe](https://alertdiver.eu/en_US/articles/efficient-propulsion-techniques/) and [TDI](https://www.tdisdi.com/tdi-diver-news/the-top-three-finning-techniques-and-when-to-use-each-one/) describe how divers turn and reverse. Cadence, drag and acceleration are tuned for game controls.
+
+Press P to follow the guide. In open water autopilot leaves about four metres, frames the guide off to one side and looks towards the subject at each stop. The gap narrows in passages. On a return leg the diver looks for space to fin aside. Contact between divers uses rounded volumes along each body, so a passing shoulder can slide past the tank. Individual fins and hoses can still overlap.
 
 ## Take the wheel
 

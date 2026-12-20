@@ -31,26 +31,31 @@ const byName = (a, b) => a.name.localeCompare(b.name, "en");
 // Use a written source only for sites declared in the guide table. A reviewed
 // film takes precedence if frames are logged for one of these sites later.
 export function addGuideCoverage(texts, coverage, sites) {
-  const file = "baja.md";
-  const notes = texts.get("docs/" + file);
-  for (const [id, [, name, source, summary]] of byId(notes)) {
-    const site = sites.find((s) => s.index === id);
-    assert(
-      site?.name === name && region(site) === "Baja California Sur",
-      "Check the site ID for " + name,
-    );
-    const [guide] = linksFrom(source);
-    assert(
-      guide && summary && notes.includes("## " + id + " · " + name + "\n"),
-      "Missing guide, summary or site notes for " + name,
-    );
-    if (!coverage.has(id))
-      coverage.set(id, {
-        ...guide,
-        kind: "guide",
-        summary,
-        location: file + "#" + id + "--" + slug(name),
-      });
+  for (const file of ["baja.md", "drift.md"]) {
+    const notes = texts.get("docs/" + file);
+    if (!notes) continue;
+    for (const [id, [, name, source, summary]] of byId(notes)) {
+      const site = sites.find((s) => s.index === id);
+      assert(
+        site?.name === name &&
+          (file === "baja.md"
+            ? region(site) === "Baja California Sur"
+            : site.drift),
+        "Check the site ID for " + name,
+      );
+      const [guide] = linksFrom(source);
+      assert(
+        guide && summary && notes.includes("## " + id + " · " + name + "\n"),
+        "Missing guide, summary or site notes for " + name,
+      );
+      if (!coverage.has(id))
+        coverage.set(id, {
+          ...guide,
+          kind: "guide",
+          summary,
+          location: file + "#" + id + "--" + slug(name),
+        });
+    }
   }
 }
 
@@ -75,6 +80,7 @@ function siteDefinitions(texts) {
     "chumphon",
     "samae-san",
     "baja",
+    "drift",
   ]) {
     const file = "src/sites/" + name + ".js";
     const source = texts.get(file);
@@ -223,6 +229,7 @@ function supplementalNotes(texts, sites) {
     ["geography", "Location notes"],
     ["coast", "Coast and surface landmarks"],
     ["baja", "Baja California Sur notes"],
+    ["drift", "Drift dive notes"],
   ]) {
     const source = texts.get("docs/" + file + ".md");
     if (!source) continue;
@@ -317,6 +324,11 @@ function linksFrom(text) {
 }
 
 function regionalSources(texts, area) {
+  if (area === "Central Atolls" || area === "North Komodo") {
+    const ids = area === "Central Atolls" ? [48, 49, 52] : [50, 51];
+    const records = byId(texts.get("docs/drift.md"));
+    return ids.map((id) => records.get(id)[2]);
+  }
   if (area === "Baja California Sur")
     return linksFrom(texts.get("docs/baja.md").split(/^## /m)[0]).map(
       ({ md }) => md,
@@ -610,7 +622,9 @@ export function siteSources({ sites, texts, scope, coverage }) {
         "",
         "## Visibility and site references",
         "",
-        `The [game preset](../../visibility.md) is **${preset} m**. The ${record.kind === "guide" ? "source reports" : "guide gives"} **${range} m**. Conditions vary.`,
+        range === "Estimated"
+          ? `The [game preset](../../visibility.md) of **${preset} m** is a visual estimate. Conditions vary.`
+          : `The [game preset](../../visibility.md) is **${preset} m**. The ${record.kind === "guide" ? "source reports" : "guide gives"} **${range} m**. Conditions vary.`,
         "",
         guide,
       );
@@ -657,7 +671,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
         "",
         `In Showcase at 100% density the [inventory](../../wildlife.md#${slug(area)}) counts **${swimmers} swimmers**, **${macro} macro animals** and **${reef} reef placements** across the scene. The most common swimmer is ${leader.toLowerCase()} and the leading reef category is ${form.toLowerCase()}. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. ${record.kind === "guide" ? "Guide descriptions" : "Footage"} cannot establish local abundance, precise geometry or a typical day's visibility.`,
       );
-      if (area !== "Baja California Sur")
+      if (area !== "Baja California Sur" && !site.drift)
         page.push(
           "",
           "See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site " +
@@ -665,7 +679,11 @@ export function siteSources({ sites, texts, scope, coverage }) {
             ". Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).",
         );
       const { fish, forms } = wildlife(texts, area, site);
-      if (area !== "Baja California Sur" && (fish.length || forms.length))
+      if (
+        area !== "Baja California Sur" &&
+        !site.drift &&
+        (fish.length || forms.length)
+      )
         page.push(
           "",
           "### Visual references",
@@ -720,7 +738,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
     "",
     "## Reading the evidence",
     "",
-    "[Baja California Sur](../baja.md) uses published descriptions and surveys. Regional species records support possible visitors, without establishing a sighting on the route. Written guides carry no film timestamps.",
+    "[Baja California Sur](../baja.md) and the [Maldives and Indonesia](../drift.md) use published descriptions and surveys. Regional species records support possible visitors, without establishing a sighting on the route. Written guides carry no film timestamps.",
     "",
     "Each timestamp opens the sampled moment in the original film. A named site still leaves the camera position uncertain. Island chapters, regional footage and mixed-site films offer weaker evidence. The Losin sectors share reef footage. Ran Ped and Ran Gai share a film with undetermined shot locations. The Twin Ships footage shows the sinking from the surface. Video colour depends on camera processing and light.",
     "",
@@ -728,7 +746,7 @@ export function siteSources({ sites, texts, scope, coverage }) {
     "",
     "## Updating the records",
     "",
-    "For a Baja map, add the primary guide and summary to [the table](../baja.md), then document the evidence and limits under a heading such as `## 45 · Los Islotes`. A reviewed film takes precedence when sampled frames are added to the reference tables.",
+    "For a Baja or drift map, add the primary guide and summary to the [Baja](../baja.md) or [drift](../drift.md) table, then document the evidence and limits under a heading such as `## 45 · Los Islotes`. A reviewed film takes precedence when sampled frames are added to the reference tables.",
     "",
     "Edit the source notes in [docs](../), the [scene definitions](../../src/sites/) or both. The [Gulf audit](../gulf-audit.md) and other site notes use headings like `## 11 · HTMS Sattakut` with the matching game ID. The [Andaman audit](../andaman-audit.md) uses one row per site in its regional table. Keep unverified leads in the [review queue](../review-queue.md).",
     "",

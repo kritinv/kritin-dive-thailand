@@ -1,4 +1,5 @@
 import * as T from "three";
+import { nearReef } from "./near-reef.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 
 export function generator(seed) {
@@ -17,15 +18,18 @@ function granite(detail, form, noise) {
   const rock = mergeVertices(raw);
   raw.dispose();
   const pos = rock.attributes.position;
-  const tint = new T.BufferAttribute(new Float32Array(pos.count * 3), 3);
+  const positions = [],
+    colors = [];
+  const directions = [],
+    focus = [];
+  const macro = detail > 5;
+  const { smoothstep } = T.MathUtils;
   // A rounded cobble, a split slab and a block with two cleaved faces.
-  // Keep the broad cuts in the same places at both mesh resolutions.
+  // Keep the broad cuts in the same places at all mesh resolutions.
   const power = [2.14, 2.63, 2.39][form];
   const offset = 11.35 * form;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i),
-      y = pos.getY(i),
-      z = pos.getZ(i);
+  function sculpt(x, y, z) {
+    const i = positions.length / 3;
     const grain = noise(x * 1.94 + z + offset, y * 2.31 - z);
     const chips = noise(z * 5.11 - y, x * 4.82 + y + offset);
     const shape =
@@ -52,24 +56,143 @@ function granite(detail, form, noise) {
         form * 0.24 -
         0.26,
     );
-    const cut =
-      (1 - T.MathUtils.smoothstep(seam, 0.008, 0.17)) *
-      T.MathUtils.smoothstep(y - 0.48 * z, -0.27, 0.66);
-    const r = radius + 0.036 * chips - cut * (form === 1 ? 0.144 : 0.083);
-    pos.setXYZ(i, x * r, y * r, z * r);
-    const light = 1 + 0.08 * chips - 0.38 * cut;
-    tint.setXYZ(i, light, light, light);
+    const exposed = smoothstep(y - 0.48 * z, -0.27, 0.66);
+    const cut = (1 - smoothstep(seam, 0.008, 0.17)) * exposed;
+    // A second bedding plane terminates against the first cut. The
+    // chipped lip faces the intact side and shades the recess below it.
+    const breakLine =
+      y + (0.41 - 0.31 * form) * x - 0.35 * z + 0.06 * chips + 0.14 * grain;
+    const line = breakLine + 0.16 * form - 0.22;
+    const gap = Math.abs(line);
+    const visible = smoothstep(x - 0.31 * z + 0.23 * chips, -0.6, 0.5);
+    const fracture = visible * (1 - smoothstep(gap, 0.01, 0.135));
+    const lip = visible * (1 - smoothstep(Math.abs(gap - 0.147), 0, 0.08));
+    let r =
+      radius +
+      0.036 * chips -
+      cut * (form === 1 ? 0.144 : 0.083) -
+      0.093 * fracture +
+      0.022 * lip;
+    let shadow = Math.max(cut, fracture);
+    let rim = lip;
+    if (macro) {
+      // Keep a long joint down the back as well as the crown. Its
+      // broken run depends on the stone family and the site's noise.
+      const pits = noise(9.7 * x + 2.3 * y, 8.5 * z - 4.1 * y + offset);
+      const cavity = smoothstep(-pits, 0.26, 0.84);
+      const fork = Math.abs(
+        z +
+          (0.58 - 0.41 * form) * y -
+          0.23 * x +
+          0.17 * grain +
+          0.068 * chips -
+          0.31 +
+          0.27 * form,
+      );
+      const reach = smoothstep(-x + 0.41 * y + 0.3 * grain, -0.34, 0.47);
+      const fissure = Math.min(
+        exposed > 0.14 ? seam : 1,
+        visible > 0.14 ? gap : 1,
+        reach > 0.14 ? fork : 1,
+      );
+      directions.push(x, y, z);
+      focus.push(Math.min(fissure, 0.41 * (1 - cavity)));
+
+      // A rounded shoulder gives way to a narrow, shaded slot. Cut
+      // inwards below the step, leaving the upper edge standing proud.
+      const pinch = 0.056 + 0.013 * pits + 0.012 * chips;
+      const cleft = Math.max(
+        exposed * (1 - smoothstep(seam, 0.008, pinch)),
+        visible * (1 - smoothstep(gap, 0.009, pinch)),
+        reach * (1 - smoothstep(fork, 0.004, 1.13 * pinch)),
+      );
+      const overhang =
+        visible *
+        smoothstep(line, 0.006, 0.054) *
+        (1 - smoothstep(line, 0.066, 0.133));
+      const undercut =
+        visible *
+        smoothstep(line, -0.146, -0.06) *
+        (1 - smoothstep(line, -0.03, 0.018));
+      const spur = reach * (1 - smoothstep(fork, 0.012, 0.14));
+      r +=
+        0.011 * pits -
+        0.036 * cavity -
+        0.046 * spur -
+        0.083 * cleft +
+        0.031 * overhang -
+        0.063 * undercut;
+      rim += overhang;
+      shadow = Math.max(
+        shadow,
+        0.65 * cavity,
+        0.72 * spur,
+        1.46 * cleft,
+        1.22 * undercut,
+      );
+    }
+    positions.push(x * r, y * r, z * r);
+    const light =
+      (1 + 0.1 * chips + 0.16 * rim - 0.55 * shadow) *
+      (0.64 + 0.36 * smoothstep(y, -0.24, 0.38));
+    colors.push(light * (1 + 0.06 * grain), light, light * (1 - 0.09 * grain));
+    return i;
   }
-  rock.setAttribute("color", tint);
+
+  // Split an edge once for both adjacent triangles, including where the
+  // refined band terminates. New samples lie on the undisturbed unit
+  // sphere so their positions can reach the actual bottom of a fissure.
+  function refine(indices, width) {
+    const vertices = focus.length;
+    const cache = new Map();
+    const result = [];
+    function split(a, b) {
+      if (Math.min(focus[a], focus[b]) > width) return -1;
+      const key = Math.min(a, b) * vertices + Math.max(a, b);
+      const known = cache.get(key);
+      if (known !== undefined) return known;
+      const x = directions[3 * a] + directions[3 * b];
+      const y = directions[3 * a + 1] + directions[3 * b + 1];
+      const z = directions[3 * a + 2] + directions[3 * b + 2];
+      const inv = 1 / Math.sqrt(x * x + y * y + z * z);
+      const mid = sculpt(x * inv, y * inv, z * inv);
+      cache.set(key, mid);
+      return mid;
+    }
+    function pair(a, b, c, ab, bc) {
+      result.push(a, ab, c, ab, b, bc, ab, bc, c);
+    }
+    for (let j = 0; j < indices.length; j += 3) {
+      const a = indices[j],
+        b = indices[j + 1],
+        c = indices[j + 2];
+      const ab = split(a, b),
+        bc = split(b, c),
+        ca = split(c, a);
+      // Marking one vertex splits both incident edges, so the only
+      // possibilities are zero, two, or all three edges.
+      if (ab < 0 && bc < 0) result.push(a, b, c);
+      else if (ca < 0) pair(a, b, c, ab, bc);
+      else if (ab < 0) pair(b, c, a, bc, ca);
+      else if (bc < 0) pair(c, a, b, ca, ab);
+      else result.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca);
+    }
+    return result;
+  }
+  for (let i = 0; i < pos.count; i++)
+    sculpt(pos.getX(i), pos.getY(i), pos.getZ(i));
+  if (macro) rock.setIndex(refine(refine(rock.index.array, 0.088), 0.024));
+  rock.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
+  rock.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
   rock.computeVertexNormals();
   rock.computeBoundingSphere();
   return rock;
 }
 
-// Only rebuild a family's two instance buffers when a stone crosses a
+// Only rebuild a family's instance buffers when a stone crosses a
 // distance boundary. A little hysteresis keeps camera bob from flipping LOD.
 function stoneBatches(scene, material, items, form, noise) {
-  const meshes = [1, 5].map((detail) => {
+  const meshes = [1, 5, 10].map((detail) => {
     const mesh = new T.InstancedMesh(
       granite(detail, form, noise),
       material,
@@ -106,14 +229,17 @@ function stoneBatches(scene, material, items, form, noise) {
     for (const item of items) {
       const d2 = eye.distanceToSquared(item.position);
       const limit = range + item.radius;
-      const near = item.close + (item.level === 1 ? 0.75 : 0);
+      const near = item.close + (item.level >= 1 ? 0.75 : 0);
+      const macro = 0.9 + 2.9 * item.radius + (item.level === 2 ? 0.36 : 0);
       const level =
-        d2 < near * near
-          ? 1
-          : d2 < limit * limit ||
-              (eye.y > 0 && item.position.y + item.radius > -0.5)
-            ? 0
-            : -1;
+        d2 < macro * macro
+          ? 2
+          : d2 < near * near
+            ? 1
+            : d2 < limit * limit ||
+                (eye.y > 0 && item.position.y + item.radius > -0.5)
+              ? 0
+              : -1;
       if (level !== item.level) {
         changed = true;
         item.level = level;
@@ -170,7 +296,7 @@ export function createFloor(site) {
             ? 15 + 13 * clamp((z + 45) / 118)
             : site.index === 7
               ? 31 + 8 * clamp(-z / 53)
-              : site.bedDepth?.(x, z) ?? site.maxDepth - 0.7;
+              : (site.bedDepth?.(x, z) ?? site.maxDepth - 0.7);
       // At Chumphon the deeper sand lies beyond the northern outliers.
       // Leave both the north pinnacle and the southwest saddle intact.
       if (site.index === 6 && z < -62) {
@@ -214,6 +340,7 @@ export function createFloor(site) {
             T.MathUtils.smoothstep(n, 20, 25);
         highest = T.MathUtils.lerp(highest, -slope - cut, edge);
       }
+      if (site.passage) highest = site.passage(x, z, highest);
       let strength = clamp((highest - seabed) * 0.45);
       // Tachai's two domes are connected by sand. Preserve the saddle
       // height but thin out the exposed rock and its attached reef.
@@ -263,16 +390,30 @@ export function createFloor(site) {
       const x = geometry.attributes.position.getX(k),
         z = geometry.attributes.position.getZ(k);
       const moss = noise(x * 0.59, z * 0.67) + 0.35 * noise(x * 1.55, z * 1.6);
-      const shade = clamp(
-        0.87 +
-          0.25 *
-            (heights[k] -
-              (floor(x + 1, z) +
-                floor(x - 1, z) +
-                floor(x, z + 1) +
-                floor(x, z - 1)) /
-                4),
-      );
+      // Bake short-range occlusion once into the shared vertex colours.
+      // Opposing slopes cancel on a plane, leaving the inside of gullies
+      // darker and their shoulders lighter even without shadow maps.
+      let shade = 0.87;
+      if (Math.max(Math.abs(x), Math.abs(z)) <= bound - 4 * step) {
+        const near =
+          (heights[k - 1] +
+            heights[k + 1] +
+            heights[k - stride] +
+            heights[k + stride]) *
+          0.25;
+        const distant =
+          (heights[k - 4] +
+            heights[k + 4] +
+            heights[k - 4 * stride] +
+            heights[k + 4 * stride]) *
+          0.25;
+        shade = Math.max(
+          0.38,
+          clamp(
+            shade + 0.47 * (heights[k] - near) + 0.15 * (heights[k] - distant),
+          ),
+        );
+      }
       c.set(0xdfd1aa).lerp(
         new T.Color(moss > 0.4 ? 0x85604c : moss < -0.32 ? 0x77733e : 0x716550),
         weights[k],
@@ -281,6 +422,54 @@ export function createFloor(site) {
         colors,
         k * 3,
       );
+    }
+    // Soft contact shadows sit under each stone even with shadow
+    // maps disabled. Bake before splitting tiles so shared edges agree.
+    function groundShadow({ x, y, z }, radius) {
+      const reach = 1.67 * radius + 0.18;
+      const left = Math.max(0, Math.ceil((x + bound - reach) / step));
+      const right = Math.min(n, Math.floor((x + bound + reach) / step));
+      const top = Math.max(0, Math.ceil((z + bound - reach) / step));
+      const bottom = Math.min(n, Math.floor((z + bound + reach) / step));
+      for (let j = top; j <= bottom; j++) {
+        const dz = j * step - bound - z;
+        for (let i = left; i <= right; i++) {
+          const k = j * stride + i;
+          const dx = i * step - bound - x;
+          const dy = heights[k] - y;
+          const d2 = (dx * dx + dy * dy + dz * dz) / (reach * reach);
+          if (d2 >= 1) continue;
+          const light = 0.46 + 0.54 * T.MathUtils.smoothstep(d2, 0.06, 1);
+          colors[k * 3] *= light;
+          colors[k * 3 + 1] *= light;
+          colors[k * 3 + 2] *= light;
+        }
+      }
+    }
+    const forms = [[], [], []];
+    const obj = new T.Object3D();
+    for (let i = 0; i < 1400; i++) {
+      const x = (random() - 0.5) * site.radius * 1.65,
+        z = (random() - 0.5) * site.radius * 1.65;
+      if (underShip(x, z)) continue;
+      const isRock = floor.rock(x, z);
+      if (!isRock && random() < 0.73) continue;
+      const r = 0.13 + random() ** 3 * (isRock ? 0.92 : 0.45);
+      obj.position.set(x, floor(x, z) - r * 0.18, z);
+      obj.scale.set(r * 1.35, r * 0.72, r);
+      obj.rotation.set(random() * 0.4, random() * 6.28, random() * 0.42);
+      obj.updateMatrix();
+      groundShadow(obj.position, r);
+      forms[i % forms.length].push({
+        matrix: obj.matrix.clone(),
+        position: obj.position.clone(),
+        radius: r * 1.78,
+        close: Math.min(18, 2.4 + 19 * r),
+        level: 0,
+        color: new T.Color()
+          .set([0x6a5945, 0x7a7356, 0x5a503e, 0x877963][i % 4])
+          .multiplyScalar(0.55 + random() * 0.6),
+      });
     }
     geometry.setAttribute("color", new T.BufferAttribute(colors, 3));
     geometry.computeVertexNormals();
@@ -307,6 +496,10 @@ export function createFloor(site) {
           }
           tile.setAttribute(name, new T.BufferAttribute(out, itemSize));
         }
+        tile.setAttribute(
+          "refine",
+          new T.BufferAttribute(new Uint8Array((w + 1) * (h + 1)), 1),
+        );
         const mesh = new T.Mesh(tile, mat);
         tile.computeBoundingBox();
         scene.add(mesh);
@@ -314,7 +507,18 @@ export function createFloor(site) {
       }
     }
     geometry.dispose();
-    floor.cull = (position, visibility = 50) => {
+    const detail = nearReef(
+      scene,
+      patches,
+      bound,
+      step,
+      n,
+      chunk,
+      heights,
+      weights,
+    );
+    floor.cull = (position, visibility = 50, refine = true) => {
+      detail(position, refine);
       // At three visibility lengths less than 0.06% of the surface colour
       // reaches the eye. Keep a full shadow frustum and exposed coastline.
       const range = Math.min(105, Math.max(37, 3.15 * visibility));
@@ -326,33 +530,15 @@ export function createFloor(site) {
     };
     const stone = new T.MeshLambertMaterial({ vertexColors: true });
     cover(stone);
-    const forms = [[], [], []];
-    const obj = new T.Object3D();
-    for (let i = 0; i < 1400; i++) {
-      const x = (random() - 0.5) * site.radius * 1.65,
-        z = (random() - 0.5) * site.radius * 1.65;
-      if (underShip(x, z)) continue;
-      const isRock = floor.rock(x, z);
-      if (!isRock && random() < 0.73) continue;
-      const r = 0.13 + random() ** 3 * (isRock ? 0.92 : 0.45);
-      obj.position.set(x, floor(x, z) - r * 0.18, z);
-      obj.scale.set(r * 1.35, r * 0.72, r);
-      obj.rotation.set(random() * 0.4, random() * 6.28, random() * 0.42);
-      obj.updateMatrix();
-      forms[i % forms.length].push({
-        matrix: obj.matrix.clone(),
-        position: obj.position.clone(),
-        radius: r * 1.78,
-        close: Math.min(18, 2.4 + 19 * r),
-        level: 0,
-        color: new T.Color()
-          .set([0x6a5945, 0x7a7356, 0x5a503e, 0x877963][i % 4])
-          .multiplyScalar(0.55 + random() * 0.6),
-      });
-    }
     const stones = forms.map((items, form) =>
       stoneBatches(scene, stone, items, form, noise),
     );
+    // Shelters chosen after the reef grows use the same mapped stone,
+    // culling and three detail levels as the original scree.
+    floor.addShelterStones = (items) => {
+      if (items.length)
+        stones.push(stoneBatches(scene, stone, items, 1, noise));
+    };
   };
   return floor;
 }

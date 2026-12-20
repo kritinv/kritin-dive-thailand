@@ -1,6 +1,6 @@
 # Koh Tachai Pinnacle
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L255)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L256)
 
 ## Observed on film
 
@@ -27,6 +27,12 @@ Additional references from the site notes
 - [DivePhotoGuide](https://www.divephotoguide.com/underwater-photography-travel/article/underwater-photographers-guide-similan-islands-surin-islands/)
 - [IUCN assessment](https://sharkrayareas.org/portfolio-item/similan-surin-archipelago-isra/)
 - [Bubble Vision](https://www.youtube.com/watch?v=l9p_5uUDYKI)
+- [giant moray photographed by Huw Penson](https://www.bigbluedivingkhaolak.com/marine-life/violet-gaze/)
+- [second dive account](https://news2day.co.kr/article/20240520500164?site_preference=mobile)
+- [FAO field guide](https://www.fao.org/4/i2741e/i2741e10a.pdf#page=46)
+- [Underwater Asia](https://underwaterasia.info/reefspotter/moray-eel)
+- [California moray account](https://www.aquariumofpacific.org/onlinelearningcenter/species/california_moray)
+- [kinematic study in eels](https://pure.rug.nl/ws/portalfiles/portal/62752357/How_the_body_contributes_to_the_wake_in_undulatory_fish_swimming.pdf#page=5)
 - [Andy’s Scuba Diving](https://andyscubadiving.com/similans-dive-sites-thailand/similans-dive-sites-koh-tachai/)
 - [The Smiling Seahorse trip report](https://www.thesmilingseahorse.com/2025/18-feb-2025-7-days-north-andaman-diving-surin-and-similan-national-parks/)
 - [schooling fish film’s chapter at 4:53](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=293s)

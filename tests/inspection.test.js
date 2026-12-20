@@ -56,7 +56,7 @@ test("opaque hull geometry blocks a species label", () => {
 
 test("every site has a roster and all expanded profiles are discoverable", () => {
   const rosters = Object.values(siteRosters);
-  assert.equal(rosters.length, 48);
+  assert.equal(rosters.length, 53);
   for (const [swimmers, macro, reef] of rosters) {
     assert.ok(swimmers.length > 0 && reef.length > 0);
     for (const entries of [swimmers, macro, reef])

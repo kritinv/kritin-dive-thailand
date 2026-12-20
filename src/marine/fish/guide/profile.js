@@ -1,3 +1,4 @@
+import { reefShark } from "./reef-sharks.js";
 import { regionalFish, livery } from "../regional/anatomy.js";
 import {
   boxfishBody,
@@ -13,7 +14,6 @@ import {
   pipe,
   seahorse,
   pelagic,
-  shark,
   disc,
   benthic,
   bottomFish,
@@ -22,8 +22,8 @@ import {
 // Body, eye position, eye radius, stroke family, amplitude and maximum fin span.
 // Models without paired fins use a span of zero.
 const outlines = {
-  eel: [moray(false), 0.438, 0.014, 0.009, "school", 0.172, 0],
-  ribbon: [moray(true), 0.438, 0.009, 0.007, "school", 0.184, 0],
+  eel: [moray(false), 0.438, 0.014, 0.009, "eel", 0.105, 0],
+  ribbon: [moray(true), 0.438, 0.009, 0.007, "eel", 0.114, 0],
   pipe: [pipe("pipe"), 0.263, 0.007, 0.01, "reef", 0.033, 0],
   ghost: [pipe("ghost"), 0.263, 0.012, 0.017, "reef", 0.019, 0],
   cornet: [pipe("cornet"), 0.263, 0.004, 0.007, "reef", 0.065, 0],
@@ -41,7 +41,6 @@ const outlines = {
   mahi: [pelagic("mahi"), 0.398, 0.012, 0.024, "trevally", 0.115, 0.14312],
   sail: [pelagic("sail"), -0.105, 0.008, 0.012, "tuna", 0.089, 0.10896],
   tuna: [tunaBody, 0.379, 0.013, 0.019, "tuna", 0.12, 0.101],
-  shark: [shark, 0.403, 0.019, 0.011],
   bamboo: [leopardShark, 0.438, 0.01, 0.009],
   whipray: [disc("whipray"), 0.252, 0.031, 0.017],
   eagle: [disc("eagle"), 0.228, 0.017, 0.012],
@@ -49,7 +48,6 @@ const outlines = {
   devil: [disc("devil"), 0.207, 0.011, 0.009],
 };
 const detail = {
-  "Triaenodon obesus": "if(y>.163 || (x<-.41 && y>.081))color=ivory;",
   "Echidna nebulosa": "color=mix(color,lemon,freckles(p.xy*29.,.147)*.92);",
   "Rhinomuraena quaesita": "if(y>.016||x>.457) color=lemon;",
   "Gymnothorax flavimarginatus": "if(y>.029&&skinSection<.5)color=lemon;",
@@ -143,6 +141,18 @@ export function guideFish({ shape, body, accent, mark, ...record }) {
             ? 0.278
             : 0.1 + 0.33 * length,
   };
+  if (shape === "shark") {
+    const { build, paint, spine } = reefShark(id);
+    return reefResident({
+      ...fields,
+      build,
+      paint,
+      hovering: false,
+      pursuit: true,
+      period: 1 / spine.hz,
+      spine: { ...leopard.spine, ...spine, size: length },
+    });
+  }
   const custom = outlines[shape];
   if (!custom) {
     const f = regionalFish({
@@ -166,6 +176,14 @@ export function guideFish({ shape, body, accent, mark, ...record }) {
   }
   const [build, x, y, r, mode, amplitude, span] = custom;
   const markings = livery(body, accent, mark, 1, 1, detail[id] || "");
+  const eelDetail =
+    mode === "eel"
+      ? `
+    color*=1.-.78*spot(.0015,abs(y+.004+.036*abs(x-.478)))*smoothstep(.407,.434,x);
+    color*=1.-.87*spot(.0023,length((p.xy-vec2(.323,.002))*vec2(1.,.38)));
+    if(x<.32 && abs(y)>.026)color*=.84+.087*cos(x*714.);
+  `
+      : "";
   const eye =
     shape === "sole"
       ? "if(y>0.)color=eye(color,(vec2(x,z)-vec2(.321,.067))/.021);"
@@ -187,8 +205,8 @@ export function guideFish({ shape, body, accent, mark, ...record }) {
           spine: {
             ...leopard.spine,
             size: length,
-            hz: shape === "shark" ? 0.71 : 0.65,
-            flex: shape === "shark" ? 0.54 : 0.82,
+            hz: 0.65,
+            flex: 0.82,
           },
         }
       : wings
@@ -196,6 +214,7 @@ export function guideFish({ shape, body, accent, mark, ...record }) {
         : { gait: [mode, amplitude, 0.52, span] }),
     paint:
       markings +
+      eelDetail +
       (wings ? "if(y<-.003)color=ivory;if(x<-.253)color=ink;" : "") +
       eye,
   });

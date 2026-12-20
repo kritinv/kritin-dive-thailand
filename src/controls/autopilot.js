@@ -13,7 +13,9 @@ export function createAutopilot(party, swimmer) {
   const aim = new Vector3(),
     drive = new Vector3(),
     tangent = new Vector3();
-  const attempt = new Vector3();
+  const attempt = new Vector3(),
+    shoulder = new Vector3(),
+    candidate = new Vector3();
   let active = false,
     complete = false,
     status = "Off";
@@ -31,7 +33,7 @@ export function createAutopilot(party, swimmer) {
     pitch = tilt;
     refresh = freeLook = dwell = speed = 0;
     focus = -1;
-    party.waitForPlayer = !party.entering && diver.distanceTo(lead) > 5;
+    party.waitForPlayer = !party.entering && diver.distanceTo(lead) > 7;
   }
   function stop(reason = "Off") {
     active = false;
@@ -115,7 +117,14 @@ export function createAutopilot(party, swimmer) {
     }
     aim.sub(diver);
     const flat = hypot(aim.x, aim.z);
-    const yaw = flat > 0.35 ? atan2(aim.x, -aim.z) : heading;
+    let yaw = flat > 0.35 ? atan2(aim.x, -aim.z) : heading;
+    // Frame the lead off-centre. At a lookout, only pan away if the
+    // diver would otherwise obscure the subject straight ahead.
+    if (flat > 0.35 && trail.length === 1) {
+      const bearing = atan2(lead.x - diver.x, diver.z - lead.z);
+      const margin = MathUtils.smoothstep(cos(bearing - yaw), 0.93, 0.998);
+      yaw -= 0.21 * margin * MathUtils.smoothstep(flat, 0.35, 1.8);
+    }
     const angle = yaw - heading;
     const diff = atan2(sin(angle), cos(angle));
     heading += clamp(diff * (1 - Math.exp(-dt * 2.6)), -dt * 1.07, dt * 1.07);
@@ -123,12 +132,33 @@ export function createAutopilot(party, swimmer) {
     pitch = damp(pitch, clamp(tilt, -1.17, 0.94), 2.4, dt);
   }
 
+  // A guide doubling back from a lookout can otherwise swim right across
+  // the mask. Back-fin into a clear lane on either side of the return leg.
+  function makeRoom(diver, gap) {
+    tangent.subVectors(diver, lead).normalize();
+    const strength = MathUtils.smoothstep(3.4 - gap, 0, 1.3);
+    shoulder.set(tangent.z, 0, -tangent.x);
+    if (shoulder.lengthSq() < 0.04) shoulder.set(cos(heading), 0, sin(heading));
+    else shoulder.normalize();
+    for (const side of [0.85, -0.85, 0]) {
+      candidate
+        .copy(diver)
+        .addScaledVector(tangent, 0.68)
+        .addScaledVector(shoulder, side);
+      if (clear(diver, candidate) && clear(candidate, lead)) {
+        tangent.subVectors(candidate, diver).normalize();
+        return strength * 1.27;
+      }
+    }
+    return 0;
+  }
+
   function step(diver, dt, current) {
     if (!active || party.entering || dt <= 0) return;
     const gap = track(diver, dt);
     if (!active) return;
-    party.waitForPlayer = gap > (party.waitForPlayer ? 3.25 : 5.6);
-    const watching = team.holding && gap < 3.1 && trail.length === 1;
+    party.waitForPlayer = gap > (party.waitForPlayer ? 5.6 : 7.5);
+    const watching = team.holding && gap < 5.25 && trail.length === 1;
     focus = min(
       team.stops.length - 1,
       max(0, team.index - Number(team.holding)),
@@ -143,20 +173,26 @@ export function createAutopilot(party, swimmer) {
 
     // Let the swimmer turn and fin into the current. Constrain progress to
     // the cleared segment so inertia cannot take a corner through the hull.
-    const buffer = trail.length > 1 ? 0 : watching ? 1.72 : 2.12;
+    const buffer =
+      trail.length > 1 ? (team.holding ? 0 : 3.45) : watching ? 3.48 : 4.25;
     const pace = 1.68 + current.length() * 1.3;
-    const target = clamp(
+    let target = clamp(
       (gap - buffer) * 1.55,
       0,
       party.waitForPlayer ? 2.08 : pace * 0.93,
     );
     tangent.subVectors(trail[0], diver);
-    const distance = tangent.length();
+    let distance = tangent.length();
     tangent.normalize();
+    const room = trail.length === 1 && gap < 3.4 && diver.y < -1;
+    if (room) {
+      target = makeRoom(diver, gap);
+      distance = target ? 1 : 0;
+    }
     drive.copy(tangent).multiplyScalar(target).sub(current);
     const h = swimmer.heading;
     const yaw =
-      target > 0.35 && hypot(drive.x, drive.z) > 0.18
+      !room && target > 0.35 && hypot(drive.x, drive.z) > 0.18
         ? atan2(drive.x, -drive.z)
         : heading;
     const forward = drive.x * sin(h) - drive.z * cos(h);
@@ -177,6 +213,7 @@ export function createAutopilot(party, swimmer) {
     speed = damp(speed, clamp(thrust, 0.3 * target, 1.14 * target), 5.5, dt);
     const length = min(distance, dt * speed);
     attempt.copy(diver).addScaledVector(tangent, length);
+    team.resolveContact?.(attempt, diver, swimmer, dt);
     if (team.blocked(attempt, 0.5)) {
       rejoin(diver);
       return;

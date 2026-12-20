@@ -220,3 +220,19 @@ test("both Ran scenes include the hard corals recorded by the Pathew survey", ()
     assert.ok(names.some((s) => s.startsWith("Acropora ")));
   }
 });
+
+test("Ran Ped keeps a submerged route through the arch and separate southeast apron", () => {
+  const site = sites.find((s) => s.index === 41);
+  const bed = createFloor(site),
+    reef = new Scene();
+  const resolve = createLandmarks(reef, site, bed, generator(911));
+  for (let x = -40; x < 15; x += 0.25) {
+    assert.ok(bed(x, -7) < -4);
+    const probe = new Vector3(x, -2, -7);
+    resolve(probe);
+    assert.ok(probe.distanceTo(new Vector3(x, -2, -7)) < 0.001);
+  }
+  assert.ok(bed(55, 55) < -27);
+  assert.ok(specials[41][1] < 0);
+  assert.equal(extraViews(site)[2][0], "Black coral thicket");
+});

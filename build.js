@@ -86,6 +86,7 @@ const read = (file) => readFileSync(file, "utf8");
 const font = (path) =>
   readFileSync("node_modules/" + path + ".woff2").toString("base64");
 const licenses = [
+  "@vercel/analytics",
   "three",
   "@fontsource-variable/manrope",
   "@fontsource/barlow-condensed",

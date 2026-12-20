@@ -52,7 +52,7 @@ The Koh Rok sketch locates major reef features. The circuit connects the game la
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The regional film shows a single fish beside coral. The setting uses a mixed reef estimate because the exact site is uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **16,036 swimmers**, **212 macro animals** and **18,826 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **16,036 swimmers**, **211 macro animals** and **18,826 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 29. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

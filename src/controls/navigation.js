@@ -11,6 +11,8 @@ export const regions = [
   "North Andaman",
   "South Andaman",
   "Baja California Sur",
+  "Central Atolls",
+  "North Komodo",
 ];
 export function region(site) {
   if ([0, 1, 2, 3, 24, 25, 26].includes(site.index)) return "North Andaman";

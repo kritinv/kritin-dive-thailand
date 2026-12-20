@@ -1,6 +1,6 @@
 # Ran Gai
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 42](../../../src/sites/chumphon.js#L91)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 42](../../../src/sites/chumphon.js#L115)
 
 ## Observed on film
 
@@ -39,7 +39,7 @@ The scene code also cites [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAl
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/chumphon.js#L190) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
+[Entry data](../../../src/sites/chumphon.js#L220) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/)
 
 ## Chart route
 
@@ -53,7 +53,7 @@ Look up from the deep chamber for the heart. Follow the eastern passage to Light
 
 Thai Scuba reports a rise from about 20 m to 10 m. Operators distinguish the heart and Light Cave. Their connecting tunnel and relative bearings are inferred. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/chumphon.js#L168) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/) · [chillpainai.com](https://chillpainai.com/products/4382) · [phuengluangchumphon.com](https://phuengluangchumphon.com/ontour/)
+[Route data](../../../src/sites/chumphon.js#L192) · [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/) · [chillpainai.com](https://chillpainai.com/products/4382) · [phuengluangchumphon.com](https://phuengluangchumphon.com/ontour/)
 
 ## In the simulation
 

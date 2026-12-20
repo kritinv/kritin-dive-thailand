@@ -129,7 +129,7 @@ export function createSurge(scene) {
   return {
     reset,
     push(time, diver, heading, pitch) {
-      if (time - start < 1.32) return false;
+      if (time - start < 0.115) return false;
       start = time;
       surfaced = false;
       pulse.id++;
@@ -141,16 +141,17 @@ export function createSurge(scene) {
     },
     update(time, current, firstPersonCamera = null) {
       const age = time - start;
-      if (age < 0 || age >= 1.8) {
+      if (age < 0 || age >= 1.05) {
         if (start !== -Infinity) reset();
         return;
       }
-      pulse.stroke = age < 0.66 ? Math.sin((age / 0.66) * Math.PI) ** 2 : 0;
-      gloves(age, firstPersonCamera);
-      const t = age / 1.8;
-      const reach = 0.31 + 7.45 * t * (1.72 - 0.72 * t);
+      pulse.stroke = age < 0.39 ? Math.sin((age / 0.39) * Math.PI) ** 2 : 0;
+      // Fast catch, longer relaxed recovery. Further presses interrupt either phase.
+      gloves(Math.min(age * 1.63, 0.255 + age * 0.84), firstPersonCamera);
+      const t = age / 1.05;
+      const reach = 0.31 + 8.2 * t * (1.72 - 0.72 * t);
       pulse.radius = 0.51 + reach * 0.36;
-      pulse.power = Math.min(1, age * 7) * (1 - t ** 3) * 1.43;
+      pulse.power = Math.min(1, 0.52 + age * 13) * (1 - t ** 3) * 1.68;
       cloud.position
         .copy(pulse.origin)
         .addScaledVector(pulse.forward, reach)

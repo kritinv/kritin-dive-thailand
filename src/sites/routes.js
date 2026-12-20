@@ -1,3 +1,4 @@
+import { driftRoutes } from "./drift.js";
 import { chumphonRoutes } from "./chumphon.js";
 import { samaeSanRoutes } from "./samae-san.js";
 import { bajaRoutes } from "./baja.js";
@@ -9,6 +10,7 @@ export const routes = {
   ...chumphonRoutes,
   ...samaeSanRoutes,
   ...bajaRoutes,
+  ...driftRoutes,
   // Richelieu Rock
   0: {
     order: [1, 2, 3, 4, 0],

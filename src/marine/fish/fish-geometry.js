@@ -10,10 +10,13 @@ function smoothProfile(rings) {
     const a = rings[i],
       b = rings[i + 1];
     const middle = a.map((v, j) => {
-      const d = b[j] - v;
-      const before = i ? slope(v - rings[i - 1][j], d) : d;
-      const after = i + 2 < rings.length ? slope(d, rings[i + 2][j] - b[j]) : d;
-      return 0.5 * (v + b[j]) + 0.125 * (before - after);
+      const d = (b[j] ?? 0) - v;
+      const before = i ? slope(v - (rings[i - 1][j] ?? 0), d) : d;
+      const after =
+        i + 2 < rings.length
+          ? slope(d, (rings[i + 2][j] ?? 0) - (b[j] ?? 0))
+          : d;
+      return 0.5 * (v + (b[j] ?? 0)) + 0.125 * (before - after);
     });
     result.push(a, middle);
   }
@@ -33,7 +36,10 @@ function animalGeometry(build, keepFins = false) {
   let part = 0;
 
   function loft(rings, axis = "x", sides = 10) {
-    if (keepFins) rings = smoothProfile(rings);
+    // Smooth the full-resolution flank and fork even on a dense school.
+    // The medium index buffer skips inserted stations to keep its cost.
+    const subdivided = keepFins || part < 2;
+    if (subdivided) rings = smoothProfile(rings);
     const base = vertices.length / 3;
     for (let i = 0; i < rings.length; i++) {
       const [station, high, low, width, offset = 0] = rings[i];
@@ -86,7 +92,7 @@ function animalGeometry(build, keepFins = false) {
     // At distance only the silhouette is visible. Reuse alternate stations
     // of the torso and a thin tail so even large shoals stay inexpensive.
     if (part++ < 2 || (keepFins && axis === "y")) {
-      const stride = (part === 1 ? 2 : 1) * (keepFins ? 2 : 1);
+      const stride = (part === 1 ? 2 : 1) * (subdivided ? 2 : 1);
       for (let ring = stride; ring < rings.length; ring += stride) {
         for (let j = 0; j < sides; j += 2) {
           const a = base + ring * sides + j;

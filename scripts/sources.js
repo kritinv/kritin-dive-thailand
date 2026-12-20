@@ -9,7 +9,7 @@ import { dirname, resolve } from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { sites } from "../src/sites/sites.js";
-import { sitesForCountry } from "../src/sites/country-view.js";
+import { countries, sitesForCountry } from "../src/sites/country-view.js";
 import { mapEvidence } from "../src/sites/site-scores.js";
 import { defaults } from "../src/controls/conditions.js";
 import { addGuideCoverage, sitePath, siteSources } from "./site-sources.js";
@@ -55,6 +55,7 @@ const status = {
   "reef-schools.md": "Reef school records",
   "thai-additions.md": "Thai fish identification and occurrence",
   "baja.md": "Baja California Sur site notes",
+  "drift.md": "Maldives and Komodo drift notes",
   "fin-motion.md": "Bony fish motion",
   "manta-motion.md": "Manta movement",
   "shark-motion.md": "Shark movement",
@@ -251,12 +252,12 @@ const assessments = [
   "",
   "Numbers follow **Top dives** within each country. The stars measure support for the current map. Each site links to its sources. The columns below show where further work is needed.",
 ];
-for (const mexico of [false, true]) {
-  const list = sitesForCountry(mexico);
+for (const country of countries) {
+  const list = sitesForCountry(country);
   const ready = list.filter((site) => mapEvidence(site).score >= 4).length;
   assessments.push(
     "",
-    "### " + (mexico ? "Mexico" : "Thailand"),
+    "### " + country,
     "",
     ready + " of " + list.length + " maps score at least four stars.",
     "",

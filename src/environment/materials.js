@@ -33,9 +33,11 @@ const diverFinish = `
   // Surface detail stays in bind space as the skinned limbs turn. Resolve
   // the finer weave only when its thread spacing exceeds the pixel footprint.
   float cloth = 1.-step(.5,equipmentKind);
-  float glass = step(2.5,equipmentKind);
-  float metal = step(1.5,equipmentKind)-glass;
-  float rubber = 1.-cloth-glass-metal;
+  float hair = step(4.5,equipmentKind);
+  float skin = step(3.5,equipmentKind)-hair;
+  float glass = step(2.5,equipmentKind)-skin-hair;
+  float metal = step(1.5,equipmentKind)-glass-skin-hair;
+  float rubber = 1.-cloth-glass-metal-hair-skin;
   float micro = 1.-smoothstep(.00065,.003,px);
   float threads = sin((p.z+p.x+.35*p.y)*1420.)*
                   sin((p.z-p.x-.66*p.y)*1240.)*micro;
@@ -64,14 +66,18 @@ const diverFinish = `
   vec3 gradient=du*dFdx(relief)+dv*dFdy(relief);
   normal=normalize(normal-gradient*sign(jacobian)/max(abs(jacobian),1.e-10));
   // Different finishes share one draw. Narrow highlights follow the tank
-  // and wet lens. A rubber pocket or fabric hood scatters the same light.
+  // and wet lens. A rubber pocket or wetsuit collar scatters the same light.
   vec3 reflected=reflect(-eyeDir,normal)*mat3(viewMatrix);
   float horizon=smoothstep(-.09,.43,reflected.y);
   float sheen=pow(max(0.,dot(reflected,normalize(vec3(.14,.78,.44)))),17.);
   vec3 waterSky=mix(vec3(.019,.034,.039),vec3(.39,.69,.84),horizon);
   diffuseColor.rgb += (metal*(.075+.19*fresnel)+glass*(.26+.49*fresnel))
     *waterSky+vec3(.84,.95,1.)*sheen*(.16*metal+.24*glass);
-  specularStrength*=.28*cloth+.76*rubber+2.4*metal+3.2*glass;
+  float strands=sin(1450.*p.x+16.*sin(p.z*33.))*micro;
+  diffuseColor.rgb*=1.+skin*.12*grain+hair*(.22*strands+.34*wear);
+  diffuseColor.rgb+=hair*vec3(.057,.046,.037)*(.21+fresnel+sheen*.67)
+                       +skin*vec3(.038,.014,.009)*edge;
+  specularStrength*=.28*cloth+.76*rubber+2.4*metal+3.2*glass+.35*skin+.38*hair;
 `;
 export function weatherEquipment(material, kind) {
   material.customProgramCacheKey = () => "finish-" + kind;

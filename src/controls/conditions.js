@@ -1,3 +1,4 @@
+import { driftConditions } from "../sites/drift.js";
 import { localMonth } from "../marine/encounters.js";
 import { chartOffset } from "../sites/approach.js";
 import { chumphonConditions } from "../sites/chumphon.js";
@@ -49,7 +50,13 @@ const presets = [
   [23, 0.28, 230, 0x1753bc, 95, 28],
   [8, 0.38, 195, 0x43acaa, 91, 87],
 ];
-Object.assign(presets, chumphonConditions, samaeSanConditions, bajaConditions);
+Object.assign(
+  presets,
+  chumphonConditions,
+  samaeSanConditions,
+  bajaConditions,
+  driftConditions,
+);
 
 // School size relative to a very busy day at this site. See docs/fish-density.md
 // for the evidence and limits of each estimate. Seasonal presence is separate.
@@ -102,6 +109,11 @@ export const typicalFish = {
   45: 70, // Los Islotes
   46: 75, // El Bajo
   47: 70, // El Cantil
+  48: 70,
+  49: 75,
+  50: 65,
+  51: 80,
+  52: 60,
 };
 
 export function defaults(site) {
@@ -116,7 +128,10 @@ export function defaults(site) {
     sun,
     particles,
     fish: 100,
-    month: localMonth(Date.now(), site.sea === "Gulf of California" ? -7 : 7),
+    month: localMonth(
+      Date.now(),
+      site.utcOffset ?? (site.sea === "Gulf of California" ? -7 : 7),
+    ),
     showcase: true,
     buoyancy: 0,
   };

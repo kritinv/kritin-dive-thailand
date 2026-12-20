@@ -96,4 +96,41 @@ export function drawIsobaths(ctx, depths, n, rotation = 0) {
     ctx.restore();
   }
   ctx.restore();
+  let paths;
+  return (g, scale) => {
+    if (!paths) {
+      paths = [new Path2D(), new Path2D()];
+      for (const [depth, segmentsAtDepth] of segments) {
+        const path = paths[depth % 10 === 0 ? 1 : 0];
+        for (let i = 0; i < segmentsAtDepth.length; i += 4) {
+          path.moveTo(segmentsAtDepth[i], segmentsAtDepth[i + 1]);
+          path.lineTo(segmentsAtDepth[i + 2], segmentsAtDepth[i + 3]);
+        }
+      }
+    }
+    g.save();
+    g.lineCap = "round";
+    g.strokeStyle = "#9eead75e";
+    g.lineWidth = 0.8 / scale;
+    g.stroke(paths[0]);
+    g.strokeStyle = "#bdfff7a8";
+    g.lineWidth = 1.45 / scale;
+    g.stroke(paths[1]);
+    g.font = "650 11px Manrope,sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillStyle = "#d7fff6";
+    g.strokeStyle = "#093746";
+    g.lineWidth = 3;
+    for (const { x, y, depth } of labels) {
+      g.save();
+      g.translate(x, y);
+      g.rotate(rotation);
+      g.scale(1 / scale, 1 / scale);
+      g.strokeText(depth + " m", 0, 0);
+      g.fillText(depth + " m", 0, 0);
+      g.restore();
+    }
+    g.restore();
+  };
 }

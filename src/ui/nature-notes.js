@@ -13,6 +13,21 @@ function note(pattern, text, url = fieldGuide) {
 }
 
 note(
+  /^black coral$/i,
+  "Look for branching colonies along the southern slope of Ran Ped around 15 m, where schools of fusiliers pass.",
+  "https://thai-scuba.com/wp/project/ko-ran-ped-gallery/",
+);
+note(
+  /scalloped hammerhead|sphyrna lewini/i,
+  "Dawn schools once gathered off Madivaru. The Showcase school recreates those historical reports. Even single scalloped hammerheads are now rare here.",
+  "https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7",
+);
+note(
+  /grey reef shark|carcharhinus amblyrhynchos/i,
+  "Grey reef sharks often gather in daylight, then separate to hunt at night. Look for the black rim along the trailing edge of the tail.",
+  museum + "grey-reef-shark/",
+);
+note(
   /whale shark|rhincodon typus/i,
   "A whale shark filters tiny plankton from the water as it feeds.",
   "https://sanctuaries.noaa.gov/magazine/4/sharks-in-sanctuaries/",

@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 48 scenes. The repository cites **1222 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 53 scenes. The repository cites **1268 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -58,6 +58,11 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | 45 | [Los Islotes](sites/baja-california-sur/45-los-islotes.md) | [California Diving News](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) | [Site guide](baja.md#45--los-islotes) | [15 m](visibility.md) |
 | 46 | [El Bajo](sites/baja-california-sur/46-el-bajo.md) | [Cortez Club](https://cortezclub.com/dive-sites/) | [Site guide](baja.md#46--el-bajo) | [21 m](visibility.md) |
 | 47 | [El Cantil](sites/baja-california-sur/47-el-cantil.md) | [Adventures in Baja](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) | [Site guide](baja.md#47--el-cantil) | [16 m](visibility.md) |
+| 48 | [Miyaru Kandu](sites/central-atolls/48-miyaru-kandu.md) | [Maldives Protected Areas](https://protectedareas.environment.gov.mv/en/protected-areas/miyaru-kandu) | [Site guide](drift.md#48--miyaru-kandu) | [23 m](visibility.md) |
+| 49 | [Kandooma Thila](sites/central-atolls/49-kandooma-thila.md) | [DivePoint illustrated guide, p. 36](https://divepoint-maldives.com/wp-content/uploads/2024/01/All-dive-sites-Rannalhi-compressed.pdf#page=36) | [Site guide](drift.md#49--kandooma-thila) | [22 m](visibility.md) |
+| 50 | [The Cauldron](sites/north-komodo/50-the-cauldron.md) | [Komodo Dive Center](https://www.komododivecenter.com/diving/dive-sites/) | [Site guide](drift.md#50--the-cauldron) | [19 m](visibility.md) |
+| 51 | [Castle Rock](sites/north-komodo/51-castle-rock.md) | [PADI and Dive Komodo](https://travel.padi.com/dive-site/indonesia/castle-rock/) | [Site guide](drift.md#51--castle-rock) | [25 m](visibility.md) |
+| 52 | [Hammerhead Point](sites/central-atolls/52-hammerhead-point.md) | [Eastern Rasdhoo Atoll, p. 7](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) | [Site guide](drift.md#52--hammerhead-point) | [28 m](visibility.md) |
 
 ## Link register
 
@@ -65,18 +70,21 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | --- | --- | --- |
 | [advanceddivermagazine.com](https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L194) |
 | [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L216) · [baja.js](../src/sites/baja.js#L208) |
+| [alertdiver.eu](https://alertdiver.eu/en_US/articles/efficient-propulsion-techniques/) | See source notes | [boats observations](boats.md) |
 | [amazingthailand.com](https://amazingthailand.com/similan-islands) | See source notes | [Coast and surface references](coast.md) |
 | [andyscubadiving.com](https://andyscubadiving.com/similans-dive-sites-thailand/similans-dive-sites-koh-tachai/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [animaldiversity.org](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [anyflip.com](https://anyflip.com/wrgwc/cfvs/basic) | See source notes | [Fish reports and indexed captions](fish.md) · [Losin field identifications](losin-fish.md) · [Losin underwater surveys](losin-review.md) · [Regional reef fishes](reef-fish.md) · [Encounter labels](sightings.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L9) |
-| [aquarium.org](https://aquarium.org/animals/banded-coral-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L424) |
+| [aquarium.org](https://aquarium.org/animals/banded-coral-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L439) |
 | [aquarium.org](https://aquarium.org/animals/sarcophyton-coral/) | See source notes | [Macro and reef evidence](reef.md) |
-| [australian.museum](https://australian.museum/learn/animals/fishes/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L156) |
+| [aquatec.wordpress.com](https://aquatec.wordpress.com/wp-content/uploads/2012/02/procedurespreviewv1_1.pdf#page=9) | See source notes | [boats observations](boats.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L171) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/axilspot-hogfish-bodianus-axillaris-bennett-1831/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/bigeye-barracuda-sphyraena-forsteri-cuvier-1829/) | See source notes | [Barracuda field marks](barracudas.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/bigeye-trevally-caranx-sexfasciatus-quoy-gaimard-1825/) | See source notes | [Seasonal wildlife model](encounters.md) · [Fish reports and indexed captions](fish.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/blacktip-rockcod-epinephelus-fasciatus-forsskal-1775/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/blue-spotted-rockcod-cephalopholis-cyanostigma-valenciennes-1828/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/bull-shark-carcharhinus-leucas-valenciennes-1839/) | See source notes | [Shark movement](shark-motion.md) · [reef-sharks.js](../src/marine/fish/guide/reef-sharks.js#L3) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/dogtooth-tuna-gymnosarda-unicolor-ruppell-1838/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/greenblotch-parrotfish-scarus-quoyi/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/longfin-batfish-platax-pinnatus/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
@@ -85,13 +93,14 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [australian.museum](https://australian.museum/learn/animals/fishes/redbreast-maori-wrasse-cheilinus-fasciatus/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/regal-demoiselle-neopomacentrus-cyanomos/) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/spotted-rabbitfish-siganus-punctatus/) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/whitetip-reef-shark-triaenodon-obesus-ruppell-1837/) | See source notes | [Shark movement](shark-motion.md) · [reef-sharks.js](../src/marine/fish/guide/reef-sharks.js#L4) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/why-are-they-called-triggerfishes/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [authors.library.caltech.edu](https://authors.library.caltech.edu/records/jkjy2-gb368) | See source notes | [Diving audio notes](sound.md) |
 | [bajadiving.com](https://bajadiving.com/isla-espiritu-santo/) | See source notes | [Baja California Sur site notes](baja.md) |
 | [bangtaodive.com](https://bangtaodive.com/southtip-racha-noi/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L126) |
 | [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/TE888.pdf#page=18) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L184) |
 | [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L207) |
-| [bigbluelog.blogspot.com](https://bigbluelog.blogspot.com/2013/10/latest-news-october-2013.html) | See source notes | [Wildlife notes](sattakut.md) · [entries.js](../src/sites/entries.js#L94) |
+| [bigbluelog.blogspot.com](https://bigbluelog.blogspot.com/2013/10/latest-news-october-2013.html) | See source notes | [Wildlife notes](sattakut.md) · [entries.js](../src/sites/entries.js#L96) |
 | [biogeodb.stri.si.edu](https://biogeodb.stri.si.edu/sftep/en/thefishes/species/271) | See source notes | [Baja California Sur site notes](baja.md) · [munks-pygmy-devil-ray.js](../src/marine/baja/munks-pygmy-devil-ray.js#L4) |
 | [bioobs.fr](https://bioobs.fr/blog/fiche-espece/1916/) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [blog.padi.com](https://blog.padi.com/koh-tao-marine-life/) | See source notes | [Encounter labels](sightings.md) |
@@ -100,12 +109,13 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [bophutdiving.com](https://bophutdiving.com/leam-thian/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L91) |
 | [cadivingnews.com](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L115) · [baja.js](../src/sites/baja.js#L181) · [shoal-records.js](../src/sites/shoal-records.js#L206) |
 | [cemacs.usm.my](https://cemacs.usm.my/images/Field_Guide_to_the_Jellyfish_of_Western_Pacific.pdf#page=58) | See source notes | [Jellyfish references](jellyfish.md) |
-| [changdiving.com](https://changdiving.com/en/dive-sites/hin-raab-south/) | See source notes | [Gulf site audit](gulf-audit.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) · [Encounter labels](sightings.md) · [routes.js](../src/sites/routes.js#L333) |
-| [changdiving.com](https://changdiving.com/en/dive-sites/htms-chang-wreck/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L115) |
+| [changdiving.com](https://changdiving.com/en/dive-sites/hin-raab-south/) | See source notes | [Gulf site audit](gulf-audit.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) · [Encounter labels](sightings.md) · [routes.js](../src/sites/routes.js#L335) |
+| [changdiving.com](https://changdiving.com/en/dive-sites/htms-chang-wreck/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L117) |
 | [changdiving.com](https://changdiving.com/en/posts/marine-life-koh-chang/marine-life-green-sea-turtle/) | See source notes | [Wildlife notes](sattakut.md) · [Encounter labels](sightings.md) |
 | [changdiving.com](https://changdiving.com/en/posts/straight-talk/htms-chang-wreck-penetration/) | See source notes | [Wreck notes](wrecks.md) |
 | [changdiving.com](https://changdiving.com/th/dive-sites/htms-chang-wreck/) | See source notes | [Map and evidence review](site-review.md) |
-| [chillpainai.com](https://chillpainai.com/products/4382) | See source notes | [Chumphon reef notes](chumphon.md) · [Reported schools](shoal-records.md) · [chumphon.js](../src/sites/chumphon.js#L185) · [shoal-records.js](../src/sites/shoal-records.js#L193) |
+| [chillpainai.com](https://chillpainai.com/en/products/4382) | See source notes | [Chumphon reef notes](chumphon.md) |
+| [chillpainai.com](https://chillpainai.com/products/4382) | See source notes | [Chumphon reef notes](chumphon.md) · [Reported schools](shoal-records.md) · [chumphon.js](../src/sites/chumphon.js#L215) · [shoal-records.js](../src/sites/shoal-records.js#L193) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2021/09/ONEP_V04.pdf#page=192) | See source notes | [Tuna and large visitors](tuna.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/02/File_vertebrate_Fish_03_070266.pdf#page=113) | See source notes | [Barracuda field marks](barracudas.md) |
 | [chm-thai.onep.go.th](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf) | See source notes | [Additional Thai coral records](additional-corals.md) · [Thai coral records](thai-corals.md) |
@@ -254,27 +264,28 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/cabo_pulmo/biodiversidad.php) | See source notes | [Baja California Sur site notes](baja.md) |
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/islasgc/BCS/ARCHIVOS/INSULARIO/pnaes0709.pdf#page=2) | See source notes | [Baja California Sur site notes](baja.md) · [Encounter labels](sightings.md) · [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L6) |
 | [conanp.gob.mx](https://conanp.gob.mx/conanp/dominios/ramsar/docs/sitios/FIR_RAMSAR/Baja_California_Sur/Parque%20Nacional%20Cabo%20Pulmo/Mexico%20Parque%20Nacional%20Cabo%20Pulmo%20RIS%20S%202008.pdf#page=9) | See source notes | [Baja California Sur site notes](baja.md) · [bottlenose-dolphin.js](../src/marine/baja/bottlenose-dolphin.js#L5) |
-| [conservationdiver.com](https://conservationdiver.com/moorings/) | See source notes | [Wildlife notes](sattakut.md) · [entries.js](../src/sites/entries.js#L23) |
+| [conservationdiver.com](https://conservationdiver.com/moorings/) | See source notes | [Wildlife notes](sattakut.md) · [entries.js](../src/sites/entries.js#L24) |
 | [coralreefs.org](https://coralreefs.org/wp-content/uploads/2022/06/Reef_Encounter_51_lores.pdf#page=68) | See source notes | [Macro and reef evidence](reef.md) |
 | [cortezclub.com](https://cortezclub.com/dive-sites/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L169) · [baja.js](../src/sites/baja.js#L193) · [shoal-records.js](../src/sites/shoal-records.js#L211) |
 | [creativecommons.org](https://creativecommons.org/licenses/by-nc/4.0/) | See source notes | [guide-fishes observations](guide-fishes.md) · [thailand-habitats observations](thailand-habitats.md) · [fish-log.js](../src/ui/fish-log.js#L189) |
-| [creativecommons.org](https://creativecommons.org/licenses/by-sa/4.0/) | Code reference | [species-card.js](../src/ui/species-card.js#L397) |
+| [creativecommons.org](https://creativecommons.org/licenses/by-sa/4.0/) | Code reference | [species-card.js](../src/ui/species-card.js#L411) |
 | [creativecommons.org](https://creativecommons.org/publicdomain/mark/1.0/) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L35) |
 | [creativecommons.org](https://creativecommons.org/publicdomain/zero/1.0/) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L37) |
 | [data.source.coop](https://data.source.coop/cboettig/fishbase/fb/v26.06/parquet/country.parquet) | See source notes | [guide-fishes observations](guide-fishes.md) · [thailand-habitats observations](thailand-habitats.md) |
 | [data.source.coop](https://data.source.coop/cboettig/fishbase/fb/v26.06/parquet/species.parquet) | See source notes | [guide-fishes observations](guide-fishes.md) · [thailand-habitats observations](thailand-habitats.md) |
 | [data.source.coop](https://data.source.coop/cboettig/fishbase/fb/v26.06/parquet/synonyms.parquet) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
-| [decapoda.nhm.org](https://decapoda.nhm.org/pdfs/27678/27678.pdf#page=128) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L429) |
+| [decapoda.nhm.org](https://decapoda.nhm.org/pdfs/27678/27678.pdf#page=128) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L444) |
 | [dgd.xmu.edu.cn](https://dgd.xmu.edu.cn/Fish.asp?id=41) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [divehappy.com](https://divehappy.com/diving-htms-chang-and-alahambra-rock-march-2021/) | See source notes | [Typical school sizes](fish-density.md) · [gulf observations](references-gulf.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L53) · [chang.js](../src/sites/wrecks/chang.js#L5) |
 | [divehappy.com](https://divehappy.com/thailand/diving-pattayas-shipwrecks/) | See source notes | [outer-gulf observations](references-outer-gulf.md) |
-| [diveoneclub.com](https://diveoneclub.com/en/dive-sites/sail-rock-koh-phangan-thailand) | Code reference | [entries.js](../src/sites/entries.js#L68) |
+| [diveoneclub.com](https://diveoneclub.com/en/dive-sites/sail-rock-koh-phangan-thailand) | Code reference | [entries.js](../src/sites/entries.js#L70) |
 | [divepattaya.com](https://divepattaya.com/koh-chan-dive-site-samae-san-thailand/) | See source notes | [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [outer-gulf observations](references-outer-gulf.md) · [Reported schools](shoal-records.md) · [Encounter labels](sightings.md) · [shoal-records.js](../src/sites/shoal-records.js#L142) |
-| [divepattaya.com](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/) | See source notes | [Wreck evidence](hardeep.md) · [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L192) |
+| [divepattaya.com](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/) | See source notes | [Wreck evidence](hardeep.md) · [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L194) |
 | [divephuket.net](https://divephuket.net/th/king-cruiser-wreck/) | See source notes | [Map and evidence review](site-review.md) |
-| [diverace.com](https://diverace.com/dive-with-us-in-the-similan-islands-11-richelieu-rock/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L35) |
+| [divepoint-maldives.com](https://divepoint-maldives.com/wp-content/uploads/2024/01/All-dive-sites-Rannalhi-compressed.pdf#page=36) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L311) · [shoal-records.js](../src/sites/shoal-records.js#L224) |
+| [diverace.com](https://diverace.com/dive-with-us-in-the-similan-islands-11-richelieu-rock/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L37) |
 | [diverace.com](https://diverace.com/dive-with-us-in-the-similan-islands-4-elephant-head-rock/) | See source notes | [Map and evidence review](site-review.md) |
-| [divewithfin.com](https://divewithfin.com/sites/thailand/chumphon/hin-pae) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L347) |
+| [divewithfin.com](https://divewithfin.com/sites/thailand/chumphon/hin-pae) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L349) |
 | [divinginthailand.blog](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/aow-leuk/) | See source notes | [Visibility guide](visibility.md) |
 | [divinginthailand.blog](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/chumphon-pinnacle/) | See source notes | [Visibility guide](visibility.md) |
 | [divinginthailand.blog](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/marine-life/batfish/) | See source notes | [Tuna and large visitors](tuna.md) |
@@ -288,6 +299,7 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [doris.ffessm.fr](https://doris.ffessm.fr/Especes/Dascyllus-trimaculatus-Demoiselle-a-trois-points-2208) | See source notes | [Inventory reference](wildlife.md) |
 | [doris.ffessm.fr](https://doris.ffessm.fr/Especes/Odonus-niger-Baliste-bleu-2276) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [doris.ffessm.fr](https://doris.ffessm.fr/Especes/Zanclus-cornutus-Idole-maure-2225) | See source notes | [Fish reports and indexed captions](fish.md) |
+| [dragondivekomodo.com](https://dragondivekomodo.com/the-cauldron-shotgun-dive-site-in-komodo/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L323) |
 | [earthwatch.org](https://earthwatch.org/sites/default/files/2023-04/Earthwatch%20volunteer%20fish%20ID%20guide.pdf#page=1) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L9) |
 | [eastcapeadventurepul.wixsite.com](https://eastcapeadventurepul.wixsite.com/eastcapeadventures/el-cantil-ing) | See source notes | [Encounter labels](sightings.md) |
 | [elibrary.tsri.or.th](https://elibrary.tsri.or.th/fullP/RDG5850050/RDG5850050V01/RDG5850050V01_full.pdf#page=57) | See source notes | [Map and evidence review](site-review.md) |
@@ -303,21 +315,22 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [fishbase.se](https://fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Amblyeleotris&SpeciesName=triguttata&print=&sps=) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [fishbase.se](https://fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Devario&SpeciesName=pathirana&print=&sps=) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [fishbase.se](https://fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Naso&SpeciesName=caeruleacauda&print=&sps=) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
-| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L162) |
+| [fishdb.sinica.edu.tw](https://fishdb.sinica.edu.tw/eng/species.php?gen=Remora&spe=remora) | See source notes | [Shark movement](shark-motion.md) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L177) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/124) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/129) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/179) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/18) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/205) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/207) | See source notes | [Marine biology references and example photography](nature-notes.md) |
-| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/family/22) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L333) |
-| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/237) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L409) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/Home/family/22) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L348) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/237) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L424) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/283) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/285) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/45) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/57) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/family/59) | See source notes | [Marine biology references and example photography](nature-notes.md) |
-| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L164) |
+| [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L179) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1022) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [ringtail-surgeonfish.js](../src/marine/fish/disc/ringtail-surgeonfish.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1025) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [whitespotted-surgeonfish.js](../src/marine/fish/disc/whitespotted-surgeonfish.js#L5) |
 | [fishesofaustralia.net.au](https://fishesofaustralia.net.au/home/species/1065) | See source notes | [Additional Andaman survey records](checklist.md) |
@@ -461,17 +474,17 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [fishider.org](https://fishider.org/en/guide/osteichthyes/serranidae) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [fishider.org](https://fishider.org/en/guide/osteichthyes/sphyraenidae/sphyraena-pinguis) | See source notes | [Barracuda field marks](barracudas.md) |
 | [fishlab.faculty.ucdavis.edu](https://fishlab.faculty.ucdavis.edu/wp-content/uploads/sites/397/2017/07/Wainwright-et-al-2002.pdf) | See source notes | [Bony fish motion](fin-motion.md) |
-| [flowergarden.noaa.gov](https://flowergarden.noaa.gov/about/mesophotic.html) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L78) |
+| [flowergarden.noaa.gov](https://flowergarden.noaa.gov/about/mesophotic.html) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L93) |
 | [fontsource.org](https://fontsource.org/fonts/barlow) | See source notes | [Credits and research](credits.md) |
 | [fontsource.org](https://fontsource.org/fonts/barlow-condensed) | See source notes | [Credits and research](credits.md) |
 | [fontsource.org](https://fontsource.org/fonts/manrope) | See source notes | [Credits and research](credits.md) |
 | [freesound.org](https://freesound.org/people/davi-sh/sounds/490661/) | See source notes | [Diving audio notes](sound.md) |
 | [freesound.org](https://freesound.org/people/timsc/sounds/274491/) | See source notes | [Diving audio notes](sound.md) |
 | [github.com](https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/) | Code reference | [species-card.js](../src/ui/species-card.js#L305) |
-| [github.com](https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/${recordPath(site) | Code reference | [atlas.js](../src/ui/atlas.js#L48) |
+| [github.com](https://github.com/kritinv/kritin-dive-thailand/blob/main/docs/sites/${recordPath(site) | Code reference | [atlas.js](../src/ui/atlas.js#L61) |
 | [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-hin-pae/) | See source notes | [Gulf site audit](gulf-audit.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L457) |
-| [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-ko-ngam-yai/) | See source notes | [outer-gulf.js](../src/sites/outer-gulf.js#L407) · [routes.js](../src/sites/routes.js#L340) |
-| [how2scuba.com](https://how2scuba.com/destinations/koh-tao/sites/southwest-pinnacle/) | Code reference | [entries.js](../src/sites/entries.js#L100) |
+| [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-ko-ngam-yai/) | See source notes | [outer-gulf.js](../src/sites/outer-gulf.js#L407) · [routes.js](../src/sites/routes.js#L342) |
+| [how2scuba.com](https://how2scuba.com/destinations/koh-tao/sites/southwest-pinnacle/) | Code reference | [entries.js](../src/sites/entries.js#L102) |
 | [i0.wp.com](https://i0.wp.com/www.mvgiamani.com/wp-content/uploads/2019/07/Racha-Noi-South-Tip-Purple-Coral.jpg?w=800&ssl=1) | See source notes | [andaman observations](references-andaman.md) |
 | [idckohtao.com](https://idckohtao.com/fun-diving-koh-tao/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
 | [iesg.or.th](https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L13) |
@@ -483,27 +496,29 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [iosea-turtles.cms.int](https://iosea-turtles.cms.int/news/names-beneath-surface-stories-koh-taos-sea-turtles) | See source notes | [Tuna and large visitors](tuna.md) |
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/chumphon-pinnacle/) | See source notes | [Geography notes](geography.md) |
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/sail-rock/) | See source notes | [Map and evidence review](site-review.md) |
-| [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L136) |
+| [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L138) |
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/white-rock/) | Code reference | [gulf.js](../src/sites/gulf.js#L56) |
-| [jomtiendivecenter.com](https://jomtiendivecenter.com/hardeep-wreck/) | Code reference | [coral.js](../src/marine/reef/coral.js#L54) |
+| [jomtiendivecenter.com](https://jomtiendivecenter.com/hardeep-wreck/) | Code reference | [coral.js](../src/marine/reef/coral.js#L55) |
 | [jomtiendivecenter.com](https://jomtiendivecenter.com/scuba-diving-in-pattaya/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L138) |
 | [kohtaothailand.com](https://kohtaothailand.com/beaches/hin-wong-bay/) | See source notes | [Coast and surface references](coast.md) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/green-rock/) | Code reference | [gulf.js](../src/sites/gulf.js#L106) |
-| [kohtaothailand.com](https://kohtaothailand.com/dive-sites/hin-pee-wee/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L88) |
-| [kohtaothailand.com](https://kohtaothailand.com/dive-sites/htms-sattakut/) | Code reference | [entries.js](../src/sites/entries.js#L93) |
+| [kohtaothailand.com](https://kohtaothailand.com/dive-sites/hin-pee-wee/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L89) |
+| [kohtaothailand.com](https://kohtaothailand.com/dive-sites/htms-sattakut/) | Code reference | [entries.js](../src/sites/entries.js#L95) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/japanese-gardens/) | Code reference | [gulf.js](../src/sites/gulf.js#L155) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/laem-thian/) | Code reference | [gulf.js](../src/sites/gulf.js#L354) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/shark-island/) | Code reference | [gulf.js](../src/sites/gulf.js#L206) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/southwest-pinnacle/) | Code reference | [gulf.js](../src/sites/gulf.js#L7) |
+| [kritin-dive-thailand.vercel.app](https://kritin-dive-thailand.vercel.app) | Code reference | [analytics.js](../src/ui/analytics.js#L5) |
 | [kritin-dive-thailand.vercel.app](https://kritin-dive-thailand.vercel.app/) | Code reference | [share.js](../src/controls/share.js#L19) |
-| [ksaliveaboard.com](https://ksaliveaboard.com/divesite/east-of-eden/) | See source notes | [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L250) · [routes.js](../src/sites/routes.js#L240) |
-| [lantadiver.com](https://lantadiver.com/diving-in-thailand/dive-sites-koh-lanta/diving-koh-haa/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L267) |
+| [ksaliveaboard.com](https://ksaliveaboard.com/divesite/east-of-eden/) | See source notes | [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L250) · [routes.js](../src/sites/routes.js#L242) |
+| [kuramathidiveclub.com](https://kuramathidiveclub.com/dive-sites/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Visibility guide](visibility.md) · [drift.js](../src/sites/drift.js#L287) |
+| [lantadiver.com](https://lantadiver.com/diving-in-thailand/dive-sites-koh-lanta/diving-koh-haa/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L269) |
 | [lifg.australian.museum](https://lifg.australian.museum/Group.html?groupId=s6c0Kodg&hierarchyId=PVWrQCLG) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [link.springer.com](https://link.springer.com/article/10.1007/s00227-023-04314-0) | See source notes | [Baja California Sur site notes](baja.md) · [munks-pygmy-devil-ray.js](../src/marine/baja/munks-pygmy-devil-ray.js#L6) |
 | [lkcnhm.nus.edu.sg](https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/11/app/uploads/2017/06/48rbz031-053.pdf) | See source notes | [guide-fishes observations](guide-fishes.md) |
-| [localdivers-koh-chang.com](https://localdivers-koh-chang.com/dive-sites/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L325) |
-| [lotusdiving.com](https://lotusdiving.com/chumphon-pinnacle/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L77) |
-| [luna-diving-thailand.com](https://luna-diving-thailand.com/dive-sites/similan-islands/boulder-city/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L248) |
+| [localdivers-koh-chang.com](https://localdivers-koh-chang.com/dive-sites/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L327) |
+| [lotusdiving.com](https://lotusdiving.com/chumphon-pinnacle/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L79) |
+| [luna-diving-thailand.com](https://luna-diving-thailand.com/dive-sites/similan-islands/boulder-city/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L250) |
 | [m.aggressor.com](https://m.aggressor.com/captains-logs-view.php?id=4837) | See source notes | [Map and evidence review](site-review.md) |
 | [manoa.hawaii.edu](https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/pressure) | See source notes | [Diving audio notes](sound.md) |
 | [marinebiodiversity.org.bd](https://marinebiodiversity.org.bd/species/pterocaesio-chrysozona/) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
@@ -517,24 +532,25 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [mexican-fish.com](https://mexican-fish.com/yellow-snapper/) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [myfishgallery.com](https://myfishgallery.com/marine-life/bluelined-hind/) | See source notes | [Inventory reference](wildlife.md) |
 | [myfishgallery.com](https://myfishgallery.com/marinelifedirectories/koh-phi-phi/) | See source notes | [Fish reports and indexed captions](fish.md) |
-| [myfwc.com](https://myfwc.com/research/saltwater/mollusc/other-molluscs/sea-slugs/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L258) |
+| [myfwc.com](https://myfwc.com/research/saltwater/mollusc/other-molluscs/sea-slugs/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L273) |
 | [myscubadivinggearguide.com](https://myscubadivinggearguide.com/scuba-diving-cabo-pulmo-mexico/) | See source notes | [Baja California Sur site notes](baja.md) |
 | [nabejizo.me](https://nabejizo.me/2024/09/22/diving-462/) | Pending | [Review queue](review-queue.md) · [Samae San reef and wreck notes](samae-san.md) |
 | [nas.er.usgs.gov](https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=2553) | See source notes | [reef-specialists observations](reef-specialists.md) |
 | [nas.er.usgs.gov](https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=2844) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
 | [nas.er.usgs.gov](https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=323) | See source notes | [Andaman reef records](regional-fishes.md) |
+| [news2day.co.kr](https://news2day.co.kr/article/20240520500164?site_preference=mobile) | See source notes | [Map and evidence review](site-review.md) |
 | [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/61707/nws/256) | Code reference | [chumphon.js](../src/sites/chumphon.js#L12) |
-| [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/77522/nws/258) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L14) |
+| [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/77522/nws/258) | See source notes | [Chumphon reef notes](chumphon.md) · [Gulf site audit](gulf-audit.md) · [chumphon.js](../src/sites/chumphon.js#L14) |
 | [ngthai.com](https://ngthai.com/environment/82734/koh-losin-through-my-lens/amp/) | See source notes | [Fish reports and indexed captions](fish.md) |
-| [nolimitdive.com](https://nolimitdive.com/explore-the-hardeep-wreck-in-samae-san/) | Code reference | [entries.js](../src/sites/entries.js#L193) |
+| [nolimitdive.com](https://nolimitdive.com/explore-the-hardeep-wreck-in-samae-san/) | Code reference | [entries.js](../src/sites/entries.js#L195) |
 | [nolimitdive.com](https://nolimitdive.com/scuba-diving-in-samae-san-islands/) | See source notes | [Wildlife notes](sattakut.md) |
 | [nolimitdive.com](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/) | See source notes | [Samae San reef and wreck notes](samae-san.md) · [Visibility guide](visibility.md) · [samae-san.js](../src/sites/samae-san.js#L106) |
 | [nolimitdive.com](https://nolimitdive.com/ultimate-guide-to-koh-rong-nang-dive-site-pattaya/) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
-| [nolimitdive.com](https://nolimitdive.com/ultimate-guide-to-shark-fin-rock-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L287) |
+| [nolimitdive.com](https://nolimitdive.com/ultimate-guide-to-shark-fin-rock-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L289) |
 | [nolimitdive.com](https://nolimitdive.com/wreck-diving-pattaya/) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
-| [oceana.org](https://oceana.org/marine-life/banded-sea-krait/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L419) |
-| [oceana.org](https://oceana.org/marine-life/pacific-cleaner-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L293) |
-| [oceanservice.noaa.gov](https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L149) |
+| [oceana.org](https://oceana.org/marine-life/banded-sea-krait/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L434) |
+| [oceana.org](https://oceana.org/marine-life/pacific-cleaner-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L308) |
+| [oceanservice.noaa.gov](https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L164) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L5) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/lionfish-facts.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/pressure.html) | See source notes | [Diving audio notes](sound.md) |
@@ -549,13 +565,14 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/RIST/article/view/264181) | See source notes | [Macro and reef evidence](reef.md) |
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/stej/article/download/250138/169664/1014924#page=10) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [ph02.tci-thaijo.org](https://ph02.tci-thaijo.org/index.php/stej/article/view/250138) | See source notes | [Credits and research](credits.md) · [Fish reports and indexed captions](fish.md) · [Inventory reference](wildlife.md) |
-| [phuengluangchumphon.com](https://phuengluangchumphon.com/ontour/) | See source notes | [Chumphon reef notes](chumphon.md) · [Encounter labels](sightings.md) · [chumphon.js](../src/sites/chumphon.js#L186) |
+| [phuengluangchumphon.com](https://phuengluangchumphon.com/ontour/) | See source notes | [Chumphon reef notes](chumphon.md) · [Encounter labels](sightings.md) · [chumphon.js](../src/sites/chumphon.js#L216) |
 | [picture-worl.org](https://picture-worl.org/actinopterygien-nouvelle-caledonie-54-labroides-dimidiatus-valenciennes-18395.html) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [picture-worl.org](https://picture-worl.org/actinopterygien-nouvelle-caledonie-9c-pseudobalistes-fuscus-bloch-schneider-18013.html) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [piratediversinternational.com](https://piratediversinternational.com/dive-site-maps-similan-islands/koh-tachai-pinnacle/) | See source notes | [Map and evidence review](site-review.md) |
 | [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC3130444/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC3816424/) | See source notes | [Jellyfish references](jellyfish.md) |
 | [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4305415/) | See source notes | [Bony fish motion](fin-motion.md) |
+| [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC5082610/) | See source notes | [Shark movement](shark-motion.md) |
 | [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC7661294/) | See source notes | [Credits and research](credits.md) |
 | [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8208966/) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L10) |
 | [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8670443/) | See source notes | [Bony fish motion](fin-motion.md) |
@@ -565,31 +582,36 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [polyhaven.com](https://polyhaven.com/license) | See source notes | [Credits and research](credits.md) |
 | [portals.iucn.org](https://portals.iucn.org/library/efiles/documents/2012-046.pdf#page=131) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [projects.dmcr.go.th](https://projects.dmcr.go.th/miniprojects/173/description/48924) | See source notes | [Losin underwater surveys](losin-review.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L10) |
+| [protectedareas.environment.gov.mv](https://protectedareas.environment.gov.mv/en/protected-areas/aa-rasdhoo-madivaru-area) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L288) |
+| [protectedareas.environment.gov.mv](https://protectedareas.environment.gov.mv/en/protected-areas/miyaru-kandu) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L301) |
 | [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/11171296/) | See source notes | [Bony fish motion](fin-motion.md) |
 | [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/30962280/) | See source notes | [Bony fish motion](fin-motion.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/files/856546696/1-s2.0-S0141113621002610-main.pdf#page=9) | See source notes | [Macro and reef evidence](reef.md) |
+| [pure.rug.nl](https://pure.rug.nl/ws/portalfiles/portal/62752357/How_the_body_contributes_to_the_wake_in_undulatory_fish_swimming.pdf#page=5) | See source notes | [Map and evidence review](site-review.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf) | See source notes | [Macro and reef evidence](reef.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/portalfiles/portal/856546696/1-s2.0-S0141113621002610-main.pdf#page=4) | See source notes | [Geography notes](geography.md) |
 | [ratchakitcha.soc.go.th](https://ratchakitcha.soc.go.th/documents/17171908.pdf#page=17) | See source notes | [Chumphon reef notes](chumphon.md) |
 | [reeflife.org](https://reeflife.org/species/halichoeres-chloropterus/) | See source notes | [Regional reef fishes](reef-fish.md) |
+| [repository.library.noaa.gov](https://repository.library.noaa.gov/view/noaa/12536/noaa_12536_DS1.pdf#page=42) | See source notes | [Shark movement](shark-motion.md) |
 | [repository.seafdec.or.th](https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5) | See source notes | [Chumphon reef notes](chumphon.md) · [Gulf site audit](gulf-audit.md) · [chumphon.js](../src/sites/chumphon.js#L11) |
 | [researcharchive.calacademy.org](https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=34160) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [resource.isvr.soton.ac.uk](https://resource.isvr.soton.ac.uk/staff/pubs/PubPDFs/2023-Roche_et_al_%28Ambient%20bubble%20acoustics%20-%20in%20Noisy%20Oceans%29%20-%202023%20-%20Bayrakci%20-%20Ambient%20Bubble%20Acoustics.pdf#page=4) | See source notes | [Diving audio notes](sound.md) |
 | [s2.smu.edu](https://s2.smu.edu/propulsion/Pages/undulatory.htm) | See source notes | [Bony fish motion](fin-motion.md) |
-| [sanctuaries.noaa.gov](https://sanctuaries.noaa.gov/magazine/4/sharks-in-sanctuaries/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L18) |
+| [sanctuaries.noaa.gov](https://sanctuaries.noaa.gov/magazine/4/sharks-in-sanctuaries/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L33) |
 | [sawasdee-divers.com](https://sawasdee-divers.com/krabi-dive-sites/phi-phi-islands-dive-sites/) | See source notes | [Encounter labels](sightings.md) |
 | [science.srru.ac.th](https://science.srru.ac.th/kochasarn-files/files/WJr1tnCaOCAkJsBZKLVAOrFehRFuAGadEosMXZsF80OfN3bXqckgAaUWteJj.pdf#page=1) | See source notes | [Chumphon reef notes](chumphon.md) |
 | [scuba-guide.com](https://scuba-guide.com/dive-sites/king-cruiser-wreck-phuket/) | See source notes | [Map and evidence review](site-review.md) |
 | [sea-bees.com](https://sea-bees.com/big-fish-dive-responsibly/) | See source notes | [Encounter labels](sightings.md) |
 | [sea-ex.com](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) | See source notes | [Visibility guide](visibility.md) |
 | [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/) | See source notes | [Gulf site audit](gulf-audit.md) · [Samae San reef and wreck notes](samae-san.md) · [samae-san.js](../src/sites/samae-san.js#L105) |
-| [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) | See source notes | [Typical school sizes](fish-density.md) · [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L378) · [shoal-records.js](../src/sites/shoal-records.js#L183) |
+| [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) | See source notes | [Typical school sizes](fish-density.md) · [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L380) · [shoal-records.js](../src/sites/shoal-records.js#L183) |
 | [seatizens.sc](https://seatizens.sc/species/gymnosarda-unicolor-ruppell-1836/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [sensuidive.com](https://sensuidive.com/divesites/) | See source notes | [Encounter labels](sightings.md) |
 | [sharkrayareas.org](https://sharkrayareas.org/portfolio-item/hin-muang-hin-daeng-isra/) | See source notes | [Macro and reef evidence](reef.md) · [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) · [soft-coral.js](../src/marine/reef/forms/soft-coral.js#L7) |
 | [sharkrayareas.org](https://sharkrayareas.org/portfolio-item/koh-tao-isra/) | See source notes | [Map and evidence review](site-review.md) · [Tuna and large visitors](tuna.md) |
 | [sharkrayareas.org](https://sharkrayareas.org/portfolio-item/phi-phi-islands-isra/) | See source notes | [Encounter labels](sightings.md) · [Tuna and large visitors](tuna.md) |
 | [sharkrayareas.org](https://sharkrayareas.org/portfolio-item/similan-surin-archipelago-isra/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) · [Tuna and large visitors](tuna.md) |
+| [sharkrayareas.org](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L286) · [shoal-records.js](../src/sites/shoal-records.js#L239) · [nature-notes.js](../src/ui/nature-notes.js#L23) |
 | [sharkrayareas.org](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/09Asia/Hin-Muang-and-Hin-Daeng-09Asia.pdf#page=2) | See source notes | [Tuna and large visitors](tuna.md) |
 | [similandivecenter.com](https://similandivecenter.com/info/dive-sites/similan-islands/boulder-city/) | Code reference | [andaman.js](../src/sites/andaman.js#L300) |
 | [simplelifedivers.com](https://simplelifedivers.com/dive-sail-rock-thailand/) | See source notes | [Map and evidence review](site-review.md) |
@@ -598,31 +620,32 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [stars.library.ucf.edu](https://stars.library.ucf.edu/scopus1990/2977/) | See source notes | [Wildlife notes](sattakut.md) |
 | [static1.squarespace.com](https://static1.squarespace.com/static/5a3bcce91f318d73497730c0/t/68d423b8d633f645ce97d83d/1758733240424/Ward-Paige_etal_2018_Ocean%26CoastalManagement_ThailandSharks.pdf#page=4) | See source notes | [Tuna and large visitors](tuna.md) |
 | [th.trip.com](https://th.trip.com/moments/detail/rayong-city-1447094-123736706/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L151) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/) | See source notes | [fish-log.js](../src/ui/fish-log.js#L10) · [species-card.js](../src/ui/species-card.js#L350) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/) | See source notes | [fish-log.js](../src/ui/fish-log.js#L10) · [species-card.js](../src/ui/species-card.js#L364) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/bida-nai-gallery/) | See source notes | [Andaman site audit](andaman-audit.md) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/chang-3d-gallery/) | See source notes | [Credits and research](credits.md) · [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L116) · [chang.js](../src/sites/wrecks/chang.js#L250) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/chang-3d-gallery/) | See source notes | [Credits and research](credits.md) · [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L118) · [chang.js](../src/sites/wrecks/chang.js#L250) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/filefishes/) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [outer-gulf observations](references-outer-gulf.md) · [Wildlife notes](sattakut.md) · [routes.js](../src/sites/routes.js#L324) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [outer-gulf observations](references-outer-gulf.md) · [Wildlife notes](sattakut.md) · [routes.js](../src/sites/routes.js#L326) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/king-cruiser-ship/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/ko_chang/) | See source notes | [Map and evidence review](site-review.md) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L184) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L214) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [Typical school sizes](fish-density.md) · [Gulf site audit](gulf-audit.md) · [Encounter labels](sightings.md) · [marine.js](../src/marine/fish/marine.js#L1897) · [black-coral.js](../src/marine/reef/forms/black-coral.js#L72) · [chumphon.js](../src/sites/chumphon.js#L16) · [nature-notes.js](../src/ui/nature-notes.js#L18) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/marine-life-archive/) | See source notes | [guide-fishes observations](guide-fishes.md) · [thailand-habitats observations](thailand-habitats.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/nudibranchs/) | See source notes | [Macro and reef evidence](reef.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/phuket/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/sea-stars/) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L455) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/shark-point-gallery/) | See source notes | [Andaman site audit](andaman-audit.md) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Wreck notes](wrecks.md) · [coral.js](../src/marine/reef/coral.js#L53) · [outer-gulf.js](../src/sites/outer-gulf.js#L77) · [routes.js](../src/sites/routes.js#L377) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Wreck notes](wrecks.md) · [coral.js](../src/marine/reef/coral.js#L54) · [outer-gulf.js](../src/sites/outer-gulf.js#L77) · [routes.js](../src/sites/routes.js#L379) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-resurrection/) | See source notes | [Credits and research](credits.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/wp-content/uploads/2015/07/19.jpg) | See source notes | [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L531) |
 | [thai-scuba.com](https://thai-scuba.com/wp/wp-content/uploads/2015/07/20.jpg) | See source notes | [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L532) |
-| [thailand-scubadiving.com](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L89) |
+| [thailand-scubadiving.com](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L90) |
 | [thailanddiveandsail.com](https://thailanddiveandsail.com/diving-similan-islands/christmas-point/) | Code reference | [andaman.js](../src/sites/andaman.js#L200) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/chumphon-pinnacle/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/sail-rock/) | See source notes | [Map and evidence review](site-review.md) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/koh-bon/) | See source notes | [Map and evidence review](site-review.md) |
-| [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/christmas-point/) | See source notes | [Reported schools](shoal-records.md) · [entries.js](../src/sites/entries.js#L135) · [shoal-records.js](../src/sites/shoal-records.js#L113) |
+| [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/christmas-point/) | See source notes | [Reported schools](shoal-records.md) · [entries.js](../src/sites/entries.js#L137) · [shoal-records.js](../src/sites/shoal-records.js#L113) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/east-of-eden/) | Code reference | [andaman.js](../src/sites/andaman.js#L251) |
-| [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/elephant-head/) | Code reference | [entries.js](../src/sites/entries.js#L50) |
+| [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/elephant-head/) | Code reference | [entries.js](../src/sites/entries.js#L52) |
 | [thaiscience.info](https://thaiscience.info/Journals/Article/SONG/10987098.pdf#page=7) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [thaiwreckdiver.com](https://thaiwreckdiver.com/hardeep_wreck/) | See source notes | [Wreck evidence](hardeep.md) · [Wreck notes](wrecks.md) |
 | [thaiwreckdiver.com](https://thaiwreckdiver.com/king_cruiser_wreck/) | See source notes | [Map and evidence review](site-review.md) |
@@ -631,6 +654,8 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [tos.org](https://tos.org/oceanography/article/a-practical-approach-to-monitoring-marine-protected-areas-an-application-to-el-bajo-espiritu-santo-seamount-near-la-paz-mexico1) | See source notes | [Baja California Sur site notes](baja.md) · [Encounter labels](sightings.md) |
 | [tos.org](https://tos.org/oceanography/assets/docs/34-3_villalobos.pdf#page=6) | Code reference | [baja.js](../src/sites/baja.js#L198) |
 | [tourismthailand.my](https://tourismthailand.my/E-Brochure%20Krabi%20%28En%29.pdf#page=22) | See source notes | [Coast and surface references](coast.md) |
+| [travel.padi.com](https://travel.padi.com/dive-site/indonesia/castle-rock/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L333) · [shoal-records.js](../src/sites/shoal-records.js#L234) |
+| [underwaterasia.info](https://underwaterasia.info/reefspotter/moray-eel) | See source notes | [Map and evidence review](site-review.md) |
 | [underwateratlas.com](https://underwateratlas.com/sites/los-islotes-baja-california/) | See source notes | [Visibility guide](visibility.md) |
 | [upload.wikimedia.org](https://upload.wikimedia.org) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L68) |
 | [visitkohtao.org](https://visitkohtao.org/detail-sub/3/22/48/koh-nang-yuan/) | See source notes | [Coast and surface references](coast.md) |
@@ -642,19 +667,21 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [acdcdivingphuket.com](https://www.acdcdivingphuket.com/en/koh-doc-mai) | Code reference | [andaman.js](../src/sites/andaman.js#L152) |
 | [acdcdivingphuket.com](https://www.acdcdivingphuket.com/en/shark-point) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
 | [adventureclubthailand.com](https://www.adventureclubthailand.com/bida-nok-and-bida-nai-dive-sites/) | Code reference | [andaman.js](../src/sites/andaman.js#L58) |
-| [adventureclubthailand.com](https://www.adventureclubthailand.com/shark-point-phuket/) | See source notes | [Wildlife notes](sattakut.md) · [entries.js](../src/sites/entries.js#L74) |
+| [adventureclubthailand.com](https://www.adventureclubthailand.com/shark-point-phuket/) | See source notes | [Wildlife notes](sattakut.md) · [entries.js](../src/sites/entries.js#L76) |
 | [ais.unwater.org](https://www.ais.unwater.org/ais/aiscm/getprojectdoc.php?docid=3513#page=97) | See source notes | [Macro and reef evidence](reef.md) |
+| [aquariumofpacific.org](https://www.aquariumofpacific.org/onlinelearningcenter/species/california_moray) | See source notes | [Map and evidence review](site-review.md) |
 | [aquariumofpacific.org](https://www.aquariumofpacific.org/onlinelearningcenter/species/pacific_cleaner_shrimp) | See source notes | [Shrimp references](shrimp.md) |
-| [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) | See source notes | [Chumphon reef notes](chumphon.md) · [Island and patrol boat wildlife](new-fish.md) · [chumphon.js](../src/sites/chumphon.js#L83) |
+| [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) | See source notes | [Chumphon reef notes](chumphon.md) · [Island and patrol boat wildlife](new-fish.md) · [chumphon.js](../src/sites/chumphon.js#L107) |
 | [atmec.org](https://www.atmec.org/articles/our-sea-turtle-project-update-2024) | See source notes | [Tuna and large visitors](tuna.md) |
 | [aussiediversphuket.com](https://www.aussiediversphuket.com/dive-sites/east-of-eden-island-7/) | See source notes | [Andaman site audit](andaman-audit.md) |
 | [besnet.world](https://www.besnet.world/wp-content/uploads/2026/11/Final-EN-Report_oct2026_compressed.pdf#page=40) | See source notes | [Credits and research](credits.md) |
+| [bigbluediversmaldives.com](https://www.bigbluediversmaldives.com/dive-sites.html) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L289) |
 | [bigbluediving.com](https://www.bigbluediving.com/about-us/our-dive-boats/) | See source notes | [boats observations](boats.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/blog/diving-the-sattakut-wreck/) | See source notes | [Wildlife notes](sattakut.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/blog/fun-diving-for-freedivers/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/chumphon-pinnacle-dive-site/) | See source notes | [Geography notes](geography.md) · [Visibility guide](visibility.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/green-rock/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L70) |
-| [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/hin-wong-pinnacle/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L186) |
+| [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/hin-wong-pinnacle/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L188) |
 | [bigbluediving.com](https://www.bigbluediving.com/koh-tao-dive-sites/japanese-gardens/) | See source notes | [Reported schools](shoal-records.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/koh-tao-marine-life/barracuda/) | See source notes | [Barracuda field marks](barracudas.md) |
 | [bigbluediving.com](https://www.bigbluediving.com/koh-tao-marine-life/batfish/) | See source notes | [Tuna and large visitors](tuna.md) |
@@ -662,20 +689,21 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/2025-recap-big-blue-diving-khao-lak-x-andaman-turtle-watch/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/big-blue-diving-x-andaman-turtle-watch/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/christmas-point/) | See source notes | [Wildlife notes](sattakut.md) |
-| [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/elephant-head-rock-hin-pusa/) | See source notes | [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L47) · [shoal-records.js](../src/sites/shoal-records.js#L19) |
+| [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/elephant-head-rock-hin-pusa/) | See source notes | [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L49) · [shoal-records.js](../src/sites/shoal-records.js#L19) |
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/koh-bon-west-ridge/) | See source notes | [Andaman site audit](andaman-audit.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L11) |
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/koh-tachai-pinnacle/) | See source notes | [Andaman site audit](andaman-audit.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L15) |
+| [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/marine-life/violet-gaze/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
 | [blackturtledive.com](https://www.blackturtledive.com/blog/3-best-deep-dive-sites-on-koh-tao/) | Code reference | [gulf.js](../src/sites/gulf.js#L8) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/aow-leuk/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L256) · [routes.js](../src/sites/routes.js#L178) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) | See source notes | [Gulf site audit](gulf-audit.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L75) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/aow-leuk/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L256) · [routes.js](../src/sites/routes.js#L180) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/chumphon-pinnacle/) | See source notes | [Gulf site audit](gulf-audit.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L77) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/green-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [gulf.js](../src/sites/gulf.js#L105) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L87) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L88) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/hin-wong-pinnacle/) | See source notes | [Gulf site audit](gulf-audit.md) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) · [Wreck notes](wrecks.md) · [entries.js](../src/sites/entries.js#L91) · [routes.js](../src/sites/routes.js#L125) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) | See source notes | [Gulf site audit](gulf-audit.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L161) · [shoal-records.js](../src/sites/shoal-records.js#L74) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/laem-thian/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L355) · [routes.js](../src/sites/routes.js#L194) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L87) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L55) · [routes.js](../src/sites/routes.js#L144) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) · [Wreck notes](wrecks.md) · [entries.js](../src/sites/entries.js#L93) · [routes.js](../src/sites/routes.js#L127) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) | See source notes | [Gulf site audit](gulf-audit.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L163) · [shoal-records.js](../src/sites/shoal-records.js#L74) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/laem-thian/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L355) · [routes.js](../src/sites/routes.js#L196) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L89) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L55) · [routes.js](../src/sites/routes.js#L146) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-marine-life/) | See source notes | [Credits and research](credits.md) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-marine-life/banded-sea-krait/) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-marine-life/black-tip-reef-shark/) | See source notes | [Encounter labels](sightings.md) |
@@ -687,8 +715,11 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [buscabuceo.com](https://www.buscabuceo.com/es/inmersion-de-buceo/1587/koo-haa-lagoon-islas-de-moo-koh-haa-mar-de-andaman) | See source notes | [andaman observations](references-andaman.md) |
 | [cabopulmo.com](https://www.cabopulmo.com/single-post/top-5-best-diving-sites-in-cabo-pulmo) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L215) |
 | [cambridge.org](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/undulatory-and-oscillatory-swimming/74B7173131202AE623DFD70215487D30) | See source notes | [Shark movement](shark-motion.md) |
+| [capeandsea.com](https://www.capeandsea.com/wp-content/uploads/2024/05/Activity-3.5MB-1.pdf#page=11) | Code reference | [chumphon.js](../src/sites/chumphon.js#L203) |
 | [chabadiving.com](https://www.chabadiving.com/fun-diving-sail-rock-koh-tao/) | See source notes | [Encounter labels](sightings.md) |
+| [chaloklum-diving.com](https://www.chaloklum-diving.com/marine-life-guide-koh-phangan/corals-more-cnidaria/hexacorals-zoantharia/black-coral-antipatharia-family/) | Code reference | [black-coral.js](../src/marine/reef/forms/black-coral.js#L7) |
 | [chaloklum-diving.com](https://www.chaloklum-diving.com/marine-life-guide-koh-phangan/fish-reptiles-squirts-chordata/bony-fish-osteichthyes/eels-order-anguilliformes/white-eyed-moray-gymnothorax-thyrsoideus/) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [ciesm.org](https://www.ciesm.org/atlas/fishes_2nd_edition/Epinephelus_malabaricus.pdf#page=1) | See source notes | [Andaman reef records](regional-fishes.md) |
 | [civitatis.com](https://www.civitatis.com/f/tailandia/koh-chang/galeria/bandera-naufragio-htms-chang.jpg) | See source notes | [gulf observations](references-gulf.md) |
 | [coralmagazine.com](https://www.coralmagazine.com/2015/03/27/tridacna-city-thailands-koh-tao/) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L514) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/ecoregion_factsheets/ecoregion_factsheet_species/andaman-sea/) | See source notes | [Additional Thai coral records](additional-corals.md) |
@@ -829,20 +860,21 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-mesenterina/) | See source notes | [Macro and reef evidence](reef.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) | See source notes | [Macro and reef evidence](reef.md) |
 | [crwflags.net](https://www.crwflags.net/FOTW/flags/th~w.html) | Code reference | [chang.js](../src/sites/wrecks/chang.js#L6) |
+| [dive-sites.com](https://www.dive-sites.com/dive-sites/kandooma-thila/) | Code reference | [drift.js](../src/sites/drift.js#L313) |
 | [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-hin-daeng-hin-muang/) | See source notes | [Macro and reef evidence](reef.md) · [Map and evidence review](site-review.md) |
-| [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-haa/) | See source notes | [Wildlife notes](sattakut.md) · [andaman.js](../src/sites/andaman.js#L401) · [entries.js](../src/sites/entries.js#L156) |
-| [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) | See source notes | [Andaman site audit](andaman-audit.md) · [Fish reports and indexed captions](fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [Reported schools](shoal-records.md) · [Encounter labels](sightings.md) · [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L452) · [routes.js](../src/sites/routes.js#L276) · [shoal-records.js](../src/sites/shoal-records.js#L134) |
+| [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-haa/) | See source notes | [Wildlife notes](sattakut.md) · [andaman.js](../src/sites/andaman.js#L401) · [entries.js](../src/sites/entries.js#L158) |
+| [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) | See source notes | [Andaman site audit](andaman-audit.md) · [Fish reports and indexed captions](fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [Reported schools](shoal-records.md) · [Encounter labels](sightings.md) · [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L452) · [routes.js](../src/sites/routes.js#L278) · [shoal-records.js](../src/sites/shoal-records.js#L134) |
 | [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-marine-life/crabs-lobster-shrimp/hinge-beak-shrimp/) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
-| [diveandrelax.com](https://www.diveandrelax.com/wp-content/uploads/dive-site-maps/koh-rok-lak-siam-map-720x540-1.jpg) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman observations](references-andaman.md) · [routes.js](../src/sites/routes.js#L277) |
+| [diveandrelax.com](https://www.diveandrelax.com/wp-content/uploads/dive-site-maps/koh-rok-lak-siam-map-720x540-1.jpg) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman observations](references-andaman.md) · [routes.js](../src/sites/routes.js#L279) |
 | [diveandrelax.com](https://www.diveandrelax.com/wp-content/uploads/dive-sites/koh-rok/koh-rok-16-720x540-1.jpg) | See source notes | [andaman observations](references-andaman.md) |
 | [divecentrepattaya.com](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L110) |
-| [divecentrepattaya.com](https://www.divecentrepattaya.com/News/koh-chan-samae-san-thailand-dive-sites-review/) | See source notes | [Macro and reef evidence](reef.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L296) |
-| [divecentrepattaya.com](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L305) |
+| [divecentrepattaya.com](https://www.divecentrepattaya.com/News/koh-chan-samae-san-thailand-dive-sites-review/) | See source notes | [Macro and reef evidence](reef.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L298) |
+| [divecentrepattaya.com](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L307) |
 | [divephotoguide.com](https://www.divephotoguide.com/underwater-photography-travel/article/iconic-dive-site-richelieu-rock-thailand/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
 | [divephotoguide.com](https://www.divephotoguide.com/underwater-photography-travel/article/underwater-photographers-guide-similan-islands-surin-islands/) | See source notes | [Map and evidence review](site-review.md) |
-| [divephukettoday.com](https://www.divephukettoday.com/phuket-dive-sites/racha-noi/racha-noi-south-tip/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L257) |
+| [divephukettoday.com](https://www.divephukettoday.com/phuket-dive-sites/racha-noi/racha-noi-south-tip/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L259) |
 | [diveplanit.com](https://www.diveplanit.com/dive-site/koh-bon-west-ridge-cove/) | See source notes | [Map and evidence review](site-review.md) |
-| [diveratlas.com](https://www.diveratlas.com/sites/koh-bon-west-ridge) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L24) |
+| [diveratlas.com](https://www.diveratlas.com/sites/koh-bon-west-ridge) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L26) |
 | [divers.world](https://www.divers.world/divesite/cabo-pulmo-national-park/el-cantil/) | See source notes | [Encounter labels](sightings.md) |
 | [divessi.com](https://www.divessi.com/en/blog/caves_and_wrecks/dive-site-month-htms-prab-wreck-5389.html) | See source notes | [Geography notes](geography.md) |
 | [divessi.com](https://www.divessi.com/en/blog/freediving/dive-site-month-sail-rock-5336.html) | See source notes | [Map and evidence review](site-review.md) |
@@ -879,13 +911,16 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [dreamteamdivers.com](https://www.dreamteamdivers.com/dive-sites/t94%26t95) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [Samae San reef and wreck notes](samae-san.md) · [Reported schools](shoal-records.md) · [Tuna and large visitors](tuna.md) · [shoal-records.js](../src/sites/shoal-records.js#L201) |
 | [easydivers-thailand.com](https://www.easydivers-thailand.com/sail-rock-the-best-dive-spot/) | See source notes | [Map and evidence review](site-review.md) |
 | [fao.org](https://www.fao.org/4/ad468e/AD468eLD.pdf#page=5) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
+| [fao.org](https://www.fao.org/4/i2741e/i2741e10a.pdf#page=46) | See source notes | [Map and evidence review](site-review.md) |
 | [fao.org](https://www.fao.org/4/y0870e/y0870e59.pdf) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
-| [finearts.go.th](https://www.finearts.go.th/storage/contents/2024/09/file/9BvQ4F1Q9A2YImJinauyVhtiR5QWIhkM1hZKVaNO.pdf#page=3) | See source notes | [Wreck evidence](hardeep.md) · [entries.js](../src/sites/entries.js#L190) |
+| [finearts.go.th](https://www.finearts.go.th/storage/contents/2024/09/file/9BvQ4F1Q9A2YImJinauyVhtiR5QWIhkM1hZKVaNO.pdf#page=3) | See source notes | [Wreck evidence](hardeep.md) · [entries.js](../src/sites/entries.js#L192) |
 | [fishbase.org](https://www.fishbase.org/) | See source notes | [guide-fishes observations](guide-fishes.md) · [thailand-habitats observations](thailand-habitats.md) · [fish-log.js](../src/ui/fish-log.js#L188) |
 | [fishbase.org](https://www.fishbase.org/FieldGuide/FieldGuideSummary.php?GenusName=Cephalopholis&SpeciesName=microprion&print=&sps=) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishbase.org](https://www.fishbase.org/FieldGuide/FieldGuideSummary.php?GenusName=Chaetodon&SpeciesName=oxycephalus&print=&sps=) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [spotnape-butterflyfish.js](../src/marine/fish/disc/spotnape-butterflyfish.js#L5) |
 | [fishbase.org](https://www.fishbase.org/manual/fishbasethe_species_table.htm) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [fishbase.org](https://www.fishbase.org/summary/7794) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [yellowhead-butterflyfish.js](../src/marine/fish/disc/yellowhead-butterflyfish.js#L5) |
+| [fishbase.org](https://www.fishbase.org/summary/SpeciesSummary.php?id=6439&lang=English) | See source notes | [Andaman reef records](regional-fishes.md) |
+| [fishbase.se](https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=764&id=927) | See source notes | [Chumphon reef notes](chumphon.md) · [marine.js](../src/marine/fish/marine.js#L1898) |
 | [fishbase.se](https://www.fishbase.se/country/CountrySummary.php?ctry=Myanmar&id=19961&vc_code=104) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=144&genusname=Apolemichthys&speciesname=xanthurus) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [indian-yellowtail-angelfish.js](../src/marine/fish/disc/indian-yellowtail-angelfish.js#L5) |
 | [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=316&genusname=Siganus&speciesname=punctatus) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
@@ -896,7 +931,7 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [fishbase.se](https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=608&genusname=Mobula&print=1&speciesname=alfredi) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [fishbase.se](https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=710&genusname=Myliobatis&speciesname=aquila) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [fishbase.se](https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Diproctacanthus&SpeciesName=xanthurus&print=&sps=) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
-| [fishbase.se](https://www.fishbase.se/summary/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L490) |
+| [fishbase.se](https://www.fishbase.se/summary/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L505) |
 | [fishbase.se](https://www.fishbase.se/summary/7345) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishbase.se](https://www.fishbase.se/summary/Halichoeres-bicolor) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishbase.se](https://www.fishbase.se/summary/SpeciesSummary.php?id=4889&lang=french) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
@@ -909,20 +944,22 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/species/green-turtle) | See source notes | [Marine biology references and example photography](nature-notes.md) · [Wildlife notes](sattakut.md) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/species/hawksbill-turtle) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/species/humpback-whale) | See source notes | [Baja California Sur site notes](baja.md) · [Marine biology references and example photography](nature-notes.md) · [humpback-whale.js](../src/marine/baja/humpback-whale.js#L4) |
-| [fishi-pedia.com](https://www.fishi-pedia.com/fishes/) | See source notes | [fish-log.js](../src/ui/fish-log.js#L9) · [species-card.js](../src/ui/species-card.js#L343) |
+| [fishi-pedia.com](https://www.fishi-pedia.com/fishes/) | See source notes | [fish-log.js](../src/ui/fish-log.js#L9) · [species-card.js](../src/ui/species-card.js#L357) |
 | [fishi-pedia.com](https://www.fishi-pedia.com/fishes/countries/thailande?pg=5) | See source notes | [guide-fishes observations](guide-fishes.md) · [thailand-habitats observations](thailand-habitats.md) |
 | [flipflopdivers.com](https://www.flipflopdivers.com/hin-daeng-hin-muang) | See source notes | [Map and evidence review](site-review.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L7) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-reef-shark/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/grey-reef-shark/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Shark movement](shark-motion.md) · [reef-sharks.js](../src/marine/fish/guide/reef-sharks.js#L2) · [grey-reef-shark.js](../src/marine/fish/species/grey-reef-shark.js#L4) |
+| [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [scalloped-hammerhead.js](../src/marine/fish/species/scalloped-hammerhead.js#L5) · [drift.js](../src/sites/drift.js#L290) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sharksucker/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/skipjack-tuna/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/southern-stingray/) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/zebra-shark/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [freedomdive.com](https://www.freedomdive.com/en/dive_location/king-cruiser) | See source notes | [Map and evidence review](site-review.md) |
-| [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin) | See source notes | [Encounter labels](sightings.md) · [Tuna and large visitors](tuna.md) · [Visibility guide](visibility.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L16) · [routes.js](../src/sites/routes.js#L356) |
-| [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [chumphon.js](../src/sites/chumphon.js#L84) |
+| [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin) | See source notes | [Encounter labels](sightings.md) · [Tuna and large visitors](tuna.md) · [Visibility guide](visibility.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L16) · [routes.js](../src/sites/routes.js#L358) |
+| [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) | See source notes | [Chumphon reef notes](chumphon.md) · [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [chumphon.js](../src/sites/chumphon.js#L108) |
 | [freedomdive.com](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) | See source notes | [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L207) |
 | [freedomdive.com](https://www.freedomdive.com/en/dive_location/samaesarn) | See source notes | [Visibility guide](visibility.md) |
 | [freedomdive.com](https://www.freedomdive.com/th/dive_location/hin-daeng-hin-muang) | See source notes | [Map and evidence review](site-review.md) |
@@ -931,9 +968,9 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [freedomdive.com](https://www.freedomdive.com/th/dive_location/shark-point) | See source notes | [Map and evidence review](site-review.md) |
 | [freedomdive.com](https://www.freedomdive.com/th/tip/suddhadib-or-hardeep) | See source notes | [Wreck evidence](hardeep.md) |
 | [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2015.00064/full) | See source notes | [Shark movement](shark-motion.md) |
-| [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) | See source notes | [Credits and research](credits.md) · [Gulf site audit](gulf-audit.md) · [Losin underwater surveys](losin-review.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) · [Encounter labels](sightings.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L11) · [routes.js](../src/sites/routes.js#L355) |
+| [frontiersin.org](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) | See source notes | [Credits and research](credits.md) · [Gulf site audit](gulf-audit.md) · [Losin underwater surveys](losin-review.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) · [Encounter labels](sightings.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L11) · [routes.js](../src/sites/routes.js#L357) |
 | [fun-azulfleet.net](https://www.fun-azulfleet.net/areaguide/189) | Code reference | [baja.js](../src/sites/baja.js#L183) |
-| [gbif.org](https://www.gbif.org/species/search?q=) | See source notes | [fish-log.js](../src/ui/fish-log.js#L202) · [species-card.js](../src/ui/species-card.js#L357) |
+| [gbif.org](https://www.gbif.org/species/search?q=) | See source notes | [fish-log.js](../src/ui/fish-log.js#L202) · [species-card.js](../src/ui/species-card.js#L371) |
 | [gbif.org](https://www.gbif.org/taxon/6TQXC) | Code reference | [photo-examples.js](../src/ui/photo-examples.js#L3) |
 | [gob.mx](https://www.gob.mx/conanp/prensa/conanp-destaca-el-exito-en-la-conservacion-del-lobo-marino-de-california) | See source notes | [Baja California Sur site notes](baja.md) · [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L7) |
 | [godive-lanta.com](https://www.godive-lanta.com/hin-deang-hin-muang) | See source notes | [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L24) |
@@ -943,17 +980,18 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [ibiblio.org](https://www.ibiblio.org/lighthouse/thase.htm) | See source notes | [Coast and surface references](coast.md) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/anemone-reef-dive-site/) | See source notes | [Encounter labels](sightings.md) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/boulder-city-island-3/) | See source notes | [Andaman site audit](andaman-audit.md) · [Encounter labels](sightings.md) |
-| [idcphuket.com](https://www.idcphuket.com/scuba-diving/christmas-point-island-9/) | See source notes | [Andaman site audit](andaman-audit.md) · [entries.js](../src/sites/entries.js#L136) |
-| [idcphuket.com](https://www.idcphuket.com/scuba-diving/elephant-head-rock-islands-7-8/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L46) |
+| [idcphuket.com](https://www.idcphuket.com/scuba-diving/christmas-point-island-9/) | See source notes | [Andaman site audit](andaman-audit.md) · [entries.js](../src/sites/entries.js#L138) |
+| [idcphuket.com](https://www.idcphuket.com/scuba-diving/elephant-head-rock-islands-7-8/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L48) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/hin-daeng-ko-lanta-dive-site/) | See source notes | [Map and evidence review](site-review.md) |
-| [idcphuket.com](https://www.idcphuket.com/scuba-diving/hin-muang-dive-site-ko-lanta/) | Code reference | [entries.js](../src/sites/entries.js#L57) |
-| [idcphuket.com](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/) | See source notes | [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L106) |
-| [idcphuket.com](https://www.idcphuket.com/scuba-diving/ko-bon-west-ridge-surin/) | See source notes | [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L26) |
-| [idcphuket.com](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L226) |
-| [idcphuket.com](https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/) | See source notes | [Shrimp references](shrimp.md) · [entries.js](../src/sites/entries.js#L36) |
+| [idcphuket.com](https://www.idcphuket.com/scuba-diving/hin-muang-dive-site-ko-lanta/) | Code reference | [entries.js](../src/sites/entries.js#L59) |
+| [idcphuket.com](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/) | See source notes | [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L108) |
+| [idcphuket.com](https://www.idcphuket.com/scuba-diving/ko-bon-west-ridge-surin/) | See source notes | [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L28) |
+| [idcphuket.com](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L228) |
+| [idcphuket.com](https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/) | See source notes | [Shrimp references](shrimp.md) · [entries.js](../src/sites/entries.js#L38) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/shark-point-dive-site/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
+| [indive.io](https://www.indive.io/sites/komodo/castle-rock) | See source notes | [Visibility guide](visibility.md) |
 | [islandtravelkohtao.com](https://www.islandtravelkohtao.com/diving-courses-learning/koh-tao-marine-life) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L600) |
-| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L158) |
+| [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L173) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/01.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [roundspot-surgeonfish.js](../src/marine/fish/disc/roundspot-surgeonfish.js#L5) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/04.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [elongate-surgeonfish.js](../src/marine/fish/disc/elongate-surgeonfish.js#L5) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/06.html) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [night-surgeonfish.js](../src/marine/fish/disc/night-surgeonfish.js#L5) |
@@ -1050,21 +1088,25 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/introduction1.html) | See source notes | [Reef school records](reef-schools.md) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Libong/data/p028_01b.html) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [kahaku.go.jp](https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Libong/data/p029_01b.html) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
-| [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/anemone-reef/) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman.js](../src/sites/andaman.js#L108) · [entries.js](../src/sites/entries.js#L129) |
-| [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/king-cruiser-wreck/) | See source notes | [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L80) |
+| [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/anemone-reef/) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman.js](../src/sites/andaman.js#L108) · [entries.js](../src/sites/entries.js#L131) |
+| [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/king-cruiser-wreck/) | See source notes | [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L82) |
 | [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/koh-doc-mai/) | Code reference | [andaman.js](../src/sites/andaman.js#L151) |
 | [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/shark-point/) | See source notes | [Barracuda field marks](barracudas.md) · [Map and evidence review](site-review.md) |
 | [klukfoontour.com](https://www.klukfoontour.com/kohranped) | See source notes | [Encounter labels](sightings.md) |
-| [kohchangdivers.com](https://www.kohchangdivers.com/) | Code reference | [entries.js](../src/sites/entries.js#L86) |
+| [kohchangdivers.com](https://www.kohchangdivers.com/) | Code reference | [entries.js](../src/sites/entries.js#L88) |
 | [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L161) |
 | [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites.html) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L308) |
 | [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L309) |
-| [lemon8-app.com](https://www.lemon8-app.com/%40blueroyal.chumphon/7593919064574050834?region=th) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L87) |
+| [komododivecenter.com](https://www.komododivecenter.com/diving/dive-sites/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L322) · [shoal-records.js](../src/sites/shoal-records.js#L229) |
+| [lagaligoliveaboard.com](https://www.lagaligoliveaboard.com/diving/komodo/dive-site/castle-rock/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L334) |
+| [lagaligoliveaboard.com](https://www.lagaligoliveaboard.com/diving/raja-ampat/dive-site/the-cauldron-dive-site-komodo/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Encounter labels](sightings.md) · [Visibility guide](visibility.md) |
+| [lemon8-app.com](https://www.lemon8-app.com/%40blueroyal.chumphon/7593919064574050834?region=th) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L111) |
+| [liveabout.com](https://www.liveabout.com/how-to-frog-kick-2963290) | See source notes | [boats observations](boats.md) |
 | [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/phi-phi-islands-diving/koh-bida-nai/) | See source notes | [Andaman site audit](andaman-audit.md) · [Island and patrol boat wildlife](new-fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [landmarks.js](../src/sites/landmarks.js#L326) |
 | [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/the-racha-islands/racha-noi-south-tip/) | See source notes | [Macro and reef evidence](reef.md) |
 | [lonelyplanet.com](https://www.lonelyplanet.com/points-of-interest/htms-sattakut/1526764) | See source notes | [Reported schools](shoal-records.md) |
 | [lovethailand.org](https://www.lovethailand.org/travel/58-chon-buri/60-%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87/2616-%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8.html) | See source notes | [Encounter labels](sightings.md) |
-| [mantatrust.org](https://www.mantatrust.org/mobula-munkiana) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L263) |
+| [mantatrust.org](https://www.mantatrust.org/mobula-munkiana) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L278) |
 | [marinespecies.org](https://www.marinespecies.org/aphia.php?id=218385&p=taxdetails) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [marinespecies.org](https://www.marinespecies.org/aphia.php?id=219895&p=taxdetails) | See source notes | [Reef school records](reef-schools.md) |
 | [marinespecies.org](https://www.marinespecies.org/aphia.php?id=712974&p=taxdetails) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
@@ -1075,28 +1117,29 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [mdpi.com](https://www.mdpi.com/2226-4310/3/3/20) | See source notes | [Manta movement](manta-motion.md) |
 | [mediawiki.org](https://www.mediawiki.org/wiki/API:Imageinfo) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [mediawiki.org](https://www.mediawiki.org/wiki/Extension:PageImages#API) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [meridis.de](https://www.meridis.de/en/diving-gb/cocogiri/dive-spots_dhonveli-gb) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L302) · [shoal-records.js](../src/sites/shoal-records.js#L219) |
 | [monkeydivethailand.com](https://www.monkeydivethailand.com/koh-tachai) | See source notes | [Map and evidence review](site-review.md) |
-| [montereybayaquarium.org](https://www.montereybayaquarium.org/about-us/stories/mucus-slime-snot) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L83) |
-| [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L153) |
+| [montereybayaquarium.org](https://www.montereybayaquarium.org/about-us/stories/mucus-slime-snot) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L98) |
+| [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L168) |
 | [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/california-moray) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/jellies) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/leopard-shark) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/purple-sea-urchin) | See source notes | [Marine biology references and example photography](nature-notes.md) |
-| [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/ecosystems/open-ocean) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L144) |
+| [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/ecosystems/open-ocean) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L159) |
 | [mrc.gov.mv](https://www.mrc.gov.mv/assets/Uploads/fishes-of-the-maldives.pdf#page=249) | See source notes | [Andaman reef records](regional-fishes.md) |
 | [mrc.gov.mv](https://www.mrc.gov.mv/assets/Uploads/fishes-of-the-maldives.pdf#page=255) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
 | [museum.kagoshima-u.ac.jp](https://www.museum.kagoshima-u.ac.jp/staff/motomura/TFG_lowres.pdf#page=225) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
-| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-bon-ridge/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L25) |
-| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/) | See source notes | [Andaman site audit](andaman-audit.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L36) |
-| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-daeng/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L57) |
-| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-muang/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L66) |
-| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nai/) | See source notes | [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L211) · [shoal-records.js](../src/sites/shoal-records.js#L100) |
-| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nok/) | See source notes | [Andaman site audit](andaman-audit.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L9) · [routes.js](../src/sites/routes.js#L202) · [shoal-records.js](../src/sites/shoal-records.js#L96) |
+| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-bon-ridge/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L27) |
+| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/) | See source notes | [Andaman site audit](andaman-audit.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L38) |
+| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-daeng/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L59) |
+| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-muang/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L68) |
+| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nai/) | See source notes | [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L213) · [shoal-records.js](../src/sites/shoal-records.js#L100) |
+| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/phi-phi-islands-dive-sites/koh-bida-nok/) | See source notes | [Andaman site audit](andaman-audit.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L9) · [routes.js](../src/sites/routes.js#L204) · [shoal-records.js](../src/sites/shoal-records.js#L96) |
 | [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/racha-islands-dive-sites/racha-noi-south-tip/) | See source notes | [Andaman site audit](andaman-audit.md) · [Coast and surface references](coast.md) · [Macro and reef evidence](reef.md) · [andaman observations](references-andaman.md) · [Encounter labels](sightings.md) · [andaman.js](../src/sites/andaman.js#L354) |
-| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/richelieu-rock/) | See source notes | [Andaman site audit](andaman-audit.md) · [Typical school sizes](fish-density.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L16) |
+| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/richelieu-rock/) | See source notes | [Andaman site audit](andaman-audit.md) · [Typical school sizes](fish-density.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L18) |
 | [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/shark-point-king-cruiser-and-koh-doc-mai/koh-doc-mai/) | See source notes | [Andaman site audit](andaman-audit.md) · [Encounter labels](sightings.md) |
-| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/shark-point-king-cruiser-and-koh-doc-mai/shark-point/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L96) |
-| [naturalearthdata.com](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/) | See source notes | [Credits and research](credits.md) |
+| [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/shark-point-king-cruiser-and-koh-doc-mai/shark-point/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L98) |
+| [naturalearthdata.com](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/) | See source notes | [Credits and research](credits.md) · [Maldives and Komodo drift notes](drift.md) |
 | [nature.com](https://www.nature.com/articles/s42003-020-01521-z) | See source notes | [Bony fish motion](fin-motion.md) |
 | [navy.mi.th](https://www.navy.mi.th/e6fed8ce21c05dc50ec723c8d9333626) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
 | [notroublesjustbubbles.com](https://www.notroublesjustbubbles.com/diving-destinations/thailand/phuket/anemone-reef) | See source notes | [Tuna and large visitors](tuna.md) |
@@ -1105,41 +1148,46 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [oca.gov.tw](https://www.oca.gov.tw/ch/home.jsp?dataserno=202103170016&id=289&mcustomize=ocamaritime_view.jsp&parentpath=0%2C5) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [oceanicdivecenter.com](https://www.oceanicdivecenter.com/liveaboards-dive-courses-day-trips/anenome-reef-phuket-day-trip-dive-site/) | See source notes | [Encounter labels](sightings.md) |
 | [oceansoundkohtao.com](https://www.oceansoundkohtao.com/dive-boat) | See source notes | [boats observations](boats.md) |
+| [ocusdiver.com](https://www.ocusdiver.com/en/dive-sites/kandooma-thila) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Visibility guide](visibility.md) · [drift.js](../src/sites/drift.js#L312) |
 | [padi.com](https://www.padi.com/ca/en/blog/one-small-step-choosing-correct-entry-method) | See source notes | [boats observations](boats.md) |
+| [padi.com](https://www.padi.com/dive-site/indonesia/cauldron/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L324) |
+| [padi.com](https://www.padi.com/dive-site/maldives/cocoa-thila/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Encounter labels](sightings.md) |
+| [padi.com](https://www.padi.com/dive-site/maldives/miyaru-kandu-2/) | See source notes | [Visibility guide](visibility.md) · [drift.js](../src/sites/drift.js#L299) |
+| [padi.com](https://www.padi.com/dive-site/maldives/miyaru-kandu/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L300) |
 | [padi.com](https://www.padi.com/dive-site/thailand/alhambra-rock/) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L209) |
 | [padi.com](https://www.padi.com/dive-site/thailand/aow-leuk/) | Code reference | [gulf.js](../src/sites/gulf.js#L255) |
 | [padi.com](https://www.padi.com/dive-site/thailand/aussie-reef-racha-noi/) | See source notes | [Wildlife notes](sattakut.md) |
-| [padi.com](https://www.padi.com/dive-site/thailand/christmas-point/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L233) |
-| [padi.com](https://www.padi.com/dive-site/thailand/elephant-head-rock-2/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L45) |
-| [padi.com](https://www.padi.com/dive-site/thailand/hardeep-suddhadip-wreck/) | See source notes | [Wreck evidence](hardeep.md) · [entries.js](../src/sites/entries.js#L191) · [outer-gulf.js](../src/sites/outer-gulf.js#L78) |
+| [padi.com](https://www.padi.com/dive-site/thailand/christmas-point/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L235) |
+| [padi.com](https://www.padi.com/dive-site/thailand/elephant-head-rock-2/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L47) |
+| [padi.com](https://www.padi.com/dive-site/thailand/hardeep-suddhadip-wreck/) | See source notes | [Wreck evidence](hardeep.md) · [entries.js](../src/sites/entries.js#L193) · [outer-gulf.js](../src/sites/outer-gulf.js#L78) |
 | [padi.com](https://www.padi.com/dive-site/thailand/hin-pae/) | See source notes | [Encounter labels](sightings.md) |
 | [padi.com](https://www.padi.com/dive-site/thailand/hin-wong/) | Code reference | [gulf.js](../src/sites/gulf.js#L307) |
 | [padi.com](https://www.padi.com/dive-site/thailand/htms-chang-wreck/) | See source notes | [Map and evidence review](site-review.md) |
-| [padi.com](https://www.padi.com/dive-site/thailand/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [gulf observations](references-gulf.md) · [Wildlife notes](sattakut.md) · [routes.js](../src/sites/routes.js#L126) · [sites.js](../src/sites/sites.js#L90) |
+| [padi.com](https://www.padi.com/dive-site/thailand/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [gulf observations](references-gulf.md) · [Wildlife notes](sattakut.md) · [routes.js](../src/sites/routes.js#L128) · [sites.js](../src/sites/sites.js#L91) |
 | [padi.com](https://www.padi.com/dive-site/thailand/japanese-gardens-2/) | Code reference | [gulf.js](../src/sites/gulf.js#L154) |
 | [padi.com](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/) | Code reference | [andaman.js](../src/sites/andaman.js#L8) |
 | [padi.com](https://www.padi.com/dive-site/thailand/koh-doc-mai-2/) | See source notes | [Coast and surface references](coast.md) |
-| [padi.com](https://www.padi.com/dive-site/thailand/koh-ha-lagoon/) | See source notes | [Andaman site audit](andaman-audit.md) · [routes.js](../src/sites/routes.js#L266) |
+| [padi.com](https://www.padi.com/dive-site/thailand/koh-ha-lagoon/) | See source notes | [Andaman site audit](andaman-audit.md) · [routes.js](../src/sites/routes.js#L268) |
 | [padi.com](https://www.padi.com/dive-site/thailand/koh-haa-5/) | See source notes | [Coast and surface references](coast.md) |
 | [padi.com](https://www.padi.com/dive-site/thailand/koh-ngam-yai/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) |
 | [padi.com](https://www.padi.com/dive-site/thailand/koh-tachai-pinnacle/) | See source notes | [Reported schools](shoal-records.md) |
 | [padi.com](https://www.padi.com/dive-site/thailand/shark-island/) | Code reference | [gulf.js](../src/sites/gulf.js#L205) |
-| [padi.com](https://www.padi.com/dive-site/thailand/shark-point-7/) | See source notes | [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L73) |
+| [padi.com](https://www.padi.com/dive-site/thailand/shark-point-7/) | See source notes | [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L75) |
 | [padi.com](https://www.padi.com/dive-site/thailand/south-tip/) | Code reference | [andaman.js](../src/sites/andaman.js#L353) |
 | [pattaya-scuba-adventures.com](https://www.pattaya-scuba-adventures.com/scuba-diving-pattaya-thailand/pattaya-dive-sites-thailand/koh-rong-nang/) | See source notes | [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [Macro and reef evidence](reef.md) · [Samae San reef and wreck notes](samae-san.md) · [Visibility guide](visibility.md) · [samae-san.js](../src/sites/samae-san.js#L95) |
 | [philkade.com](https://www.philkade.com/content.php?page=diving-site-hin-daeng-hin-muang) | See source notes | [Map and evidence review](site-review.md) |
 | [phoenixdivers-kohlanta.com](https://www.phoenixdivers-kohlanta.com/koh-lanta-dive-sites/koh-bida-nok-diving/) | See source notes | [Wildlife notes](sattakut.md) |
-| [phuket101.net](https://www.phuket101.net/anemone-reef/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L219) |
+| [phuket101.net](https://www.phuket101.net/anemone-reef/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L221) |
 | [phuket101.net](https://www.phuket101.net/koh-dok-mai/) | See source notes | [Visibility guide](visibility.md) |
 | [phuket101.net](https://www.phuket101.net/liveaboard-diving-in-phuket-surrounding-provinces/) | See source notes | [Map and evidence review](site-review.md) |
-| [phuket101.net](https://www.phuket101.net/the-king-cruiser-wreck/) | See source notes | [Andaman site audit](andaman-audit.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L105) |
-| [phuketdivetours.com](https://www.phuketdivetours.com/racha-noi-island/) | Code reference | [entries.js](../src/sites/entries.js#L151) |
+| [phuket101.net](https://www.phuket101.net/the-king-cruiser-wreck/) | See source notes | [Andaman site audit](andaman-audit.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L107) |
+| [phuketdivetours.com](https://www.phuketdivetours.com/racha-noi-island/) | Code reference | [entries.js](../src/sites/entries.js#L153) |
 | [picture-worl.org](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-53-halichoeres-melanurus-bleeker-1851.html) | See source notes | [Inventory reference](wildlife.md) |
 | [picture-worl.org](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-7a-abudefduf-sexfasciatus-lacepede-18014.html) | See source notes | [Inventory reference](wildlife.md) |
 | [picture-worl.org](https://www.picture-worl.org/actinopterygien-nouvelle-caledonie-81-cephalopholis-boenak-bloch-1790.html) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [premierliveaboarddiving.com](https://www.premierliveaboarddiving.com/assets/itineraries/Thai-Aggressor/South-Andaman.pdf#page=1) | See source notes | [Map and evidence review](site-review.md) |
 | [private-scuba.com](https://www.private-scuba.com/destinations/asia/thailand/koh-tao/chumphon-pinnacle.html) | See source notes | [Map and evidence review](site-review.md) |
-| [private-scuba.com](https://www.private-scuba.com/destinations/asia/thailand/koh-tao/htms-sattakut.html) | See source notes | [gulf observations](references-gulf.md) · [entries.js](../src/sites/entries.js#L92) |
+| [private-scuba.com](https://www.private-scuba.com/destinations/asia/thailand/koh-tao/htms-sattakut.html) | See source notes | [gulf observations](references-gulf.md) · [entries.js](../src/sites/entries.js#L94) |
 | [prodivecenter.com](https://www.prodivecenter.com/dive-sites-pattaya) | See source notes | [Encounter labels](sightings.md) |
 | [reef.org](https://www.reef.org/sites/default/files/2018CIPthailand.pdf) | See source notes | [Credits and research](credits.md) |
 | [reefdivecenter.com](https://www.reefdivecenter.com/copy-of-the-dive-site) | See source notes | [Encounter labels](sightings.md) |
@@ -1153,16 +1201,16 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S0272771424003809) | See source notes | [Jellyfish references](jellyfish.md) |
 | [sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S0964569117310414) | See source notes | [Seasonal wildlife model](encounters.md) |
 | [scssap.org](https://www.scssap.org/library/publications/900-tha-tda-v20251222-2/file#page=299) | See source notes | [Macro and reef evidence](reef.md) |
-| [scubabirds.com](https://www.scubabirds.com/news/dive-sites-around-koh-tao-and-koh-samui-chumphon-pinnacle.html) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L78) |
+| [scubabirds.com](https://www.scubabirds.com/news/dive-sites-around-koh-tao-and-koh-samui-chumphon-pinnacle.html) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L80) |
 | [scubabirds.com](https://www.scubabirds.com/news/dive-sites-of-koh-tao-green-rock.html) | See source notes | [Shrimp references](shrimp.md) |
 | [scubacat.com](https://www.scubacat.com/en/eco_portal/dive_sites/phi_phi/Koh_Bidah_Nok.php) | See source notes | [Andaman site audit](andaman-audit.md) |
-| [scubacat.com](https://www.scubacat.com/fr/eco_portal/dive_sites/similans/Boulder_City.php) | Code reference | [entries.js](../src/sites/entries.js#L146) |
+| [scubacat.com](https://www.scubacat.com/fr/eco_portal/dive_sites/similans/Boulder_City.php) | Code reference | [entries.js](../src/sites/entries.js#L148) |
 | [scubago.com](https://www.scubago.com/en/explore/divesite/koh-rong-nang-128608) | See source notes | [Samae San reef and wreck notes](samae-san.md) |
 | [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) | See source notes | [Chumphon reef notes](chumphon.md) · [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [Encounter labels](sightings.md) · [Visibility guide](visibility.md) · [chumphon.js](../src/sites/chumphon.js#L9) |
 | [sharkeyscuba.com](https://www.sharkeyscuba.com/Articles/trip-reports/Koh-Doc-Mai.htm) | See source notes | [Macro and reef evidence](reef.md) |
 | [similandivingtours.com](https://www.similandivingtours.com/dive-sites/koh-bon-and-koh-tachai/koh-bon) | See source notes | [Tuna and large visitors](tuna.md) |
 | [similandivingtours.com](https://www.similandivingtours.com/dive-sites/similan-islands) | See source notes | [Tuna and large visitors](tuna.md) |
-| [similandivingtours.com](https://www.similandivingtours.com/dive-sites/similan-islands/boulder-city) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman.js](../src/sites/andaman.js#L301) · [entries.js](../src/sites/entries.js#L145) |
+| [similandivingtours.com](https://www.similandivingtours.com/dive-sites/similan-islands/boulder-city) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman.js](../src/sites/andaman.js#L301) · [entries.js](../src/sites/entries.js#L147) |
 | [similandivingtours.com](https://www.similandivingtours.com/dive-sites/similan-islands/elephant-head-rock) | See source notes | [Map and evidence review](site-review.md) |
 | [snorkeling-report.com](https://www.snorkeling-report.com/spot/snorkeling-aow-leuk-koh-tao/) | See source notes | [Seasonal wildlife model](encounters.md) |
 | [starfish.ch](https://www.starfish.ch/collection/triggerfishes.html) | See source notes | [Fish reports and indexed captions](fish.md) |
@@ -1174,6 +1222,8 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [sunrise-divers.com](https://www.sunrise-divers.com/dive-sites/shark-point-phuket/) | See source notes | [Map and evidence review](site-review.md) |
 | [sunrise-divers.com](https://www.sunrise-divers.com/dive-sites/similan-islands/) | Code reference | [andaman.js](../src/sites/andaman.js#L199) |
 | [tci-thaijo.org](https://www.tci-thaijo.org/en/articles/physical02-247959) | See source notes | [Additional Thai coral records](additional-corals.md) |
+| [tdisdi.com](https://www.tdisdi.com/sdi-diver-news/choosing-the-right-kick/) | See source notes | [boats observations](boats.md) |
+| [tdisdi.com](https://www.tdisdi.com/tdi-diver-news/the-top-three-finning-techniques-and-when-to-use-each-one/) | See source notes | [boats observations](boats.md) |
 | [thailand-diving.org](https://www.thailand-diving.org/document/Koh%20Tao%20dives%20sites.pdf#page=5) | See source notes | [Map and evidence review](site-review.md) |
 | [thailand-diving.org](https://www.thailand-diving.org/english/wreck-thailand.com/king-cruiser.php) | See source notes | [Wildlife notes](sattakut.md) |
 | [thailand.go.th](https://www.thailand.go.th/visit-thailand-detail/001_02_324) | See source notes | [Chumphon reef notes](chumphon.md) |
@@ -1185,31 +1235,32 @@ The game has 48 scenes. The repository cites **1222 distinct links** after combi
 | [thaioceanacademy.com](https://www.thaioceanacademy.com/samaesarndive) | See source notes | [Island and patrol boat wildlife](new-fish.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L109) |
 | [thairath.co.th](https://www.thairath.co.th/lifestyle/travel/thaitravel/2787047) | See source notes | [Map and evidence review](site-review.md) |
 | [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3) | See source notes | [Coast and surface references](coast.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L15) |
-| [thefunkyturtle.com](https://www.thefunkyturtle.com/blog/5-best-dive-sites-on-koh-tao/) | Code reference | [entries.js](../src/sites/entries.js#L62) |
-| [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L152) |
+| [thefunkyturtle.com](https://www.thefunkyturtle.com/blog/5-best-dive-sites-on-koh-tao/) | Code reference | [entries.js](../src/sites/entries.js#L64) |
+| [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L154) |
 | [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/htms-sattakut-wreck-dive-site/) | See source notes | [Visibility guide](visibility.md) |
-| [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/shark-island-dive-site/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L170) |
+| [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/shark-island-dive-site/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L172) |
 | [thephuketnews.com](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37) | See source notes | [Macro and reef evidence](reef.md) |
 | [thephuketnews.com](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=69) | See source notes | [Wildlife notes](sattakut.md) |
 | [thesmilingseahorse.com](https://www.thesmilingseahorse.com/2025/18-feb-2025-7-days-north-andaman-diving-surin-and-similan-national-parks/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [thesmilingseahorse.com](https://www.thesmilingseahorse.com/2026/trip-report-1st-8th-march-2026-south-north-andaman-expedition/) | See source notes | [Macro and reef evidence](reef.md) |
+| [thongteaw.com](https://www.thongteaw.com/Travel_tour_content_Chumphon/Koh_RanPed_RanKai_Islands_Tour.html) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L17) |
 | [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-ngam-yai-and-ko-ngam-noi) | See source notes | [Coast and surface references](coast.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L408) |
-| [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) | See source notes | [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L258) · [routes.js](../src/sites/routes.js#L314) |
+| [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) | See source notes | [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L258) · [routes.js](../src/sites/routes.js#L316) |
 | [turtledivers-kohtao.com](https://www.turtledivers-kohtao.com/dive-sites/shark-island) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L79) |
-| [underwaterclicks.com](https://www.underwaterclicks.com/diving-in-koh-tao-thailand/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L76) |
+| [underwaterclicks.com](https://www.underwaterclicks.com/diving-in-koh-tao-thailand/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L78) |
 | [underwaterclicks.com](https://www.underwaterclicks.com/diving-samae-san-sattahip-thailand/) | See source notes | [Gulf site audit](gulf-audit.md) · [Macro and reef evidence](reef.md) · [outer-gulf observations](references-outer-gulf.md) |
 | [underwaterclicks.com](https://www.underwaterclicks.com/htms-sattakut-wreck-dive-koh-tao-thailand/) | See source notes | [Typical school sizes](fish-density.md) · [Wildlife notes](sattakut.md) · [Reported schools](shoal-records.md) · [Encounter labels](sightings.md) · [Wreck notes](wrecks.md) · [shoal-records.js](../src/sites/shoal-records.js#L57) |
 | [underwaterclicks.com](https://www.underwaterclicks.com/new-wreck-dive-sites-in-koh-tao-and-pattaya/) | See source notes | [Samae San reef and wreck notes](samae-san.md) |
 | [violetaquarium.com](https://www.violetaquarium.com/products/six-line-wrasse-indo-size-m-2-to-2-5) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [visitloscabos.travel](https://www.visitloscabos.travel/blog/post/the-baja-marine-wildlife-calendar-whats-swimming-in-los-cabos-and-when/) | See source notes | [Baja California Sur site notes](baja.md) · [humpback-whale.js](../src/marine/baja/humpback-whale.js#L3) |
 | [visitsoutheastasia.travel](https://www.visitsoutheastasia.travel/wp-content/uploads/2019/11/asean-connectivity.pdf#page=38) | See source notes | [Island and patrol boat wildlife](new-fish.md) |
-| [waikikiaquarium.org](https://www.waikikiaquarium.org/experience/animal-guide/invertebrates/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L155) |
+| [waikikiaquarium.org](https://www.waikikiaquarium.org/experience/animal-guide/invertebrates/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L170) |
 | [waikikiaquarium.org](https://www.waikikiaquarium.org/experience/animal-guide/invertebrates/crustaceans/harlequin-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [waikikiaquarium.org](https://www.waikikiaquarium.org/experience/animal-guide/invertebrates/molluscs/giant-clam/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [wikidata.org](https://www.wikidata.org/wiki/Property:P18) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
-| [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8) | See source notes | [outer-gulf.js](../src/sites/outer-gulf.js#L259) · [routes.js](../src/sites/routes.js#L315) |
+| [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8) | See source notes | [outer-gulf.js](../src/sites/outer-gulf.js#L259) · [routes.js](../src/sites/routes.js#L317) |
 | [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=9) | Code reference | [outer-gulf.js](../src/sites/outer-gulf.js#L208) |
-| [wpcouncil.org](https://www.wpcouncil.org/wp-content/uploads/2019/05/Appendix-Demersal-FEP-EFH-descriptions-FINAL.pdf#page=198) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L338) |
+| [wpcouncil.org](https://www.wpcouncil.org/wp-content/uploads/2019/05/Appendix-Demersal-FEP-EFH-descriptions-FINAL.pdf#page=198) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L353) |
 | [Film · _3ZHZsF00mc](https://www.youtube.com/watch?v=_3ZHZsF00mc) | Pending | [Jellyfish references](jellyfish.md) · [outer-gulf observations](references-outer-gulf.md) · [Review queue](review-queue.md) · [Wildlife notes](sattakut.md) |
 | [Film · -cV1CTr5SeI](https://www.youtube.com/watch?v=-cV1CTr5SeI) | Sampled | [gulf observations](references-gulf.md) |
 | [Film · 02rccKg5SfA](https://www.youtube.com/watch?v=02rccKg5SfA) | Sampled | [gulf observations](references-gulf.md) |

@@ -15,6 +15,7 @@ const mode = {
   grouper: 10,
   damsel: 11,
   reef: 12,
+  eel: 13,
 };
 
 export function swimmingProfile(species) {
@@ -60,7 +61,13 @@ export const fishSwim = `
       paddle ? .715 : kind == ${mode.grouper} ? .841 : .943;
     float u = clamp(1.-(.5+x)/reach,0.,1.);
     float frequency = tunaStroke ? 5.6 : kind == ${mode.damsel} ? 6.68 : 5.27;
-    float wave = phase + x * frequency;
+    // Pressure loads the caudal web after the peduncle changes direction.
+    // A longer lag at the fork keeps the two lobes from moving like a slab.
+    float blade=1.-smoothstep(-.49,-.314,x);
+    float lag=(tunaStroke ? .19 : opposed ? .48 : .36)+.61*min(height,.19);
+    float wave = phase + x * frequency - blade*lag;
+    float at=clamp((x+.49)/.176,0.,1.);
+    float gradient=frequency+lag*6.*at*(1.-at)/.176;
     float bend = steer * min(.069, .14*reach);
     float sweep = stroke*sin(wave) + bend;
     float nod = tunaStroke ? .009*amplitude*sin(phase) : 0.;
@@ -68,7 +75,17 @@ export const fishSwim = `
     // Flexible schooling fish bend well ahead of the caudal peduncle.
     float shoulder = kind==0 ? .014*amplitude*sin(phase+.78) : 0.;
     float sway = u*u*sweep + x*nod + shoulder*x;
-    float slope = u*(u*stroke*frequency*cos(wave)-2.*sweep/reach)+nod+shoulder;
+    float slope = u*(u*stroke*gradient*cos(wave)-2.*sweep/reach)+nod+shoulder;
+    if (kind == ${mode.eel}) {
+      // Anguilliform waves run through the trunk. Keep the head firm
+      // above the neck, then increase amplitude down to the tail.
+      float behind = max(0.,.392-x);
+      float excursion = gait.y*mix(.76,1.08,kick)*amplitude;
+      float envelope = .083+behind*1.028;
+      float undulation = phase + min(x,.392)*8.4;
+      sway = excursion*envelope*sin(undulation) + steer*behind*behind*.17;
+      slope = x>=.392 ? 0. : excursion*(envelope*8.4*cos(undulation)-1.028*sin(undulation))-steer*behind*.34;
+    }
     // Shorten the projected tail and rotate cross sections with the spine.
     // The normal follows the same tangent instead of sliding over the flank.
     displacement = vec3(.78*sway*sway/reach-position.z*slope,0.,sway);
@@ -124,9 +141,13 @@ export const fishSwim = `
         displacement.y += trail*.116*cos(streamer);
         objectNormal.y -= objectNormal.z*.29*(sin(streamer)-7.*trail*cos(streamer));
       }
-    } else if(jackStroke && section<.5){
-      float gill = smoothstep(.174,.26,x)*(1.-smoothstep(.26,.345,x));
-      displacement.z += position.z*gill*(.029+.029*sin(phase*.92));
+    } else if(section<.5 && !boxBody && kind!=${mode.eel}){
+      // A low-amplitude breathing cycle continues through a glide.
+      float breath=.5+.5*sin(3.84*swimTime+beat.y+.12*sin(phase));
+      float gill = smoothstep(.18,.255,x)*(1.-smoothstep(.255,.335,x));
+      displacement.z += position.z*gill*(jackStroke ? .046 : .029)*breath;
+      float chin=(1.-smoothstep(-.046,.0,position.y))*smoothstep(.34,.48,x);
+      displacement.y-=.0034*chin*breath;
     }
   }
 `;

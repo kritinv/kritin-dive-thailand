@@ -55,6 +55,11 @@ const after = {
   45: [0, 2],
   46: [4, 1],
   47: [3, 2],
+  48: [1],
+  49: [0],
+  50: [2],
+  51: [0],
+  52: [1],
 };
 
 const position = ([, x, depth, z]) => new Vector3(x, -depth, z);

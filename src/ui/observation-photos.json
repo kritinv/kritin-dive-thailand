@@ -87,6 +87,14 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
+  "Carcharhinus amblyrhynchos": {
+    "file": "observation-carcharhinus-amblyrhynchos.jpg",
+    "source": "https://www.inaturalist.org/photos/419875540",
+    "title": "Carcharhinus amblyrhynchos · Maldives · iNaturalist 419875540",
+    "author": "Jean-Paul Boerekamps",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
   "Cirrhilabrus joanallenae": {
     "file": "observation-cirrhilabrus-joanallenae.jpg",
     "source": "https://www.inaturalist.org/photos/173342855",

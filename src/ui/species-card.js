@@ -1,5 +1,5 @@
 import { fishIndex } from "./fish-index.js";
-import { localPhoto } from "./local-photos.js";
+import { localPhoto, photoRecord } from "./local-photos.js";
 import { photoFallbacks } from "./photo-fallbacks.js";
 import { photoExamples } from "./photo-examples.js";
 import { fieldMarks, fieldNotes, scientific } from "./inspection.js";
@@ -333,6 +333,20 @@ export function speciesCard(
   }
   // Fish do not wait for article or Commons lookups. A group ID or
   // inconclusive match keeps the diver's snapshot and an explicit link.
+  // Use reviewed, packed examples for growth forms. Ambiguous common
+  // names must never fall through to an unrelated article thumbnail.
+  const growthExample = {
+    "plate coral": "Montipora capricornis",
+    "plate or table coral": "Montipora capricornis",
+    "table coral": "Acropora hyacinthus",
+    "scroll coral": "Turbinaria reniformis",
+  }[name.toLowerCase()];
+  if (growthExample) {
+    localPhoto(photoRecord(growthExample))
+      .then((photo) => (photo ? media.load(photo, growthExample) : fallback()))
+      .catch(fallback);
+    return;
+  }
   if (record?.photo || record?.fish) {
     if (record.id !== name && !taxon && !groups.has(name))
       title.after(el("em", "", record.id));

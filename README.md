@@ -1,20 +1,22 @@
 # Kritin Dive
 
-Founded by **Kritin** · [Play on Vercel](https://kritin-dive-thailand.vercel.app/) · [GitHub Pages mirror](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 48 site records](docs/sites/README.md)
+Founded by **Kritin** · [Play on Vercel](https://kritin-dive-thailand.vercel.app/) · [GitHub Pages mirror](https://kritinv.github.io/kritin-dive-thailand/) · [Browse all 53 site records](docs/sites/README.md)
 
-Explore **48 dives** across eight Thai regions and Baja California Sur. Press **M → Mexico** to reach Los Islotes, El Bajo and El Cantil. Press **/** or **Z** to search the current site by common name or scientific name where available. Select a subject for a close-up and press **Z** again to return to a wide view. In Baja, press **6** for the featured animal when present. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Enter** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
+Explore **53 dives** across eight Thai regions, Baja California Sur, the Maldives and Indonesia. Press **M → Mexico** to reach Los Islotes, El Bajo and El Cantil. Press **/** or **Z** to search the current site by common name or scientific name where available. Select a subject for a close-up and press **Z** again to return to a wide view. In Baja, press **6** for the featured animal when present. Each new site starts aboard **Kritin’s Fin & Tonic**. Walk forward through the stern opening with **W**, **↑** or the touch stick to take a giant stride. **Enter** walks you to the exit from anywhere on deck. The guide is already in the water. Follow the yellow fins or swim independently. The number beside **Dive lead** shows the distance between you in metres.
+
+Choose **M → Maldives → Hammerhead Point** and press **6** for a dawn school in Showcase. The [Eastern Rasdhoo record](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) places large groups in the past. The modern encounter is rare. See the [drift dive notes](docs/drift.md) for sources and estimated features.
 
 [Follow the lead at Chumphon Pinnacle](https://kritin-dive-thailand.vercel.app/?site=Chumphon+Pinnacle&autopilot=1) or press **P** on any map. On deck this walks you aft and takes the giant stride. Underwater it catches up with the lead. Drag to look around, use **R** to change tour speed and swim or press **P** again to take control. The guide pauses at chart landmarks and extra viewpoints. These are simulated sightseeing routes. Never use them to navigate a real dive.
 
-In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for sea fans or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight.
+In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for shallow anemone fields and a deeper fan wall or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight.
 
 [HTMS Sattakut](https://kritinv.github.io/kritin-dive-thailand/?site=HTMS%20Sattakut) has a busy stern, yellow fusilier schools and two rooms where groupers can shelter. Press **0** for a wide wreck view and **7** or **8** for the two interiors. [The boat guide](docs/boats.md) explains the crew, movement, docking and shortcuts.
 
 ![Chumphon Pinnacle](assets/previews/06-chumphon-pinnacle.jpg) ![Hardeep](assets/previews/40-hardeep-ss-suddhadib.jpg)
 
-**M** opens **Top dives**. Pick Thailand or Mexico at the top. Each country has its own handpicked order for a first playthrough. Open **Wildlife** beside any site and search for a name or field mark. Hover over a fish or reef colony in the water, or tap it on a touchscreen. A yellow diamond marks the dive lead on the local chart and the minimap. Select the gold stars to review the [evidence for each map](docs/site-scores.md). Layout, depth, habitat and wildlife each contribute one quarter of the rating from 1 to 5. These are editorial assessments. They cannot certify positional accuracy. The loading bar advances as the game decodes textures, builds the selected site, compiles its materials and renders underwater and on deck. Percentages indicate completed stages.
+**M** opens **Top dives**. Pick Thailand, Mexico, Maldives or Indonesia at the top. Each country has its own handpicked order for a first playthrough. Open **Wildlife** beside any site and search for a name or field mark. Hover over a fish or reef colony in the water, or tap it on a touchscreen. A yellow diamond marks the dive lead on the local chart and the minimap. Select the gold stars to review the [evidence for each map](docs/site-scores.md). Layout, depth, habitat and wildlife each contribute one quarter of the rating from 1 to 5. These are editorial assessments. They cannot certify positional accuracy. The loading bar advances as the game decodes textures, builds the selected site, compiles its materials and renders underwater and on deck. Percentages indicate completed stages.
 
-**T** or the bottom-right compass opens the local chart. Thin lines show the simulated seabed at 2 m intervals. Hover to check bearing, range, landing depth and seabed depth. Select open water to teleport. Blocked locations turn red. Numbered marks jump to landmarks. Amber circles mark descent lines. Pink fish show a sample of the live schools. Select one for a close-up or turn off **Fish** to reveal the seabed. **X** pushes water. Use **Space** to switch to first person and see the hand motion.
+Hold **Tab** for a live map preview. Release it to close. Press **T** or click the bottom-right compass for the full interactive map. Drag to pan and scroll or pinch to zoom. Toggle route, labels and fish separately. Thin lines show the simulated seabed at 2 m intervals. Hover to check bearing, range, landing depth and seabed depth. Select open water to teleport. Blocked locations turn red. Numbered marks jump to landmarks. Amber circles mark descent lines. Pink fish show a sample of the live schools. Select one for a close-up or turn off **Fish** to reveal the seabed. **X** pushes water. Use **Space** to switch to first person and see the hand motion.
 
 **Top dives** balances encounters, landscapes and exploration. See [the full play order and map ratings](docs/site-scores.md#site-assessments). **Regions** sorts sites within a region by **Map accuracy**. Each dot finds the corresponding row. Neighbouring sites are offset for readability. **Dense schools** filters the list to [reports or images of tightly gathered fish](docs/shoal-records.md). Use **Regions** for local boat routes. Switching countries keeps the current view.
 
@@ -29,6 +31,14 @@ The hosted game preloads compressed photo packs after entry, prioritizing the cu
 The browser renders the scene locally. **F → Battery Saver** is on by default. It caps active rendering at 30 fps, limits resolution to 1.55 megapixels and disables shadow maps and offscreen multisampling. Wildlife, water optics and dive speed are unchanged. Turn it off to restore the full quality preset. The switch persists on this device. Rendering stops in paused menus and hidden tabs.
 
 At [Ran Gai](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=0&depth=17.4&z=1.4&yaw=0&pitch=1.36&view=first&current=0), press **6** to see the heart from beneath, **7** for cup corals, **8** for the deep approach and **9** for [Light Cave](https://kritin-dive-thailand.vercel.app/?site=Ran+Gai&x=5.6&depth=14.1&z=-1.82&yaw=1.25&pitch=0.5&view=first&current=0). Look under the school for a pair of butterflyfish and a hovering lionfish. **L** switches the hand light. It starts on and follows your pointer. The [cave notes](docs/chumphon.md) separate observations from the inferred layout.
+
+## Drift dives
+
+Try [Miyaru Kandu](https://kritin-dive-thailand.vercel.app/?site=Miyaru+Kandu), [Kandooma Thila](https://kritin-dive-thailand.vercel.app/?site=Kandooma+Thila), [The Cauldron](https://kritin-dive-thailand.vercel.app/?site=The+Cauldron) or [Castle Rock](https://kritin-dive-thailand.vercel.app/?site=Castle+Rock). On the map, choose either hook station to jump above a fixed eye. Press **Enter** to attach and again to release. A short line lets you swing in the flow. Starting autopilot, boarding and teleporting release it. These stations are fictional. See the [drift site notes](docs/drift.md) for the modeled routes and their sources.
+
+## Visitor counts
+
+Only the main Vercel deployment loads [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy). The client requests one page view per document and removes game coordinates, query strings and fragments from its analytics URL. Vercel estimates visitors over a 24-hour window. Local builds, the offline file, previews and the GitHub Pages mirror do not load analytics.
 
 ## Compare the reefs
 
@@ -69,7 +79,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 
 ## Try Hardeep
 
-[Start on deck by the bow](http://127.0.0.1:4179/?site=Hardeep%20%C2%B7%20SS%20Suddhadib) in third person. The descent rope leads to a steamer on its starboard side. Press **2** to look into the Cathedral, **7** to look up the line, **8** for the [two WWII bomb remnants](https://kritin-dive-thailand.vercel.app/?site=Hardeep+%C2%B7+SS+Suddhadib&x=10.65&depth=24.5&z=141.95&yaw=-0.535&pitch=-0.41&view=first&light=1) or **9** for a sandy ray habitat. **Z** opens the macro subjects, including nudibranchs on the upper steel. A shared link restores the selected light setting. For a continuous swim, press **T** and choose **Track WWII bomb remnants**. The distance indicator uses game coordinates.
+[Start on deck by the bow](http://127.0.0.1:4179/?site=Hardeep%20%C2%B7%20SS%20Suddhadib) in first person. The descent rope leads to a steamer on its starboard side. Press **2** to look into the Cathedral, **7** to look up the line, **8** for the [two WWII bomb remnants](https://kritin-dive-thailand.vercel.app/?site=Hardeep+%C2%B7+SS+Suddhadib&x=10.65&depth=24.5&z=141.95&yaw=-0.535&pitch=-0.41&view=first&light=1) or **9** for a sandy ray habitat. **Z** opens the macro subjects, including nudibranchs on the upper steel. A shared link restores the selected light setting. For a continuous swim, press **T** and choose **Track WWII bomb remnants**. The distance indicator uses game coordinates.
 
 ## Controls
 
@@ -86,16 +96,18 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Start or stop engine | I at the helm. Sound starts on first interaction. The speaker remembers your mute setting |
 | Throttle and steer | W and S, A and D. X stops and K docks |
 | Sail between sites | M, then Sail beside another site in the same region |
-| First or third person | Space or V. Third person is the default. Scenic views use a close camera, and 0 restores the chosen perspective |
+| First or third person | Space or V. First person is the default. Shared links remember the selected view. Scenic views use a close camera, and 0 restores the chosen perspective |
 | Push water or fend off a charging fish | X in the water or Push water |
 | Customize the wetsuit, mask frame and occasional fog | O or Dive gear |
 | Drop and recover the regulator on its hose | N, then N to recover |
 | Flood and clear the mask | U, then U to drain it |
 | Hardeep descent line, wartime remnants and ray | 7, 8 and 9 |
+| Ran Ped western garden, arch, fan wall and black coral thicket | 6, 7, 8 and 9 |
 | Change speed | R cycles 1×, 2×, 4× and 8×. Hold Shift for 10× travel or 16× at the fastest setting |
 | Share this spot | Y or Copy dive link |
 | Set wildlife, month, density, water clarity, current, buoyancy and light | F |
-| Region map and local chart | M and T |
+| Site selector, map preview and interactive map | M, hold Tab and T |
+| Clip into a drift station or release | Enter underwater |
 | Return to entry or visit the highlight | 0 and 6 |
 | Visit landmarks | 1–5 or select a numbered marker on the chart |
 | Wildlife, torch, photo and dive log | Z, L, C and J |
@@ -143,7 +155,7 @@ Individual [fish](src/marine/fish/), [macro animals](src/marine/macro/species/),
 | assets/maps | Clipped coastline used by the region selector |
 | assets/previews | In-game JPEGs named by stable site ID and name |
 | assets/textures | Rock, sand and coralline surfaces and rock normal map |
-| docs/sites | Regional indexes and 48 individual site records with footage, reports, visibility, entry and route notes |
+| docs/sites | Regional indexes and 53 individual site records with footage, reports, visibility, entry and route notes |
 | src/sites | Entries, guided routes, site definitions, five landmarks per site, focus cameras, terrain features and wreck models |
 | src/marine/fish | Body geometry, species definitions, material shaders, school placement, paths and neighbour steering |
 | src/marine/reef | Colony geometry, regional palettes, habitat distributions and current animation |

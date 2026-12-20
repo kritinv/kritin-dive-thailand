@@ -47,6 +47,7 @@ function retire({ group, index }) {
 
 export function createDefense(floor, collide) {
   let actor = null,
+    lastStrike = -1,
     event = null,
     nextBite = -Infinity,
     quietUntil = -Infinity;
@@ -87,6 +88,27 @@ export function createDefense(floor, collide) {
     goal.subVectors(point, diver);
     if (goal.dot(pulse.forward) < 0.36 * goal.length()) return false;
     return freePath(diver, point);
+  }
+
+  // The diver's forearm sweeps a short capsule. Only one direct
+  // contact per hand stroke, distinct from the longer water impulse.
+  function strike(name, point, size, diver, pulse) {
+    if (actor || event || pulse.id === lastStrike || diver.y > -0.16)
+      return false;
+    const reach = min(0.26, size * 0.31);
+    goal.subVectors(point, pulse.origin);
+    const axial = goal.dot(pulse.forward);
+    if (
+      axial <= 0.07 ||
+      axial > 1.04 + reach ||
+      goal.lengthSq() - axial * axial > (0.31 + min(0.16, size * 0.14)) ** 2 ||
+      pulse.center.distanceToSquared(pulse.origin) > 2.55 ** 2 ||
+      !freePath(diver, point)
+    )
+      return false;
+    lastStrike = pulse.id;
+    event = { kind: "hit", name, damage: 0, message: name + " · Hit" };
+    return true;
   }
 
   function phase(name, time) {
@@ -238,6 +260,7 @@ export function createDefense(floor, collide) {
 
   return {
     begin,
+    strike,
     engage,
     get actor() {
       return actor;

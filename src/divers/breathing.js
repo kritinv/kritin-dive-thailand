@@ -435,6 +435,7 @@ export function createSound() {
   return {
     mix,
     push: environment.push,
+    hit: environment.hit,
     splash() {
       const hit = context.createBufferSource(),
         gain = context.createGain();

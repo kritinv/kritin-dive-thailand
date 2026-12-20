@@ -1,3 +1,4 @@
+import { driftEntries } from "./drift.js";
 import { chumphonEntries } from "./chumphon.js";
 import { samaeSanEntries } from "./samae-san.js";
 import { bajaEntries } from "./baja.js";
@@ -29,6 +30,7 @@ export const entries = {
   ...chumphonEntries,
   ...samaeSanEntries,
   ...bajaEntries,
+  ...driftEntries,
   0: reported(
     0,
     "A buoy line at the southeast tip leads toward the eastern garden.",

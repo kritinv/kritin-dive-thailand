@@ -1,3 +1,5 @@
+import { hammerhead } from "./species/scalloped-hammerhead.js";
+import { greyReef } from "./species/grey-reef-shark.js";
 import { guideFishes } from "./guide/index.js";
 import { losinFish } from "./losin/index.js";
 import { reefSpecialists } from "./reef-specialists/index.js";
@@ -204,6 +206,8 @@ const residents = [
   ...losinFish,
   ...reefSpecialists,
   ...guideFishes,
+  greyReef,
+  hammerhead,
 ];
 residents.forEach((species, style) => {
   species.style = style;
@@ -230,11 +234,20 @@ const markings = `
   }
   vec3 eye(vec3 color, vec2 relative) {
     float d = length(relative);
-    color = mix(color, vec3(.04,.09,.1), spot(1.2,d));
-    vec3 iris=mix(vec3(.26,.33,.33),vec3(.72,.75,.63),smoothstep(-.95,.75,relative.y));
-    color = mix(color, iris, spot(1.01,d));
-    color = mix(color, vec3(.01,.026,.035), spot(.71,d));
-    return mix(color, vec3(.88,.94,.96), spot(.157,length(relative-vec2(.21,.29))));
+    // Fade iris fibres and corneal reflections before they alias into
+    // bright dots on distant schools.
+    float closeEye=1.-smoothstep(.055,.36,fwidth(d));
+    float lid=spot(1.11,d);
+    color=mix(color,vec3(.046,.075,.084),lid*.91);
+    vec3 iris=mix(vec3(.515,.541,.419),vec3(.218,.258,.253),smoothstep(-.68,.82,relative.y));
+    float angle=atan(relative.y,relative.x+.00001);
+    float fibres=sin(49.*angle+13.*d)+.55*sin(97.*angle-6.*d);
+    iris+=closeEye*(.043*fibres+.094*spot(.044,abs(d-.76)));
+    color=mix(color,iris,spot(.951,d));
+    color=mix(color,vec3(.017,.033,.042),spot(.664,d));
+    color+=(.13*closeEye*lid)*smoothstep(-.2,.55,relative.y);
+    float glint=spot(.106,length((relative-vec2(-.22,.32))*vec2(.76,1.32)));
+    return mix(color,vec3(.84,.93,.945),glint*closeEye);
   }
 `;
 
@@ -382,12 +395,14 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
       float x=p.x, y=p.y, z=abs(p.z);
     ` +
           (residentFish ? "vec3 color=reefMarkings(p);" : species.pattern) +
-          (species.tuna
-            ? `
+          (spine || species.wings
+            ? ""
+            : species.tuna
+              ? `
       color*=1.+vec3(.076,.036,-.022)*hueShift;
     `
-            : species.length
-              ? `
+              : species.length
+                ? `
       // Individual color variation, scales and ray striations on fins.
       float scales=cos(255.*x+sin(y*176.))*cos(187.*y);
       float micro=1.-smoothstep(.001,.016,fwidth(x)+fwidth(y));
@@ -396,7 +411,7 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
       color+=micro*(skinSection>.5 || x<-.34 ? .068*rays : .048*scales);
       if(x>.39 && z<.058) color*=1.-.56*spot(.003,abs(y+.038-.192*(x-.39)));
     `
-              : "") +
+                : "") +
           `
       diffuseColor.rgb=color*color;
     `,

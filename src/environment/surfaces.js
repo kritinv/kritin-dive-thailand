@@ -67,8 +67,8 @@ import normalUrl from "../../assets/textures/rock-normal.jpg";
 import { generator } from "./terrain.js";
 
 // Bake a periodic height field once. Long joints change bearing in steps,
-// narrow to pinches and split off shorter hairlines. The three channels
-// hold cut depth, light occlusion and the exposed lip independently.
+// narrow to pinches and split off shorter hairlines. RGB hold cut depth,
+// light occlusion and the exposed lip. Alpha stores signed pocket relief.
 function fractureMap() {
   const n = 1024;
   const random = generator(69471);
@@ -143,7 +143,39 @@ function fractureMap() {
     bytes[4 * i] = 255 * d;
     bytes[4 * i + 1] = 255 * Math.min(1, d * (0.45 + 1.15 * f ** 5));
     bytes[4 * i + 2] = 255 * Math.max(0, 1 - Math.abs(f - 0.32) * 3.13);
-    bytes[4 * i + 3] = 255;
+    bytes[4 * i + 3] = 128;
+  }
+  // Cluster uneven bores along patches of exposed rock. A dark centre,
+  // scalloped inside wall and raised rim share one channel. Encoding
+  // neutral height as 128 keeps the relief smooth in distant mip levels.
+  for (let c = 0; c < 480; c++) {
+    const x = n * random(),
+      y = n * random();
+    const scale = 0.45 + 0.75 * random();
+    const slant = (random() - 0.5) * 0.9;
+    for (let k = 0; k < 7; k++) {
+      const u = x + (random() - 0.5) * 55;
+      const v = y + (random() - 0.5) * 31;
+      const radius = (1.7 + 7 * random() ** 2) * scale;
+      const span = Math.ceil(radius * 1.6);
+      const inv = 1 / radius;
+      for (let j = Math.ceil(v - span); j <= v + span; j++) {
+        const row = (j & (n - 1)) * n;
+        const dy = (j - v) * inv;
+        for (let i = Math.ceil(u - span); i <= u + span; i++) {
+          const dx = (i - u) * inv + slant * dy;
+          const r2 = dx * dx + dy * dy * (1.14 + 0.42 * dx);
+          if (r2 > 1.4) continue;
+          const pit = 1 - T.MathUtils.smoothstep(r2, 0.05, 0.81);
+          const rim =
+            1 - T.MathUtils.smoothstep(Math.abs(r2 - 0.86), 0.03, 0.52);
+          const index = 4 * (row + (i & (n - 1))) + 3;
+          const bump = Math.round(96 * rim - 124 * pit);
+          if (Math.abs(bump) > Math.abs(bytes[index] - 128))
+            bytes[index] = 128 + bump;
+        }
+      }
+    }
   }
   const map = new T.DataTexture(bytes, n, n);
   map.wrapS = map.wrapT = T.RepeatWrapping;
@@ -220,6 +252,11 @@ const localTiles = {
   44: shellCasts,
   46: blocks,
   47: beds,
+  48: channels,
+  49: rims,
+  50: beds,
+  51: blocks,
+  52: rims,
 };
 export function detailLayer(index) {
   return localTiles[index] ?? layers[substrate[reefProfile(index).bed]];
@@ -276,6 +313,11 @@ const microTiles = [
   vesicleRims, // 45 · Los Islotes
   basaltShards, // 46 · El Bajo
   calciteSteps, // 47 · El Cantil
+  spongeSiphons, // 48 · Miyaru Kandu
+  branchCores, // 49 · Kandooma Thila
+  septalFans, // 50 · The Cauldron
+  vesicleRims, // 51 · Castle Rock
+  calciteSteps, // 52 · Hammerhead Point
 ];
 export function microLayer(index) {
   return microTiles[index] ?? microTiles[0];
@@ -335,11 +377,48 @@ export async function loadSurfaces(progress, loader = new T.TextureLoader()) {
   };
 }
 
+// Shared world-space coordinates lock the dark floor of a joint to its
+// geometric recess. Bent bedding and intersecting cuts change with the site.
+const faultField = `
+  uniform vec4 rockJoints;
+  uniform sampler2D stoneCuts;
+  vec3 faultWarp(vec3 p){
+    return p+.14*sin(p.yzx*.84+p.zxy*1.21);
+  }
+  // A second set of fractures crosses the bedding at an oblique angle.
+  // The meandering gap pinches shut into several short, offset hairlines.
+  vec2 crossJoint(vec3 p) {
+    vec3 vein=vec3(rockJoints.z,.31-rockJoints.y,-rockJoints.x);
+    float distortion=sin(dot(p,vec3(-2.7,1.3,3.8)))+.41*sin(dot(p,vec3(4.7,6.4,-3.1)));
+    float course=dot(p,vein)*.81+.039*distortion+.007*sin(dot(p,vec3(15.3,-8.1,10.8)));
+    float open=sin(dot(p,vec3(.8,2.7,1.9)))+.36*distortion;
+    return vec2(abs(fract(course)-.5),smoothstep(-.81,.44,open));
+  }
+  vec2 bedding(vec3 p) {
+    float across=dot(rockJoints.xyz,p)*.396+.09+.029*sin(dot(p,vec3(1.8,.83,1.22)));
+    float s=sin(dot(p,vec3(1.1,-.48,.53)))+.59*sin(dot(p,vec3(.47,.83,-1.35)));
+    return vec2(abs(fract(across)-.5), smoothstep(-1.1,.36,s));
+  }
+`;
+
 // Project onto the three principal planes. The same rock stays continuous
 // across shelves, overhangs and near-vertical walls without stretching UVs.
 export function cover(material, images, ground = false, index) {
   const bed = reefProfile(index);
   const pigment = (hex) => new T.Color(hex);
+  // Pitted crust and bare slabs respond differently to the same relief
+  // field. Keep these settings uniform so programs can be shared on a
+  // site change, including when switching countries in Battery Saver.
+  const granite =
+    index === 2 || ["granite", "cleft", "pinnacle"].includes(bed.bed);
+  const volcanic = ["tuff", "seamount"].includes(bed.bed);
+  const dip = (0.7 + index * 2.4) % (2 * Math.PI);
+  const joints = new T.Vector4(
+    Math.sin(dip),
+    granite ? 0.32 : volcanic ? 0.51 : 0.84,
+    Math.cos(dip),
+    granite ? 0.158 : volcanic ? 0.2 : 0.238,
+  );
   material.customProgramCacheKey = () => (ground ? "floor" : "stone");
   material.onBeforeCompile = (shader) => {
     shader.uniforms.bareStone = { value: pigment(bed.stone) };
@@ -348,6 +427,10 @@ export function cover(material, images, ground = false, index) {
     shader.uniforms.stratum = { value: images.strata.get(detailLayer(index)) };
     shader.uniforms.microTile = { value: images.micro.get(microLayer(index)) };
     shader.uniforms.reefCover = { value: bed.cover };
+    shader.uniforms.rockJoints = { value: joints };
+    shader.uniforms.growthScale = {
+      value: 0.67 + bed.cover * 0.43 + (index % 5) * 0.052,
+    };
     shader.uniforms.looseDeposit = {
       value: [shellCasts, discs, fragments, tile6, tile7, tile8].includes(
         detailLayer(index),
@@ -369,10 +452,47 @@ export function cover(material, images, ground = false, index) {
     shader.uniforms.sandPhoto = { value: images.sand };
     if (ground) {
       shader.vertexShader =
-        "attribute float rockAmount; varying float stoneFactor;\n" +
+        faultField +
+        `
+          attribute float rockAmount;
+          attribute float refine;
+          varying float stoneFactor;
+          varying vec3 bedAnchor;
+        ` +
         shader.vertexShader.replace(
           "#include <begin_vertex>",
-          "#include <begin_vertex>\nstoneFactor=rockAmount;",
+          `
+          #include <begin_vertex>
+          bedAnchor=position;
+          stoneFactor=rockAmount;
+          if(refine>.5 && rockAmount>.01){
+            float reach=(1.-smoothstep(2.35,4.,distance(cameraPosition,position)))
+              *(1.-smoothstep(-.9,-.12,position.y))*rockAmount;
+            if(reach>.001){
+              vec3 p=faultWarp(position);
+              vec2 line=bedding(p);
+              vec3 dirs=normal*normal;
+              dirs*=dirs;
+              dirs/=max(.00001,dot(dirs,vec3(1.)));
+              vec3 uvw=p*rockJoints.w;
+              // Filter cuts to the mesh footprint. Finer pits and lips
+              // are resolved separately in the fragment shader.
+              vec3 cuts=textureLod(stoneCuts,uvw.yz,2.1).rgb*dirs.x+
+                textureLod(stoneCuts,uvw.xz,2.1).rgb*dirs.y+
+                textureLod(stoneCuts,uvw.xy,2.1).rgb*dirs.z;
+              float crack=line.y*(1.-smoothstep(.004,.044,line.x));
+              float edge=line.y*(1.-smoothstep(.0,.028,abs(line.x-.046)));
+              vec2 split=crossJoint(p);
+              float slot=split.y*(1.-smoothstep(.009,.084,split.x));
+              float rise=split.y*(1.-smoothstep(.004,.063,abs(split.x-.087)));
+              float chip=sin(dot(p,vec3(15.1,7.7,-12.2)))*sin(dot(p,vec3(6.7,-17.3,-8.4)));
+              float lift=.014*edge+.009*cuts.b+.011*rise+.011*chip
+                -max(.098*crack,max(.071*cuts.r,.075*slot));
+              lift=clamp(lift,-.103,.024);
+              transformed+=normalize(normal)*reach*lift;
+            }
+          }
+          `,
         );
     }
     shader.fragmentShader =
@@ -381,6 +501,8 @@ export function cover(material, images, ground = false, index) {
       uniform vec3 crustTone;
       uniform vec3 sediment;
       uniform float reefCover;
+      ${faultField}
+      uniform float growthScale;
       uniform float looseDeposit;
       uniform sampler2D stratum;
       uniform sampler2D microTile;
@@ -388,15 +510,17 @@ export function cover(material, images, ground = false, index) {
       uniform sampler2D stoneNormal;
       uniform sampler2D reefCrust;
       uniform float encrusted;
-      uniform sampler2D stoneCuts;
       uniform sampler2D sandPhoto;
-      ${ground ? "varying float stoneFactor;" : ""}
+      ${ground ? "varying float stoneFactor; varying vec3 bedAnchor;" : ""}
       // Explicit gradients keep mip selection stable inside the close-up
       // distance check. Match the same planes as the original photographs.
+      vec4 reefSample(sampler2D photo, vec3 p, vec3 dx, vec3 dy, vec3 weights){
+        return textureGrad(photo,p.yz,dx.yz,dy.yz)*weights.x+
+               textureGrad(photo,p.xz,dx.xz,dy.xz)*weights.y+
+               textureGrad(photo,p.xy,dx.xy,dy.xy)*weights.z;
+      }
       vec3 reefDetail(sampler2D photo, vec3 p, vec3 dx, vec3 dy, vec3 weights){
-        return textureGrad(photo,p.yz,dx.yz,dy.yz).rgb*weights.x+
-               textureGrad(photo,p.xz,dx.xz,dy.xz).rgb*weights.y+
-               textureGrad(photo,p.xy,dx.xy,dy.xy).rgb*weights.z;
+        return reefSample(photo,p,dx,dy,weights).rgb;
       }
     ` +
       shader.fragmentShader.replace(
@@ -404,7 +528,14 @@ export function cover(material, images, ground = false, index) {
         `
       #include <normal_fragment_maps>
       vec3 axis=normalize(normal*mat3(viewMatrix));
+      // The face can turn sharply below a rounded lip. Prefer the less
+      // stretched projection on those faces without flattening smooth slopes.
+      vec3 rockDx=dFdx(diveWorld), rockDy=dFdy(diveWorld);
+      vec3 planeNormal=cross(rockDx,rockDy);
+      planeNormal/=max(1.e-12,length(planeNormal));
       vec3 mixWeights=axis*axis;
+      float fold=1.-smoothstep(.35,.83,abs(dot(planeNormal,axis)));
+      mixWeights=mix(mixWeights,planeNormal*planeNormal,.82*fold);
       mixWeights*=mixWeights;
       mixWeights/=dot(mixWeights,vec3(1.));
       vec3 pos=diveWorld*.44;
@@ -442,26 +573,45 @@ export function cover(material, images, ground = false, index) {
       // A second projection brings out mineral seams, coralline patches and
       // fragments of shell. Vary the orientation between the two scales.
       float viewRange=length(vViewPosition);
-      float closeFade=1.-smoothstep(1.2,3.9,viewRange);
+      float closeFade=1.-smoothstep(1.9,4.9,viewRange);
       float cutFade=blend*(1.-smoothstep(6.,17.,viewRange));
-      vec3 rockDx=dFdx(diveWorld), rockDy=dFdy(diveWorld);
       float relief=0.;
       if(cutFade>0.){
         // Stagger joints across adjacent outcrops. Sharper plane weights
         // keep one connected seam across a slope instead of crossed lines.
         vec3 planes=mixWeights*mixWeights;
         planes/=dot(planes,vec3(1.));
-        vec3 faultPos=diveWorld+.14*sin(diveWorld.yzx*.84+diveWorld.zxy*1.21);
-        vec3 cuts=reefDetail(stoneCuts,faultPos*.19,rockDx*.19,rockDy*.19,planes);
+        vec3 faultPos=faultWarp(${ground ? "bedAnchor" : "diveWorld"});
+        float density=rockJoints.w;
+        vec4 cuts=reefSample(stoneCuts,faultPos*density,rockDx*density,rockDy*density,planes);
         // Single extra sampler per material. Red gives local height, green
         // holds pits and occlusion, blue carries fine mineral variation.
         vec3 mineral=reefDetail(stratum,faultPos*.63,rockDx*.63,rockDy*.63,planes)-.5;
         diffuseColor.rgb*=max(.38,1.+cutFade*(mineral.r*.83-mineral.g*.55+.48*mineral.b));
-        float lip=cuts.b*smoothstep(.22,.65,stone.r+.2*coat.b);
-        float shade=cuts.g*cutFade;
+        // Broad joints line up across adjacent blocks. Variation in the
+        // rock and mineral fields breaks up the exposed borders. Widen
+        // the filter with pixel footprint to avoid glitter at grazing angles.
+        vec2 line=bedding(faultPos);
+        float split=abs(line.x+.008*mineral.b);
+        float width=.014+.031*surfacePatch.b;
+        float pixel=min(.14,.4*max(length(rockDx),length(rockDy)));
+        float exposure=line.y*(.62+.38*smoothstep(.23,.59,.66*coat.b+.34*surfacePatch.g))
+          *(1.-smoothstep(.02,.11,pixel));
+        float seam=exposure*(1.-smoothstep(.003,width+pixel,split));
+        float ledge=exposure*(1.-smoothstep(0.,.014+pixel,abs(split-width)));
+        vec2 crossLine=crossJoint(faultPos);
+        float gap=abs(crossLine.x+.014*mineral.g);
+        float worn=.022+.044*surfacePatch.g;
+        float visible=crossLine.y*(1.-smoothstep(.012,.078,pixel));
+        float slot=visible*(1.-smoothstep(.003,worn+1.8*pixel,gap));
+        float ridgeLine=visible*(1.-smoothstep(.001,.032+pixel,abs(gap-worn-.011)));
+        seam=max(seam,.93*slot);
+        ledge=max(ledge,.81*ridgeLine);
+        float lip=cuts.b*smoothstep(.22,.65,stone.r+.2*coat.b)+.64*ledge;
+        float shade=min(1.,max(cuts.g,.97*seam)+.24*min(cuts.r,seam))*cutFade;
         diffuseColor.rgb*=mix(vec3(1.),vec3(.13,.18,.21),shade);
         diffuseColor.rgb*=vec3(1.)+lip*cutFade*vec3(.31,.28,.21);
-        relief=cutFade*(.0028*lip-.041*cuts.r+.009*mineral.r-.004*mineral.g);
+        relief=cutFade*(.004*lip-.041*cuts.r+.011*mineral.r-.005*mineral.g-.047*seam);
         // High light and shade contrast in pitted limestone. Keep exposed
         // stone on the less colonized faces of the reef.
         float band=coat.b*.34+coat.r*.38+stone.g*.29;
@@ -470,7 +620,7 @@ export function cover(material, images, ground = false, index) {
         float bio=waterMask*cutFade*mix(min(1.,colonyMask*(.24+1.08*island)),.93,max(.0,encrusted*.92));
         if(bio>.008){
           // Different face scale and exposure at the same viewing distance.
-          float tile=${(0.67 + bed.cover * 0.43 + (index % 5) * 0.052).toFixed(3)};
+          float tile=growthScale;
           vec3 colony=diveWorld*tile+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
           vec3 growth=reefDetail(reefCrust,colony,rockDx*tile,rockDy*tile,planes);
           float cavity=dot(growth,vec3(.42,.49,.09));
@@ -490,12 +640,24 @@ export function cover(material, images, ground = false, index) {
           float ridge=1.-smoothstep(.006,.052,abs(margin-.54));
           diffuseColor.rgb*=1.+bio*(.29*ridge-.37*(1.-lichen)+.25*(stone.g-.35));
           diffuseColor.rgb+=bio*ridge*crustTone*.14;
-          relief+=bio*((cavity-.4)*.0091+.0019*ridge+.0034*lichen);
+          relief+=bio*((cavity-.4)*.0049+.0013*ridge+.0023*lichen);
         }
+        // Even a bright torch cannot fill the deep interior of a crack.
+        // Retain the narrow core after mixing in the encrusting organisms.
+        float throat=smoothstep(.32,.94,max(shade,cutFade*cuts.r));
+        diffuseColor.rgb*=1.-.59*throat;
+        // The rim of a bore catches the hand light while the centre
+        // retains ambient occlusion. The same texture read supplies both
+        // the metre-scale fracture and this centimetre-scale relief.
+        float bore=(cuts.a-128./255.)*waterMask*cutFade*
+          (1.-smoothstep(2.5,8.,viewRange))*(.46+.69*colonyMask);
+        diffuseColor.rgb*=1.+min(bore,0.)*1.46+max(bore,0.)*.77;
+        diffuseColor.rgb+=max(bore,0.)*mix(bareStone,crustTone,colonyMask)*.54;
+        relief+=bore*.017;
       }
       if(closeFade>0.){
-        vec3 crystal=reefDetail(stonePhoto,diveWorld.zxy*5.8,rockDx.zxy*5.8,rockDy.zxy*5.8,mixWeights.zxy);
-        vec3 grains=reefDetail(sandPhoto,diveWorld.yzx*14.3,rockDx.yzx*14.3,rockDy.yzx*14.3,mixWeights.yzx);
+        vec3 crystal=reefDetail(stonePhoto,diveWorld.zxy*5.8,rockDx.zxy*7.1,rockDy.zxy*7.1,mixWeights.zxy);
+        vec3 grains=reefDetail(sandPhoto,diveWorld.yzx*14.3,rockDx.yzx*17.5,rockDy.yzx*17.5,mixWeights.yzx);
         float mineral=crystal.g-.435;
         float grit=grains.g-.46;
         if(looseDeposit>.5 && blend<.99) {
@@ -516,9 +678,9 @@ export function cover(material, images, ground = false, index) {
         // within reach of the camera, with explicit gradients across
         // plane changes to keep fine ridges from shimmering on approach.
         float submerged=1.-smoothstep(-.65,-.06,diveWorld.y);
-        float microFade=submerged*(1.-smoothstep(.72,2.85,viewRange));
+        float microFade=submerged*(1.-smoothstep(1.25,3.7,viewRange));
         if(microFade>.001){
-          vec3 point=diveWorld*4.17+.093*surfacePatch;
+          vec3 point=diveWorld*4.17+.027*surfacePatch;
           vec3 structure=reefDetail(microTile,point,rockDx*4.17,rockDy*4.17,mixWeights);
           float height=structure.r-.50;
           float pores=structure.g-.46;
@@ -536,7 +698,13 @@ export function cover(material, images, ground = false, index) {
         vec3 tx=cross(rockDy,axis), ty=cross(axis,rockDx);
         float area=dot(rockDx,tx);
         vec3 perturb=(tx*ridges.x+ty*ridges.y)*sign(area)/max(1.e-12,abs(area));
-        normal=normalize(normal-mat3(viewMatrix)*clamp(perturb,vec3(-.59),vec3(.59)));
+        // Limit the magnitude rather than clipping each component.
+        // This preserves the direction of a lit rim at grazing angles.
+        perturb*=inversesqrt(1.+1.95*dot(perturb,perturb));
+        // A sub-millimetre screen footprint can otherwise turn a small
+        // variation in pore height into a near-vertical normal.
+        float strength=mix(.49,.92,smoothstep(.0008,.006,max(length(rockDx),length(rockDy))));
+        normal=normalize(normal-mat3(viewMatrix)*perturb*strength);
       }
     `,
       );

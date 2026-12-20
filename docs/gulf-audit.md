@@ -98,7 +98,7 @@ Depths under named stops are rounded samples of the simulated seabed. A chart st
 
 ## 41 · Ran Ped
 
-[Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) gives 5–20 m on hard-coral limestone. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai) describes fans and walls across the two islands. The game adds a recessed ledge, terraces and a fan wall, with sand approaching 22 m. The ledge shape and fan positions are inferred.
+[Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) gives 5–20 m on hard-coral limestone. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai) describes fans and walls across the two islands. The [site gallery](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) and [net recovery report](https://newweb.dmcr.go.th/detailAll/77522/nws/258) inform the west anemone beds, V-shaped passage, southern thickets and southeast slope to about 28 m. The ledge shape and fan positions are inferred.
 
 ## 42 · Ran Gai
 

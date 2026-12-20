@@ -1,3 +1,4 @@
+import { driftViews } from "./drift.js";
 import { chumphonViews } from "./chumphon.js";
 import { samaeSanViews } from "./samae-san.js";
 import { bajaViews } from "./baja.js";
@@ -8,6 +9,7 @@ export const specials = {
   ...chumphonViews,
   ...samaeSanViews,
   ...bajaViews,
+  ...driftViews,
   0: ["Soft coral garden", 31.807, 8.156, 22.137, 4.52, -0.354],
   1: ["West ridge shoal", -24.214, 12.852, 4.981, 5.376, -0.354],
   2: ["Pale staghorn", -1.06, 9.454, 24.419, 1.065, -0.354],
@@ -86,6 +88,11 @@ const interiorViews = {
     ["Cabin grouper", 0.12, 25.41, 3.36, 1.221, -0.111],
   ],
   40: wreckViews,
+  41: [
+    ["Tidal arch", -33, 1.55, -6.9, 1.57, 0.05],
+    ["Sea fan gallery", 24.8, 12.3, 14.6, -0.4, -0.13],
+    ["Black coral thicket", -12.6, 12.75, 50, 0, -0.34],
+  ],
   45: [["Eastern swim-through", 28, 5.6, 7.4, 0, 0.15]],
   46: [["Between the slabs", -3, 14.6, -12, 0, -0.17]],
   47: [["Inner reef bar", -11.5, 11, 30, 0, -0.12]],

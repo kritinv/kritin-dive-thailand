@@ -67,6 +67,13 @@ const shoreProfiles = [
   ["dry", 28, -0.29, 6, 0.52], // Rong Nang
   ["saddle", 32, 0.26, 8, 0.35], // Twin Ships
 ];
+Object.assign(shoreProfiles, {
+  48: ["open", 5, 0.06, 16, 0.05],
+  49: ["saddle", 6, 0.11, 18, 0.09],
+  50: ["dry", 53, -0.18, 6, 1.13],
+  51: ["dry", 43, 0.26, 5, 0.79],
+  52: ["saddle", 5, -1.49, 13, 0.11],
+});
 
 function shoreStyle(id) {
   const [kind, relief, peak, strand, horizon] = shoreProfiles[id];

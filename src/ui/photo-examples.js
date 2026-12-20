@@ -20,6 +20,8 @@ export const photoExamples = {
     title: "Callyspongia siphonella",
     image: "Callyspongia_siphonella.JPG",
   },
+  "Plate coral": { title: "Montipora capricornis" },
+  "Table coral": { title: "Acropora hyacinthus" },
   "Plate or table coral": {
     title: "Acropora clathrata",
     image: "Acropora clathrata 244409854.jpg",
@@ -37,6 +39,7 @@ export const photoExamples = {
     title: "Ellisellidae",
     image: "Junceella fragilis, Koh Phangan.jpg",
   },
+  "Black coral": { title: "Antipatharia" },
   "Massive coral": {
     title: "Porites lutea",
     image: "Porites_lutea.jpg",

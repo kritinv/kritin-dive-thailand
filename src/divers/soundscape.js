@@ -1,4 +1,5 @@
 import { Vector3 } from "three";
+import { frogPower } from "../controls/swimming.js";
 import { generator } from "../environment/terrain.js";
 
 const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -82,9 +83,17 @@ function textures(context) {
     );
   });
   const push = sample(
-    0.72,
+    0.49,
     (t, low, white) =>
-      clamp(t / 0.054) * Math.exp(-6.6 * t) * (3.8 * low + 0.18 * white),
+      clamp(t / 0.019) * Math.exp(-8.4 * t) * (4.55 * low + 0.3 * white) +
+      0.24 * Math.sin(tau * (168 - 225 * t) * t) * Math.exp(-14 * t) +
+      low * 1.15 * Math.exp(-92 * Math.abs(t - 0.136)),
+  );
+  const hit = sample(
+    0.19,
+    (t, low) =>
+      Math.exp(-34 * t) *
+      (low * 2.3 + 0.77 * Math.sin(tau * (122 - 270 * t) * t)),
   );
   const creak = sample(
     1.2,
@@ -110,7 +119,7 @@ function textures(context) {
       start += 46 + Math.floor(2240 * random() ** 2);
     }
   }
-  return { step, push, creak, snaps };
+  return { step, push, hit, creak, snaps };
 }
 
 export function createSoundscape(
@@ -237,7 +246,7 @@ export function createSoundscape(
         nextCreak = now + 7 + 13 * random();
       }
     }
-    const kick = clamp(speed) * (0.52 - 0.32 * Math.cos(2 * stroke.phase));
+    const kick = clamp(speed) * (0.22 + 0.66 * frogPower(stroke.phase));
     target(rush.frequency, 310 + 620 * kick);
     target(fins.gain, 0.12 * kick + 0.04 * clamp(current), 0.038);
 
@@ -275,5 +284,10 @@ export function createSoundscape(
       target(guideVoice.gain, (terrain.occluded ? 0.075 : 0.31) * gain);
     }
   }
-  return { update, reflections, push: () => oneShot(samples.push, 0.58) };
+  return {
+    update,
+    reflections,
+    hit: () => oneShot(samples.hit, 0.63),
+    push: () => oneShot(samples.push, 0.82),
+  };
 }

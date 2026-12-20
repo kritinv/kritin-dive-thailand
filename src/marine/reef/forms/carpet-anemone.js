@@ -60,7 +60,7 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
   const trailing = [6, 18, 22].includes(site);
   const lobes = bulbous ? 5 : trailing ? 4 : 3;
   const turn = site * 1.7;
-  const sides = [8, 14, 26][detail];
+  const sides = [8, 14, 36][detail];
   // The scalloped oral disc folds over the body, with a slight central dip.
   const fold = (a) =>
     0.062 * Math.cos(a * lobes + turn) + 0.023 * Math.sin(a * 5);
@@ -81,7 +81,29 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
       light,
     ]);
   }
-  layer(1, -0.055, 0.44);
+  if (detail === 2) {
+    // The column gathers under a rolled skirt. Slightly stagger its folds
+    // so the outer edge does not read as a cut cylinder in profile.
+    for (const [radiusScale, height, light] of [
+      [0.74, -0.042, 0.32],
+      [0.68, 0.017, 0.41],
+      [0.82, 0.064, 0.54],
+    ]) {
+      last = ring(sides, last, (a) => {
+        const pleat = Math.sin(9 * a + turn + 8 * height);
+        const r = radius(a) * (radiusScale + 0.034 * pleat);
+        return [
+          Math.cos(a) * r,
+          height + fold(a) * radiusScale + 0.011 * pleat,
+          Math.sin(a) * r,
+          light * (0.93 + 0.16 * pleat),
+        ];
+      });
+    }
+    layer(0.952, -0.083, 0.56);
+  }
+  layer(1, -0.055, 0.59);
+  if (detail === 2) layer(1.014, -0.02, 0.72);
   if (detail) layer(0.98, 0.004, 0.83);
   layer(0.71, 0, 1.09);
   if (detail === 2) {
@@ -106,7 +128,10 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
   // Golden-angle spacing keeps tips dense without visible rings. Lower
   // levels reuse the same first strands to avoid popping during a transition.
   const count = [16, 86, 416][detail],
-    steps = [2, 3, 9][detail];
+    steps = [2, 3, 8][detail];
+  // Unit-circle heights for the camera-facing hemisphere, 30 degrees
+  // apart in macro views. Smaller LODs only need the closing point.
+  const cap = detail === 2 ? [0.5, Math.sqrt(0.75), 1] : [1];
   for (let i = 0; i < count; i++) {
     const a = i * 2.39996 + 0.19 * random();
     const r = Math.sqrt(
@@ -122,9 +147,8 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
       bulb = 0.5 + 0.5 * Math.sin(curl * 5.3),
       shade = 0.57 + random() * 0.54;
     const path = [];
-    for (let j = 0; j <= steps + 1; j++) {
-      const tip = j > steps;
-      const t = Math.min(j / steps, 1);
+    for (let j = 0; j <= steps; j++) {
+      const t = j / steps;
       const bend =
         (0.036 + 0.009 * bulb) *
         t *
@@ -137,17 +161,28 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
         Math.sin(curl) * bend +
         0.029 * t * Math.cos(4 * t + curl) +
         0.012 * t * t * Math.sin(7 * t + curl);
-      const y =
-        surface(a, r) - 0.037 + h * t + (tip ? w * (1.16 + bulb * 0.48) : 0);
+      const y = surface(a, r) - 0.037 + h * t;
       const swell = bulbous
         ? (0.74 + bulb) * Math.exp(-72 * (t - 0.81) ** 2)
         : bulb * THREE.MathUtils.smoothstep(t, 0.73, 0.995);
       path.push({
         p: point(px, y, pz),
-        t: tip ? 1 : 0.955 * t,
-        radius:
-          w * (tip ? 0.16 : 1.22 - 0.48 * Math.sin(t * 2.85) + 0.58 * swell),
+        t,
+        radius: w * (1.22 - 0.48 * Math.sin(t * 2.85) + 0.58 * swell),
         light: shade * (0.29 + 0.87 * t + 0.49 * t * t),
+      });
+    }
+    // uv.x above 1 stores the normalized cap height. Keep the tangent
+    // collinear at the seam. The shader turns the cap towards the eye
+    // after applying exactly the same water displacement as its base.
+    const end = path.at(-1);
+    const axis = end.p.clone().sub(path.at(-2).p).normalize();
+    for (const height of cap) {
+      path.push({
+        p: end.p.clone().addScaledVector(axis, height * end.radius),
+        t: 1 + height,
+        radius: end.radius,
+        light: end.light,
       });
     }
     tentacle(path, curl);

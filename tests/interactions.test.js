@@ -368,8 +368,15 @@ test("fins raise silt near a soft bottom and the plume disperses", () => {
   };
   const points = scene.getObjectByName("Disturbed sediment");
   update(0.1, diver, swimmer, current, camera);
+  assert.equal(
+    points.geometry.drawRange.count,
+    0,
+    "unloaded fins do not disturb sand",
+  );
+  swimmer.stroke.phase = 2 * Math.PI * 0.23;
+  update(0.2, diver, swimmer, current, camera);
   assert.ok(points.visible && points.geometry.drawRange.count > 0);
   diver.y = -6;
-  for (let i = 2; i < 85; i++) update(i * 0.1, diver, swimmer, current, camera);
+  for (let i = 3; i < 85; i++) update(i * 0.1, diver, swimmer, current, camera);
   assert.equal(points.geometry.drawRange.count, 0);
 });

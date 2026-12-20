@@ -29,6 +29,7 @@ const forms = [
     "Galaxea cups",
     "Mushroom disk",
   ],
+  ["Black coral"],
 ];
 
 function realCenter(mesh, index, pose, point) {
@@ -36,6 +37,9 @@ function realCenter(mesh, index, pose, point) {
   if (!g.boundingSphere) g.computeBoundingSphere();
   mesh.getMatrixAt(index, pose);
   pose.premultiply(mesh.matrixWorld);
+  // The midpoint of a den eel can be inside the rock. Follow the
+  // exposed neck both for the jump and for the tracking marker.
+  if (mesh.userData.den) return point.set(0.246, 0.026, 0).applyMatrix4(pose);
   return point.copy(g.boundingSphere.center).applyMatrix4(pose);
 }
 
@@ -80,22 +84,38 @@ export function findOtherLife(
           0.28,
           mesh.geometry.boundingSphere.radius * pose.getMaxScaleOnAxis(),
         );
-        candidates.push({ point, radius });
+        if (mesh.userData.den) {
+          const nose = Math.atan2(pose.elements[0], pose.elements[2]);
+          candidates.push({ point, radius: radius * 0.72, nose, denIndex: i });
+        } else candidates.push({ point, radius });
       }
     }
   }
-  candidates.sort(
-    (a, b) =>
-      a.point.distanceToSquared(diver) - b.point.distanceToSquared(diver),
-  );
+  // The first jump chooses the nearest clear shelter. Selecting the
+  // species again from that view continues to the next occupied den.
+  const previous = scene.userData.lastDen;
+  if (
+    candidates[0]?.denIndex !== undefined &&
+    previous?.name === name &&
+    previous.lens.distanceToSquared(diver) < 4
+  ) {
+    candidates.push(
+      ...candidates.splice(0, (previous.index + 1) % candidates.length),
+    );
+  } else
+    candidates.sort(
+      (a, b) =>
+        a.point.distanceToSquared(diver) - b.point.distanceToSquared(diver),
+    );
   const lens = new Vector3(),
     probe = new Vector3(),
     test = new Vector3();
-  function clear(point) {
+  function clear(point, den) {
     const steps = Math.ceil(lens.distanceTo(point) / 0.21);
     for (let j = 0; j < steps; j++) {
       probe.lerpVectors(lens, point, j / steps);
       if (probe.y < floor(probe.x, probe.z) + 0.06) return false;
+      if (den && scene.userData.reefContact?.contains(probe)) return false;
       test.copy(probe);
       collide?.(test);
       // Only the lens needs room for a full diver. Sight lines can pass
@@ -104,17 +124,24 @@ export function findOtherLife(
     }
     return true;
   }
-  for (const { point, radius } of candidates) {
+  for (const { point, radius, nose, denIndex } of candidates) {
     // A few shelf colonies extend beyond the playable radius. Aim from
     // inside the boundary, keeping the diver within the permitted area.
     const inset =
       Math.hypot(point.x, point.z) - (site.radius ?? Infinity) + 0.75;
     const distance = Math.max(1.25, radius * 2.5, inset);
-    const bearing =
-      inset > 0
+    const den = nose !== undefined;
+    // Look across the flank from the downhill side. Looking directly
+    // down the eel's length hides the exposed body behind its head.
+    const bearing = den
+      ? nose
+      : inset > 0
         ? Math.atan2(-point.x, -point.z)
         : Math.atan2(diver.x - point.x, diver.z - point.z);
-    for (const step of [0, 1, -1, 2, -2, 3, -3, 4]) {
+    const offsets = den
+      ? [1.52, -1.52, 1.91, -1.91, 0.99, -0.99, 0.6, -0.6, 0]
+      : [0, 1, -1, 2, -2, 3, -3, 4];
+    for (const step of offsets) {
       const a = bearing + (step * Math.PI) / 4;
       lens.set(
         point.x + distance * Math.sin(a),
@@ -131,9 +158,11 @@ export function findOtherLife(
         !Number.isFinite(lens.y) ||
         lens.y > -0.6 ||
         lens.y - point.y > Math.max(2.4, 1.25 * inset) ||
-        !clear(point)
+        !clear(point, den)
       )
         continue;
+      if (den)
+        scene.userData.lastDen = { name, index: denIndex, lens: lens.clone() };
       const angle = 2 * Math.atan2(radius * 1.5, lens.distanceTo(point));
       return [
         name,

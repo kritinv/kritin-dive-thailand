@@ -1,6 +1,6 @@
 # Ran Ped
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 41](../../../src/sites/chumphon.js#L16)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 41](../../../src/sites/chumphon.js#L18)
 
 ## Observed on film
 
@@ -24,39 +24,42 @@ Additional references from the site notes
 - [Freedom Dive's Thai guide](https://www.freedomdive.com/th/dive_location/ranped-rankai)
 - [Asia Dive Site](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php)
 - [public trip description](https://www.youtube.com/watch?v=iFme5958gME)
+- [the two-island snorkeling itinerary](https://chillpainai.com/en/products/4382)
+- [Ran Ped gallery](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/)
+- [two-island trip account](https://www.thongteaw.com/Travel_tour_content_Chumphon/Koh_RanPed_RanKai_Islands_Tour.html)
+- [FishBase](https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=764&id=927)
 - [MCOT footage covering both islands](https://www.youtube.com/watch?v=8_O-SIGtPVE)
-
-The scene code also cites [repository.seafdec.or.th](https://repository.seafdec.or.th/bitstream/handle/20.500.12067/917/ChankongA2007.pdf?isAllowed=y&sequence=1#page=5) · [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/61707/nws/256) · [iesg.or.th](https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179) · [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/77522/nws/258).
+- [net recovery report](https://newweb.dmcr.go.th/detailAll/77522/nws/258)
 
 ## Boat and descent
 
-**Inferred game approach.** You enter above the outer edge of the coral terraces.
+**Inferred game approach.** You enter above the outer edge of the anemone beds.
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/chumphon.js#L190) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Entry data](../../../src/sites/chumphon.js#L220) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) · [thongteaw.com](https://www.thongteaw.com/Travel_tour_content_Chumphon/Koh_RanPed_RanKai_Islands_Tour.html) · [capeandsea.com](https://www.capeandsea.com/wp-content/uploads/2024/05/Activity-3.5MB-1.pdf#page=11)
 
 ## Chart route
 
-Visit the shaded limestone recess and sea fans, then turn back across the southern terraces.
+Start on the southern terraces and follow the shallow west side to the anemones. Return along the outer edge to the fan wall and the eastern recess.
 
-1. Limestone recess · 13.5 m
-2. Fan wall · 12.4 m
+1. Anemone terrace · 6.4 m
+2. Western anemone bed · 1 m
 3. Sand fingers · 10.5 m
-4. Western garden · 6.1 m
-5. Coral terraces · 6.4 m
+4. Fan wall · 12.4 m
+5. Limestone recess · 13.5 m
 
-The hard coral and fan habitats are reported. The recess position and circuit are illustrative. The depths are game values. Never use this route for dive planning.
+Site accounts describe western anemones, an east–west passage and southern fusiliers. The exact positions and circuit are illustrative. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/chumphon.js#L168) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai)
+[Route data](../../../src/sites/chumphon.js#L192) · [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · [freedomdive.com](https://www.freedomdive.com/en/dive_location/ranped-rankai) · [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) · [thongteaw.com](https://www.thongteaw.com/Travel_tour_content_Chumphon/Koh_RanPed_RanKai_Islands_Tour.html) · [capeandsea.com](https://www.capeandsea.com/wp-content/uploads/2024/05/Activity-3.5MB-1.pdf#page=11)
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/41-ran-ped.jpg) · Use **6** for **Sea fan gallery**. Follow the hard coral terraces around the limestone islet. Below the eastern lip, a shaded recess opens beside a wall of spreading sea fans.
+[Game preview](../../../assets/previews/41-ran-ped.jpg) · Use **6** for **Western anemone garden**. Look for anemonefish in the shallow western gardens. An arch spans a V-shaped channel toward the eastern wall. Fusiliers gather off the southern terraces.
 
-The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. The guide describes schools across both islands. The paired film cannot isolate differences in abundance.
+The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. The [site gallery](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) places schools of fusiliers off the southern slope. The count is an estimate.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **24,037 swimmers**, **39 macro animals** and **6,267 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **24,669 swimmers**, **61 macro animals** and **12,968 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 41. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

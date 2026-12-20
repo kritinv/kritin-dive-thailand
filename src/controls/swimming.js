@@ -2,6 +2,36 @@ import * as T from "three";
 const { sin, cos, atan2, exp, abs } = Math;
 const { clamp, lerp, smoothstep } = T.MathUtils;
 
+const tau = 2 * Math.PI;
+const catchAt = 0.093,
+  releaseAt = 0.363,
+  readyPhase = (catchAt - 0.012) * tau;
+// The blades move water only on the inward sweep. The area under this
+// pulse sets the impulse per kick, independently of the update rate.
+export function frogPower(phase) {
+  const t = (phase / tau) % 1;
+  if (t <= catchAt || t >= releaseAt) return 0;
+  return sin((Math.PI * (t - catchAt)) / (releaseAt - catchAt)) ** 2;
+}
+
+// Resolve velocity through the water into surge and sway. A returning fin
+// slices edge-on, so the diver coasts under drag until the next catch.
+// Broadside braking is faster than releasing the controls and drifting.
+function propel(speed, target, power, drag, dt) {
+  const decay = exp(-drag * dt);
+  // A loaded blade has more purchase when the swimmer is starting
+  // from rest. Once moving it slips through the wake of the last kick.
+  const grip =
+    1 + 1.5 * (1 - smoothstep(abs(speed), 0, abs(target) * 0.98 + 0.001));
+  speed = speed * decay + target * power * grip * (1 - decay);
+  const brake = speed * target < 0;
+  const limit = brake ? 0 : 1.56 * abs(target);
+  const excess = Math.max(0, abs(speed) - limit);
+  return (
+    speed - Math.sign(speed) * excess * (1 - exp(-(brake ? 3.4 : 0.77) * dt))
+  );
+}
+
 // The camera looks independently. The diver pivots at the waist, rates are
 // bounded and damped, and each fin stroke accelerates water over part of its cycle.
 export function createSwimmer(breathOffset = 0) {
@@ -11,7 +41,7 @@ export function createSwimmer(breathOffset = 0) {
     side: 0,
     lift: 0,
     turn: 0,
-    phase: 0,
+    phase: readyPhase,
     look: 0,
     tilt: 0,
     upright: 0,
@@ -21,14 +51,16 @@ export function createSwimmer(breathOffset = 0) {
   let yaw = 0,
     trim = 0,
     trimRate = 0,
+    previousDrive = 0,
     verticalDrive = 0,
     omega = 0,
     breathTime = breathOffset;
   function reset(heading, angle = 0) {
     for (const k in stroke) stroke[k] = 0;
+    stroke.phase = readyPhase;
     yaw = heading;
     trim = angle;
-    omega = trimRate = verticalDrive = 0;
+    omega = trimRate = verticalDrive = previousDrive = 0;
     stroke.upright = smoothstep(angle, 0.38, 1.04);
     velocity.setScalar(0);
   }
@@ -60,6 +92,7 @@ export function createSwimmer(breathOffset = 0) {
       s = side / norm,
       h = vertical / norm;
     const blend = 1 - exp(-dt * 6.5);
+    const oldForward = stroke.forward;
     stroke.forward = lerp(stroke.forward, f, blend);
     stroke.side = lerp(stroke.side, s, blend);
     stroke.lift = lerp(stroke.lift, h, blend);
@@ -70,10 +103,21 @@ export function createSwimmer(breathOffset = 0) {
       1,
       Math.hypot(stroke.forward, stroke.side, stroke.turn, stroke.lift),
     );
-    stroke.phase +=
-      dt *
-      (1.5 + effort * (3.56 - 1.4 * reverse)) *
-      (1 + 0.09 * Math.log2(pace));
+    const steering = Math.min(1, abs(stroke.side) + abs(stroke.turn));
+    const tempo = 1 + 0.15 * Math.log2(pace);
+    // About 2.4 seconds per full frog kick. Park at the bent-knee
+    // starting position when hovering so every launch has a catch.
+    const drifting =
+      abs(stroke.lift) > 0.1 && steering < 0.02 && abs(stroke.forward) < 0.02;
+    // Reload the blades while the legs pass through neutral. Reversing
+    // during a glide should not leave the diver waiting for a whole cycle.
+    const reversing = oldForward * stroke.forward < 0;
+    const restarting = !previousDrive && abs(oldForward) < 0.26;
+    previousDrive = f;
+    if (abs(f) > 0.6 && steering < 0.16 && (reversing || restarting))
+      stroke.phase = readyPhase;
+    if (effort < 0.005 || drifting) stroke.phase = readyPhase;
+    else stroke.phase += dt * (2.26 + 0.39 * effort + 0.71 * steering) * tempo;
     // A vertical drop on the inflator is feet-first. Finning forwards
     // while descending instead inclines the whole body along the descent.
     // Keep the transition continuous as a diver moves away from the line.
@@ -82,7 +126,7 @@ export function createSwimmer(breathOffset = 0) {
       smoothstep(abs(lift), 0.17, 0.64) *
       (1 - smoothstep(strokePlane, 0.16, 0.61));
     const swimmingAngle = clamp(
-      0.055 + pitch * 0.19 + 0.64 * stroke.lift + 0.19 * reverse,
+      0.012 + pitch * 0.055 + 0.64 * stroke.lift + 0.19 * reverse,
       -0.77,
       0.83,
     );
@@ -107,18 +151,44 @@ export function createSwimmer(breathOffset = 0) {
       clamp(pitch - trim, -0.52 - 0.63 * stroke.upright, 0.53),
       blend,
     );
-    const pulse = sin(stroke.phase);
-    const push =
-      f < 0
-        ? 0.46 * (1 + 0.64 * pulse)
-        : 0.92 * (1 - 0.23 * cos(2 * stroke.phase));
-    const lateral = 0.52 * (1 + 0.36 * pulse);
-    const accel =
-      1 - exp(-dt * Math.sqrt(pace) * (Math.hypot(f, s) > 0.01 ? 3.65 : 1.98));
-    const vx = f * push * pace,
-      vz = s * lateral * pace;
-    velocity.x = lerp(velocity.x, sin(yaw) * vx + cos(yaw) * vz, accel);
-    velocity.z = lerp(velocity.z, -cos(yaw) * vx + sin(yaw) * vz, accel);
+    // Shed speed above the ordinary cruising range when boost ends.
+    // Normal braking and gliding below that range stay fin-driven.
+    const speed = Math.hypot(velocity.x, velocity.z);
+    if (speed > 1.8 * pace) {
+      const drag = (1 - (1.8 * pace) / speed) * (1 - exp(-dt * 9));
+      velocity.x *= 1 - drag;
+      velocity.z *= 1 - drag;
+    }
+    const along = sin(yaw) * velocity.x - cos(yaw) * velocity.z;
+    const across = cos(yaw) * velocity.x + sin(yaw) * velocity.z;
+    const power = (frogPower(stroke.phase) * 2) / (releaseAt - catchAt);
+    // Small station-keeping corrections use shorter ankle strokes. A
+    // helicopter turn keeps one blade working while the other recovers.
+    const full = smoothstep(abs(f), 0.12, 0.62) * (1 - 0.68 * steering);
+    const surge = propel(
+      along,
+      f * pace * (f < 0 ? 0.46 : 0.92),
+      lerp(1, power, full * full),
+      lerp(1.46, 0.39, full) * tempo,
+      dt,
+    );
+    const sway = propel(
+      across,
+      s * pace * 0.52,
+      1 + 0.79 * sin(stroke.phase),
+      1.88 * tempo,
+      dt,
+    );
+    // Limit the resultant acceleration when loading both the side and
+    // forward faces during a turn or a sudden reversal.
+    const dx = sin(yaw) * surge + cos(yaw) * sway - velocity.x;
+    const dz = -cos(yaw) * surge + sin(yaw) * sway - velocity.z;
+    const scale = Math.min(
+      1,
+      (dt * (3.25 * pace * tempo)) / Math.max(1e-8, Math.hypot(dx, dz)),
+    );
+    velocity.x += dx * scale;
+    velocity.z += dz * scale;
     // Lung volume rises during inhalation and falls during the bubble
     // plume. Drag delays the vertical response. The zero-mean force
     // keeps a neutrally trimmed swimmer at the same average depth.
@@ -163,8 +233,6 @@ export function createSwimmer(breathOffset = 0) {
 // for opposite turns. A helicopter turn pairs a back kick with a forward sweep.
 export function finStroke(motion, sign) {
   const { phase, forward, side, lift, turn, upright = 0, vent = 0 } = motion;
-  const curl = (1 - cos(phase)) * 0.5,
-    sweep = sin(phase);
   const pivot = clamp(abs(turn) * 1.3, 0, 1);
   const crab = abs(side) * (1 - 0.5 * pivot);
   const back = clamp(
@@ -179,11 +247,21 @@ export function finStroke(motion, sign) {
     0,
     1,
   );
-  const flutter = phase + (sign === 1 ? Math.PI : 0);
-  const stroke = sin(flutter),
-    lag = sin(flutter - 0.79);
-  const extend = 0.5 - 0.5 * cos(phase - 0.52);
-  const open = back * (0.14 + 0.36 * curl + 0.17 * sweep);
+  // Start the cycle as the ankles flare, with the heels already lifted.
+  // Knee extension overlaps the loaded sweep. The flexible rail lags,
+  // then unloads as the feet come together for the glide.
+  const cycle = (phase / tau + 0.3) % 1;
+  const window = (a, b, c, d) =>
+    smoothstep(cycle, a, b) - smoothstep(cycle, c, d);
+  const tuck = window(0, 0.247, 0.405, 0.655);
+  const fan = window(0.212, 0.39, 0.419, 0.646);
+  const cup = window(0.33, 0.471, 0.571, 0.672);
+  const flex = window(0.415, 0.546, 0.573, 0.699);
+  // Back kick loads with the heels near each other, then draws both
+  // blades out and forward. Recover slowly with the tips pointing aft.
+  const draw = window(0.39, 0.653, 0.81, 1);
+  const flare = window(0.362, 0.583, 0.665, 0.908);
+  const brake = window(0.291, 0.414, 0.601, 0.76);
   // The outside leg reaches away from the body, then sweeps water
   // inwards on its broad face. Fold the returning blade edge-on. The
   // inside leg retracts first so the fins have room to pass one another.
@@ -192,47 +270,57 @@ export function finStroke(motion, sign) {
   const fold = 0.5 - 0.5 * sin(pull - 0.19);
   const scull = side * (leading ? 0.215 : 0.09) * cos(pull);
   const reach = crab * (leading ? 0.23 : 0.073);
-  const idle = 1 - smoothstep(back, 0, 0.93);
+  const load = Math.max(1, drive + back + crab);
+  const forwardWeight = drive / load,
+    reverseWeight = back / load,
+    lateralWeight = crab / load;
+  const idle = 1 - forwardWeight - reverseWeight - lateralWeight;
+  // Hips stay in line with the torso. Limit knee splay, turn the
+  // lower leg about the thigh and level the fin as the heel rises.
   const hip =
-    0.12 +
-    0.036 * stroke * idle +
-    drive * 0.215 * stroke +
-    back * (0.08 + 0.35 * curl) +
-    crab * (leading ? 0.076 : 0.17) +
-    0.059 * upright;
+    0.007 + 0.14 * upright + 0.046 * reverseWeight + 0.044 * lateralWeight;
   const knee =
-    -0.53 +
-    0.083 * lag * idle +
-    drive * (0.13 + 0.31 * lag) +
-    back * (0.34 - 1.49 * extend) -
-    crab * ((leading ? 0.071 : 0.31) + 0.49 * fold) -
-    0.098 * upright;
+    idle * lerp(-1.29, -0.61, upright) +
+    forwardWeight * (-0.363 - 1.21 * tuck) +
+    reverseWeight * (-0.401 - 1.19 * draw) +
+    lateralWeight * ((leading ? -0.57 : -0.84) - 0.5 * fold);
   const ankle =
-    0.36 +
-    0.06 * idle * sin(flutter - 1.52) +
-    drive * 0.245 * sin(flutter - 1.52) +
-    back * (0.38 * curl - 0.5 * sweep) +
-    crab * (0.22 * fold - 0.09 * sin(pull)) +
-    0.16 * upright;
+    -hip -
+    knee -
+    0.058 +
+    forwardWeight * (0.091 * cup - 0.041 * tuck - 0.177 * fan) +
+    reverseWeight * (0.31 * (1 - draw) - 0.09 * brake) +
+    lateralWeight * (0.11 * cos(pull) - 0.08);
   return {
     hip: clamp(hip, -0.19, 0.78),
     knee: clamp(knee, -1.94, -0.055),
-    ankle: clamp(ankle, -0.37, 1.14),
-    spread: sign * (0.096 + open + reach) + scull,
-    twist: -sign * (0.23 * back * curl + 0.13 * crab * fold),
+    ankle: clamp(ankle, -0.37, 1.55),
+    spread:
+      sign *
+        (0.046 +
+          back * (0.015 + 0.108 * draw) +
+          reach +
+          drive * (0.139 * fan - 0.008)) +
+      scull,
+    twist:
+      -sign * (0.214 * back * flare + 0.13 * crab * fold + drive * 0.2 * fan),
     toe:
-      sign * (back * (0.17 + 0.34 * sweep) + 0.065 * drive * lag) +
+      sign * (back * (0.02 + 0.65 * flare) + drive * (0.728 * fan - 0.019)) +
       side * (0.181 * cos(pull - 0.22) - 0.071),
     roll: clamp(
-      sign * back * (0.31 + 0.66 * sweep) +
+      sign *
+        (back * (0.35 - 1.13 * brake) +
+          drive * (0.84 * cup + 0.18 * (1 - tuck))) +
         side * (0.67 + 0.5 * sin(pull + 0.19)),
       -1.21,
       1.21,
     ),
     flex:
-      drive * 0.3 * cos(flutter - 1.33) +
-      back * 0.26 * sin(phase - 0.34) +
+      drive * (0.142 * flex + 0.025 * tuck) -
+      back * 0.112 * brake +
       crab * 0.099 * sin(pull - 0.54),
-    sweep: side * 0.21 * sin(pull - 0.42) + sign * 0.12 * back * cos(phase),
+    sweep:
+      side * 0.21 * sin(pull - 0.42) +
+      sign * (-0.13 * back * brake + 0.143 * drive * flex),
   };
 }

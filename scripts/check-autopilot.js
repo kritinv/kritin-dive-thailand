@@ -82,7 +82,10 @@ function replay(site) {
     previous = new Vector3();
   const closest = team.stops.map(() => Infinity);
   let visited = 0,
+    minGap = Infinity,
     maxGap = 0,
+    closeFrames = 0,
+    swimFrames = 0,
     t = 0;
   const stage = () =>
     `${t.toFixed(1)}s, ${pilot.status}, diver (${coords(diver)}), guide (${coords(guide)}), next ${team.stops[visited]?.name ?? "finish"}`;
@@ -122,7 +125,11 @@ function replay(site) {
     if (previous.distanceTo(diver) > dt * 4)
       assert.fail(`Position discontinuity at ${stage()}`);
     checkPosition(diver, "Diver");
-    maxGap = Math.max(maxGap, diver.distanceTo(guide));
+    const gap = diver.distanceTo(guide);
+    minGap = Math.min(minGap, gap);
+    maxGap = Math.max(maxGap, gap);
+    swimFrames++;
+    if (gap < 2.5) closeFrames++;
     for (const [name, marker] of undiscovered)
       if (diver.distanceToSquared(marker) < 25) undiscovered.delete(name);
     for (let i = 0; i < team.stops.length; i++) {
@@ -132,7 +139,7 @@ function replay(site) {
       if (visited === i && distance < 5) visited++;
     }
   }
-  const summary = `${visited}/${team.stops.length} stops, ${Math.round(t)}s, peak gap ${maxGap.toFixed(1)}m, closest in m [${closest.map((d) => d.toFixed(1)).join(", ")}]`;
+  const summary = `${visited}/${team.stops.length} stops, ${Math.round(t)}s, lead gap ${minGap.toFixed(2)}–${maxGap.toFixed(1)}m, ${((100 * closeFrames) / swimFrames).toFixed(1)}% close, closest in m [${closest.map((d) => d.toFixed(1)).join(", ")}]`;
   if (
     !pilot.complete ||
     pilot.active ||
@@ -142,6 +149,11 @@ function replay(site) {
     assert.fail(`${summary} • ${stage()}`);
   if (undiscovered.size)
     assert.fail(`Missed ${[...undiscovered.keys()].join(", ")} • ${summary}`);
+  assert(minGap >= 0.47, "Masks overlapped • " + summary);
+  assert(
+    closeFrames < 0.05 * swimFrames,
+    "Lead crowded the camera • " + summary,
+  );
   assert.equal(splashes, 1, "Expected one entry splash");
   return summary;
 }

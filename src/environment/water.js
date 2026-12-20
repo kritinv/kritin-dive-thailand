@@ -259,15 +259,24 @@ function underwater(material, uniforms) {
           float spot=smoothstep(.924,.993,alignment);
           float spill=smoothstep(.77,.98,alignment);
           float incidence=abs(dot(emission,geometric)/max(length(geometric),1.e-12));
-          float attenuation=exp(-dist*.065)/(1.+dist*dist*.086);
-          power=(.72*spot+.28*spill)*attenuation*(.42+.58*incidence);
+          float attenuation=exp(-dist*.044)/(1.+dist*dist*.037);
+          float hotspot=smoothstep(.967,.999,alignment);
+          power=(.62*spot+.23*spill+.47*hotspot)*attenuation*(.56+.44*incidence);
           // The short trip from a white light restores reds lost on the
           // sun-to-reef path. Keep the pigments and dark crevices visible.
           vec3 tissue=gl_FragColor.rgb;
           float gray=dot(tissue,vec3(.2126,.7152,.0722));
           vec3 pigment=max(vec3(0.),mix(vec3(gray),tissue,1.27));
           vec3 reflected=pigment*vec3(1.65,1.35,1.18)*exp(-vec3(.047,.013,.006)*dist);
-          lit=mix(lit,reflected+lit*.38,clamp(power*1.47,0.,1.));
+          // Bring out nearby texture with a broad shoulder on the highlights.
+          vec3 bounce=(reflected*1.38 + lit*.42) / (1.+reflected*.33);
+          lit=mix(lit,bounce,1.-exp(-power*2.34));
+          // Roll off the brightest part of a close beam without clipping
+          // one colour channel before the others on pale limestone.
+          float peak=max(lit.r,max(lit.g,lit.b));
+          float excess=max(0.,peak-.71);
+          float knee=.71+.29*excess/(.29+excess);
+          lit*=mix(1.,min(1.,knee/max(.001,peak)),smoothstep(.05,.38,power));
         }
         `
         }
@@ -278,7 +287,7 @@ function underwater(material, uniforms) {
           haze*=mix(1.,.16,shade*(1.-outside));
           lit*=mix(1.,.29+.71*min(1.,power*1.85),shade*(1.-outside));
         }
-        gl_FragColor.rgb=mix(haze,lit,transmission);
+        gl_FragColor.rgb=mix(haze,lit,mix(transmission,1.,min(.43,power*.54)));
         // Estimate the illuminated water between this surface and the
         // camera. Stop at the closest visible fragment to avoid drawing
         // the cone through objects, including the diver's tank.

@@ -121,7 +121,7 @@ export function readPosition(q, site, { reload = false } = {}) {
       q.get("helm") === "inside"
         ? "inside"
         : vector(q, "helm", angle, [-0.045, 1.16]),
-    third: q.get("view") !== "first",
+    third: q.get("view") === "third",
     light: q.get("light") !== "0",
     x,
     z,

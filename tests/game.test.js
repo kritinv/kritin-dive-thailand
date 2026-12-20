@@ -27,9 +27,9 @@ function simulation(id) {
 }
 
 test("all sites start with full Showcase schools and offer a local Typical preset", () => {
-  assert.equal(regions.length, 9);
-  assert.equal(sites.length, 48);
-  assert.equal(new Set(sites.map((s) => s.index)).size, 48);
+  assert.equal(regions.length, 11);
+  assert.equal(sites.length, 53);
+  assert.equal(new Set(sites.map((s) => s.index)).size, 53);
   for (const site of sites) {
     assert.ok(regions.includes(region(site)));
     assert.equal(site.points.length, 5);
@@ -193,7 +193,7 @@ test("fish control scales the two preview sites all the way down and back up", (
   }
 });
 
-test("docks, inter-site passages, in-water exits and keel clearance at all 48 entries", () => {
+test("docks, inter-site passages, in-water exits and keel clearance at all 53 entries", () => {
   for (const next of sites) {
     const { site, scene, floor, collide } = simulation(next.index);
     site.dock = harbor(site, floor);
@@ -255,7 +255,7 @@ test("docks, inter-site passages, in-water exits and keel clearance at all 48 en
 
 import { specials } from "../src/sites/views.js";
 
-test("the 48 highlight views and the Hardeep cargo passage stay accessible", () => {
+test("the 53 highlight views and the Hardeep cargo passage stay accessible", () => {
   assert.equal(Object.keys(specials).length, sites.length);
   for (const site of sites) {
     const { collide, floor } = simulation(site.index);

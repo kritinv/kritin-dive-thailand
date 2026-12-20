@@ -71,7 +71,7 @@ export function pickLife(scene, camera, x, y, range = 21) {
             reef: m.userData.reefLabel,
             form: m.userData.growthForm,
             length:
-              fish.has(m.name) && !m.userData.reefLabel
+              (fish.has(m.name) || m.userData.den) && !m.userData.reefLabel
                 ? Math.hypot(...proxy.matrixWorld.elements.slice(0, 3))
                 : undefined,
             depth: -hit.point.y,

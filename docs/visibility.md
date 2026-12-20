@@ -58,3 +58,8 @@ The first link on each row supplies the range. Notes identify broader geographic
 | 45 | Los Islotes | 15 | 15–20 | [Underwater Atlas](https://underwateratlas.com/sites/los-islotes-baja-california/) · Typical site estimate. The atlas uses satellite chlorophyll for visibility, so this is not a direct underwater measurement. |
 | 46 | El Bajo | 21 | 7 to >20 | [El Bajo Espíritu Santo fish censuses](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) · Divers estimated visibility on descent in 1999–2004. The upper category was open ended. The 21 m preset represents a clear day. |
 | 47 | El Cantil | 16 | 10–25 | [Blue Passion Baja](https://www.bluepassionbaja.com/faq) · Regional Cabo Pulmo estimate combining the cooler season and clearer months. Visibility at this canyon can vary independently. |
+| 48 | Miyaru Kandu | 23 | 15–30 | [PADI](https://www.padi.com/dive-site/maldives/miyaru-kandu-2/) · Incoming tide scenario. |
+| 49 | Kandooma Thila | 22 | 22 | [OcusDiver](https://www.ocusdiver.com/en/dive-sites/kandooma-thila) · The guide gives one value. |
+| 50 | The Cauldron | 19 | 20–30 | [La Galigo](https://www.lagaligoliveaboard.com/diving/raja-ampat/dive-site/the-cauldron-dive-site-komodo/) · The reported range is for favourable conditions. The game includes slightly more suspended sand in the pass. |
+| 51 | Castle Rock | 25 | 15–30 | [Indive](https://www.indive.io/sites/komodo/castle-rock) · Clear offshore water at the current split. |
+| 52 | Hammerhead Point | 28 | Estimated | [Kuramathi Dive Club](https://kuramathidiveclub.com/dive-sites/) · Clear open-water scenario for a dawn descent. No visibility survey was available. |

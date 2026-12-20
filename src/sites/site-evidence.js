@@ -332,11 +332,11 @@ export const siteEvidence = {
   },
   // Ran Ped
   41: {
-    layout: 3,
+    layout: 4,
     depth: 3,
     habitat: 4,
     wildlife: 3,
-    note: "The island area and coral mix follow local records. The fan recess and the location of the deep southeast slope remain uncertain.",
+    note: "The west garden, southern black corals and eastern wall follow local photos. The arch dimensions, deep slope and fusilier numbers are estimates.",
   },
   // Ran Gai
   42: {
@@ -385,5 +385,40 @@ export const siteEvidence = {
     habitat: 3,
     wildlife: 2,
     note: "The canyons cover a short stretch of the real reef. The game adds a deeper channel for passing whales.",
+  },
+  48: {
+    layout: 3,
+    depth: 3,
+    habitat: 3,
+    wildlife: 4,
+    note: "The channel and soft coral blocks follow local accounts. The game covers the northern approach and omits the deep cave.",
+  },
+  49: {
+    layout: 4,
+    depth: 4,
+    habitat: 4,
+    wildlife: 4,
+    note: "The mapped teardrop, western jacks and 13 m crest match the dive guides. Cleaning block positions are approximate.",
+  },
+  50: {
+    layout: 3,
+    depth: 3,
+    habitat: 4,
+    wildlife: 3,
+    note: "The glassfish bommie, basin and shallow chute are documented. Descriptions disagree on the depth of the bowl.",
+  },
+  51: {
+    layout: 3,
+    depth: 4,
+    habitat: 3,
+    wildlife: 4,
+    note: "The shallow rock and fish at the split follow dive reports. The shape of the towers and current direction are inferred.",
+  },
+  52: {
+    layout: 3,
+    depth: 4,
+    habitat: 3,
+    wildlife: 4,
+    note: "The blue-water descent and nearby Madivaru horseshoe follow local accounts. The route is compressed. The dawn school recreates historical sightings.",
   },
 };

@@ -4,22 +4,24 @@ These are two separate limestone island scenes in the Chumphon group. The sites 
 
 ## 41, 42 · Island size
 
-The [Gulf of Thailand Environmental Sensitivity Index, Chumphon sheet 80](https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179) lists separate land areas for Ko Ran Pet and Ko Ran Kai and describes exposed rocky shores and cliffs. The [site models](../src/sites/chumphon.js) extend Ran Ped north of the terraces and Ran Gai west of the cave. Both keep the original dive entry and underwater landmarks. Increasing the playable radius puts the fictional return pier farther north.
+The [Gulf of Thailand Environmental Sensitivity Index, Chumphon sheet 80](https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179) lists separate land areas for Ko Ran Pet and Ko Ran Kai and describes exposed rocky shores and cliffs. The [site models](../src/sites/chumphon.js) extend Ran Ped north of the terraces and Ran Gai west of the cave. Both keep the original dive entry. Increasing the playable radius puts the fictional return pier farther north.
 
 | Island | Published land area | Approximate dry terrain at the game waterline |
 | --- | ---: | ---: |
-| Ran Ped | 24,000 m² | 23,956 m² |
+| Ran Ped | 24,000 m² | 23,511 m² |
 | Ran Gai | 16,000 m² | 16,154 m² |
 
 The [footprint test](../tests/ran-gai.test.js) counts terrain samples above zero at 0.5 m intervals. A separate check verifies that the visible sea cliffs cover the dry terrain. The [coast renderer](../src/environment/coast.js) adds height and offsets individual cliff vertices seaward. The numbers describe the underlying terrain. Matching area alone cannot verify shoreline shape, orientation, heights, tide or underwater geometry.
 
-On 22 May 2025, [DMCR divers](https://newweb.dmcr.go.th/detailAll/77522/nws/258) cleared a net covering coral north of Ran Gai and a second net southeast of Ran Ped. The second net extended to a reported depth of 28 m. The report gives no coordinates or depth limit for the living reef. The simulated seabed at Ran Ped remains shallower. Both nets were removed.
+On 22 May 2025, [DMCR divers](https://newweb.dmcr.go.th/detailAll/77522/nws/258) cleared a net covering coral north of Ran Gai and a second net southeast of Ran Ped. The second net extended to a reported depth of 28 m. The report gives no coordinates or depth limit for the living reef. In the game the southeast apron slopes to about 28.5 m. Its gradient and boundaries are estimated. Both nets were removed.
 
 ## 41 · Ran Ped
 
 [Sea-Ex’s Chumphon guide](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) describes a limestone pinnacle with substantial hard coral. It gives 5–20 m for diving and 3–10 m for visibility. [FreedomDIVE’s Thai guide](https://www.freedomdive.com/th/dive_location/ranped-rankai) describes rock platforms, walls, sea fans, sponges, whips, anemones and cavities across the two islands. The [public trip description](https://www.youtube.com/watch?v=iFme5958gME) specifically associates Ran Ped with a rock wall and fans.
 
-The game gives Ran Ped stepped hard coral terraces on the southern approach, sand gaps between the low ridges and a recessed ledge on the east side of the island. The gallery view faces the sea fans on the lip of that recess. The visibility preset is 9 m. The simulated seabed extends to 22 m.
+[FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai) and [the two-island snorkeling itinerary](https://chillpainai.com/en/products/4382) describe extensive anemone fields. The [Ran Ped gallery](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) narrows this down to the west side, describes a V-shaped channel under a rock span, and places black corals and fusiliers to the south around 15 m. The [two-island trip account](https://www.thongteaw.com/Travel_tour_content_Chumphon/Koh_RanPed_RanKai_Islands_Tour.html) provides another view of the shallow habitat.
+
+The game gives Ran Ped stepped hard coral terraces on the southern approach, sand gaps between the low ridges and a recessed ledge on the east side of the island. Press 6 for the shallow western garden, 7 for the passage, 8 for the eastern fan wall and 9 for the southern black corals. The arch orientation, channel depth and colony spacing are estimates. The visibility preset is 9 m. [FishBase](https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=764&id=927) supports yellowback fusiliers in the Gulf. The local record identifies fusiliers only to group level. The modeled species, school size and path are illustrative.
 
 [MCOT footage covering both islands](https://www.youtube.com/watch?v=8_O-SIGtPVE) is a lead for reviewing reef colour, fish schools and whale shark encounters. The indexed description covers both islands. This lead still needs review. The [separate film sampled for both islands](references-additions.md) lacks island-level locations for its shots.
 

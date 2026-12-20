@@ -214,4 +214,28 @@ export const shoalRecords = {
     text: "Bigeye trevallies swirl in schools around the reef.",
     url: "https://www.cabopulmo.com/single-post/top-5-best-diving-sites-in-cabo-pulmo",
   },
+  48: {
+    text: "The northern channel attracts reef sharks and passing pelagics.",
+    url: "https://www.meridis.de/en/diving-gb/cocogiri/dive-spots_dhonveli-gb",
+  },
+  49: {
+    dense: true,
+    text: "Bigeye trevallies gather off the narrow western tip at Jack Corner.",
+    url: "https://divepoint-maldives.com/wp-content/uploads/2024/01/All-dive-sites-Rannalhi-compressed.pdf#page=36",
+  },
+  50: {
+    dense: true,
+    text: "The western approach has a glassfish school around a coral head.",
+    url: "https://www.komododivecenter.com/diving/dive-sites/",
+  },
+  51: {
+    dense: true,
+    text: "Divers report massed butterflyfish at the split and batfish behind the rock.",
+    url: "https://travel.padi.com/dive-site/indonesia/castle-rock/",
+  },
+  52: {
+    dense: true,
+    text: "Dawn schools once gathered off Madivaru. Showcase recreates a historical encounter. Hammerheads are now rare here.",
+    url: "https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7",
+  },
 };

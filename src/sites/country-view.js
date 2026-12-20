@@ -54,8 +54,16 @@ export const siteDots = [
   [248, 213],
   [275, 193],
   [420, 417],
+  [387, 473],
+  [366, 226],
+  [325, 449],
+  [333, 315],
+  [104, 36],
 ];
-export const isMexico = (site) => region(site) === "Baja California Sur";
+export const countries = ["Thailand", "Mexico", "Maldives", "Indonesia"];
+export const countryOf = (site) =>
+  site.country ??
+  (region(site) === "Baja California Sur" ? "Mexico" : "Thailand");
 // Editorial recommendations for a first playthrough. Each successive
 // stop offers a different kind of dive. The reconstruction scores are
 // deliberately independent of this order. See docs/geography.md.
@@ -76,6 +84,11 @@ export const picks = [
   [45, "Sea lion colony"],
   [46, "Mobulas & tuna"],
   [47, "Canyons & trevallies"],
+  [48, "Shark channel drift"],
+  [49, "Jack Corner & cleaning blocks"],
+  [52, "Historic hammerhead school"],
+  [50, "Shotgun drift"],
+  [51, "Current split & reef sharks"],
   [20, "Finger Reef & west wall"],
   [12, "Hidden pinnacle"],
   [38, "Table coral shelf"],
@@ -111,9 +124,9 @@ export const picks = [
 ];
 const order = new Map(picks.map(([id], i) => [id, i]));
 export const highlights = new Map(picks);
-export function sitesForCountry(mexico, zone = null) {
+export function sitesForCountry(country, zone = null) {
   return sites
-    .filter((o) => isMexico(o) === mexico && (!zone || region(o) === zone))
+    .filter((o) => countryOf(o) === country && (!zone || region(o) === zone))
     .sort((a, b) =>
       zone
         ? mapEvidence(b).score - mapEvidence(a).score ||

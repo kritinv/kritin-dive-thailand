@@ -65,13 +65,18 @@ Reports add context where video framing limits the view. [MV Giamani](https://ww
 | 38 | Losin Northwest | 70% | The reef film shows jacks and fish crowding coral heads. Both sectors use the same reef-wide estimate. |
 | 39 | Losin South | 70% | The film shows open water and branching coral, with no reliable sector labels. Both sectors share the reef-wide evidence. |
 | 40 | Hardeep · SS Suddhadib | 60% | The mast and hold attract groups, while filmed close-ups show few fish in heavy haze. |
-| 41 | Ran Ped | 65% | The guide describes schools across both islands. The paired film cannot isolate differences in abundance. |
+| 41 | Ran Ped | 65% | The [site gallery](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) places schools of fusiliers off the southern slope. The count is an estimate. |
 | 42 | Ran Gai | 65% | Shared island evidence supports mixed reef activity. The cave footage gives no independent school count. |
 | 43 | Koh Rong Nang | 55% | A loose group passes over slabs near a sediment plume. |
 | 44 | Twin Ships · T94 & T95 | 55% | The sinking film gives no underwater counts. A conservative Samae San estimate stands in pending evidence. |
 | 45 | Los Islotes | 70% | [California Diving News](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) describes dense silversides in the shallows and scattered bottom fish in the sand. |
 | 46 | El Bajo | 75% | [Cortez Club](https://cortezclub.com/dive-sites/) reports large amberjack and tuna schools. [Fish censuses](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) sampled transects, so they cannot give a whole-scene population. |
 | 47 | El Cantil | 70% | [Adventures in Baja](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) describes fish sheltering in two canyons. The game concentrates activity there and leaves more space outside. |
+| 48 | Miyaru Kandu | 70% | [Meridis](https://www.meridis.de/en/diving-gb/cocogiri/dive-spots_dhonveli-gb) describes sharks passing the channel entrance on the incoming tide. The model leaves gaps along the wall. |
+| 49 | Kandooma Thila | 75% | [DivePoint](https://divepoint-maldives.com/wp-content/uploads/2024/01/All-dive-sites-Rannalhi-compressed.pdf#page=36) reports many bigeye trevallies on the western tip. |
+| 50 | The Cauldron | 65% | [Komodo Dive Center](https://www.komododivecenter.com/diving/dive-sites/) reports glassfish clustered above one bommie on the western approach. |
+| 51 | Castle Rock | 80% | [Dive Komodo](https://travel.padi.com/dive-site/indonesia/castle-rock/) reports large gatherings of butterflyfish and a more sheltered area with batfish. |
+| 52 | Hammerhead Point | 60% | [Rasdhoo assessment](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) · Moderate school size for the return reef. Seasonal separately limits hammerheads. |
 
 ### Concentrations at individual features
 

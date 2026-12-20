@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
     />
-    <title>Kritin Dive · 22</title>
+    <title>Kritin Dive · 24</title>
     <style>
       /* STYLE */
     </style>
@@ -143,9 +143,9 @@
         </div>
         <button
           id="map"
-          title="Local chart and teleport (T)"
+          title="Hold Tab to preview · T to open the map"
           aria-label="Local chart and teleport"
-          aria-keyshortcuts="T"
+          aria-keyshortcuts="Tab T"
         >
           <canvas width="344" height="344" id="radar"></canvas
           ><span id="progress"></span>
@@ -154,7 +154,9 @@
         <div id="touch">
           <div id="stick"><i></i></div>
           <div id="depthPad">
-            <button id="chartKey">Local chart <kbd>T</kbd></button>
+            <span class="hintRow">Look around <kbd>Drag</kbd></span>
+            <span class="hintRow">Swim <kbd>WASD</kbd></span>
+            <button id="chartKey">Local map <kbd>T</kbd></button>
             <button id="sitesKey">Dive sites <kbd>M</kbd></button>
             <button id="return" title="Surface by the boat (B)">
               Surface <kbd>B</kbd>
@@ -177,11 +179,21 @@
             </button>
             <button
               id="push"
-              title="Push water and scatter nearby fish (X)"
+              title="Push water or strike within reach (X)"
               aria-keyshortcuts="X"
             >
               Push water <kbd>X</kbd>
             </button>
+            <button class="hintRow" id="hintView" title="Switch perspective">
+              View <kbd>Space</kbd>
+            </button>
+            <span class="hintRow">Boost <kbd>Shift</kbd></span>
+            <button
+              id="hook"
+              hidden
+              aria-keyshortcuts="Enter"
+              title="Hold position on a drift dive"
+            ></button>
             <button
               id="regulator"
               hidden
@@ -241,6 +253,19 @@
         <div id="target" hidden></div>
         <div id="notice" role="status"></div>
       </section>
+      <aside id="mapPreview" hidden aria-label="Live local map preview">
+        <div>
+          <canvas
+            id="previewChart"
+            aria-label="Local dive route and positions"
+          ></canvas>
+        </div>
+        <footer>
+          <strong id="previewName"></strong
+          ><span>Release <kbd>Tab</kbd> to close</span
+          ><span><kbd>T</kbd> Full map</span>
+        </footer>
+      </aside>
       <aside id="conditions" hidden></aside>
       <div id="overlay" hidden>
         <button id="close" aria-label="Resume dive">✕</button>

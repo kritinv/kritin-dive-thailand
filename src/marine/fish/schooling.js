@@ -35,6 +35,7 @@ export function formSchool(fish, radius, spread, speed, cadence, seed, ribbon) {
       scatterSide: 0,
       scatterUp: 0,
       scatterAlong: 0,
+      escape: null,
       fleeSide: 0,
       fleeUp: 0,
       dart: 0,
@@ -139,7 +140,8 @@ export function steerSchool(group, time, count) {
   const response = 2.4 + 1.93 * group.cadence;
   const blend = 1 - exp(-dt * response * 1.93);
   const drag = exp(-dt * 3.16);
-  const scatterDrag = exp(-dt * 1.24);
+  const scatterDrag = exp(-dt * 1.57);
+  const escapeBlend = 1 - exp(-dt * 5.7);
   const cruise = group.speed * 0.57;
   for (let i = 0; i < count; i++) {
     const f = group.fish[i];
@@ -147,9 +149,20 @@ export function steerSchool(group, time, count) {
     // making an ordinary turn in the same direction as its neighbour.
     const maxSpeed = cruise * (1 + 1.21 * f.alarm);
     f.alarm *= drag;
-    f.scatterSide *= scatterDrag;
-    f.scatterUp *= scatterDrag;
-    f.scatterAlong *= scatterDrag;
+    const escape = f.escape;
+    if (escape && escape.remaining > 0) {
+      // The startled fish finishes its turn and sprint after the wave
+      // has passed, even if the diver starts a second hand sweep.
+      f.scatterSide += (escape.side - f.scatterSide) * escapeBlend;
+      f.scatterUp += (escape.up - f.scatterUp) * escapeBlend;
+      f.scatterAlong += (escape.along - f.scatterAlong) * escapeBlend;
+      f.alarm = max(f.alarm, min(1, 4 * escape.remaining));
+      escape.remaining -= dt;
+    } else {
+      f.scatterSide *= scatterDrag;
+      f.scatterUp *= scatterDrag;
+      f.scatterAlong *= scatterDrag;
+    }
     f.vSide +=
       (clamp(response * (f.targetSide - f.sway), maxSpeed) - f.vSide) * blend;
     f.vUp +=
@@ -200,43 +213,69 @@ export function cruiseClock(group, time, feeding) {
 // Split away from the jet axis, not the advancing centre of the sphere.
 // A broadside school must also split along its swim lane, or fish would
 // only move toward/away from the eye while their silhouettes stayed put.
-export function scatter(f, x, y, z, sb, cb, pulse, dt) {
-  const dx = x - pulse.center.x,
-    dy = y - pulse.center.y,
-    dz = z - pulse.center.z;
-  const radius2 = pulse.radius * pulse.radius;
-  const d2 = dx * dx + dy * dy + dz * dz;
-  if (d2 >= radius2 || dt <= 0) return;
-  const { forward, origin } = pulse;
-  const axial = dx * forward.x + dy * forward.y + dz * forward.z;
-  if (
-    (x - origin.x) * forward.x +
-      (y - origin.y) * forward.y +
-      (z - origin.z) * forward.z <=
-    0
-  )
+export function scatter(
+  f,
+  x,
+  y,
+  z,
+  sb,
+  cb,
+  pulse,
+  dt,
+  response = 1,
+  direct = false,
+) {
+  if (dt <= 0 || !pulse.power) return;
+  const { forward, origin, id } = pulse;
+  if (f.escape && f.escape.id === id && (!direct || f.escape.direct)) return;
+  const dx = x - origin.x,
+    dy = y - origin.y,
+    dz = z - origin.z;
+  const ahead = dx * forward.x + dy * forward.y + dz * forward.z;
+  if (ahead <= 0) return;
+  // Sweep a short section behind the moving front. A fast pulse can
+  // cross a small fish between two frames on battery saver.
+  const alongFront =
+    (x - pulse.center.x) * forward.x +
+    (y - pulse.center.y) * forward.y +
+    (z - pulse.center.z) * forward.z;
+  const radius = min(0.85 + ahead * 0.46, pulse.radius + 0.37);
+  if (!direct && (alongFront > radius * 0.63 || alongFront < -radius - 1.5))
     return;
-  const radialX = dx - axial * forward.x;
-  const radialY = dy - axial * forward.y;
-  const radialZ = dz - axial * forward.z;
-  const force = min(1, pulse.power * (1 - d2 / radius2));
-  // Vary the initial escape angle even for fish directly on the axis.
-  const tangent = Math.tanh(
-    (radialX * sb - radialZ * cb) * 3 + 0.42 * Math.sin(f.phase),
-  );
-  const lift = Math.tanh(radialY * 2.2 + 0.54 * Math.cos(f.phase));
-  const along = Math.tanh(
-    (radialX * cb + radialZ * sb) * 2.6 + 0.48 * Math.sin(1.7 * f.phase),
-  );
-  const burst =
-    (dt * force * 3.55) /
-    Math.max(1, sqrt(tangent * tangent + along * along + lift * lift));
-  f.fleeSide = force * tangent;
+  const radialX = dx - ahead * forward.x;
+  const radialY = dy - ahead * forward.y;
+  const radialZ = dz - ahead * forward.z;
+  const d2 = radialX * radialX + radialY * radialY + radialZ * radialZ;
+  if (!direct && d2 >= radius * radius) return;
+  // A glancing pass through the fringe elicits less flight. Only sample
+  // the impulse once per animal and stroke, independently of frame rate.
+  const force = direct
+    ? 1
+    : min(1, 0.74 + pulse.power * 0.45) * (1 - (0.69 * d2) / (radius * radius));
+  const side =
+    Math.tanh((radialX * sb - radialZ * cb) * 3 + 0.42 * Math.sin(f.phase)) +
+    0.23 * (forward.x * sb - forward.z * cb);
+  const lift =
+    Math.tanh(radialY * 2.2 + 0.54 * Math.cos(f.phase)) * 0.63 +
+    0.17 * forward.y;
+  const along =
+    Math.tanh(
+      (radialX * cb + radialZ * sb) * 2.6 + 0.48 * Math.sin(1.7 * f.phase),
+    ) +
+    0.23 * (forward.x * cb + forward.z * sb);
+  const stride =
+    ((direct ? 3.15 : 2.42) * force * min(1.2, response)) /
+    max(0.47, sqrt(side * side + lift * lift + along * along));
+  const escape = (f.escape ??= {});
+  escape.id = id;
+  escape.direct = direct;
+  escape.remaining = direct ? 0.62 : 0.46;
+  escape.side = clamp(f.scatterSide * 0.8 + stride * side, 3.15);
+  escape.up = clamp(f.scatterUp * 0.8 + stride * lift, 1.75);
+  escape.along = clamp(f.scatterAlong * 0.8 + stride * along, 3.15);
+  f.fleeSide = force * side;
   f.fleeUp = force * lift;
   f.alarm = max(f.alarm, force);
-  f.scatterSide = clamp(f.scatterSide + burst * tangent, 1.9);
-  f.scatterUp = clamp(f.scatterUp + burst * 0.73 * lift, 1.25);
-  f.scatterAlong = clamp(f.scatterAlong + burst * along, 1.9);
 }
 
 // Track the final centres, including curvature, neighbour separation,
@@ -265,7 +304,9 @@ export function followVelocity(
   state[k + 2] = p.z;
   const horizontal2 = dx * dx + dz * dz;
   const d2 = horizontal2 + dy * dy;
-  const reset = !dt || d2 > (dt * (speed * 4 + 2.8)) ** 2;
+  // A close hand sweep can produce a much faster initial dart than
+  // the cruise speed. Keep turning and beating the tail through it.
+  const reset = !dt || d2 > (dt * (speed * 4 + 2.8 + 18 * alarm)) ** 2;
   if (reset) {
     state[k + 3] = yaw;
     state[k + 4] = pitch;
@@ -287,7 +328,7 @@ export function followVelocity(
       const targetYaw = Math.atan2(-dz, dx) - clamp(crab, 0.12);
       const error = targetYaw - state[k + 3];
       const delta = error - Math.round(error / (2 * Math.PI)) * 2 * Math.PI;
-      yawStep = clamp(delta * blend, dt * 9);
+      yawStep = clamp(delta * blend, dt * (9 + 8 * alarm));
       if (horizontal2 < 0.095 * d2) {
         const t = (horizontal2 / d2 - 0.005) / 0.09;
         yawStep *= t * t * (3 - 2 * t);

@@ -1,3 +1,4 @@
+import { driftSites } from "./drift.js";
 import { chumphonSites } from "./chumphon.js";
 import { samaeSanSites } from "./samae-san.js";
 import { bajaSites } from "./baja.js";
@@ -465,4 +466,5 @@ export const sites = [
   ...chumphonSites,
   ...samaeSanSites,
   ...bajaSites,
+  ...driftSites,
 ];

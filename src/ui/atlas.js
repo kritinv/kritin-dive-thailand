@@ -1,4 +1,7 @@
 import {
+  siteDots,
+  countryOf,
+  countries as atlasCountries,
   sitesForCountry,
   spreadDots,
   highlights,
@@ -8,13 +11,23 @@ import { fieldGuide } from "./field-guide.js";
 import coast from "../../assets/maps/shoreline.txt";
 import previews from "dive-previews";
 import { region, regions } from "../controls/navigation.js";
-import { sites } from "../sites/sites.js";
 import bajaCoast from "../../assets/maps/baja-shoreline.txt";
+import atolls from "../../assets/maps/maldives-shoreline.txt";
+import komodo from "../../assets/maps/komodo-shoreline.txt";
 import { recordPath } from "../sites/site-record.js";
 import { aspects, mapEvidence } from "../sites/site-scores.js";
 
 let observer;
-const baja = "Baja California Sur";
+// Simplified outlines for the two small islands missing from Natural Earth.
+// The passage between them remains open at the Cauldron map marker.
+const shores = {
+  Thailand: coast,
+  Mexico: bajaCoast,
+  Maldives: atolls,
+  Indonesia:
+    komodo +
+    "M158 468L178 449 215 452 239 445 273 451 303 443 313 456 292 469 287 491 269 495 247 483 216 487 203 506 176 499 169 477Z M323 433L338 417 333 395 361 372 390 380 396 391 416 390 435 405 418 419 392 420 374 434 346 428 340 442Z",
+};
 const starPath = Array.from(
   { length: 5 },
   (_, i) =>
@@ -77,6 +90,7 @@ const centres = {
   "South Andaman": [99.02, 7.48, "south"],
 };
 const type = (site) => {
+  if (site.drift) return "Drift";
   if (site.index === 45) return "Sea lion colony";
   if (site.index === 46) return "Seamount";
   if (site.index === 47) return "Rocky reef";
@@ -92,14 +106,15 @@ const type = (site) => {
   return "Reef";
 };
 const maps = new Map();
-function drawMap(mexico) {
-  if (maps.has(mexico)) return maps.get(mexico);
+function drawMap(country) {
+  const mexico = country === "Mexico";
+  if (maps.has(country)) return maps.get(country);
   const map = document.createElement("canvas");
   const w = (map.width = 1280),
     h = (map.height = 1440);
   const g = map.getContext("2d");
   g.scale(2, 2);
-  const land = new Path2D(mexico ? bajaCoast : coast);
+  const land = new Path2D(shores[country]);
   g.fillStyle = "#073443";
   g.fillRect(0, 0, 640, 720);
   g.lineJoin = "round";
@@ -186,7 +201,20 @@ function drawMap(mexico) {
     g.fillText(text, 0, 0);
     g.restore();
   }
-  if (mexico) {
+  if (country === "Maldives") {
+    label("Rasdhoo", 164, 40, 0, 14, 0.86);
+    label("M A L D I V E S", 124, 115, 0, 17, 0.84);
+    label("Malé", 434, 44, 0, 13, 0.92);
+    label("S O U T H   M A L É", 281, 151, 0, 13, 0.8);
+    label("V A A V U   A T O L L", 404, 584, 0, 14, 0.85);
+    label("I N D I A N   O C E A N", 172, 394, 0, 14, 0.66);
+  } else if (country === "Indonesia") {
+    label("I N D O N E S I A", 183, 114, 0, 17, 0.87);
+    label("F L O R E S   S E A", 424, 202, 0, 14, 0.67);
+    label("Gili Lawa Laut", 387, 404, 0, 12, 0.91);
+    label("Gili Lawa Darat", 229, 471, 0, 12, 0.91);
+    label("K O M O D O", 171, 645, 0, 15, 0.83);
+  } else if (mexico) {
     label("M E X I C O", 175, 292, 0, 16, 0.91);
     label("La Paz", 258, 312, 0, 13, 0.98);
     label("Cabo San Lucas", 316, 563, 0, 12, 0.9);
@@ -203,7 +231,7 @@ function drawMap(mexico) {
     label("Krabi", 267, 473, 0, 12, 0.82);
     label("Bangkok", 359, 34, 0, 12, 0.84);
   }
-  maps.set(mexico, map);
+  maps.set(country, map);
   return map;
 }
 const arrow = '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>';
@@ -224,16 +252,17 @@ export function showAtlas(
   const countries = [...box.querySelectorAll(".country button")];
   countries.forEach((button, i) => {
     button.onclick = () => {
-      if (button.getAttribute("aria-pressed") !== "true") display(i === 1);
+      if (button.getAttribute("aria-pressed") !== "true")
+        display(atlasCountries[i]);
     };
   });
   const dest = body.querySelector("#destinations"),
     head = body.querySelector(".placeHead");
   const footer = body.querySelector(".regionFoot");
   const active = region(site);
-  let lastThai = active === baja ? "Koh Tao" : active;
+  let lastThai = countryOf(site) === "Thailand" ? active : "Koh Tao";
   const viewButtons = body.querySelectorAll(".atlasMode button");
-  let currentMexico = active === baja;
+  let selectedCountry = countryOf(site);
   let topDives = true,
     denseOnly = false;
   for (const b of viewButtons)
@@ -242,11 +271,11 @@ export function showAtlas(
       if (next === topDives) return;
       topDives = next;
       denseOnly = false;
-      display(currentMexico);
+      display(selectedCountry);
     };
   function visit(zone) {
-    if (zone && zone !== baja) lastThai = zone;
-    const all = sitesForCountry(currentMexico, zone);
+    if (zone && selectedCountry === "Thailand") lastThai = zone;
+    const all = sitesForCountry(selectedCountry, zone);
     const list = denseOnly
       ? all.filter((s) => shoalRecords[s.index]?.dense)
       : all;
@@ -270,7 +299,11 @@ export function showAtlas(
     key.title =
       "Select the stars on any site to see how the model matches its sources.";
     head.append(key);
-    if (topDives && all.some((s) => shoalRecords[s.index]?.dense)) {
+    if (
+      topDives &&
+      all.some((s) => shoalRecords[s.index]?.dense) &&
+      all.some((s) => !shoalRecords[s.index]?.dense)
+    ) {
       const toggle = document.createElement("button");
       toggle.className = "schoolFilter";
       toggle.innerHTML = 'Dense schools<i aria-hidden="true"></i>';
@@ -278,7 +311,7 @@ export function showAtlas(
       toggle.title = "Only show sites with reports or images of dense schools";
       toggle.onclick = () => {
         denseOnly = !denseOnly;
-        display(currentMexico);
+        display(selectedCountry);
         head.querySelector(".schoolFilter").focus({ preventScroll: true });
       };
       head.append(toggle);
@@ -427,8 +460,8 @@ export function showAtlas(
       map.append(b);
       dots.set(o, b);
     }
-    const country = sitesForCountry(currentMexico);
-    const land = new Path2D(currentMexico ? bajaCoast : coast);
+    const country = sitesForCountry(selectedCountry);
+    const land = new Path2D(shores[selectedCountry]);
     const probe = document.createElement("canvas").getContext("2d");
     const isWater = (x, y) => !probe.isPointInPath(land, x, y);
     function position() {
@@ -448,9 +481,10 @@ export function showAtlas(
     observer = new ResizeObserver(position);
     observer.observe(map);
   }
-  function display(mexico) {
+  function display(nextCountry) {
     observer?.disconnect();
-    currentMexico = mexico;
+    if (selectedCountry !== nextCountry) denseOnly = false;
+    selectedCountry = nextCountry;
     map.classList.remove("topSites");
     for (const b of viewButtons)
       b.setAttribute(
@@ -459,11 +493,11 @@ export function showAtlas(
       );
     fillFooter();
     countries.forEach((button, i) => {
-      const current = Boolean(i) === mexico;
+      const current = atlasCountries[i] === selectedCountry;
       button.setAttribute("aria-pressed", String(current));
       button.classList.toggle("selected", current);
     });
-    const sea = drawMap(mexico);
+    const sea = drawMap(selectedCountry);
     sea.id = "coastline";
     map.replaceChildren(sea);
     map.insertAdjacentHTML(
@@ -480,25 +514,29 @@ export function showAtlas(
       return b;
     }
     if (topDives) {
-      if (!sitesForCountry(mexico).some((s) => shoalRecords[s.index]?.dense))
+      if (
+        !sitesForCountry(selectedCountry).some(
+          (s) => shoalRecords[s.index]?.dense,
+        )
+      )
         denseOnly = false;
       showDots(visit(null));
-    } else if (mexico) {
-      visit(baja);
-      // Representative positions on the Gulf of California coast.
-      const coords = {
-        45: [-110.4, 24.6, "west"],
-        46: [-110.3, 24.7, "east"],
-        47: [-109.43, 23.45, "east"],
-      };
-      for (const o of sites.filter((s) => region(s) === baja)) {
-        const [lng, lat, side] = coords[o.index];
-        const b = pin(
-          o.name,
-          ((lng + 111.8) / 3.6) * 100,
-          ((25.8 - lat) / 4.05) * 100,
-          side,
-        );
+    } else if (selectedCountry !== "Thailand") {
+      const group = sitesForCountry(selectedCountry);
+      visit(region(group[0]));
+      for (const o of group) {
+        const [u, v] = siteDots[o.index];
+        const side = {
+          45: "west",
+          46: "east",
+          47: "east",
+          48: "west",
+          49: "west",
+          50: "east",
+          51: "west",
+          52: "east",
+        }[o.index];
+        const b = pin(o.name, u / 6.4, v / 7.2, side);
         const row = dest.querySelector('[data-site="' + o.index + '"]');
         b.dataset.site = o.index;
         if (site.index === o.index) b.setAttribute("aria-current", "location");
@@ -507,7 +545,7 @@ export function showAtlas(
       }
     } else {
       for (const zone of regions) {
-        if (zone === baja) continue;
+        if (!centres[zone]) continue;
         const [lng, lat, side] = centres[zone];
         const b = pin(zone, (lng - 96) * 12.5, ((14 - lat) / 9) * 100, side);
         b.dataset.region = zone;
@@ -518,7 +556,7 @@ export function showAtlas(
       visit(lastThai);
     }
   }
-  display(country ? country === "Mexico" : active === baja);
+  display(country || countryOf(site));
 }
 
 function linkHighlight(pin, row, property) {

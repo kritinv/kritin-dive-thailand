@@ -1,3 +1,4 @@
+import { blackCoral, southernThicket } from "./forms/black-coral.js";
 import { reefContact } from "../../controls/reef-contact.js";
 import { coralSpecies } from "./coral-species.js";
 import { montipora } from "./forms/montipora-shelves.js";
@@ -356,6 +357,10 @@ function losinForest(scene, site, floor, random) {
           : speciesIndex === 8
             ? 0.89 + random() * 1.18 + 0.28 * exposure
             : 1.51 + random() * 0.63 + 0.155 * cos(pz * 0.79 + px * 0.25);
+      if (
+        site.hookPoints?.some(([x, , z]) => Math.hypot(px - x, pz - z) < 1.55)
+      )
+        continue;
       const p = point(px, y, pz);
       if (p.distanceToSquared(entry) < 3.4) continue;
       const normal = point(
@@ -460,9 +465,11 @@ function growPatches(site, floor, random, local) {
   function patch(x, z, bed = false, largeFan = false) {
     const depth = -floor(x, z);
     const hardCoralPatch =
-      (site.index === 41 || site.index === 42) &&
+      (site.index === 42 ||
+        (site.index === 41 && (depth > 9.8 || (z < 7 && x > -30) || x > 10))) &&
       depth > 3 &&
       Math.sin(0.35 * x - 0.16 * z) + Math.cos(0.39 * z + x * 0.14) > 0.22;
+    if (site.index === 41 && Math.abs(z + 7) < 2.6 && x > -44 && x < 18) return;
     if (hardCoralPatch && bed) return;
     const speciesIndex = largeFan
       ? 1
@@ -526,6 +533,10 @@ function growPatches(site, floor, random, local) {
         y > -1.35 * scale ||
         y < -site.maxDepth - 1 ||
         (floor.rock && !floor.rock(px, pz))
+      )
+        continue;
+      if (
+        site.hookPoints?.some(([x, , z]) => Math.hypot(px - x, pz - z) < 1.55)
       )
         continue;
       const p = point(px, y, pz);
@@ -919,13 +930,17 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         #include <beginnormal_vertex>
         ${drift}
         rim=sign(strand.w);
-        filament=abs(rim);
+        // Negative values fade the carpet into the smooth column.
+        filament=rim==0. ? smoothstep(.04,.81,normal.y)-1. : 1.;
         ripple=phase;
         vec3 offset=vec3(0.);
         if (rim!=0.) {
-          float s=uv.x;
+          float s=.955*min(uv.x,1.);
+          float dome=max(0.,uv.x-1.);
           float seed=uv.y;
-          float wave=phase+position.x*5.+position.z*6.-s*2.2;
+          vec3 extension=strand.xyz*(dome*abs(strand.w));
+          vec3 base=position-extension;
+          float wave=phase+base.x*5.+base.z*6.-s*2.2;
           vec3 sway=vec3(.048*sin(wave)+.027*cos(seed+wave*1.67),0.,
             .038*cos(wave*.86)+.024*sin(seed*2.-wave*1.42));
           // The base barely bends. Flow leads the distal tips with a small
@@ -934,12 +949,21 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
           disp*=inversesqrt(1.+25.*dot(disp,disp));
           offset=disp*s*(.28+.72*s);
           offset.y-=dot(offset,offset)*2.85;
-          vec3 eye=((cameraPosition-instanceMatrix[3].xyz)*axes)/scale2-position-offset;
+          vec3 eye=((cameraPosition-instanceMatrix[3].xyz)*axes)/scale2-base-offset;
           vec3 tangent=normalize(strand.xyz+offset*5.);
           vec3 across=cross(tangent,eye);
           across*=inversesqrt(max(1.e-10,dot(across,across)));
-          offset+=across*strand.w;
-          objectNormal=normalize(cross(across,tangent)+across*rim*.85+vec3(0.,.42,0.));
+          // A semicircular fan in the view plane closes the rounded tip
+          // even when the strand is pointing almost straight at the lens.
+          vec3 roundEnd=vec3(0.);
+          if(dome>0.){
+            roundEnd=cross(eye,across);
+            roundEnd*=dome*inversesqrt(max(1.e-10,dot(roundEnd,roundEnd)));
+            offset+=roundEnd*abs(strand.w)-extension;
+            rim*=sqrt(max(0.,1.-dome*dome));
+          }
+          offset+=across*rim*abs(strand.w);
+          objectNormal=normalize(cross(across,tangent)+.85*(across*rim+roundEnd)+vec3(0.,.42,0.));
         }
       `,
         );
@@ -952,7 +976,10 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
             `
           vec2 st=vMapUv+.014*vec2(sin(ripple+17.*vMapUv.y),cos(ripple-16.*vMapUv.x));
           vec2 fibers=texture2D(map,st).rg;
-          if(filament<.5)diffuseColor.rgb*=.112+fibers.r*1.95;
+          if(filament<.5){
+            vec3 column=vec3(.69,.46,.54)*(.94+.18*fibers.r);
+            diffuseColor.rgb*=mix(column,vec3(.112+fibers.r*1.95),1.+filament);
+          }
         `,
           )
           .replace(
@@ -968,7 +995,7 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
           diffuseColor.rgb*=1.09-.48*rim*rim+.1*(fibers.r-.38);
           diffuseColor.rgb+=tip*(.018+.09*cap)*glint*glint;
         } else {
-          diffuseColor.rgb+=vec3(.5,.53,.42)*fibers.g*smoothstep(.21,1.,vColor.g*5.);
+          diffuseColor.rgb+=vec3(.5,.53,.42)*fibers.g*smoothstep(.21,1.,vColor.g*5.)*(1.+filament);
         }
       `,
           );
@@ -1195,6 +1222,7 @@ export function createCoral(scene, site, floor, random) {
   }
   const labels = new Map([
     [softCoral, "Soft coral"],
+    [blackCoral, "Black coral"],
     [seaFan, "Sea fan"],
     [staghorn, "Staghorn coral"],
     [tubeSponge, "Tube sponge"],
@@ -1212,6 +1240,8 @@ export function createCoral(scene, site, floor, random) {
   const types = growthForms(site, colonies);
   for (let i = freeCount; i < colonies.length; i++)
     local.finish(colonies[i], true);
+  if (site.index === 41)
+    southernThicket(floor, colonies, types.push(blackCoral) - 1);
   scene.userData.colonies = colonies;
   scene.userData.anemones = colonies
     .filter((c) => c.speciesIndex === 5 && c.scale > 0.8)
@@ -1267,6 +1297,7 @@ export function createCoral(scene, site, floor, random) {
   materials.set(galaxea, materials.get(boulderCoral));
   materials.set(cabbage, materials.get(plateCoral));
   materials.set(leather, materials.get(softCoral));
+  materials.set(blackCoral, materials.get(softCoral));
   materials.set(scrolls, materials.get(plateCoral));
   if (!forest) {
     const branches = material.clone();

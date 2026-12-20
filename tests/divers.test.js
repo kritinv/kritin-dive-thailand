@@ -2,7 +2,164 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as T from "three";
 import { createDivers } from "../src/divers/divers.js";
-import { createSwimmer, finStroke } from "../src/controls/swimming.js";
+import {
+  createSwimmer,
+  finStroke,
+  frogPower,
+} from "../src/controls/swimming.js";
+import { createDiverContact } from "../src/controls/diver-contact.js";
+
+test("frog kick lifts both heels, flares the ankles and glides without flutter", () => {
+  const motion = { ...createSwimmer().stroke, forward: 1 };
+  const sample = (t, side = 1) =>
+    finStroke({ ...motion, phase: t * 2 * Math.PI }, side);
+  for (let i = 0; i < 120; i++) {
+    const left = sample(i / 120, -1),
+      right = sample(i / 120);
+    for (const joint of ["hip", "knee", "ankle", "flex"])
+      assert.equal(left[joint], right[joint]);
+    for (const joint of ["spread", "roll", "twist", "toe", "sweep"])
+      assert.ok(Math.abs(left[joint] + right[joint]) < 1e-8);
+  }
+  const catchPose = sample(0.14),
+    glide = sample(0.55);
+  assert.ok(catchPose.knee < -1.45 && glide.knee > -0.4);
+  assert.ok(catchPose.toe > 0.5 && Math.abs(glide.toe) < 0.06);
+  assert.ok(catchPose.spread > glide.spread + 0.12);
+  assert.deepEqual(sample(0.48), sample(0.68));
+});
+
+test("only the loaded sweep adds speed, with five kicks in twelve seconds at cruise", () => {
+  const distances = [];
+  for (const fps of [30, 60, 120]) {
+    const swimmer = createSwimmer(),
+      p = new T.Vector3(0, -12, 0),
+      flow = new T.Vector3();
+    let impulses = 0,
+      gliding = 0;
+    for (let i = 0; i < fps * 12; i++) {
+      const speed = -swimmer.velocity.z;
+      swimmer.step(p, 1 / fps, 0, 0, 1, 0, 0, 1, flow);
+      const after = -swimmer.velocity.z;
+      if (speed < 1 && after >= 1) impulses++;
+      if (frogPower(swimmer.stroke.phase) === 0) {
+        assert.ok(after <= speed);
+        if (i > fps) {
+          assert.ok(after > 0.47);
+          gliding++;
+        }
+      }
+    }
+    assert.equal(impulses, 5);
+    assert.ok(gliding > fps * 7);
+    assert.ok(Math.abs(swimmer.pitch) < 0.02);
+    distances.push(-p.z);
+  }
+  assert.ok(Math.max(...distances) - Math.min(...distances) < 0.1);
+});
+
+test("a back kick brakes during the glide and dropping boost sheds excess speed", () => {
+  function afterGlide(pace, direction) {
+    const swimmer = createSwimmer(),
+      p = new T.Vector3(0, -12, 0);
+    const step = (f, speed) =>
+      swimmer.step(p, 1 / 60, 0, 0, f, 0, 0, speed, new T.Vector3());
+    for (let i = 0; i < 42; i++) step(1, pace);
+    assert.ok(-swimmer.velocity.z > 0.8 * pace);
+    for (let i = 0; i < 42; i++) step(direction, 1);
+    return -swimmer.velocity.z;
+  }
+  assert.ok(afterGlide(1, 0) > 0);
+  assert.ok(afterGlide(1, -1) < -0.2);
+  assert.ok(afterGlide(10, 0) < 1);
+});
+
+test("player and lead both open their fins horizontally, drive aft and glide together", () => {
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(),
+    water = new T.Vector3();
+  const p = new T.Vector3(0, -10, 0);
+  const stroke = { ...createSwimmer().stroke, forward: 1 };
+  scene.userData.party = {
+    active: true,
+    selected: 1,
+    waiting: [null, null],
+    states: [{ heading: 0, pitch: 0, speed: 1, stroke }, null],
+    positions: [new T.Vector3(0, -10, -5), p],
+  };
+  const update = createDivers(
+    scene,
+    {},
+    () => -30,
+    () => {},
+  );
+  // Locate the outer corners of the blades on the actual skinned models.
+  // A rotation order error can hide the toe sweep even if angles look right.
+  const rigs = [scene.userData.player, scene.userData.buddies[0]];
+  const tips = rigs.map((m) =>
+    [-1, 1].map((sign) => {
+      const { position } = m.geometry.attributes;
+      let tip = 0;
+      for (let j = 0; j < position.count; j++)
+        if (
+          position.getX(j) * sign > 0.14 &&
+          position.getZ(j) > position.getZ(tip)
+        )
+          tip = j;
+      return tip;
+    }),
+  );
+  function pose(t) {
+    stroke.phase = t * 2 * Math.PI;
+    update(t, p, 0, 0, 1, true, stroke, water, camera);
+    return rigs.map((m, i) =>
+      tips[i].map((j) => m.getVertexPosition(j, new T.Vector3())),
+    );
+  }
+  const catchPose = pose(0.1),
+    push = pose(0.25),
+    glide = pose(0.44),
+    rest = pose(0.65);
+  for (let i = 0; i < rigs.length; i++) {
+    const [left, right] = catchPose[i];
+    assert.ok(right.x - left.x > 1.3 && Math.abs(right.y - left.y) < 0.02);
+    assert.ok(right.z < push[i][1].z && push[i][1].z < glide[i][1].z);
+    assert.ok(glide[i][0].distanceTo(glide[i][1]) < 0.55);
+    assert.ok(rest[i][1].distanceTo(glide[i][1]) < 0.01);
+  }
+});
+
+test("boost and side strokes cannot pass through the guide or pin a diver to the tank", () => {
+  const resolve = createDiverContact(),
+    swimmer = createSwimmer();
+  const lead = new T.Vector3(0, -10, 0),
+    dt = 1 / 64;
+  const guide = { heading: 0, pitch: 0 };
+  const p = new T.Vector3(0, -10, 4),
+    previous = new T.Vector3();
+  const advance = () => {
+    previous.copy(p);
+    p.addScaledVector(swimmer.velocity, dt);
+    return resolve(p, previous, swimmer, lead, guide, dt);
+  };
+  swimmer.velocity.z = -16;
+  for (let frame = 0; frame < 40; frame++) advance();
+  assert.ok(p.z > 2.05 && p.z < 2.5 && swimmer.velocity.z === 0);
+  p.set(-1.3, -10, 0.34);
+  swimmer.reset(Math.PI / 2);
+  swimmer.velocity.x = 16;
+  for (let frame = 0; frame < 20; frame++) advance();
+  assert.ok(p.x < -0.59 && swimmer.velocity.x < 0.01);
+  swimmer.velocity.set(-1, 0, 0);
+  assert.equal(advance(), false);
+  assert.ok(p.x < previous.x);
+  // A feet-first guide is vertical. There is open water behind the tank.
+  guide.pitch = Math.PI / 2;
+  p.set(0, -10, 1.6);
+  swimmer.reset(0);
+  swimmer.velocity.z = -1;
+  assert.equal(advance(), false);
+});
 
 function buddies(floor = () => -40, collide = () => {}) {
   const site = { spawn: [0, 10, 0], heading: 0 };

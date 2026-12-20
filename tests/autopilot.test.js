@@ -65,17 +65,32 @@ test("free look yields smoothly to a scenic view, then the tour finishes and may
   pilot.start(diver, 0, 0);
   tick(310);
   const gap = diver.distanceTo(lead);
-  assert.ok(gap > 1.6 && gap < 2.4);
+  assert.ok(gap > 4 && gap < 4.5);
+  assert.ok(pilot.heading < -0.16 && pilot.heading > -0.3, "off-centre guide");
   team.holding = team.complete = true;
   team.index = 1;
   pilot.look(-0.97, 0.35);
   tick(55);
   assert.equal(pilot.heading, -0.97);
+  assert.ok(diver.distanceTo(lead) > 3.2 && diver.distanceTo(lead) < 3.7);
   tick(171);
   assert.ok(pilot.heading > 1 && pilot.pitch < -0.2);
   assert.ok(pilot.complete && !pilot.active);
   pilot.start(diver, 0, 0);
   assert.ok(pilot.active && !pilot.complete && !team.complete);
+});
+test("the follower fins aside when the guide turns and swims back", () => {
+  const { pilot, diver, lead, tick } = fixture();
+  pilot.start(diver, 0, 0);
+  tick(310);
+  let near = Infinity;
+  for (let i = 0; i < 330; i++) {
+    lead.z += 0.78 * dt;
+    tick();
+    near = Math.min(near, lead.distanceTo(diver));
+  }
+  assert.ok(near > 2, "keeps the mask clear");
+  assert.ok(Math.abs(diver.x) > 1, "takes a side lane");
 });
 test("a sealed wall leaves the diver where they are and the guide free", () => {
   const { pilot, diver, team, tick, party } = fixture();

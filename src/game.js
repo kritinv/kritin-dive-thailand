@@ -1,3 +1,5 @@
+import { createHookRig } from "./controls/reef-hook.js";
+import { startAnalytics } from "./ui/analytics.js";
 import { createAutopilot } from "./controls/autopilot.js";
 import { diveCurrent } from "./controls/current.js";
 import { renderLoop } from "./controls/render-loop.js";
@@ -22,7 +24,9 @@ import { createSilt } from "./divers/silt.js";
 import { showPause } from "./ui/pause.js";
 import { createSurge } from "./divers/surge.js";
 import { specials, extraViews } from "./sites/views.js";
+import { openSiteMap } from "./ui/site-map.js";
 import { linkChart, chartDepth } from "./ui/chart-interaction.js";
+import { countries as atlasCountries } from "./sites/country-view.js";
 import { showAtlas } from "./ui/atlas.js";
 import { createNavigation, region, regions } from "./controls/navigation.js";
 import { createCoast } from "./environment/coast.js";
@@ -181,7 +185,7 @@ let panel = "",
   up = 0,
   strafe = 0,
   swim = 0;
-let bajaAnimals;
+let bajaAnimals, hookRig;
 let sound, fishTime, divers, boat, extras, settings, animals;
 let surfaceMode = false,
   surge,
@@ -236,12 +240,17 @@ $("regulator").onclick = () => {
   regulatorLabel();
   notify(out ? "Regulator out · N to recover" : "Regulator recovered", 2);
 };
+let nextSweep = 0;
 $("push").onclick = () => {
   if (aboard || panel || jumping) return;
   active = true;
-  if (surge.push(elapsed, diver, heading, pitch) && audible) sound?.push();
+  if (surge.push(elapsed, diver, heading, pitch)) {
+    nextSweep = elapsed + 0.34;
+    if (audible) sound?.push();
+  }
 };
 
+startAnalytics();
 const current = new T.Vector3(),
   drift = new T.Vector3();
 const jumpToBoat = () => {
@@ -308,8 +317,8 @@ function pressMotion(code) {
     return;
   taps.set(code, worldTime + 0.15);
 }
-let preferredThird = true,
-  thirdPerson = true,
+let preferredThird = false,
+  thirdPerson = false,
   lit = true,
   audible = true,
   multiplier = 1,
@@ -369,7 +378,46 @@ function resize() {
 }
 applyQuality();
 window.addEventListener("resize", resize);
+// A glance keeps the swim, current and guide running. The interactive
+// chart has its own pause, focus management and teleport controls.
+let previewTimer;
+function closePreview() {
+  if (previewTimer === undefined) return;
+  clearInterval(previewTimer);
+  previewTimer = undefined;
+  $("mapPreview").hidden = true;
+}
+function previewMap() {
+  if (previewTimer !== undefined || !chart || panel || loading) return;
+  const overlay = $("mapPreview"),
+    canvas = $("previewChart");
+  overlay.hidden = false;
+  $("previewName").textContent = site.name;
+  const boatEye = new T.Vector3();
+  const origin = () =>
+    aboard ? boatEye.set(site.boat[0], 0, site.boat[1]) : diver;
+  const bearing = () => (aboard ? nav.yaw : heading);
+  const preview = openSiteMap(
+    canvas,
+    chart,
+    origin(),
+    bearing(),
+    found,
+    party.team.stops.map((s) => s.position),
+    hookRig.points,
+  );
+  previewTimer = setInterval(() => {
+    if (loading || panel || document.hidden) return closePreview();
+    if (
+      Math.abs(preview.view.width - canvas.parentElement.clientWidth) > 1 ||
+      Math.abs(preview.view.height - canvas.parentElement.clientHeight) > 1
+    )
+      preview.resize(true);
+    preview.track(origin(), bearing());
+  }, 250);
+}
 function release() {
+  closePreview();
   keys.clear();
   pointerKeys.clear();
   taps.clear();
@@ -461,7 +509,7 @@ async function buildScene(next, fromBoat, shared) {
     dispose();
     party = null;
   }
-  preferredThird = true;
+  preferredThird = false;
   leaveHelm();
   zoom(false);
   surfaceMode = false;
@@ -537,12 +585,14 @@ async function buildScene(next, fromBoat, shared) {
     .filter((o) => o.isInstancedMesh && o.name);
   for (const mesh of animals) {
     mesh.visible = false;
-    if (!mesh.userData.bajaAnimal) enhanceFish(mesh.material);
+    if (!mesh.userData.bajaAnimal) enhanceFish(mesh.material, mesh.name);
   }
   jellies = createJellies(scene, site, floor);
   macro = createMacro(scene, site, floor);
   await stage("Preparing the boat", 63);
   site.dock = harbor(site, floor);
+  hookRig = createHookRig(scene, site, floor);
+  $("hook").hidden = true;
   boat = createBoat(scene, site);
   coast = createCoast(scene, site, floor, surfaces);
   nav = createNavigation(site, floor, collide, scene);
@@ -588,7 +638,7 @@ async function buildScene(next, fromBoat, shared) {
   camera.rotation.set(pitch, -heading, 0, "YXZ");
   camera.updateMatrixWorld();
   coast(0, camera);
-  floor.cull(camera.position, settings.visibility);
+  floor.cull(camera.position, settings.visibility, quality !== "Performance");
   water(0, camera, false, settings, drift);
   coral(camera, 0, current);
   marine(fishTime, camera, diver, current, settings.fish / 100);
@@ -740,6 +790,8 @@ function move(dt) {
     settings.buoyancy * 0.01,
     macroMode ? 0.09 : 1,
   );
+  hookRig.constrain(diver, velocity);
+  party.team.resolveContact(diver, old, swimmer, dt);
   // Ignore the surface cap. It is a waterline, never an impact.
   wanted.copy(diver);
   wanted.y = Math.min(0.22, wanted.y);
@@ -849,6 +901,7 @@ function stopTour() {
 }
 function toggleAutopilot() {
   if (loading || !canDive()) return;
+  hookRig?.release();
   const running = tourOn();
   if (panel) resume();
   if (running) {
@@ -870,7 +923,19 @@ function toggleAutopilot() {
   showLeadDistance();
 }
 $("autopilot").onclick = toggleAutopilot;
+$("hook").onclick = () => {
+  if (!hookRig?.points.length || aboard || panel || jumping) return;
+  if (hookRig.attached) {
+    hookRig.release();
+    notify("Released · Drifting", 1.2);
+  } else if (hookRig.attach(diver)) {
+    stopTour();
+    active = true;
+    notify("Clipped in · Enter to release", 2);
+  } else menu("map");
+};
 function board() {
+  hookRig?.release();
   stopTour();
   surge?.reset();
   divers?.recoverRegulator?.();
@@ -901,6 +966,7 @@ function board() {
   resume();
 }
 function leaveHelm() {
+  hookRig?.release();
   stopTour();
   divers?.recoverRegulator?.();
   clearLens();
@@ -1228,7 +1294,7 @@ function anglesAndWater() {
   )
     regulatorLabel();
   scene.userData.updateWreck?.(worldTime, current);
-  floor.cull(camera.position, settings.visibility);
+  floor.cull(camera.position, settings.visibility, quality !== "Performance");
   water(worldTime, camera, false, settings, drift);
   drawScene(scene, camera, quality);
 }
@@ -1453,8 +1519,27 @@ function frame(dt) {
               " m",
       );
     hide("push", jumping > 0);
+    if (hookRig.points.length && !jumping) {
+      const { distance, ready } = hookRig.nearest(diver);
+      const hook = $("hook");
+      hook.hidden = surfaceMode;
+      const label = hookRig.attached
+        ? "Release"
+        : ready
+          ? "Clip in"
+          : "Hook · " + Math.round(distance) + " m";
+      if (hook.dataset.label !== label) {
+        hook.dataset.label = label;
+        hook.innerHTML = label + " <kbd>Enter</kbd>";
+        hook.setAttribute("aria-pressed", String(hookRig.attached));
+        hook.title =
+          ready || hookRig.attached ? label : "Show hook stations on map";
+      }
+    }
   }
   scene.userData.viewHeight = view.height;
+  hookRig.draw(diver, heading, current);
+  if (held("KeyX") && !jumping && elapsed >= nextSweep) $("push").click();
   surge.update(elapsed, current, showPlayer || jumping ? null : camera);
   silt(elapsed, diver, swimmer, current, camera);
   if (
@@ -1498,7 +1583,7 @@ function frame(dt) {
   )
     regulatorLabel();
   scene.userData.updateWreck?.(worldTime, current);
-  floor.cull(camera.position, settings.visibility);
+  floor.cull(camera.position, settings.visibility, quality !== "Performance");
   scene.userData.diveLamp.update(
     beam,
     showPlayer,
@@ -1516,6 +1601,7 @@ function frame(dt) {
   marine(fishTime, camera, diver, current, settings.fish / 100, showPlayer);
   const event = marine.defense?.();
   if (event) {
+    if (event.kind === "hit" && audible) sound?.hit();
     if (event.damage) displayHealth(health.bite(event.damage));
     notify(event.message, 2.3);
     if (!canDive()) return menu("finish");
@@ -1575,7 +1661,13 @@ function frame(dt) {
     $("hints").style.opacity = hintOpacity;
 }
 
+let disconnectMap;
+function closeMap() {
+  disconnectMap?.();
+  disconnectMap = null;
+}
 function resume() {
+  closeMap();
   if (!canDive()) return menu("finish");
   release();
   closeSpecies();
@@ -1746,6 +1838,7 @@ function openEntry(name, location, from) {
   });
 }
 function menu(which, country) {
+  closeMap();
   closeSpecies();
   if (loading) return;
   if (!scene) return;
@@ -1782,11 +1875,15 @@ function menu(which, country) {
     countries.setAttribute("role", "group");
     countries.setAttribute("aria-label", "Dive regions by country");
     nav.append(countries);
-    for (const name of ["Thailand", "Mexico"]) {
+    for (const name of atlasCountries) {
       const flag =
-        name === "Thailand"
-          ? '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#c8243d" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 3h30v14H0z"/><path fill="#303b74" d="M0 6h30v8H0z"/></svg>'
-          : '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#14825d" d="M0 0h10v20H0z"/><path fill="#df3943" d="M20 0h10v20H20z"/><path stroke="#9c763c" stroke-width="1.4" fill="none" d="M12 10q3 7 6 0m-6-3 4 1-2 3 3-1"/></svg>';
+        name === "Maldives"
+          ? '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#d21034" d="M0 0h30v20H0z"/><path fill="#007e3a" d="M5 5h20v10H5z"/><path fill="#fff" d="M16 6.6a3.45 3.45 0 1 0 0 6.8a3.95 3.95 0 0 1 0-6.8"/></svg>'
+          : name === "Indonesia"
+            ? '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#ec243a" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/></svg>'
+            : name === "Thailand"
+              ? '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#c8243d" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 3h30v14H0z"/><path fill="#303b74" d="M0 6h30v8H0z"/></svg>'
+              : '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#14825d" d="M0 0h10v20H0z"/><path fill="#df3943" d="M20 0h10v20H20z"/><path stroke="#9c763c" stroke-width="1.4" fill="none" d="M12 10q3 7 6 0m-6-3 4 1-2 3 3-1"/></svg>';
       action(flag + name, () => menu("sites", name), "", countries);
     }
   }
@@ -1796,10 +1893,10 @@ function menu(which, country) {
       '<div class="atlasBrand"><svg viewBox="0 0 44 36"><path d="M2 18C9 17 13 7 23 7s12 8 19 8M3 24c9 0 13-9 20-9 6 0 11 7 17 7M8 29c6 0 9-6 15-6 4 0 9 5 13 5"/></svg>Kritin Dive</div>';
     if (which === "sites") tabs();
     else {
-      box.querySelector(".atlasBrand").textContent = "Local chart";
+      box.querySelector(".atlasBrand").textContent = site.name;
       box.insertAdjacentHTML(
         "beforeend",
-        '<div class="localHeading"><span></span><button id="chartFish" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v10l5-5c4-6 9-6 14 0-5 6-10 6-14 0Z"/><circle cx="17" cy="11" r=".75"/></svg>Fish</button></div>',
+        '<div class="localHeading"><span></span><button type="button" id="chartRoute" aria-pressed="true">Route</button><button type="button" id="chartNames" aria-pressed="true">Labels</button><button id="chartFish" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v10l5-5c4-6 9-6 14 0-5 6-10 6-14 0Z"/><circle cx="17" cy="11" r=".75"/></svg>Fish</button></div>',
       );
       box.querySelector(".localHeading span").textContent = region(site);
     }
@@ -1820,9 +1917,12 @@ function menu(which, country) {
       "beforeend",
       `<div class="atlasBody"><div id="plot">
       <div class="plotKey"><span>2 m contours</span><span class="schoolLegend">Fish</span><span class="boatLegend">Boat</span><span class="leadLegend">Lead</span></div>
-      <div class="plotCanvas"><div class="chartFrame"><canvas id="chart" aria-label="Simulated depth chart. Select a fish, landmark or open water to teleport." width="1120" height="1120"></canvas></div></div>
+      <div class="plotCanvas"><div class="chartFrame"><canvas id="chart" aria-label="Simulated depth chart. Select a fish, landmark or open water to teleport." ></canvas></div>
+       <div class="mapTools"><button id="chartPlus" aria-label="Zoom in">+</button><button id="chartMinus" aria-label="Zoom out">−</button>
+       <button id="chartMe" aria-label="Centre on diver" title="Centre on diver"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
+       <button id="chartReset" aria-label="Fit dive route" title="Fit dive route"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div></div>
       <div id="chartReadout"></div></div>
-      <div id="list"><small>Current dive</small><h2>` +
+      <div id="list"><small>Local map</small><h2>` +
         site.name +
         '</h2><p class="leadKey"><b>◆</b> Dive lead · ' +
         Math.round(
@@ -1848,9 +1948,22 @@ function menu(which, country) {
     const origin = aboard
       ? new T.Vector3(site.boat[0], 0, site.boat[1])
       : diver.clone();
-    const repaint = (showFish) =>
-      chart(origin, aboard ? nav.yaw : heading, found, $("chart"), showFish);
-    const markers = repaint(true);
+    const areaMap = openSiteMap(
+      $("chart"),
+      chart,
+      origin,
+      aboard ? nav.yaw : heading,
+      found,
+      party.team.stops.map((s) => s.position),
+      hookRig.points,
+    );
+    const goHook = (anchor) => {
+      const target = pick(anchor.x, anchor.z, anchor.depth - 1.65);
+      if (!target) return;
+      moveTo(target);
+      pitch = -0.65;
+      notify("Hook station · Enter to clip in");
+    };
     site.points.forEach(([label, x, d, z], i) => {
       const row = document.createElement("div");
       row.className = "row";
@@ -1904,6 +2017,24 @@ function menu(which, country) {
         "",
         $("list"),
       );
+    if (hookRig.points.length) {
+      $("list").insertAdjacentHTML(
+        "beforeend",
+        "<small>Drift dive · Enter to clip in</small>",
+      );
+      hookRig.points.forEach((anchor, i) =>
+        action(
+          "Hook station " +
+            (i + 1) +
+            '<span class="detail">' +
+            anchor.depth.toFixed(1) +
+            " m</span>",
+          () => goHook(anchor),
+          "",
+          $("list"),
+        ),
+      );
+    }
     $("list").insertAdjacentHTML("beforeend", "<small>Quick access</small>");
     if (specials[site.index]) {
       action(
@@ -1955,38 +2086,40 @@ function menu(which, country) {
       "primary",
       $("list"),
     );
-    linkChart($("chart"), $("list"), markers, teleport, {
+    function pick(x, z, desired = -origin.y) {
+      if (
+        Math.max(Math.abs(x), Math.abs(z)) > nav.bound + 18 ||
+        site.coastBlocked(x, z, 0.5)
+      )
+        return null;
+      const bed = -floor(x, z);
+      const depth = chartDepth(bed, desired, (d) => {
+        if (d < 2 && nav.underHull(x, z)) return false;
+        const p = new T.Vector3(x, -d, z);
+        if (scene.userData.reefContact.contains(p)) return false;
+        collide(p);
+        return Math.hypot(x - p.x, d + p.y, z - p.z) < 0.001;
+      });
+      return depth === null ? null : { x, z, depth, bed };
+    }
+    function moveTo({ x, z, depth }) {
+      leaveHelm();
+      surfaceMode = false;
+      diver.set(x, -depth, z);
+      heading = Math.atan2(-x, z);
+      pitch = -0.18;
+      destination = null;
+      swimmer.reset(heading);
+      resume();
+      active = true;
+      notify("Chart position · " + depth.toFixed(1) + " m");
+    }
+    disconnectMap = linkChart($("chart"), $("list"), areaMap, teleport, {
       site,
       origin,
-      repaint,
-      pick(x, z) {
-        if (
-          Math.max(Math.abs(x), Math.abs(z)) > nav.bound + 18 ||
-          site.coastBlocked(x, z, 0.5)
-        )
-          return null;
-        const bed = -floor(x, z);
-        const depth = chartDepth(bed, -origin.y, (d) => {
-          if (d < 2 && nav.underHull(x, z)) return false;
-          const p = new T.Vector3(x, -d, z);
-          if (scene.userData.reefContact.contains(p)) return false;
-          collide(p);
-          return Math.hypot(x - p.x, d + p.y, z - p.z) < 0.001;
-        });
-        return depth === null ? null : { x, z, depth, bed };
-      },
-      move({ x, z, depth }) {
-        leaveHelm();
-        surfaceMode = false;
-        diver.set(x, -depth, z);
-        heading = Math.atan2(-x, z);
-        pitch = -0.18;
-        destination = null;
-        swimmer.reset(heading);
-        resume();
-        active = true;
-        notify("Chart position · " + depth.toFixed(1) + " m");
-      },
+      pick,
+      move: moveTo,
+      goHook,
       visit(contact) {
         const view = marine.contactView(
           contact,
@@ -2083,7 +2216,15 @@ function menu(which, country) {
       for (const label of members) {
         if (present.has(label)) continue;
         const fish = roster.get(label);
-        const sub = [fish?.scientificName, category]
+        const den = /moray/i.test(label) && scene.getObjectByName(label);
+        const shelters = den?.userData?.den
+          ? den.count > 1
+            ? den.count + " dens · Select again to cycle"
+            : den.count === 1
+              ? "1 occupied den"
+              : "No occupied dens"
+          : "";
+        const sub = [fish?.scientificName, category, shelters]
           .filter(Boolean)
           .join(" · ");
         action(
@@ -2351,6 +2492,7 @@ $("perspective").onclick = () => {
   }
   notify(thirdPerson ? "Third person" : "First person", 1.6);
 };
+$("hintView").onclick = () => $("perspective").click();
 $("light").onclick = () => {
   lit = !lit;
   $("light").setAttribute("aria-pressed", lit);
@@ -2464,7 +2606,7 @@ window.onkeydown = (e) => {
     }
     return;
   }
-  // Use Tab to open the atlas in the water. In a menu, keep keyboard
+  // Tab previews the local map during play. In a menu, keep keyboard
   // navigation inside the visible controls and leave Enter/Space native.
   if (e.code === "Tab" && panel) {
     const items = [
@@ -2501,15 +2643,19 @@ window.onkeydown = (e) => {
       return;
     }
   }
-  if (
-    (e.code === "KeyM" || (e.code === "Tab" && $("conditions").hidden)) &&
-    canDive()
-  ) {
+  if (e.code === "KeyM" && canDive()) {
     e.preventDefault();
     if (!e.repeat) panel === "sites" ? resume() : menu("sites");
     return;
   }
-  if (e.code === "KeyT" && !e.repeat && canDive()) {
+  if (e.code === "Tab" && !panel && $("conditions").hidden && canDive()) {
+    e.preventDefault();
+    if (!e.repeat) previewMap();
+    return;
+  }
+  if (e.code === "KeyT" && canDive()) {
+    e.preventDefault();
+    if (e.repeat) return;
     panel === "map" ? resume() : menu("map");
     return;
   }
@@ -2566,6 +2712,16 @@ window.onkeydown = (e) => {
       jump();
       return;
     }
+    if (
+      e.code === "Enter" &&
+      !aboard &&
+      hookRig.points.length &&
+      !e.target.matches("button,a,input")
+    ) {
+      e.preventDefault();
+      $("hook").click();
+      return;
+    }
     if (e.code === "KeyX") $(aboard ? "anchor" : "push").click();
     if (!aboard && e.code === "KeyN") $("regulator").click();
     if (!aboard && e.code === "KeyU") $("mask").click();
@@ -2592,7 +2748,10 @@ window.onkeydown = (e) => {
   keys.add(e.code);
   active = true;
 };
-window.onkeyup = (e) => keys.delete(e.code);
+window.onkeyup = (e) => {
+  keys.delete(e.code);
+  if (e.code === "Tab") closePreview();
+};
 window.onblur = () => {
   release();
   if (!panel && active) menu("pause");

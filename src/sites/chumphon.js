@@ -13,15 +13,36 @@ export const chumphonSites = [
   // https://iesg.or.th/wp-content/uploads/2020/04/detail_pro_13-09-2019_030921.pdf#page=179
   // https://newweb.dmcr.go.th/detailAll/77522/nws/258
   {
+    // https://thai-scuba.com/wp/project/ko-ran-ped-gallery/
+    // https://www.thongteaw.com/Travel_tour_content_Chumphon/Koh_RanPed_RanKai_Islands_Tour.html
     index: 41,
     name: "Ran Ped",
     region,
     sea,
     habitat: 13,
     description:
-      "Follow the hard coral terraces around the limestone islet. Below the eastern lip, a shaded recess opens beside a wall of spreading sea fans.",
+      "Look for anemonefish in the shallow western gardens. An arch spans a V-shaped channel toward the eastern wall. Fusiliers gather off the southern terraces.",
     radius: 184,
-    maxDepth: 22,
+    maxDepth: 29,
+    // DMCR's 2025 net recovery reached 28 m southeast of the islet.
+    // Keep the ordinary western shelf and terraces above that outer apron.
+    bedDepth: (x, z) =>
+      21.3 +
+      7.2 *
+        THREE.MathUtils.smoothstep(x, 13, 52) *
+        THREE.MathUtils.smoothstep(z, 2, 39),
+    // A tidal cut passes below the dry span. The reported V cross-section
+    // is reconstructed, including its orientation, width and depth.
+    passage(x, z, bed) {
+      if (x < -45 || x > 20 || z < -15 || z > 1) return bed;
+      const side = Math.abs(z + 7 + 0.48 * Math.sin(x * 0.21));
+      const channel = -6.6 + 1.06 * side + 0.33 * Math.sin(0.36 * x);
+      return THREE.MathUtils.lerp(
+        Math.min(channel, bed),
+        bed,
+        THREE.MathUtils.smoothstep(side, 4.2, 7.2),
+      );
+    },
     spawn: [-7, 6.8, 33],
     heading: 18,
     pitch: -0.24,
@@ -49,6 +70,9 @@ export const chumphonSites = [
       [-41, 19, 8, 12, 10.8],
       [-46, 5, 11, 8, 13],
       [-38, -2, 9, 17, 8.3, 6],
+      [-40, -1, 11, 20, 2.35, 7],
+      [-37, 10, 10, 14, 3.2, 7],
+      [-43, -16, 13, 12, 2.1, 7],
       [-42, -21, 7, 13, 12.8],
       [-31, -50, 13, 18, 10.2],
       [-13, -56, 18, 11, 9],
@@ -73,11 +97,11 @@ export const chumphonSites = [
       [-96, -72, 22, 28, -9, 5],
     ],
     points: [
-      ["Coral terraces", -5, 6.4, 25],
+      ["Anemone terrace", -5, 6.4, 25],
       ["Limestone recess", 17, 13.5, 12],
       ["Fan wall", 24, 12.4, 13.3],
       ["Sand fingers", 8, 10.5, 38],
-      ["Western garden", -32, 6.1, 25],
+      ["Western anemone bed", -40, 1, 4],
     ],
   },
   // https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php
@@ -167,11 +191,17 @@ const rockGuide =
   "https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php";
 export const chumphonRoutes = {
   41: {
-    order: [1, 2, 3, 4, 0],
-    note: "Visit the shaded limestone recess and sea fans, then turn back across the southern terraces.",
+    order: [0, 4, 3, 2, 1],
+    note: "Start on the southern terraces and follow the shallow west side to the anemones. Return along the outer edge to the fan wall and the eastern recess.",
     basis:
-      "The hard coral and fan habitats are reported. The recess position and circuit are illustrative.",
-    sources: [overview, pairedGuide],
+      "Site accounts describe western anemones, an east–west passage and southern fusiliers. The exact positions and circuit are illustrative.",
+    sources: [
+      overview,
+      pairedGuide,
+      "https://thai-scuba.com/wp/project/ko-ran-ped-gallery/",
+      "https://www.thongteaw.com/Travel_tour_content_Chumphon/Koh_RanPed_RanKai_Islands_Tour.html",
+      "https://www.capeandsea.com/wp-content/uploads/2024/05/Activity-3.5MB-1.pdf#page=11",
+    ],
   },
   42: {
     order: [0, 1, 2, 3, 4],
@@ -192,8 +222,14 @@ export const chumphonEntries = {
     point: null,
     line: false,
     basis: "inferred",
-    note: "You enter above the outer edge of the coral terraces.",
-    sources: [overview, pairedGuide],
+    note: "You enter above the outer edge of the anemone beds.",
+    sources: [
+      overview,
+      pairedGuide,
+      "https://thai-scuba.com/wp/project/ko-ran-ped-gallery/",
+      "https://www.thongteaw.com/Travel_tour_content_Chumphon/Koh_RanPed_RanKai_Islands_Tour.html",
+      "https://www.capeandsea.com/wp-content/uploads/2024/05/Activity-3.5MB-1.pdf#page=11",
+    ],
   },
   42: {
     point: null,
@@ -208,7 +244,7 @@ export const chumphonEntries = {
   },
 };
 export const chumphonViews = {
-  41: ["Sea fan gallery", 24.8, 12.3, 14.6, -0.4, -0.13],
+  41: ["Western anemone garden", -40, 0.84, 1.6, -0.51, -0.52],
   42: ["Heart of the Sea", 0, 17.4, 1.4, 0, 1.36],
 };
 export const chumphonConditions = {
@@ -232,6 +268,17 @@ export function chumphonLandmarks(
     [24, -14, -8, 4.1, 6.3, 6.8],
     [28, -16, -16, 4.5, 5.6, 5],
   ];
+  // Overlapping limestone roofs connect the higher north and south banks.
+  // Their minima sit above the swimmer's head even at the waterline.
+  for (const [x, y, rx] of [
+    [-26, 5.6, 6.5],
+    [-18, 7.4, 6.9],
+    [-9, 9.7, 7.6],
+    [0, 8, 7.1],
+    [7, 5.8, 5.2],
+  ]) {
+    boulder(ctx, x, y, -7, rx, y - 2.55, 8.7, 0.03, 0.035);
+  }
   // Sample actual rock vertices so the bases follow irregular faces.
   for (const block of blocks) {
     const rock = boulder(ctx, ...block);

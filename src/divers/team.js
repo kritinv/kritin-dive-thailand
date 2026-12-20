@@ -1,5 +1,6 @@
 import { Vector3 as V, MathUtils } from "three";
 import { createSwimmer } from "../controls/swimming.js";
+import { createDiverContact } from "../controls/diver-contact.js";
 import { scenicStops } from "../sites/scenic-routes.js";
 
 const { clamp } = MathUtils;
@@ -178,6 +179,11 @@ export function createTeam(site, floor, collide, nav, order, reefContact) {
 
   const swimmer = createSwimmer(1.37);
   const guide = { heading: 0, pitch: 0, stroke: swimmer.stroke, speed: 0 };
+  const separate = createDiverContact();
+  let lead;
+  function resolveContact(p, previous, guest, dt) {
+    return separate(p, previous, guest, lead, guide, dt);
+  }
   // The caller owns the player's movement, camera and animation in slot 1.
   const poses = [guide, null];
   const probe = new V(),
@@ -481,6 +487,7 @@ export function createTeam(site, floor, collide, nav, order, reefContact) {
     waitingForPlayer = false,
   ) {
     const p = positions[0];
+    lead = p;
     const n = max(1, Math.ceil(dt * 30));
     for (let k = 1; k <= n; k++) {
       const t = time - dt + (dt * k) / n;
@@ -492,6 +499,7 @@ export function createTeam(site, floor, collide, nav, order, reefContact) {
   }
   return {
     portals,
+    resolveContact,
     stops,
     clear,
     blocked,

@@ -1,3 +1,7 @@
+import { hammerheadPass } from "./species/scalloped-hammerhead.js";
+import { greyReef } from "./species/grey-reef-shark.js";
+import whitetip from "./guide/triaenodon-obesus.js";
+import eagleRay from "./guide/aetobatus-ocellatus.js";
 import { reticulateDascyllus } from "./species/reticulate-dascyllus.js";
 import { bigeyeBarracuda } from "./barracudas/bigeye-barracuda.js";
 import { pickhandleBarracuda } from "./barracudas/pickhandle-barracuda.js";
@@ -10,6 +14,7 @@ import { scissorDamsel } from "./species/scissortail-damselfish.js";
 import { yellowSnapper } from "./species/yellow-snapper.js";
 import { silversides } from "./species/silversides.js";
 import { createSharkSpine } from "./shark-swim.js";
+import { sharkEscorts } from "./shark-escorts.js";
 import {
   whale,
   leopard,
@@ -37,7 +42,6 @@ import {
   orbicular,
   youngPinnate,
   anemonefish,
-  remora,
   butterfly,
   residents,
   banner,
@@ -101,53 +105,6 @@ function effortBuffer(geometry, count) {
   buffer.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute("effort", buffer);
   return buffer;
-}
-
-// Remoras shelter in the slipstream beneath the host. Their independent
-// fin strokes are instanced, and their local poses follow the shark's bend.
-function addRemoras(scene, clock) {
-  const geometry = animalGeometry(remora.build);
-  geometry.setAttribute(
-    "beat",
-    new THREE.InstancedBufferAttribute(
-      new Float32Array([4.67, 1, 4.8, 3.1, 4.43, 0.2]),
-      2,
-    ),
-  );
-  effortBuffer(geometry, 3);
-  const frame = new Float32Array(4);
-  const mesh = new THREE.InstancedMesh(geometry, skin(remora, clock), 3);
-  mesh.name = remora.name;
-  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  mesh.frustumCulled = false;
-  scene.add(mesh);
-  const local = new THREE.Object3D();
-  const offsets = [
-    [0.26, -0.08, -0.011, 0.088],
-    [0.09, -0.081, 0.032, 0.096],
-    [-0.119, -0.068, -0.013, 0.074],
-  ];
-  return (host, spine) => {
-    mesh.visible = Boolean(host);
-    if (!host) return;
-    for (let i = 0; i < offsets.length; i++) {
-      const [x, y, z, size] = offsets[i];
-      const t = clock.value * 0.86 + i * 2;
-      const [cx, cz, c, s] = spine.sample(x + 0.012 * sin(t), frame);
-      const offset = z + 0.007 * sin(2 * t);
-      local.position.set(cx - s * offset, y + 0.004 * cos(t), cz + c * offset);
-      local.rotation.set(
-        0.062 * sin(t),
-        -Math.atan2(s, c) + 0.064 * cos(t),
-        0.04 * sin(t),
-      );
-      local.scale.setScalar(size);
-      local.updateMatrix();
-      local.matrix.premultiply(host);
-      mesh.setMatrixAt(i, local.matrix);
-    }
-    mesh.instanceMatrix.needsUpdate = true;
-  };
 }
 
 // Each pair stays close to one anemone. When the diver approaches, the
@@ -292,32 +249,59 @@ function reefResidents(site) {
       [java, scissorSergeant, bluelinedHind, puffer, moon], // Twin Ships
     ][site.index] ?? [];
   const common =
-    site.sea === "Andaman Sea"
+    site.country === "Maldives"
       ? [
-          orangeTrigger,
-          collar,
-          moon,
-          banner,
-          copper,
-          lined,
-          titan,
           powder,
-          redlip,
-          andaman,
+          emperor,
+          titan,
+          banner,
+          moon,
+          lined,
+          surgeon,
+          harlequin,
+          orangeTrigger,
           oriental,
         ]
-      : [
-          moon,
-          blueRing,
-          banner,
-          copper,
-          harlequin,
-          java,
-          bluebar,
-          titan,
-          lined,
-          amberTrigger,
-        ];
+      : site.country === "Indonesia"
+        ? [
+            surgeon,
+            emperor,
+            blueRing,
+            pyramid,
+            banner,
+            moon,
+            lined,
+            titan,
+            harlequin,
+            puffer,
+            bluebar,
+          ]
+        : site.sea === "Andaman Sea"
+          ? [
+              orangeTrigger,
+              collar,
+              moon,
+              banner,
+              copper,
+              lined,
+              titan,
+              powder,
+              redlip,
+              andaman,
+              oriental,
+            ]
+          : [
+              moon,
+              blueRing,
+              banner,
+              copper,
+              harlequin,
+              java,
+              bluebar,
+              titan,
+              lined,
+              amberTrigger,
+            ];
   const wreck = [9, 10, 11, 40, 44].includes(site.index);
   const regional = residents.filter(
     (fish) => !fish.reefRange && fish.sites?.includes(site.index),
@@ -534,7 +518,9 @@ export function createMarineLife(scene, site, floor, collide) {
     const beats = [];
     const fish = [];
     for (let i = 0; i < count; i++) {
-      const size = length * (large ? 1 : 0.77 + 0.39 * random());
+      const size = species.adultRange
+        ? THREE.MathUtils.lerp(...species.adultRange, random())
+        : length * (large ? 1 : 0.77 + 0.39 * random());
       beats.push((TAU / species.period) * (length / size), random() * TAU);
       // A phyllotactic cross-section keeps individuals apart. The school
       // tapers at its extremes, with looser spacing near the trailing edge.
@@ -561,7 +547,10 @@ export function createMarineLife(scene, site, floor, collide) {
       new THREE.InstancedBufferAttribute(new Float32Array(beats), 2),
     );
     scene.add(mesh);
-    const companions = species === whale ? addRemoras(scene, clock) : null;
+    const companions =
+      species === whale
+        ? sharkEscorts(scene, clock, chaseCamera, mesh, length)
+        : null;
     // School-specific cadence and short coasting intervals. Fish travelling
     // in the same column keep a common clock, including at section seams.
     const cadence = species.graze
@@ -588,7 +577,13 @@ export function createMarineLife(scene, site, floor, collide) {
         species.name,
         count,
         species.style !== undefined ? "resident" : "school",
-        species.likelihood,
+        site.drift && species === greyReef
+          ? 0.38
+          : site.drift && species === whitetip
+            ? 0.24
+            : site.drift && species === eagleRay
+              ? 0.19
+              : species.likelihood,
       ),
       motion: formSchool(
         fish,
@@ -1250,41 +1245,59 @@ export function createMarineLife(scene, site, floor, collide) {
     [creole, yellowSnapper, scissorDamsel, jack],
     [jack, creole, scissorDamsel, yellowSnapper],
     [yellowSnapper, jack, creole, scissorDamsel],
+    [jack, yellowtail, fusilier, barracuda],
+    [jack, barracuda, jack, chromis],
+    [chromis, butterfly, yellowtail, fusilier],
+    [surgeon, batfish, yellowtail, butterfly],
+    [surgeon, jack, barracuda, yellowtail],
   ][site.index] ?? [snapper, fusilier, yellowtail, jack];
   if (site.index >= 12 && site.index !== 40) {
     const sign = site.index % 2 ? 1 : -1;
-    pass(
-      local[0],
-      local[0] === butterfly ? 8 : local[0].batfish ? 13 : 78,
-      6,
-      1.3,
-      5,
-      -sign * 0.46,
-      1.4,
-      0.2,
-    );
-    pass(
-      local[1],
-      local[1] === butterfly ? 6 : local[1].batfish ? 10 : 54,
-      10,
-      -1.2,
-      7,
-      sign * 0.57,
-      3,
-      0.5,
-    );
-    surround(
-      local[2],
-      sx,
-      sz,
-      depth + 2,
-      8,
-      sign * 0.6,
-      local[2] === butterfly ? 22 : local[2].batfish ? 34 : 280,
-    );
-    if (site.index === 45)
-      surround(silversides, sx, sz, depth - 1.6, 5.1, 0.41, 1470);
-    else if (!pacific) surround(glassfish, sx, sz, depth + 1.3, 6.2, 0.32, 820);
+    if (site.index === 52) {
+      pass(surgeon, 13, 7, 1.8, 5, 0.38, 1.3, 0.2);
+    } else if (site.index === 48) {
+      pass(greyReef, 1, 5.8, 1.1, 11, 0.86, 0.3, 0.05);
+      pass(greyReef, 1, 10, 2.4, 13, -0.94, 1.8, -0.23);
+      pass(barracuda, 76, 16, 3.7, 9.3, -0.81, 4.6, 0.48);
+    } else if (site.index === 51) {
+      pass(surgeon, 54, 4.2, 1.15, 3.8, -0.42, 1.6, -0.38);
+      pass(butterfly, 34, 6.4, 2.2, 4.1, 0.34, 2.8, 0.23);
+      pass(jack, 64, 14.8, 3.2, 7.6, 0.74, 6.1, 0.35);
+    } else
+      pass(
+        local[0],
+        local[0] === butterfly ? 8 : local[0].batfish ? 13 : 78,
+        6,
+        1.3,
+        5,
+        -sign * 0.46,
+        1.4,
+        0.2,
+      );
+    if (site.index !== 52) {
+      pass(
+        local[1],
+        local[1] === butterfly ? 6 : local[1].batfish ? 10 : 54,
+        10,
+        -1.2,
+        7,
+        sign * 0.57,
+        3,
+        0.5,
+      );
+      surround(
+        local[2],
+        sx,
+        sz,
+        depth + 2,
+        8,
+        sign * 0.6,
+        local[2] === butterfly ? 22 : local[2].batfish ? 34 : 280,
+      );
+      if (site.index === 45)
+        surround(silversides, sx, sz, depth - 1.6, 5.1, 0.41, 1470);
+      else if (!pacific) surround(glassfish, sx, sz, depth + 1.3, 6.2, 0.32, 820);
+    }
     if ([20, 21, 22, 26].includes(site.index))
       school(leopard, 1, sx + 6, sz, heading, site.maxDepth, 5, 0.51, 2, 2.43);
   }
@@ -1341,6 +1354,11 @@ export function createMarineLife(scene, site, floor, collide) {
     [silversides, 643, 0.25, 3.75, 18],
     [creole, 96, 0.36, 8.75, 31],
     [jack, 37, -0.83, 12.4, 24],
+    [barracuda, 29, -0.67, 8.5, 25],
+    [jack, 155, -0.72, 7.2, 33],
+    [scissortail, 245, 0.56, 5, 23],
+    [spottedTrevally, 58, 0.78, 7.2, 33],
+    [surgeon, 0, 0, 0, 24],
   ][site.index];
   if (number) {
     const [, vx, vd, vz, h, pitch] = specials[site.index];
@@ -1873,6 +1891,22 @@ export function createMarineLife(scene, site, floor, collide) {
       [-10, 7.8, 36],
     ]);
     surround(bigeyeSnapper, 26, 12, 9.4, 4.2, 0.39, 528);
+    // Thai Scuba reports large fusilier schools at the southern black corals.
+    // Yellowbacks represent a documented Gulf species. Local species mix,
+    // circuit and count are illustrative.
+    // https://thai-scuba.com/wp/project/ko-ran-ped-gallery/
+    // https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=764&id=927
+    stream(fusilier, 744, 0.71, 0.63, [
+      [-21, 12, 44.5],
+      [-16, 12.3, 44],
+      [-11, 12.15, 43],
+      [-7, 12.8, 43],
+      [-5, 13.4, 46],
+      [-7, 12.7, 49],
+      [-13, 11.2, 52],
+      [-19, 11.4, 51],
+      [-23, 11.8, 48],
+    ]);
   }
   if (site.index === 42) {
     // Blue Royal lists a shoal in Light Cave, separately from the heart.
@@ -2312,16 +2346,68 @@ export function createMarineLife(scene, site, floor, collide) {
       break;
   }
 
+  // Put shark passes on the exposed side of the channel and reef.
+  // Each animal has an independent spine, speed and return path.
+  if (site.drift) {
+    const [x, d, z, course] = {
+      48: [30, 19, 3, 1.5],
+      49: [-50, 16, -8, 0.3],
+      50: [3, 13, 0, 1.55],
+      51: [-35, 15, -8, 0.35],
+      52: [26, 18, 1, -1.25],
+    }[site.index];
+    if (site.index !== 50) {
+      for (let i = 0; i < (site.index === 48 ? 5 : 3); i++)
+        school(
+          greyReef,
+          1,
+          x + 1.85 * i,
+          z - 1.1 * i,
+          course + i * 0.17,
+          d - 1.4 * i,
+          10 + i * 1.25,
+          0.79 + 0.07 * i,
+          i * 6.7,
+          1.43 + i * 0.11,
+        );
+    }
+    school(whitetip, 1, x - 2, z + 1.45, course - 0.2, d - 1, 10, -0.68, 5.4);
+    if (site.country === "Maldives")
+      school(eagleRay, 1, x, z + 2, course, d - 5.3, 15, 0.87, 8.4);
+    if (site.index === 52) {
+      hammerheadPass(school, floor);
+      surround(jack, 19, 6, 15, 6, 0.76, 180);
+      school(barracuda, 48, 15, -19, 1.61, 13, 8, 0.85, 4.7);
+    }
+    if (site.index === 49) surround(jack, -46, -4, 15, 7, 0.73, 372);
+    if (site.index === 50) surround(glassfish, -54, 5, 8, 3.8, 0.23, 1380, 4);
+    if (site.index === 51) {
+      surround(butterfly, -16, -16, 10, 4, 0.32, 128);
+      school(batfish, 15, 34, 5, 1.67, 9, 5, 0.26, 2);
+    }
+  }
+
   // Include only schools for which a clear habitat was actually found.
   // Encounter counts can change during a dive as conditions are edited.
   const residentsHere = new Map();
-  for (const group of schools) {
-    const { species } = group;
-    const name = species.name;
+  function register(member) {
+    const name = member.species.name;
     if (!residentsHere.has(name)) residentsHere.set(name, []);
-    residentsHere.get(name).push(group);
+    residentsHere.get(name).push(member);
   }
-  function countAt({ fish, visit, losses }, density) {
+  for (const group of schools) {
+    register(group);
+    // Escorts share the shark's encounter roll, but the wildlife finder
+    // needs an independent name and a close-up of the actual animal.
+    for (const member of group.companions?.members ?? [])
+      register({ ...member, host: group, speed: group.speed });
+  }
+  function countAt(group, density) {
+    if (group.host)
+      return countAt(group.host, density)
+        ? Math.round(group.mesh.instanceMatrix.count * density)
+        : 0;
+    const { fish, visit, losses } = group;
     const remaining = max(0, (visit?.count() ?? fish.length) - losses);
     return Math.round(remaining * density);
   }
@@ -2385,7 +2471,7 @@ export function createMarineLife(scene, site, floor, collide) {
         batches.close.visible = batches.middle.visible = false;
         batches.close.count = batches.middle.count = mesh.count = 0;
       }
-      if (companions && !mesh.count) companions(null, 0);
+      if (companions && !mesh.count) companions.pose(null);
       const travel = cruiseClock(motion, time, feeding && !large);
       const rhythm = travel * cadence + motion.seed;
       const glide =
@@ -2418,7 +2504,7 @@ export function createMarineLife(scene, site, floor, collide) {
         !large &&
         pulse?.power > 0 &&
         bounds.center.distanceToSquared(pulse.center) <
-          (bounds.radius + pulse.radius) ** 2;
+          (bounds.radius + pulse.radius + 1.5) ** 2;
       const distance = bounds.center.distanceTo(eye);
       const near = distance - bounds.radius;
       mesh.visible =
@@ -2517,8 +2603,6 @@ export function createMarineLife(scene, site, floor, collide) {
           f.heave +
           f.scatterUp +
           spread * (0.088 * bend + 0.053 * motion.climb);
-        if (reached)
-          scatter(f, x, y, z, sb, cb, pulse, dt * group.response.scatter);
         const slope = point.slope;
         const turnWave = turnGain * cos(wave);
         // driftSpeed is strictly positive, so no quadrant check is needed.
@@ -2654,6 +2738,25 @@ export function createMarineLife(scene, site, floor, collide) {
           }
           if (count === 1) bounds.center.copy(position);
         }
+        // Test actual visible positions. Avoidance and the contour of
+        // the reef can carry a fish well away from its nominal lane.
+        if (reached && dt > 0) {
+          const direct =
+            !group.response.territory &&
+            defense.strike(species.name, position, size, swimmer, pulse);
+          scatter(
+            f,
+            position.x,
+            position.y,
+            position.z,
+            sb,
+            cb,
+            pulse,
+            dt,
+            group.response.scatter,
+            direct,
+          );
+        }
         let target = mesh;
         let slot = i;
         if (batches) {
@@ -2786,10 +2889,10 @@ export function createMarineLife(scene, site, floor, collide) {
           }
         }
         if (companions) {
-          // Keep the unrounded host pose for remoras on the shark's belly.
+          // Keep the unrounded host pose for the shark's escorts.
           writePose(hostMatrix.elements, 0, position, size, bank, yaw, pitch);
           mesh.setMatrixAt(i, hostMatrix);
-          companions(hostMatrix, spine);
+          companions.pose(hostMatrix, spine, time, density);
         } else
           writePose(
             target.instanceMatrix.array,
@@ -2859,7 +2962,7 @@ export function createMarineLife(scene, site, floor, collide) {
   };
   function schoolView(group, time, camera, swimmer, flow, density) {
     const { name } = group.species;
-    update(time, camera, swimmer, flow, density, false, group);
+    update(time, camera, swimmer, flow, density, false, group.host ?? group);
     const mesh = group.batches?.close ?? group.mesh;
     const pose = new THREE.Matrix4();
     const subject = new THREE.Vector3();
@@ -2916,6 +3019,9 @@ export function createMarineLife(scene, site, floor, collide) {
         [-0.6, 2.32, 0.07],
       ]) {
         for (const side of [1, -1]) {
+          // A view from the opposite side would put the whale shark
+          // between the camera and the selected escort.
+          if (group.host && group.slots[i][2] * side <= 0) continue;
           const across = range * side * flank;
           lens.set(
             subject.x - forward.z * across + forward.x * offset,

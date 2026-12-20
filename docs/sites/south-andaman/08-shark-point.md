@@ -1,6 +1,6 @@
 # Shark Point
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 8](../../../src/sites/sites.js#L398)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 8](../../../src/sites/sites.js#L399)
 
 ## Observed on film
 

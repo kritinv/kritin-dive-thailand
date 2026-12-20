@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { build } from "esbuild";
 import { sites } from "../src/sites/sites.js";
 
-test("48 sites use all 64 terrain images with two bounded detail caches", async () => {
+test("53 sites use all 64 terrain images with two bounded detail caches", async () => {
   const files = readdirSync("assets/textures").filter((name) =>
     name.endsWith(".jpg"),
   );
@@ -57,6 +57,17 @@ test("48 sites use all 64 terrain images with two bounded detail caches", async 
     },
   });
   assert.equal(loaded.length, 4);
+  const cuts = surfaces.fractures.image.data;
+  let recessed = 0,
+    rimmed = 0;
+  for (let i = 3; i < cuts.length; i += 4) {
+    if (cuts[i] < 64) recessed++;
+    if (cuts[i] > 192) rimmed++;
+  }
+  assert.ok(
+    recessed > 2000 && rimmed > 2000,
+    "signed pocket detail in the existing fracture texture",
+  );
   for (const id of [0, 1, 2, 3, 4, 5, 43, 6]) await surfaces.prepare(id);
   assert.equal(loaded.length, 19, "site 43 shares only its coarse tile with 0");
   assert.equal(surfaces.strata.size, 6);
@@ -67,6 +78,16 @@ test("48 sites use all 64 terrain images with two bounded detail caches", async 
   assert.ok(surfaces.micro.has(microLayer(6)));
   await surfaces.prepare(6);
   assert.equal(loaded.length, 19, "revisiting a site skips both decodes");
+  const planes = sites.map(({ index }) => {
+    const material = { userData: {} };
+    cover(material, surfaces, true, index);
+    const shader = { uniforms: {}, vertexShader: "", fragmentShader: "" };
+    material.onBeforeCompile(shader);
+    const plane = shader.uniforms.rockJoints.value.toArray();
+    assert.ok(plane.every(Number.isFinite));
+    return plane.join();
+  });
+  assert.equal(new Set(planes).size, sites.length);
   for (const ground of [true, false]) {
     const material = { userData: {} };
     cover(material, surfaces, ground, 6);

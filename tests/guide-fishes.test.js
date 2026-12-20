@@ -31,7 +31,18 @@ test("guide species are sourced Thai fish with distinct identities and size reco
     assert.match(id, /^[A-Z][a-z]+ [a-z]+$/);
     assert.ok(row.fish && (row.galleries.length || row.sheets.length), id);
     assert.notEqual(habitat(id), "Freshwater");
-    assert.deepEqual(new Set(row.sites.keys()), new Set(f.sites), id);
+    // The guide profiles hold Thai site IDs. Separate, source-backed
+    // crossings on the drift maps reuse these two animal models.
+    const drift =
+      {
+        "Aetobatus ocellatus": [48, 49, 52],
+        "Triaenodon obesus": [48, 49, 50, 51, 52],
+      }[id] ?? [];
+    assert.deepEqual(
+      new Set(row.sites.keys()),
+      new Set([...f.sites, ...drift]),
+      id,
+    );
     assert.equal(
       residents.filter((r) => canonical(r.scientificName) === id).length,
       1,

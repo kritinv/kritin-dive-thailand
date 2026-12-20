@@ -54,7 +54,7 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 | 17 | [HTMS Sattakut](sites/koh-tao/11-htms-sattakut.md) | 4.0 | 4 | 4 | 4 | 4 | The guns, main deck and reef depths agree with local accounts. The game estimates the reef bearing and keeps the wreck base level. |
 | 18 | [Koh Haa Lagoon](sites/south-andaman/28-koh-haa-lagoon.md) | 3.3 | 3 | 3 | 4 | 3 | Photos and footage show fans, branching coral and sand. The low opening in a photo remains unlocated. |
 | 19 | [Anemone Reef](sites/south-andaman/22-anemone-reef.md) | 2.3 | 3 | 2 | 2 | 2 | A guide places the northern line. The footage shows a sponge outcrop but little of the anemone bed. |
-| 20 | [Ran Ped](sites/chumphon/41-ran-ped.md) | 3.3 | 3 | 3 | 4 | 3 | The island area and coral mix follow local records. The fan recess and the location of the deep southeast slope remain uncertain. |
+| 20 | [Ran Ped](sites/chumphon/41-ran-ped.md) | 3.5 | 4 | 3 | 4 | 3 | The west garden, southern black corals and eastern wall follow local photos. The arch dimensions, deep slope and fusilier numbers are estimates. |
 | 21 | [Koh Bida Nai](sites/south-andaman/21-koh-bida-nai.md) | 2.5 | 3 | 2 | 3 | 2 | A film and guide support the triangular arch. Its depth, opening size and distance from the wall are estimates. |
 | 22 | [King Cruiser Wreck](sites/south-andaman/09-king-cruiser-wreck.md) | 3.8 | 3 | 4 | 4 | 4 | The fallen wheelhouse and exposed stern seating follow wreck reports. The extent of the collapse and interior openings remain uncertain. |
 | 23 | [Christmas Point](sites/north-andaman/24-christmas-point.md) | 2.8 | 2 | 3 | 3 | 3 | The main arch is near its reported depth. A second tunnel and smaller arch are missing. |
@@ -90,3 +90,22 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 | 1 | [Los Islotes](sites/baja-california-sur/45-los-islotes.md) | 4.0 | 4 | 4 | 4 | 4 | The sheltered sand, eastern arch and 30 m end slopes match local reports. Island lengths and passage clearance are estimates. |
 | 2 | [El Bajo](sites/baja-california-sur/46-el-bajo.md) | 3.8 | 4 | 4 | 4 | 3 | The northwest to southeast ridge and basalt slopes follow diver surveys. Soundings differ on the summit depth. The game stops at 54 m. |
 | 3 | [El Cantil](sites/baja-california-sur/47-el-cantil.md) | 2.5 | 2 | 3 | 3 | 2 | The canyons cover a short stretch of the real reef. The game adds a deeper channel for passing whales. |
+
+### Maldives
+
+1 of 3 maps score at least four stars.
+
+| Rank | Dive site | Map accuracy | Layout | Depth | Habitat | Wildlife | Main uncertainty |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | [Miyaru Kandu](sites/central-atolls/48-miyaru-kandu.md) | 3.3 | 3 | 3 | 3 | 4 | The channel and soft coral blocks follow local accounts. The game covers the northern approach and omits the deep cave. |
+| 2 | [Kandooma Thila](sites/central-atolls/49-kandooma-thila.md) | 4.0 | 4 | 4 | 4 | 4 | The mapped teardrop, western jacks and 13 m crest match the dive guides. Cleaning block positions are approximate. |
+| 3 | [Hammerhead Point](sites/central-atolls/52-hammerhead-point.md) | 3.5 | 3 | 4 | 3 | 4 | The blue-water descent and nearby Madivaru horseshoe follow local accounts. The route is compressed. The dawn school recreates historical sightings. |
+
+### Indonesia
+
+0 of 2 maps score at least four stars.
+
+| Rank | Dive site | Map accuracy | Layout | Depth | Habitat | Wildlife | Main uncertainty |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | [The Cauldron](sites/north-komodo/50-the-cauldron.md) | 3.3 | 3 | 3 | 4 | 3 | The glassfish bommie, basin and shallow chute are documented. Descriptions disagree on the depth of the bowl. |
+| 2 | [Castle Rock](sites/north-komodo/51-castle-rock.md) | 3.5 | 3 | 4 | 3 | 4 | The shallow rock and fish at the split follow dive reports. The shape of the towers and current direction are inferred. |

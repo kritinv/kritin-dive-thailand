@@ -1,4 +1,5 @@
 import * as T from "three";
+import { frogPower } from "../controls/swimming.js";
 import { generator } from "../environment/terrain.js";
 
 // A moving fin sheds a short trail over soft sediment. Work in world space
@@ -59,7 +60,7 @@ export function createSilt(scene, floor) {
       s = Math.sin(a);
     if (thrust > 0.12 && diver.y < -1) {
       for (const foot of [-1, 1]) {
-        const power = Math.max(0, foot * Math.cos(phase));
+        const power = frogPower(phase);
         const x = diver.x - 1.74 * s + foot * 0.18 * h,
           z = diver.z + 1.74 * h + foot * 0.18 * s;
         const bottom = floor(x, z);

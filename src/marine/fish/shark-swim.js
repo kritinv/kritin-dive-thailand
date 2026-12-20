@@ -110,7 +110,9 @@ export const sharkSwim = `
   vec2 lateralAxis=vec2(-forwardAxis.y,forwardAxis.x);
   vec3 point=position;
   float side=sign(point.z);
-  if(section>1.5){
+  // The hammerhead's broad sensory blade also spans the Z axis.
+  // Only the paired fins behind the gills should flex under load.
+  if(section>1.5 && point.x<.33){
     // Paired foils change incidence in a turn. Root vertices are fixed
     // and the outer portion bends under pressure with a short phase lag.
     float span=max(0.,abs(point.z)-finRoot);

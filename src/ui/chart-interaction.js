@@ -35,42 +35,46 @@ export function chartDepth(bed, depth, clear) {
 export function linkChart(
   canvas,
   list,
-  markers,
+  map,
   teleport,
-  { site, origin, pick, move, visit, repaint },
+  { site, origin, pick, move, visit, goHook },
 ) {
   const frame = canvas.parentElement;
+  const { markers, view } = map;
   const ring = document.createElement("i");
   ring.className = "chartRing";
   const reticle = document.createElement("i");
   reticle.className = "crosshair";
   const label = document.getElementById("chartReadout");
-  const standard = "Select open water to teleport";
+  const standard =
+    "Drag to pan  ·  Scroll to zoom  ·  Select water to teleport";
   ring.hidden = reticle.hidden = true;
   frame.append(ring, reticle);
   const targets = new Map();
-  for (const marker of markers) {
-    if (marker.contact) continue;
+  for (const badge of markers) {
+    if (badge.contact || badge.hook) continue;
+    const i = badge.i;
+    const marker = () => markers.find((m) => m.i === i);
     const number = [...list.querySelectorAll(".number")].find(
-      (el) => Number(el.textContent) === marker.i + 1,
+      (el) => Number(el.textContent) === i + 1,
     );
     if (!number) continue;
     const button = number.closest("button");
     const row = button.closest(".row") ?? button;
-    targets.set(marker.i, { row, name: number.nextSibling.textContent });
+    targets.set(i, { row, name: number.nextSibling.textContent });
     row.onpointerenter = (e) => {
-      if (e.pointerType !== "touch") highlight(marker);
+      if (e.pointerType !== "touch") highlight(marker());
     };
     row.onpointerleave = () => highlight(null);
     row.addEventListener("focusin", (e) => {
-      if (e.target.matches(":focus-visible")) highlight(marker);
+      if (e.target.matches(":focus-visible")) highlight(marker());
     });
     row.addEventListener("focusout", () => highlight(null));
   }
   let shown;
   function locate(node, x, z) {
-    node.style.left = 50 + x / 3.44 + "%";
-    node.style.top = 50 + z / 3.44 + "%";
+    node.style.left = x + "px";
+    node.style.top = z + "px";
   }
   function highlight(marker, fromPlot = false) {
     targets.get(shown?.i)?.row.classList.remove("linked");
@@ -82,6 +86,14 @@ export function linkChart(
       return;
     }
     locate(ring, marker.x, marker.z);
+    if (marker.hook) {
+      label.textContent =
+        marker.name +
+        "  ·  " +
+        marker.hook.depth.toFixed(1) +
+        " m  ·  Jump nearby";
+      return;
+    }
     const f = marker.contact;
     if (f) {
       label.textContent =
@@ -94,9 +106,9 @@ export function linkChart(
   }
   function hit(event, click) {
     const rect = canvas.getBoundingClientRect();
-    const px = ((event.clientX - rect.left) / rect.width - 0.5) * 344;
-    const pz = ((event.clientY - rect.top) / rect.height - 0.5) * 344;
-    const marker = nearestMarker(markers, px, pz, 11);
+    const px = event.clientX - rect.left;
+    const pz = event.clientY - rect.top;
+    const marker = nearestMarker(markers, px, pz, 15);
     highlight(marker, true);
     if (marker) {
       canvas.style.cursor = "pointer";
@@ -104,13 +116,13 @@ export function linkChart(
         if (marker.contact) {
           if (!visit(marker.contact))
             label.textContent = "No clear view of this fish";
-        } else teleport(marker.i);
+        } else if (marker.hook) goHook(marker.hook);
+        else teleport(marker.i);
       }
       return;
     }
     canvas.style.cursor = "default";
-    if (Math.hypot(px, pz) > 136) return;
-    const { x, z } = unproject(site, px, pz);
+    const { x, z } = view.inverse(px, pz);
     const point = pick(x, z);
     locate(reticle, px, pz);
     reticle.hidden = false;
@@ -139,17 +151,98 @@ export function linkChart(
       " m";
     if (click) move(point);
   }
-  canvas.onpointermove = (event) => {
-    if (event.pointerType !== "touch") hit(event, false);
-  };
-  canvas.onpointerleave = () => highlight(null);
-  canvas.onclick = (event) => hit(event, true);
-  const toggle = document.getElementById("chartFish");
-  toggle.onclick = () => {
-    const on = toggle.getAttribute("aria-pressed") !== "true";
-    toggle.setAttribute("aria-pressed", String(on));
-    markers = repaint(on);
+  const fingers = new Map();
+  let moved = false;
+  function changed() {
     highlight(null);
+    map.redraw();
+  }
+  function distance() {
+    const [a, b] = fingers.values();
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+  canvas.onpointerdown = (e) => {
+    if (e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = fingers.size > 1;
   };
+  canvas.onpointermove = (e) => {
+    const a = fingers.get(e.pointerId);
+    if (!a) {
+      if (e.pointerType !== "touch" && !fingers.size) hit(e, false);
+      return;
+    }
+    const dx = e.clientX - a.x,
+      dy = e.clientY - a.y;
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    moved = true;
+    const before = fingers.size === 2 ? distance() : 0;
+    a.x = e.clientX;
+    a.y = e.clientY;
+    if (before > 0) {
+      const [p, q] = fingers.values(),
+        r = canvas.getBoundingClientRect();
+      view.zoom(
+        distance() / before,
+        (p.x + q.x) / 2 - r.left,
+        (p.y + q.y) / 2 - r.top,
+      );
+    } else view.pan(dx, dy);
+    canvas.style.cursor = "grabbing";
+    changed();
+  };
+  canvas.onpointerup = (e) => {
+    if (!fingers.delete(e.pointerId)) return;
+    canvas.style.cursor = "crosshair";
+    if (!moved && !fingers.size) hit(e, true);
+  };
+  canvas.onlostpointercapture = canvas.onpointercancel = (e) =>
+    fingers.delete(e.pointerId);
+  canvas.onpointerleave = () => highlight(null);
+  canvas.onwheel = (e) => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    view.zoom(
+      Math.exp(
+        -Math.max(-160, Math.min(160, e.deltaY * (e.deltaMode ? 18 : 1))) *
+          0.0026,
+      ),
+      e.clientX - rect.left,
+      e.clientY - rect.top,
+    );
+    changed();
+    hit(e, false);
+  };
+  for (const [id, fn] of Object.entries({
+    chartPlus: () => view.zoom(1.42),
+    chartMinus: () => view.zoom(1 / 1.42),
+    chartReset: map.reset,
+    chartMe: map.locate,
+  }))
+    document.getElementById(id).onclick = () => {
+      highlight(null);
+      fn();
+      map.redraw();
+    };
+  for (const [id, layer] of [
+    ["chartFish", "fish"],
+    ["chartNames", "names"],
+    ["chartRoute", "route"],
+  ]) {
+    const toggle = document.getElementById(id);
+    toggle.onclick = () => {
+      const on = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(on));
+      map.toggle(layer, on);
+      highlight(null);
+    };
+  }
+  const observer = new ResizeObserver(() => {
+    highlight(null);
+    map.resize();
+  });
+  observer.observe(frame);
   highlight(null);
+  return () => observer.disconnect();
 }

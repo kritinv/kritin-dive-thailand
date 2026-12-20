@@ -109,13 +109,19 @@ export function makeChart(site, floor, special, lead, contacts) {
       );
       const shade = Math.max(0, Math.min(1, (light + relief * 0.27) * 0.93));
       const k = (j * n + i) * 4;
-      image.data[k] = 10 + 76 * shade;
-      image.data[k + 1] = 65 + 128 * shade;
-      image.data[k + 2] = 86 + 92 * shade;
+      // Use the simulated waterline and slope to separate exposed limestone,
+      // shallow terraces and sand at the bottom of the chart.
+      const l = depth <= 0;
+      const highlight = Math.pow(shade, 3);
+      image.data[k] = l ? 117 + 49 * relief : 7 + 112 * highlight;
+      image.data[k + 1] = l ? 141 + 49 * relief : 45 + 157 * shade;
+      image.data[k + 2] = l
+        ? 104 + 35 * relief
+        : 70 + 133 * shade - 37 * highlight;
       image.data[k + 3] = 235;
     }
   ctx.putImageData(image, 0, 0);
-  drawIsobaths(ctx, depths, n, -offset);
+  ctx.save();
   ctx.translate(n / 2, n / 2);
   ctx.scale(n / (2 * site.radius), n / (2 * site.radius));
   ctx.fillStyle = "#619caa";
@@ -192,6 +198,13 @@ export function makeChart(site, floor, special, lead, contacts) {
     ctx.restore();
   }
 
+  ctx.restore();
+  // Preserve the shaded relief separately. The full map draws the contour
+  // paths at screen resolution, while the small dial uses a cached bitmap.
+  const reliefLayer = document.createElement("canvas");
+  reliefLayer.width = reliefLayer.height = n;
+  reliefLayer.getContext("2d").drawImage(layer, 0, 0);
+  const drawDepths = drawIsobaths(ctx, depths, n, -offset);
   function begin(g, scale) {
     g.save();
     g.scale(scale, scale);
@@ -292,7 +305,7 @@ export function makeChart(site, floor, special, lead, contacts) {
   let lastX, lastZ, lastHeading, lastBoatX, lastBoatZ, lastYaw, lastSpots;
   let fish = [],
     nextSweep = 0;
-  return (eye, heading, found, target = null, showFish = true) => {
+  const chart = (eye, heading, found, target = null, showFish = true) => {
     if (!target && hud?.hidden) return;
     const g = target ? target.getContext("2d") : radar;
     const size = g.canvas.width,
@@ -534,4 +547,6 @@ export function makeChart(site, floor, special, lead, contacts) {
     g.restore();
     return markers;
   };
+  chart.map = { site, layer: reliefLayer, drawDepths, special, lead, contacts };
+  return chart;
 }
