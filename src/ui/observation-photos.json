@@ -1,0 +1,522 @@
+{
+  "Amblyeleotris downingi": {
+    "file": "observation-amblyeleotris-downingi.jpg",
+    "source": "https://www.gbif.org/occurrence/1265261066",
+    "title": "Amblyeleotris downingi · SAIAB · GBIF 1265261066 · |CD No. 381-7458| in vivo;",
+    "author": "John E. Randall",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Amblyeleotris triguttata": {
+    "file": "observation-amblyeleotris-triguttata.jpg",
+    "source": "https://www.inaturalist.org/photos/623908837",
+    "title": "Amblyeleotris triguttata · iNaturalist 623908837",
+    "author": "iNaturalist observer @jeanpaulboerekamps",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Amblygobius nocturnus": {
+    "file": "observation-amblygobius-nocturnus.jpg",
+    "source": "https://www.inaturalist.org/photos/294614998",
+    "title": "Amblygobius nocturnus · iNaturalist 294614998",
+    "author": "Debra Baker",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Amsichthys knighti": {
+    "file": "observation-amsichthys-knighti.jpg",
+    "source": "https://www.inaturalist.org/photos/177289440",
+    "title": "Amsichthys knighti · iNaturalist 177289440",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Atherion elymus": {
+    "file": "observation-atherion-elymus.jpg",
+    "source": "https://www.gbif.org/occurrence/1230334442",
+    "title": "Atherion elymus · Specimen · GBIF 1230334442 · SAIAB 642.jpg",
+    "author": "Zinzi Somana",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Azurina elerae": {
+    "file": "observation-azurina-elerae.jpg",
+    "source": "https://www.inaturalist.org/photos/336346911",
+    "title": "Azurina elerae · iNaturalist 336346911",
+    "author": "iNaturalist observer @jeanpaulboerekamps",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Bathygobius laddi": {
+    "file": "observation-bathygobius-laddi.jpg",
+    "source": "https://www.gbif.org/occurrence/1230392587",
+    "title": "Bathygobius laddi · Specimen · GBIF 1230392587 · | CD No. 388-7644| a & b - 36 mm SL, F;c & d -39 mm SL, M;FW 99-1;",
+    "author": "P.C. Heemstra",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Blenniella leopardus": {
+    "file": "observation-blenniella-leopardus.jpg",
+    "source": "https://www.inaturalist.org/photos/254003131",
+    "title": "Blenniella leopardus · iNaturalist 254003131",
+    "author": "Pavel Borodin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Callogobius maculipinnis": {
+    "file": "observation-callogobius-maculipinnis.jpg",
+    "source": "https://www.gbif.org/occurrence/1265262807",
+    "title": "Callogobius maculipinnis · SAIAB · GBIF 1265262807 · |CD No. 344-6335| ROM 58912; RW 88-26;",
+    "author": "Richard Winterbottom",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Callogobius plumatus": {
+    "file": "observation-callogobius-plumatus.jpg",
+    "source": "https://www.gbif.org/occurrence/1265258991",
+    "title": "Callogobius plumatus · SAIAB · GBIF 1265258991 · |CD No. 150-4500| ROD-40; X4; a & b - lateral view; c & d - dorsal view - (specimen missing);",
+    "author": "P.C. Heemstra",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Callogobius sclateri": {
+    "file": "observation-callogobius-sclateri.jpg",
+    "source": "https://www.gbif.org/occurrence/1265260076",
+    "title": "Callogobius sclateri · SAIAB · GBIF 1265260076 · |CD No. 386-7604| P 95-06; in dup.; specimen missing;",
+    "author": "P.C. Heemstra",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Cirrhilabrus joanallenae": {
+    "file": "observation-cirrhilabrus-joanallenae.jpg",
+    "source": "https://www.inaturalist.org/photos/173342855",
+    "title": "Cirrhilabrus joanallenae · iNaturalist 173342855",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Cryptocentrus caeruleomaculatus": {
+    "file": "observation-cryptocentrus-caeruleomaculatus.jpg",
+    "source": "https://www.inaturalist.org/photos/545365825",
+    "title": "Cryptocentrus caeruleomaculatus · iNaturalist 545365825",
+    "author": "Ian Dugdale",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Ctenogobiops aurocingulus": {
+    "file": "observation-ctenogobiops-aurocingulus.jpg",
+    "source": "https://www.inaturalist.org/photos/768906471",
+    "title": "Ctenogobiops aurocingulus · iNaturalist 768906471",
+    "author": "Jan Ebr & Ivana Ebrová",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Ctenogobiops pomastictus": {
+    "file": "observation-ctenogobiops-pomastictus.jpg",
+    "source": "https://www.inaturalist.org/photos/341769221",
+    "title": "Ctenogobiops pomastictus · iNaturalist 341769221",
+    "author": "portioid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Eviota afelei": {
+    "file": "observation-eviota-afelei.jpg",
+    "source": "https://www.gbif.org/occurrence/1265261501",
+    "title": "Eviota afelei · SAIAB · GBIF 1265261501 · |CD No. 346-6405| ROM 64444; RW 91-20;",
+    "author": "Richard Winterbottom",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Eviota pellucida": {
+    "file": "observation-eviota-pellucida.jpg",
+    "source": "https://www.gbif.org/occurrence/1265260559",
+    "title": "Eviota pellucida · GBIF 1265260559",
+    "author": "John E. Randall",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Eviota punctulata": {
+    "file": "observation-eviota-punctulata.jpg",
+    "source": "https://www.inaturalist.org/photos/487020327",
+    "title": "Eviota punctulata · iNaturalist 487020327",
+    "author": "Debra Baker",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Eviota queenslandica": {
+    "file": "observation-eviota-queenslandica.jpg",
+    "source": "https://www.gbif.org/occurrence/1265261495",
+    "title": "Eviota queenslandica · SAIAB · GBIF 1265261495 · |CD No. 347-6419| ROM 64177; RW 91-11;",
+    "author": "Richard Winterbottom",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Eviota zebrina": {
+    "file": "observation-eviota-zebrina.jpg",
+    "source": "https://www.gbif.org/occurrence/1265261458",
+    "title": "Eviota zebrina · GBIF 1265261458 · SAIAB specimen",
+    "author": "Richard Winterbottom",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Fowleria aurita": {
+    "file": "observation-fowleria-aurita.jpg",
+    "source": "https://www.gbif.org/occurrence/1265261151",
+    "title": "Fowleria aurita · SAIAB · GBIF 1265261151 · |CD No. 361-6834| M8; in duplicate; specimen not kept;",
+    "author": "P.C. Heemstra",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Fowleria isostigma": {
+    "file": "observation-fowleria-isostigma.jpg",
+    "source": "https://www.gbif.org/occurrence/1319672181",
+    "title": "Fowleria isostigma · GBIF 1319672181 · USNM 51736 holotype",
+    "author": "Raredon, Sandra J.",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Fowleria vaiulae": {
+    "file": "observation-fowleria-vaiulae.jpg",
+    "source": "https://www.inaturalist.org/photos/120615441",
+    "title": "Fowleria vaiulae · iNaturalist 120615441",
+    "author": "Ewout Knoester",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Fowleria variegata": {
+    "file": "observation-fowleria-variegata.jpg",
+    "source": "https://www.inaturalist.org/photos/756684696",
+    "title": "Fowleria variegata · iNaturalist 756684696",
+    "author": "James-LaFontaine",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Fusigobius humeralis": {
+    "file": "observation-fusigobius-humeralis.jpg",
+    "source": "https://www.inaturalist.org/photos/53653455",
+    "title": "Fusigobius humeralis · iNaturalist 53653455",
+    "author": "Ewout Knoester",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Gerres oblongus": {
+    "file": "observation-gerres-oblongus.jpg",
+    "source": "https://www.inaturalist.org/photos/361924576",
+    "title": "Gerres oblongus · iNaturalist 361924576",
+    "author": "portioid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Glossogobius illimis": {
+    "file": "observation-glossogobius-illimis.jpg",
+    "source": "https://www.inaturalist.org/photos/346959381",
+    "title": "Glossogobius illimis · iNaturalist 346959381",
+    "author": "Oscar Dove",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Gobiodon prolixus": {
+    "file": "observation-gobiodon-prolixus.jpg",
+    "source": "https://www.gbif.org/occurrence/1230324369",
+    "title": "Gobiodon prolixus · Specimen · GBIF 1230324369 · | CD No. 162-4837| ROD-07;",
+    "author": "P.C. Heemstra",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Grammistops ocellatus": {
+    "file": "observation-grammistops-ocellatus.jpg",
+    "source": "https://www.gbif.org/occurrence/1265261800",
+    "title": "Grammistops ocellatus · SAIAB · GBIF 1265261800 · |CD No. 334-6043| ROM 56701; RW 88-8;",
+    "author": "Richard Winterbottom",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Gymnocranius microdon": {
+    "file": "observation-gymnocranius-microdon.jpg",
+    "source": "https://www.gbif.org/occurrence/1265258208",
+    "title": "Gymnocranius microdon · SAIAB · GBIF 1265258208 · 8357.jpg",
+    "author": "M. Mwale",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Halichoeres bicolor": {
+    "file": "observation-halichoeres-bicolor.jpg",
+    "source": "https://www.inaturalist.org/photos/736787529",
+    "title": "Halichoeres bicolor · iNaturalist 736787529",
+    "author": "Doreen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Hoplolatilus cuniculus": {
+    "file": "observation-hoplolatilus-cuniculus.jpg",
+    "source": "https://www.inaturalist.org/photos/64080051",
+    "title": "Hoplolatilus cuniculus · iNaturalist 64080051",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Hypoatherina temminckii": {
+    "file": "observation-hypoatherina-temminckii.jpg",
+    "source": "https://www.gbif.org/occurrence/1265262859",
+    "title": "Hypoatherina temminckii · SAIAB · GBIF 1265262859 · |CD No. 334-6021| ROM 58649; RW 88-44;",
+    "author": "Richard Winterbottom",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Istigobius goldmanni": {
+    "file": "observation-istigobius-goldmanni.jpg",
+    "source": "https://www.inaturalist.org/photos/171035084",
+    "title": "Istigobius goldmanni · iNaturalist 171035084",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Labropsis xanthonota": {
+    "file": "observation-labropsis-xanthonota.jpg",
+    "source": "https://www.inaturalist.org/photos/120615594",
+    "title": "Labropsis xanthonota · iNaturalist 120615594",
+    "author": "Ewout Knoester",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Leptojulis chrysotaenia": {
+    "file": "observation-leptojulis-chrysotaenia.jpg",
+    "source": "https://www.inaturalist.org/photos/171674820",
+    "title": "Leptojulis chrysotaenia · iNaturalist 171674820",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Liopropoma africanum": {
+    "file": "observation-liopropoma-africanum.jpg",
+    "source": "https://www.gbif.org/occurrence/1230394851",
+    "title": "Liopropoma africanum · Specimen · GBIF 1230394851 · | CD No. 101-3024| FW 00-14; in dup.;",
+    "author": "P.C. Heemstra",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Liopropoma susumi": {
+    "file": "observation-liopropoma-susumi.jpg",
+    "source": "https://www.gbif.org/occurrence/1230385796",
+    "title": "Liopropoma susumi · Specimen · GBIF 1230385796 · | CD No. 114-3391| P 95-3; in dup.;",
+    "author": "P.C. Heemstra",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Lutjanus lunulatus": {
+    "file": "observation-lutjanus-lunulatus.jpg",
+    "source": "https://www.inaturalist.org/photos/616681304",
+    "title": "Lutjanus lunulatus · iNaturalist 616681304",
+    "author": "Egor Dyukarev",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Mobula munkiana": {
+    "file": "observation-mobula-munkiana.jpg",
+    "source": "https://www.inaturalist.org/photos/657642366",
+    "title": "Mobula munkiana · GBIF 6273522902",
+    "author": "tunicatedreamz",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Nandus nebulosus": {
+    "file": "observation-nandus-nebulosus.jpg",
+    "source": "https://www.inaturalist.org/photos/341030274",
+    "title": "Nandus nebulosus · iNaturalist 341030274",
+    "author": "rukai95",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Naso mcdadei": {
+    "file": "observation-naso-mcdadei.jpg",
+    "source": "https://www.inaturalist.org/photos/165548624",
+    "title": "Naso mcdadei · iNaturalist 165548624",
+    "author": "amfstocker",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Nectamia luxuria": {
+    "file": "observation-nectamia-luxuria.jpg",
+    "source": "https://www.inaturalist.org/photos/697535391",
+    "title": "Nectamia luxuria · iNaturalist 697535391",
+    "author": "Roger Rittmaster",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Nemipterus bipunctatus": {
+    "file": "observation-nemipterus-bipunctatus.jpg",
+    "source": "https://www.gbif.org/occurrence/1230398723",
+    "title": "Nemipterus bipunctatus · Specimen · GBIF 1230398723 · 8434.jpg",
+    "author": "M. Mwale",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Nemipterus peronii": {
+    "file": "observation-nemipterus-peronii.jpg",
+    "source": "https://www.inaturalist.org/photos/761406242",
+    "title": "Nemipterus peronii · iNaturalist 761406242",
+    "author": "James-LaFontaine",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Nemipterus zysron": {
+    "file": "observation-nemipterus-zysron.jpg",
+    "source": "https://www.inaturalist.org/photos/241315509",
+    "title": "Nemipterus zysron · iNaturalist 241315509",
+    "author": "shahar chaikin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Neopomacentrus nemurus": {
+    "file": "observation-neopomacentrus-nemurus.jpg",
+    "source": "https://www.inaturalist.org/photos/355920042",
+    "title": "Neopomacentrus nemurus · iNaturalist 355920042",
+    "author": "Ditch Townsend",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Parioglossus formosus": {
+    "file": "observation-parioglossus-formosus.jpg",
+    "source": "https://www.inaturalist.org/photos/109181618",
+    "title": "Parioglossus formosus · iNaturalist 109181618",
+    "author": "coenobita",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Parioglossus philippinus": {
+    "file": "observation-parioglossus-philippinus.jpg",
+    "source": "https://www.inaturalist.org/photos/364096381",
+    "title": "Parioglossus philippinus · iNaturalist 364096381",
+    "author": "Ditch Townsend",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Pinjalo lewisi": {
+    "file": "observation-pinjalo-lewisi.jpg",
+    "source": "https://www.inaturalist.org/photos/117005618",
+    "title": "Pinjalo lewisi · iNaturalist 117005618",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Plectroglyphidodon leucozona": {
+    "file": "observation-plectroglyphidodon-leucozona.jpg",
+    "source": "https://www.inaturalist.org/photos/150451982",
+    "title": "Plectroglyphidodon leucozona · iNaturalist 150451982",
+    "author": "iNaturalist observer @jeanpaulboerekamps",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Plectroglyphidodon obreptus": {
+    "file": "observation-plectroglyphidodon-obreptus.jpg",
+    "source": "https://www.inaturalist.org/photos/607694481",
+    "title": "Plectroglyphidodon obreptus · iNaturalist 607694481",
+    "author": "iNaturalist observer @serpentarius",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Pomacentrus azuremaculatus": {
+    "file": "observation-pomacentrus-azuremaculatus.jpg",
+    "source": "https://www.inaturalist.org/photos/171036050",
+    "title": "Pomacentrus azuremaculatus · iNaturalist 171036050",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Pomacentrus xanthosternus": {
+    "file": "observation-pomacentrus-xanthosternus.jpg",
+    "source": "https://www.inaturalist.org/photos/245070955",
+    "title": "Pomacentrus xanthosternus · iNaturalist 245070955",
+    "author": "Donald Davesne",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Priolepis nuchifasciata": {
+    "file": "observation-priolepis-nuchifasciata.jpg",
+    "source": "https://www.inaturalist.org/photos/134508311",
+    "title": "Priolepis nuchifasciata · iNaturalist 134508311",
+    "author": "Noah Kirkland",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Pseudochromis andamanensis": {
+    "file": "observation-pseudochromis-andamanensis.jpg",
+    "source": "https://www.inaturalist.org/photos/171677899",
+    "title": "Pseudochromis andamanensis · iNaturalist 171677899",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Ptereleotris arabica": {
+    "file": "observation-ptereleotris-arabica.jpg",
+    "source": "https://www.gbif.org/occurrence/1265260387",
+    "title": "Ptereleotris arabica · SAIAB · GBIF 1265260387 · |CD No. 034-1003| in vivo;",
+    "author": "John E. Randall",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Pterocaesio randalli": {
+    "file": "observation-pterocaesio-randalli.jpg",
+    "source": "https://www.inaturalist.org/photos/174684410",
+    "title": "Pterocaesio randalli · iNaturalist 174684410",
+    "author": "luluchouette",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Pycnochromis flavipectoralis": {
+    "file": "observation-pycnochromis-flavipectoralis.jpg",
+    "source": "https://www.inaturalist.org/photos/660966472",
+    "title": "Pycnochromis flavipectoralis · iNaturalist 660966472",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Rabaulichthys stigmaticus": {
+    "file": "observation-rabaulichthys-stigmaticus.jpg",
+    "source": "https://www.gbif.org/occurrence/1230361459",
+    "title": "Rabaulichthys stigmaticus · Specimen · GBIF 1230361459 · SAIAB 28149_WLL.jpg",
+    "author": "Zinzi Somana",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Trimma emeryi": {
+    "file": "observation-trimma-emeryi.jpg",
+    "source": "https://www.gbif.org/occurrence/1265261467",
+    "title": "Trimma emeryi · SAIAB · GBIF 1265261467 · |CD No. 348-6446| ROM 64347; RW 91-24;",
+    "author": "Richard Winterbottom",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Trimma flammeum": {
+    "file": "observation-trimma-flammeum.jpg",
+    "source": "https://www.inaturalist.org/photos/38673526",
+    "title": "Trimma flammeum · iNaturalist 38673526",
+    "author": "Ewout Knoester",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Trimma striatum": {
+    "file": "observation-trimma-striatum.jpg",
+    "source": "https://www.inaturalist.org/photos/171036622",
+    "title": "Trimma striatum · iNaturalist 171036622",
+    "author": "jeyre",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Trimma winterbottomi": {
+    "file": "observation-trimma-winterbottomi.jpg",
+    "source": "https://www.inaturalist.org/photos/625492361",
+    "title": "Trimma winterbottomi · iNaturalist 625492361",
+    "author": "Julien Renoult",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Wetmorella nigropinnata": {
+    "file": "observation-wetmorella-nigropinnata.jpg",
+    "source": "https://www.inaturalist.org/photos/586930196",
+    "title": "Wetmorella nigropinnata · iNaturalist 586930196",
+    "author": "Debra Baker",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

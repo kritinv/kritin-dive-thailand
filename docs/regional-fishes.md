@@ -213,7 +213,7 @@ The following guides inform the visual details. Only the regional checklists abo
 | [*Acanthurus xanthopterus*](../src/marine/fish/regional/acanthurus-xanthopterus.js) | Yellowfin surgeonfish | 40 | — |
 | [*Naso brachycentron*](../src/marine/fish/regional/naso-brachycentron.js) | Humpback unicornfish | 40 | — |
 | [*Naso brevirostris*](../src/marine/fish/regional/naso-brevirostris.js) | Spotted unicornfish | 40 | — |
-| [*Naso caeruleocauda*](../src/marine/fish/regional/naso-caeruleocauda.js) | Bluefin unicornfish | 40 | — |
+| [*Naso caeruleacauda*](../src/marine/fish/regional/naso-caeruleocauda.js) | Bluefin unicornfish | 40 | — |
 | [*Naso lopezi*](../src/marine/fish/regional/naso-lopezi.js) | Elongate unicornfish | 40 | — |
 | [*Naso mcdadei*](../src/marine/fish/regional/naso-mcdadei.js) | Whitemargin unicornfish | 40 | — |
 | [*Naso unicornis*](../src/marine/fish/regional/naso-unicornis.js) | Bluespine unicornfish | 40 | — |
@@ -243,10 +243,10 @@ The following guides inform the visual details. Only the regional checklists abo
 | [*Amblyeleotris latifasciata*](../src/marine/fish/regional/amblyeleotris-latifasciata.js) | Wideband shrimpgoby | 37 | — |
 | [*Amblyeleotris periophthalma*](../src/marine/fish/regional/amblyeleotris-periophthalma.js) | Exclamation shrimpgoby | 37 | Yes |
 | [*Amblyeleotris steinitzi*](../src/marine/fish/regional/amblyeleotris-steinitzi.js) | Steinitz shrimpgoby | 37 | Yes |
-| [*Amblyeleotris triguttatus*](../src/marine/fish/regional/amblyeleotris-triguttatus.js) | Threespot shrimpgoby | 37 | — |
+| [*Amblyeleotris triguttata*](../src/marine/fish/regional/amblyeleotris-triguttatus.js) | Threespot shrimpgoby | 37 | — |
 | [*Amblyeleotris wheeleri*](../src/marine/fish/regional/amblyeleotris-wheeleri.js) | Wheelers shrimpgoby | 37 | — |
 | [*Valenciennea limicola*](../src/marine/fish/regional/valenciennea-limicola.js) | Mud sleeper goby | 39 | — |
-| [*Valenciennea mularis*](../src/marine/fish/regional/valenciennea-mularis.js) | Mule goby | 39 | — |
+| [*Valenciennea muralis*](../src/marine/fish/regional/valenciennea-mularis.js) | Mural goby | 39 | — |
 | [*Valenciennea puellaris*](../src/marine/fish/regional/valenciennea-puellaris.js) | Orange-spotted sleeper | 40 | — |
 | [*Valenciennea randalli*](../src/marine/fish/regional/valenciennea-randalli.js) | Randalls sleeper | 40 | — |
 | [*Valenciennea sexguttata*](../src/marine/fish/regional/valenciennea-sexguttata.js) | Sixspot goby | 40 | Yes |

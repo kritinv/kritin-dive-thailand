@@ -4,10 +4,17 @@ import { routes } from "../sites/routes.js";
 import { createTeam } from "./team.js";
 
 // The guide is a swimmer from the first frame. Only the short physical
-// step off the platform owns the player's position. There is no autopilot.
+// step off the platform owns the player's position.
 export function createExpedition(scene, site, floor, collide, nav) {
   const tour = routes[site.index];
-  const team = createTeam(site, floor, collide, nav, tour.order);
+  const team = createTeam(
+    site,
+    floor,
+    collide,
+    nav,
+    tour.order,
+    scene.userData.reefContact,
+  );
   const vessel = scene.getObjectByName("Dive boat");
   const guide = new Vector3(),
     player = new Vector3();
@@ -22,6 +29,8 @@ export function createExpedition(scene, site, floor, collide, nav) {
     waiting: [null, null],
     states: [null, null],
     tour,
+    team,
+    waitForPlayer: false,
     clock: 0,
     entering: false,
   };
@@ -46,6 +55,7 @@ export function createExpedition(scene, site, floor, collide, nav) {
     team.reset();
   }
   party.board = () => {
+    party.waitForPlayer = false;
     party.entering = false;
     party.waiting[1] = null;
     party.clock = 0;
@@ -96,6 +106,7 @@ export function createExpedition(scene, site, floor, collide, nav) {
       current,
       heading,
       false,
+      party.waitForPlayer,
     );
   };
   return party;

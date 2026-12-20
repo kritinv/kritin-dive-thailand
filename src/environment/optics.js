@@ -32,6 +32,7 @@ uniform vec2 pixel;
 uniform vec2 planes;
 uniform float focalPixels;
 uniform float wet;
+uniform bool retainDepth;
 varying vec2 uv0;
 
 float metres(vec2 uv){
@@ -67,6 +68,7 @@ float contact(float z){
 }
 vec3 sampleAt(vec2 offset){return texture2D(colour,uv0+offset*pixel).rgb;}
 void main(){
+  gl_FragDepth=retainDepth?texture2D(depths,uv0).r:1.;
   float depth=metres(uv0);
   vec3 base=sampleAt(vec2(0));
   vec3 n=sampleAt(vec2(0,1)), s=sampleAt(vec2(0,-1));
@@ -98,6 +100,7 @@ export function createOptics(renderer) {
     planes: { value: new T.Vector2() },
     focalPixels: { value: 1 },
     wet: { value: 0 },
+    retainDepth: { value: false },
   };
   const material = new T.ShaderMaterial({
     uniforms,
@@ -147,9 +150,30 @@ export function createOptics(renderer) {
     uniforms.planes.value.set(camera.near, camera.far);
     uniforms.focalPixels.value = 0.5 * h * camera.projectionMatrix.elements[5];
     uniforms.wet.value = T.MathUtils.smoothstep(-camera.position.y, 0, 1.4);
-    renderer.setRenderTarget(target);
-    renderer.render(world, camera);
-    renderer.setRenderTarget(null);
-    renderer.render(scene, lens);
+    const surfaceLayer = camera.position.y > 0 && world.userData.surfaceLayer;
+    // Return the same depth to the canvas before drawing the refracted
+    // surface. Divers, the hull and spray still intersect each wave in 3D.
+    uniforms.retainDepth.value = !!surfaceLayer;
+    material.depthTest = material.depthWrite = !!surfaceLayer;
+    material.depthFunc = T.AlwaysDepth;
+    const layers = camera.layers.mask,
+      clear = renderer.autoClear;
+    try {
+      if (surfaceLayer) surfaceLayer(true);
+      renderer.setRenderTarget(target);
+      renderer.render(world, camera);
+      renderer.setRenderTarget(null);
+      renderer.render(scene, lens);
+      if (surfaceLayer) {
+        surfaceLayer(true, camera, target);
+        renderer.autoClear = false;
+        camera.layers.set(2);
+        renderer.render(world, camera);
+      }
+    } finally {
+      if (surfaceLayer) surfaceLayer(false);
+      camera.layers.mask = layers;
+      renderer.autoClear = clear;
+    }
   };
 }

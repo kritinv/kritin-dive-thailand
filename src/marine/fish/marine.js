@@ -464,7 +464,9 @@ export function createMarineLife(scene, site, floor, collide) {
     if (species === whale)
       speed = Math.sign(speed) * (0.77 + 0.07 * (Math.abs(speed) - 1));
     const large =
-      count === 1 && species.style === undefined && !species.batfish;
+      count === 1 &&
+      (species.style === undefined || !!species.spine || !!species.wings) &&
+      !species.batfish;
     // Even incidental batfish schools hold station between slow glides.
     if (species.batfish) speed = Math.sign(speed) * min(Math.abs(speed), 0.32);
     const spread = route
@@ -503,7 +505,9 @@ export function createMarineLife(scene, site, floor, collide) {
       !!spine || species.style !== undefined,
     );
     const effort =
-      spine || species === ray ? null : effortBuffer(geometry, count);
+      spine || species === ray || species.wings
+        ? null
+        : effortBuffer(geometry, count);
     // Separate articulated sharks cannot share the same bone uniforms.
     if (spine || !materials.has(species))
       materials.set(species, skin(species, clock, spine, chaseCamera));
@@ -579,6 +583,7 @@ export function createMarineLife(scene, site, floor, collide) {
         species.name,
         count,
         species.style !== undefined ? "resident" : "school",
+        species.likelihood,
       ),
       motion: formSchool(
         fish,
@@ -2443,7 +2448,7 @@ export function createMarineLife(scene, site, floor, collide) {
       // Sample one body length of the track to steer into an approaching
       // turn. sample() shares scratch storage, so consume each heading now.
       let curvature = 0;
-      if (spine || species === ray) {
+      if (spine || species === ray || species.wings) {
         const reach = (0.55 * length * Math.sign(speed)) / lane.radius;
         const delta =
           lane.sample(angle + reach).heading -
@@ -2461,7 +2466,7 @@ export function createMarineLife(scene, site, floor, collide) {
       const waveTime = time * (schooling ? 0.94 : 0.61);
       const bendGain = hunting || schooling ? 0.72 : 0.41;
       const turnGain =
-        spine || species === ray
+        spine || species === ray || species.wings
           ? 0
           : species.tuna
             ? 0.19
@@ -2475,7 +2480,9 @@ export function createMarineLife(scene, site, floor, collide) {
         const { size, phase, along, side, up } = f;
         const t = tick + phase;
         const a =
-          angle + along + (f.surge + 0.037 * spread * sin(t)) / lane.radius;
+          angle +
+          along +
+          (f.surge + f.scatterAlong + 0.037 * spread * sin(t)) / lane.radius;
         const point = lane.sample(a),
           b = point.heading;
         const wave = waveTime + 6 * a + 0.64 * up + 0.127 * phase;
@@ -2534,7 +2541,7 @@ export function createMarineLife(scene, site, floor, collide) {
         // and vertical offsets also turn the fish into the avoidance curve.
         let bank = species.juvenile
           ? 0.24 * sin(0.89 * time + phase) + 0.11 * cos(time * 1.39 + phase)
-          : species === ray
+          : species === ray || species.wings
             ? sign * (0.27 + 0.18 * sin(a + site.index))
             : 0.065 * sin(a + phase) + 0.19 * bend + 0.36 * driftYaw;
         if (nearbyDivers.length) {
@@ -2571,7 +2578,7 @@ export function createMarineLife(scene, site, floor, collide) {
               Math.tanh(2.7 * dy + 0.14 * cos(phase)) *
               (large ? 0.56 : 0.63);
             // A disturbance reaches the next row after a reaction delay.
-            if (alert > 0 && dt > 0) {
+            if (alert > f.alarm && dt > 0) {
               f.alarm = alert;
               f.fleeSide = sideStep;
               f.fleeUp = lift;
@@ -2590,11 +2597,28 @@ export function createMarineLife(scene, site, floor, collide) {
             pitch += turn * lift * sign;
           }
         }
-        if (Math.abs(f.scatterSide) + Math.abs(f.scatterUp) > 0.01)
+        if (
+          Math.abs(f.scatterSide) +
+            Math.abs(f.scatterUp) +
+            Math.abs(f.scatterAlong) >
+          0.01
+        )
           position.y = min(
             -0.2,
             max(habitat(position.x, position.z) + 0.21, position.y),
           );
+        // Benthic species track the bottom between refuges instead of
+        // drifting a metre above a small patch of sand. Startle still lifts them.
+        if (species.nearFloor) {
+          const substrate = habitat(position.x, position.z);
+          const height = species.shape === "sole" ? 0.032 : 0.08 + size * 0.21;
+          if (substrate < -height - 0.5)
+            position.y =
+              substrate +
+              height +
+              0.021 * (1 + sin(t)) +
+              min(0.43, Math.abs(f.scatterUp) + Math.abs(f.fleeUp));
+        }
         let target = mesh;
         let slot = i;
         if (batches) {
@@ -2612,7 +2636,7 @@ export function createMarineLife(scene, site, floor, collide) {
             beats[2 * i + 1],
           );
         }
-        if (spine || species === ray) {
+        if (spine || species === ray || species.wings) {
           // Heavy animals cannot flick onto a different bearing or roll
           // like a small darting reef fish. Keep yaw continuous at ±pi.
           const reset =
@@ -2754,6 +2778,32 @@ export function createMarineLife(scene, site, floor, collide) {
   }
 
   update.defense = defense.take;
+  // Scene-space lane centres are updated even for schools outside the
+  // frustum. Never walk every instance or advance animation for the HUD.
+  update.contacts = (density = 1) => {
+    const contacts = [];
+    for (const group of schools) {
+      const count = countAt(group, density);
+      if (!count) continue;
+      const { x, y, z } = group.mesh.boundingSphere.center;
+      contacts.push({
+        group,
+        name: group.species.name,
+        x,
+        z,
+        depth: -y,
+        count,
+        length: group.length,
+      });
+    }
+    return contacts.sort(
+      (a, b) => b.length * Math.sqrt(b.count) - a.length * Math.sqrt(a.count),
+    );
+  };
+  update.contactView = (contact, time, camera, swimmer, flow, density) => {
+    if (!countAt(contact.group, density)) return null;
+    return schoolView(contact.group, time, camera, swimmer, flow, density);
+  };
   update.residents = (density = 1) =>
     Array.from(residentsHere.values())
       .filter((groups) => groups.some((group) => countAt(group, density) > 0))

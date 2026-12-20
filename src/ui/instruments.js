@@ -1,5 +1,11 @@
+import { drawIsobaths } from "./bathymetry.js";
 import { routes } from "../sites/routes.js";
-import { lineFoot, approach, chartOffset } from "../sites/approach.js";
+import {
+  lineFoot,
+  approach,
+  chartOffset,
+  secondaryBuoy,
+} from "../sites/approach.js";
 import { extraViews } from "../sites/views.js";
 const TAU = Math.PI * 2;
 const accent = "#91f0dc";
@@ -83,32 +89,33 @@ function chartMarkers(site, special, k, eye, lead, offset) {
   return markers;
 }
 
-export function makeChart(site, floor, special, lead) {
+export function makeChart(site, floor, special, lead, contacts) {
   const offset = (chartOffset(site) * Math.PI) / 180;
   const layer = document.createElement("canvas"),
     n = 640;
   layer.width = layer.height = n;
   const ctx = layer.getContext("2d");
+  const depths = new Float32Array(n * n);
   const image = ctx.createImageData(n, n);
   for (let j = 0; j < n; j++)
     for (let i = 0; i < n; i++) {
       const x = site.radius * ((i * 2) / n - 1),
         z = site.radius * ((j * 2) / n - 1);
       const depth = -floor(x, z);
+      depths[j * n + i] = depth;
       const light = Math.max(0, 1 - depth / site.maxDepth);
       const relief = Math.tanh(
         (floor(x - 0.7, z - 0.7) - floor(x + 0.7, z + 0.7)) * 0.68,
       );
-      const contour =
-        Math.abs(depth - 3 * Math.round(depth / 3)) < 0.14 ? 0.23 : 0;
-      const shade = Math.min(1, (light + contour * 0.6 + relief * 0.27) * 0.93);
+      const shade = Math.max(0, Math.min(1, (light + relief * 0.27) * 0.93));
       const k = (j * n + i) * 4;
-      image.data[k] = 31 + 135 * shade;
-      image.data[k + 1] = 107 + 143 * shade;
-      image.data[k + 2] = 125 + 109 * shade;
-      image.data[k + 3] = 68 + 182 * shade;
+      image.data[k] = 10 + 76 * shade;
+      image.data[k + 1] = 65 + 128 * shade;
+      image.data[k + 2] = 86 + 92 * shade;
+      image.data[k + 3] = 235;
     }
   ctx.putImageData(image, 0, 0);
+  drawIsobaths(ctx, depths, n, -offset);
   ctx.translate(n / 2, n / 2);
   ctx.scale(n / (2 * site.radius), n / (2 * site.radius));
   ctx.fillStyle = "#619caa";
@@ -250,6 +257,9 @@ export function makeChart(site, floor, special, lead) {
     if (lineFoot(site)) {
       const [x, z] = approach(site);
       circle(g, x * k, z * k, 4.4, "#151f2c", "#ffb26e");
+      const second = secondaryBuoy(site);
+      if (second)
+        circle(g, second[0] * k, second[1] * k, 4.4, "#151f2c", "#ffb26e");
     }
     g.restore();
   }
@@ -280,7 +290,9 @@ export function makeChart(site, floor, special, lead) {
   const fixed = base.getContext("2d");
   let baseExtent, baseFonts, lastGuideX, lastGuideZ;
   let lastX, lastZ, lastHeading, lastBoatX, lastBoatZ, lastYaw, lastSpots;
-  return (eye, heading, found, target = null) => {
+  let fish = [],
+    nextSweep = 0;
+  return (eye, heading, found, target = null, showFish = true) => {
     if (!target && hud?.hidden) return;
     const g = target ? target.getContext("2d") : radar;
     const size = g.canvas.width,
@@ -292,6 +304,12 @@ export function makeChart(site, floor, special, lead) {
     );
     site.chartExtent = extent;
     const k = 136 / extent;
+    const now = performance.now();
+    const sweep = contacts && (target || now >= nextSweep);
+    if (sweep) {
+      fish = contacts();
+      nextSweep = now + 300;
+    }
     if (target) {
       // Draw the full chart directly at its own resolution. Its marker
       // coordinates must always be recomputed for menu hit testing.
@@ -317,6 +335,7 @@ export function makeChart(site, floor, special, lead) {
         baseExtent = extent;
         baseFonts = fontRevision;
       } else if (
+        !sweep &&
         lastGuideX === lead?.x &&
         lastGuideZ === lead?.z &&
         lastX === eye.x &&
@@ -362,10 +381,62 @@ export function makeChart(site, floor, special, lead) {
     g.restore();
     g.restore();
     if (target) dial(g);
-    let markers;
+    const markers = target
+      ? chartMarkers(site, special, k, eye, lead, offset)
+      : null;
+    // Plot at most one contact per readable patch. Keep glyphs at their
+    // actual lane centres instead of displacing them over a solid reef.
+    if (showFish && fish.length) {
+      const u = Math.cos(offset) * k,
+        v = Math.sin(offset) * k;
+      const occupied = target ? markers.slice() : [];
+      for (const [a, b] of [
+        site.boat,
+        [eye.x, eye.z],
+        ...(lead ? [[lead.x, lead.z]] : []),
+        approach(site),
+        secondaryBuoy(site),
+      ].filter(Boolean))
+        occupied.push({ x: a * u - b * v, z: a * v + b * u });
+      const gap = target ? 16 : 24;
+      let displayed = 0;
+      for (const contact of fish) {
+        const x = contact.x * u - contact.z * v,
+          z = contact.x * v + contact.z * u;
+        if (
+          Math.hypot(x, z) > 129 ||
+          occupied.some((p) => Math.hypot(x - p.x, z - p.z) < gap)
+        )
+          continue;
+        const dot = { x, z, contact };
+        occupied.push(dot);
+        if (target) {
+          markers.push(dot);
+          g.save();
+          g.translate(x, z);
+          g.fillStyle = "#ffb59f";
+          g.strokeStyle = "#2a1e26";
+          g.lineWidth = 1.25;
+          g.beginPath();
+          g.moveTo(-3.5, 0);
+          g.lineTo(-7, -3.6);
+          g.lineTo(-7, 3.6);
+          g.closePath();
+          g.moveTo(-4, 0);
+          g.quadraticCurveTo(1, -6.5, 7, 0);
+          g.quadraticCurveTo(1, 6.5, -4, 0);
+          g.closePath();
+          g.stroke();
+          g.fill();
+          circle(g, 3.5, -0.5, 0.85, null, "#332028");
+          g.restore();
+        } else circle(g, x, z, 3.7, "#402c35", "#ffb59f");
+        if (++displayed >= (target ? 28 : 12)) break;
+      }
+    }
     if (target) {
-      markers = chartMarkers(site, special, k, eye, lead, offset);
-      for (const { x, z, anchorX, anchorZ, color } of markers) {
+      for (const { x, z, anchorX, anchorZ, color, contact } of markers) {
+        if (contact) continue;
         if (x === anchorX && z === anchorZ) continue;
         g.beginPath();
         g.moveTo(anchorX, anchorZ);
@@ -379,7 +450,8 @@ export function makeChart(site, floor, special, lead) {
         circle(g, anchorX, anchorZ, 2, "#051b25", color || "#effafa");
       }
       g.lineWidth = 1.5;
-      for (const { i, x, z, color } of markers) {
+      for (const { i, x, z, color, contact } of markers) {
+        if (contact) continue;
         circle(
           g,
           x,

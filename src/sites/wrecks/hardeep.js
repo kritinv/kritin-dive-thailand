@@ -1,4 +1,5 @@
 import * as T from "three";
+import { buoyTop } from "../approach.js";
 import { corrosion } from "./corrosion.js";
 
 const { sin, cos, PI } = Math;
@@ -800,15 +801,27 @@ function fouling({ decor, solid, random }, { pipe }) {
   }
 }
 
-const mooringFoot = skin(-28, 1, 0.739);
-
 // The black bow buoy moves with the same short swell as the sea surface.
 // A smooth falloff lets the line flex while the weight and chain stay put.
-export function descentBuoy(scene, batch, tube) {
-  const bottom = mooringFoot.clone().add(V(0, 0.99, 0)),
-    top = V(2.11, -0.84, -27.32);
-  const rope = new T.QuadraticBezierCurve3(bottom, V(3.17, -9.2, -26.49), top);
-  const base = V(2.11, 0.043, -27.32);
+export function descentBuoy(scene, batch, tube, foot, blockTop) {
+  const [x, z] = foot;
+  const [bx, bz] = buoyTop(foot);
+  for (let i = 0; i < 6; i++)
+    batch.add(
+      new T.TorusGeometry(0.083, 0.019, 6, 14)
+        .scale(0.92, 1.28, 1)
+        .rotateY((i * PI) / 2)
+        .translate(x, blockTop + 0.14 + i * 0.139, z),
+      0x896f46,
+    );
+  const bottom = V(x, blockTop + 0.91, z),
+    top = V(bx, -0.84, bz);
+  const rope = new T.QuadraticBezierCurve3(
+    bottom,
+    V(x + 1.32, (top.y + bottom.y) / 2, z + 0.77),
+    top,
+  );
+  const base = V(bx, 0.043, bz);
   const dark = 0x1a2226,
     ash = 0x6c7065,
     brass = 0xa79868,
@@ -886,20 +899,12 @@ export function descentBuoy(scene, batch, tube) {
           0.24 * T.MathUtils.smoothstep(-y, 12, 17),
       ),
   );
-  for (const d of [1.22, 5, 10, 15, 17.32]) {
+  for (const d of [1.22, 5, 10, 15, 20, 25]) {
     const t = (d + top.y) / (top.y - bottom.y);
     const p = rope.getPoint(t),
       dir = rope.getTangent(t);
     const at = (a) => p.clone().addScaledVector(dir, a);
-    tube(
-      batch,
-      at(-0.16),
-      at(0.16),
-      0.064,
-      d < 2 || d > 16 ? ash : 0xc64b24,
-      0.064,
-      10,
-    );
+    tube(batch, at(-0.16), at(0.16), 0.064, d < 2 ? ash : 0xc64b24, 0.064, 10);
     tube(batch, at(-0.048), at(0.048), 0.067, 0xf5ddb2, 0.067, 10);
     for (const s of sides) {
       const loop = new T.TorusGeometry(0.062, 0.012, 5, 13)
@@ -1190,19 +1195,6 @@ export function hardeep(ctx, fittings, floor) {
   machinery(ctx, fittings);
   cabins(ctx, fittings);
   fouling(ctx, fittings);
-  const { x, y, z } = mooringFoot;
-  ctx.solid.add(
-    new T.CylinderGeometry(0.258, 0.377, 0.302, 10).translate(x, y + 0.115, z),
-    0x77765e,
-  );
-  for (let i = 0; i < 6; i++)
-    ctx.decor.add(
-      new T.TorusGeometry(0.083, 0.019, 6, 14)
-        .scale(0.92, 1.28, 1)
-        .rotateY((i * PI) / 2)
-        .translate(x, y + 0.283 + i * 0.139, z),
-      0x896f46,
-    );
   seabedRemains(ctx, floor);
   // Light rubble, black urchins and rusty patches frame a clear patch of
   // sand. The ray has space to settle without intersecting any growth.

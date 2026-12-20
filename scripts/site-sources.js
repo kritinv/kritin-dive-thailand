@@ -396,12 +396,14 @@ function descent(site, entryFile) {
       : "The closest game landmark is **" + site.points[entry.point][0] + "**.";
   const evidence =
     site.index === 11
-      ? "Black Turtle Dive describes a stern start, and Private Scuba describes the alternative bow line at **Bow gun** (point 0). The exact stern attachment is simulated."
-      : entry.basis === "inferred" && entry.line
-        ? "Historical records show moorings in this area. Their locations and present condition remain unconfirmed."
-        : entry.basis === "inferred"
-          ? "The references describe the setting. They do not establish a reliable fixed entry."
-          : "The selected position is approximate. Actual entries vary with conditions.";
+      ? "The register includes off-wreck concrete bases and an older hull line. The game uses SAT3 and PTT3 on sand. Their relative offsets assume the wreck reference lies amidships. See [mooring notes](../../sattakut.md#11--htms-sattakut)."
+      : site.index === 40
+        ? "The Fine Arts Department notice of September 2024, §6(3), rules out tying buoy ropes to the wreck. Both line bases are placed on sand. Their precise offsets are inferred."
+        : entry.basis === "inferred" && entry.line
+          ? "Historical records show moorings in this area. Their locations and present condition remain unconfirmed."
+          : entry.basis === "inferred"
+            ? "The references describe the setting. They do not establish a reliable fixed entry."
+            : "The selected position is approximate. Actual entries vary with conditions.";
   return [
     "## Boat and descent",
     "",

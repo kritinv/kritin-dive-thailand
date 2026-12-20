@@ -103,6 +103,11 @@ export function createSurface(scene, uniforms, renderer) {
     reflection: { value: capture.texture },
     reflectionMatrix: { value: matrix },
     sampleSurface: { value: 0 },
+    submerged: { value: null },
+    seaDepth: { value: null },
+    viewport: { value: new T.Vector2() },
+    planes: { value: new T.Vector2() },
+    eyeProjection: { value: new T.Matrix4() },
   };
   const material = new T.ShaderMaterial({
     uniforms: seaUniforms,
@@ -126,6 +131,10 @@ export function createSurface(scene, uniforms, renderer) {
       uniform mat4 reflectionMatrix;
       uniform sampler2D reflection;
       uniform float sampleSurface;
+      uniform sampler2D submerged;
+      uniform highp sampler2D seaDepth;
+      uniform vec2 viewport,planes;
+      uniform mat4 eyeProjection;
       ${swell}
       uniform vec3 diveSun;
       uniform vec3 underwaterSun;
@@ -141,6 +150,25 @@ export function createSurface(scene, uniforms, renderer) {
         float fade=smoothstep(0.,.043,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
         vec4 image=texture2D(reflection,clamp(uv,0.,1.));
         return vec4(image.rgb,image.a*fade*sampleSurface);
+      }
+      float sceneDepth(vec2 uv){
+        float d=texture2D(seaDepth,uv).r;
+        return planes.x*planes.y/(planes.x+(1.-d)*(planes.y-planes.x));
+      }
+      // Refract into the resolved scene through the moving normal. Use a
+      // continuous sampling surface to avoid duplicating a fish where its
+      // outline meets a much deeper reef. Scene depth controls absorption.
+      vec4 underwaterView(vec3 ray,vec3 normal){
+        vec3 through=refract(ray,normal,.7502);
+        vec4 start=eyeProjection*vec4(surface,1.);
+        vec4 stepRay=eyeProjection*vec4(through,0.);
+        vec4 probe=start+clamp(.31+.29*start.w,.39,2.8)*stepRay;
+        vec2 uv=.5+.5*probe.xy/max(.001,probe.w);
+        float inset=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
+        float lengthInSea=(sceneDepth(uv)-start.w)/max(.05,stepRay.w);
+        float valid=smoothstep(0.,.04,inset)*smoothstep(.015,.16,lengthInSea);
+        float transmission=valid*exp(-max(lengthInSea,.0)*(.138+3.5/clarity));
+        return vec4(texture2D(submerged,uv).rgb*vec3(.73,.97,1.),transmission);
       }
       void main(){
         vec3 ray=normalize(surface-cameraPosition);
@@ -201,6 +229,17 @@ export function createSurface(scene, uniforms, renderer) {
           deep+=vec3(.007,.092,.063)*scatter;
           deep+=vec3(.031,.27,.21)*wash*(.77+fizz);
           float exposure=.54+.46*irradiance;
+          float intoSea=(1.-smoothstep(4.,24.,dist))*smoothstep(.16,.82,cosine)*(1.-foam);
+          float alpha=1.;
+          if(viewport.x>0.){
+            if(intoSea>.001){
+              vec4 wet=underwaterView(ray,normal);
+              deep=mix(deep,wet.rgb,wet.a*intoSea*.83);
+            }
+          }else{
+            // Direct-to-screen performance mode has no depth texture.
+            alpha-=.19*intoSea*(1.-f)*clamp(clarity/22.,.3,1.);
+          }
           vec3 rgb=sqrt(mix(deep*deep,sky*sky,f))*exposure;
           // Keep bright sun glints resolvable as wave facets shrink below
           // one pixel. A real reflected boat blocks the sun at the same UV.
@@ -209,8 +248,7 @@ export function createSurface(scene, uniforms, renderer) {
           float glint=exp((sun-1.)/rough)*.0039/rough;
           rgb+=vec3(1.,.965,.84)*(glint+.117*pow(sun,35.))*(1.-mirror.a);
           rgb=mix(rgb,vec3(.818,.947,.976)*exposure,foam*.93);
-          float intoSea=1.-smoothstep(2.,16.,dist);
-          gl_FragColor=vec4(rgb,1.-.53*intoSea*(1.-f)*(1.-foam)*smoothstep(.09,.8,cosine));
+          gl_FragColor=vec4(rgb,alpha);
         }
       }`,
   });
@@ -221,9 +259,28 @@ export function createSurface(scene, uniforms, renderer) {
   for (let i = 0; i < vertices.count; i++)
     vertices.setXYZ(i, spacing(vertices.getX(i)), 0, spacing(vertices.getZ(i)));
   const waterline = new T.Mesh(plane, material);
+  waterline.name = "Ocean surface";
   waterline.renderOrder = 1;
   waterline.frustumCulled = false;
   scene.add(waterline);
+  // In the air, reuse the colour and depth textures that the optics pass
+  // already captured. Only the surface and airborne spray need a late draw.
+  const spray = scene.getObjectByName("Propeller wash and entry spray");
+  scene.userData.surfaceLayer = (separate, camera, frame) => {
+    const layer = separate ? 2 : 0;
+    waterline.layers.set(layer);
+    spray?.layers.set(layer);
+    seaUniforms.submerged.value = frame?.texture ?? null;
+    seaUniforms.seaDepth.value = frame?.depthTexture ?? null;
+    seaUniforms.viewport.value.set(frame?.width ?? 0, frame?.height ?? 0);
+    if (frame) {
+      seaUniforms.planes.value.set(camera.near, camera.far);
+      seaUniforms.eyeProjection.value.multiplyMatrices(
+        camera.projectionMatrix,
+        camera.matrixWorldInverse,
+      );
+    }
+  };
   material.addEventListener("dispose", () => capture.dispose());
   const direction = new T.Vector3(),
     target = new T.Vector3(),

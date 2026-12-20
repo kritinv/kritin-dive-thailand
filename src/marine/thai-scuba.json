@@ -1,0 +1,3447 @@
+[
+  {
+    "scientificName": "Ablabys taenianotus",
+    "name": "Cockatoo Waspfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Abudefduf bengalensis",
+    "name": "Bengal Sergeant",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Abudefduf notatus",
+    "name": "Yellowtail Sergeant",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Abudefduf septemfasciatus",
+    "name": "Banded Sergeant",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Abudefduf sexfasciatus",
+    "name": "Scissor-tail Sergeant",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Abudefduf sordidus",
+    "name": "Blackspot Sergeant",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Abudefduf vaigiensis",
+    "name": "Indo-Pacific Sergeant",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Acanthaster planci",
+    "name": "Crown of Thorns",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Acanthopagrus latus",
+    "name": "Yellowfin Bream",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Acanthurus achilles",
+    "name": "Achilles Tang",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus bariene",
+    "name": "Roundspot Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus chronixis",
+    "name": "Chronixis Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus gahhm",
+    "name": "Black Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus leucocheilus",
+    "name": "Palelipped Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus leucosternon",
+    "name": "Powder-blue Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus lineatus",
+    "name": "Striped Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus nigricauda",
+    "name": "Blackstreak Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus nigroris",
+    "name": "Bluelined Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus tennenti",
+    "name": "Lietenant Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus triostegus",
+    "name": "Convict Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acanthurus xanthopterus",
+    "name": "Yellowfin Surgeonfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Acropora divaricata",
+    "name": "Yellow Table Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Acropora formosa",
+    "name": "Staghorn Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Acropora hyacinthus",
+    "name": "Table Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Acropora microphthalma",
+    "name": "Staghorn coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Acropora millepora",
+    "name": "Green Table Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Acropora robusta",
+    "name": "Robust Staghorn Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Aeoliscus strigatus",
+    "name": "Shrimpfish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Aethaloperca rogaa",
+    "name": "Redmouth Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Aetobatus narinari",
+    "name": "Spotted Eagle Ray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Alpheus bellulus",
+    "name": "Tiger Pistol Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Aluterus scriptus",
+    "name": "Scribbled Filefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Amanses scopas",
+    "name": "Broom Filefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Ambblyglyphidodon curacao",
+    "name": "Staghorn Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amblyeleotris gymnocephala",
+    "name": "Masked Shrimpgoby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Amblyeleotris rubrimarginata",
+    "name": "Red Margin Shrimpgoby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Amblyeleotris steinitzi",
+    "name": "Steinitz’ Prawn-goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Amblyelethoris fasciata",
+    "name": "Red-banded Prawngoby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Amblyelethoris periophthalma",
+    "name": "Periophthalma Prawn-goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Amblyglyphidodon aureus",
+    "name": "Golden Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amblyglyphlidodon leucogaster",
+    "name": "Whitebelly Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amblygobius hectori",
+    "name": "Hector’s Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Amblygobius nocturna",
+    "name": "Nocturna Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Amblygobius phalaena",
+    "name": "Brown-barred Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Amblygobius stethophthalmus",
+    "name": "Freckled Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Ambyblomacentrus breviceps",
+    "name": "Black-banded Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion akallopisos",
+    "name": "Skunk Anemomefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion clarkii",
+    "name": "Clark’s Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion ephippium",
+    "name": "Red Saddleback Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion frenatus",
+    "name": "Tomato Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion ocellaris",
+    "name": "False Clown Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion percula",
+    "name": "Clown Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion peridaraion",
+    "name": "Pink Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion polymnus",
+    "name": "Saddleback Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion sandaracinos",
+    "name": "Orange Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amphiprion sebae",
+    "name": "Sebae Anemonefish",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Amplexidiscus fenestrafer",
+    "name": "Elephant’s Ear Anemone",
+    "group": "anemones"
+  },
+  {
+    "scientificName": "Anacanthus barbatus",
+    "name": "Bearded Filefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Anampses lineatus",
+    "name": "Lined Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Anampses meleagrides",
+    "name": "Yellowtail Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Anampses twistii",
+    "name": "Yellowbreasted Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Ancylomenes magnificus",
+    "name": "Magnificent Anemone Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Anella mollis",
+    "name": "Giant Gorgonian Fan Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Antennarius commersonii",
+    "name": "Giant Frogfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Antennarius pictus",
+    "name": "Painted Frogfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Anthenea aspera",
+    "name": "Cake Sea Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Anyperodon leucogrammicus",
+    "name": "Slender Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Apogon angustatus",
+    "name": "Broad-striped Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Apogon aureus",
+    "name": "Ring-tailed Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Apogon cavitienis",
+    "name": "Cavite Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Apogon exostigma",
+    "name": "Eye-shadow Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Apogon fuscus",
+    "name": "Gray Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Apogon hartzfeldii",
+    "name": "Hartzfeld Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Arcania novemspinosa",
+    "name": "Nine-thorned Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Archamia fucata",
+    "name": "Orange-lined Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Arothon caeruleopunctatus",
+    "name": "Blue-spotted Puffer",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Arothon stellatus",
+    "name": "Star Puffer",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Arothron mappa",
+    "name": "Map Puffer",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Arothron meleagris",
+    "name": "Guineafowl Puffer",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Arothron nigropunctatus",
+    "name": "Blackspotted Puffer",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Ashtoret lunaris",
+    "name": "Moon Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Astreopora myriophthalma",
+    "name": "Starflower Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Astropecten polyacanthus",
+    "name": "Comb Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Astropyga radiata",
+    "name": "Fire Urchin",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Atagema intecta",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Atrina fragilis",
+    "name": "Fan Mussel",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Atrosalarias fuscus",
+    "name": "Highfin Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Atule mate",
+    "name": "Yellowtail Scad",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Aulostomus chinensis",
+    "name": "Trumpetfish",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Aurelia aurita",
+    "name": "Moon Jellyfish",
+    "group": "jellyfish"
+  },
+  {
+    "scientificName": "Balistapus undulatus",
+    "name": "Orangestriped Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Balistoides conspicillum",
+    "name": "Clown Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Balistoides viridescens",
+    "name": "Moustache Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Bodianus axillaris",
+    "name": "Axilspot Hogfish",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Bodianus diana",
+    "name": "Diana’s Hogfish",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Bodianus neilli",
+    "name": "Bay of Bengal Hogfish",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Bohadschia marmorata",
+    "name": "Chalky Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Bothus pantherhines",
+    "name": "Leopard Flounder",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Bryaninops yongei",
+    "name": "Whip Coral Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Bursatella leachi",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Cadlinella ornatissima",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Caesio caerulaurea",
+    "name": "Scissor-tailed Fusilier",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Caesio cuning",
+    "name": "Deep-bodied Fusilier",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Caesio lunaris",
+    "name": "Lunar Fusilier",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Caesio teres",
+    "name": "Yellowback Fusilier",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Caesio xanthonota",
+    "name": "Yellowtop Fusilier",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Calloplesiops altivelis",
+    "name": "Comet",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Calotomus spinidens",
+    "name": "Spinytooth Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Canthigaster ambionensis",
+    "name": "Ambon Toby",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Canthigaster solandri",
+    "name": "Spotted Toby",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Canthigaster valentini",
+    "name": "Black-saddled Toby",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Carangoides bajad",
+    "name": "Orangespotted Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Carangoides chrysophrys",
+    "name": "Club-nosed Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Carangoides ferdau",
+    "name": "Bar Jack",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Carangoides fulvoguttatus",
+    "name": "Yellow-dotted Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Carangoides plagiotaenia",
+    "name": "Barcheek Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Caranx heberi",
+    "name": "Blacktip Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Caranx melampygus",
+    "name": "Bluefin Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Caranx papuensis",
+    "name": "Brassy Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Caranx sexfasciatus",
+    "name": "Bigeye Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Carcharhinus melanopterus",
+    "name": "Reef Blacktip Shark",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Cassiopea xamachana",
+    "name": "Upside-Down Jellyfish",
+    "group": "jellyfish"
+  },
+  {
+    "scientificName": "Centropyge eibli",
+    "name": "Eibl’s Angelfish",
+    "group": "angelfishes"
+  },
+  {
+    "scientificName": "Cephalopholis argus",
+    "name": "Peacock Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Cephalopholis boenak",
+    "name": "Chocolate Hind",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Cephalopholis cyanostigma",
+    "name": "Bluespotted Hind",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Cephalopholis formosa",
+    "name": "Blue-lined Hind",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Cephalopholis miniata",
+    "name": "Coral Hind",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Cephalopholis sexmaculata",
+    "name": "Sixspot Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Ceratosoma tenue",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Ceratosoma trilobatum",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Cercodemas anceps",
+    "name": "Warty Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Cetoscarus bicolor",
+    "name": "Bicolor Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Chaetoderma penicilligera",
+    "name": "Leafy Filefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Chaetodon auriga",
+    "name": "Threadfin Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon baronessa",
+    "name": "Eastern Triangle Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon benneti",
+    "name": "Bennett’s Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon chrysozonus",
+    "name": "Orange-banded Coralfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon citrinellus",
+    "name": "Speckled Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon collare",
+    "name": "Collared Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon decussatus",
+    "name": "Indian Vagabond Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon ephippium",
+    "name": "Saddled Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon falcula",
+    "name": "Saddleback Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon fremblii",
+    "name": "Bluestriped Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon guttatissimus",
+    "name": "Spotted Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon kleinii",
+    "name": "Klein’s Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon lineatus",
+    "name": "Lined Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon lunula",
+    "name": "Racoon Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon melannotus",
+    "name": "Black-backed Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon meyeri",
+    "name": "Meyer’s Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon octofasciatus",
+    "name": "Eight-banded Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon plebeius",
+    "name": "Bluespot Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon rafflesi",
+    "name": "Latticed Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon trifascialis",
+    "name": "Chevroned Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon trifasciatus",
+    "name": "Redfin Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon unimaculatus",
+    "name": "Teardrop Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon vagabundus",
+    "name": "Vagabond Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon weibeli",
+    "name": "Weibel’s Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chaetodon xanthocephalus",
+    "name": "Yellowhead Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Charybdis feriatus",
+    "name": "Crucifix Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Charybdis helleri",
+    "name": "Purple-legged Swimmer Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Cheilinus chlorourus",
+    "name": "Floral Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Cheilinus fasciatus",
+    "name": "Red-banded Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Cheilinus trilobatus",
+    "name": "Tripletail Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Cheilinus undulatus",
+    "name": "Humpheadwrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Cheilodipterus artus",
+    "name": "Lined Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Cheilodipterus macrodon",
+    "name": "Large-toothed Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Cheilodipterus quinquelineatus",
+    "name": "Five-lined Cardinalfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Chelidonura amoena",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Chelidonura punctata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Chelmon rostratus",
+    "name": "Beaked Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Chelonia mydas",
+    "name": "Green Turtle",
+    "group": "turtles"
+  },
+  {
+    "scientificName": "Chelonodon patoca",
+    "name": "Milk-spotted Toadfish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Chiloscyllium griseum",
+    "name": "Gray Bambooshark",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Chiloscyllium punctatum",
+    "name": "Brownbanded Bambooshark",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Chlorurus bleekeri",
+    "name": "Bleeker’s Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Chlorurus capistratoides",
+    "name": "Pale Bullethead Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Chlorurus sordidus",
+    "name": "Bullethead Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Chlorurus troscheli",
+    "name": "Troschel’s Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Choerodon cauteroma",
+    "name": "Blackspot Tuskfish",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Choriaster granulatus",
+    "name": "Granulated Sea Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Chromis ambionensis",
+    "name": "Ambon Chromis",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chromis atripectoralis",
+    "name": "Black-axil Chromis",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chromis fumera",
+    "name": "Smokey Chromis",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chromis notata",
+    "name": "Pearlspot Chromis",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chromis ternatensis",
+    "name": "Ternate Chromis",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chromis viridis",
+    "name": "Blue-green Chromis",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chromodoris koi",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Chromodoris tumulifera",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Chrysiptera leucopoma",
+    "name": "Surge Demoiselle",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chrysiptera parasema",
+    "name": "Goldtail Demoiselle",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chrysiptera rollandi",
+    "name": "Rolland’s Demoiselle",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Chrysiptera unimaculata",
+    "name": "Onespot Demoiselle",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Cirrhilabrus cyanopleura",
+    "name": "Blueside Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Cirrhitichthys oxycephalus",
+    "name": "Pixy Hawkfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Cirripectes chelomatus",
+    "name": "Lady Musgrave Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Colochirus quadrangularis",
+    "name": "Thorny Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Composcia retusa",
+    "name": "Dresser Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Conger cinereus",
+    "name": "Conger Eel",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Coris gaimardi",
+    "name": "Yellowtail Coris",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Coris pictoides",
+    "name": "Black-striped Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Corythoichthys amplexus",
+    "name": "Brown-banded Pipefish",
+    "group": "pipefish"
+  },
+  {
+    "scientificName": "Corythoichthys intestinalis",
+    "name": "Scribbled Pipefish",
+    "group": "pipefish"
+  },
+  {
+    "scientificName": "Crenavolva tigris",
+    "name": "Tiger Ovulid",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Crenimugli crenilabis",
+    "name": "Fringelip Mullet",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Cryptocentrus caeruleomaculatus",
+    "name": "Blue-speckled Prawngoby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Cryptocentrus cinctus",
+    "name": "Yellow Prawn Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Cryptocentrus leptocephalus",
+    "name": "Lepthocephalus Prawn-goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Cryptocentrus lutheri",
+    "name": "Luther’s Prawngoby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Ctenocella pectinata",
+    "name": "Harp Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Ctenochaetus striatus",
+    "name": "Lined Bristletooth",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Culcita novaeguineae",
+    "name": "Cushion Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Culcita schmideliana",
+    "name": "Spiny Cushion Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Cuthona kanga",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Cyclichtus orbicularis",
+    "name": "Orbicular Burrfish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Cypraea tigris",
+    "name": "Tiger Cowry",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Dactylopus dactylopus",
+    "name": "Fingered Dragonet",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Dardanus megistos",
+    "name": "Hermit’s Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Dascyllus aruanus",
+    "name": "Humbug Dascyllus",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Dascyllus reticulatus",
+    "name": "Reticulated Dascyllus",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Dascyllus trimaculatus",
+    "name": "Three-spot Dascyllus",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Dasyatis kuhlii",
+    "name": "Bluespotted Stingray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Decapterus macarellus",
+    "name": "Mackerel Scad",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Dendrochirus zebra",
+    "name": "Zebra Lionfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Dendrodoris denisoni",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Dendrodoris nigra",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Dendrodoris rainfordi",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Dendrodoris tuberculosa",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Diadema setosum",
+    "name": "Longspined Sea Urchin",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Diademichthys lineatus",
+    "name": "Urchin Clingfish",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Diagramma pictum",
+    "name": "Painted Sweetlips",
+    "group": "sweetlips"
+  },
+  {
+    "scientificName": "Diodon hystrix",
+    "name": "Porcupinefish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Diodon liturosus",
+    "name": "Black Blotched Porcupinefish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Diploastrea heliopora",
+    "name": "Madrepore Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Diploprion bifasciatum",
+    "name": "Two-banded Soapfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Dischistodus prosopotaenia",
+    "name": "Honey-head Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Discodoris boholensis",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Discotrema lineatum",
+    "name": "Featherstar Clingfish",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Dorippe tenuipes",
+    "name": "Urchin Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Doriprismatica atromarginata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Doryrhampus janssi",
+    "name": "Janss’ Pipefish",
+    "group": "pipefish"
+  },
+  {
+    "scientificName": "Echeneis naucrates",
+    "name": "Sharksucker",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Echidna nebulosa",
+    "name": "Snowflake Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Echidna polyzona",
+    "name": "Barred Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Echinophyllia lamellosa",
+    "name": "Spiny Encrusting Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Echinotrix calamaris",
+    "name": "Double-spined Urchin",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Ecsenius bicolor",
+    "name": "Bicolor Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Ecsenius lineatus",
+    "name": "Linear Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Epibulus insidiator",
+    "name": "Slingjaw Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Epidendrium billeeanum",
+    "name": "Golden Wentletrap",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Epinephelus areolatus",
+    "name": "Areolate Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus caeruleopunctatus",
+    "name": "Whitespotted Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus chlorostigma",
+    "name": "Brownspotted Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus coioides",
+    "name": "Orange-spotted Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus corallicola",
+    "name": "Coral Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus cyanopodus",
+    "name": "Speckled Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus erythrurus",
+    "name": "Cloudy Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus fasciatus",
+    "name": "Blacktip Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus fuscoguttatus",
+    "name": "Brown-marbled Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus lanceolatus",
+    "name": "Giant Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus malabaricus",
+    "name": "Malabar Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus merra",
+    "name": "Honeycomb Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus ongus",
+    "name": "Specklefin Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus polyphekadion",
+    "name": "Marbled Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus quoyanus",
+    "name": "Longfin Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Epinephelus spilotoceps",
+    "name": "Foursaddle Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Eretmochelys imbricata",
+    "name": "Hawksbill Turtle",
+    "group": "turtles"
+  },
+  {
+    "scientificName": "Euapta godeffroyi",
+    "name": "Godeffroy’s Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Eurypegasus draconis",
+    "name": "Short Dragonfish",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Favia pallida",
+    "name": "Ring Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Favites abdita",
+    "name": "Honey Comb Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Fistularia commersonii",
+    "name": "Cornetfish",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Fistularia petimba",
+    "name": "Rough Flutemouth",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Flabellina exoptata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Flabellina rubrolineata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Forcipiger flavissimus",
+    "name": "Longnosed Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Forcipiger longirostris",
+    "name": "Big Long-nosed Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Fromia indica",
+    "name": "Indian Sea Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Fromia monilis",
+    "name": "Necklace Starfish",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Gerres oyena",
+    "name": "Blacktip Mojarra",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Glossodoris cincta",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Glossodoris rufomarginata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Gnanthanodon speciosus",
+    "name": "Golden Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Gomphosus caeruleus",
+    "name": "Indian Ocean Bird Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Goniobranchus annulatus",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Goniobranchus aureopurpureus",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Goniobranchus fidelis",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Goniobranchus geminus",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Goniobranchus sinensis",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Goniopora columna",
+    "name": "Anemone Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Gymnocranius grandoculis",
+    "name": "Blue-lined Large-eye Bream",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Gymnodoris alba",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Gymnodoris impudica",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Gymnothorax favagineus",
+    "name": "Honeycomb Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Gymnothorax fimbriatus",
+    "name": "Fimbriated Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Gymnothorax flavimarginatus",
+    "name": "Yellow-margined Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Gymnothorax javanicus",
+    "name": "Giant Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Gymnothorax melatremus",
+    "name": "Yellow Dirty Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Gymnothorax nudivomer",
+    "name": "Yellowmouth Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Gymnothorax permistus",
+    "name": "Black-blotched Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Halgerda stricklandi",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Halichoeres chloropterus",
+    "name": "Pastel-green Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres chrysus",
+    "name": "Canary Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres dussumieri",
+    "name": "Diamond Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres hortulanus",
+    "name": "Checkerboard Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres leucoxanthus",
+    "name": "Canarytop Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres margaritaceus",
+    "name": "Weedy Surge Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres marginatus",
+    "name": "Dusky Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres melanochir",
+    "name": "Black Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres melanurus",
+    "name": "Pinstriped Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres ornatissimus",
+    "name": "Ornate Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres podostigma",
+    "name": "Axil-spot Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres purpurescens",
+    "name": "Purple Striped Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halichoeres scapularis",
+    "name": "Zigzag Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Halimede ochtodes",
+    "name": "Nodule Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Halophyme diemensis",
+    "name": "Banded Toadfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Helcogramma striata",
+    "name": "Striped Triplefin",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Hemiglyphidodon plagiometopon",
+    "name": "Lagoon Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Hemigymnus fasciatus",
+    "name": "Barred Thicklip Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Hemigymnus melapterus",
+    "name": "Blackedge Thicklip Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Hemitaurichthys zoster",
+    "name": "Black Pyramid Butterflyfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Heniochus acuminatus",
+    "name": "Longfin Bannerfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Heniochus diphreutes",
+    "name": "Schooling Bannerfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Heniochus pleurotaenia",
+    "name": "Phantom Bannerfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Heniochus singularis",
+    "name": "Singular Bannerfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Heniochus varius",
+    "name": "Humphead Bannerfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Herpolitha limax",
+    "name": "Slipper Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Heteractis magnifica",
+    "name": "Sea Anemone",
+    "group": "anemones"
+  },
+  {
+    "scientificName": "Heterocentrotus mammillatus",
+    "name": "Pencil Urchin",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Heteroconger hassi",
+    "name": "Spotted Gardeneel",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Himantura jenkinsii",
+    "name": "Jenkins’ Whipray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Hippocampus histrix",
+    "name": "Thorny Seahorse",
+    "group": "pipefish"
+  },
+  {
+    "scientificName": "Hologymnosus annulatus",
+    "name": "Ring Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Holothuria atra",
+    "name": "Black Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Holuthuria edolis",
+    "name": "Pink and Black Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Hydnophora microconos",
+    "name": "Branch Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Hyotissa hyotis",
+    "name": "Honeycomb Oyster",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Hypselodoris emma",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Hypselodoris infucata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Hypselodoris kanga",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Hypselodoris krakatoa",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Hypselodoris pulchella",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Hypselodoris tryoni",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Hypselodoris zebrina",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Inimicus didactylus",
+    "name": "Spiny Devilfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Inimicus sinensis",
+    "name": "Spotted Stinger",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Istigobius decoratus",
+    "name": "Decorated Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Istigobius ornatus",
+    "name": "Ornate Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Jorunna funebris",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Junceella fragilis",
+    "name": "Delicate Whip Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Kyphosus vaigiensis",
+    "name": "Lowfin Rudderfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Labroides bicolor",
+    "name": "Bicolor Cleanerwrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Labroides dimidiatus",
+    "name": "Bluestreak Cleanerwrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Laiphognathus multimaculatus",
+    "name": "Many-spotted Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Laticauda colubrina",
+    "name": "Banded Seasnake",
+    "group": "turtles"
+  },
+  {
+    "scientificName": "Lethrinus erythropterus",
+    "name": "Longfin Emperor",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Lethrinus genivittatus",
+    "name": "Longspine Emperor",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Lethrinus harak",
+    "name": "Blackspot Emperor",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Lethrinus lentjan",
+    "name": "Pink-ear Emperor",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Lethrinus microdon",
+    "name": "Smalltooth Emperor",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Lethrinus olivaceus",
+    "name": "Longface Emperor",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Lethrinus ornatus",
+    "name": "Ornate Emperor",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Linckia guildingi",
+    "name": "Common Comet Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Linckia laevigata",
+    "name": "Blue Sea Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Linckia multifora",
+    "name": "Multicolor Sea Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Lobophyllia hemprichii",
+    "name": "Large Brain Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Lobophytum compactum",
+    "name": "Golden Fingering Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Lophozozymus pictor",
+    "name": "Mosaic Reef Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Luidia maculata",
+    "name": "Eight-armed Sea Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Lutjanus adetii",
+    "name": "Hussar",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus argentimaculatus",
+    "name": "River Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus biguttatus",
+    "name": "Two-spot Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus carponotatus",
+    "name": "Spanish Flag",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus decussatus",
+    "name": "Checkered Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus ehrenbergi",
+    "name": "Blackspot Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus fulviflamma",
+    "name": "Black-spot Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus fulvus",
+    "name": "Flametail Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus kasmira",
+    "name": "Bluelined Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus lemniscatus",
+    "name": "Dark-Tailed Seaperch",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus lutjanus",
+    "name": "Bigeye Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus monostigma",
+    "name": "Onespot Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus quinquelineatus",
+    "name": "Five-lined Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus russeli",
+    "name": "Russel’s Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lutjanus vitta",
+    "name": "One-lined Snapper",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Lysiosquillina lisa",
+    "name": "Lisa’s Mantis Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Lysiosquillina maculata",
+    "name": "Zebra Mantis Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Lysmata ambionensis",
+    "name": "White-banded Cleaner Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Macropharyngodon biparitus",
+    "name": "Vermiculate Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Malacanthus latovittatus",
+    "name": "Striped Blanquillo",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Manta birostris",
+    "name": "Manta Ray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Matuta victor",
+    "name": "Common Moon Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Meiacanthus grammistes",
+    "name": "Striped Poison-fang Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Meiacanthus smithi",
+    "name": "Smith’s Fangblenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Melibe viridis",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Melichthys indicus",
+    "name": "Indian Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Melichthys niger",
+    "name": "Black Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Melichthys vidua",
+    "name": "Pinktail Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Melithaea ochracea",
+    "name": "Knotted Gorgonian Sea Fan",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Melo melo",
+    "name": "Baler Shell Snail",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Menippe rumphii",
+    "name": "Maroon Stone Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Mespilla globulus",
+    "name": "Jewel Urchin",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Mexichromis multituberculata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Micippa thalia",
+    "name": "Cancer Thalia",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Monacanthus chinensis",
+    "name": "Fan-bellied Filefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Monodactylus argenteus",
+    "name": "Mono",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Monotaxis grandoculis",
+    "name": "Bigeye Emperor",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Montipora aequituberculata",
+    "name": "Fine Spined Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Montipora capricornis",
+    "name": "Funnel Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Mulloidichthys flavolineatus",
+    "name": "Yellowstripe Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Mulloidichtys flavolineatus",
+    "name": "Yellowstripe Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Mulloidichtys vanicolensis",
+    "name": "Yellowfin Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Myripristis violacea",
+    "name": "Violet Soldierfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Myripristis vittata",
+    "name": "White-tipped Soldierfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Myrispristis murdjan",
+    "name": "Red Soldierfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Naso hexacanthus",
+    "name": "Blacktongue Unicornfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Naso lituratus",
+    "name": "Orangespine Unicornfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Naso unicornis",
+    "name": "Bluespine Unicornfish",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Nebrius ferrugineus",
+    "name": "Nurse Shark",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Nembrotha lineolata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Neoglyphidodon melas",
+    "name": "Behn’s Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Neopetrolisthes maculatus",
+    "name": "Porcelain Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Neopomacentrus bankieri",
+    "name": "Chinese Demoiselle",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Neopomacentrus filamentosus",
+    "name": "Brown Demoiselle",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Neothyonidium magnum",
+    "name": "Burrowing Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Nepomacentrus anabatoides",
+    "name": "Silver Demoiselle",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Novaculichthys taeniourus",
+    "name": "Dragon Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Oceanapia sagittaria",
+    "name": "Puff-ball Sponge",
+    "group": "anemones"
+  },
+  {
+    "scientificName": "Octopus cyanea",
+    "name": "Reef Octopus",
+    "group": "turtles"
+  },
+  {
+    "scientificName": "Odontodactylus scyllaris",
+    "name": "Peacock Mantis Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Odonus niger",
+    "name": "Redtooth Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Ophichthus melanochir",
+    "name": "Black-finned Snake Eel",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Opsanus tau",
+    "name": "Oyster Toadfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Ostracion cubicus",
+    "name": "Yellow Boxfish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Ostracion meleagris",
+    "name": "Spotted Trunkfish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Oxycheilinus digrammus",
+    "name": "Bandcheek Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Pantolobus radiatus",
+    "name": "Fringe-finned Trevally",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Panulirus longipes",
+    "name": "Longlegged Spiny Lobster",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Panulirus versicolor",
+    "name": "Lined Lobster",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Papilloculiceps longiceps",
+    "name": "Indian Ocean Crocodilefish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Parachaetodon ocellatus",
+    "name": "Ocellate Coralfish",
+    "group": "butterflyfishes"
+  },
+  {
+    "scientificName": "Paracirrhites forsteri",
+    "name": "Freckled Hawkfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Paramonacanthus japonicus",
+    "name": "Japanese Filefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Parapercis clathrata",
+    "name": "Latticed Sandperch",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Parapercis hexophthalma",
+    "name": "Speckled Sandperch",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Parapercis millepunctata",
+    "name": "Black-dotted Sandperch",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Parapercis signata",
+    "name": "Blackflag Sandperch",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Parapercis tetracantha",
+    "name": "Blackbarred Sandperch",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Parapercis xanthozona",
+    "name": "Yellowbar Sandperch",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Pardachirus pavoninus",
+    "name": "Peacock Sole",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Parupeneus barberinus",
+    "name": "Dash-and-dot Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Parupeneus bifasciatus",
+    "name": "Two-barred Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Parupeneus cyclostomus",
+    "name": "Whitesaddle Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Parupeneus indicus",
+    "name": "Indian Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Parupeneus macronema",
+    "name": "Longbarbel Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Parupeneus multifasciatus",
+    "name": "Multibarred Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Parupeneus pleurostigma",
+    "name": "Sidespot Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Pavona decussata",
+    "name": "Lettuce Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Pavona frondifera",
+    "name": "Flower Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Pearsonothuria graeffei",
+    "name": "Marbled Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Pectinia alcicornis",
+    "name": "Lettuce Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Pedum spondyloideum",
+    "name": "Date Mussel",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Pegasus volitans",
+    "name": "Slender Sea Moth",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Pempheris oualensis",
+    "name": "Copper Sweeper",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Pempheris schwenkii",
+    "name": "Schwenk’s Sweeper",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Pempheris vanicolensis",
+    "name": "Vanikoro Sweeper",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Pentaceraster regulus",
+    "name": "Spotted Sea Star",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Periclimenes brevicarpalis",
+    "name": "Short Hand Commensal Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Periclimenes soror",
+    "name": "Starfish Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Phalangipus filiformis",
+    "name": "Spider Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Phenacovolva angasi",
+    "name": "Spindle Cowry",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Phenacovolva rosea",
+    "name": "Rosy Spindle Cowry",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Phidiana indica",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phrikoceros katoi",
+    "name": "Flatworm",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidia coelestis",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidia elegans",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidia ocellata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidia picta",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidia varicosa",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidiella annulata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidiella nigra",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidiella pustulosa",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidiella zeylanica",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidiopsis krempfi",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidiopsis phiphiensis",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidiopsis shireenae",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllidiopsis striata",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Phyllorhiza punctata",
+    "name": "White Spotted Jellyfish",
+    "group": "jellyfish"
+  },
+  {
+    "scientificName": "Plakobranchus ocellatus",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Plakobranchus papua",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Platax boersi",
+    "name": "Boer’s Batfish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Platax pinnatus",
+    "name": "Pinnate Spadefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Platax teira",
+    "name": "Longfin Spadefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Platydoris dierythros",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Platygyra daedalea",
+    "name": "Brain Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Plectoglyphidodon dickii",
+    "name": "Dick’s Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Plectoglyphidodon lacrymatus",
+    "name": "Jewel Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Plectorhinchus chaetodonoides",
+    "name": "Harlequin Sweetlips",
+    "group": "sweetlips"
+  },
+  {
+    "scientificName": "Plectorhinchus chubbi",
+    "name": "Dusky Sweetlips",
+    "group": "sweetlips"
+  },
+  {
+    "scientificName": "Plectorhinchus gibbosus",
+    "name": "Gibbus Sweetlips",
+    "group": "sweetlips"
+  },
+  {
+    "scientificName": "Plectorhinchus lineatus",
+    "name": "Lined Sweetlips",
+    "group": "sweetlips"
+  },
+  {
+    "scientificName": "Plectorhinchus orientalis",
+    "name": "Oriental Sweetlips",
+    "group": "sweetlips"
+  },
+  {
+    "scientificName": "Plectorhinchus polytaenia",
+    "name": "Ribbon Sweetlips",
+    "group": "sweetlips"
+  },
+  {
+    "scientificName": "Plectropomus areolatus",
+    "name": "Squaretail Coralgrouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Plectropomus leopardus",
+    "name": "Leopard Coralgrouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Plectropomus maculatus",
+    "name": "Spotted Coralgrouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Plectropomus pessuliferus",
+    "name": "Roving Coralgrouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Plerogyra sinuosa",
+    "name": "Bubble Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Plotosus lineatus",
+    "name": "Striped Catfish",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Pocillopora damicornis",
+    "name": "Cauliflower Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Pomacanthus annularis",
+    "name": "Bluering Angelfish",
+    "group": "angelfishes"
+  },
+  {
+    "scientificName": "Pomacanthus imperator",
+    "name": "Emperor Angelfish",
+    "group": "angelfishes"
+  },
+  {
+    "scientificName": "Pomacanthus navarchus",
+    "name": "Blue-girdled Angelfish",
+    "group": "angelfishes"
+  },
+  {
+    "scientificName": "Pomacanthus semicirculatus",
+    "name": "Semicircle Angelfish",
+    "group": "angelfishes"
+  },
+  {
+    "scientificName": "Pomacanthus sexstriatus",
+    "name": "Six-banded Angelfish",
+    "group": "angelfishes"
+  },
+  {
+    "scientificName": "Pomacanthus xanthometopon",
+    "name": "Blue-face Angelfish",
+    "group": "angelfishes"
+  },
+  {
+    "scientificName": "Pomacentrus adelus",
+    "name": "Obscure Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus alexanderae",
+    "name": "Alexander’s Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus ambionensis",
+    "name": "Ambon Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus azuremaculatus",
+    "name": "Blue-spotted Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus bankanensis",
+    "name": "Speckled Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus chrysurus",
+    "name": "Whitetail Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus coelestis",
+    "name": "Neon Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus grammorhynchus",
+    "name": "Bluespot Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus imitator",
+    "name": "Imitator Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus moluccensis",
+    "name": "Lemon Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus taeniometopon",
+    "name": "Brackish Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus trichrorus",
+    "name": "Pailtail Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus tripunctatus",
+    "name": "Threespot Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomacentrus vaiuli",
+    "name": "Princess Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Pomachromis richardsoni",
+    "name": "Richardson’s Damsel",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Porites lutea",
+    "name": "Mountain Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Porpita porpita",
+    "name": "Blue Button Jellyfish",
+    "group": "jellyfish"
+  },
+  {
+    "scientificName": "Portunus pelagicus",
+    "name": "Flower Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Priacanthus hamrur",
+    "name": "Google Eye",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Priolepsis semidoliatus",
+    "name": "Head-barred Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Psammoperca waigiensis",
+    "name": "Sand Bass",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Pseudechina brummeri",
+    "name": "White Ribbon Eel",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Pseudobalistes flavimarginatus",
+    "name": "Yellowmargin Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Pseudocanthus marurus",
+    "name": "Peron’s Filefish",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Pseudoceros indicus",
+    "name": "Flatworm",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Pseudoceros rubronanus",
+    "name": "Flatworm",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Pseudoceros scintillatus",
+    "name": "Flatworm",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Pseudodax moluccanus",
+    "name": "Chiseltooth Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Pseudorhombus elevatus",
+    "name": "Deep-bodied Flounder",
+    "group": "filefishes"
+  },
+  {
+    "scientificName": "Pseudosimnia marginata",
+    "name": "Soft Coral Cowrie",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Pteraeolidia semperi",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Ptereleotris heteroptera",
+    "name": "Spot-tail Dartfish",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Ptereleotris microlepis",
+    "name": "Green-eye Dartgoby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Pterocaesio chrysozona",
+    "name": "Goldband Fusilier",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Pterocaesio tile",
+    "name": "Bluestreak Fusilier",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Pterois antennata",
+    "name": "Spotfin Lionfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Pterois radiata",
+    "name": "Clearfin Lionfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Pterois russelii",
+    "name": "Plaintail",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Pterois volitans",
+    "name": "Lionfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Pygoplites diacanthus",
+    "name": "Regal Angelfish",
+    "group": "angelfishes"
+  },
+  {
+    "scientificName": "Rachycentron canadum",
+    "name": "Cobia",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Reticulidia suzanneae",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Rhincodon typus",
+    "name": "Whale Shark",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Rhinecanthus aculeatus",
+    "name": "Picassofish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Rhinecanthus rectangulus",
+    "name": "Wedge Picassofish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Rhinolambrus longispinus",
+    "name": "Horseshoe Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Rhinomuraena quaesita",
+    "name": "Ribbon Eel",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Rhynchocinetes durbanensis",
+    "name": "Durban Dancing Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Rhynchostracion nasus",
+    "name": "Shortnose Boxfish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Rhynchostracion rhinorhynchus",
+    "name": "Largenose Boxfish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Sabellastarte sanctijosephi",
+    "name": "Feather Duster Worms",
+    "group": "anemones"
+  },
+  {
+    "scientificName": "Salarias fasciatus",
+    "name": "Jeweled Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Salarias patzneri",
+    "name": "Platzner’s Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Salarias sinuosus",
+    "name": "Fringelip Blenny",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Salpa maxima",
+    "name": "Tunicate",
+    "group": "jellyfish"
+  },
+  {
+    "scientificName": "Sarcophyton trochelophorum",
+    "name": "Leather Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Sargocentron caudimaculatum",
+    "name": "Tailspot Squirrelfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Sargocentron diadema",
+    "name": "Crown Squirrelfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Sargocentron inaequalis",
+    "name": "Roundfinned Squirrelfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Sargocentron rubrum",
+    "name": "Redcoat",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Sargocentron spiniferum",
+    "name": "Long-jawed Squirrelfish",
+    "group": "squirrelfishes"
+  },
+  {
+    "scientificName": "Scarus chameleon",
+    "name": "Chameleon Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus flavipectoralis",
+    "name": "Yellowfin Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus ghobban",
+    "name": "Bluebarred Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus globiceps",
+    "name": "Violet-lined Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus hypselopterus",
+    "name": "East-Indies Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus niger",
+    "name": "Swarthy Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus prasiognathus",
+    "name": "Greenthroat Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus psittacus",
+    "name": "Palenose Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus quoyi",
+    "name": "Quoy’s Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus rivulatus",
+    "name": "Surf Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus rubroviolaceus",
+    "name": "Redlip Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus russeli",
+    "name": "Russel’s Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus scaber",
+    "name": "Dusky-capped Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus schlegeli",
+    "name": "Schlegel’s Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scarus tricolor",
+    "name": "Tricolor Parrotfish",
+    "group": "parrotfishes"
+  },
+  {
+    "scientificName": "Scolopsis affinis",
+    "name": "Pale Spinecheek",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scolopsis bilineatus",
+    "name": "Twoline Spinecheek",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scolopsis bimaculatus",
+    "name": "Thumbprint Spinecheek",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scolopsis ciliatus",
+    "name": "Saw-jawed Spinecheek",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scolopsis lineatus",
+    "name": "Black-and-white Spinecheek",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scolopsis margaritifer",
+    "name": "Pearly Spinecheek",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scolopsis monogramma",
+    "name": "Monogrammed Monocle Bream",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scolopsis vosmeri",
+    "name": "Whitecheek Monocle Bream",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scolopsis xenochrous",
+    "name": "Pearl-streaked Spinecheek",
+    "group": "spinecheeks"
+  },
+  {
+    "scientificName": "Scomberoides commersonianus",
+    "name": "Talang Queenfish",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Scomberoides lysan",
+    "name": "Leatherback",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Scorpaenopsis diabolus",
+    "name": "Devil Scorpionfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Scorpaenopsis neglecta",
+    "name": "Humpback Scorpionfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Scorpaenopsis oxycephala",
+    "name": "Tassled Scorpionfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Scorpaenopsis venosa",
+    "name": "Raggy Scorpionfish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Sepia latimanus",
+    "name": "Cuttlefish",
+    "group": "turtles"
+  },
+  {
+    "scientificName": "Sepia pharaonis",
+    "name": "Pharaoh Cuttlefish",
+    "group": "turtles"
+  },
+  {
+    "scientificName": "Sepioteuthis lessoniana",
+    "name": "Bigfin Reef Squid",
+    "group": "turtles"
+  },
+  {
+    "scientificName": "Siderea thyrsoidea",
+    "name": "White-eyed Moray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Siganus doliatus",
+    "name": "Virgate Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Siganus fuscescens",
+    "name": "Dusky Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Siganus guttatus",
+    "name": "Golden Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Siganus javus",
+    "name": "Java Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Siganus magnificus",
+    "name": "Magnificent Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Siganus randall",
+    "name": "Randall’s Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Siganus stellatus",
+    "name": "Stellate Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Signatus argenteus",
+    "name": "Forktail Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Signatus canaliculatus",
+    "name": "Whitespotted Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Signatus corallinus",
+    "name": "Coral Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Signatus puelloides",
+    "name": "Blackeye Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Signatus vermiculatus",
+    "name": "Vermiculate Rabbitfish",
+    "group": "rabbitfishes"
+  },
+  {
+    "scientificName": "Sillago sihama",
+    "name": "Northern Whiting",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Solenostomus cyanopterus",
+    "name": "Ghost Pipefish",
+    "group": "pipefish"
+  },
+  {
+    "scientificName": "Solenostromus paradoxus",
+    "name": "Harlequin Ghost Pipefish",
+    "group": "pipefish"
+  },
+  {
+    "scientificName": "Sphyraena accutipinnis",
+    "name": "Sharpfin Barracuda",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Sphyraena barracuda",
+    "name": "Great Barracuda",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Sphyraena jello",
+    "name": "Pickhandle Barracuda",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Sphyraena obtusata",
+    "name": "Yellowtail Barracuda",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Sphyraena putnamiae",
+    "name": "Sawtooth Barracuda",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Sphyraena quenie",
+    "name": "Blackfin Barracuda",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Spirobranchus giganteus",
+    "name": "Christmastree Worms",
+    "group": "anemones"
+  },
+  {
+    "scientificName": "Spondylus varius",
+    "name": "Thorny Oyster",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Stegastes aureus",
+    "name": "Golden Gregory",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Stegastes obreptus",
+    "name": "Western Gregory",
+    "group": "damselfishes"
+  },
+  {
+    "scientificName": "Stegastoma fasciatum",
+    "name": "Leopard Shark",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Stenopus hispidus",
+    "name": "Banded Coral Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Stethojulis trilineata",
+    "name": "Three-blueline Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Stichopus chloronatus",
+    "name": "Orange Spiked Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Stichopus hermanni",
+    "name": "Curry Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Stichopus ocellatus",
+    "name": "Ocellated Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Stichopus variegatus",
+    "name": "Variegated Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Stomolophus meleagris",
+    "name": "Cannonball Jellyfish",
+    "group": "jellyfish"
+  },
+  {
+    "scientificName": "Sufflamen bursa",
+    "name": "Scythe Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Sufflamen chrysopterus",
+    "name": "Halfmoon Triggerfish",
+    "group": "triggerfishes"
+  },
+  {
+    "scientificName": "Symphyllia radians",
+    "name": "Large Brain Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Synanceia horrida",
+    "name": "Estuarine Stonefish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Synanceia verrucosa",
+    "name": "Stonefish",
+    "group": "lionfishes"
+  },
+  {
+    "scientificName": "Synodus variegatus",
+    "name": "Variegated Lizardfish",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Taeniura lymma",
+    "name": "Blue-spotted Ribbontail Ray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Taeniura meyeni",
+    "name": "Giant Reef Ray",
+    "group": "rays"
+  },
+  {
+    "scientificName": "Tectus pyramis",
+    "name": "Pyramid Top Shell",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Terapon jarbua",
+    "name": "Crescent-banded Grunter",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Terapon theraps",
+    "name": "Banded Grunter",
+    "group": "snappers"
+  },
+  {
+    "scientificName": "Thalamita crenata",
+    "name": "Crenate Swimming Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Thalassoma hardwicke",
+    "name": "Sixbar Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Thalassoma jansenii",
+    "name": "Jansen’s Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Thalassoma lunare",
+    "name": "Crescent Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Thalassoma tribulatum",
+    "name": "Christmas Wrasse",
+    "group": "wrasses"
+  },
+  {
+    "scientificName": "Thelenota ananas",
+    "name": "Pineapple Sea Cucumber",
+    "group": "sea-cucumber"
+  },
+  {
+    "scientificName": "Thysanostoma thysanura",
+    "name": "Mosaic Jellyfish",
+    "group": "jellyfish"
+  },
+  {
+    "scientificName": "Thysanozoon nigropapillosum",
+    "name": "Flatworm",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Torquigener hypselogeneion",
+    "name": "Orange-spotted Toadfish",
+    "group": "puffers"
+  },
+  {
+    "scientificName": "Toxopneustes pileolus",
+    "name": "Flower Urchin",
+    "group": "sea-stars"
+  },
+  {
+    "scientificName": "Tozeuma armatum",
+    "name": "Sawblade Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Trachinotus bailloni",
+    "name": "Smallspotted Pompano",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Trachinotus blochii",
+    "name": "Silver Pompano",
+    "group": "trevallies"
+  },
+  {
+    "scientificName": "Trachyrhamphus bicoarctatus",
+    "name": "Short-tailed Pipefish",
+    "group": "pipefish"
+  },
+  {
+    "scientificName": "Trichonotus setigerus",
+    "name": "Spotted Sand-diver",
+    "group": "perches"
+  },
+  {
+    "scientificName": "Tridacna maxima",
+    "name": "Giant Clam",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Tridacna squamosa",
+    "name": "Squamose Giant Clam",
+    "group": "clams"
+  },
+  {
+    "scientificName": "Trinchesia yamasui",
+    "name": "",
+    "group": "nudibranchs"
+  },
+  {
+    "scientificName": "Tubastraea coccinea",
+    "name": "Open Cup Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Tubastrea faulkneri",
+    "name": "Tube Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Tubastrea micrantha",
+    "name": "Green Cup Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Turbinaria mesenterina",
+    "name": "Vase Coral",
+    "group": "coral"
+  },
+  {
+    "scientificName": "Tylosurus gavialoides",
+    "name": "Stout Longtom",
+    "group": "sharks"
+  },
+  {
+    "scientificName": "Upeneus tragula",
+    "name": "Blackstriped Goatfish",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Urocaridella antonbruunii",
+    "name": "Glass Cleaner Shrimp",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Valamugil buchanani",
+    "name": "Bluetail Mullet",
+    "group": "goatfishes"
+  },
+  {
+    "scientificName": "Valencienna muralis",
+    "name": "Mural Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Valencienna puellaris",
+    "name": "Maiden Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Valenciennea helsdingeni",
+    "name": "Twostripe Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Valenciennea sexguttata",
+    "name": "Six-spot Goby",
+    "group": "gobies"
+  },
+  {
+    "scientificName": "Variola louti",
+    "name": "Lyretail Grouper",
+    "group": "groupers"
+  },
+  {
+    "scientificName": "Xenocarcinus tuberculatus",
+    "name": "Xeno Crab",
+    "group": "shrimps"
+  },
+  {
+    "scientificName": "Xestospongia testudinaria",
+    "name": "Barrel Sponge",
+    "group": "anemones"
+  },
+  {
+    "scientificName": "Zanclus cornutus",
+    "name": "Moorish Idol",
+    "group": "surgeonfishes"
+  },
+  {
+    "scientificName": "Zebrasome desjardinii",
+    "name": "Desjardin’s Sailfin Tang",
+    "group": "surgeonfishes"
+  }
+]

@@ -1,9 +1,10 @@
 # Hardeep / SS Suddhadib
 
-The game places the steamer on its starboard side off Samae San. The hull is about 68 m long. Its upward-facing port side has a row of portholes and irregular breaks through which sunlight reaches the ribs. The stern opens into a cage of exposed frames. The bow line ends above the port plating near the foremast.
+The game places the steamer on its starboard side off Samae San. The hull is about 68 m long. Its upward-facing port side has a row of portholes and irregular breaks through which sunlight reaches the ribs. The stern opens into a cage of exposed frames. The black buoy leads down to sand beside the bow, between the old chain and the fallen mast. A second line stands clear of the stern.
 
 ## What shaped the model
 
+- [Thailand's Fine Arts Department notice of 17 September 2024, section 6(3)](https://www.finearts.go.th/storage/contents/2024/09/file/9BvQ4F1Q9A2YImJinauyVhtiR5QWIhkM1hZKVaNO.pdf#page=3) prohibits tying buoy lines to the wreck. An [older FreedomDIVE account](https://www.freedomdive.com/th/tip/suddhadib-or-hardeep) describes an amidships attachment. The game shows two separate seabed bases. Their construction and exact distances from the hull are inferred.
 - [PADI's Hardeep profile](https://www.padi.com/dive-site/thailand/hardeep-suddhadip-wreck/) gives the dimensions and describes the large black bow buoy. [Dive Pattaya's site guide](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/) describes moorings at both ends, the ship's orientation, the shaft and the depth of the seabed.
 - [Thai Scuba's survey account](https://thai-scuba.com/wp/project/suddhadib-resurrection/) and [3D gallery](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) informed the broken bow fittings, boiler and shaft layout, and exposed stern. The game simplifies the damaged structure and leaves more clearance through several openings.
 - [Thai Wreck Diver's photographs and account](https://thaiwreckdiver.com/hardeep_wreck/) show cyan light along the edges of dark ribs, pale encrusted machinery, fine growth and silt in the engine room. The account describes two wartime bomb remnants roughly 100–150 m astern.

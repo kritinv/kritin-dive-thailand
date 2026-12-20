@@ -1,7 +1,9 @@
 import * as T from "three";
 import { generator } from "../environment/terrain.js";
+import { createSoundscape } from "./soundscape.js";
 
 const cycle = 5.7;
+const guideOffset = 1.38;
 // Each exhalation begins at the regulator. Leave the bubbles in world space
 // so turning away or swimming under a plume never drags the trail with you.
 export function createBubbles(scene, divers) {
@@ -14,7 +16,7 @@ export function createBubbles(scene, divers) {
       player: j === 0,
       side: i % 2 ? -1 : 1,
       born: -100,
-      offset: (j === 0 ? 0 : j * 1.38) + Math.floor(i / perBreath) * cycle,
+      offset: j * guideOffset + Math.floor(i / perBreath) * cycle,
       delay: 2.65 + random() * 1.84,
       angle: random() * 6.283,
       radius: 0.0011 + 0.016 * random() ** 3.05,
@@ -380,17 +382,25 @@ export function createSound() {
     osc.start();
     return { osc, ratio };
   });
+  const environment = createSoundscape(context, master, surf, buf, guideOffset);
   let voice;
-  function mix(above, rpm = 0, elapsed, regulatorOut = false) {
+  function mix(above, rpm = 0, elapsed, regulatorOut = false, surroundings) {
     const now = context.currentTime;
     const drive = ramp(rpm / 3000);
+    const surface = above && surroundings && !surroundings.aboard;
+    const shallow = ramp(1 + (surroundings?.diver?.y ?? -5) / 5);
     engine.gain.setTargetAtTime(
       above && rpm > 100 ? 0.04 + 0.052 * drive : 0,
       now,
       0.085,
     );
-    foam.gain.setTargetAtTime(above ? 0.08 + 0.14 * drive : 0, now, 0.095);
-    sea.gain.setTargetAtTime(above ? 0 : 0.051, now, 0.095);
+    foam.gain.setTargetAtTime(
+      above ? (surface ? 0.14 : 0.08 + 0.14 * drive) : 0,
+      now,
+      0.095,
+    );
+    sea.gain.setTargetAtTime(above ? 0 : 0.051 + 0.05 * shallow, now, 0.095);
+    low.frequency.setTargetAtTime(280 + 580 * shallow, now, 0.14);
     for (const { osc, ratio } of voices)
       osc.frequency.setTargetAtTime(
         Math.max(18, (rpm / 20) * ratio + Math.sin(now * 9) * 0.62),
@@ -415,13 +425,16 @@ export function createSound() {
       source.buffer = buf;
       source.loop = true;
       source.connect(bus);
+      bus.connect(environment.reflections);
       bus.gain.setTargetAtTime(1, now, 0.027);
       source.start(now, (elapsed ?? 0) % buf.duration);
       voice = { source, bus, origin: now - (elapsed ?? 0) };
     }
+    if (surroundings) environment.update(above, elapsed, surroundings);
   }
   return {
     mix,
+    push: environment.push,
     splash() {
       const hit = context.createBufferSource(),
         gain = context.createGain();

@@ -1,6 +1,7 @@
 import { chumphonViews } from "./chumphon.js";
 import { samaeSanViews } from "./samae-san.js";
 import { bajaViews } from "./baja.js";
+import { approach } from "./approach.js";
 // Curated game cameras [label, east, depth, south, heading, pitch].
 // Angles are in radians. These are illustrative views, not coordinates from a survey.
 export const specials = {
@@ -50,8 +51,9 @@ export const specials = {
   40: ["Foremast", 9, 16, -21, -1.57, -0.28],
 };
 
+const [bowX, bowZ] = approach({ index: 40 });
 export const wreckViews = [
-  ["Bow descent line", 4.6, 3.6, -29.6, -2.34, 0.37],
+  ["Bow descent line", bowX + 2.49, 3.6, bowZ - 2.28, -2.34, 0.37],
   ["WWII bomb remnants", 10.65, 24.5, 141.95, -0.535, -0.41],
   ["Ray on the sand", 8.85, 25.94, -11.61, -0.045, -0.84],
 ];

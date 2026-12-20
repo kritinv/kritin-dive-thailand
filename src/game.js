@@ -1,7 +1,12 @@
+import { createAutopilot } from "./controls/autopilot.js";
+import { diveCurrent } from "./controls/current.js";
 import { renderLoop } from "./controls/render-loop.js";
 import { dress, outfitter, fogEnabled } from "./ui/gear.js";
 import { findOtherLife, focusMark } from "./ui/finder.js";
 import { groupedLife } from "./ui/sightings.js";
+import { showFishLog } from "./ui/fish-log.js";
+import { fishIndex } from "./ui/fish-index.js";
+import { preparePhotos } from "./ui/local-photos.js";
 import { populateLife } from "./ui/field-guide.js";
 import { siteRosters } from "./sites/site-inventory.js";
 import { speciesCard, closeSpecies } from "./ui/species-card.js";
@@ -17,7 +22,7 @@ import { createSilt } from "./divers/silt.js";
 import { showPause } from "./ui/pause.js";
 import { createSurge } from "./divers/surge.js";
 import { specials, extraViews } from "./sites/views.js";
-import { linkChart } from "./ui/chart-interaction.js";
+import { linkChart, chartDepth } from "./ui/chart-interaction.js";
 import { showAtlas } from "./ui/atlas.js";
 import { createNavigation, region, regions } from "./controls/navigation.js";
 import { createCoast } from "./environment/coast.js";
@@ -36,6 +41,7 @@ import { createSwimmer } from "./controls/swimming.js";
 import { createSound } from "./divers/breathing.js";
 import {
   logEntry,
+  recordInspection,
   recordDive,
   identify,
   takePhoto,
@@ -231,9 +237,9 @@ $("regulator").onclick = () => {
   notify(out ? "Regulator out · N to recover" : "Regulator recovered", 2);
 };
 $("push").onclick = () => {
-  if (aboard || panel || surfaceMode || jumping) return;
+  if (aboard || panel || jumping) return;
   active = true;
-  surge.push(elapsed, diver, heading, pitch);
+  if (surge.push(elapsed, diver, heading, pitch) && audible) sound?.push();
 };
 
 const current = new T.Vector3(),
@@ -305,7 +311,7 @@ function pressMotion(code) {
 let preferredThird = true,
   thirdPerson = true,
   lit = true,
-  audible = false,
+  audible = true,
   multiplier = 1,
   destination = null;
 const testPos = new T.Vector3(),
@@ -428,12 +434,18 @@ async function start(next, fromBoat, shared = null) {
     $("loading").hidden = true;
     $("hud").inert = false;
     loading = false;
+    const portraits = fishIndex().byLabel;
+    preparePhotos(
+      siteRosters[site.index]
+        .flat()
+        .map((label) => portraits.get(label)?.photo),
+    );
     if (document.hidden) {
       menu("pause");
       return;
     }
     playLoop.start();
-    if (audible) sound.play(elapsed, aboard || surfaceMode);
+    if (audible) sound?.play(elapsed, aboard || surfaceMode);
   } catch (error) {
     console.error(error);
     reading("loadingStage", "Could not load this dive.");
@@ -535,12 +547,15 @@ async function buildScene(next, fromBoat, shared) {
   coast = createCoast(scene, site, floor, surfaces);
   nav = createNavigation(site, floor, collide, scene);
   party = createExpedition(scene, site, floor, collide, nav);
+  pilot = createAutopilot(party, swimmer);
   divers = createDivers(scene, site, floor, collide);
   dress(divers);
   water = createWater(scene, site, renderer);
   displayMaterials(scene);
   await stage("Drawing the local chart", 72);
-  chart = makeChart(site, floor, specials[site.index], party.positions[0]);
+  chart = makeChart(site, floor, specials[site.index], party.positions[0], () =>
+    marine.contacts(settings.fish / 100),
+  );
   found = new Set();
   heading = (site.heading * Math.PI) / 180;
   pitch = site.pitch ?? -0.17;
@@ -819,8 +834,45 @@ function zoom(on, angle = 22) {
   updateLens();
   camera.updateProjectionMatrix();
 }
-let deck, vessel, party;
+let deck,
+  vessel,
+  party,
+  pilot,
+  tourQueued = false;
+function tourOn() {
+  return tourQueued || !!pilot?.active;
+}
+function stopTour() {
+  if (tourQueued && deck?.target === "entry") deck.walkTo("");
+  tourQueued = false;
+  pilot?.stop();
+}
+function toggleAutopilot() {
+  if (loading || !canDive()) return;
+  const running = tourOn();
+  if (panel) resume();
+  if (running) {
+    stopTour();
+    notify(aboard ? "Autopilot off" : "Free swim", 1.6);
+  } else {
+    destination = null;
+    clearLens();
+    divers.recoverRegulator();
+    zoom(false);
+    release();
+    active = true;
+    if (aboard) {
+      tourQueued = true;
+      jump();
+    } else pilot.start(diver, heading, pitch);
+    notify("Following dive lead · Swim to take over", 2.8);
+  }
+  showLeadDistance();
+}
+$("autopilot").onclick = toggleAutopilot;
 function board() {
+  stopTour();
+  surge?.reset();
   divers?.recoverRegulator?.();
   inspect.clear();
   clearLens();
@@ -849,6 +901,7 @@ function board() {
   resume();
 }
 function leaveHelm() {
+  stopTour();
   divers?.recoverRegulator?.();
   clearLens();
   setView(preferredThird);
@@ -893,6 +946,8 @@ function jump() {
   $("notice").style.opacity = 0;
 }
 function launchStride() {
+  const follow = tourQueued;
+  tourQueued = false;
   leaveHelm();
   party.start();
   active = true;
@@ -900,10 +955,21 @@ function launchStride() {
   heading = nav.yaw + Math.PI;
   pitch = -0.17;
   swimmer.reset(heading);
-  $("hints").style.opacity = 0;
+  if (follow) pilot.start(diver, heading, pitch);
+  $("hints").style.opacity = 1;
   $("notice").style.opacity = 0;
 }
 function showLeadDistance() {
+  const running = tourOn();
+  if ($("autopilot").getAttribute("aria-pressed") !== String(running)) {
+    $("autopilot").setAttribute("aria-pressed", running);
+    $("autopilot").title = running
+      ? "Take control (P)"
+      : "Follow the dive lead automatically (P)";
+  }
+  hide("tourStop", !running);
+  if (running)
+    reading("tourStop", tourQueued ? "Walking to platform" : pilot.label);
   const distance = party.positions[1].distanceTo(party.positions[0]);
   const label =
     (distance < 10 ? distance.toFixed(1) : Math.round(distance)) + " m";
@@ -923,10 +989,10 @@ function trackedPlace() {
     ? extraViews(site)[1]
     : site.points[destination];
 }
-function advanceParty(dt) {
+function advanceParty(dt, time = worldTime + dt) {
   const previous = party.entering;
-  party.step(dt, worldTime + dt, diver, current, heading, () => {
-    if (audible) sound.splash();
+  party.step(dt, time, diver, current, heading, () => {
+    if (audible) sound?.splash();
   });
   jumping = party.entering ? 1 : 0;
   if (previous && !party.entering) {
@@ -943,6 +1009,7 @@ function advanceParty(dt) {
   }
 }
 function sail(kind, next) {
+  stopTour();
   if (!aboard) board();
   resume();
   if (deck.x < -1) {
@@ -1166,13 +1233,46 @@ function anglesAndWater() {
   drawScene(scene, camera, quality);
 }
 function frame(dt) {
-  if (audible)
+  if (audible && sound)
     sound.mix(
       aboard || diver.y > 0,
       aboard ? deck.rpm : 0,
       elapsed,
       divers?.regulatorOut,
+      {
+        aboard,
+        deck,
+        diver,
+        guide: party.positions[0],
+        heading,
+        stroke: swimmer.stroke,
+        speed: velocity.length(),
+        current: current.length(),
+        site,
+        floor,
+        collide,
+      },
     );
+  if (
+    tourOn() &&
+    (swim ||
+      strafe ||
+      up ||
+      [
+        "KeyW",
+        "KeyS",
+        "KeyA",
+        "KeyD",
+        "KeyQ",
+        "KeyE",
+        "ControlLeft",
+        "ArrowUp",
+        "ArrowDown",
+      ].some(held))
+  ) {
+    stopTour();
+    notify(aboard ? "Autopilot off" : "Free swim", 1.4);
+  }
   if (aboard) {
     drive(dt);
     if (bajaAnimals) bajaAnimals((fishTime += dt), camera, settings.fish / 100);
@@ -1180,29 +1280,40 @@ function frame(dt) {
     return;
   }
   elapsed += dt;
-  const bearing = (settings.direction * Math.PI) / 180;
-  // The plating shelters the hold from the open-water current.
-  const sheltered =
-    (site.index === 42 && Math.hypot(diver.x, diver.z) < 10 && diver.y < -10) ||
-    (site.index === 40 &&
-      Math.abs(diver.x) < 4 &&
-      Math.abs(diver.z) < 33 &&
-      diver.y < -16) ||
-    (site.index === 10 &&
-      Math.abs(diver.x) < 7.5 &&
-      Math.abs(diver.z) < 49 &&
-      (diver.y < -23 || (diver.y < -14 && diver.z < -18 && diver.z > -42)));
-  const flow =
-    settings.current *
-    (macroMode ? 0.009 : sheltered ? 0.07 : 1) *
-    (1 + 0.16 * Math.sin(elapsed * 0.49)) *
-    (diver.y >= 0 ? 0.15 : 1);
-  current.set(Math.sin(bearing) * flow, 0, -Math.cos(bearing) * flow);
+  diveCurrent(current, site, settings, diver, elapsed, macroMode);
   drift.addScaledVector(current, dt);
   site.fog = 1 / settings.visibility;
-  advanceParty(dt);
-  const steps = Math.max(1, Math.ceil(dt * 64));
-  for (let step = 0; step < steps && !panel; step++) move(dt / steps);
+  if (pilot.active && !party.entering) {
+    const horizontal = +held("ArrowRight") - +held("ArrowLeft");
+    const vertical = +held("KeyI") - +held("KeyK");
+    if (horizontal || vertical)
+      pilot.look(
+        heading + dt * horizontal * 1.05,
+        clamp(pitch + dt * vertical * 0.85, -1.54, 1.54),
+      );
+    // Accelerate both swimmers together. Keep the breath, effects and
+    // air supply on the ordinary dive clock.
+    const duration = dt * multiplier;
+    const steps = Math.max(1, Math.ceil(duration * 30));
+    for (let i = 0; i < steps && pilot.active && !panel; i++) {
+      advanceParty(duration / steps, worldTime + ((i + 1) * dt) / steps);
+      pilot.step(diver, duration / steps, current);
+      heading = pilot.heading;
+      pitch = pilot.pitch;
+      updateDive(dt / steps);
+    }
+    if (!pilot.active)
+      notify(
+        pilot.complete
+          ? "Tour complete · Free swim"
+          : "Path blocked · Free swim",
+        4,
+      );
+  } else {
+    advanceParty(dt);
+    const steps = Math.max(1, Math.ceil(dt * 64));
+    for (let step = 0; step < steps && !panel; step++) move(dt / steps);
+  }
   worldTime += dt;
   party.positions[1].copy(diver);
   showLeadDistance();
@@ -1341,12 +1452,10 @@ function frame(dt) {
               ) +
               " m",
       );
-    hide("push", surfaceMode || jumping > 0);
-    hide("mask", surfaceMode || jumping > 0);
-    hide("regulator", surfaceMode || jumping > 0);
+    hide("push", jumping > 0);
   }
   scene.userData.viewHeight = view.height;
-  surge.update(elapsed, current);
+  surge.update(elapsed, current, showPlayer || jumping ? null : camera);
   silt(elapsed, diver, swimmer, current, camera);
   if (
     !macroMode &&
@@ -1355,6 +1464,8 @@ function frame(dt) {
     !surfaceMode &&
     !flooded &&
     !fogged &&
+    !pilot.active &&
+    !matchMedia("(pointer: coarse)").matches &&
     elapsed > fogAt &&
     fogEnabled()
   ) {
@@ -1459,7 +1570,9 @@ function frame(dt) {
   }
   hide("target", destination === null);
   if (worldTime > noticeUntil) $("notice").style.opacity = 0;
-  if (elapsed > 10) $("hints").style.opacity = 0;
+  const hintOpacity = jumping || pilot.active ? "0" : "1";
+  if ($("hints").style.opacity !== hintOpacity)
+    $("hints").style.opacity = hintOpacity;
 }
 
 function resume() {
@@ -1470,7 +1583,7 @@ function resume() {
   if (!loading && !document.hidden) playLoop.start();
   $("overlay").hidden = true;
   $("hud").inert = false;
-  if (audible && !loading) sound.play(elapsed, aboard || surfaceMode);
+  if (audible && !loading) sound?.play(elapsed, aboard || surfaceMode);
 }
 
 function save() {
@@ -1650,6 +1763,7 @@ function menu(which, country) {
   sound?.pause();
   save();
   const box = $("panel");
+  box.setAttribute("aria-label", "Dive menu");
   box.className = ["map", "sites", "log", "macro"].includes(which)
     ? "wide"
     : "";
@@ -1675,54 +1789,68 @@ function menu(which, country) {
           : '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#14825d" d="M0 0h10v20H0z"/><path fill="#df3943" d="M20 0h10v20H20z"/><path stroke="#9c763c" stroke-width="1.4" fill="none" d="M12 10q3 7 6 0m-6-3 4 1-2 3 3-1"/></svg>';
       action(flag + name, () => menu("sites", name), "", countries);
     }
-    action(
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg>Local chart',
-      () => {
-        if (which !== "map") menu("map");
-      },
-      which === "map" ? "selected" : "",
-      nav,
-    );
-    if (which === "map")
-      nav.lastElementChild.setAttribute("aria-current", "page");
   }
   if (which === "map" || which === "sites") {
     box.className = "wide atlas";
     box.innerHTML =
       '<div class="atlasBrand"><svg viewBox="0 0 44 36"><path d="M2 18C9 17 13 7 23 7s12 8 19 8M3 24c9 0 13-9 20-9 6 0 11 7 17 7M8 29c6 0 9-6 15-6 4 0 9 5 13 5"/></svg>Kritin Dive</div>';
-    tabs();
+    if (which === "sites") tabs();
+    else {
+      box.querySelector(".atlasBrand").textContent = "Local chart";
+      box.insertAdjacentHTML(
+        "beforeend",
+        '<div class="localHeading"><span></span><button id="chartFish" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v10l5-5c4-6 9-6 14 0-5 6-10 6-14 0Z"/><circle cx="17" cy="11" r=".75"/></svg>Fish</button></div>',
+      );
+      box.querySelector(".localHeading span").textContent = region(site);
+    }
     action("×", canDive() ? resume : () => menu("finish"), "atlasClose");
-    box.lastElementChild.setAttribute("aria-label", "Close map");
+    box.setAttribute(
+      "aria-label",
+      which === "sites" ? "Dive sites" : "Local chart",
+    );
+    box.lastElementChild.setAttribute(
+      "aria-label",
+      which === "sites" ? "Close map" : "Close chart",
+    );
     $("close").hidden = true;
   }
   if (which === "map") {
     box.classList.add("local");
     box.insertAdjacentHTML(
       "beforeend",
-      '<div class="atlasBody"><div id="plot"><div class="chartFrame"><canvas id="chart" aria-label="Illustrative dive chart. Select a numbered marker to teleport." width="780" height="780"></canvas></div></div><div id="list"><small>' +
-        region(site) +
-        "</small><h2>" +
+      `<div class="atlasBody"><div id="plot">
+      <div class="plotKey"><span>2 m contours</span><span class="schoolLegend">Fish</span><span class="boatLegend">Boat</span><span class="leadLegend">Lead</span></div>
+      <div class="plotCanvas"><div class="chartFrame"><canvas id="chart" aria-label="Simulated depth chart. Select a fish, landmark or open water to teleport." width="1120" height="1120"></canvas></div></div>
+      <div id="chartReadout"></div></div>
+      <div id="list"><small>Current dive</small><h2>` +
         site.name +
-        "</h2><p>" +
-        entries[site.index].note +
-        " " +
-        party.tour.note +
-        '</p><p class="leadKey"><b>◆</b> Dive lead · ' +
+        '</h2><p class="leadKey"><b>◆</b> Dive lead · ' +
         Math.round(
           party.positions[0].distanceTo(
             aboard ? testPos.set(site.boat[0], 0, site.boat[1]) : diver,
           ),
         ) +
-        " m away</p><p>Route · " +
-        party.tour.order.map((i) => i + 1).join(" → ") +
-        " · Simulated route</p></div></div>",
+        ' m away</p><button id="tourStart" type="button"></button><details class="routeNote"><summary>Route and entry</summary><p>' +
+        entries[site.index].note +
+        " " +
+        party.tour.note +
+        "</p><p>Simulated route · " +
+        party.team.stops
+          .map((s) => (s.landmark === null ? s.name : s.landmark + 1))
+          .join(" → ") +
+        "</p></details><small>Landmarks</small></div></div>",
     );
-    const markers = chart(
-      aboard ? testPos.set(site.boat[0], 0, site.boat[1]) : diver,
-      aboard ? nav.yaw : heading,
-      found,
-      $("chart"),
-    );
+    $("tourStart").textContent = tourOn()
+      ? "Stop autopilot"
+      : "Start autopilot";
+    $("tourStart").setAttribute("aria-pressed", tourOn());
+    $("tourStart").onclick = toggleAutopilot;
+    const origin = aboard
+      ? new T.Vector3(site.boat[0], 0, site.boat[1])
+      : diver.clone();
+    const repaint = (showFish) =>
+      chart(origin, aboard ? nav.yaw : heading, found, $("chart"), showFish);
+    const markers = repaint(true);
     site.points.forEach(([label, x, d, z], i) => {
       const row = document.createElement("div");
       row.className = "row";
@@ -1736,6 +1864,7 @@ function menu(which, country) {
           d +
           " m</span>",
         () => {
+          stopTour();
           if (aboard) {
             jump();
           }
@@ -1757,6 +1886,7 @@ function menu(which, country) {
       action(
         "Track WWII bomb remnants",
         () => {
+          stopTour();
           destination = "bombs";
           if (aboard) jump();
           resume();
@@ -1825,24 +1955,81 @@ function menu(which, country) {
       "primary",
       $("list"),
     );
-    linkChart($("chart"), $("list"), markers, teleport);
+    linkChart($("chart"), $("list"), markers, teleport, {
+      site,
+      origin,
+      repaint,
+      pick(x, z) {
+        if (
+          Math.max(Math.abs(x), Math.abs(z)) > nav.bound + 18 ||
+          site.coastBlocked(x, z, 0.5)
+        )
+          return null;
+        const bed = -floor(x, z);
+        const depth = chartDepth(bed, -origin.y, (d) => {
+          if (d < 2 && nav.underHull(x, z)) return false;
+          const p = new T.Vector3(x, -d, z);
+          if (scene.userData.reefContact.contains(p)) return false;
+          collide(p);
+          return Math.hypot(x - p.x, d + p.y, z - p.z) < 0.001;
+        });
+        return depth === null ? null : { x, z, depth, bed };
+      },
+      move({ x, z, depth }) {
+        leaveHelm();
+        surfaceMode = false;
+        diver.set(x, -depth, z);
+        heading = Math.atan2(-x, z);
+        pitch = -0.18;
+        destination = null;
+        swimmer.reset(heading);
+        resume();
+        active = true;
+        notify("Chart position · " + depth.toFixed(1) + " m");
+      },
+      visit(contact) {
+        const view = marine.contactView(
+          contact,
+          fishTime,
+          camera,
+          diver,
+          current,
+          settings.fish / 100,
+        );
+        if (view) focusVisitor(view);
+        return Boolean(view);
+      },
+    });
     return;
   } else if (which === "browse") {
     box.className = "lifeBook";
     box.innerHTML =
       header("What to see") + '<section class="lifePanel"></section>';
     populateLife(box.querySelector(".lifePanel"), site, openEntry);
+    action("Fish log", () => menu("fish"));
     action("Find a close-up", () => menu("macro"));
     action("Resume dive", resume, "primary");
     return;
   } else if (which === "species") {
     const { item, location, click, back } = country;
-    if (click) drawScene(scene, camera, quality);
+    if (click) {
+      drawScene(scene, camera, quality);
+      recordInspection(location, item.form || item.name);
+    }
     const jump =
       !click && location.index === site.index
         ? () => jumpToLife(item.name)
         : null;
-    speciesCard(box, { item, location, click, view, resume, back, jump });
+    speciesCard(box, {
+      item,
+      location,
+      click,
+      view,
+      resume,
+      back,
+      jump,
+      showLog: (name) => menu("fish", name),
+    });
     return;
   } else if (which === "gear") {
     outfitter(box, divers, action, resume);
@@ -1916,7 +2103,14 @@ function menu(which, country) {
     guideButton.className = "seeSpecies";
     guideButton.textContent = "What to see · Species guide  ›";
     guideButton.onclick = () => menu("browse");
-    box.querySelector(".finder").before(guideButton);
+    const bookButton = document.createElement("button");
+    bookButton.className = "seeSpecies";
+    bookButton.textContent = "Fish log  ›";
+    bookButton.onclick = () => menu("fish");
+    const wildlifeLinks = document.createElement("div");
+    wildlifeLinks.className = "bookNav";
+    wildlifeLinks.append(guideButton, bookButton);
+    box.querySelector(".finder").before(wildlifeLinks);
     const search = $("fishSearch");
     const entries = [...box.querySelectorAll(".microGrid button")];
     const normalize = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -1946,7 +2140,7 @@ function menu(which, country) {
     };
     filter();
     if (country === "search") search.focus({ preventScroll: true });
-    action("Back to map", () => menu("map"));
+    action("Local chart", () => menu("map"));
   } else if (which === "sites") {
     showAtlas(box, {
       show: openEntry,
@@ -1960,10 +2154,24 @@ function menu(which, country) {
       action,
     });
     return;
+  } else if (which === "fish") {
+    showFishLog(box, {
+      site,
+      resume,
+      menu,
+      jump: jumpToLife,
+      selected: country,
+    });
+    return;
   } else if (which === "log") {
     box.innerHTML =
       header("Dive log") +
       '<div class="layout"><div id="dives"></div><div id="details"></div></div>';
+    const link = document.createElement("button");
+    link.className = "bookLink";
+    link.textContent = "Fish log  ›";
+    link.onclick = () => menu("fish");
+    box.querySelector("h1").after(link);
     const detail = (next) => {
       const log = logEntry(next);
       const card = $("details");
@@ -2050,6 +2258,8 @@ function menu(which, country) {
       hp: health.hp,
       menu,
       board: aboard ? jump : board,
+      toggleAutopilot,
+      following: tourOn(),
       jumpToBoat,
       conditions: () => {
         resume();
@@ -2089,7 +2299,8 @@ $("ignition").onclick = () => {
 };
 $("close").onclick = resume;
 $("pause").onclick = () => menu("pause");
-$("map").onclick = () => menu("sites");
+$("map").onclick = $("chartKey").onclick = () => menu("map");
+$("sitesKey").onclick = () => menu("sites");
 $("place").onclick = () => menu("sites");
 $("overlay").onclick = (e) => {
   if (e.target === $("overlay") && canDive()) resume();
@@ -2148,18 +2359,58 @@ $("light").onclick = () => {
 $("speed").onclick = () => {
   multiplier = speeds[(speeds.indexOf(multiplier) + 1) % speeds.length];
   $("rate").textContent = multiplier + "×";
-  notify("Swim speed  " + multiplier + "×", 1.5);
+  notify(
+    (pilot.active ? "Tour speed  " : "Swim speed  ") + multiplier + "×",
+    1.5,
+  );
 };
-$("audio").onclick = () => {
-  sound ??= createSound();
-  audible = !audible;
-  if (audible && !loading) sound.play(elapsed, aboard || surfaceMode);
-  else sound.pause();
+const soundPreference = "kritin-dive-sound";
+try {
+  audible = localStorage.getItem(soundPreference) !== "off";
+} catch {}
+function renderAudioButton() {
   $("soundIcon").setAttribute(
     "d",
     audible ? "M16 8q4 4 0 8M19 5q7 7 0 14" : "m16 10 5 5m0-5-5 5",
   );
   $("audio").setAttribute("aria-pressed", audible);
+  $("audio").title = audible ? "Mute sound" : "Enable sound";
+}
+renderAudioButton();
+// Wait for a real activation before creating Web Audio. Opening the map,
+// touching the stick or starting a tour should all work as a first action.
+function enableAudio() {
+  if (!audible) return;
+  try {
+    sound ??= createSound();
+    if (!loading && !panel && !document.hidden)
+      sound.play(elapsed, aboard || surfaceMode);
+    else sound.pause();
+  } catch {
+    audible = false;
+    renderAudioButton();
+    if (scene) notify("Audio unavailable in this browser");
+  }
+}
+function firstInteraction(e) {
+  if (!e.isTrusted || e.target.closest?.("#audio") || !audible || sound) return;
+  if (e.type === "pointerdown" && e.pointerType !== "mouse") return;
+  enableAudio();
+  if (sound) {
+    for (const type of ["pointerdown", "touchend", "keydown", "click"])
+      window.removeEventListener(type, firstInteraction, true);
+  }
+}
+for (const type of ["pointerdown", "touchend", "keydown", "click"])
+  window.addEventListener(type, firstInteraction, true);
+$("audio").onclick = () => {
+  audible = !audible;
+  if (audible) enableAudio();
+  else sound?.pause();
+  try {
+    localStorage.setItem(soundPreference, audible ? "on" : "off");
+  } catch {}
+  renderAudioButton();
 };
 
 $("findLife").onclick = () => menu("macro", "search");
@@ -2189,6 +2440,11 @@ window.onkeydown = (e) => {
     menu("macro", "search");
     return;
   }
+  if (e.code === "KeyJ" && e.shiftKey && !e.repeat && canDive()) {
+    e.preventDefault();
+    panel === "fish" ? resume() : menu("fish");
+    return;
+  }
   if (e.code === "KeyY" && !e.repeat) {
     shareSpot();
     return;
@@ -2197,7 +2453,11 @@ window.onkeydown = (e) => {
     jumpToBoat();
     return;
   }
-  if (e.code === "Escape" || e.code === "KeyP") {
+  if (e.code === "KeyP" && (!panel || panel === "map" || panel === "pause")) {
+    if (!e.repeat) toggleAutopilot();
+    return;
+  }
+  if (e.code === "Escape") {
     if (!e.repeat) {
       if (panel && canDive()) resume();
       else if (!panel) menu("pause");
@@ -2357,6 +2617,7 @@ view.onpointermove = (e) => {
     const sensitivity = macroMode ? camera.fov * 0.000058 : 0.004;
     heading += (e.clientX - drag.x) * sensitivity;
     pitch = clamp(pitch - (e.clientY - drag.y) * sensitivity, -1.54, 1.54);
+    if (pilot.active) pilot.look(heading, pitch);
   }
   drag.x = e.clientX;
   drag.y = e.clientY;
@@ -2405,4 +2666,5 @@ const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
 start(initial, null, readPosition(entry, initial, { reload })).then(() => {
   if (loading) return;
   if (skip === "regions") menu("sites");
+  else if (entry.get("autopilot") === "1" && !panel) toggleAutopilot();
 });

@@ -1,5 +1,6 @@
 import { Vector3 as V, MathUtils } from "three";
 import { createSwimmer } from "../controls/swimming.js";
+import { scenicStops } from "../sites/scenic-routes.js";
 
 const { clamp } = MathUtils;
 const { sin, cos, hypot, min, max, atan2 } = Math;
@@ -84,6 +85,18 @@ const openings = {
     [5, 17, -3],
     [-5, 17, -3],
   ],
+  23: [
+    // Follow Koh Dok Mai's east wall out around the northern cap. Cross
+    // above the shelf and shallow gradually into the western coral garden.
+    [39, 15, -42],
+    [32, 14, -54],
+    [24, 14, -61],
+    [14, 12, -66],
+    [-10, 11, -68],
+    [-29, 9, -55],
+    [-38, 6, -37],
+    [-42, 5, -13],
+  ],
   40: [
     [1, 21, -28],
     [1, 21, -18],
@@ -99,6 +112,17 @@ const openings = {
     [7, 21, 20],
     [7, 21, -18],
   ],
+  42: [
+    [0, 19.9, 17],
+    [0, 19, 7],
+    [0, 16.5, 0.6],
+    [1.4, 13, -8],
+    [2, 9.8, -15],
+    [1.2, 16.4, 0],
+    [8, 13, -2.6],
+    [8.85, 6, -3.5],
+    [15, 10, -6],
+  ],
 };
 function point([x, depth, z]) {
   return new V(x, -depth, z);
@@ -106,7 +130,7 @@ function point([x, depth, z]) {
 
 // Try a direct leg first. Test candidate edges only when the search
 // actually visits them, so the mesh collider stays out of the frame loop.
-function plan(start, finish, openings, clear) {
+export function plan(start, finish, openings, clear) {
   const nodes = [finish, ...openings];
   const mid = start.clone().lerp(finish, 0.5);
   const side = new V(finish.z - start.z, 0, start.x - finish.x).normalize();
@@ -148,10 +172,8 @@ function plan(start, finish, openings, clear) {
   return [];
 }
 
-export function createTeam(site, floor, collide, nav, order) {
-  const goals = order.map((i) => point(site.points[i].slice(1)));
-  // Pass above the stern cannon. Its chart marker sits on the breech.
-  if (site.index === 11 && order.includes(3)) goals[order.indexOf(3)].y = -20.2;
+export function createTeam(site, floor, collide, nav, order, reefContact) {
+  const stops = scenicStops(site, order);
   const portals = (openings[site.index] ?? []).map(point);
 
   const swimmer = createSwimmer(1.37);
@@ -164,14 +186,26 @@ export function createTeam(site, floor, collide, nav, order) {
     attempted = new V();
   const velocity = new V(),
     water = new V(),
+    sheltered = new V(),
     surface = new V(),
     anchor = new V();
-  let count, path, held, watch, progress, line, ready, joined, waiting, look;
+  let index,
+    count,
+    path,
+    held,
+    watch,
+    progress,
+    line,
+    ready,
+    joined,
+    waiting,
+    look;
 
   function blocked(p, clearance = 0.68) {
     if (
       p.y < floor(p.x, p.z) + clearance ||
       p.y > 0.22 ||
+      reefContact?.contains?.(p) ||
       site.coastBlocked?.(p.x, p.z, 0.5) ||
       (p.y > -2 && nav.underHull?.(p.x, p.z))
     )
@@ -180,15 +214,51 @@ export function createTeam(site, floor, collide, nav, order) {
     collide(checked);
     return checked.distanceToSquared(p) > 1e-10;
   }
-  function clear(from, to) {
-    const n = Math.ceil(from.distanceTo(to) / (portals.length ? 0.24 : 0.45));
+  function clear(
+    from,
+    to,
+    clearance = 0.71,
+    sampleStep = portals.length ? 0.24 : 0.45,
+  ) {
+    const distance = from.distanceTo(to);
+    // After a slide along a wall, the next stroke can hit an obstruction
+    // closer than the first graph sample. Check that departure separately.
+    if (
+      distance > 0.04 &&
+      blocked(probe.lerpVectors(from, to, 0.04 / distance), clearance)
+    )
+      return false;
+    const n = Math.ceil(distance / sampleStep);
     for (let i = 1; i <= n; i++)
-      if (blocked(probe.lerpVectors(from, to, i / n), 0.71)) return false;
+      if (blocked(probe.lerpVectors(from, to, i / n), clearance)) return false;
     return true;
   }
 
+  // A marker can sit on the subject or below a colony's crown. Prefer
+  // water directly above it. Under an overhang, try the sides instead.
+  for (const stop of stops) {
+    const p = stop.position;
+    if (!blocked(p, 0.74)) continue;
+    search: for (let step = 1; step <= 8; step++) {
+      const r = 0.26 * step;
+      probe.set(p.x, p.y + r, p.z);
+      if (!blocked(probe, 0.74)) {
+        p.copy(probe);
+        break;
+      }
+      for (let i = 0; i < 8; i++) {
+        const h = (i * Math.PI) / 4;
+        probe.set(p.x + r * sin(h), p.y, p.z + r * cos(h));
+        if (!blocked(probe, 0.74)) {
+          p.copy(probe);
+          break search;
+        }
+      }
+    }
+  }
+
   function reset() {
-    count = held = watch = joined = 0;
+    index = count = held = watch = joined = 0;
     path = [];
     progress = Infinity;
     ready = false;
@@ -226,6 +296,28 @@ export function createTeam(site, floor, collide, nav, order) {
       }
     }
   }
+  function recover(p, end) {
+    // A cross-current can wedge the guide under a lip. Try a short back
+    // kick or a side step before resuming the route. Departure probes
+    // use the swimmer's actual clearance when already touching the bed.
+    const exits = [];
+    for (const axis of ["x", "z", "y"]) {
+      for (const sign of [-1, 1]) {
+        for (const distance of [2.4, 1.2, 0.45]) {
+          const q = p.clone();
+          q[axis] += distance * sign;
+          if (clear(p, q, 0.68, 0.06)) {
+            exits.push(q);
+            break;
+          }
+        }
+      }
+    }
+    if (!exits.length) return [];
+    return plan(p, end, [...exits, ...portals], (from, to) =>
+      from === p ? exits.includes(to) : clear(from, to),
+    );
+  }
   function route(p, dt, time, aboard) {
     if (!ready) {
       ready = true;
@@ -257,20 +349,27 @@ export function createTeam(site, floor, collide, nav, order) {
         line = null;
       else return line;
     }
-    const end = goals[min(count, goals.length - 1)];
-    if (count === goals.length) return end;
-    if (p.distanceToSquared(end) < 2.2 ** 2 && clear(p, end)) {
-      count++;
-      held = 4.6 + 1.63 * (1 + sin(3.7 * count + (site.index ?? 0)));
-      look = swimmer.heading;
+    if (held > 0 || index === stops.length) {
+      held = max(0, held - dt);
+      return stops[index - 1].position;
+    }
+    const stop = stops[index];
+    const end = stop.position;
+    const scenic = stop.yaw !== undefined;
+    if (
+      p.distanceToSquared(end) < (scenic ? 0.95 : 2.2) ** 2 &&
+      clear(p, end)
+    ) {
+      index++;
+      if (stop.landmark !== null) count++;
+      held =
+        (scenic ? 8.3 : 4.6) +
+        1.63 * (1 + sin(3.7 * index + (site.index ?? 0)));
+      look = stop.yaw ?? swimmer.heading;
       path = [];
       progress = Infinity;
       watch = 0;
       return end;
-    }
-    if (held > 0) {
-      held -= dt;
-      return goals[count - 1];
     }
     if (
       path.length > 1 &&
@@ -287,6 +386,7 @@ export function createTeam(site, floor, collide, nav, order) {
     watch += dt;
     if (!path.length || watch > 4) {
       path = clear(p, end) ? [end] : plan(p.clone(), end, portals, clear);
+      if (!path.length) path = recover(p, end);
       if (!path.length) path = [end];
       progress = Infinity;
       watch = 0;
@@ -294,33 +394,43 @@ export function createTeam(site, floor, collide, nav, order) {
     return path[0];
   }
 
-  function swim(p, goal, dt, current, time) {
+  function swim(p, goal, dt, current, time, regroup) {
     const s = swimmer;
     const dist = p.distanceTo(goal);
+    // Reducing the free-stream flow near the bottom leaves room to turn
+    // out from under a coral shelf instead of pinning a fin against it.
+    const bedClearance = p.y - floor(p.x, p.z);
+    if (bedClearance < 2.5 && !waiting)
+      current = sheltered
+        .copy(current)
+        .multiplyScalar(MathUtils.smoothstep(bedClearance, 0.42, 2.5));
     const pace = 1.06 + max(0, current.length() - 0.38) * 1.3;
-    const resting = (held > 0 || count === goals.length) && dist < 0.83;
+    const resting = (held > 0 || index === stops.length) && dist < 0.83;
     velocity
       .subVectors(goal, p)
       .multiplyScalar(1.13)
       .clampLength(0, waiting ? 0.37 : line ? 0.63 : pace * 0.83);
     // Rise early if a steep face interrupts a diagonal approach.
-    if (!waiting && dist > 1 && p.y < floor(p.x, p.z) + 0.87) {
+    if (!waiting && dist > 1 && bedClearance < 2.7) {
       const bed = max(
         floor(p.x, p.z),
-        floor(p.x + velocity.x, p.z + velocity.z),
+        floor(p.x + velocity.x * 1.4, p.z + velocity.z * 1.4),
       );
-      if (bed + 0.92 > p.y)
-        velocity.y = max(velocity.y, min(0.72, bed + 1.17 - p.y));
+      const margin = dist > 3 && reefContact ? 1.8 : 0.92;
+      if (bed + margin > p.y)
+        velocity.y = max(velocity.y, min(0.72, bed + margin + 0.25 - p.y));
     }
     velocity.sub(current);
     const h = s.heading;
     const horizontal = hypot(velocity.x, velocity.z);
     const yaw =
-      waiting || resting
-        ? look + 0.46 * sin(time * 0.67)
-        : horizontal > 0.13
-          ? bearing(velocity.x, velocity.z)
-          : h;
+      regroup && !resting
+        ? bearing(regroup.x - p.x, regroup.z - p.z)
+        : waiting || resting
+          ? look + (waiting ? 0.46 : 0.22) * sin(time * 0.67)
+          : horizontal > 0.13
+            ? bearing(velocity.x, velocity.z)
+            : h;
     // Allow the same breath cycle as the player during a hover.
     if (resting && Math.abs(velocity.y) < 0.14) velocity.y = 0;
     const forward = velocity.x * sin(h) - velocity.z * cos(h);
@@ -332,7 +442,7 @@ export function createTeam(site, floor, collide, nav, order) {
       dt,
       yaw,
       resting
-        ? -0.34 + 0.08 * sin(0.9 * time)
+        ? (stops[index - 1].pitch ?? -0.34) + 0.08 * sin(0.9 * time)
         : clamp(velocity.y * 0.6, -0.51, 0.48),
       clamp(forward / (pace * (forward < 0 ? 0.46 : 0.92)), -0.77, 1),
       clamp(across / (pace * 0.52), -0.94, 0.94),
@@ -340,7 +450,10 @@ export function createTeam(site, floor, collide, nav, order) {
       pace,
       current,
     );
-    nav.clearHull?.(p, old, dt, pace);
+    // Keep the normal stroke and turn animation while holding station. A
+    // returning diver can aim at one stable point even in a strong flow.
+    if (regroup) p.copy(old);
+    else nav.clearHull?.(p, old, dt, pace);
     if (blocked(p)) {
       attempted.copy(p);
       p.copy(old);
@@ -365,17 +478,29 @@ export function createTeam(site, floor, collide, nav, order) {
     current = water,
     _heading,
     aboard = positions[1].y > 0.25,
+    waitingForPlayer = false,
   ) {
     const p = positions[0];
     const n = max(1, Math.ceil(dt * 30));
     for (let k = 1; k <= n; k++) {
       const t = time - dt + (dt * k) / n;
-      const goal = route(p, dt / n, t, aboard);
-      swim(p, goal, dt / n, current, t);
+      const regroup = waitingForPlayer && !aboard ? positions[1] : null;
+      const goal = regroup ? p : route(p, dt / n, t, aboard);
+      swim(p, goal, dt / n, current, t, regroup);
     }
     return poses;
   }
   return {
+    portals,
+    stops,
+    clear,
+    blocked,
+    get index() {
+      return index;
+    },
+    get holding() {
+      return held > 0 || index === stops.length;
+    },
     step,
     reset,
     get target() {
@@ -385,7 +510,7 @@ export function createTeam(site, floor, collide, nav, order) {
       return count;
     },
     get complete() {
-      return count === order.length;
+      return index === stops.length;
     },
   };
 }

@@ -1,4 +1,4 @@
-import { lineFoot } from "./approach.js";
+import { buoyTop, lineFoot, secondaryLineFoot } from "./approach.js";
 import * as THREE from "three";
 import { generator } from "../environment/terrain.js";
 import { hullColonies } from "./wrecks/growth.js";
@@ -649,15 +649,45 @@ function chumphon(ctx) {
   );
 }
 
+// Keep the wreck buoys on their own bases. Raycasting them onto the steel
+// would reattach the cables to the hull when the model changes.
+function seabedBlock(solid, decor, floor, [x, z], count) {
+  const y = floor(x, z);
+  for (let i = 0; i < count; i++) {
+    const dx = x + (i - (count - 1) / 2) * 1.18;
+    const top = floor(dx, z) + 0.8;
+    const block = new THREE.BoxGeometry(1, 1, 1, 5, 5, 5);
+    block.rotateY(Math.sin(i * 4 + x) * 0.09).translate(dx, top - 0.5, z);
+    solid.add(block, (c, a, b, d) =>
+      c
+        .set(0x818479)
+        .multiplyScalar(
+          0.8 +
+            0.15 * Math.sin(a * 17 + b * 3) +
+            0.09 * Math.sin(d * 13 + a * 8),
+        ),
+    );
+    decor.add(
+      new THREE.TorusGeometry(0.115, 0.033, 6, 14).translate(dx, top + 0.01, z),
+      0x876543,
+    );
+    if (dx !== x)
+      tube(decor, vec(dx, top + 0.09, z), vec(x, y + 1.6, z), 0.035, 0x86735e);
+  }
+  return y + 0.8;
+}
+
 function moorings(decor, rocks, floor, locations) {
-  for (const [x, z] of locations) {
+  for (const [x, z, blockTop] of locations) {
     // Attach to the roof of the western arch, never through the passage.
     const ray = new THREE.Raycaster(vec(x, 0, z), vec(0, -1, 0));
     const hit = rocks ? ray.intersectObject(rocks, false)[0] : null;
-    const y = Math.max(floor(x, z), hit?.point.y ?? -Infinity);
+    const y = blockTop ?? Math.max(floor(x, z), hit?.point.y ?? -Infinity);
     if (y > -2.1) continue;
-    const base = new THREE.CylinderGeometry(0.32, 0.49, 0.58, 10);
-    decor.add(base.translate(x, y - 0.09, z), 0x67726a);
+    if (blockTop == null) {
+      const base = new THREE.CylinderGeometry(0.32, 0.49, 0.58, 10);
+      decor.add(base.translate(x, y - 0.09, z), 0x67726a);
+    }
     for (let i = 0; i < 5; i++) {
       const link = new THREE.TorusGeometry(0.094, 0.026, 5, 12);
       link
@@ -666,10 +696,11 @@ function moorings(decor, rocks, floor, locations) {
         .translate(x, y + 0.19 + i * 0.19, z);
       decor.add(link, 0xa48d74);
     }
+    const [bx, bz] = buoyTop([x, z]);
     const line = new THREE.QuadraticBezierCurve3(
       vec(x, y + 1.01, z),
       vec(x + 1.32, y * 0.5, z + 0.77),
-      vec(x + 0.49, -0.17, z + 0.28),
+      vec(bx, -0.17, bz),
     );
     const rope = new THREE.TubeGeometry(
       line,
@@ -1450,7 +1481,22 @@ export function createLandmarks(scene, site, floor, random) {
   const fittings = cabins ? batch(scene, null) : null;
   build({ solid, decor, random, fittings }, floor);
   if (cabins) fitCabins(site.index, solid, fittings, tube);
+  const second = secondaryLineFoot(site);
+  const top =
+    second &&
+    seabedBlock(solid, decor, floor, anchor, site.index === 11 ? 3 : 1);
+  const other = second && seabedBlock(solid, decor, floor, second, 1);
   const rocks = solid.commit();
+  if (second) {
+    const marker = batch(scene, null);
+    if (site.index === 40)
+      descentBuoy(scene, batch(scene, null), tube, anchor, top);
+    else moorings(marker, null, floor, [[...anchor, top]]);
+    moorings(marker, null, floor, [[...second, other]]);
+    const lines = marker.commit();
+    lines.name = "Off-wreck descent lines";
+    lines.layers.enable(1);
+  }
   if (site.index === 42) rocks.material.userData.caveWall = true;
   if (site.index === 45) rocks.layers.enable(1);
   if ([3, 6, 7, 14, 19, 21, 23, 24, 41, 43, 45, 46, 47].includes(site.index))
@@ -1476,12 +1522,9 @@ export function createLandmarks(scene, site, floor, random) {
     navalEnsign(scene);
     moorings(decor, rocks, floor, [[0, -31], anchor]);
   }
-  if (site.index === 11) moorings(decor, rocks, floor, [[1.9, -17], anchor]);
   if (site.index === 40) {
     agedHull(rocks.material);
     hullColonies(scene, rocks.geometry, random, site.index);
-    descentBuoy(scene, batch(scene, null), tube);
-    moorings(decor, rocks, floor, [[1, 28]]);
   }
   if (
     anchor &&

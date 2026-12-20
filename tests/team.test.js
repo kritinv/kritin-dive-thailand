@@ -9,6 +9,7 @@ import { defaults } from "../src/controls/conditions.js";
 import { createLandmarks } from "../src/sites/landmarks.js";
 import { sites } from "../src/sites/sites.js";
 import { routes } from "../src/sites/routes.js";
+import { specials } from "../src/sites/views.js";
 
 function entry([x, z]) {
   return [new Vector3(x - 2.4, -0.29, z + 14), new Vector3(x, 2.8, z + 8.4)];
@@ -78,6 +79,47 @@ test("the guide clears a ledge along the line and turns independently of the pla
   assert.ok(descended && team.complete);
 });
 
+test("a regroup freezes the route in flowing water, then the guide resumes above the coral", () => {
+  const site = { points: [["Reef", 12, 9, 0]] };
+  const colony = new Vector3(12, -9, 0);
+  const contact = { contains: (p) => p.distanceTo(colony) < 0.45 };
+  const team = createTeam(
+    site,
+    () => -25,
+    () => {},
+    {},
+    [0],
+    contact,
+  );
+  const guide = new Vector3(0, -9, 0),
+    diver = new Vector3(1, -8, 7);
+  const flow = new Vector3(0.2, 0, 0.17);
+  const step = (t, wait) =>
+    team.step(1 / 30, t / 30, [guide, diver], 1, flow, 0, false, wait)[0];
+  assert.ok(team.blocked(colony));
+  assert.ok(team.stops[0].position.y > colony.y);
+  assert.ok(team.clear(guide, team.stops[0].position, 0.55, 0.14));
+  for (let i = 0; i < 100; i++) step(i, false);
+  const start = guide.clone();
+  const phase = step(100, true).stroke.phase;
+  for (let i = 101; i < 700; i++) {
+    step(i, true);
+    assert.ok(guide.equals(start));
+    assert.equal(team.index, 0);
+  }
+  assert.ok(step(700, true).stroke.phase > phase);
+  for (let i = 701; i < 1900; i++) {
+    step(i, false);
+    assert.ok(!contact.contains(guide));
+  }
+  assert.ok(team.complete && team.holding);
+  assert.equal(team.index, 1);
+  assert.ok(diver.equals(new Vector3(1, -8, 7)));
+  team.reset();
+  assert.ok(!team.holding);
+  assert.equal(team.index, 0);
+});
+
 // Integrate the same floor, solid hulls, navigable openings, boat position
 // and current presets used in the game, without the shoreline renderer.
 for (const source of sites) {
@@ -92,6 +134,18 @@ for (const source of sites) {
     const nav = createNavigation(site, floor, collide, scene);
     const { order } = routes[site.index],
       team = createTeam(site, floor, collide, nav, order);
+    const [, , , , heading, pitch] = specials[site.index];
+    assert.ok(
+      team.stops.some((stop) => stop.yaw === heading && stop.pitch === pitch),
+      "includes the site's signature viewpoint",
+    );
+    const names = team.stops.map((stop) => stop.name);
+    assert.ok(names.every(Boolean));
+    assert.equal(new Set(names).size, names.length);
+    assert.deepEqual(
+      team.stops.filter((s) => s.landmark !== null).map((s) => s.landmark),
+      order,
+    );
     const positions = entry(nav.buoy),
       [guide, player] = positions;
     const old = guide.clone(),
@@ -102,6 +156,8 @@ for (const source of sites) {
       flow = new Vector3();
     const dt = 1 / 30;
     let previousHeading,
+      arrived = 0,
+      holdUntil = -Infinity,
       lastStop = -Infinity;
     const visited = [];
     for (let frame = 0; frame < 800 * 30 && !team.complete; frame++) {
@@ -113,6 +169,15 @@ for (const source of sites) {
       flow.set(Math.sin(a) * speed, 0, -Math.cos(a) * speed);
       const target = team.target;
       const [pose] = team.step(dt, t, positions, 1, flow, 0, aboard);
+      if (team.index !== arrived) {
+        const stop = team.stops[arrived++];
+        assert.equal(team.index, arrived);
+        assert.ok(team.holding);
+        const scenic = stop.yaw !== undefined;
+        assert.ok(guide.distanceTo(stop.position) < (scenic ? 1.05 : 2.3));
+        holdUntil = t + (scenic ? 8 : 4);
+      }
+      if (t < holdUntil) assert.ok(team.holding, "pauses at each stop");
       assert.ok(player.equals(manual));
       assert.ok(guide.distanceTo(old) < dt * 3, "continuous motion");
       if (previousHeading != null)
@@ -138,6 +203,7 @@ for (const source of sites) {
       }
     }
     assert.deepEqual(visited, order);
-    assert.ok(team.complete);
+    assert.equal(arrived, team.stops.length);
+    assert.ok(team.complete && team.holding);
   });
 }

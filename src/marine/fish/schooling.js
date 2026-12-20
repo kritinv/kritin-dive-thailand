@@ -34,6 +34,7 @@ export function formSchool(fish, radius, spread, speed, cadence, seed, ribbon) {
       alarm: 0,
       scatterSide: 0,
       scatterUp: 0,
+      scatterAlong: 0,
       fleeSide: 0,
       fleeUp: 0,
       dart: 0,
@@ -138,7 +139,7 @@ export function steerSchool(group, time, count) {
   const response = 2.4 + 1.93 * group.cadence;
   const blend = 1 - exp(-dt * response * 1.93);
   const drag = exp(-dt * 3.16);
-  const scatterDrag = exp(-dt * 1.18);
+  const scatterDrag = exp(-dt * 1.24);
   const cruise = group.speed * 0.57;
   for (let i = 0; i < count; i++) {
     const f = group.fish[i];
@@ -148,6 +149,7 @@ export function steerSchool(group, time, count) {
     f.alarm *= drag;
     f.scatterSide *= scatterDrag;
     f.scatterUp *= scatterDrag;
+    f.scatterAlong *= scatterDrag;
     f.vSide +=
       (clamp(response * (f.targetSide - f.sway), maxSpeed) - f.vSide) * blend;
     f.vUp +=
@@ -195,22 +197,46 @@ export function cruiseClock(group, time, feeding) {
   return group.travel;
 }
 
-// Project an expanding front into the fish's frame. Near its centre the
-// initial phase breaks ties, splitting the school in both directions.
+// Split away from the jet axis, not the advancing centre of the sphere.
+// A broadside school must also split along its swim lane, or fish would
+// only move toward/away from the eye while their silhouettes stayed put.
 export function scatter(f, x, y, z, sb, cb, pulse, dt) {
   const dx = x - pulse.center.x,
     dy = y - pulse.center.y,
     dz = z - pulse.center.z;
-  const d2 = (dx * dx + dy * dy + dz * dz) / (pulse.radius * pulse.radius);
-  if (d2 >= 1 || dt <= 0) return;
-  const force = pulse.power * (1 - d2);
-  const tangent = Math.tanh((dx * sb - dz * cb) * 3 + 0.69 * Math.sin(f.phase));
-  const lift = Math.tanh(dy * 2 + 0.31 * Math.cos(f.phase));
+  const radius2 = pulse.radius * pulse.radius;
+  const d2 = dx * dx + dy * dy + dz * dz;
+  if (d2 >= radius2 || dt <= 0) return;
+  const { forward, origin } = pulse;
+  const axial = dx * forward.x + dy * forward.y + dz * forward.z;
+  if (
+    (x - origin.x) * forward.x +
+      (y - origin.y) * forward.y +
+      (z - origin.z) * forward.z <=
+    0
+  )
+    return;
+  const radialX = dx - axial * forward.x;
+  const radialY = dy - axial * forward.y;
+  const radialZ = dz - axial * forward.z;
+  const force = min(1, pulse.power * (1 - d2 / radius2));
+  // Vary the initial escape angle even for fish directly on the axis.
+  const tangent = Math.tanh(
+    (radialX * sb - radialZ * cb) * 3 + 0.42 * Math.sin(f.phase),
+  );
+  const lift = Math.tanh(radialY * 2.2 + 0.54 * Math.cos(f.phase));
+  const along = Math.tanh(
+    (radialX * cb + radialZ * sb) * 2.6 + 0.48 * Math.sin(1.7 * f.phase),
+  );
+  const burst =
+    (dt * force * 3.55) /
+    Math.max(1, sqrt(tangent * tangent + along * along + lift * lift));
   f.fleeSide = force * tangent;
   f.fleeUp = force * lift;
   f.alarm = max(f.alarm, force);
-  f.scatterSide += dt * force * 2.8 * tangent;
-  f.scatterUp += dt * force * 1.8 * lift;
+  f.scatterSide = clamp(f.scatterSide + burst * tangent, 1.9);
+  f.scatterUp = clamp(f.scatterUp + burst * 0.73 * lift, 1.25);
+  f.scatterAlong = clamp(f.scatterAlong + burst * along, 1.9);
 }
 
 // Track the final centres, including curvature, neighbour separation,

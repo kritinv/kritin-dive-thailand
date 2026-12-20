@@ -19,6 +19,7 @@ const icons = {
 };
 const controls = [
   ["Swim", "W A S D"],
+  ["Follow dive lead", "P"],
   ["Ascend / descend", "E / Q or ↑ ↓"],
   ["Look around", "Drag"],
   ["Turn / tilt", "← → / I K"],
@@ -31,6 +32,7 @@ const controls = [
   ["Drop / recover regulator", "N"],
   ["Flood / clear mask", "U"],
   ["Save photo / log", "C / J"],
+  ["Fish log", "Shift + J"],
   ["Copy dive link", "Y"],
   ["Hide display", "H"],
   ["Site / chart", "M / T"],
@@ -60,6 +62,8 @@ export function showPause(
     hp,
     menu,
     board,
+    toggleAutopilot,
+    following,
     jumpToBoat,
     conditions,
     share,
@@ -125,6 +129,13 @@ export function showPause(
     }
     button("log", "Dive log", ended ? "" : "J", () => menu("log"));
     if (!ended) button("gear", "Dive gear", "O", () => menu("gear"));
+    if (!ended && toggleAutopilot)
+      button(
+        "play",
+        following ? "Stop autopilot" : "Start autopilot",
+        "P",
+        toggleAutopilot,
+      );
     button("restart", "Restart dive", "", restart);
     footer.replaceChildren();
     if (!ended) {
@@ -152,7 +163,9 @@ export function showPause(
         )
         .filter(([, key]) => key !== "7 / 8 / 9" || site.index === 40)
         .concat(
-          site.index === 42 ? [["Cup wall / cave / window", "7 / 8 / 9"]] : [],
+          site.index === 42
+            ? [["Cup wall / cave / Light Cave", "7 / 8 / 9"]]
+            : [],
         )
         .map(([label, key]) => "<div>" + label + "<kbd>" + key + "</kbd></div>")
         .join("") +

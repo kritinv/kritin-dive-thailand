@@ -102,7 +102,7 @@ const marks = {
   plain: ".14*smoothstep(-.08,.09,y)",
 };
 
-function livery(body, accent, mark, h, w, detail) {
+export function livery(body, accent, mark, h, w, detail) {
   let field = marks[mark];
   const count = parseInt(mark.match(/\d+/)?.[0], 10);
   if (mark.startsWith("bars"))

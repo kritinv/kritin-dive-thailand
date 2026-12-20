@@ -36,7 +36,7 @@ export function reefContact(colonies, meshes) {
   }
   // Project only the incoming part of the step onto the tangent.
   // Never eject a player using a close-up camera inside a colony.
-  return function resolve(p, previous) {
+  function resolve(p, previous) {
     for (let pass = 0; pass < 2; pass++) {
       const near = cells.get(key(cell(p.x), cell(p.z)));
       if (!near) return;
@@ -61,5 +61,20 @@ export function reefContact(colonies, meshes) {
         p.z += nz * push;
       }
     }
+  }
+  // Routing must test the same crowns as a swimming diver, without
+  // displacing the sample point or requiring a previous frame.
+  resolve.contains = (p) => {
+    const near = cells.get(key(cell(p.x), cell(p.z)));
+    if (!near) return false;
+    for (const b of near) {
+      const y = (p.y - b.y) / b.ry;
+      if (Math.abs(y) >= 1) continue;
+      const x = (p.x - b.x) / b.rx,
+        z = (p.z - b.z) / b.rz;
+      if (x * x + y * y + z * z < 1) return true;
+    }
+    return false;
   };
+  return resolve;
 }

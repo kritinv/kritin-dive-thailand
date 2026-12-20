@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { packPhotos } from "./scripts/photo-pack.js";
+import { fieldPhotos } from "./src/ui/field-photos.js";
 import { sites } from "./src/sites/sites.js";
 import { build } from "esbuild";
 import { readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
@@ -32,7 +34,25 @@ for (const site of sites) {
   if (!previews[site.index])
     throw new Error("Missing preview for " + site.name);
 }
+const inlinePhotos = [];
+const photoIndex = packPhotos(
+  fieldPhotos,
+  web
+    ? asset
+    : (_, bytes) => {
+        const id = "photo-pack-" + inlinePhotos.length;
+        inlinePhotos.push(
+          '<script type="application/octet-stream" id="' +
+            id +
+            '">' +
+            bytes.toString("base64") +
+            "</script>",
+        );
+        return "#" + id;
+      },
+);
 const bundle = await build({
+  define: { __PHOTO_INDEX__: JSON.stringify(photoIndex) },
   entryPoints: ["src/game.js"],
   bundle: true,
   loader: { ".jpg": web ? "file" : "dataurl", ".txt": "text" },
@@ -114,6 +134,7 @@ if (web) {
       throw new Error("Missing hosted texture: " + input);
   }
 } else {
+  result = result.replace("<body>", () => "<body>" + inlinePhotos.join(""));
   result = result.replace("/* CODE */", () =>
     main.text.replace(/<\/script/gi, "<\\/script"),
   );

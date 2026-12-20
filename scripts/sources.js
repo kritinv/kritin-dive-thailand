@@ -129,7 +129,8 @@ function collect(file) {
 for (const f of readdirSync("docs").sort())
   if (f.endsWith(".md") && f !== "sources.md") collect("docs/" + f);
 for (const f of readdirSync("src", { recursive: true }).sort())
-  if (f.endsWith(".js")) collect("src/" + f);
+  // The photo register records each contributor and license separately.
+  if (f.endsWith(".js") && f !== "ui/fish-photos.js") collect("src/" + f);
 addGuideCoverage(texts, coverage, sites);
 const records = [...index].sort(([a], [b]) => a.localeCompare(b, "en"));
 const sampled = records.filter(([, v]) => v.observed).length;

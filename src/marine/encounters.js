@@ -90,7 +90,7 @@ function chance(id, month, name, kind) {
 // Changing season re-evaluates the same draws. A new dive gets a new seed.
 export function createEncounters(site, settings, random = Math.random) {
   const id = site.index;
-  function group(name, capacity, kind = "school") {
+  function group(name, capacity, kind = "school", likelihood) {
     const roll = random(),
       cluster = random(),
       offset = random();
@@ -106,7 +106,7 @@ export function createEncounters(site, settings, random = Math.random) {
       if (settings.showcase) return true;
       if (month !== settings.month) {
         month = settings.month;
-        selected = chance(id, month, name, kind);
+        selected = likelihood ?? chance(id, month, name, kind);
       }
       return (shelters ? shelters[i] : roll) < selected;
     }

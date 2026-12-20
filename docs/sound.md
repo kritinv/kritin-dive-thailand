@@ -8,7 +8,11 @@ The regulator draws air through several resonant filters. Short clicks mark the 
 
 Seven different draws and exhausts form a 39.9-second loop. Each breath lasts 5.7 seconds so the exhaust starts with the player's visible plume at 2.65 seconds. The exhaust trails off after the last visible release at 4.49 seconds. On submerging, the player hears the current phase of the dive clock. A crossfade corrects drift greater than 210 milliseconds, including after a restart.
 
-The surface mix uses waves, wake and two engine voices driven by boat RPM. Underwater, these fade away to a quiet 280 Hz low-pass sea bed beneath the regulator. The water-entry splash is a separate, brief sound.
+The speaker starts enabled. The first interaction unlocks sound. The speaker remembers a muted setting on this device. Entering a menu suspends playback.
+
+On deck the sound follows footfalls and engine speed. A splash marks water entry. Underwater the surface mix fades to a low rumble beneath the regulator. The [surroundings mixer](../src/divers/soundscape.js) uses the actual distance to the floor, side walls and overhead geometry. Reef snaps grow more distinct near the bottom. Close walls add reflections, with a brighter return and occasional creaking near enclosed steel. The guide’s quieter exhaust moves across the stereo field as you turn and softens when geometry blocks the path. Fin wash follows stroke phase and current. Pushing water adds a short rush.
+
+The soundscape is synthesized. No individual dive site has measured impulse responses or a recorded sound survey in this build.
 
 ## Visible exhaust
 

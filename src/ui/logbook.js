@@ -14,6 +14,9 @@ try {
       duration: Number.isFinite(entry.duration) ? entry.duration : undefined,
       deepest: Number.isFinite(entry.deepest) ? entry.deepest : 0,
       subject: typeof entry.subject === "string" ? entry.subject : undefined,
+      inspected: Array.isArray(entry.inspected)
+        ? entry.inspected.filter((name) => typeof name === "string")
+        : [],
       species: Array.isArray(entry.species)
         ? entry.species.filter((name) => typeof name === "string")
         : [],
@@ -24,6 +27,15 @@ const memory = {};
 
 export function logEntry(site) {
   return (entries[site.index] ??= {});
+}
+export function recordInspection(site, name) {
+  const entry = logEntry(site);
+  entry.inspected ??= [];
+  if (!name || entry.inspected.includes(name)) return;
+  entry.inspected.push(name);
+  try {
+    localStorage.setItem(key, JSON.stringify(entries));
+  } catch {}
 }
 export function recordDive(site, found, maxDepth, elapsed) {
   const log = logEntry(site);

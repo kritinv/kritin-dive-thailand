@@ -1,4 +1,6 @@
 import { losinFish } from "../src/marine/fish/losin/index.js";
+import { guideFishes } from "../src/marine/fish/guide/index.js";
+import { reefSpecialists } from "../src/marine/fish/reef-specialists/index.js";
 import { checklist } from "../src/marine/fish/checklist/index.js";
 import { regionalFishes } from "../src/marine/fish/regional/index.js";
 import { barracudas } from "../src/marine/fish/barracudas/index.js";
@@ -187,6 +189,8 @@ function report(results) {
     ...regionalFishes,
     ...checklist,
     ...losinFish,
+    ...reefSpecialists,
+    ...guideFishes,
   ];
   const placedCorals = new Set(results.flatMap((s) => [...s.corals]));
   const missingFish = additions.filter((f) => !regionalFish.has(f.name));

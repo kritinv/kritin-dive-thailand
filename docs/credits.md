@@ -7,6 +7,7 @@
 - [Coralline cover](../assets/textures/coralline.jpg) is an original generated texture made with OpenAI image generation. The renderer projects it across the limestone and reef surfaces. Gallery photographs were visual references only.
 - The renderer uses [Three.js](https://threejs.org/) under MIT. [Manrope](https://fontsource.org/fonts/manrope), [Barlow](https://fontsource.org/fonts/barlow) and [Barlow Condensed](https://fontsource.org/fonts/barlow-condensed) are distributed by Fontsource under the SIL Open Font License. The offline build includes the package license texts.
 - Previews are game renders. Fish, reef colonies, divers, boats, wrecks and island scenery are procedural models. Breathing sounds are synthesized. Public film and photographic references remain with their creators. The source package includes observations and links.
+- Fish log portraits are separate from the rendered previews. The [photograph register](photographs.csv) credits each contributor and links to the source and license for each local JPEG. The [checklist](field-log.csv) associates records with portraits and game sites. Photos may be resized or recompressed for the game.
 
 ## Interpreting the references
 

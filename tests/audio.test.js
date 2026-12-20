@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { Vector3 } from "three";
 import { createSound, renderRegulator } from "../src/divers/breathing.js";
+import { surroundings } from "../src/divers/soundscape.js";
 
 function rms(samples) {
   let sum = 0;
@@ -47,6 +49,8 @@ class Graph {
   currentTime = 0;
   sources = [];
   oscillators = [];
+  pans = [];
+  delays = [];
   destination = {};
   node() {
     const param = () => ({
@@ -64,6 +68,8 @@ class Graph {
       gain: param(),
       frequency: param(),
       playbackRate: param(),
+      pan: param(),
+      delayTime: param(),
       outputs: [],
       connect(target) {
         this.outputs.push(target);
@@ -94,6 +100,16 @@ class Graph {
   createGain() {
     return this.node();
   }
+  createDelay() {
+    const delay = this.node();
+    this.delays.push(delay);
+    return delay;
+  }
+  createStereoPanner() {
+    const pan = this.node();
+    this.pans.push(pan);
+    return pan;
+  }
   createBiquadFilter() {
     return this.node();
   }
@@ -109,7 +125,7 @@ class Graph {
   }
 }
 
-test("regulator re-enters on the dive clock and dominates the submerged mix", (t) => {
+function recordAudio(t) {
   const graph = new Graph();
   const previous = globalThis.AudioContext;
   globalThis.AudioContext = class {
@@ -121,6 +137,11 @@ test("regulator re-enters on the dive clock and dominates the submerged mix", (t
     if (previous) globalThis.AudioContext = previous;
     else delete globalThis.AudioContext;
   });
+  return graph;
+}
+
+test("regulator re-enters on the dive clock and dominates the submerged mix", (t) => {
+  const graph = recordAudio(t);
   const sound = createSound();
   sound.play(0, true);
   sound.mix(true, 2100, 0);
@@ -174,4 +195,85 @@ test("regulator re-enters on the dive clock and dominates the submerged mix", (t
   assert.equal(graph.sources.at(-1), breathing);
   sound.mix(false, 0, 3, false);
   assert.deepEqual(graph.sources.at(-1).started, [graph.currentTime, 3]);
+});
+
+test("reefs, overhangs and intervening bulkheads affect the sound at the listener", () => {
+  const env = {
+    site: { index: 40, maxDepth: 27 },
+    diver: new Vector3(0, -20, 0),
+    guide: new Vector3(4, -20, 0),
+    floor: () => -27,
+  };
+  const open = surroundings(env);
+  assert.equal(open.enclosure, 0);
+  assert.equal(open.occluded, false);
+  const reef = surroundings({ ...env, floor: () => -21 });
+  assert.ok(reef.reef > open.reef);
+  env.collide = (p) => {
+    if (Math.abs(p.x - 2) < 0.5) p.x = 1.5;
+    if (Math.abs(p.y + 18) < 0.5) p.y = -18.5;
+  };
+  const hold = surroundings(env);
+  assert.ok(hold.enclosure > 0.35 && hold.occluded && hold.metal);
+  assert.deepEqual(env.guide.toArray(), [4, -20, 0]);
+  assert.deepEqual(env.diver.toArray(), [0, -20, 0]);
+});
+
+test("footfalls, water push, fin strokes and the guide follow the dive", (t) => {
+  const graph = recordAudio(t);
+  const sound = createSound();
+  const env = {
+    aboard: true,
+    deck: { phase: 0, effort: 0.86 },
+    site: { index: 42, maxDepth: 24 },
+    diver: new Vector3(0, -16, 0),
+    guide: new Vector3(2, -16, 0),
+    heading: 0,
+    stroke: { phase: 0 },
+    speed: 0,
+    current: 0,
+    floor: () => -17,
+  };
+  const mix = () => sound.mix(env.aboard, 0, graph.currentTime, false, env);
+  mix();
+  mix();
+  assert.equal(graph.sources.length, 2, "one deck impact on this foot");
+  env.deck.phase = Math.PI;
+  mix();
+  assert.equal(graph.sources.length, 3);
+  const [surf, first, second] = graph.sources;
+  assert.ok(first.outputs[0].outputs[0].pan.value > 0);
+  assert.ok(second.outputs[0].outputs[0].pan.value < 0);
+  env.aboard = false;
+  graph.currentTime = 2;
+  mix();
+  const [, , , breath, reef, partner] = graph.sources;
+  assert.equal(partner.buffer, breath.buffer);
+  assert.deepEqual(partner.started, [2, 2 + 1.38]);
+  const guide = partner.outputs[0].outputs[0];
+  const panner = guide.outputs[0].outputs[0];
+  const fins = surf.outputs[2].outputs[0];
+  assert.equal(fins.gain.value, 0);
+  assert.ok(panner.pan.value > 0.7);
+  assert.ok(guide.gain.value > 0 && guide.gain.value < 0.25);
+  assert.ok(reef.outputs[0].gain.value > 0.08);
+  assert.equal(graph.delays.length, 2);
+  env.heading = Math.PI;
+  env.speed = 1;
+  env.stroke.phase = Math.PI / 2;
+  graph.currentTime = 3;
+  mix();
+  assert.ok(fins.gain.value > 0.08 && panner.pan.value < -0.7);
+  assert.equal(graph.sources.at(-1), partner, "no ongoing source churn");
+  env.guide.x = 30;
+  mix();
+  assert.ok(partner.stopped > graph.currentTime);
+  sound.push();
+  const push = graph.sources.at(-1);
+  assert.ok(!push.loop && push.buffer.duration < 1);
+  assert.ok(rms(push.buffer.getChannelData(0)) > 0.03);
+  env.aboard = true;
+  mix();
+  assert.ok(reef.stopped > graph.currentTime);
+  assert.equal(fins.gain.value, 0);
 });

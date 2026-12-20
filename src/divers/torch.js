@@ -70,6 +70,8 @@ export function createTorch(scene, hand) {
         )
         .applyQuaternion(direction)
         .add(eyes);
+      if (scene.userData.pulse?.wrist)
+        body.position.copy(scene.userData.pulse.wrist);
       if (macro)
         body.position
           .set(0.11, -0.095, -0.04)

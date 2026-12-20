@@ -3,7 +3,7 @@ import { regionalFish } from "./anatomy.js";
 // Satapoomin (2011), PDF p. 40. See docs/regional-fishes.md.
 export default regionalFish({
   name: "Bluefin unicornfish",
-  scientificName: "Naso caeruleocauda",
+  scientificName: "Naso caeruleacauda",
   shape: "tang",
   proportions: [0.976, 1.011],
   body: "#485363",

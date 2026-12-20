@@ -1,4 +1,6 @@
+import { guideFishes } from "./guide/index.js";
 import { losinFish } from "./losin/index.js";
+import { reefSpecialists } from "./reef-specialists/index.js";
 import { checklist } from "./checklist/index.js";
 import { regionalFishes } from "./regional/index.js";
 import { barracudas } from "./barracudas/index.js";
@@ -200,6 +202,8 @@ const residents = [
   ...regionalFishes,
   ...checklist,
   ...losinFish,
+  ...reefSpecialists,
+  ...guideFishes,
 ];
 residents.forEach((species, style) => {
   species.style = style;
@@ -279,7 +283,9 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
       species.period > 2 ? 0x263138 : residentFish ? 0x48564c : 0x8299a2,
   });
   material.customProgramCacheKey = () =>
-    residentFish ? "reef-fish-" + bankOf(species) : species.name;
+    residentFish && !spine && !species.wings
+      ? "reef-fish-" + bankOf(species)
+      : species.name;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.swimTime = clock;
     shader.uniforms.chaseCamera = chaseCamera;
@@ -300,7 +306,7 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
         species.spine.finLength +
         ";\n";
       swim = sharkSwim;
-    } else if (species === ray) {
+    } else if (species === ray || species.wings) {
       swim = mantaSwim;
     } else {
       shader.uniforms.gait = {

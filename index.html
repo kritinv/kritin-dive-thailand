@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
     />
-    <title>Kritin Dive · 19</title>
+    <title>Kritin Dive · 22</title>
     <style>
       /* STYLE */
     </style>
@@ -18,10 +18,12 @@
       <div id="wetLens" hidden aria-hidden="true"></div>
       <div id="impact" aria-hidden="true"></div>
       <section id="hud">
-        <aside id="identification" hidden><strong></strong><em></em><span></span><small></small></aside>
+        <aside id="identification" hidden>
+          <strong></strong><em></em><span></span><small></small>
+        </aside>
         <button
           id="place"
-          title="Choose dive site"
+          title="Choose dive site (M)"
           aria-label="Choose dive site"
         >
           <span><small id="location"></small><strong id="title"></strong></span>
@@ -30,8 +32,15 @@
         <canvas id="compass" width="620" height="118"></canvas>
         <div id="followLife" hidden aria-hidden="true"></div>
         <nav>
-          <button id="findLife" title="Find wildlife (/)" aria-label="Find wildlife">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6M6 10q4-5 9 0-5 5-9 0l-1-1v2z"/></svg>
+          <button
+            id="findLife"
+            title="Find wildlife (/)"
+            aria-label="Find wildlife"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.9" />
+              <path d="m15 15 6 6M6 10q4-5 9 0-5 5-9 0l-1-1v2z" />
+            </svg>
           </button>
           <button
             id="settings"
@@ -58,7 +67,11 @@
               />
             </svg>
           </button>
-          <button id="light" title="Dive light (L) · Aim with pointer" aria-label="Dive light">
+          <button
+            id="light"
+            title="Dive light (L) · Aim with pointer"
+            aria-label="Dive light"
+          >
             <svg viewBox="0 0 24 24">
               <path
                 d="m3 17 7-7 4 4-7 7ZM10 10l1-4 7 7-4 1M17 7l4-4m-2 7 4-1m-9-4 1-4"
@@ -75,12 +88,13 @@
           </button>
           <button
             id="audio"
+            aria-pressed="true"
             title="Toggle engine and dive audio"
             aria-label="Toggle engine and dive audio"
           >
             <svg viewBox="0 0 24 24">
               <path d="M3 9h4l5-4v14l-5-4H3Z" />
-              <path id="soundIcon" d="m16 10 5 5m0-5-5 5" />
+              <path id="soundIcon" d="M16 8q4 4 0 8M19 5q7 7 0 14" />
             </svg>
           </button>
           <button
@@ -101,13 +115,24 @@
           </button>
         </nav>
         <div id="sensors">
-          <div id="health" aria-label="Diver health">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 21 3.7 12.6C-1.7 6 6.2-.1 12 6.3 17.8-.1 25.7 6 20.3 12.6Z"
-              />
-            </svg>
-            <span id="hp">100</span> HP
+          <div class="statusStrip">
+            <button
+              id="speed"
+              aria-label="Cycle swim speed"
+              title="Switch speed (R)"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="m3 6 6 6-6 6m8-12 6 6-6 6" /></svg
+              ><span id="rate">1×</span>
+            </button>
+            <div id="health" aria-label="Diver health">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 21 3.7 12.6C-1.7 6 6.2-.1 12 6.3 17.8-.1 25.7 6 20.3 12.6Z"
+                />
+              </svg>
+              <span id="hp">100</span> HP
+            </div>
           </div>
           <div class="readings">
             <div><small>Depth</small><b id="depth">0.0</b><em> m</em></div>
@@ -116,26 +141,21 @@
           </div>
           <div class="gauge"><i id="tank"></i></div>
         </div>
-        <button id="map" title="Dive sites (M)" aria-label="Dive sites">
+        <button
+          id="map"
+          title="Local chart and teleport (T)"
+          aria-label="Local chart and teleport"
+          aria-keyshortcuts="T"
+        >
           <canvas width="344" height="344" id="radar"></canvas
           ><span id="progress"></span>
         </button>
-        <button
-          id="speed"
-          aria-label="Cycle swim speed"
-          title="Switch speed (R)"
-        >
-          <svg viewBox="0 0 24 24"><path d="m3 6 6 6-6 6m8-12 6 6-6 6" /></svg
-          ><span id="rate">1×</span>
-        </button>
-        <div id="hints">
-          <span><kbd>WASD</kbd> Swim</span><span><kbd>↑ ↓</kbd> Depth</span
-          ><span><kbd>Drag</kbd> Look</span><span><kbd>Space</kbd> Camera</span
-          ><span><kbd>R</kbd> Speed</span><span><kbd>M</kbd> Sites</span>
-        </div>
+        <div id="hints">Drag to look · WASD to swim</div>
         <div id="touch">
           <div id="stick"><i></i></div>
           <div id="depthPad">
+            <button id="chartKey">Local chart <kbd>T</kbd></button>
+            <button id="sitesKey">Dive sites <kbd>M</kbd></button>
             <button id="return" title="Surface by the boat (B)">
               Surface <kbd>B</kbd>
             </button>
@@ -145,7 +165,7 @@
               aria-label="Ascend"
               title="Hold to ascend"
             >
-              ↑ <span>Up</span> <kbd>E</kbd>
+              <span>Ascend</span> <kbd>E</kbd>
             </button>
             <button
               data-key="KeyQ"
@@ -153,13 +173,24 @@
               aria-label="Descend"
               title="Hold to descend"
             >
-              ↓ <span>Down</span> <kbd>Q</kbd>
+              <span>Descend</span> <kbd>Q</kbd>
             </button>
-            <button id="push" title="Push water and scatter nearby fish (X)">
-              Push <kbd>X</kbd>
+            <button
+              id="push"
+              title="Push water and scatter nearby fish (X)"
+              aria-keyshortcuts="X"
+            >
+              Push water <kbd>X</kbd>
             </button>
-            <button id="regulator" title="Drop or recover regulator (N)" aria-pressed="false"><span>Reg</span><kbd>N</kbd></button>
-            <button id="mask" title="Flood or clear mask (U)">
+            <button
+              id="regulator"
+              hidden
+              title="Drop or recover regulator (N)"
+              aria-pressed="false"
+            >
+              <span>Reg</span><kbd>N</kbd>
+            </button>
+            <button id="mask" hidden title="Flood or clear mask (U)">
               <span>Mask</span><kbd>U</kbd>
             </button>
           </div>
@@ -184,8 +215,21 @@
           <button id="anchor">Stop</button>
           <button id="jump">Giant stride <kbd>Enter</kbd></button>
         </div>
-        <div id="teamBar" aria-label="Distance to dive lead">
-          <i aria-hidden="true"></i> Dive lead <b id="goal"></b>
+        <div id="teamBar" role="group" aria-label="Guided dive">
+          <div class="leadControls">
+            <span class="leadRange">Dive lead <b id="goal"></b></span>
+            <button
+              id="autopilot"
+              type="button"
+              aria-label="Autopilot"
+              aria-pressed="false"
+              aria-keyshortcuts="P"
+              title="Follow the dive lead automatically (P)"
+            >
+              Autopilot <kbd aria-hidden="true">P</kbd>
+            </button>
+            <span id="tourStop" role="status" hidden></span>
+          </div>
           <button
             id="wreckHint"
             hidden

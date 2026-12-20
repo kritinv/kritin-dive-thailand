@@ -11,12 +11,25 @@ export const chartOffset = (site) =>
 export function lineFoot(site) {
   const entry = entries[site.index];
   if (!entry?.line || entry.point == null) return null;
+  // Sattakut's SAT3 and PTT3 offsets are rounded from the register,
+  // treating the SAT1 wreck fix as the centre of our model. Hardeep's
+  // two independent line bases are inferred beside the bow and stern.
+  const custom = { 6: [-2, 18], 10: [2, 46], 11: [-42, 35], 40: [7.4, -29] }[
+    site.index
+  ];
+  if (custom) return custom;
   const [, x, , z] = site.points[entry.point];
-  return (
-    { 6: [-2, 18], 10: [2, 46], 11: [-2.2, 18], 40: [2.11, -27.32] }[
-      site.index
-    ] ?? [x, z]
-  );
+  return [x, z];
+}
+export function secondaryLineFoot(site) {
+  return { 11: [-35, -1], 40: [-6, 28] }[site.index] ?? null;
+}
+
+// The top of each line is slightly offset from the foot in still water.
+export const buoyTop = ([x, z]) => [x + 0.49, z + 0.28];
+export function secondaryBuoy(site) {
+  const foot = secondaryLineFoot(site);
+  return foot && buoyTop(foot);
 }
 export function approach(site) {
   // Keep the daylight opening clear of the keel. This anchorage is inferred.
@@ -24,9 +37,6 @@ export function approach(site) {
   // Approach Los Islotes over sand, clear of both haul-out ledges.
   if (site.index === 45) return [10, 38];
   const anchor = lineFoot(site);
-  if (anchor) {
-    const [x, z] = anchor;
-    return site.index === 40 ? [x, z] : [x + 0.49, z + 0.28];
-  }
+  if (anchor) return buoyTop(anchor);
   return [site.spawn[0], site.spawn[2]];
 }

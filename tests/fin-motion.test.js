@@ -6,7 +6,7 @@ import { animalGeometry } from "../src/marine/fish/fish-geometry.js";
 import { fishSwim, swimmingProfile } from "../src/marine/fish/locomotion.js";
 
 const bonyFish = new Set([
-  ...fish.residents,
+  ...fish.residents.filter((f) => !f.spine && !f.wings),
   ...Object.values(fish).filter(
     (s) => s.build && ![fish.whale, fish.leopard, fish.ray].includes(s),
   ),

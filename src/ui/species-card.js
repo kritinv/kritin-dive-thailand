@@ -1,3 +1,5 @@
+import { fishIndex } from "./fish-index.js";
+import { localPhoto } from "./local-photos.js";
 import { photoFallbacks } from "./photo-fallbacks.js";
 import { photoExamples } from "./photo-examples.js";
 import { fieldMarks, fieldNotes, scientific } from "./inspection.js";
@@ -165,7 +167,13 @@ function portrait(box, name, shot, example, signal) {
           img.hidden = !show;
           reference.setAttribute("aria-pressed", String(show));
           dive.setAttribute("aria-pressed", String(!show));
-          if (show) caption.replaceChildren(source, " · ", credit);
+          if (show)
+            caption.replaceChildren(
+              /specimen/i.test(photo.title) ? "Specimen · " : "",
+              source,
+              " · ",
+              credit,
+            );
           else caption.textContent = "Kritin Dive · Paused game view";
         }
         if (shot) {
@@ -198,13 +206,14 @@ export function closeSpecies() {
 }
 export function speciesCard(
   box,
-  { item, location, click, view, resume, back, jump },
+  { item, location, click, view, resume, back, jump, showLog },
 ) {
   closeSpecies();
   const controller = (live = new AbortController()),
     { signal } = controller;
   const [name, second, details] = fieldNotes(item);
   const note = natureNote(name, scientific(name));
+  const record = fishIndex().byLabel.get(name);
   const entry = referenceName(name, item);
   const real = likelihood(location, name);
   const taxon =
@@ -318,6 +327,44 @@ export function speciesCard(
       links.append(external);
     }
   };
+  if (record && showLog) {
+    const open = button("Fish log", () => showLog(name), "cardBook");
+    links.prepend(open);
+  }
+  // Fish do not wait for article or Commons lookups. A group ID or
+  // inconclusive match keeps the diver's snapshot and an explicit link.
+  if (record?.photo || record?.fish) {
+    if (record.id !== name && !taxon && !groups.has(name))
+      title.after(el("em", "", record.id));
+    if (record.sheets.length)
+      links.append(
+        link(
+          "Fishipedia",
+          "https://www.fishi-pedia.com/fishes/" + record.sheets[0],
+        ),
+      );
+    if (record.galleries.length)
+      links.append(
+        link(
+          "Thai Scuba",
+          "https://thai-scuba.com/wp/project/" + record.galleries[0] + "/",
+        ),
+      );
+    if (!note && record.id)
+      links.append(
+        link(
+          "Species records",
+          "https://www.gbif.org/species/search?q=" +
+            encodeURIComponent(record.id),
+        ),
+      );
+    if (record.photo)
+      localPhoto(record.photo)
+        .then((photo) => (photo ? media.load(photo, record.id) : fallback()))
+        .catch(fallback);
+    else fallback();
+    return;
+  }
   if (!navigator.onLine || window.location.protocol === "file:") {
     fallback();
     return;

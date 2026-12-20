@@ -27,6 +27,8 @@ The [game preset](../../visibility.md) is **8 m**. The guide gives **5–15 m**.
 Additional references from the site notes
 
 - [Underwater Clicks](https://www.underwaterclicks.com/diving-samae-san-sattahip-thailand/)
+- [Thailand's Fine Arts Department notice of 17 September 2024, section 6(3)](https://www.finearts.go.th/storage/contents/2024/09/file/9BvQ4F1Q9A2YImJinauyVhtiR5QWIhkM1hZKVaNO.pdf#page=3)
+- [older FreedomDIVE account](https://www.freedomdive.com/th/tip/suddhadib-or-hardeep)
 - [PADI's Hardeep profile](https://www.padi.com/dive-site/thailand/hardeep-suddhadip-wreck/)
 - [Dive Pattaya's site guide](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/)
 - [Thai Wreck Diver's photographs and account](https://thaiwreckdiver.com/hardeep_wreck/)
@@ -37,11 +39,11 @@ Additional references from the site notes
 
 ## Boat and descent
 
-**Reported approach.** Lines are reported at both ends. This descent follows the bow line to the chain.
+**Reported approach.** Follow the black buoy line beside the bow, then swim over to the old chain.
 
-The closest game landmark is **Bow chain**. The selected position is approximate. Actual entries vary with conditions.
+The closest game landmark is **Bow chain**. The Fine Arts Department notice of September 2024, §6(3), rules out tying buoy ropes to the wreck. Both line bases are placed on sand. Their precise offsets are inferred.
 
-[Entry data](../../../src/sites/entries.js) · [divepattaya.com](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/) · [nolimitdive.com](https://nolimitdive.com/explore-the-hardeep-wreck-in-samae-san/)
+[Entry data](../../../src/sites/entries.js) · [finearts.go.th](https://www.finearts.go.th/storage/contents/2024/09/file/9BvQ4F1Q9A2YImJinauyVhtiR5QWIhkM1hZKVaNO.pdf#page=3) · [padi.com](https://www.padi.com/dive-site/thailand/hardeep-suddhadip-wreck/) · [divepattaya.com](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/) · [nolimitdive.com](https://nolimitdive.com/explore-the-hardeep-wreck-in-samae-san/)
 
 ## Chart route
 
@@ -63,7 +65,7 @@ The gallery informs the hull layout. Interior connections and the five-stop sequ
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The mast and hold attract groups, while filmed close-ups show few fish in heavy haze.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **12,566 swimmers**, **34 macro animals** and **94 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **12,620 swimmers**, **34 macro animals** and **94 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 40. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

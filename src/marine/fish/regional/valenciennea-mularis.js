@@ -2,8 +2,8 @@ import { regionalFish } from "./anatomy.js";
 
 // Satapoomin (2011), PDF p. 39. See docs/regional-fishes.md.
 export default regionalFish({
-  name: "Mule goby",
-  scientificName: "Valenciennea mularis",
+  name: "Mural goby",
+  scientificName: "Valenciennea muralis",
   shape: "goby",
   proportions: [1.012, 1.021],
   body: "#f5ead8",

@@ -20,6 +20,10 @@ The wreck routes in [marine.js](../src/marine/fish/marine.js) use metres relativ
 
 ## 11 · HTMS Sattakut
 
+[Conservation Diver’s register](https://conservationdiver.com/moorings/) lists several historical configurations, including SAT1 on the wreck and concrete bases away from it. [Big Blue’s October 2013 installation report](https://bigbluelog.blogspot.com/2013/10/latest-news-october-2013.html) describes bases on adjacent sand. The game uses two off-wreck lines. It models SAT3 as three one-metre concrete blocks southwest of the wreck and PTT3 as a separate base to the west.
+
+For the scene, SAT1 is the reference at the centre of the ship. The relative offsets from the register round to 42 m west and 35 m south for SAT3, and 35 m west and 1 m north for PTT3. The [stern-to-bow tour](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) begins with a swim across sand from SAT3. The register does not specify where on the wreck SAT1 was fixed. The game approximates the seabed depth, riser curves and ties. These historical records do not establish today's buoy locations.
+
 [Thailand's Department of Marine and Coastal Resources handbook, page 69](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=69) distinguishes HTMS Sattakut at Koh Tao from HTMS Prab off Koh Ngam Noi in Chumphon. A [Thai study of the Sattakut artificial reef](https://so05.tci-thaijo.org/index.php/srj/article/view/123676) places it south of White Rock, west of Koh Tao.
 
 [Underwater Clicks](https://www.underwaterclicks.com/htms-sattakut-wreck-dive-koh-tao-thailand/) reports large fusilier schools, juvenile yellowtail barracuda and groupers visible through openings. [Big Blue Diving](https://www.bigbluediving.com/koh-tao-marine-life/snapper/) lists the wreck and Hin Pee Wee for snapper and describes how groups turn together. The [sampled upper structure footage](https://www.youtube.com/watch?v=UqqHiXSJO1w&t=19s) shows a much sparser group of dark fish. The following six additional schools represent the requested unusually busy day. No source establishes a count in the millions.

@@ -3,7 +3,7 @@ import { regionalFish } from "./anatomy.js";
 // Satapoomin (2011), PDF p. 37. See docs/regional-fishes.md.
 export default regionalFish({
   name: "Threespot shrimpgoby",
-  scientificName: "Amblyeleotris triguttatus",
+  scientificName: "Amblyeleotris triguttata",
   shape: "goby",
   proportions: [1.046, 0.922],
   body: "#f5ead8",

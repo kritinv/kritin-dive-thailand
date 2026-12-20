@@ -1,9 +1,13 @@
 import { losinFish } from "../src/marine/fish/losin/index.js";
+import { reefSpecialists } from "../src/marine/fish/reef-specialists/index.js";
 import { checklist } from "../src/marine/fish/checklist/index.js";
 import { regionalFishes } from "../src/marine/fish/regional/index.js";
 import { barracudas } from "../src/marine/fish/barracudas/index.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { canonical } from "../src/marine/fish-names.js";
+import { animalGeometry } from "../src/marine/fish/fish-geometry.js";
 import { coralSpecies } from "../src/marine/reef/coral-species.js";
 import { regionalMesh } from "../src/marine/reef/hard-corals.js";
 import { labrids } from "../src/marine/fish/labrids/index.js";
@@ -19,10 +23,11 @@ const fish = [
   ...regionalFishes,
   ...checklist,
   ...losinFish,
+  ...reefSpecialists,
 ];
 
 test("Thai fish and coral extensions use distinct identities and local habitat lists", () => {
-  assert.equal(fish.length, 615);
+  assert.equal(fish.length, 631);
   assert.equal(coralSpecies.length, 150);
   const models = [...fish, ...coralSpecies];
   assert.equal(
@@ -44,6 +49,37 @@ test("Thai fish and coral extensions use distinct identities and local habitat l
     assert.equal(residents.filter((r) => r.name === f.name).length, 1, f.name);
     assert.ok(residents.includes(f));
     assert.ok(f.length > 0 && f.count > 0);
+  }
+});
+
+test("reef specialists have distinct catalogue identities and detailed, bounded meshes", () => {
+  const catalogue = JSON.parse(
+    readFileSync(
+      new URL("../src/marine/thailand.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const names = new Set(catalogue.map((r) => canonical(r.scientificName)));
+  for (const f of reefSpecialists) {
+    const id = canonical(f.scientificName);
+    assert.ok(names.has(id), id);
+    assert.equal(
+      residents.filter((r) => canonical(r.scientificName) === id).length,
+      1,
+      id,
+    );
+    assert.ok(f.fieldMarks.length > 30);
+    assert.ok(f.reefRange[0] < f.reefRange[1]);
+    const mesh = animalGeometry(f.build, true);
+    mesh.computeBoundingBox();
+    const { min, max } = mesh.boundingBox;
+    const upright = f.scientificName === "Aeoliscus strigatus";
+    const body = upright ? max.y - min.y : max.x - min.x;
+    assert.ok(body > 0.97 && body <= 1.001, id);
+    assert.ok(mesh.attributes.normal.array.every(Number.isFinite), id);
+    assert.ok(mesh.userData.medium < mesh.userData.detail, id);
+    assert.ok(mesh.userData.detail / 3 < 3500, id);
+    mesh.dispose();
   }
 });
 

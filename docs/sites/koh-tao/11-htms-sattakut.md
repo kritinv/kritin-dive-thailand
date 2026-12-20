@@ -28,6 +28,8 @@ Additional references from the site notes
 
 - [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/)
 - [Underwater Clicks](https://www.underwaterclicks.com/htms-sattakut-wreck-dive-koh-tao-thailand/)
+- [Conservation Diver’s register](https://conservationdiver.com/moorings/)
+- [Big Blue’s October 2013 installation report](https://bigbluelog.blogspot.com/2013/10/latest-news-october-2013.html)
 - [Thailand's Department of Marine and Coastal Resources handbook, page 69](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=69)
 - [Thai study of the Sattakut artificial reef](https://so05.tci-thaijo.org/index.php/srj/article/view/123676)
 - [Big Blue Diving](https://www.bigbluediving.com/koh-tao-marine-life/snapper/)
@@ -38,11 +40,11 @@ The scene code also cites [blackturtledive.com](https://www.blackturtledive.com/
 
 ## Boat and descent
 
-**Reported approach.** This tour starts at the stern cannon. A bow line also serves the forward gun.
+**Reported approach.** Descend beside the southwest blocks, then follow the guide across the sand to the stern cannon.
 
-The closest game landmark is **Stern cannon**. Black Turtle Dive describes a stern start, and Private Scuba describes the alternative bow line at **Bow gun** (point 0). The exact stern attachment is simulated.
+The closest game landmark is **Stern cannon**. The register includes off-wreck concrete bases and an older hull line. The game uses SAT3 and PTT3 on sand. Their relative offsets assume the wreck reference lies amidships. See [mooring notes](../../sattakut.md#11--htms-sattakut).
 
-[Entry data](../../../src/sites/entries.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) · [private-scuba.com](https://www.private-scuba.com/destinations/asia/thailand/koh-tao/htms-sattakut.html) · [kohtaothailand.com](https://kohtaothailand.com/dive-sites/htms-sattakut/) · [conservationdiver.com](https://conservationdiver.com/moorings/)
+[Entry data](../../../src/sites/entries.js) · [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) · [private-scuba.com](https://www.private-scuba.com/destinations/asia/thailand/koh-tao/htms-sattakut.html) · [kohtaothailand.com](https://kohtaothailand.com/dive-sites/htms-sattakut/) · [bigbluelog.blogspot.com](https://bigbluelog.blogspot.com/2013/10/latest-news-october-2013.html) · [conservationdiver.com](https://conservationdiver.com/moorings/)
 
 ## Chart route
 
@@ -64,7 +66,7 @@ Black Turtle Dive describes the stern-to-bow progression and continuation north 
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Reports of abundant fusiliers contrast with loose groups around the guns in the films.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **27,569 swimmers**, **33 macro animals** and **873 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **27,571 swimmers**, **33 macro animals** and **873 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 11. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

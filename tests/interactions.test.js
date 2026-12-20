@@ -62,6 +62,106 @@ test("a hand sweep startles nearby fish, disperses, then the shoal recovers", ()
   assert.equal(pulse.power, 0);
 });
 
+test("both cameras see the released spray and its expanding curl", () => {
+  const scene = new T.Scene(),
+    swirl = createSurge(scene),
+    origin = new T.Vector3(4, -10, 3),
+    flow = new T.Vector3(0.18, 0, 0),
+    cloud = scene.getObjectByName("Water push spray"),
+    ripple = scene.getObjectByName("Water push ripples");
+  assert.equal(cloud.visible, false);
+  const pitch = -0.14,
+    heading = 0.62;
+  assert.equal(swirl.push(1, origin, heading, pitch), true);
+  assert.equal(swirl.push(1.02, origin, 0, 0), false);
+  swirl.update(1.1, flow);
+  const width = ripple.scale.x;
+  swirl.update(1.45, flow);
+  assert.ok(cloud.visible && ripple.scale.x > width);
+  scene.updateMatrixWorld();
+  const point = new T.Vector3();
+  for (const trailing of [false, true]) {
+    const camera = new T.PerspectiveCamera(66, 16 / 9, 0.04, 800);
+    camera.position.copy(origin);
+    camera.rotation.set(pitch, -heading, 0, "YXZ");
+    if (trailing) {
+      camera.translateZ(3.25);
+      camera.position.y += 0.45;
+      camera.lookAt(origin);
+    }
+    camera.updateMatrixWorld();
+    const spray = cloud.geometry.attributes.position;
+    let left = 0,
+      right = 0;
+    for (let i = 0; i < spray.count; i++) {
+      point
+        .fromBufferAttribute(spray, i)
+        .applyMatrix4(cloud.matrixWorld)
+        .project(camera);
+      if (
+        Math.abs(point.x) < 1 &&
+        Math.abs(point.y) < 1 &&
+        Math.abs(point.z) < 1
+      ) {
+        if (point.x < -0.08) left++;
+        if (point.x > 0.08) right++;
+      }
+    }
+    assert.ok(
+      left > 100 && right > 100,
+      "Both sides of the jet should be visible",
+    );
+  }
+  swirl.reset();
+  assert.equal(cloud.visible, false);
+  assert.equal(scene.userData.pulse.power, 0);
+});
+
+test("a surface push makes one impact and a deep push makes none", () => {
+  const scene = new T.Scene(),
+    swirl = createSurge(scene),
+    flow = new T.Vector3(),
+    hits = [];
+  scene.userData.splash = (x, z) => hits.push([x, z]);
+  for (const y of [-10, 0.2]) {
+    swirl.push(0, new T.Vector3(0, y, 0), Math.PI / 2, 0);
+    for (let i = 1; i <= 60; i++) swirl.update(i / 30, flow);
+    assert.equal(hits.length, y > 0 ? 1 : 0);
+  }
+  assert.ok(hits[0][0] > 0.5 && Math.abs(hits[0][1]) < 0.01);
+});
+
+test("a broadside shoal splits several metres ahead but not behind the diver", () => {
+  for (const fps of [20, 60, 120]) {
+    const scene = new T.Scene(),
+      swirl = createSurge(scene),
+      flow = new T.Vector3(),
+      school = smallSchool();
+    swirl.push(0, new T.Vector3(0, -8, 0), 0, 0);
+    for (let i = 0; i <= fps * 1.25; i++) {
+      const t = i / fps;
+      swirl.update(t, flow);
+      const dt = steerSchool(school, t, 3);
+      for (const f of school.fish)
+        scatter(
+          f,
+          (f.index === 1 ? -0.36 : 0.36) + f.scatterAlong,
+          -8 + f.scatterUp,
+          (f.index === 2 ? 0.05 : -6.35) - f.scatterSide,
+          0,
+          1,
+          scene.userData.pulse,
+          dt,
+        );
+    }
+    const [right, left, behind] = school.fish;
+    assert.ok(right.scatterAlong > 0.75 && left.scatterAlong < -0.75);
+    assert.equal(behind.scatterAlong, 0);
+    for (let i = 1; i < fps * 6; i++) steerSchool(school, 1.25 + i / fps, 3);
+    assert.ok(school.fish.every((f) => Math.abs(f.scatterAlong) < 0.001));
+  }
+});
+
 test("feeding speed changes without reversing, ribbon sections stay linked", () => {
   const group = smallSchool(),
     ribbon = smallSchool();

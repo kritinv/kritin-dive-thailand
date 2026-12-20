@@ -49,7 +49,7 @@ function licenseLink(name, url) {
   return url.replace(/^http:/, "https:");
 }
 
-function readPhoto(page) {
+export function readPhoto(page) {
   const info = page?.imageinfo?.[0];
   const meta = info?.extmetadata;
   const title = page?.title?.replace(/^File:/, "");

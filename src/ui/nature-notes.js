@@ -1,3 +1,4 @@
+import { guideFishes } from "../marine/fish/guide/index.js";
 // A guide to biology, independent of sighting probabilities or simulated counts.
 // Keep each observation next to its source so reading the card works offline.
 const noaa = "https://www.fisheries.noaa.gov/species/";
@@ -428,7 +429,71 @@ note(
   "https://decapoda.nhm.org/pdfs/27678/27678.pdf#page=128",
 );
 
+const foa = "https://fishesofaustralia.net.au/home/species/";
+note(
+  /^Striped eel catfish$/i,
+  "Young catfish can pack into a single moving ball. The stripes fade as the fish mature.",
+  foa + "2766",
+);
+note(
+  /^Honeycomb filefish$/i,
+  "Look along the outer slope for a lone fish or a pair. The white spot near the tail can stand out even when the honeycomb pattern is faint.",
+  foa + "798",
+);
+note(
+  /^Humpback turretfish$/i,
+  "Seen head-on, its armour makes a triangle. A single spine caps the high ridge on its back.",
+  foa + "843",
+);
+note(
+  /^Harlequin filefish$/i,
+  "It hides among Acropora branches at night. Even its scent can resemble that of the coral.",
+  foa + "812",
+);
+note(
+  /^Coral shrimpfish$/i,
+  "A transparent case stiffens its thin body. The long spine at the back has a hinge.",
+  foa + "3163",
+);
+note(
+  /^Oriental flying gurnard$/i,
+  "Watch for the wavy blue markings when it opens its wide pectoral fins over the sand.",
+  foa + "4640",
+);
+note(
+  /^Urchin clingfish$/i,
+  "Look between coral branches for a pale stripe that crosses the eye and runs nearly to the tail.",
+  foa + "4135",
+);
+note(
+  /^Longhorn cowfish$/i,
+  "It can uncover small animals by blowing a jet of water into the sand.",
+  foa + "837",
+);
+
+const measures = {
+  TL: "total length",
+  SL: "standard length (excluding the tail fin)",
+  FL: "length to the fork of the tail",
+  WD: "disc width",
+};
+const guideNotes = new Map(
+  guideFishes.map(({ name, maximum: [cm, type], fishBase }) => [
+    name,
+    {
+      text:
+        "FishBase lists a maximum " +
+        measures[type] +
+        " of " +
+        cm +
+        " cm for this species.",
+      url: "https://www.fishbase.se/summary/" + fishBase,
+    },
+  ]),
+);
+
 export function natureNote(name, scientificName = "") {
+  if (guideNotes.has(name)) return guideNotes.get(name);
   for (const label of [name, scientificName]) {
     if (!label) continue;
     for (const [pattern, entry] of notes)

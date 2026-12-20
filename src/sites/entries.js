@@ -87,10 +87,11 @@ export const entries = {
   ),
   11: reported(
     3,
-    "This tour starts at the stern cannon. A bow line also serves the forward gun.",
+    "Descend beside the southwest blocks, then follow the guide across the sand to the stern cannon.",
     "https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/",
     "https://www.private-scuba.com/destinations/asia/thailand/koh-tao/htms-sattakut.html",
     "https://kohtaothailand.com/dive-sites/htms-sattakut/",
+    "https://bigbluelog.blogspot.com/2013/10/latest-news-october-2013.html",
     kohTaoLines,
   ),
   12: reported(
@@ -185,7 +186,9 @@ export const entries = {
   ),
   40: reported(
     0,
-    "Lines are reported at both ends. This descent follows the bow line to the chain.",
+    "Follow the black buoy line beside the bow, then swim over to the old chain.",
+    "https://www.finearts.go.th/storage/contents/2024/09/file/9BvQ4F1Q9A2YImJinauyVhtiR5QWIhkM1hZKVaNO.pdf#page=3",
+    "https://www.padi.com/dive-site/thailand/hardeep-suddhadip-wreck/",
     "https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/",
     "https://nolimitdive.com/explore-the-hardeep-wreck-in-samae-san/",
   ),
