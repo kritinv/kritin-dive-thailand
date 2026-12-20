@@ -214,6 +214,7 @@ function supplementalNotes(texts, sites) {
   for (const [file, title] of [
     ["references-schools", "Schooling fish observations"],
     ["site-review", "Map and evidence review"],
+    ["granite", "Granite and reef floor"],
     ["wrecks", "Wreck details"],
     ["new-fish", "Fish and habitat evidence"],
     ["reef-fish", "Regional reef fishes"],

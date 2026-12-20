@@ -66,6 +66,7 @@ import sandUrl from "../../assets/textures/sand.jpg";
 import normalUrl from "../../assets/textures/rock-normal.jpg";
 import { generator } from "./terrain.js";
 import { seabedGrains } from "./seabed-grains.js";
+import { reefShade } from "./reef-shade.js";
 
 // Bake a periodic height field once. Long joints change bearing in steps,
 // narrow to pinches and split off shorter hairlines. RGB hold cut depth,
@@ -116,13 +117,16 @@ function fractureMap() {
       y += Math.sin(heading) + (random() - 0.5) * 1.4;
     }
   }
-  for (let i = 0; i < 71; i++)
+  // A few broken families of parallel joints leave broad uncut faces.
+  // Independent start points and an opposing strike at the end keep the
+  // tile from reading like an evenly spread network of black lines.
+  for (let i = 0; i < 49; i++)
     joint(
       random() * n,
       random() * n,
-      random() * Math.PI * 2,
-      76 + random() ** 2 * 426,
-      4.8 + random() ** 2 * 17,
+      (i % 3 === 0 ? 1.94 : 0.42) + (random() - 0.5) * 0.49 + (i % 2) * Math.PI,
+      58 + random() ** 2 * 422,
+      3.6 + random() ** 2 * 14,
       false,
     );
   // Small pockets left by boring organisms cluster on patches of stone.
@@ -142,8 +146,13 @@ function fractureMap() {
     const f = profile[i],
       d = depth[i];
     bytes[4 * i] = 255 * d;
-    bytes[4 * i + 1] = 255 * Math.min(1, d * (0.45 + 1.15 * f ** 5));
-    bytes[4 * i + 2] = 255 * Math.max(0, 1 - Math.abs(f - 0.32) * 3.13);
+    // Occlusion is confined to the floor of the joint. The shoulders
+    // continue to receive sidelight from the diver's hand lamp.
+    bytes[4 * i + 1] = 255 * d * (0.19 + 0.81 * f ** 6);
+    bytes[4 * i + 2] =
+      255 *
+      Math.max(0, 1 - Math.abs(f - 0.32) * 3.13) *
+      (0.48 + 0.52 * Math.min(1, d * 13));
     bytes[4 * i + 3] = 128;
   }
   // Cluster uneven bores along patches of exposed rock. A dark centre,
@@ -387,6 +396,7 @@ export async function loadSurfaces(progress, loader = new T.TextureLoader()) {
     prepare,
     fractures: fractureMap(),
     grains: seabedGrains(),
+    shade: reefShade(),
   };
 }
 
@@ -462,9 +472,14 @@ export function cover(material, images, ground = false, index) {
           : 0,
     };
     shader.uniforms.stoneCuts = { value: images.fractures };
+    shader.uniforms.windowCrust = {
+      value: index === 3 && !ground && !!material.userData.reefWall,
+    };
     shader.uniforms.bedGrains = { value: images.grains };
     shader.uniforms.sandPhoto = { value: images.sand };
     if (ground) {
+      shader.uniforms.colonyShade = { value: images.shade.map };
+      shader.uniforms.shadeSpan = images.shade.span;
       shader.vertexShader =
         faultField +
         `
@@ -524,9 +539,10 @@ export function cover(material, images, ground = false, index) {
       uniform sampler2D stoneNormal;
       uniform sampler2D reefCrust;
       uniform float encrusted;
+      uniform bool windowCrust;
       uniform sampler2D sandPhoto;
       uniform sampler2D bedGrains;
-      ${ground ? "varying float stoneFactor; varying vec3 bedAnchor;" : ""}
+      ${ground ? "varying float stoneFactor; varying vec3 bedAnchor; uniform sampler2D colonyShade; uniform float shadeSpan;" : ""}
       // Explicit gradients keep mip selection stable inside the close-up
       // distance check. Match the same planes as the original photographs.
       vec4 reefSample(sampler2D photo, vec3 p, vec3 dx, vec3 dy, vec3 weights){
@@ -623,26 +639,33 @@ export function cover(material, images, ground = false, index) {
         // rock and mineral fields breaks up the exposed borders. Widen
         // the filter with pixel footprint to avoid glitter at grazing angles.
         vec2 line=bedding(faultPos);
-        float split=abs(line.x+.008*mineral.b);
+        float split=abs(line.x+.016*mineral.b+.012*(stone.g-.46));
         float width=.014+.031*surfacePatch.b;
         float pixel=min(.14,.4*max(length(rockDx),length(rockDy)));
         float exposure=line.y*(.62+.38*smoothstep(.23,.59,.66*coat.b+.34*surfacePatch.g))
           *(1.-smoothstep(.02,.11,pixel));
-        float seam=exposure*(1.-smoothstep(.003,width+pixel,split));
+        float seam=exposure*(1.-smoothstep(.001,width+pixel,split));
         float ledge=exposure*(1.-smoothstep(0.,.014+pixel,abs(split-width)));
         vec2 crossLine=crossJoint(faultPos);
-        float gap=abs(crossLine.x+.014*mineral.g);
+        float gap=abs(crossLine.x+.019*mineral.g+.017*(stone.b-.49));
         float worn=.022+.044*surfacePatch.g;
         float visible=crossLine.y*(1.-smoothstep(.012,.078,pixel));
-        float slot=visible*(1.-smoothstep(.003,worn+1.8*pixel,gap));
+        float slot=visible*(1.-smoothstep(.001,worn+1.8*pixel,gap));
         float ridgeLine=visible*(1.-smoothstep(.001,.032+pixel,abs(gap-worn-.011)));
         seam=max(seam,.93*slot);
         ledge=max(ledge,.81*ridgeLine);
-        float lip=cuts.b*smoothstep(.22,.65,stone.r+.2*coat.b)+.64*ledge;
-        float shade=min(1.,max(cuts.g,.97*seam)+.24*min(cuts.r,seam))*cutFade;
-        diffuseColor.rgb*=mix(vec3(1.),vec3(.13,.18,.21),shade);
-        diffuseColor.rgb*=vec3(1.)+lip*cutFade*vec3(.31,.28,.21);
-        relief+=cutFade*(.007*lip-.041*cuts.r+.011*mineral.r-.005*mineral.g-.047*seam);
+        // Channels erode unevenly. The incision, its chipped shoulder and
+        // the narrow shadow at the back share the same relief. Subpixel
+        // cracks fade away before adjacent joints merge into thick stripes.
+        float erosion=clamp(.74+.56*mineral.g-.44*mineral.r+.55*(stone.r-.46),.26,1.);
+        float lip=cuts.b*smoothstep(.22,.65,stone.r+.2*coat.b)+.71*ledge;
+        float fracture=max(cuts.r,seam);
+        float shade=cutFade*erosion*max(cuts.g,seam*seam)*(1.-smoothstep(.008,.055,pixel));
+        float flank=fracture*(1.-shade)*cutFade;
+        diffuseColor.rgb*=mix(vec3(1.),vec3(.43,.51,.53),shade);
+        diffuseColor.rgb*=vec3(1.)+lip*cutFade*vec3(.29,.27,.22)-flank*vec3(.18,.14,.1);
+        relief+=cutFade*(.009*lip+.010*mineral.r-.005*mineral.g
+          -(.026+.039*erosion)*fracture);
         // High light and shade contrast in pitted limestone. Keep exposed
         // stone on the less colonized faces of the reef.
         float band=coat.b*.34+coat.r*.38+stone.g*.29;
@@ -662,8 +685,18 @@ export function cover(material, images, ground = false, index) {
           // Preserve pale mouths and deep pores independently of pigment.
           float colored=smoothstep(.044,.29,max(growth.r,growth.b)-growth.g);
           bloom*=mix(vec3(1.),.45+crustTone*2.8,.67*colored);
-          bloom*=mix(1.,.28,shade);
+          bloom*=mix(1.,.53,shade);
           diffuseColor.rgb=mix(mineralBase,bloom,bio);
+          if(windowCrust) {
+            // The patches on the two lips of the Elephant Head opening
+            // break up at the same scale as the surrounding encrustation.
+            vec3 q=diveWorld-vec3(0.,-18.,1.);
+            float edge=(1.-smoothstep(2.55,3.95,length(q.xy)))*
+                       (1.-smoothstep(2.18,2.75,abs(q.z)));
+            float pigment=smoothstep(.43,.60,.38*cavity+.29*surfacePatch.g+.23*coat.r+.27*growth.r);
+            vec3 warm=mix(vec3(.47,.047,.021),vec3(.63,.21,.03),smoothstep(.4,.61,band+.12*(growth.g-.5)));
+            diffuseColor.rgb=mix(diffuseColor.rgb,warm*(.17+1.7*cavity*cavity)*(1.-.65*shade),edge*pigment*bio*.88);
+          }
           // Raised rims around crusts. Erosion follows the parent stone,
           // leaving bare islands inside the same encrusted face.
           float margin=cavity+.32*surfacePatch.g+.19*coat.r;
@@ -675,8 +708,8 @@ export function cover(material, images, ground = false, index) {
         }
         // Even a bright torch cannot fill the deep interior of a crack.
         // Retain the narrow core after mixing in the encrusting organisms.
-        float throat=smoothstep(.32,.94,max(shade,cutFade*cuts.r));
-        diffuseColor.rgb*=1.-.59*throat;
+        float throat=smoothstep(.49,.99,shade);
+        diffuseColor.rgb*=1.-.36*throat;
         // The rim of a bore catches the hand light while the centre
         // retains ambient occlusion. The same texture read supplies both
         // the metre-scale fracture and this centimetre-scale relief.
@@ -741,6 +774,19 @@ export function cover(material, images, ground = false, index) {
           diffuseColor.rgb*=1.+amount*shadow;
           relief+=amount*(.00155*height-.00065*pores+.00023*grainsTone);
         }
+      }
+      ${
+        ground
+          ? `
+        // Sample the undisplaced floor so the contact does not swim when
+        // the fine mesh follows the camera. Grain and light remain visible.
+        float shadeAtRoot=texture2D(colonyShade,bedAnchor.xz/shadeSpan+.5).r;
+        diffuseColor.rgb*=1.-vec3(.79,.74,.67)*shadeAtRoot;
+      `
+          : `
+        // Keep baked contact shade visible through the thin live crust.
+        diffuseColor.rgb*=mix(1.,.42+.58*smoothstep(.012,.152,value),encrusted);
+      `
       }
       // The same pits and flecks catch the light. Compute the derivative
       // before branching so distant rock skips the tangent reconstruction.

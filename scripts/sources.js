@@ -33,6 +33,7 @@ const status = {
   "checklist.md": "Additional Andaman survey records",
   "regional-fishes.md": "Andaman reef records",
   "site-review.md": "Map and evidence review",
+  "granite.md": "Granite and reef floor",
   "barracudas.md": "Barracuda field marks",
   "thai-corals.md": "Thai coral records",
   "credits.md": "Credits and research",

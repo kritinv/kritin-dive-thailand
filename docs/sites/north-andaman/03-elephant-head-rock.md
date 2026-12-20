@@ -18,7 +18,7 @@ The [game preset](../../visibility.md) is **23 m**. The guide gives **15–40 m*
 
 [PADI](https://www.padi.com/dive-site/thailand/elephant-head-rock-2/)
 
-[Map and evidence review](../../site-review.md#3--elephant-head-rock) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
+[Map and evidence review](../../site-review.md#3--elephant-head-rock) · [Granite and reef floor](../../granite.md#3--elephant-head-rock) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
 
 Additional references from the site notes
 
@@ -27,6 +27,9 @@ Additional references from the site notes
 - [DiveRACE](https://diverace.com/dive-with-us-in-the-similan-islands-4-elephant-head-rock/)
 - [Sanook Scuba](https://sanookscuba.com/elephant-head/)
 - [Similan Diving Tours](https://www.similandivingtours.com/dive-sites/similan-islands/elephant-head-rock)
+- [Thai Scuba gallery](https://thai-scuba.com/wp/project/elephant-head-rock-gallery/)
+- [Dive Happy’s photos](https://divehappy.com/elephant-head-rock-similan-islands-thailand-dive-sites/)
+- [Local Dive Thailand guide](https://www.localdivethailand.com/phuket-diving-sites/the-similan-and-surin-islands/elephant-head-rock/)
 
 ## Boat and descent
 

@@ -127,6 +127,8 @@ A collision at speed costs HP and briefly reddens the edges of the mask. Contact
 
 ## What the scenes represent
 
+[Swim through Elephant Head Rock](https://kritin-dive-thailand.vercel.app/?site=Elephant+Head+Rock&seed=1435&view=first&x=0&depth=17.95&z=7.85&yaw=0&pitch=-0.08&light=1&visibility=23&current=0&fish=100) or read the [granite and reef floor notes](docs/granite.md) for the photo references and limits of the reconstruction.
+
 The game uses metre-scale procedural geometry with reconstructed viewpoints. Fish schools steer within paths shaped around reefs and wrecks. Neighbours influence speed and spacing and react to nearby divers. A school may revisit a route. The chance and timing of larger encounters are simulated. The two Losin entries represent different sectors of one reef.
 
 Water conditions, animal numbers, growth forms and local charts are estimates. The terrain, wreck interiors, shorelines and boat passages are approximations. Camera colour grading, lighting, tides and season all affect the references. **This is a game. Never use it for dive planning, wreck navigation or training.**

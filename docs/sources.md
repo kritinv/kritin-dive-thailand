@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 53 scenes. The repository cites **1331 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 53 scenes. The repository cites **1334 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -288,6 +288,7 @@ The game has 53 scenes. The repository cites **1331 distinct links** after combi
 | [diveatlas.sadrobot.eu](https://diveatlas.sadrobot.eu/en/thailand-krabi-lanta/site/lak-siam-koh-rok) | See source notes | [Andaman site audit](andaman-audit.md) |
 | [diveconcepts.com](https://diveconcepts.com/cauldron-komodo) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L352) |
 | [divehappy.com](https://divehappy.com/diving-htms-chang-and-alahambra-rock-march-2021/) | See source notes | [Typical school sizes](fish-density.md) · [gulf observations](references-gulf.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L53) · [chang.js](../src/sites/wrecks/chang.js#L5) |
+| [divehappy.com](https://divehappy.com/elephant-head-rock-similan-islands-thailand-dive-sites/) | See source notes | [Granite and reef floor](granite.md) |
 | [divehappy.com](https://divehappy.com/thailand/diving-pattayas-shipwrecks/) | See source notes | [outer-gulf observations](references-outer-gulf.md) |
 | [diveoneclub.com](https://diveoneclub.com/en/dive-sites/sail-rock-koh-phangan-thailand) | Code reference | [entries.js](../src/sites/entries.js#L70) |
 | [divepattaya.com](https://divepattaya.com/koh-chan-dive-site-samae-san-thailand/) | See source notes | [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [outer-gulf observations](references-outer-gulf.md) · [Reported schools](shoal-records.md) · [Encounter labels](sightings.md) · [shoal-records.js](../src/sites/shoal-records.js#L142) |
@@ -647,6 +648,7 @@ The game has 53 scenes. The repository cites **1331 distinct links** after combi
 | [th.trip.com](https://th.trip.com/moments/detail/rayong-city-1447094-123736706/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L151) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/) | See source notes | [fish-log.js](../src/ui/fish-log.js#L10) · [species-card.js](../src/ui/species-card.js#L364) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/chang-3d-gallery/) | See source notes | [Credits and research](credits.md) · [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L118) · [chang.js](../src/sites/wrecks/chang.js#L250) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/elephant-head-rock-gallery/) | See source notes | [Granite and reef floor](granite.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/filefishes/) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [outer-gulf observations](references-outer-gulf.md) · [Wildlife notes](sattakut.md) · [routes.js](../src/sites/routes.js#L326) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/king-cruiser-ship/) | See source notes | [Map and evidence review](site-review.md) |
@@ -724,7 +726,7 @@ The game has 53 scenes. The repository cites **1331 distinct links** after combi
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/christmas-point/) | See source notes | [Andaman site audit](andaman-audit.md) · [Wildlife notes](sattakut.md) |
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/elephant-head-rock-hin-pusa/) | See source notes | [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L49) · [shoal-records.js](../src/sites/shoal-records.js#L19) |
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/koh-bon-west-ridge/) | See source notes | [Andaman site audit](andaman-audit.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L11) |
-| [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/koh-tachai-pinnacle/) | See source notes | [Andaman site audit](andaman-audit.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L15) |
+| [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/dive-site/koh-tachai-pinnacle/) | See source notes | [Andaman site audit](andaman-audit.md) · [Granite and reef floor](granite.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L15) |
 | [bigbluedivingkhaolak.com](https://www.bigbluedivingkhaolak.com/marine-life/violet-gaze/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) |
 | [blackturtledive.com](https://www.blackturtledive.com/?p=76071) | See source notes | [Gulf site audit](gulf-audit.md) |
 | [blackturtledive.com](https://www.blackturtledive.com/blog/3-best-deep-dive-sites-on-koh-tao/) | Code reference | [gulf.js](../src/sites/gulf.js#L11) |
@@ -1154,8 +1156,9 @@ The game has 53 scenes. The repository cites **1331 distinct links** after combi
 | [lagaligoliveaboard.com](https://www.lagaligoliveaboard.com/diving/raja-ampat/dive-site/the-cauldron-dive-site-komodo/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Encounter labels](sightings.md) · [Visibility guide](visibility.md) |
 | [lemon8-app.com](https://www.lemon8-app.com/%40blueroyal.chumphon/7593919064574050834?region=th) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L111) |
 | [liveabout.com](https://www.liveabout.com/how-to-frog-kick-2963290) | See source notes | [boats observations](boats.md) |
-| [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/phi-phi-islands-diving/koh-bida-nai/) | See source notes | [Andaman site audit](andaman-audit.md) · [Island and patrol boat wildlife](new-fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [landmarks.js](../src/sites/landmarks.js#L335) |
+| [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/phi-phi-islands-diving/koh-bida-nai/) | See source notes | [Andaman site audit](andaman-audit.md) · [Island and patrol boat wildlife](new-fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [landmarks.js](../src/sites/landmarks.js#L458) |
 | [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/the-racha-islands/racha-noi-south-tip/) | See source notes | [Macro and reef evidence](reef.md) |
+| [localdivethailand.com](https://www.localdivethailand.com/phuket-diving-sites/the-similan-and-surin-islands/elephant-head-rock/) | See source notes | [Granite and reef floor](granite.md) |
 | [lonelyplanet.com](https://www.lonelyplanet.com/points-of-interest/htms-sattakut/1526764) | See source notes | [Reported schools](shoal-records.md) |
 | [lovethailand.org](https://www.lovethailand.org/travel/58-chon-buri/60-%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87/2616-%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8.html) | See source notes | [Encounter labels](sightings.md) |
 | [mantatrust.org](https://www.mantatrust.org/mobula-munkiana) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L278) |
@@ -1372,7 +1375,7 @@ The game has 53 scenes. The repository cites **1331 distinct links** after combi
 | [Film · nQhYFV0k_Dg](https://www.youtube.com/watch?v=nQhYFV0k_Dg) | Link only | [Map and evidence review](site-review.md) |
 | [Film · OgFlU6xMm0M](https://www.youtube.com/watch?v=OgFlU6xMm0M) | Sampled | [gulf observations](references-gulf.md) |
 | [Film · P1JMkPi3_oE](https://www.youtube.com/watch?v=P1JMkPi3_oE) | Link only | [Shrimp references](shrimp.md) |
-| [Film · Q46pIMnUNmY](https://www.youtube.com/watch?v=Q46pIMnUNmY) | Sampled | [Andaman site audit](andaman-audit.md) · [andaman observations](references-andaman.md) · [landmarks.js](../src/sites/landmarks.js#L334) |
+| [Film · Q46pIMnUNmY](https://www.youtube.com/watch?v=Q46pIMnUNmY) | Sampled | [Andaman site audit](andaman-audit.md) · [andaman observations](references-andaman.md) · [landmarks.js](../src/sites/landmarks.js#L457) |
 | [Film · Q6PUA9fYPFg](https://www.youtube.com/watch?v=Q6PUA9fYPFg) | Link only | [Jellyfish references](jellyfish.md) |
 | [Film · qtcwj8vsRTA](https://www.youtube.com/watch?v=qtcwj8vsRTA) | Sampled | [andaman observations](references-andaman.md) |
 | [Film · QXYmCHe0ze4](https://www.youtube.com/watch?v=QXYmCHe0ze4) | Sampled | [Losin underwater surveys](losin-review.md) · [outer-gulf observations](references-outer-gulf.md) · [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L174) |

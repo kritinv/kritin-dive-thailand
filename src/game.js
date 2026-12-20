@@ -578,6 +578,7 @@ async function buildScene(next, fromBoat, shared) {
     });
   await stage("Growing the reef", 39);
   coral = createCoral(scene, site, floor, generator(648));
+  surfaces.shade.bake(site.radius, floor, scene.userData.colonies);
   await stage("Placing marine life", 50);
   const animalStart = scene.children.length;
   marine = createMarineLife(scene, site, floor, collide, settings);

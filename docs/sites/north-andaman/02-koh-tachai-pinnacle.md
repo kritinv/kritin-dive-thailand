@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **20–40+ m
 
 [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/)
 
-[Map and evidence review](../../site-review.md#2--koh-tachai-pinnacle) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2--koh-tachai-pinnacle) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
+[Map and evidence review](../../site-review.md#2--koh-tachai-pinnacle) · [Granite and reef floor](../../granite.md#2--koh-tachai-pinnacle) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#2--koh-tachai-pinnacle) · [Tuna and large visitors](../../tuna.md#2-3-24-25-26--similan-group) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
 
 Additional references from the site notes
 

@@ -6,6 +6,7 @@ import {
 } from "./approach.js";
 import * as THREE from "three";
 import { generator } from "../environment/terrain.js";
+import { elephantWindow } from "./elephant-window.js";
 import { hullColonies } from "./wrecks/growth.js";
 import { corrosion, paintFlakes } from "./wrecks/corrosion.js";
 import { fitCabins } from "./wrecks/interiors.js";
@@ -221,7 +222,7 @@ function variation(random, count) {
   for (let i = 1; i < count; i++) random();
   return v;
 }
-function fan({ decor, random }, origin, width, azimuth, lean = 0) {
+function fan({ decor, random }, origin, width, azimuth, lean = 0, scale = 1) {
   const tint = new THREE.Color(
     [0xc74738, 0xf58d46, 0xaf4470, 0xd96c45][Math.floor(random() * 4)],
   );
@@ -229,7 +230,14 @@ function fan({ decor, random }, origin, width, azimuth, lean = 0) {
   const orientation = new THREE.Quaternion().setFromEuler(
     new THREE.Euler(0, -azimuth, -lean, "YXZ"),
   );
-  decor.colony(1, origin, width * 0.79, tint, orientation, 0.84 + 0.29 * r);
+  decor.colony(
+    1,
+    origin,
+    width * 0.79 * scale,
+    tint,
+    orientation,
+    0.84 + 0.29 * r,
+  );
 }
 function sponge({ decor, random }, origin, size, axis = UP) {
   const tint = new THREE.Color(random() < 0.4 ? 0xd08452 : 0xb74f72);
@@ -273,9 +281,71 @@ function granite(paint, x, y, z, ny) {
   );
 }
 
+// Bake the contact shade of neighbouring blocks into the batch. The
+// rotated ellipsoids approximate the broad faces only. Actual swimming
+// clearance and roots always use the sculpted surface.
+function graniteContacts(blocks, target) {
+  const [cx, cy, cz, sx, sy, sz] = target;
+  const reach = Math.max(sx, sy, sz) * 1.23 + 2.6;
+  const neighbours = [];
+  for (const block of blocks) {
+    if (block === target) continue;
+    const [x, y, z, rx, ry, rz, tilt = 0, yaw = 0] = block;
+    if (
+      Math.hypot(x - cx, y - cy, z - cz) >
+      reach + 1.23 * Math.max(rx, ry, rz)
+    )
+      continue;
+    const radius = Math.min(rx, ry, rz);
+    neighbours.push({
+      x,
+      y,
+      z,
+      rx,
+      ry,
+      rz,
+      radius,
+      a: Math.cos(yaw),
+      b: Math.sin(yaw),
+      c: Math.cos(tilt),
+      d: Math.sin(tilt),
+    });
+  }
+  return (paint, x, y, z, ny) => {
+    granite(paint, x, y, z, ny);
+    let cover = 0;
+    for (const rock of neighbours) {
+      const dx = x - rock.x,
+        dy = y - rock.y,
+        dz = z - rock.z;
+      const along = rock.a * dx - rock.b * dz;
+      const u = (rock.c * along + rock.d * dy) / rock.rx;
+      const v = (rock.c * dy - rock.d * along) / rock.ry;
+      const w = (rock.b * dx + rock.a * dz) / rock.rz;
+      const r2 = u * u + v * v + w * w;
+      if (r2 > 3.24) continue;
+      const gap = (Math.sqrt(r2) - 1.035) * rock.radius;
+      const shadow = 1 - THREE.MathUtils.smoothstep(gap, -0.25, 1.72);
+      cover = Math.max(cover, shadow * (0.52 - 0.13 * v));
+    }
+    paint.multiplyScalar(1 - cover);
+  };
+}
+
 // Rounded granite blocks with broad fractured faces and weathered edges.
-function boulder({ solid, random }, x, y, z, rx, ry, rz, tilt = 0, yaw = 0) {
-  const n = rx + ry + rz > 15 ? 48 : 36;
+function boulder(
+  { solid, random, shade },
+  x,
+  y,
+  z,
+  rx,
+  ry,
+  rz,
+  tilt = 0,
+  yaw = 0,
+) {
+  const large = shade && rx + ry + rz > 22;
+  const n = large ? 96 : rx + ry + rz > 15 ? 48 : 36;
   const rock = new THREE.SphereGeometry(1, n, n / 2);
   const a = rock.attributes.position;
   const exponent = 0.66 + 0.21 * random();
@@ -316,15 +386,68 @@ function boulder({ solid, random }, x, y, z, rx, ry, rz, tilt = 0, yaw = 0) {
     const relief =
       (0.062 * flute + 0.033 * pit + shelf - 0.17 * cut * cut) /
       Math.max(1.25, Math.min(rx, ry, rz));
-    const scale =
+    let scale =
       Math.min(s, 1.02 / Math.max(0.9, plane)) *
         (1 - split * (0.076 + 0.033 * face)) +
       relief;
+    if (large) {
+      // A broad worn shoulder gives way to an unequal, stepped split.
+      // Incise in metres rather than scaling the groove with the block.
+      const run = 2.1 * strike + seed + face * 0.47;
+      const course =
+        ry * (v + dip * strike - ledge + 0.08 * face * face) +
+        0.1 * Math.sin(4.8 * run + 3.1 * v) +
+        0.061 * pit;
+      const worn = 0.5 + 0.5 * Math.sin(run * 3.2 + v * 1.3);
+      const recess =
+        1 -
+        THREE.MathUtils.smoothstep(Math.abs(course), 0.12, 0.63 + 0.39 * worn);
+      const shell =
+        1 - THREE.MathUtils.smoothstep(Math.abs(course - 0.88), 0, 0.66);
+      const weather =
+        0.067 * shell -
+        (0.13 + 0.25 * worn) * recess -
+        0.083 * cut +
+        0.046 * pit;
+      scale +=
+        weather /
+        Math.max(2, Math.sqrt((u * rx) ** 2 + (v * ry) ** 2 + (w * rz) ** 2));
+    }
     a.setXYZ(i, u * rx * scale, v * ry * scale, w * rz * scale);
   }
   rock.rotateZ(tilt).rotateY(yaw).translate(x, y, z);
   rock.computeVertexNormals();
-  solid.add(rock, granite, ((rx + rz) * Math.PI) / 4, (ry * Math.PI) / 4);
+  // Join the two copies of the longitude seam so the hand light can
+  // travel across it without catching a hard line.
+  const normals = rock.attributes.normal;
+  const left = vec(),
+    right = vec();
+  for (let start = 0; start < normals.count; start += n + 1) {
+    left.fromBufferAttribute(normals, start);
+    right.fromBufferAttribute(normals, start + n);
+    left.add(right).normalize();
+    normals.setXYZ(start, left.x, left.y, left.z);
+    normals.setXYZ(start + n, left.x, left.y, left.z);
+  }
+  solid.add(
+    rock,
+    shade ?? granite,
+    ((rx + rz) * Math.PI) / 4,
+    (ry * Math.PI) / 4,
+  );
+  // Original grid vertices are a subset of the finer lattice. Keep
+  // the authored colony distribution independent of mesh resolution.
+  if (large) {
+    const row = n / 2 + 1;
+    const anchors = new THREE.BufferAttribute(
+      new Float32Array(row * (n / 4 + 1) * 3),
+      3,
+    );
+    for (let j = 0; j <= n / 4; j++)
+      for (let i = 0; i < row; i++)
+        anchors.copyAt(j * row + i, a, 2 * (j * (n + 1) + i));
+    return anchors;
+  }
   return rock.attributes.position;
 }
 
@@ -613,27 +736,30 @@ function elephantHead(ctx) {
     [24, -28, 22, 7.2, 6.7, 8.2],
   ];
   graniteGarden(ctx, blocks, 13);
-  function windowWall(j, t, outer) {
-    const r =
-      (outer ? 5.2 : 1.8) +
-      0.12 * Math.cos(4 * t) +
-      0.09 * Math.cos(t * 7 + j * 0.4);
-    return [
-      Math.cos(t) * r,
-      -18 - Math.sin(t) * r,
-      1 + (j - 4) * 0.5 + 0.22 * Math.sin(t * 4),
-    ];
-  }
-  passage(solid, 8, windowWall, () => false);
+  const { geometry, anchor } = elephantWindow();
+  solid.add(geometry, (paint, x, y, z, ny) => {
+    granite(paint, x, y, z, ny);
+    // The middle of the bore receives less skylight from either end.
+    const exposure = THREE.MathUtils.smoothstep(Math.abs(z - 1), 0.05, 1.88);
+    paint.multiplyScalar(0.37 + 0.63 * exposure);
+  });
   for (let i = 0; i < 84; i++) {
     const t = random() * TAU;
-    const p = vec(...windowWall(i % 2 ? 8 : 0, t, 0));
-    p.z += i % 2 ? -0.21 : 0.21;
-    p.add(vec(Math.cos(t), -Math.sin(t), 0).multiplyScalar(0.15 + random()));
-    if (i % 3 === 1) plateCoral(ctx, p, 0.64);
-    else if (i % 3)
-      fan(ctx, p, random() + 0.55, Math.PI / 3, i % 2 ? 0.9 : -0.9);
-    else sponge(ctx, p, 0.67);
+    const { p, n } = anchor(t, i % 2, random());
+    if (i % 3 === 1) plateCoral(ctx, p, 0.47, n);
+    else if (i % 3) {
+      const width = random() + 0.55;
+      const angle = Math.atan2(n.z, n.x);
+      // Point out of the wall and bias gently towards the ceiling.
+      fan(
+        ctx,
+        p,
+        width,
+        angle,
+        Math.acos(THREE.MathUtils.clamp(n.y, -1, 1)) * 0.82,
+        0.74,
+      );
+    } else sponge(ctx, p, 0.55, n);
   }
 }
 
@@ -756,7 +882,9 @@ function moorings(decor, rocks, floor, locations) {
 
 function graniteGarden(ctx, blocks, density) {
   const { random } = ctx;
-  const surfaces = blocks.map((args) => boulder(ctx, ...args));
+  const surfaces = blocks.map((args) =>
+    boulder({ ...ctx, shade: graniteContacts(blocks, args) }, ...args),
+  );
   const occupied = [];
   const scatter = generator(11743);
   // Anchor fans on actual mesh vertices, including the sides of the channel.

@@ -6,6 +6,7 @@ import { TAU, up } from "./colony-math.js";
 // Tint and patch density are artistic estimates. See docs/reef.md. A smooth
 // band on the wall groups neighbouring patches into a single colour family.
 const beds = {
+  3: [8, 0xa63720, 0xd7742d, 0x922f31],
   6: [0.35, 0x953a1b, 0xb96339, 0x793d31],
   21: [0.51, 0xe8a653, 0xcc571e, 0x9d3b13],
   23: [1.38, 0xffbb29, 0xde5616, 0xf0981d],
@@ -41,12 +42,13 @@ export function wallGrowth(scene, id) {
     const face = data?.reefWall || data?.caveWall;
     const attribs = mesh.geometry?.attributes;
     const weight = attribs?.rockAmount;
+    if (id === 3 && !face) continue;
     if ((!weight && !face) || !mesh.geometry.index || mesh.isInstancedMesh)
       continue;
     const { position, normal } = attribs;
     const indices = mesh.geometry.index.array;
     const list = face ? walls : terrain;
-    const limit = id === 23 ? 2850 : face ? 1250 : 1350;
+    const limit = id === 3 ? 670 : id === 23 ? 2850 : face ? 1250 : 1350;
     let quota = random();
     for (let i = 0; i < indices.length; i += 3) {
       const ia = indices[i],
@@ -55,6 +57,13 @@ export function wallGrowth(scene, id) {
       if (weight && weight.getX(ia) < 0.48) continue;
       a.fromBufferAttribute(position, ia);
       if (a.y > -1.1 || a.y < -30) continue;
+      // The warm growth is concentrated at the window inside Elephant
+      // Head Rock. The broad granite slabs around the canyon stay exposed.
+      if (
+        id === 3 &&
+        (Math.abs(a.z - 1) > 2.6 || a.x * a.x + (a.y + 18) ** 2 > 15)
+      )
+        continue;
       ab.fromBufferAttribute(position, ib).sub(a);
       ac.fromBufferAttribute(position, ic).sub(a);
       n.crossVectors(ab, ac);
@@ -64,7 +73,7 @@ export function wallGrowth(scene, id) {
       if (n.dot(origin.fromBufferAttribute(normal, ia)) < 0) n.negate();
       // Leave sand and sunlit flat tops to the reef builders.
       if (!face && n.y > 0.94) continue;
-      quota += 0.5 * twiceArea * abundance * (face ? 2.65 : 1);
+      quota += 0.5 * twiceArea * abundance * (face && id !== 3 ? 2.65 : 1);
       while (quota >= 1) {
         quota--;
         const u = Math.sqrt(random());
@@ -77,7 +86,7 @@ export function wallGrowth(scene, id) {
         const band =
           Math.sin(1.4 * x + 0.71 * y + 0.9 * z) +
           Math.cos(2.37 * y - 1.18 * z + Math.sin(x));
-        if (band + 0.74 * random() < 0.27) continue;
+        if (band + 0.74 * random() < (id === 3 ? -0.12 : 0.27)) continue;
         const count = face ? ++wallSamples : ++floorSamples;
         const slot = count <= limit ? count - 1 : Math.floor(random() * count);
         if (slot >= limit) continue;
