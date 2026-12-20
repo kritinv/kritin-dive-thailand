@@ -602,6 +602,7 @@ async function buildScene(next, fromBoat, shared) {
     if (!mesh.userData.bajaAnimal) enhanceFish(mesh.material, mesh.name);
   }
   jellies = createJellies(scene, site, floor);
+  await stage("Preparing reef formations", 59);
   const outcrops = createOutcrops(scene, site.index, surfaces);
   scene.userData.outcrops = outcrops;
   macro = createMacro(scene, site, floor, outcrops?.reserve);
@@ -702,7 +703,11 @@ async function buildScene(next, fromBoat, shared) {
   updateSchools();
   extras(fishTime, camera, settings.fish / 100);
   bajaAnimals?.(fishTime, camera, settings.fish / 100);
-  drawScene(scene, camera, quality);
+  // Prime the rock meshes even at a deep site where the entry view
+  // cannot see the reef. Keep the actual scene for the warm-up draw.
+  const renderEntry = () => drawScene(scene, camera, quality);
+  if (outcrops) outcrops.preload(renderEntry);
+  else renderEntry();
   scene.userData.diveLamp.body.visible = false;
   // The downward chase view skipped the refraction pass. Also prepare
   // the first-person view of the hull and shore through the waterline.

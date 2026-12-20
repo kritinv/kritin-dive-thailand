@@ -442,7 +442,9 @@ export function cover(material, images, ground = false, index) {
     Math.cos(dip),
     granite ? 0.158 : volcanic ? 0.2 : 0.238,
   );
-  material.customProgramCacheKey = () => (ground ? "floor" : "stone");
+  const loose = material.userData.looseStone;
+  material.customProgramCacheKey = () =>
+    ground ? "floor" : loose ? "loose-stone" : "stone";
   material.onBeforeCompile = (shader) => {
     shader.uniforms.bareStone = { value: pigment(bed.stone) };
     shader.uniforms.crustTone = { value: pigment(bed.crust) };
@@ -477,6 +479,36 @@ export function cover(material, images, ground = false, index) {
     };
     shader.uniforms.bedGrains = { value: images.grains };
     shader.uniforms.sandPhoto = { value: images.sand };
+    if (loose) {
+      // Both draws use the same centre and squared distance interval. The
+      // sign picks opposing pixels, so overlap stays opaque even at a seam.
+      shader.vertexShader =
+        "attribute vec2 stoneBand; flat varying vec2 stoneFade;\n" +
+        shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          `
+          #include <begin_vertex>
+          stoneFade=vec2(0.);
+          if(stoneBand.x!=0.){
+            vec3 offset=instanceMatrix[3].xyz-cameraPosition;
+            stoneFade.x=smoothstep(abs(stoneBand.x),stoneBand.y,dot(offset,offset));
+            stoneFade.y=stoneBand.x;
+          }
+          `,
+        );
+      shader.fragmentShader =
+        "flat varying vec2 stoneFade;\n" +
+        shader.fragmentShader.replace(
+          "#include <clipping_planes_fragment>",
+          `
+          #include <clipping_planes_fragment>
+          if(stoneFade.y!=0.){
+            float mask=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+            if(stoneFade.y>0. ? mask<stoneFade.x : mask>=stoneFade.x) discard;
+          }
+          `,
+        );
+    }
     if (ground) {
       shader.uniforms.colonyShade = { value: images.shade.map };
       shader.uniforms.shadeSpan = images.shade.span;
@@ -495,7 +527,9 @@ export function cover(material, images, ground = false, index) {
           bedAnchor=position;
           stoneFactor=rockAmount;
           if(refine>.5 && rockAmount>.01){
-            float reach=(1.-smoothstep(2.35,4.,distance(cameraPosition,position)))
+            // Ease in before the diver reaches the ledge. The moving
+            // patch's stitched rim always stays outside the 4.4 m band.
+            float reach=(1.-smoothstep(1.95,4.4,distance(cameraPosition,position)))
               *(1.-smoothstep(-.9,-.12,position.y))*rockAmount;
             if(reach>.001){
               vec3 p=faultWarp(position);
@@ -518,7 +552,7 @@ export function cover(material, images, ground = false, index) {
               float lift=.014*edge+.009*cuts.b+.011*rise+.011*chip+.027*(cuts.a-128./255.)
                 -max(.098*crack,max(.071*cuts.r,.075*slot));
               lift=clamp(lift,-.103,.024);
-              transformed+=normalize(normal)*reach*lift;
+              transformed+=normalize(normal)*reach*lift*.8;
             }
           }
           `,

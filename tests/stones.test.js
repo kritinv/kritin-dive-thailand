@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Scene, Vector3, Triangle } from "three";
+import { Color, MathUtils, Matrix4, Scene, Vector3, Triangle } from "three";
 import { createFloor } from "../src/environment/terrain.js";
 import { sites } from "../src/sites/sites.js";
 
@@ -11,10 +11,28 @@ test("Granite detail follows the camera without moving or duplicating placements
   floor.render(scene, () => {});
   const stones = scene.children.filter((mesh) => mesh.isInstancedMesh);
   function placements() {
-    const items = [];
-    for (const mesh of stones)
-      for (let i = 0; i < mesh.count; i++)
-        items.push(mesh.instanceMatrix.array.slice(i * 16, i * 16 + 16).join());
+    const items = [],
+      finer = [],
+      coarser = [];
+    for (const mesh of stones) {
+      const band = mesh.geometry.attributes.stoneBand;
+      for (let i = 0; i < mesh.count; i++) {
+        const key = mesh.instanceMatrix.array.slice(i * 16, i * 16 + 16).join();
+        const start = band.getX(i);
+        if (start >= 0) items.push(key);
+        if (start !== 0)
+          (start > 0 ? finer : coarser).push([
+            key,
+            Math.abs(start),
+            band.getY(i),
+          ]);
+      }
+    }
+    assert.deepEqual(
+      finer.sort(),
+      coarser.sort(),
+      "only paired silhouettes overlap",
+    );
     return items;
   }
   const original = new Set(placements());
@@ -56,6 +74,60 @@ test("Granite detail follows the camera without moving or duplicating placements
   assert.equal(placements().length, 0);
   floor.cull(eye, 12);
   assert.deepEqual(placements(), visible);
+});
+
+test("both stone transitions share coverage without updating buffers inside a blend", () => {
+  const floor = createFloor(sites.find((s) => s.index === 7));
+  const scene = new Scene();
+  floor.render(scene, () => {});
+  const first = scene.children.length;
+  const position = new Vector3(0, -12, 0);
+  floor.addShelterStones([
+    {
+      matrix: new Matrix4().setPosition(position),
+      position,
+      radius: 1,
+      close: 9,
+      level: 0,
+      color: new Color(),
+    },
+  ]);
+  const meshes = scene.children.slice(first);
+  const eye = position.clone();
+  let last = 2,
+    blends = 0;
+  let versions;
+  for (let i = 0; i <= 220; i++) {
+    eye.x = i / 20;
+    floor.cull(eye, 15, false);
+    const active = meshes.filter((m) => m.count);
+    const level = meshes.indexOf(active.at(-1));
+    let detail = level;
+    if (active.length === 2) {
+      const [low, high] = active.map((m) => m.geometry.attributes.stoneBand);
+      assert.equal(active[0], meshes[level - 1]);
+      assert.equal(low.getX(0), -high.getX(0));
+      assert.equal(low.getY(0), high.getY(0));
+      const t = MathUtils.smoothstep(eye.x ** 2, high.getX(0), high.getY(0));
+      assert.ok(t > 0 && t < 1);
+      detail -= t;
+      const current = active.map((m) => [
+        m.instanceMatrix.version,
+        m.geometry.attributes.stoneBand.version,
+      ]);
+      if (versions) assert.deepEqual(current, versions);
+      else blends++;
+      versions = current;
+    } else {
+      assert.equal(active.length, 1);
+      assert.equal(active[0].geometry.attributes.stoneBand.getX(0), 0);
+      versions = undefined;
+    }
+    assert.ok(last - detail >= 0 && last - detail < 0.15);
+    last = detail;
+  }
+  assert.equal(blends, 2);
+  assert.equal(last, 0);
 });
 
 test("refined boulders have sealed seams, recessed joints and shadow below projecting lips", () => {

@@ -1,0 +1,133 @@
+import {
+  Color,
+  Float32BufferAttribute,
+  IcosahedronGeometry,
+  MathUtils,
+} from "three";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
+import { generator } from "./terrain.js";
+
+const { sin, cos, sqrt, abs } = Math;
+const { smoothstep } = MathUtils;
+
+// All the lobes contain the origin. Each ray therefore crosses the skin
+// exactly once, even under an overhang. Weld the unit sphere before sampling
+// so the normals stay continuous and the two resolutions share directions.
+export function reefKnuckle(form, bed, coarse = false) {
+  const random = generator(16361 + 233 * form);
+  // The encrustations in outcropShape are planted relative to this height.
+  const height = 0.25 + random() * 0.17;
+  const sphere = new IcosahedronGeometry(1, coarse ? 1 : 5);
+  sphere.deleteAttribute("normal");
+  sphere.deleteAttribute("uv");
+  const geo = mergeVertices(sphere);
+  sphere.dispose();
+  const pos = geo.attributes.position;
+  const colors = new Float32BufferAttribute(new Float32Array(pos.count * 3), 3);
+  const pigment = new Color();
+  const stone = new Color(bed.stone).lerp(new Color(0x4a3e3a), 0.54);
+  const crust = new Color(bed.crust).lerp(stone, 0.68);
+
+  // Outstretched fingers, low buttresses and a taller broken spur on one
+  // shoulder. Each ellipsoid leans outwards along its own bedding plane.
+  const lobes = [];
+  const phase = form * 2.4;
+  const count = 5 + (form % 3);
+  function lobe(angle, rise, length, width) {
+    const run = sqrt(1 - rise * rise);
+    const a = length * 0.57;
+    lobes.push({
+      x: cos(angle) * run,
+      y: rise,
+      z: sin(angle) * run,
+      offset: length - a,
+      axial: 1 / (a * a),
+      across: 1 / (width * width),
+    });
+  }
+  for (let i = 0; i < count; i++) {
+    const angle = phase + (i * 2 * Math.PI) / count + random() * 0.33;
+    lobe(
+      angle,
+      random() * 0.76 - 0.27,
+      1.16 + random() * 0.27,
+      0.42 + random() * 0.29,
+    );
+    lobe(
+      angle + 0.47,
+      random() * 0.45 - 0.16,
+      1.07 + random() * 0.31,
+      0.28 + random() * 0.14,
+    );
+  }
+  lobe(phase + 1.3, 0.71, 1.58 + random() * 0.24, 0.39 + 0.19 * random());
+  lobe(phase + 1.84, 0.5, 1.43, 0.31);
+
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i),
+      y = pos.getY(i),
+      z = pos.getZ(i);
+    const grain = sin(9 * x - 4 * y + phase) * cos(8 * z + 2 * x);
+    const chips = cos(19 * y + 5 * z) * sin(17 * x - 11 * z + phase);
+    let r = 0.84 + 0.035 * y;
+    let joint = 0;
+    for (const s of lobes) {
+      const axis = x * s.x + y * s.y + z * s.z;
+      if (axis <= 0) continue;
+      // Positive root of the ray/ellipsoid quadratic. Round just the
+      // intersection and retain its depth for shadow between neighbours.
+      const a = axis * axis * s.axial + (1 - axis * axis) * s.across;
+      const b = axis * s.offset * s.axial;
+      const c = 1 - s.offset * s.offset * s.axial;
+      const outer = (b + sqrt(b * b + a * c)) / a;
+      const blend = Math.max(0, 1 - abs(r - outer) / 0.13);
+      if (outer > r) joint = 0;
+      joint = Math.max(joint, blend);
+      r = Math.max(r, outer) + 0.0325 * blend * blend;
+    }
+    const recess = 1 - smoothstep(y, -0.66, 0.08);
+    r *= 1 + 0.065 * grain + 0.043 * chips;
+
+    // A split along the bedding plane ends at one shoulder. The crown
+    // stays just beneath the polyps while projecting tips rise above them.
+    const seam = abs(
+      x * cos(phase) + z * sin(phase) + 0.26 * y + 0.054 * grain,
+    );
+    const cleft =
+      (1 - smoothstep(seam, 0.025, 0.185)) * smoothstep(y, -0.6, 0.46);
+    let h = 0.34 + 0.54 * y * r - 0.1 * cleft;
+    const span = r * (1 - 0.26 * recess - 0.096 * cleft);
+    const px = x * span * 0.431 + 0.038 * y,
+      pz = z * span * 0.318;
+    // The cluster of cup mouths has a fixed centre in outcropShape.
+    // Ease the saddle towards the base of the cups only under that patch.
+    if (form >= 2 && y > 0) {
+      const d = Math.hypot(
+        px - 0.175 * cos(form * 1.54),
+        pz - 0.086 * sin(form * 1.54),
+      );
+      h +=
+        (Math.max(h, 0.785 + 0.017 * grain) - h) *
+        (1 - smoothstep(d, 0.145, 0.23)) *
+        smoothstep(y, 0.22, 0.56);
+    }
+    pos.setXYZ(i, px, h * height, pz);
+    const shade =
+      (0.055 + 1.06 * smoothstep(h, 0.01, 0.68)) *
+      (1 - 0.52 * joint) *
+      (1 - 0.61 * cleft) *
+      (0.96 + 0.18 * grain + 0.12 * chips);
+    pigment
+      .copy(stone)
+      .lerp(crust, bed.cover * smoothstep(grain + 0.6 * z, -0.52, 0.68))
+      .multiplyScalar(shade);
+    colors.setXYZ(i, pigment.r, pigment.g, pigment.b);
+  }
+  geo.setAttribute("color", colors);
+  geo.setAttribute(
+    "honeycomb",
+    new Float32BufferAttribute(new Float32Array(pos.count), 1),
+  );
+  geo.computeVertexNormals();
+  return geo;
+}

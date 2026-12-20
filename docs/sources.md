@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 53 scenes. The repository cites **1352 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 53 scenes. The repository cites **1353 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -579,6 +579,7 @@ The game has 53 scenes. The repository cites **1352 distinct links** after combi
 | [oceana.org](https://oceana.org/marine-life/banded-sea-krait/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L434) |
 | [oceana.org](https://oceana.org/marine-life/pacific-cleaner-shrimp/) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L308) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L164) |
+| [oceanservice.noaa.gov](https://oceanservice.noaa.gov/education/tutorial_corals/coral03_growth.html) | See source notes | [Macro and reef evidence](reef.md) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L5) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/lionfish-facts.html) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [oceanservice.noaa.gov](https://oceanservice.noaa.gov/facts/pressure.html) | See source notes | [Diving audio notes](sound.md) |
@@ -675,7 +676,7 @@ The game has 53 scenes. The repository cites **1352 distinct links** after combi
 | [thailand-scubadiving.com](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L90) |
 | [thailanddiveandsail.com](https://thailanddiveandsail.com/diving-similan-islands/christmas-point/) | Code reference | [andaman.js](../src/sites/andaman.js#L236) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/chumphon-pinnacle/) | See source notes | [Tuna and large visitors](tuna.md) |
-| [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/sail-rock/) | See source notes | [Map and evidence review](site-review.md) |
+| [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/sail-rock/) | See source notes | [Macro and reef evidence](reef.md) · [Map and evidence review](site-review.md) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/koh-bon/) | See source notes | [Map and evidence review](site-review.md) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/boulder-city/) | See source notes | [Andaman site audit](andaman-audit.md) |
 | [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/christmas-point/) | See source notes | [Reported schools](shoal-records.md) · [entries.js](../src/sites/entries.js#L137) · [shoal-records.js](../src/sites/shoal-records.js#L113) |

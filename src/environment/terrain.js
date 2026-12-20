@@ -189,9 +189,18 @@ function granite(detail, form, noise) {
   return rock;
 }
 
-// Only rebuild a family's instance buffers when a stone crosses a
-// distance boundary. A little hysteresis keeps camera bob from flipping LOD.
+// Keep both silhouettes in a short overlap. The shader splits coverage
+// between them as the camera moves, without streaming per-frame opacities.
 function stoneBatches(scene, material, items, form, noise) {
+  for (const item of items) {
+    const macro = 0.9 + 2.9 * item.radius;
+    item.macroBand = { start: (macro - 0.28) ** 2, end: (macro + 0.36) ** 2 };
+    item.nearBand = {
+      start: (item.close - 0.5) ** 2,
+      end: (item.close + 0.75) ** 2,
+    };
+    item.band = null;
+  }
   const meshes = [1, 5, 10].map((detail) => {
     const mesh = new T.InstancedMesh(
       granite(detail, form, noise),
@@ -199,23 +208,45 @@ function stoneBatches(scene, material, items, form, noise) {
       items.length,
     );
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    mesh.geometry.setAttribute(
+      "stoneBand",
+      new T.InstancedBufferAttribute(
+        new Float32Array(items.length * 2),
+        2,
+      ).setUsage(T.DynamicDrawUsage),
+    );
     mesh.count = 0;
     scene.add(mesh);
     return mesh;
   });
+  function append(item, level, side) {
+    const mesh = meshes[level];
+    const i = mesh.count++;
+    mesh.setMatrixAt(i, item.matrix);
+    mesh.setColorAt(i, item.color);
+    const band = item.band;
+    mesh.geometry.attributes.stoneBand.setXY(
+      i,
+      band ? side * band.start : 0,
+      band ? band.end : 0,
+    );
+  }
   function fill() {
     for (const mesh of meshes) mesh.count = 0;
     for (const item of items) {
       if (item.level < 0) continue;
-      const mesh = meshes[item.level];
-      mesh.setMatrixAt(mesh.count, item.matrix);
-      mesh.setColorAt(mesh.count++, item.color);
+      append(item, item.level, 1);
+      if (item.band) append(item, item.level - 1, -1);
     }
     for (const mesh of meshes) {
       mesh.visible = mesh.count > 0;
       if (!mesh.visible) continue;
       mesh.boundingSphere = null;
-      for (const attr of [mesh.instanceMatrix, mesh.instanceColor]) {
+      for (const attr of [
+        mesh.instanceMatrix,
+        mesh.instanceColor,
+        mesh.geometry.attributes.stoneBand,
+      ]) {
         attr.clearUpdateRanges();
         attr.addUpdateRange(0, mesh.count * attr.itemSize);
         attr.needsUpdate = true;
@@ -229,20 +260,24 @@ function stoneBatches(scene, material, items, form, noise) {
     for (const item of items) {
       const d2 = eye.distanceToSquared(item.position);
       const limit = range + item.radius;
-      const near = item.close + (item.level >= 1 ? 0.75 : 0);
-      const macro = 0.9 + 2.9 * item.radius + (item.level === 2 ? 0.36 : 0);
-      const level =
-        d2 < macro * macro
-          ? 2
-          : d2 < near * near
-            ? 1
-            : d2 < limit * limit ||
-                (eye.y > 0 && item.position.y + item.radius > -0.5)
-              ? 0
-              : -1;
-      if (level !== item.level) {
+      let level = 0;
+      let band = null;
+      if (d2 < item.macroBand.end) {
+        level = 2;
+        if (d2 > item.macroBand.start) band = item.macroBand;
+      } else if (d2 < item.nearBand.end) {
+        level = 1;
+        if (d2 > item.nearBand.start) band = item.nearBand;
+      } else if (
+        d2 >= limit * limit &&
+        !(eye.y > 0 && item.position.y + item.radius > -0.5)
+      ) {
+        level = -1;
+      }
+      if (level !== item.level || band !== item.band) {
         changed = true;
         item.level = level;
+        item.band = band;
       }
     }
     if (changed) fill();
@@ -564,6 +599,7 @@ export function createFloor(site) {
       for (const update of stones) update(position, range);
     };
     const stone = new T.MeshLambertMaterial({ vertexColors: true });
+    stone.userData.looseStone = true;
     cover(stone);
     const stones = forms.map((items, form) =>
       stoneBatches(scene, stone, items, form, noise),

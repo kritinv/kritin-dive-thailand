@@ -110,12 +110,18 @@ test("the same wall roots drive camera culling, macro clearance and sideways con
     );
     return batches.filter((m) => m.visible);
   }
-  assert.equal(draw(12).length, 0);
-  assert.ok(draw(7).every((m) => m.name === "Broken ledges"));
+  assert.equal(draw(34).length, 0);
+  const far = draw(19);
+  assert.ok(far.length > 0 && far.every((m) => m.name === "Reef silhouettes"));
+  const middle = draw(7);
+  assert.ok(middle.some((m) => m.name === "Broken ledges"));
+  assert.ok(middle.some((m) => m.name === "Reef crowns"));
+  assert.ok(middle.every((m) => m.name !== "Reef encrustation"));
   const near = draw(2);
   assert.ok(near.some((m) => m.name === "Reef encrustation"));
   const matrix = new Matrix4();
-  near[0].getMatrixAt(0, matrix);
+  const support = near.find((m) => m.name === "Broken ledges");
+  support.getMatrixAt(0, matrix);
   const anchor = new Vector3().setFromMatrixPosition(matrix);
   const old = anchor.clone();
   old.z = 0.3;
@@ -139,4 +145,118 @@ test("the same wall roots drive camera culling, macro clearance and sideways con
     }
   }
   assert.equal(draw(-2).length, 0);
+});
+
+test("loading primes every reef mesh without leaving a phantom rock behind", () => {
+  const scene = face();
+  const reef = createOutcrops(scene, 7, {});
+  const meshes = scene.children.filter((m) => m.isInstancedMesh);
+  assert.equal(meshes.length, 22);
+  reef.preload(() => {
+    for (const m of meshes) {
+      assert.ok(m.visible && m.count === 1);
+      assert.equal(m.geometry.attributes.coverage.getX(0), 0);
+    }
+  });
+  assert.ok(meshes.every((m) => !m.visible && m.count === 0));
+  assert.throws(
+    () =>
+      reef.preload(() => {
+        throw new Error("render failure");
+      }),
+    /render failure/,
+  );
+  assert.ok(meshes.every((m) => !m.visible && m.count === 0));
+});
+
+test("formation poses stay fixed throughout approach and both meshes share the transition", () => {
+  const scene = face(),
+    reef = createOutcrops(scene, 7, {});
+  const camera = new PerspectiveCamera(75, 1, 0.04, 100);
+  const matrix = new Matrix4();
+  const poses = new Map();
+  let shared = 0,
+    close = 0,
+    stacked = 0;
+  for (const depth of [15, 12, 10, 9, 8, 7, 5, 3, 2]) {
+    camera.position.set(0, -10, depth);
+    camera.updateMatrixWorld();
+    reef.draw(
+      camera,
+      new Frustum().setFromProjectionMatrix(
+        new Matrix4().multiplyMatrices(
+          camera.projectionMatrix,
+          camera.matrixWorldInverse,
+        ),
+      ),
+    );
+    const hidden = new Map();
+    for (const m of scene.children) {
+      if (!m.visible || !m.isInstancedMesh) continue;
+      for (let i = 0; i < m.count; i++) {
+        m.getMatrixAt(i, matrix);
+        const offset = matrix.elements.slice(12, 15);
+        const key = offset.join(",");
+        const mask = m.geometry.attributes.coverage.getX(i);
+        assert.ok(mask !== 0 && Math.abs(mask) <= 1);
+        if (offset[2] > 0.04) stacked++;
+        if (poses.has(key)) {
+          assert.deepEqual(poses.get(key), matrix.elements);
+          if (depth === 2) close++;
+        } else poses.set(key, matrix.elements.slice());
+        if (m.name === "Reef silhouettes" && mask < 0) hidden.set(key, -mask);
+        if (m.name === "Broken ledges" && mask < 1) {
+          assert.equal(hidden.get(key), mask);
+          shared++;
+        }
+      }
+    }
+  }
+  assert.ok(stacked > 0 && shared > 25 && close > 25);
+});
+
+test("the reef grows once in world space and releases its volume on site change", () => {
+  const volume = (id) => {
+    const scene = face();
+    createOutcrops(scene, id, {});
+    const material = scene.children.find((m) => m.isInstancedMesh).material;
+    const shader = {
+      uniforms: {},
+      vertexShader: "#include <begin_vertex>",
+      fragmentShader:
+        "#include <clipping_planes_fragment>\\n#include <normal_fragment_maps>",
+    };
+    material.onBeforeCompile(shader);
+    assert.doesNotMatch(
+      shader.vertexShader,
+      /cameraPosition|retract|drawRange/,
+    );
+    const texture = shader.uniforms.reefField.value;
+    let released = false;
+    texture.addEventListener("dispose", () => (released = true));
+    material.dispose();
+    assert.ok(released);
+    return texture.image.data;
+  };
+  const a = volume(7);
+  assert.ok(a.some((v) => v === 0) && a.some((v) => v > 240));
+  assert.deepEqual(a, volume(7));
+  assert.notDeepEqual(a, volume(6));
+});
+
+test("distant colony crowns keep their close-up surface and pigment", () => {
+  for (let form = 2; form < 6; form++) {
+    const near = outcropShape(form, reefProfile(7), true);
+    const far = outcropShape(form, reefProfile(7), true, true);
+    assert.ok(far.index.count > 0 && far.index.count < near.index.count / 6);
+    for (const name of ["position", "normal", "color", "honeycomb"]) {
+      const field = far.attributes[name].array;
+      assert.deepEqual(
+        field,
+        near.attributes[name].array.subarray(0, field.length),
+      );
+    }
+    near.dispose();
+    far.dispose();
+  }
 });

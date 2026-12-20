@@ -45,6 +45,10 @@ On every chart the renderer samples the exposed surface area of submerged rock, 
 
 At Sail Rock the [Black Turtle guide](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/) describes sponges, cup corals, crevices and overhangs. [Simple Life Divers](https://simplelifedivers.com/dive-sail-rock-thailand/) describes shallow Porites, fans and anemones. The broken ledges, dark recesses, patches of pale cups and ochre lobes take visual cues from a player-supplied close-up of the wall. [DIVE Magazine’s Similan account](https://divemagazine.com/print-issues/diving-similan-islands-aggressor-adventures) describes much larger areas of exposed granite at Elephant Head Rock. The granite profile keeps the relief in smaller, more isolated groups.
 
+[Thailand Liveaboards](https://thailandliveaboards.com/thailand-dive-sites/gulf-of-thailand-diving/sail-rock/) describes the granite pinnacle and its smaller neighbouring boulders. [NOAA’s coral growth overview](https://oceanservice.noaa.gov/education/tutorial_corals/coral03_growth.html) distinguishes massive, encrusting and branching forms. During loading, the game combines overlapping lobes into a single closed rock surface, retains recesses between them and roots additional projections on some of the exposed ridges. A separate [branching field](../src/environment/reef-growth.js) adds relief and colour across adjacent surfaces. This procedural model approximates the appearance of an established reef. It does not simulate its growth rate or geological history.
+
+Both the distant and near meshes sample the same surface. Their transforms and the branching field are prepared once per site. The renderer blends between them using complementary pixels and fades the smallest details into the distance. This keeps swimming speed and camera distance from changing the shape of individual rocks.
+
 The placement, spacing, colours and extent of individual patches are artistic estimates. No survey fixes their exact positions. The regional profile drives growth elsewhere and the shape library is shared. The chart accuracy scores are unchanged.
 
 ### Contrasts to look for

@@ -1,13 +1,16 @@
 import { BufferGeometry, Color, Float32BufferAttribute } from "three";
+import { reefKnuckle } from "./reef-knuckle.js";
 import { generator } from "./terrain.js";
 
 // Local +Y is out of the rock. Separate the broad, undercut silhouettes
 // from the much smaller organisms so only the latter need a short draw range.
-export function outcropShape(form, bed, detail) {
+export function outcropShape(form, bed, detail, coarse = false) {
+  if (!detail) return reefKnuckle(form, bed, coarse);
   const random = generator(16361 + 233 * form);
   const positions = [],
     colors = [],
     tissue = [],
+    crowns = [],
     faces = [];
   const stone = new Color(bed.stone).lerp(new Color(0x4a3e3a), 0.62);
   const crust = new Color(bed.crust).lerp(stone, 0.78);
@@ -83,18 +86,30 @@ export function outcropShape(form, bed, detail) {
         faces.push(a0, a0 + sides, b0, b0, a0 + sides, b0 + sides);
       }
     }
+    // Keep the coloured mounds from the same vertices at medium range.
+    // Sampling these rings preserves the exact placement, colour and normals.
+    if (coarse) {
+      const steps = [0, 2, 4, 6, 8, 10];
+      const tip = tissue.length - 1;
+      for (let j = 0; j < steps.length; j++) {
+        const a = start + steps[j],
+          b = start + steps[(j + 1) % steps.length];
+        for (const [lower, upper] of [
+          [0, 3],
+          [3, 4],
+        ]) {
+          const lo = lower * sides,
+            hi = upper * sides;
+          crowns.push(a + lo, a + hi, b + lo, b + lo, a + hi, b + hi);
+        }
+        crowns.push(a + 4 * sides, tip, b + 4 * sides);
+        if (j > 0 && j < steps.length - 1) crowns.push(start, a, b);
+      }
+    }
     // Seal the foot where an anchor meets the edge of an overhang.
     for (let i = 1; i < sides - 1; i++)
       faces.push(start, start + i, start + i + 1);
   }
-  const shelf = [
-    [-0.8, 0.54, 0.018],
-    [-0.06, 0.79, 0.04],
-    [0.47, 1, 0.26],
-    [0.82, 0.86, 1.13],
-    [1, 0.4, 0.97],
-    [0.88, 0, 0.56],
-  ];
   const lobe = [
     [-1.6, 0.48, 0.018],
     [-0.32, 0.78, 0.079],
@@ -113,69 +128,36 @@ export function outcropShape(form, bed, detail) {
     [0.12, 0, 0.026],
   ];
   const height = 0.25 + random() * 0.17;
-  if (!detail) {
+  // Keep a distinct, largely exposed granite morphology. Other variants
+  // support ochre mounds, sprawling rust crust and colonies of pale cups.
+  const bare = form === 0 || form === 1;
+  const dome = form === 2 || form === 3;
+  const warm = [0xab905d, 0x90784b, 0xb46430, 0x834036];
+  const colony = new Color(bare ? bed.stone : warm[form - 2]);
+  if (!bare)
+    colony.lerp(new Color(dome ? bed.stone : bed.crust), dome ? 0.18 : 0.38);
+  const a0 = form * 1.54;
+  for (let i = 0; i < 9; i++) {
+    const a = a0 + i * 2.4,
+      r = 0.076 * Math.sqrt(i);
+    const radius = (0.043 + 0.086 * random()) * (dome ? 1.14 : 0.89);
+    const y = height * (0.73 - (0.29 * i) / 9);
     build(
-      0,
-      -0.035,
-      0,
-      0.57,
-      height,
-      0.25 + 0.17 * random(),
-      shelf,
-      12,
-      stone,
-      1.13,
-      0,
-      0.21,
+      0.05 + 1.38 * r * Math.cos(a),
+      y,
+      r * Math.sin(a),
+      radius * 1.07,
+      radius * (dome ? 1.38 : 0.85),
+      radius,
+      lobe,
+      11,
+      bare ? stone : colony,
+      dome ? 0.28 : 0.96,
+      dome ? 1 : 0,
+      0.23,
     );
-    for (let i = 0; i < 3; i++) {
-      const a = i * 2.16 + form;
-      const span = 0.13 + 0.17 * random();
-      build(
-        0.37 * Math.cos(a),
-        0.02,
-        0.24 * Math.sin(a),
-        span,
-        0.13 + random() * 0.15,
-        span * 0.77,
-        shelf,
-        7,
-        i === 0 ? stone : crust,
-        1,
-        0,
-        -0.24,
-      );
-    }
-  } else {
-    // Keep a distinct, largely exposed granite morphology. Other variants
-    // support ochre mounds, sprawling rust crust and colonies of pale cups.
-    const bare = form === 0 || form === 1;
-    const dome = form === 2 || form === 3;
-    const warm = [0xab905d, 0x90784b, 0xb46430, 0x834036];
-    const colony = new Color(bare ? bed.stone : warm[form - 2]);
-    if (!bare)
-      colony.lerp(new Color(dome ? bed.stone : bed.crust), dome ? 0.18 : 0.38);
-    const a0 = form * 1.54;
-    for (let i = 0; i < 9; i++) {
-      const a = a0 + i * 2.4,
-        r = 0.076 * Math.sqrt(i);
-      const radius = (0.043 + 0.086 * random()) * (dome ? 1.14 : 0.89);
-      const y = height * (0.73 - (0.29 * i) / 9);
-      build(
-        0.05 + 1.38 * r * Math.cos(a),
-        y,
-        r * Math.sin(a),
-        radius * 1.07,
-        radius * (dome ? 1.38 : 0.85),
-        radius,
-        lobe,
-        11,
-        bare ? stone : colony,
-        dome ? 0.28 : 0.96,
-        dome ? 1 : 0,
-        0.23,
-      );
-    }
+  }
+  if (!coarse)
     for (let i = 0; i < 13; i++) {
       const a = i * 2.4 + form,
         radius = 0.046 + random() * 0.093;
@@ -192,29 +174,28 @@ export function outcropShape(form, bed, detail) {
         1.18,
       );
     }
-    if (!bare) {
-      const ivory = new Color(form === 4 ? 0xf9b446 : 0xe1d1ac);
-      for (let i = 0; i < 10; i++) {
-        const a = i * 2.4,
-          r = 0.045 * Math.sqrt(i);
-        const radius = 0.01 + 0.019 * random();
-        const u = 0.175 * Math.cos(a0) + r * Math.cos(a),
-          v = 0.086 * Math.sin(a0) + r * Math.sin(a);
-        build(
-          u,
-          height * 0.84 - 0.015,
-          v,
-          radius,
-          radius * (2.52 + random()),
-          radius,
-          cup,
-          7,
-          ivory,
-          0.34,
-          0,
-          (random() - 0.5) * 0.98,
-        );
-      }
+  if (!bare && !coarse) {
+    const ivory = new Color(form === 4 ? 0xf9b446 : 0xe1d1ac);
+    for (let i = 0; i < 10; i++) {
+      const a = i * 2.4,
+        r = 0.045 * Math.sqrt(i);
+      const radius = 0.01 + 0.019 * random();
+      const u = 0.175 * Math.cos(a0) + r * Math.cos(a),
+        v = 0.086 * Math.sin(a0) + r * Math.sin(a);
+      build(
+        u,
+        height * 0.84 - 0.015,
+        v,
+        radius,
+        radius * (2.52 + random()),
+        radius,
+        cup,
+        7,
+        ivory,
+        0.34,
+        0,
+        (random() - 0.5) * 0.98,
+      );
     }
   }
   const geo = new BufferGeometry();
@@ -223,5 +204,6 @@ export function outcropShape(form, bed, detail) {
   geo.setAttribute("honeycomb", new Float32BufferAttribute(tissue, 1));
   geo.setIndex(faces);
   geo.computeVertexNormals();
+  if (coarse) geo.setIndex(crowns);
   return geo;
 }

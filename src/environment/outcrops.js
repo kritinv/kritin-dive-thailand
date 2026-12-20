@@ -1,5 +1,7 @@
 import {
   DynamicDrawUsage,
+  InstancedBufferAttribute,
+  MathUtils,
   InstancedMesh,
   Matrix4,
   Vector3,
@@ -119,9 +121,10 @@ export function sampleOutcrops(scene, index) {
 // A tiny spatial query is enough to reserve space for a small animal or
 // to check a swimming step, even on a very large reef.
 function nearby(bins, point, visit) {
-  for (let i = cell(point.x - 1); i <= cell(point.x + 1); i++)
-    for (let j = cell(point.y - 1); j <= cell(point.y + 1); j++)
-      for (let k = cell(point.z - 1); k <= cell(point.z + 1); k++) {
+  // A second crown can sit just beyond the cell containing its foot.
+  for (let i = cell(point.x - 1.6); i <= cell(point.x + 1.6); i++)
+    for (let j = cell(point.y - 1.6); j <= cell(point.y + 1.6); j++)
+      for (let k = cell(point.z - 1.6); k <= cell(point.z + 1.6); k++) {
         const bin = bins.get(key(i, j, k));
         if (!bin) continue;
         for (let r = 0; r < bin.length; r += stride) {
@@ -135,43 +138,204 @@ function nearby(bins, point, visit) {
       }
 }
 
-// Fill only the near-camera batches. This layer never displaces a colony
-// from the wildlife inventory or uses the coral draw budget.
-export function createOutcrops(scene, index, images) {
-  const bins = sampleOutcrops(scene, index);
-  if (!bins.size) return;
-  const bed = reefProfile(index);
-  const tiers = [false, true].map((detail) => {
-    const material = outcropMaterial(images, detail, bed, index);
-    return Array.from({ length: forms }, (_, form) => {
-      const mesh = new InstancedMesh(
-        outcropShape(form, bed, detail),
-        material,
-        detail ? 128 : 480,
-      );
-      mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-      mesh.setColorAt(0, new Color());
-      mesh.instanceColor.setUsage(DynamicDrawUsage);
-      mesh.count = 0;
-      mesh.frustumCulled = false;
-      mesh.name = detail ? "Reef encrustation" : "Broken ledges";
-      scene.add(mesh);
-      return mesh;
-    });
+// Generate all rooted transforms while the loading screen is up. Vary
+// depth along broad folds, so adjacent roots form a ridge with protruding
+// crowns and recessed neighbours. All three resolutions share these poses.
+function bakeRocks(bins, bed, cores) {
+  // A high point on the actual mesh makes a solid seat for another
+  // stone. Keep its foot inside the first shell, even when the axis tilts.
+  const summits = cores.map(({ geometry }) => {
+    const pos = geometry.attributes.position,
+      summit = new Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      if (pos.getY(i) > summit.y && Math.hypot(pos.getX(i), pos.getZ(i)) < 0.21)
+        summit.fromBufferAttribute(pos, i);
+    }
+    return summit.multiplyScalar(0.78);
   });
+  const partners = new WeakMap();
+  const crown = new Vector3(),
+    axis = new Vector3();
   const p = new Vector3(),
     n = new Vector3(),
     x = new Vector3(),
     z = new Vector3(),
     up = new Vector3(0, 1, 0);
-  const transform = new Matrix4(),
-    scale = new Vector3(),
-    shade = new Color(),
-    sphere = new Sphere(p, 1.1);
+  const matrix = new Matrix4(),
+    scale = new Vector3();
+  const blocks = [];
+  for (const [id, roots] of bins) {
+    let bin = roots;
+    const caps = [],
+      parents = [];
+    let matrices = new Float32Array((16 * bin.length) / stride);
+    const center = new Vector3(
+      cell(bin[0]) * 4 + 2,
+      cell(bin[1]) * 4 + 2,
+      cell(bin[2]) * 4 + 2,
+    );
+    for (let r = 0, i = 0; r < bin.length; r += stride, i += 16) {
+      p.fromArray(bin, r);
+      n.fromArray(bin, r + 3);
+      if (Math.abs(n.y) > 0.9999) x.set(n.y, -n.x, 0).normalize();
+      else x.crossVectors(up, n).normalize();
+      x.applyAxisAngle(n, bin[r + 8]);
+      z.crossVectors(x, n);
+      const width = bin[r + 7];
+      const ledge =
+        0.5 +
+        0.5 *
+          Math.cos(
+            0.93 * p.x +
+              1.71 * p.y -
+              0.53 * p.z +
+              0.72 * Math.sin(p.x + 0.7 * p.z),
+          );
+      const lift = ledge * ledge;
+      scale.set(
+        width * (1.04 + 0.29 * lift),
+        Math.min(0.91, width * (0.82 + 0.54 * lift)) *
+          (bed.bed === "granite" ? 0.74 : 1),
+        width * bin[r + 9] * (0.98 + 0.32 * lift),
+      );
+      matrix
+        .makeBasis(x, n, z)
+        .scale(scale)
+        .setPosition(p)
+        .toArray(matrices, i);
+      if (width < 0.58 || n.y < -0.28 || n.y > 0.87 || p.y > -1.6) continue;
+      // Broken spurs are concentrated along ridges. Leave the intervening
+      // channels and the ceilings of swim-throughs open.
+      if (lift + 0.39 * (bin[r + 10] - 0.78) < 0.59) continue;
+      const form = bin[r + 6];
+      crown.copy(summits[form]).applyMatrix4(matrix);
+      axis
+        .copy(n)
+        .addScaledVector(x, 0.4 * Math.sin(bin[r + 8] * 4))
+        .addScaledVector(up, 0.29)
+        .normalize();
+      parents.push(r);
+      caps.push(
+        crown.x,
+        crown.y,
+        crown.z,
+        axis.x,
+        axis.y,
+        axis.z,
+        (form + 1 + ((r / stride) % 4)) % forms,
+        width * (0.51 + 0.34 * lift),
+        -0.83 * bin[r + 8] + 0.71,
+        1.87 - bin[r + 9],
+        bin[r + 10] * 0.83 + 0.19,
+      );
+    }
+    // Caps occupy the same block as their parent. Keep their colliders
+    // and their wildlife reservations paired with the supporting rock.
+    if (caps.length) {
+      bin = new Float32Array(roots.length + caps.length);
+      bin.set(roots);
+      bin.set(caps, roots.length);
+      bins.set(id, bin);
+      const linked = new Uint32Array(bin.length / stride);
+      for (let c = 0; c < parents.length; c++) {
+        const child = roots.length + c * stride;
+        linked[child / stride] = parents[c] + 1;
+        linked[parents[c] / stride] = child + 1;
+      }
+      partners.set(bin, linked);
+      const extended = new Float32Array((16 * bin.length) / stride);
+      extended.set(matrices);
+      matrices = extended;
+      for (let r = roots.length; r < bin.length; r += stride) {
+        p.fromArray(bin, r);
+        n.fromArray(bin, r + 3);
+        x.crossVectors(up, n)
+          .normalize()
+          .applyAxisAngle(n, bin[r + 8]);
+        z.crossVectors(x, n);
+        const width = bin[r + 7];
+        scale.set(width * 1.16, width, bin[r + 9] * width);
+        matrix
+          .makeBasis(x, n, z)
+          .scale(scale)
+          .setPosition(p)
+          .toArray(matrices, (16 * r) / stride);
+      }
+    }
+    blocks.push({
+      bin,
+      matrices,
+      sphere: new Sphere(center, Math.sqrt(12) + 1.6),
+      distance: 0,
+    });
+  }
+  return { blocks, partners };
+}
+
+export function createOutcrops(scene, index, images) {
+  const bins = sampleOutcrops(scene, index);
+  if (!bins.size) return;
+  const bed = reefProfile(index);
+  const material = outcropMaterial(images, bed, index);
+  const tiers = [
+    ["Reef silhouettes", 1024],
+    ["Broken ledges", 480],
+    ["Reef encrustation", 128],
+    ["Reef crowns", 640],
+  ].map(([name, limit], level) =>
+    Array.from({ length: forms }, (_, form) => {
+      if (level === 3 && form < 2) return null;
+      const g = outcropShape(form, bed, level >= 2, level === 0 || level === 3);
+      const coverage = new InstancedBufferAttribute(new Float32Array(limit), 1);
+      g.setAttribute("coverage", coverage.setUsage(DynamicDrawUsage));
+      const mesh = new InstancedMesh(g, material, limit);
+      mesh.instanceMatrix.setUsage(DynamicDrawUsage);
+      mesh.setColorAt(0, new Color());
+      mesh.instanceColor.setUsage(DynamicDrawUsage);
+      mesh.count = 0;
+      mesh.frustumCulled = false;
+      mesh.name = name;
+      scene.add(mesh);
+      return mesh;
+    }),
+  );
+  const { blocks, partners } = bakeRocks(bins, bed, tiers[1]);
+  const meshes = tiers.flat().filter(Boolean);
+  const p = new Vector3(),
+    n = new Vector3(),
+    offset = new Vector3(),
+    sphere = new Sphere(p);
+  const visible = [];
+
+  // Upload every variant on the hidden entry frame. Some sites have no
+  // rock in view at the stern so compiling visible materials alone misses
+  // the first close encounter. The empty batches cover zero pixels.
+  function preload(render) {
+    const empty = meshes.filter((m) => m.count === 0);
+    for (const mesh of empty) {
+      mesh.visible = true;
+      mesh.count = 1;
+      const mask = mesh.geometry.attributes.coverage;
+      mask.setX(0, 0);
+      mask.needsUpdate = true;
+    }
+    try {
+      render();
+    } finally {
+      for (const mesh of empty) {
+        mesh.count = 0;
+        mesh.visible = false;
+      }
+    }
+  }
 
   function reserve(point, radius) {
     nearby(bins, point, (bin, r, d2) => {
-      if (d2 < (radius + 0.55 * bin[r + 7]) ** 2) bin[r + 7] = 0;
+      if (d2 < (radius + 0.55 * bin[r + 7]) ** 2) {
+        bin[r + 7] = 0;
+        const pair = partners.get(bin)?.[r / stride];
+        if (pair) bin[pair - 1 + 7] = 0;
+      }
     });
   }
   // Leave low urchins visible without opening gaps around taller colonies.
@@ -203,59 +367,80 @@ export function createOutcrops(scene, index, images) {
     nearby(bins, position, deflect);
     position.copy(old).add(step);
   }
+  function queue(mesh, matrices, base, tint, coverage) {
+    if (mesh.count === mesh.instanceMatrix.count) return;
+    const index = mesh.count++;
+    const matrix = mesh.instanceMatrix.array;
+    for (let j = 0; j < 16; j++) matrix[index * 16 + j] = matrices[base + j];
+    mesh.instanceColor.setXYZ(index, tint, tint, tint);
+    mesh.geometry.attributes.coverage.setX(index, coverage);
+  }
+
   function draw(camera, frustum) {
     const eye = camera.position;
-
-    for (const tier of tiers) for (const mesh of tier) mesh.count = 0;
+    for (const mesh of meshes) mesh.count = 0;
+    visible.length = 0;
     if (eye.y < 0.45) {
-      for (let i = cell(eye.x - 10); i <= cell(eye.x + 10); i++)
-        for (let j = cell(eye.y - 10); j <= cell(eye.y + 10); j++)
-          for (let k = cell(eye.z - 10); k <= cell(eye.z + 10); k++) {
-            const bin = bins.get(key(i, j, k));
-            if (!bin) continue;
-            for (let r = 0; r < bin.length; r += stride) {
-              if (!bin[r + 7]) continue;
-              p.fromArray(bin, r);
-              const dist = p.distanceToSquared(eye);
-              if (dist > 98 || !frustum.intersectsSphere(sphere)) continue;
-              n.fromArray(bin, r + 3);
-              if (n.dot(z.subVectors(eye, p)) < -0.48) continue;
-              const form = bin[r + 6],
-                width = bin[r + 7];
-              // The long axis usually follows a horizontal fracture. Limit
-              // protrusion to remain within the clearance of the solid face.
-              if (Math.abs(n.y) > 0.9999) x.set(n.y, -n.x, 0).normalize();
-              else x.crossVectors(up, n).normalize();
-              x.applyAxisAngle(n, bin[r + 8]);
-              z.crossVectors(x, n);
-              scale.set(
-                width,
-                Math.min(0.55, width * 0.67) *
-                  (bed.bed === "granite" ? 0.57 : 1),
-                width * bin[r + 9],
-              );
-              transform.makeBasis(x, n, z).scale(scale).setPosition(p);
-              shade.setScalar(bin[r + 10]);
-              for (let t = 0; t < 2; t++) {
-                if (t === 1 && dist > 25) continue;
-                const mesh = tiers[t][form];
-                if (mesh.count === mesh.instanceMatrix.count) continue;
-                mesh.setColorAt(mesh.count, shade);
-                mesh.setMatrixAt(mesh.count++, transform);
-              }
-            }
+      for (const block of blocks) {
+        const dist = block.sphere.center.distanceToSquared(eye);
+        if (dist > 34 * 34 || !frustum.intersectsSphere(block.sphere)) continue;
+        block.distance = dist;
+        visible.push(block);
+      }
+      // Resolve nearby structure before distant detail in crowded views.
+      visible.sort((a, b) => a.distance - b.distance);
+      for (const { bin, matrices } of visible) {
+        for (let r = 0, i = 0; r < bin.length; r += stride, i += 16) {
+          const width = bin[r + 7];
+          if (!width) continue;
+          p.fromArray(bin, r);
+          const range = offset.subVectors(eye, p).length();
+          const end = 16 + 12 * width;
+          if (range >= end) continue;
+          n.fromArray(bin, r + 3);
+          if (n.dot(offset) < -0.64) continue;
+          // Allow for the small movements between visibility updates.
+          sphere.radius = 0.89 * width + 0.12 + 0.036 * range;
+          if (!frustum.intersectsSphere(sphere)) continue;
+          const form = bin[r + 6],
+            tint = bin[r + 10];
+          const near = 5.3 + 4.2 * width;
+          const mix = MathUtils.smoothstep(range, near, near + 2.5);
+          if (mix < 1) queue(tiers[1][form], matrices, i, tint, 1 - mix);
+          if (mix > 0) {
+            const mask =
+              mix < 1
+                ? mix - 1
+                : 1 - MathUtils.smoothstep(range, 0.76 * end, end);
+            queue(tiers[0][form], matrices, i, tint, mask);
           }
-    }
-    for (const tier of tiers)
-      for (const mesh of tier) {
-        mesh.visible = mesh.count > 0;
-        if (!mesh.visible) continue;
-        for (const attr of [mesh.instanceMatrix, mesh.instanceColor]) {
-          attr.clearUpdateRanges();
-          attr.addUpdateRange(0, mesh.count * attr.itemSize);
-          attr.needsUpdate = true;
+          const fine = 3.6 + 1.65 * width;
+          const crust = MathUtils.smoothstep(range, fine - 1.55, fine);
+          if (crust < 1) queue(tiers[2][form], matrices, i, tint, 1 - crust);
+          const reach = 10 + 7 * width;
+          if (form >= 2 && crust > 0 && range < reach) {
+            const fade =
+              crust < 1
+                ? crust - 1
+                : 1 - MathUtils.smoothstep(range, reach * 0.74, reach);
+            queue(tiers[3][form], matrices, i, tint, fade);
+          }
         }
       }
+    }
+    for (const mesh of meshes) {
+      mesh.visible = mesh.count > 0;
+      if (!mesh.visible) continue;
+      for (const attr of [
+        mesh.instanceMatrix,
+        mesh.instanceColor,
+        mesh.geometry.attributes.coverage,
+      ]) {
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0, mesh.count * attr.itemSize);
+        attr.needsUpdate = true;
+      }
+    }
   }
-  return { draw, reserve, slide };
+  return { draw, preload, reserve, slide };
 }

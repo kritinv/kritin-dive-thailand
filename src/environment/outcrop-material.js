@@ -1,23 +1,28 @@
 import { MeshLambertMaterial } from "three";
+import { growReef } from "./reef-growth.js";
 
 // World-space projection keeps millimetre-scale pores the same size on
 // neighbouring colonies of very different sizes, including vertical faces.
-export function outcropMaterial(images, detail, bed, index) {
+export function outcropMaterial(images, bed, index) {
   const material = new MeshLambertMaterial({ vertexColors: true });
+  const field = growReef(index, bed.cover);
+  material.addEventListener("dispose", () => field.dispose());
   material.customProgramCacheKey = () => "outcrop";
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.reefField = { value: field };
     shader.uniforms.skinScale = {
       value: 0.67 + bed.cover * 0.43 + (index % 5) * 0.052,
     };
     shader.uniforms.crustCover = { value: bed.cover };
-    shader.uniforms.drawRange = { value: detail ? 4.8 : 9.6 };
     shader.uniforms.lithic = { value: images.rock };
     shader.uniforms.liveSkin = { value: images.coralline };
     shader.uniforms.pitting = { value: images.grains };
     shader.vertexShader =
       `
+      uniform highp sampler3D reefField;
       attribute float honeycomb;
-      uniform float drawRange;
+      attribute float coverage;
+      varying float reliefCoverage;
       varying float polyps;
     ` +
       shader.vertexShader.replace(
@@ -25,15 +30,22 @@ export function outcropMaterial(images, detail, bed, index) {
         `
       #include <begin_vertex>
       polyps=honeycomb;
-      float range=length(instanceMatrix[3].xyz-cameraPosition);
-      float retract=smoothstep(.62*drawRange,drawRange,range);
-      transformed.y=mix(position.y,-.13,retract);
-      transformed*=1.-smoothstep(.48,1.,retract);
+      reliefCoverage=coverage;
+      // Fixed world coordinates join neighbouring formations across the
+      // original mesh boundaries. Only the outer surface gains relief.
+      vec3 root=(instanceMatrix*vec4(position,1.)).xyz;
+      float ridge=textureLod(reefField,root*.278,1.).r;
+      float bud=textureLod(reefField,root.zxy*.713,.65).r;
+      float skin=smoothstep(-.075,.246,position.y);
+      transformed.y+=skin*(.187*ridge+.059*bud-.036);
+      transformed.xz+=skin*(ridge-.22)*vec2(.091,-.061);
     `,
       );
     shader.fragmentShader =
       `
       varying float polyps;
+      varying float reliefCoverage;
+      uniform highp sampler3D reefField;
       uniform float crustCover, skinScale;
       uniform sampler2D lithic,liveSkin,pitting;
       vec3 textureAt(sampler2D tile,vec3 p,vec3 w){
@@ -48,9 +60,22 @@ export function outcropMaterial(images, detail, bed, index) {
         return smoothstep(.04,.34,r)*(1.-smoothstep(.35,.55,r))-.25*(1.-smoothstep(.01,.18,r));
       }
     ` +
-      shader.fragmentShader.replace(
-        "#include <normal_fragment_maps>",
-        `
+      shader.fragmentShader
+        .replace(
+          "#include <clipping_planes_fragment>",
+          `
+      #include <clipping_planes_fragment>
+      // Complementary samples preserve the rock's silhouette and depth.
+      // A zero-coverage pass uploads empty batches during the loading screen.
+      if (reliefCoverage<1.) {
+        float mask=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+        if (reliefCoverage>=0. ? mask>=reliefCoverage : mask< -reliefCoverage) discard;
+      }
+    `,
+        )
+        .replace(
+          "#include <normal_fragment_maps>",
+          `
       #include <normal_fragment_maps>
       vec3 axis=normalize(normal*mat3(viewMatrix));
       vec3 w=pow(abs(axis),vec3(4.));
@@ -88,14 +113,19 @@ export function outcropMaterial(images, detail, bed, index) {
       float wear=smoothstep(.063,.36,dot(vColor.rgb,vec3(.3,.6,.1))+.10);
       diffuseColor.rgb=mix(diffuseColor.rgb,feldspar*(.24+wear*1.47)
           *(.48+1.04*smoothstep(-.75,.75,axis.y)),slab*.80*(1.-polyps));
-      float bump=body*.008+pits*.0021+.0031*mouths+.0037*open+slab*mineral*.009;
+      // Branchlets meet in denser patches, with dark channels between.
+      float branch=texture(reefField,diveWorld.zxy*.713).r;
+      float tip=texture(reefField,diveWorld.yzx*1.832).r;
+      float buds=(.65*branch+.35*tip)*(.58+.42*coat);
+      diffuseColor.rgb*=mix(vec3(.83,.86,.89),vec3(1.52,1.32,1.06),buds);
+      float bump=buds*.013+body*.008+pits*.0021+.0031*mouths+.0037*open+slab*mineral*.009;
       vec3 u=cross(dy,axis),v=cross(axis,dx);
       float area=dot(dx,u);
       vec3 slope=(u*dFdx(bump)+v*dFdy(bump))*sign(area)/max(1e-12,abs(area));
       slope*=inversesqrt(1.+1.33*dot(slope,slope));
       normal=normalize(normal-mat3(viewMatrix)*slope);
     `,
-      );
+        );
   };
   return material;
 }
