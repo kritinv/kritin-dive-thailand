@@ -391,6 +391,11 @@ export function createMarineLife(scene, site, floor, collide) {
   const projection = new THREE.Matrix4();
   const nearbyDivers = [];
   const tendAnemones = addAnemonefish(scene, clock, floor);
+  const reef = scene.userData.reefContact;
+  function support(x, z, size, habitat) {
+    const bed = habitat(x, z);
+    return reef?.substrate?.(x, z, bed, size) ?? bed;
+  }
   // Most local guides only identify the genus. Distinguish the common
   // school by regional records, then add smaller site-specific encounters.
   // See docs/tuna.md for identification limits.
@@ -2393,13 +2398,22 @@ export function createMarineLife(scene, site, floor, collide) {
         ((travel + glide - delay + (visit?.offset ?? 0)) * speed) / lane.radius;
       const bounds = mesh.boundingSphere;
       bounds.center.copy(lane.sample(angle));
+      if (species.nearFloor) {
+        // Culling and sonar must follow the benthic path, which can be
+        // several metres below the free-swimming lane on a steep slope.
+        const c = bounds.center;
+        c.y = min(
+          -0.35,
+          support(c.x, c.z, length, habitat) + 0.12 + 0.21 * length,
+        );
+      }
       const guarding = defense.actor?.group === group;
       bounds.radius = guarding
         ? max(
             group.schoolRadius,
             bounds.center.distanceTo(defense.actor.position) + length,
           )
-        : group.schoolRadius;
+        : group.schoolRadius + (species.nearFloor ? 3 : 0);
       const reached =
         !large &&
         pulse?.power > 0 &&
@@ -2428,7 +2442,7 @@ export function createMarineLife(scene, site, floor, collide) {
       }
       nearbyDivers.length = 0;
       const margin2 = (bounds.radius + 2.6) ** 2;
-      if (bounds.center.distanceToSquared(swimmer) < margin2)
+      if (!focus && bounds.center.distanceToSquared(swimmer) < margin2)
         nearbyDivers.push(swimmer);
       const buddies = scene.userData.buddies;
       if (buddies)
@@ -2610,14 +2624,35 @@ export function createMarineLife(scene, site, floor, collide) {
         // Benthic species track the bottom between refuges instead of
         // drifting a metre above a small patch of sand. Startle still lifts them.
         if (species.nearFloor) {
-          const substrate = habitat(position.x, position.z);
+          const substrate = support(position.x, position.z, size, habitat);
           const height = species.shape === "sole" ? 0.032 : 0.08 + size * 0.21;
-          if (substrate < -height - 0.5)
-            position.y =
-              substrate +
+          position.y = min(
+            -0.3 - 0.19 * size,
+            substrate +
               height +
               0.021 * (1 + sin(t)) +
-              min(0.43, Math.abs(f.scatterUp) + Math.abs(f.fleeUp));
+              min(0.43, Math.abs(f.scatterUp) + Math.abs(f.fleeUp)),
+          );
+          // Follow the face of steep rock or steel before resampling
+          // the local reef surface. A pure height correction would send
+          // fish straight up the side of a wall.
+          if (collide) {
+            for (let j = 0; j < 3; j++) {
+              const bx = position.x,
+                bz = position.z;
+              collide(position);
+              if (Math.abs(position.x - bx) + Math.abs(position.z - bz) < 0.002)
+                break;
+              position.y = min(
+                -0.3 - 0.19 * size,
+                max(
+                  position.y,
+                  support(position.x, position.z, size, habitat) + height,
+                ),
+              );
+            }
+          }
+          if (count === 1) bounds.center.copy(position);
         }
         let target = mesh;
         let slot = i;
@@ -2837,6 +2872,7 @@ export function createMarineLife(scene, site, floor, collide) {
       for (let j = 0; j < steps; j++) {
         probe.lerpVectors(lens, subject, j / steps);
         if (probe.y < floor(probe.x, probe.z) + 0.12) return false;
+        if (reef?.contains?.(probe)) return false;
         if (collide) {
           test.copy(probe);
           collide(test);
@@ -2859,7 +2895,7 @@ export function createMarineLife(scene, site, floor, collide) {
       // either flank, outside the diver avoidance radius. Raise the view
       // or try a quarter turn if the near side is backed by rock.
       const range = 1.91 + 0.5 * size;
-      for (const [offset, rise] of [
+      for (const [offset, rise, flank = 1] of [
         [0, 0.21],
         [0.36, 0.43],
         [-0.36, 0.61],
@@ -2867,9 +2903,20 @@ export function createMarineLife(scene, site, floor, collide) {
         [0.69, 1.46],
         [1.24, 0.26],
         [-1.24, 0.26],
+        [0, 1.93],
+        [1.36, 2.17],
+        [-1.36, 2.17],
+        [0, 2.35],
+        // Look into deep crevices from above, preserving a gap to the
+        // animal and a horizontal component for a stable bearing.
+        [0, 2.25, 0.4],
+        [0.82, 2.24, 0.31],
+        [-0.82, 2.24, 0.31],
+        [0.6, 2.32, 0.07],
+        [-0.6, 2.32, 0.07],
       ]) {
         for (const side of [1, -1]) {
-          const across = range * side;
+          const across = range * side * flank;
           lens.set(
             subject.x - forward.z * across + forward.x * offset,
             subject.y + rise,

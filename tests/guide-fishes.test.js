@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ShaderLib } from "three";
+import { ShaderLib, Scene, PerspectiveCamera, Vector3, Matrix4 } from "three";
+import { sites } from "../src/sites/sites.js";
+import { createFloor, generator } from "../src/environment/terrain.js";
+import { createCoral } from "../src/marine/reef/coral.js";
+import { createMarineLife } from "../src/marine/fish/marine.js";
+import { createLandmarks } from "../src/sites/landmarks.js";
 import { guideFishes } from "../src/marine/fish/guide/index.js";
 import { animalGeometry } from "../src/marine/fish/fish-geometry.js";
 import { residents, skin } from "../src/marine/fish/fish-species.js";
@@ -86,4 +91,37 @@ test("showcase retains full group capacity while seasonal weights favor common s
   assert.equal(shark.count(), 0);
   settings.showcase = true;
   assert.equal(shark.count(), 1);
+});
+
+test("the zebra moray at Koh Dok Mai stays clear of the crag and can be viewed from above", () => {
+  const site = sites.find((s) => s.index === 23);
+  const scene = new Scene();
+  const floor = createFloor(site);
+  floor.render(scene, () => {});
+  const collide = createLandmarks(scene, site, floor, generator(911));
+  createCoral(scene, site, floor, generator(648));
+  const marine = createMarineLife(scene, site, floor, collide);
+  const camera = new PerspectiveCamera(58, 1.5, 0.048, 650);
+  const contact = marine.contacts(1).find((c) => c.name === "Zebra moray");
+  assert.ok(contact);
+  for (const time of [1.2, 1.5, 2, 2.5, 3, 4.8, 5, 10, 30]) {
+    const pose = marine.contactView(
+      contact,
+      time,
+      camera,
+      camera.position,
+      null,
+      1,
+    );
+    assert.ok(pose, "No camera at " + time);
+    const matrix = new Matrix4();
+    contact.group.mesh.getMatrixAt(0, matrix);
+    const subject = new Vector3().setFromMatrixPosition(matrix);
+    const after = subject.clone();
+    collide(after);
+    assert.ok(subject.distanceTo(after) < 0.02);
+    assert.equal(scene.userData.reefContact.contains(subject), false);
+    const lens = new Vector3(pose[1], -pose[2], pose[3]);
+    assert.equal(scene.userData.reefContact.contains(lens), false);
+  }
 });

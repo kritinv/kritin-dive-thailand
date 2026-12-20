@@ -35,3 +35,12 @@ test("soft forms give way sooner and sea whips do not trap the diver", () => {
     assert.equal(p.x, 2.85);
   }
 });
+
+test("bottom fish clear coral tops, follow nearby sand and stay below overhead ledges", () => {
+  const reef = contact(4);
+  assert.ok(Math.abs(reef.substrate(1.95, 0, -8.3, 0.35) + 7.8) < 1e-6);
+  assert.equal(reef.substrate(1.95, 0, -12, 0.35), -12);
+  assert.equal(reef.substrate(4, 0, -8.3, 0.35), -8.3);
+  assert.ok(reef.substrate(3.32, 0, -8.3, 0.35) > -8.3);
+  assert.ok(reef.substrate(3.32, 0, -8.3, 0.35) < -7.8);
+});
