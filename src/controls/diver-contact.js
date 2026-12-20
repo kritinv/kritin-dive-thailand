@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { MathUtils, Vector3 } from "three";
 
 // The rig's origin is the mask. Keep a rounded volume at the mask,
 // shoulders and tank, hips, knees, then the softer end of the fins.
@@ -19,6 +19,50 @@ function aft(out, { heading, pitch }) {
     -Math.sin(pitch),
     Math.cos(heading) * horizontal,
   );
+}
+
+// Reuse the swimmer's body volumes for the trailing camera. Begin easing
+// in before the mask, cylinder or sweeping blades reach the sight line.
+// Shorten only the already-tested segment from the player to the eye, so
+// staying clear of a buddy never takes the lens through a wall.
+export function createChaseClearance() {
+  const axis = new Vector3(),
+    back = new Vector3(),
+    delta = new Vector3();
+  let shortening = 0;
+  return function clearLead(eye, player, lead, pose, dt) {
+    const reach = axis.subVectors(eye, player).length();
+    if (reach < 1.6 || !pose) {
+      shortening = 0;
+      return;
+    }
+    axis.divideScalar(reach);
+    let limit = reach;
+    if (lead.distanceToSquared(player) < (reach + 3.6) ** 2) {
+      aft(back, pose);
+      for (const [d, radius] of body) {
+        delta.subVectors(lead, player).addScaledVector(back, d);
+        const along = delta.dot(axis);
+        // Include the full recovery stroke at the knees and ankles.
+        const margin = radius + (d > 1 ? 0.51 : 0.28);
+        if (along < 0 || along > reach + margin) continue;
+        const across = Math.sqrt(Math.max(0, delta.lengthSq() - along * along));
+        const mix = MathUtils.smoothstep(across, margin, margin + 0.67);
+        limit = Math.min(limit, MathUtils.lerp(along - margin, reach, mix));
+      }
+    }
+    // If the guide is right next to the player the arm is already short.
+    // Do not switch views just because the two divers are side by side.
+    limit = Math.min(reach, Math.max(1.85, limit));
+    const required = reach - limit;
+    shortening =
+      dt > 0 && shortening > required
+        ? MathUtils.damp(shortening, required, 5.2, dt)
+        : required;
+    shortening = Math.min(shortening, Math.max(0, reach - 1.85));
+    if (shortening < 0.0001) shortening = 0;
+    else eye.addScaledVector(axis, -shortening);
+  };
 }
 
 export function createDiverContact() {

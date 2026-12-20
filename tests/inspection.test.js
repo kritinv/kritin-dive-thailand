@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import * as T from "three";
 import { fieldMarks, pickLife, scientific } from "../src/ui/inspection.js";
 import { createImpactMeter } from "../src/controls/impact.js";
+import { skin } from "../src/marine/fish/fish-species.js";
+import { lutjanusMonostigma } from "../src/marine/fish/reef-schools/onespot-snapper.js";
 import { siteRosters } from "../src/sites/site-inventory.js";
 import { coralSpecies } from "../src/marine/reef/coral-species.js";
 
@@ -41,6 +43,21 @@ test("inspection picks the nearest visible animal or colony within range", () =>
   assert.equal(look().reef, "Branching coral");
   coral.visible = false;
   assert.equal(look(), null);
+});
+
+test("a masked fish cannot steal a coral click in the trailing camera", () => {
+  const { scene, camera, fish } = dive();
+  const chase = { value: true };
+  fish.name = lutjanusMonostigma.name;
+  fish.material = skin(lutjanusMonostigma, { value: 0 }, null, chase);
+  fish.setMatrixAt(0, new T.Matrix4().makeTranslation(0, -12, -0.9));
+  const target = () => pickLife(scene, camera, 0, 0).name;
+  assert.equal(target(), "Branching coral");
+  chase.value = false;
+  assert.equal(target(), "Onespot snapper");
+  chase.value = true;
+  fish.setMatrixAt(0, new T.Matrix4().makeTranslation(0, -12, -1.6));
+  assert.equal(target(), "Onespot snapper");
 });
 
 test("opaque hull geometry blocks a species label", () => {

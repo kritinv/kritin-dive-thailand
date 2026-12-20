@@ -20,6 +20,14 @@ The wreck routes in [marine.js](../src/marine/fish/marine.js) use metres relativ
 
 ## 11 · HTMS Sattakut
 
+[Rungruangthongthavee, Thamrongnawasawat and Manthachitra (2014), pp. 3–5 and figure 2](https://www.repository.rmutsv.ac.th/bitstream/handle/123456789/1228/FullText.pdf?isAllowed=y&sequence=1#page=4) describe a 48.86 × 7.08 m hull and identify three horizontal areas used for photo quadrats during four visits in 2011–13. In the game, downward rays through the steel intersect the port bridge roof at 18 m, the port side of the aft gun platform at 22 m and the exposed deck behind it at 25 m. Those are the sampled surfaces. Depths beside the five map pins refer to the diver's position.
+
+[Nick Shallcross's illustrated account](https://xray-mag.com/content/htms-sattakut) describes a deeper stern, a rear gun pointing aft and rooms visible through the portholes. [The Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/htms-sattakut-wreck-dive-site/) also describes a shallower bow. The game slopes the ship about 1.8° toward the stern. That angle, the supports and the hatch dimensions are estimates. The study reports a 28 m bottom while the game retains a 30 m sand bed beneath the ship. The measurements cover specific areas of the wreck and cannot establish its full present-day geometry.
+
+In the game, press **4** for a view along the barrel from the stern. **9** looks under the platform toward the hatch described by [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/). The simulated guide visits both positions on the way to the main passage.
+
+The [2014 study, page 6, table 1 and figure 4](https://www.repository.rmutsv.ac.th/bitstream/handle/123456789/1228/FullText.pdf?isAllowed=y&sequence=1#page=6) records *Antipathes*, *Cycloseris* and *Mycale* on the 25 m aft deck in June 2013. Look beside the support feet for branching black corals, small mushroom discs and encrusting sponges. The game extends patches of sponge onto the posts. These are decorative examples. The divers sampled horizontal surfaces, so the exact patches, their colours and the fittings beneath them are inferred.
+
 [Conservation Diver’s register](https://conservationdiver.com/moorings/) lists several historical configurations, including SAT1 on the wreck and concrete bases away from it. [Big Blue’s October 2013 installation report](https://bigbluelog.blogspot.com/2013/10/latest-news-october-2013.html) describes bases on adjacent sand. The game uses two off-wreck lines. It models SAT3 as three one-metre concrete blocks southwest of the wreck and PTT3 as a separate base to the west.
 
 For the scene, SAT1 is the reference at the centre of the ship. The relative offsets from the register round to 42 m west and 35 m south for SAT3, and 35 m west and 1 m north for PTT3. The [stern-to-bow tour](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) begins with a swim across sand from SAT3. The register does not specify where on the wreck SAT1 was fixed. The game approximates the seabed depth, riser curves and ties. These historical records do not establish today's buoy locations.
@@ -36,6 +44,9 @@ For the scene, SAT1 is the reference at the centre of the ship. The relative off
 | Yellowtail fusilier | 2,030 | Lower on the port side |
 | Juvenile yellowtail barracuda | 462 | Wider passes beyond the fusiliers |
 | Bluestripe snapper | 1,250 | Around the stern gun |
+| Onespot snapper | 14 | Beneath the gun platform, over the aft hatch |
+
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) reports a small school of onespot snapper below the rear cannon. View **9** shows the [fish](../src/marine/fish/reef-schools/onespot-snapper.js) turning between the supports. The report locates the school. Its size, swimming path and individual lengths are estimates for a busy dive.
 
 View 7 looks down the main passage toward an 86 cm grouper. View 8 faces a smaller 42 cm fish through a side doorway. A hawksbill patrols the separate Hin Pee Wee reef at the far end of the map, following [Black Turtle Dive's sighting list](https://www.blackturtledive.com/koh-tao-marine-life/hawksbill-sea-turtle/).
 
@@ -113,6 +124,6 @@ The [same Losin description](https://www.youtube.com/watch?v=_3ZHZsF00mc) underl
 
 ### The reef beyond the bow
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/) describes smaller northern pinnacles, a summit at about 8 m and an edge that drops to 28 m in the southeast. [Koh Tao Thailand](https://kohtaothailand.com/dive-sites/hin-pee-wee/) puts the foot of the rocks at 16–22 m and records great barracuda and turtles. The new seabed shelves up under the main formation, leaving the wreck base level. The modeled crest is 30 m from the bow, slightly west of north. That bearing is an estimate between descriptions of the reef as north and northwest of the wreck. The hawksbill and yellowtail school follow the relocated summit.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/) describes smaller northern pinnacles, a summit at about 8 m and an edge that drops to 28 m in the southeast. [Koh Tao Thailand](https://kohtaothailand.com/dive-sites/hin-pee-wee/) puts the foot of the rocks at 16–22 m and records great barracuda and turtles. The seabed shelves up under the main formation. The modeled crest is 30 m from the bow, slightly west of north. That bearing is an estimate between descriptions of the reef as north and northwest of the wreck. The hawksbill and yellowtail school follow the relocated summit.
 
-The main game deck sits at 24 m within the 24–26 m range in [PADI’s guide](https://www.padi.com/dive-site/thailand/htms-sattakut/). The hull base stays flat for the interior collision geometry. [Thailand Scuba Diving](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/) reports deeper water at the stern than the bow. No precise wreck trim or clearances have been measured here. [Big Blue Diving](https://www.bigbluediving.com/blog/diving-the-sattakut-wreck/) corroborates the fusilier schools, young yellowtail barracuda, groupers and snapper. Their in-game populations represent a busy dive.
+The main game deck sits at 24.3 m amidships and 25 m aft, within the 24–26 m range in [PADI’s guide](https://www.padi.com/dive-site/thailand/htms-sattakut/). [Thailand Scuba Diving](https://thailand-scubadiving.com/sattakut-wreck-koh-tao/) reports deeper water at the stern than the bow. [Big Blue Diving](https://www.bigbluediving.com/blog/diving-the-sattakut-wreck/) corroborates the fusilier schools, young yellowtail barracuda, groupers and snapper. Their in-game populations represent a busy dive.

@@ -96,7 +96,7 @@ export const sites = [
     sea: "Gulf of Thailand",
     habitat: 9,
     description:
-      "Find the bow gun, then drop to the main passage. Look just west of north for Hin Pee Wee and the smaller granite pinnacles behind it.",
+      "Look beneath the raised stern gun for the aft hatch. The deck climbs gently toward the bow, with Hin Pee Wee just west of north beyond it.",
     radius: 90,
     maxDepth: 30,
     spawn: [6, 17, -26],
@@ -129,7 +129,7 @@ export const sites = [
       ["Bow gun", 0, 19, -19],
       ["Wheelhouse", 0, 17, -3],
       ["Main passage", 0, 26, 3],
-      ["Stern cannon", 0, 21, 19],
+      ["Stern cannon", 0, 19.7, 24],
       ["Hin Pee Wee", -10, 6.1, -53],
     ],
   },

@@ -2,12 +2,12 @@ import * as THREE from "three";
 import { generator } from "../../../environment/terrain.js";
 import { TAU, point } from "../colony-math.js";
 
-// The dense layer of short tentacles under the long moving ones. Bake the
-// minute occlusion and ivory tips into two channels of a seamless texture
-// so the whole summit remains textured far beyond the individual strands.
-export function carpetTexture() {
-  const n = 1024,
-    data = new Uint8Array(n * n * 4);
+// The dense layer of short tentacles under the long moving ones. Cache
+// the bytes across dives, leaving each scene free to dispose its own map.
+const n = 1024;
+let carpetPixels;
+function bakeCarpet() {
+  const data = new Uint8Array(n * n * 4);
   const random = generator(713);
   for (let i = 0; i < data.length; i += 4) {
     data[i] = 12 + random() * 16;
@@ -43,7 +43,27 @@ export function carpetTexture() {
       else dab(u, v, radius, brightness * (0.42 + t * 0.58), 0);
     }
   }
-  const map = new THREE.DataTexture(data, n, n);
+  // R holds the short tentacle's relief and G the ivory tip. Pack both
+  // slopes into the spare channels so the light catches even the little
+  // strands. Wrap both derivatives across the original tile boundary.
+  for (let j = 0; j < n; j++) {
+    const row = j * n;
+    const above = ((j - 1) & (n - 1)) * n;
+    const below = ((j + 1) & (n - 1)) * n;
+    for (let i = 0; i < n; i++) {
+      const k = 4 * (row + i);
+      const left = data[4 * (row + ((i - 1) & (n - 1)))];
+      const right = data[4 * (row + ((i + 1) & (n - 1)))];
+      data[k + 2] = 128 + (right - left) * 0.5;
+      data[k + 3] = 128 + (data[4 * (below + i)] - data[4 * (above + i)]) * 0.5;
+    }
+  }
+  return data;
+}
+
+export function carpetTexture() {
+  carpetPixels ??= bakeCarpet();
+  const map = new THREE.DataTexture(carpetPixels, n, n);
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
   map.magFilter = THREE.LinearFilter;
   map.minFilter = THREE.LinearMipmapLinearFilter;

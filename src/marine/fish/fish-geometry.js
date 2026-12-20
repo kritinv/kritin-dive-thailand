@@ -55,9 +55,7 @@ function animalGeometry(build, keepFins = false) {
             low +
             (high - low) * (armored ? squareEdge(cos(a)) : cos(a))) /
           2;
-        const shark = build === whaleShark || build === leopardShark;
-        // Three longitudinal ridges on each flank catch light when the
-        // shark banks. They fade into the peduncle and behind the gills.
+        const shark = build === leopardShark;
         const ridge =
           shark && axis === "x"
             ? 1 +
@@ -68,7 +66,9 @@ function animalGeometry(build, keepFins = false) {
         const minor =
           offset + width * (armored ? squareEdge(sin(a)) : sin(a)) * ridge;
         sections.push(axis === "x" ? 0 : axis === "y" ? 1 : 2);
-        if (axis === "x") vertices.push(station, major, minor);
+        if (build === whaleShark && part === 0)
+          whaleFlank(vertices, station, major, minor, a);
+        else if (axis === "x") vertices.push(station, major, minor);
         else if (axis === "y") vertices.push(major, station, -minor);
         else vertices.push(major, minor, station);
 
@@ -166,7 +166,54 @@ function animalGeometry(build, keepFins = false) {
   return geometry;
 }
 
+// The two upper ridges end on the trunk. The lowest one spreads into a
+// keel at the tail. Sculpt these in the mesh so light follows the ridges
+// as the spine curves. Angle zero is dorsal, pi/2 is the lateral line.
+function whaleFlank(vertices, x, y, z, angle) {
+  const arc = Math.acos(cos(angle));
+  const ridge = (centre, width) =>
+    max(0, 1 - Math.abs(arc - centre) / width) ** 2;
+  const shoulder = THREE.MathUtils.smoothstep(x, 0.125, 0.239);
+  const trunk = THREE.MathUtils.smoothstep(x, -0.24, -0.095) * (1 - shoulder);
+  const keel =
+    THREE.MathUtils.smoothstep(x, -0.389, -0.32) *
+    (1 - THREE.MathUtils.smoothstep(x, -0.286, -0.151));
+  let relief =
+    trunk * (0.0031 * ridge(0.785, 0.205) + 0.0038 * ridge(1.134, 0.22));
+  relief +=
+    (0.0043 * (1 - shoulder) + 0.011 * keel) *
+    ridge(Math.PI / 2, 0.24 + 0.26 * keel) *
+    THREE.MathUtils.smoothstep(x, -0.39, -0.34);
+  // Five gill flaps wrap around each shoulder. The trailing lip stands
+  // proud of the slit while both ends taper flush with the back and belly.
+  const slit = (x - 0.226) / 0.022;
+  if (slit > -0.5 && slit < 4.5) {
+    const k = Math.round(slit);
+    const t = slit - k;
+    const edge =
+      1 - THREE.MathUtils.smoothstep(Math.abs(y + 0.006), 0.031, 0.063);
+    x -= (2.35 * y * y - 0.052 * y) * edge * min(1, 1.5 - 2 * Math.abs(t));
+    relief +=
+      edge *
+      (0.0027 * Math.exp(-62 * (t - 0.21) ** 2) -
+        0.003 * Math.exp(-86 * t * t));
+  }
+  vertices.push(x, y, z + Math.sign(z) * relief);
+}
+
 function whaleShark(loft, paired) {
+  const flaps = [];
+  for (let i = 0; i < 5; i++) {
+    for (const f of [-0.3, 0, 0.21]) {
+      const t = (i + f) / 4;
+      flaps.push([
+        0.226 + 0.022 * (i + f),
+        0.093 - 0.011 * t,
+        -0.071 + 0.005 * t,
+        0.08 + 0.008 * t,
+      ]);
+    }
+  }
   loft(
     [
       [-0.39, 0.018, -0.012, 0.003],
@@ -178,14 +225,15 @@ function whaleShark(loft, paired) {
       [0, 0.069, -0.054, 0.053],
       [0.09, 0.084, -0.064, 0.066],
       [0.18, 0.093, -0.068, 0.075],
-      [0.25, 0.09, -0.068, 0.081],
-      [0.31, 0.08, -0.065, 0.086],
-      [0.37, 0.066, -0.054, 0.091],
-      [0.41, 0.051, -0.045, 0.093],
-      [0.455, 0.036, -0.036, 0.086],
-      [0.48, 0.023, -0.029, 0.073],
-      [0.493, 0.015, -0.021, 0.062],
-      [0.5, 0.007, -0.011, 0.044],
+      ...flaps,
+      [0.36, 0.068, -0.058, 0.093],
+      [0.41, 0.055, -0.049, 0.097],
+      [0.446, 0.044, -0.041, 0.094],
+      [0.468, 0.034, -0.036, 0.09],
+      [0.484, 0.026, -0.029, 0.082],
+      [0.494, 0.017, -0.022, 0.072],
+      [0.499, 0.009, -0.015, 0.062],
+      [0.5, 0.002, -0.01, 0.055],
     ],
     "x",
     72,
@@ -210,12 +258,13 @@ function whaleShark(loft, paired) {
   );
   loft(
     [
-      [0.042, 0.084, -0.091, 0.015],
-      [0.073, 0.065, -0.076, 0.013],
-      [0.104, 0.037, -0.069, 0.012],
-      [0.147, -0.004, -0.06, 0.007],
-      [0.168, -0.036, -0.06, 0.004],
-      [0.173, -0.055, -0.06, 0.001],
+      [0.035, 0.044, -0.122, 0.015],
+      [0.06, 0.033, -0.105, 0.014],
+      [0.084, 0.02, -0.087, 0.013],
+      [0.107, 0.004, -0.082, 0.011],
+      [0.143, -0.032, -0.081, 0.008],
+      [0.162, -0.062, -0.083, 0.004],
+      [0.165, -0.076, -0.082, 0.001],
     ],
     "y",
     16,
@@ -1159,6 +1208,107 @@ function pinnateBatfish(loft, paired) {
     [0.124, 0.05, -0.014, 0.009, -0.146],
     [0.135, -0.018, -0.027, 0.004, -0.153],
   ]);
+}
+
+// Bigeye proportions follow the side view in the field log. Keep the
+// trunk and fork first so distant fish reuse only their two silhouettes.
+export function bigeyeTrevally(loft, paired) {
+  loft(
+    [
+      [-0.354, 0.022, -0.021, 0.012],
+      [-0.273, 0.034, -0.032, 0.018],
+      [-0.171, 0.073, -0.066, 0.036],
+      [-0.062, 0.111, -0.097, 0.055],
+      [0.049, 0.138, -0.122, 0.072],
+      [0.162, 0.145, -0.135, 0.081],
+      [0.239, 0.139, -0.133, 0.078],
+      [0.266, 0.134, -0.132, 0.082],
+      [0.335, 0.107, -0.122, 0.071],
+      [0.389, 0.075, -0.108, 0.062],
+      [0.439, 0.034, -0.087, 0.049],
+      [0.477, -0.007, -0.068, 0.034],
+      [0.496, -0.035, -0.047, 0.014],
+    ],
+    "x",
+    12,
+  );
+  loft(
+    [
+      [-0.161, -0.472, -0.483, 0.001],
+      [-0.124, -0.418, -0.465, 0.003],
+      [-0.057, -0.346, -0.408, 0.006],
+      [0, -0.297, -0.382, 0.012],
+      [0.059, -0.342, -0.411, 0.006],
+      [0.131, -0.416, -0.475, 0.003],
+      [0.172, -0.487, -0.5, 0.001],
+    ],
+    "y",
+    8,
+  );
+  // Low webs follow the back and belly behind the swept fin lobes.
+  loft(
+    [
+      [0.026, 0.107, -0.306, 0.005],
+      [0.056, 0.088, -0.235, 0.006],
+      [0.104, 0.079, -0.123, 0.005],
+      [0.138, 0.066, -0.059, 0.004],
+      [0.174, 0.003, -0.066, 0.003],
+      [0.205, -0.074, -0.085, 0.001],
+    ],
+    "y",
+    6,
+  );
+  loft(
+    [
+      [-0.184, -0.09, -0.1, 0.001],
+      [-0.151, -0.029, -0.083, 0.003],
+      [-0.106, 0.017, -0.087, 0.004],
+      [-0.071, 0.034, -0.184, 0.005],
+      [-0.028, 0.045, -0.294, 0.005],
+    ],
+    "y",
+    6,
+  );
+  // Thin pectoral blades sweep upwards from a short base behind the
+  // gill cover. The anchor is buried inside the moving shoulder.
+  paired(
+    [
+      [0.052, 0.248, 0.183, 0.017, -0.05],
+      [0.08, 0.237, 0.161, 0.016, -0.052],
+      [0.101, 0.207, 0.126, 0.013, -0.048],
+      [0.124, 0.166, 0.095, 0.01, -0.036],
+      [0.146, 0.115, 0.067, 0.007, -0.021],
+      [0.169, 0.052, 0.027, 0.004, -0.003],
+      [0.181, -0.032, -0.036, 0.001, 0.013],
+    ],
+    8,
+  );
+  // A projecting lower lip preserves the mouth in a head-on view.
+  loft(
+    [
+      [0.37, -0.052, -0.105, 0.037],
+      [0.427, -0.05, -0.098, 0.047],
+      [0.472, -0.044, -0.079, 0.035],
+      [0.493, -0.044, -0.065, 0.026],
+      [0.5, -0.048, -0.058, 0.012],
+    ],
+    "x",
+    8,
+  );
+  // Recess both edges of the lens in the cheek. Body sections share
+  // the skin's eye shader and head motion instead of the fin stroke.
+  for (const side of [-1, 1])
+    loft(
+      [
+        [0.352, 0.01, 0.006, 0.002, side * 0.059],
+        [0.366, 0.033, -0.017, 0.009, side * 0.059],
+        [0.386, 0.038, -0.022, 0.013, side * 0.056],
+        [0.407, 0.031, -0.015, 0.009, side * 0.05],
+        [0.42, 0.01, 0.006, 0.002, side * 0.045],
+      ],
+      "x",
+      8,
+    );
 }
 
 // A steep forehead, deep chest and long sickle-shaped pectorals give a

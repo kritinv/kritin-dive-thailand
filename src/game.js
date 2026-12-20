@@ -1,4 +1,5 @@
 import { createHookRig } from "./controls/reef-hook.js";
+import { createChaseClearance } from "./controls/diver-contact.js";
 import { startAnalytics } from "./ui/analytics.js";
 import { createAutopilot } from "./controls/autopilot.js";
 import { diveCurrent } from "./controls/current.js";
@@ -326,6 +327,7 @@ let preferredThird = false,
 const testPos = new T.Vector3(),
   safeCam = new T.Vector3(),
   probe = new T.Vector3();
+const clearLead = createChaseClearance();
 const speeds = [1, 2, 4, 8];
 const modes = ["High", "Ultra", "Performance"];
 let quality = "High";
@@ -1465,6 +1467,8 @@ function frame(dt) {
         break;
       camera.position.copy(testPos);
     }
+    if (!surfaceMode)
+      clearLead(camera.position, diver, party.positions[0], party.states[0], dt);
     if (camera.position.distanceTo(diver) < 1.6) {
       camera.position.copy(diver);
       showPlayer = false;

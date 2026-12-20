@@ -232,12 +232,16 @@ const markings = `
     return mix(mix(hashSpot(q),hashSpot(q+vec2(1.,0.)),t.x),
       mix(hashSpot(q+vec2(0.,1.)),hashSpot(q+1.),t.x),t.y)-.5;
   }
+  float cornea=0.;
   vec3 eye(vec3 color, vec2 relative) {
     float d = length(relative);
     // Fade iris fibres and corneal reflections before they alias into
     // bright dots on distant schools.
     float closeEye=1.-smoothstep(.055,.36,fwidth(d));
     float lid=spot(1.11,d);
+    cornea=max(cornea,closeEye*lid);
+    float socket=closeEye*(1.-smoothstep(1.06,1.43,d));
+    color*=1.+socket*(.14*relative.y-.12);
     color=mix(color,vec3(.046,.075,.084),lid*.91);
     vec3 iris=mix(vec3(.515,.541,.419),vec3(.218,.258,.253),smoothstep(-.68,.82,relative.y));
     float angle=atan(relative.y,relative.x+.00001);
@@ -245,9 +249,10 @@ const markings = `
     iris+=closeEye*(.043*fibres+.094*spot(.044,abs(d-.76)));
     color=mix(color,iris,spot(.951,d));
     color=mix(color,vec3(.017,.033,.042),spot(.664,d));
-    color+=(.13*closeEye*lid)*smoothstep(-.2,.55,relative.y);
-    float glint=spot(.106,length((relative-vec2(-.22,.32))*vec2(.76,1.32)));
-    return mix(color,vec3(.84,.93,.945),glint*closeEye);
+    float sky=smoothstep(.025,.52,relative.y+.35*relative.x*relative.x);
+    color+=cornea*sky*vec3(.111,.192,.221);
+    float glint=spot(.097,length((relative-vec2(-.22,.32))*vec2(.68,1.58)));
+    return mix(color,vec3(.85,.96,.99),glint*closeEye);
   }
 `;
 
@@ -288,6 +293,23 @@ function residentPaint(species) {
 
 // A travelling bend passes down the spine. Adjust normals with the derivative
 // of the displacement so specular highlights turn with the caudal fin.
+// Use the same fade in the shader and when inspecting fish. Otherwise
+// an invisible foreground fish can steal clicks intended for the reef.
+const lens = { maxSize: 1.8, near: 0.18, start: 0.93, far: 0.36, end: 1.22 };
+
+export function coveredByLens(matrix, origin) {
+  const m = matrix.elements;
+  const size = Math.hypot(m[0], m[1], m[2]);
+  if (size >= lens.maxSize) return false;
+  const distance = Math.hypot(
+    m[12] - origin.x,
+    m[13] - origin.y,
+    m[14] - origin.z,
+  );
+  // Pick the foreground when at least half its pixels survive dithering.
+  return distance < (lens.near + lens.far + (lens.start + lens.end) * size) / 2;
+}
+
 function skin(species, clock, spine, chaseCamera = { value: false }) {
   const residentFish = species.style !== undefined;
   const material = new THREE.MeshPhongMaterial({
@@ -295,6 +317,7 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
     specular:
       species.period > 2 ? 0x263138 : residentFish ? 0x48564c : 0x8299a2,
   });
+  material.userData.chaseCamera = chaseCamera;
   material.customProgramCacheKey = () =>
     residentFish && !spine && !species.wings
       ? "reef-fish-" + bankOf(species)
@@ -365,9 +388,9 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
         #ifdef USE_INSTANCING
           if(chaseCamera){
             float bodyLength=length(instanceMatrix[0].xyz);
-            if(bodyLength<1.2){
+            if(bodyLength<${lens.maxSize}){
               float range=distance(instanceMatrix[3].xyz,cameraPosition);
-              lensCoverage=smoothstep(.18+.50*bodyLength,.40+.82*bodyLength,range);
+              lensCoverage=smoothstep(${lens.near}+${lens.start}*bodyLength,${lens.far}+${lens.end}*bodyLength,range);
             }
           }
         #endif
@@ -389,7 +412,7 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
       vec3 p=skinPoint;
       // Local pigment variation across flanks while preserving fin and eye
       // landmarks. Separate left and right sides using the lateral coordinate.
-      float flankMask=(1.-smoothstep(.19,.31,abs(p.x)))*(1.-step(.5,skinSection));
+      float flankMask=${species === whale ? "0." : "(1.-smoothstep(.19,.31,abs(p.x)))*(1.-step(.5,skinSection))"};
       p.x+=flankMask*.0065*hueShift*sin(p.y*44.+hueShift*7.+sign(p.z));
       p.y+=flankMask*.0048*cos(27.*p.x+hueShift*23.);
       float x=p.x, y=p.y, z=abs(p.z);
@@ -409,13 +432,24 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
       float rays=sin(72.*atan(y,max(.001,.016-x)));
       color*=1.+vec3(.16,.081,-.047)*hueShift;
       color+=micro*(skinSection>.5 || x<-.34 ? .068*rays : .048*scales);
-      if(x>.39 && z<.058) color*=1.-.56*spot(.003,abs(y+.038-.192*(x-.39)));
+      ${species === jack ? "" : "if(x>.39 && z<.058) color*=1.-.56*spot(.003,abs(y+.038-.192*(x-.39)));"}
     `
                 : "") +
           `
       diffuseColor.rgb=color*color;
     `,
       );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `
+      // Mirror the bright opening overhead on the cornea. Highlights move
+      // with the eye, unlike the pigment and iris fibres beneath the lens.
+      if(cornea>0.){
+        vec3 irisSky=reflect(-normalize(vViewPosition),normal)*mat3(viewMatrix);
+        outgoingLight+=vec3(.081,.127,.151)*cornea*smoothstep(.31,.81,irisSky.y);
+      }
+      #include <opaque_fragment>`,
+    );
     if (species.length)
       shader.fragmentShader = shader.fragmentShader.replace(
         "#include <specularmap_fragment>",

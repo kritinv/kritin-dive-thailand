@@ -178,6 +178,31 @@ function detailShader(extra, pattern) {
   }`;
 }
 
+// Mirror the bright opening at the water surface in the *moving* flank.
+// Preserve a broad flash at distance where scale relief is subpixel. This
+// keeps an entire passing school from taking on the same flat grey tone.
+const flankLight = `
+  {
+    vec3 eyeRay=normalize(vViewPosition);
+    vec3 bounce=reflect(-eyeRay,normal)*mat3(viewMatrix);
+    float grazing=1.-clamp(dot(eyeRay,normal),0.,1.);
+    float silver=smoothstep(.08,.44,min(diffuseColor.r,diffuseColor.g));
+    float spec=smoothstep(.53,.98,skinTraits.w);
+    float foil=spec*silver;
+    float windowLight=smoothstep(.47,.83,bounce.y);
+    float flash=smoothstep(.78,.998,bounce.y);
+    float backlight=smoothstep(.06,.89,dot(eyeRay,mat3(viewMatrix)*vec3(0.,-1.,0.)));
+    float fin=step(.5,skinSection);
+    // Light passes through the thin fin web. Use a low additive term
+    // to keep the opaque depth buffer shared by all three geometry levels.
+    outgoingLight+=fin*backlight*(vec3(.009,.034,.052)+diffuseColor.rgb*.16);
+    outgoingLight*=1.-.18*foil*(1.-windowLight);
+    outgoingLight+=vec3(.66,.89,1.)*(
+      foil*(.104*windowLight+.32*flash*flash)
+      +(.012+.047*windowLight)*grazing*grazing);
+  }
+`;
+
 const enhanced = new WeakSet();
 export function enhanceFish(material, label) {
   if (!material.isMeshPhongMaterial || enhanced.has(material)) return;
@@ -200,6 +225,11 @@ export function enhanceFish(material, label) {
       source.replace(
         "#include <normal_fragment_maps>",
         detailShader(extra, pattern),
+      );
+    if (!extra && finish === "scale")
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        flankLight + "\n#include <opaque_fragment>",
       );
   };
 }

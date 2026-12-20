@@ -6,6 +6,42 @@ import { followVelocity } from "../src/marine/fish/schooling.js";
 import { sites } from "../src/sites/sites.js";
 import { createFloor } from "../src/environment/terrain.js";
 
+test("Sattakut snapper shelter under the gun when the diver crosses the hatch", () => {
+  const scene = new T.Scene();
+  const site = { ...sites.find((s) => s.index === 11) };
+  const marine = createMarineLife(scene, site, createFloor(site));
+  const camera = { position: new T.Vector3(0, -23.32, 21.94) };
+  const diver = new T.Vector3();
+  const matrix = new T.Matrix4();
+  const p = new T.Vector3();
+  const group = scene.children.find(
+    (o) => o.name === "Onespot snapper" && o.instanceMatrix.count === 14,
+  );
+  assert.ok(group);
+  const batches = scene.children.filter(
+    (o) => o.boundingSphere === group.boundingSphere,
+  );
+  for (let i = 0; i < 90; i++) {
+    const density = i < 45 ? 1 : i < 89 ? 0.5 : 0;
+    diver.set(0, -23.3, 21 - i * 0.055);
+    marine(i / 20, camera, diver, undefined, density);
+    let count = 0;
+    for (const mesh of batches) {
+      for (let j = 0; j < mesh.count; j++) {
+        mesh.getMatrixAt(j, matrix);
+        p.setFromMatrixPosition(matrix);
+        assert.ok(p.y < -22.5 && p.y > -24.46, "deck and gun clearance");
+        assert.ok(
+          Math.abs(p.x) < 0.85 && Math.abs(p.z - 18.65) < 1.4,
+          "support clearance",
+        );
+        count++;
+      }
+    }
+    assert.equal(count, 14 * density);
+  }
+});
+
 test("approach shoals use local species, bounded batches and the same density slider", () => {
   for (const id of [3, 6, 40, 45, 47]) {
     const scene = new T.Scene();

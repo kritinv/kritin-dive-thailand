@@ -147,6 +147,53 @@ test("The sandy crossing at Tachai and the anemones on the Sail Rock rim remain 
   );
 });
 
+test("Sattakut's steel aligns to the three study depths and the aft hatch connects to the passage", () => {
+  const site = sites.find((s) => s.index === 11);
+  const scene = new Scene();
+  const collide = createLandmarks(scene, site, createFloor(site), generator(911));
+  const hull = scene.children.find(
+    (mesh) => mesh.geometry === scene.userData.landmarkGeometry,
+  );
+  const down = new Vector3(0, -1, 0);
+  // Compare the surfaces sampled in the 2014 paper, not the camera pins.
+  for (const [x, z, depth] of [
+    [-1.1, 0, 18],
+    [-1.42, 18.6, 22],
+    [0, 23, 25],
+  ]) {
+    const ray = new Raycaster(new Vector3(x, 0, z), down);
+    const [hit] = ray.intersectObject(hull);
+    assert.ok(Math.abs(hit.distance - depth) < 0.1, `surface at ${depth} m`);
+  }
+  function clear(x, depth, z) {
+    const p = new Vector3(x, -depth, z);
+    const start = p.clone();
+    collide(p);
+    assert.ok(p.distanceTo(start) < 1e-5, `blocked at ${start.toArray()}`);
+  }
+  const [, x, depth, z] = extraViews(site)[2];
+  clear(...site.points[3].slice(1));
+  for (let s = z; s >= 14; s -= 0.2) clear(x, depth, s);
+  for (let d = depth; d < 26; d += 0.2) clear(x, d, 14);
+  for (let s = 14; s >= 3; s -= 0.2) clear(x, 26, s);
+  // The decorated port-side foot stays outside the collision batch. A
+  // diver's mask can inspect the branches without contacting a solid wall.
+  const fittings = scene.children.find(
+    (m) => m !== hull && m.material === hull.material,
+  );
+  const probe = new Vector3(-0.91, -24.32, 19.32);
+  const vertex = new Vector3();
+  function near(mesh) {
+    const { position } = mesh.geometry.attributes;
+    for (let i = 0; i < position.count; i++)
+      if (vertex.fromBufferAttribute(position, i).distanceTo(probe) < 0.25)
+        return true;
+    return false;
+  }
+  assert.ok(near(fittings) && !near(hull));
+  clear(probe.x, -probe.y, probe.z);
+});
+
 test("Hin Pee Wee rises across the sandy gap beyond Sattakut's bow", () => {
   const site = sites.find((s) => s.index === 11);
   const floor = createFloor(site);

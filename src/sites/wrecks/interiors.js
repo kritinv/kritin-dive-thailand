@@ -1,4 +1,8 @@
 import * as T from "three";
+import { colonyMesh } from "../../marine/reef/colony-models.js";
+import { blackCoral } from "../../marine/reef/forms/black-coral.js";
+import { encrustingSponge } from "../../marine/reef/forms/encrusting-sponge.js";
+import { mushroom } from "../../marine/reef/forms/mushroom-coral.js";
 
 const sides = [-1, 1];
 const halfPi = Math.PI / 2;
@@ -101,7 +105,84 @@ export function fitCabins(site, hull, fittings, tube) {
     }
   }
 
+  // The D3 quadrats in the 2014 study included sponges, mushroom corals
+  // and black corals. These small attachments share the non-solid fittings
+  // batch. Keep the opening and the centre strip clear for the swim-through.
+  function sternGrowth() {
+    const bush = colonyMesh(blackCoral, 1);
+    const sponge = colonyMesh(encrustingSponge, 1);
+    const disc = colonyMesh(mushroom, 1);
+    function attach(mesh, rgb) {
+      const tint = new T.Color(rgb);
+      let i = 0;
+      fittings.add(mesh, (c) =>
+        c.fromBufferAttribute(mesh.attributes.color, i++).multiply(tint),
+      );
+    }
+    function onDeck(form, x, z, scale, turn, rgb) {
+      const mesh = form.clone().scale(scale, scale, scale).rotateY(turn);
+      attach(mesh.translate(x, -24, z), rgb);
+    }
+    onDeck(bush, -0.99, 19.43, 0.48, 0.25, 0xffd391);
+    onDeck(bush, 1.16, 18.05, 0.36, 2.81, 0xffb97b);
+    onDeck(bush, 1.69, 19.78, 0.55, 1.65, 0xffebc0);
+    onDeck(disc, -0.65, 19.92, 0.61, 0.12, 0xedd6aa);
+    onDeck(disc, 0.81, 18.89, 0.46, 1.33, 0xe1ba76);
+    onDeck(sponge, -1.11, 17.72, 0.44, 1.6, 0xff9949);
+    onDeck(sponge, 0.83, 17.12, 0.37, 3.8, 0xc87c4f);
+
+    // Bend the low common base around each tapered-in support. Project
+    // individual vertices so even the outermost oscula sit on the steel.
+    for (const [side, aft, height, azimuth, size, color] of [
+      [-1, 1, 0.34, 0.69, 0.41, 0xe59153],
+      [-1, 1, 1.48, 0.24, 0.31, 0xffc598],
+      [1, 1, 0.65, -0.85, 0.46, 0xff9853],
+      [1, 1, 0.91, -0.31, 0.26, 0xf08341],
+      [-1, -1, 0.83, 0.29, 0.39, 0xffb966],
+      [1, -1, 1.31, -0.61, 0.34, 0xffdcaa],
+    ]) {
+      const patch = sponge.clone();
+      const p = patch.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const h = height - p.getZ(i) * size;
+        const a = azimuth + (p.getX(i) * size) / 0.145;
+        const r = 0.141 + p.getY(i) * size;
+        const offset = 2.27 * (0.56 - (0.05 * h) / 2.76);
+        p.setXYZ(
+          i,
+          side * offset + r * Math.sin(a),
+          -24 + h,
+          18.61 + aft * offset + r * Math.cos(a),
+        );
+      }
+      patch.computeVertexNormals();
+      attach(patch, color);
+    }
+  }
+
   function sattakut() {
+    sternGrowth();
+    // A welded lip defines the aft hatch against the deck. Foot plates and
+    // the collars follow the splayed legs of the circular platform above.
+    box(0, -23.976, 16.95, 3.38, 0.082, 0.106, rust);
+    for (const s of sides) {
+      for (const end of sides) {
+        const x = s * 1.271,
+          z = 18.61 + end * 1.271;
+        box(x, -23.985, z, 0.48, 0.05, 0.48, iron);
+        pipe([x, -23.97, z], [x, -23.9, z], 0.188, rust);
+        for (const a of sides)
+          for (const b of sides)
+            fittings.add(
+              new T.CylinderGeometry(0.027, 0.031, 0.036, 6).translate(
+                x + a * 0.185,
+                -23.95,
+                z + b * 0.185,
+              ),
+              worn,
+            );
+      }
+    }
     for (const s of sides) {
       const x = 3.52 * s;
       for (let z = -17; z <= 21; z += 2) {

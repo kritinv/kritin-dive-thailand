@@ -1366,6 +1366,22 @@ function softColony({ decor, random }, base, size) {
   }
 }
 
+// A shallow stern-down trim fits the reported deeper stern and the three
+// sampled surfaces in docs/sattakut.md. The angle is an interpolation.
+// Apply it before merging, so the off-wreck moorings stay on the sand.
+const sattakutTrim = new THREE.Matrix4()
+  .makeTranslation(0, -24, -9)
+  .multiply(new THREE.Matrix4().makeRotationX(Math.atan(1 / 32)))
+  .multiply(new THREE.Matrix4().makeTranslation(0, 24, 9));
+
+function trimmedBatch(target) {
+  return {
+    add(geo, ...args) {
+      target.add(geo.applyMatrix4(sattakutTrim), ...args);
+    },
+  };
+}
+
 // Streaks and small patches of attached growth break up the plating.
 // Port and hatch openings illuminate the interior at Sattakut, while the
 // open sides of the ferry allow more lateral light onto the car deck.
@@ -1373,11 +1389,16 @@ function wreckLight(material, ferry) {
   material.customProgramCacheKey = () =>
     ferry ? "ferry-metal" : "sattakut-metal";
   material.onBeforeCompile = (shader) => {
+    // Keep shafts of light from hatches and portholes in hull coordinates.
+    if (!ferry)
+      shader.uniforms.toHull = { value: sattakutTrim.clone().invert() };
     shader.vertexShader =
+      (ferry ? "" : "uniform mat4 toHull;\n") +
       "varying vec3 steelPos;\n" +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\nsteelPos = position;",
+        "#include <begin_vertex>\nsteelPos = " +
+          (ferry ? "position;" : "(toHull * vec4(position, 1.)).xyz;"),
       );
     shader.fragmentShader =
       "varying vec3 steelPos;\n" +
@@ -1494,8 +1515,14 @@ export function createLandmarks(scene, site, floor, random) {
   const decor = batch(scene, null);
   const cabins = [9, 10, 11].includes(site.index);
   const fittings = cabins ? batch(scene, null) : null;
-  build({ solid, decor, random, fittings }, floor);
-  if (cabins) fitCabins(site.index, solid, fittings, tube);
+  const ctx = { solid, decor, random, fittings };
+  if (site.index === 11) {
+    ctx.solid = trimmedBatch(solid);
+    ctx.fittings = trimmedBatch(fittings);
+    ctx.decor = trimmedBatch(decor);
+  }
+  build(ctx, floor);
+  if (cabins) fitCabins(site.index, ctx.solid, ctx.fittings, tube);
   const second = secondaryLineFoot(site);
   const top =
     second &&
@@ -2167,7 +2194,9 @@ function sattakut(ctx) {
     ladder(sign * 1.23, -27, 16.75, -23.7);
     // Two offset gun decks, breech, pedestal, shield, handwheels and seats.
     const z = sign * 18.61;
-    const y = sign === -1 ? -21.78 : -23.43;
+    // The upper face of the 20 cm platform is 22 m down at the stern.
+    // Leave room beneath for the hatch and maintain the shallower bow gun.
+    const y = sign === -1 ? -22.08 : -21.24;
     turret(0, deck, z, 2.27, y - deck);
     cylinder(0, y + 0.83, z, 0.36, 0.53, shade);
     plate(0, y + 1.31, z, 0.46, 0.48, 1.41, steel);
@@ -2322,8 +2351,8 @@ function sattakut(ctx) {
     }
     pipe([-0.49, -21.4, z], [0.49, -21.4, z], 0.062, oxide);
   }
-  bridge(-21, -0.34, 3.55, 4.36, 2.94, -1);
-  ladder(-1.89, -21, 2.15, -17.91);
+  bridge(-21, -0.34, 3.55, 4.36, 3.18, -1);
+  ladder(-1.89, -21, 2.15, -17.67);
   for (let i = 0; i < 49; i++)
-    growth(random() * 4 - 2, -18.08, random() * 4.92 - 2.8, 0.65);
+    growth(random() * 4 - 2, -17.84, random() * 4.92 - 2.8, 0.65);
 }

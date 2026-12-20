@@ -51,6 +51,7 @@ export function pickLife(scene, camera, x, y, range = 21) {
     proxy.geometry = g;
     proxy.material = silhouette;
     const mask = g.attributes.coverage;
+    const trailing = m.material?.userData?.chaseCamera?.value;
     for (let i = 0; i < m.count; i++) {
       if (mask && mask.getX(i) < 0.35) continue;
       m.getMatrixAt(i, basis);
@@ -58,7 +59,8 @@ export function pickLife(scene, camera, x, y, range = 21) {
       sphere.copy(g.boundingSphere).applyMatrix4(proxy.matrixWorld);
       if (
         !ray.ray.intersectsSphere(sphere) ||
-        sphere.center.distanceTo(ray.ray.origin) - sphere.radius > ray.far
+        sphere.center.distanceTo(ray.ray.origin) - sphere.radius > ray.far ||
+        (trailing && profiles.coveredByLens(proxy.matrixWorld, ray.ray.origin))
       )
         continue;
       hits.length = 0;

@@ -96,7 +96,7 @@ export const siteEvidence = {
     depth: 4,
     habitat: 4,
     wildlife: 4,
-    note: "The guns, main deck and reef depths agree with local accounts. The game estimates the reef bearing and keeps the wreck base level.",
+    note: "The bridge roof, stern gun platform and aft deck match three sampling depths. The hull angle, reef bearing and buoy offsets are estimates.",
   },
   // Southwest Pinnacle
   12: {

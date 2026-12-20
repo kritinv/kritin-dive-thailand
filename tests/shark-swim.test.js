@@ -1,10 +1,41 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createSharkSpine } from "../src/marine/fish/shark-swim.js";
+import { animalGeometry } from "../src/marine/fish/fish-geometry.js";
 import { whale } from "../src/marine/fish/species/whale-shark.js";
 
 const profile = whale.spine;
 const fps = 60;
+
+test("the whale shark has a broad snout, swept dorsal and five sculpted gills per side", () => {
+  const geometry = animalGeometry(whale.build, true);
+  const { position, section, normal } = geometry.attributes;
+  assert.ok(normal.array.every(Number.isFinite));
+  const flanks = [[], []];
+  let snout = 0;
+  let dorsal = 0;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i),
+      y = position.getY(i),
+      z = position.getZ(i);
+    if (section.getX(i) === 0) {
+      if (x >= 0.49) snout = Math.max(snout, Math.abs(z));
+      if (Math.abs(y) < 0.004 && x > 0.21 && x < 0.33)
+        flanks[Number(z > 0)].push([x, Math.abs(z)]);
+    } else if (section.getX(i) === 1 && x > -0.15 && x < 0)
+      dorsal = Math.max(dorsal, y);
+  }
+  assert.ok(snout > 0.065);
+  assert.ok(dorsal > 0.15);
+  for (const flank of flanks) {
+    for (let i = 0; i < 5; i++) {
+      const centre = 0.226 + 0.022 * i;
+      const at = (x) => flank.find(([p]) => Math.abs(p - x) < 0.0005)?.[1];
+      assert.ok(at(centre + 0.00462) > at(centre) + 0.004, "gill " + i);
+    }
+  }
+  geometry.dispose();
+});
 
 test("whale shark turns and climbs preserve body length and unit joint axes", () => {
   const spine = createSharkSpine(profile);

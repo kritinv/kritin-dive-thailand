@@ -1684,6 +1684,7 @@ function buddyPilots(group, site, floor, collide) {
           swimmer.pitch,
           swimmer.velocity.length(),
           swimmer.stroke,
+          current,
         );
     }
   };
@@ -1692,6 +1693,7 @@ function buddyPilots(group, site, floor, collide) {
 export function createDivers(scene, site, floor, collide) {
   const player = diverRig(scene, 0x28d8cf, "Player");
   const regulator = createRegulator(scene, player);
+  const stillWater = V();
   // Metres from crown to heel with the ankle neutral, excluding fin blades.
   const restHeight = 0.123 + 0.763 + 0.42 + 0.395 + 0.055;
   player.mesh.scale.setScalar(1.65 / restHeight);
@@ -1712,6 +1714,7 @@ export function createDivers(scene, site, floor, collide) {
     mesh.position.copy(position);
     mesh.visible = visible;
     if (!visible) return;
+    rigs[slot].flowHair(0, stillWater, 0, 0);
     mesh.rotation.set(PI * 0.5 * (1 - trim), -yaw, 0, "YXZ");
     spine.scale.y = 1;
     // In a walking stance the pelvis shifts toward the planted foot. Keep
@@ -1815,7 +1818,16 @@ export function createDivers(scene, site, floor, collide) {
     collide(adjusted);
     return p.distanceToSquared(adjusted) > 0.012;
   }
-  function animate(rig, t, dt, yaw, pitch, speed, motion) {
+  function animate(
+    rig,
+    t,
+    dt,
+    yaw,
+    pitch,
+    speed,
+    motion,
+    current = stillWater,
+  ) {
     const { mesh, limbs, spine, head } = rig;
     if (!motion) {
       const effort = Math.min(1, speed * 0.93);
@@ -1835,22 +1847,28 @@ export function createDivers(scene, site, floor, collide) {
       turn,
       phase,
       forward,
+      bank = 0,
       vent = 0,
       upright = 0,
       breath = 0,
     } = motion;
     const scull = side * sin(phase - 0.36);
     const back = Math.max(0, -forward);
+    rig.flowHair(t, current, speed, turn);
     spine.scale.y = 1 + 0.012 * breath;
     spine.rotation.set(
       0.023 * back * sin(phase - 0.49),
       -0.055 * turn + 0.039 * scull,
-      0.012 * breath - 0.13 * turn - 0.085 * side + 0.044 * scull,
+      0.012 * breath -
+        0.055 * turn -
+        0.196 * bank -
+        0.085 * side +
+        0.044 * scull,
     );
     head.rotation.set(
       motion.tilt,
       -motion.look,
-      -0.4 * spine.rotation.z,
+      -0.4 * spine.rotation.z + 0.047 * bank,
       "YXZ",
     );
     limbs.forEach(
@@ -2001,8 +2019,6 @@ export function createDivers(scene, site, floor, collide) {
     const dt = last === null ? 0 : T.MathUtils.clamp(time - last, 0, 0.12);
     last = time;
     regulator.update(time, camera, thirdPerson);
-    for (const rig of rigs)
-      rig.flowHair(time, current, speed, motion?.turn ?? 0);
     const party = scene.userData.party;
     if (party?.active) {
       scene.userData.viewDiver = rigs[party.selected];
@@ -2031,7 +2047,8 @@ export function createDivers(scene, site, floor, collide) {
           rig.mesh.visible = visible;
           rig.mesh.position.copy(pos);
           if (!visible) continue;
-          if (self) animate(rig, time, dt, heading, pitch, speed, motion);
+          if (self)
+            animate(rig, time, dt, heading, pitch, speed, motion, current);
           else if (pilot)
             animate(
               rig,
@@ -2041,6 +2058,7 @@ export function createDivers(scene, site, floor, collide) {
               pilot.pitch,
               pilot.speed,
               pilot.stroke,
+              current,
             );
         }
       }
@@ -2049,7 +2067,8 @@ export function createDivers(scene, site, floor, collide) {
     }
     player.mesh.visible = thirdPerson;
     player.mesh.position.copy(diverPosition);
-    if (thirdPerson) animate(player, time, dt, heading, pitch, speed, motion);
+    if (thirdPerson)
+      animate(player, time, dt, heading, pitch, speed, motion, current);
     buddies?.(time, dt, diverPosition, heading, current, animate);
     bubbles(time, current, camera);
   }

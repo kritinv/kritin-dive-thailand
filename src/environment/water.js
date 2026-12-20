@@ -167,8 +167,19 @@ vec3 diveWater(vec3 dir){
   vec2 radial=dir.xz-dir.y*lightSlope;
   vec2 span=radial/max(.06,length(radial));
   vec2 q=(cameraPosition.xz-cameraPosition.y*lightSlope)*.016+diveTime*vec2(.004,.008);
-  float light=texture2D(diveNoise,q+span*.33).b*.52+texture2D(diveNoise,q*.61+span*.8).g*.32+texture2D(diveNoise,q+span*1.79).g*.16;
-  sea+=vec3(.55,.94,.89)*(light-.44)*(.048+.35*facing*facing)*smoothstep(.01,.19,length(radial));
+  // Long refracted shafts and finer moving shafts come from different
+  // wave scales. Use the same three samples on open water and haze.
+  vec3 swell=texture2D(diveNoise,q+span*.33).rgb;
+  vec3 ripples=texture2D(diveNoise,q*.61+span*.8).rgb;
+  vec3 streak=texture2D(diveNoise,q+span*1.79).rgb;
+  float broad=swell.b*.55+ripples.g*.45;
+  float thin=streak.g*.71+ripples.b*.29;
+  float shaft=(broad-.5)*.62 + (thin-.5)*(.32+.56*broad);
+  float cone=smoothstep(.01,.19,length(radial));
+  float incidence=.063+.20*max(0.,dir.y)+.42*facing*facing;
+  float daylightPath=exp(min(0.,cameraPosition.y+3.)*(.018+.19/clarity));
+  sea+=vec3(.51,.935,.88)*shaft*incidence*cone*daylightPath;
+  sea+=vec3(.095,.225,.197)*pow(facing,3.)*daylightPath;
   return sea*day*irradiance+vec3(texture2D(diveNoise,gl_FragCoord.xy/256.).r-.5)*.009;
 }
 `;
@@ -231,7 +242,10 @@ function underwater(material, uniforms) {
         float second=texture2D(caustics,crossed-wind*.63+.049*(first.gb-.5)).r;
         float shine=.61*first.r+.39*second;
         float lightPath=smoothstep(.1,2.8,depth)*exp(-depth*(.031+.40/clarity));
-        float web=(shine-.149)*2.18*lightPath;
+        // Modulate narrow caustics by a metre-scale light envelope. The
+        // refracted coordinates are shared by the reef and moving animals.
+        float pool=clamp(dot(bend,vec2(.73,1.19))+.49,0.,1.);
+        float web=((shine-.149)*2.53+(.73*pool-.35))*lightPath;
         // Clear ocean water, green inshore water and suspended sediment
         // affect blue/green transmission differently. Retain pigment up
         // close. The lamp still follows its own shorter optical path.
@@ -241,7 +255,7 @@ function underwater(material, uniforms) {
         vec2 underHull=mat2(vessel.w,-vessel.z,vessel.z,vessel.w)*(source-vessel.xy);
         float rim=length(max(abs(underHull)-vec2(1.,7.1),0.));
         float shadow=(1.-smoothstep(.73,2.1+depth*.12,rim))*exp(-.06*depth);
-        vec3 lit=gl_FragColor.rgb*tint*(1.04-.26*shadow+
+        vec3 lit=gl_FragColor.rgb*tint*(.98+.112*openness-.26*shadow+
           web*(.14+.86*openness)*(1.-shadow));
         float power=0.;
         lit*=1.09;

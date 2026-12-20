@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 53 scenes. The repository cites **1304 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 53 scenes. The repository cites **1313 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -93,6 +93,7 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [australian.museum](https://australian.museum/learn/animals/fishes/redbreast-maori-wrasse-cheilinus-fasciatus/) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/regal-demoiselle-neopomacentrus-cyanomos/) | See source notes | [Regional reef fishes](reef-fish.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/spotted-rabbitfish-siganus-punctatus/) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
+| [australian.museum](https://australian.museum/learn/animals/fishes/whale-shark-rhincodon-typus/) | See source notes | [Shark movement](shark-motion.md) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/whitetip-reef-shark-triaenodon-obesus-ruppell-1837/) | See source notes | [Shark movement](shark-motion.md) · [reef-sharks.js](../src/marine/fish/guide/reef-sharks.js#L4) |
 | [australian.museum](https://australian.museum/learn/animals/fishes/why-are-they-called-triggerfishes/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [authors.library.caltech.edu](https://authors.library.caltech.edu/records/jkjy2-gb368) | See source notes | [Diving audio notes](sound.md) |
@@ -186,6 +187,7 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Amphiprion_perideraion_%28Pink_anemonefish%29_in_Heteractis_magnifica_%28Magnificent_sea_anemone%29.jpg) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Atherinomorus_lacunosus_Landaagiraavaru.JPG) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Avispa_marina_cropped.png) | See source notes | [Marine biology references and example photography](nature-notes.md) |
+| [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Bigeye_trevally_BoraBora.jpg) | Code reference | [bigeye-trevally.js](../src/marine/fish/species/bigeye-trevally.js#L6) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Callyspongia_siphonella.JPG) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Cephalopholis_cyanostigma_330245891.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Cephalopholis_microprion_693447733.jpg) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
@@ -641,7 +643,7 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [thai-scuba.com](https://thai-scuba.com/wp/project/king-cruiser-ship/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/ko_chang/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L214) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [Typical school sizes](fish-density.md) · [Gulf site audit](gulf-audit.md) · [Encounter labels](sightings.md) · [marine.js](../src/marine/fish/marine.js#L1901) · [black-coral.js](../src/marine/reef/forms/black-coral.js#L72) · [chumphon.js](../src/sites/chumphon.js#L16) · [nature-notes.js](../src/ui/nature-notes.js#L18) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [Typical school sizes](fish-density.md) · [Gulf site audit](gulf-audit.md) · [Encounter labels](sightings.md) · [marine.js](../src/marine/fish/marine.js#L1902) · [black-coral.js](../src/marine/reef/forms/black-coral.js#L72) · [chumphon.js](../src/sites/chumphon.js#L16) · [nature-notes.js](../src/ui/nature-notes.js#L18) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/marine-life-archive/) | See source notes | [guide-fishes observations](guide-fishes.md) · [thailand-habitats observations](thailand-habitats.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/nudibranchs/) | See source notes | [Macro and reef evidence](reef.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/phuket/) | See source notes | [Map and evidence review](site-review.md) |
@@ -669,6 +671,7 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [tos.org](https://tos.org/oceanography/assets/docs/34-3_villalobos.pdf#page=6) | Code reference | [baja.js](../src/sites/baja.js#L205) |
 | [tourismthailand.my](https://tourismthailand.my/E-Brochure%20Krabi%20%28En%29.pdf#page=22) | See source notes | [Coast and surface references](coast.md) |
 | [travel.padi.com](https://travel.padi.com/dive-site/indonesia/castle-rock/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L362) · [shoal-records.js](../src/sites/shoal-records.js#L234) |
+| [txmarspecies.tamug.edu](https://txmarspecies.tamug.edu/fishdetails.cfm?scinameID=Rhincodon+typus) | See source notes | [Shark movement](shark-motion.md) |
 | [underwaterasia.info](https://underwaterasia.info/reefspotter/moray-eel) | See source notes | [Map and evidence review](site-review.md) |
 | [underwateratlas.com](https://underwateratlas.com/sites/los-islotes-baja-california/) | See source notes | [Visibility guide](visibility.md) |
 | [upload.wikimedia.org](https://upload.wikimedia.org) | Code reference | [wildlife-photo.js](../src/ui/wildlife-photo.js#L68) |
@@ -946,9 +949,10 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [fishbase.org](https://www.fishbase.org/FieldGuide/FieldGuideSummary.php?GenusName=Cephalopholis&SpeciesName=microprion&print=&sps=) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishbase.org](https://www.fishbase.org/FieldGuide/FieldGuideSummary.php?GenusName=Chaetodon&SpeciesName=oxycephalus&print=&sps=) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [spotnape-butterflyfish.js](../src/marine/fish/disc/spotnape-butterflyfish.js#L5) |
 | [fishbase.org](https://www.fishbase.org/manual/fishbasethe_species_table.htm) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
+| [fishbase.org](https://www.fishbase.org/summary/1917) | Code reference | [bigeye-trevally.js](../src/marine/fish/species/bigeye-trevally.js#L7) |
 | [fishbase.org](https://www.fishbase.org/summary/7794) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [yellowhead-butterflyfish.js](../src/marine/fish/disc/yellowhead-butterflyfish.js#L5) |
 | [fishbase.org](https://www.fishbase.org/summary/SpeciesSummary.php?id=6439&lang=English) | See source notes | [Andaman reef records](regional-fishes.md) |
-| [fishbase.se](https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=764&id=927) | See source notes | [Chumphon reef notes](chumphon.md) · [marine.js](../src/marine/fish/marine.js#L1902) |
+| [fishbase.se](https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=764&id=927) | See source notes | [Chumphon reef notes](chumphon.md) · [marine.js](../src/marine/fish/marine.js#L1903) |
 | [fishbase.se](https://www.fishbase.se/country/CountrySummary.php?ctry=Myanmar&id=19961&vc_code=104) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=144&genusname=Apolemichthys&speciesname=xanthurus) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [indian-yellowtail-angelfish.js](../src/marine/fish/disc/indian-yellowtail-angelfish.js#L5) |
 | [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=316&genusname=Siganus&speciesname=punctatus) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
@@ -984,6 +988,7 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sharksucker/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/skipjack-tuna/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/southern-stingray/) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
+| [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/whale-shark/) | See source notes | [Shark movement](shark-motion.md) |
 | [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/zebra-shark/) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [freedomdive.com](https://www.freedomdive.com/en/dive_location/king-cruiser) | See source notes | [Map and evidence review](site-review.md) |
 | [freedomdive.com](https://www.freedomdive.com/en/dive_location/losin) | See source notes | [Encounter labels](sightings.md) · [Tuna and large visitors](tuna.md) · [Visibility guide](visibility.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L19) · [routes.js](../src/sites/routes.js#L358) |
@@ -1161,6 +1166,7 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [mrc.gov.mv](https://www.mrc.gov.mv/assets/Uploads/fishes-of-the-maldives.pdf#page=249) | See source notes | [Andaman reef records](regional-fishes.md) |
 | [mrc.gov.mv](https://www.mrc.gov.mv/assets/Uploads/fishes-of-the-maldives.pdf#page=255) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
 | [museum.kagoshima-u.ac.jp](https://www.museum.kagoshima-u.ac.jp/staff/motomura/TFG_lowres.pdf#page=225) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |
+| [museum.kagoshima-u.ac.jp](https://www.museum.kagoshima-u.ac.jp/staff/motomura/ThaiFG_low.pdf#page=127) | Code reference | [bigeye-trevally.js](../src/marine/fish/species/bigeye-trevally.js#L8) |
 | [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-bon-ridge/) | See source notes | [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L27) |
 | [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-bon-koh-tachai-dive-sites/koh-tachai-pinnacle/) | See source notes | [Andaman site audit](andaman-audit.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L38) |
 | [mvgiamani.com](https://www.mvgiamani.com/thailand-dive-sites/koh-haa-hin-daeng-hin-muang-dive-sites/hin-daeng/) | See source notes | [Andaman site audit](andaman-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L59) |
@@ -1225,6 +1231,8 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [reef.org](https://www.reef.org/sites/default/files/2018CIPthailand.pdf) | See source notes | [Credits and research](credits.md) |
 | [reefdivecenter.com](https://www.reefdivecenter.com/copy-of-the-dive-site) | See source notes | [Encounter labels](sightings.md) |
 | [regal-diving.co.uk](https://www.regal-diving.co.uk/sites/default/files/pdfs/scuba-cat-dive-map.pdf#page=1) | See source notes | [Geography notes](geography.md) |
+| [repository.rmutsv.ac.th](https://www.repository.rmutsv.ac.th/bitstream/handle/123456789/1228/FullText.pdf?isAllowed=y&sequence=1#page=4) | See source notes | [Wildlife notes](sattakut.md) |
+| [repository.rmutsv.ac.th](https://www.repository.rmutsv.ac.th/bitstream/handle/123456789/1228/FullText.pdf?isAllowed=y&sequence=1#page=6) | See source notes | [Wildlife notes](sattakut.md) |
 | [researchgate.net](https://www.researchgate.net/publication/266171833_The_fishes_of_southwestern_Thailand_the_Andaman_Sea_-_a_review_of_research_and_a_provisional_checklist_of_species) | See source notes | [Barracuda field marks](barracudas.md) · [Disc-shaped reef fishes](disc-fish.md) · [Fish reports and indexed captions](fish.md) · [Wrasses, parrotfish and groupers](labrids.md) · [Regional reef fishes](reef-fish.md) · [Thai fish identification and occurrence](thai-additions.md) |
 | [researchgate.net](https://www.researchgate.net/publication/281309349_An_update_to_the_list_of_coral_reef_fishes_from_Koh_Tao_Gulf_of_Thailand) | See source notes | [Barracuda field marks](barracudas.md) · [Disc-shaped reef fishes](disc-fish.md) · [Fish reports and indexed captions](fish.md) · [Wrasses, parrotfish and groupers](labrids.md) · [Regional reef fishes](reef-fish.md) · [Reef school records](reef-schools.md) · [reef-specialists observations](reef-specialists.md) · [Andaman reef records](regional-fishes.md) · [Thai fish identification and occurrence](thai-additions.md) · [Tuna and large visitors](tuna.md) · [Inventory reference](wildlife.md) · [indian-goatfish.js](../src/marine/fish/reef-schools/indian-goatfish.js#L4) |
 | [researchgate.net](https://www.researchgate.net/publication/338006140_REEF_FISH_COMMUNITY_COMPOSITION_IN_MU_KO_CHUMPHON_AND_MU_KO_ANG_THONG_NATIONAL_PARKS_WESTERN_GULF_OF_THAILAND) | See source notes | [Regional reef fishes](reef-fish.md) |
@@ -1271,7 +1279,7 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3) | See source notes | [Coast and surface references](coast.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L18) |
 | [thefunkyturtle.com](https://www.thefunkyturtle.com/blog/5-best-dive-sites-on-koh-tao/) | Code reference | [entries.js](../src/sites/entries.js#L64) |
 | [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L154) |
-| [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/htms-sattakut-wreck-dive-site/) | See source notes | [Visibility guide](visibility.md) |
+| [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/htms-sattakut-wreck-dive-site/) | See source notes | [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) |
 | [thefunkyturtle.com](https://www.thefunkyturtle.com/koh-tao-fun-diving/shark-island-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L172) |
 | [thephuketnews.com](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37) | See source notes | [Macro and reef evidence](reef.md) |
 | [thephuketnews.com](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=69) | See source notes | [Wildlife notes](sattakut.md) |
@@ -1372,5 +1380,6 @@ The game has 53 scenes. The repository cites **1304 distinct links** after combi
 | [Film · ZfN9sUT4uNE](https://www.youtube.com/watch?v=ZfN9sUT4uNE) | Sampled | [gulf observations](references-gulf.md) · [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L44) |
 | [Film · zOkkAMclvJ4](https://www.youtube.com/watch?v=zOkkAMclvJ4) | Sampled | [andaman observations](references-andaman.md) |
 | [zanookdive.com](https://www.zanookdive.com/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%B4%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%8A%E0%B8%B1%E0%B8%A2-tachai-pinnacle/) | See source notes | [Map and evidence review](site-review.md) |
+| [xray-mag.com](https://xray-mag.com/content/htms-sattakut) | See source notes | [Wildlife notes](sattakut.md) |
 
 Regenerate with `npm run sources` after editing a source note, link or visibility preset.

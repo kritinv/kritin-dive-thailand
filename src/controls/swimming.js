@@ -41,6 +41,8 @@ export function createSwimmer(breathOffset = 0) {
     side: 0,
     lift: 0,
     turn: 0,
+    bank: 0,
+    glide: 0,
     phase: readyPhase,
     look: 0,
     tilt: 0,
@@ -161,6 +163,14 @@ export function createSwimmer(breathOffset = 0) {
     }
     const along = sin(yaw) * velocity.x - cos(yaw) * velocity.z;
     const across = cos(yaw) * velocity.x + sin(yaw) * velocity.z;
+    // Keep the legs trailing after the last push. Current moves the whole
+    // diver, so only forward speed through the water can extend this glide.
+    // The tank rolls into a moving turn later than the head does. Pivoting
+    // on the spot barely rolls it, and backing up reverses the load.
+    const glide = smoothstep(along, 0.12, 0.56);
+    stroke.glide = lerp(stroke.glide, glide, 1 - exp(-dt * 7.5));
+    const bank = (omega / 1.46) * clamp(along, -1, 1);
+    stroke.bank = lerp(stroke.bank, bank, 1 - exp(-dt * 4.4));
     const power = (frogPower(stroke.phase) * 2) / (releaseAt - catchAt);
     // Small station-keeping corrections use shorter ankle strokes. A
     // helicopter turn keeps one blade working while the other recovers.
@@ -232,7 +242,16 @@ export function createSwimmer(breathOffset = 0) {
 // Local Z runs from the hip to the fins. Port and starboard exchange roles
 // for opposite turns. A helicopter turn pairs a back kick with a forward sweep.
 export function finStroke(motion, sign) {
-  const { phase, forward, side, lift, turn, upright = 0, vent = 0 } = motion;
+  const {
+    phase,
+    forward,
+    side,
+    lift,
+    turn,
+    upright = 0,
+    vent = 0,
+    glide = 0,
+  } = motion;
   const pivot = clamp(abs(turn) * 1.3, 0, 1);
   const crab = abs(side) * (1 - 0.5 * pivot);
   const back = clamp(
@@ -257,6 +276,10 @@ export function finStroke(motion, sign) {
   const fan = window(0.212, 0.39, 0.419, 0.646);
   const cup = window(0.33, 0.471, 0.571, 0.672);
   const flex = window(0.415, 0.546, 0.573, 0.699);
+  // The blade briefly springs past neutral as pressure falls away. On
+  // recovery, feet turn edge-on to the water before the heels rise.
+  const rebound = window(0.634, 0.691, 0.699, 0.734);
+  const feather = window(0, 0.094, 0.144, 0.249);
   // Back kick loads with the heels near each other, then draws both
   // blades out and forward. Recover slowly with the tips pointing aft.
   const draw = window(0.39, 0.653, 0.81, 1);
@@ -278,9 +301,13 @@ export function finStroke(motion, sign) {
   // Hips stay in line with the torso. Limit knee splay, turn the
   // lower leg about the thigh and level the fin as the heel rises.
   const hip =
-    0.007 + 0.14 * upright + 0.046 * reverseWeight + 0.044 * lateralWeight;
+    0.007 +
+    0.14 * upright +
+    forwardWeight * (0.072 * tuck - 0.04 * flex) +
+    0.046 * reverseWeight +
+    0.044 * lateralWeight;
   const knee =
-    idle * lerp(-1.29, -0.61, upright) +
+    idle * lerp(-1.29 + 0.886 * glide, -0.61, upright) +
     forwardWeight * (-0.363 - 1.21 * tuck) +
     reverseWeight * (-0.401 - 1.19 * draw) +
     lateralWeight * ((leading ? -0.57 : -0.84) - 0.5 * fold);
@@ -288,7 +315,8 @@ export function finStroke(motion, sign) {
     -hip -
     knee -
     0.058 +
-    forwardWeight * (0.091 * cup - 0.041 * tuck - 0.177 * fan) +
+    forwardWeight *
+      (0.091 * cup - 0.041 * tuck - 0.177 * fan + 0.254 * feather) +
     reverseWeight * (0.31 * (1 - draw) - 0.09 * brake) +
     lateralWeight * (0.11 * cos(pull) - 0.08);
   return {
@@ -316,7 +344,7 @@ export function finStroke(motion, sign) {
       1.21,
     ),
     flex:
-      drive * (0.142 * flex + 0.025 * tuck) -
+      drive * (0.142 * flex + 0.025 * tuck - 0.063 * rebound) -
       back * 0.112 * brake +
       crab * 0.099 * sin(pull - 0.54),
     sweep:

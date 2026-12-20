@@ -102,6 +102,7 @@ const interiorViews = {
   11: [
     ["Passage grouper", 0.03, 25.68, 3.15, 0.019, -0.086],
     ["Cabin grouper", 0.12, 25.41, 3.36, 1.221, -0.111],
+    ["Under the stern gun", 0, 23.32, 21.94, 0, -0.24],
   ],
   40: wreckViews,
   41: [

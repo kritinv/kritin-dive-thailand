@@ -10,7 +10,7 @@ Choose **M → Maldives → Hammerhead Point** and press **6** for a dawn school
 
 In Chumphon, visit [Ran Ped](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Ped) for shallow anemone fields and a deeper fan wall or [Ran Gai](https://kritinv.github.io/kritin-dive-thailand/?site=Ran%20Gai) for the heart-shaped opening. In Samae San, try [Koh Rong Nang](https://kritinv.github.io/kritin-dive-thailand/?site=Koh%20Rong%20Nang) and the [Twin Ships](https://kritinv.github.io/kritin-dive-thailand/?site=Twin%20Ships%20%C2%B7%20T94%20%26%20T95). Press **6** at any site for its highlight. Press **7** for the north cave at Miyaru Kandu, the batfish ledge at Richelieu Rock or the gap between the Twin Ships.
 
-[HTMS Sattakut](https://kritinv.github.io/kritin-dive-thailand/?site=HTMS%20Sattakut) has a busy stern, yellow fusilier schools and two rooms where groupers can shelter. Press **0** for a wide wreck view and **7** or **8** for the two interiors. [The boat guide](docs/boats.md) explains the crew, movement, docking and shortcuts.
+[HTMS Sattakut](https://kritinv.github.io/kritin-dive-thailand/?site=HTMS%20Sattakut) has a busy stern, yellow fusilier schools and two rooms where groupers can shelter. Press **0** for a wide wreck view, **7** or **8** for the interiors and **9** to swim under the [stern gun platform](docs/sattakut.md). [The boat guide](docs/boats.md) explains the crew, movement, docking and shortcuts.
 
 ![Chumphon Pinnacle](assets/previews/06-chumphon-pinnacle.jpg) ![Hardeep](assets/previews/40-hardeep-ss-suddhadib.jpg)
 

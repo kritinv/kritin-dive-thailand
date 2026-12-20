@@ -4,7 +4,7 @@ The Thai sites have **825 swimming fish profiles** across all regions in Showcas
 
 Across 53 playable scenes, the game uses **868 animal labels**. These include 844 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 40 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
 
-The scenes contain **999,593 swimmers**, **4,414 macro animals** and **320,894 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
+The scenes contain **999,610 swimmers**, **4,414 macro animals** and **320,894 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
 
 Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib. The reef column counts free-standing colonies and those rooted on landmark meshes. Static decorative fittings and small modeled crusts are excluded.
 
@@ -25,7 +25,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 8 | [Shark Point](../assets/previews/08-shark-point.jpg) | Sponge slope | 20,802 | 39 | 2,853 | Glassfish | Soft coral | Hawksbill turtle |
 | 9 | [King Cruiser Wreck](../assets/previews/09-king-cruiser-wreck.jpg) | Broken rails | 21,045 | 22 | 788 | Glassfish | Plate or table coral | Bluestripe snapper |
 | 10 | [HTMS Chang](../assets/previews/10-htms-chang.jpg) | Tower shoal | 36,860 | 18 | 1,008 | Glassfish | Plate or table coral | Pinnate batfish |
-| 11 | [HTMS Sattakut](../assets/previews/11-htms-sattakut.jpg) | Bow battery | 27,571 | 33 | 873 | Glassfish | Soft coral | Bluestripe snapper |
+| 11 | [HTMS Sattakut](../assets/previews/11-htms-sattakut.jpg) | Bow battery | 27,588 | 33 | 873 | Glassfish | Soft coral | Bluestripe snapper |
 | 12 | [Southwest Pinnacle](../assets/previews/12-southwest-pinnacle.jpg) | Summit anemones | 21,262 | 64 | 5,639 | Glassfish | Anemone | Whale shark |
 | 13 | [White Rock](../assets/previews/13-white-rock.jpg) | Brain coral slope | 16,705 | 88 | 5,678 | Glassfish | Branching coral | Bluestripe snapper |
 | 14 | [Green Rock](../assets/previews/14-green-rock.jpg) | Granite crown | 16,523 | 81 | 3,107 | Glassfish | Sea urchin | Yellowtail barracuda |
@@ -506,7 +506,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 7 · Sail Rock | 11 · HTMS Sattakut | 12 · Southwest Pinnacle | 13 · White Rock | 14 · Green Rock | 15 · Japanese Gardens |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Swimmers** | **21,330** | **27,571** | **21,262** | **16,705** | **16,523** | **14,694** |
+| **Swimmers** | **21,330** | **27,588** | **21,262** | **16,705** | **16,523** | **14,694** |
 | Argus wrasse | — | — | — | 1 | — | 1 |
 | Banded sea krait | — | — | — | — | 1 | 1 |
 | Barcheek coral trout | — | — | — | 1 | 1 | — |
@@ -569,26 +569,26 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Honeycomb stingray | — | 1 | — | — | — | — |
 | Indian goatfish | 3 | — | 3 | 3 | 3 | 3 |
 | Indo-Pacific sergeant | — | — | — | — | — | 41 |
-| Java rabbitfish | 82 | 85 | 66 | 69 | 55 | 62 |
+| Java rabbitfish | 82 | 99 | 66 | 69 | 55 | 62 |
 | Juvenile black damselfish | — | — | — | 2 | 2 | 2 |
 | Juvenile pinnate batfish | — | — | — | — | — | 1 |
 | Juvenile scarface damsel | — | — | — | 2 | — | 2 |
 | Large-toothed cardinalfish | 4 | 4 | 4 | 4 | 4 | 4 |
 | Lemon damsel | — | — | 9 | 9 | 9 | 9 |
 | Lined butterflyfish | 8 | 8 | 6 | 8 | 6 | 8 |
-| Longfin bannerfish | 27 | 32 | 27 | 26 | 20 | 21 |
+| Longfin bannerfish | 27 | 34 | 27 | 26 | 20 | 21 |
 | Longfin batfish | 168 | 17 | 18 | 73 | — | 4 |
 | Longfin emperor | — | — | — | — | — | 3 |
 | Longfin grouper | — | — | — | 1 | — | 1 |
 | Mangrove red snapper | — | — | 3 | — | — | — |
-| Moon wrasse | 15 | 13 | 13 | 13 | 15 | 9 |
+| Moon wrasse | 15 | 11 | 13 | 13 | 15 | 9 |
 | Narrowstripe cardinalfish | — | — | 8 | 8 | — | — |
 | Neon damsel | 11 | 11 | 11 | 11 | 11 | 11 |
 | Nocturnal goby | — | — | — | 1 | 1 | — |
 | Ocellate butterflyfish | — | 2 | — | 2 | — | — |
 | Ocellated eagle ray | 1 | — | — | — | — | — |
 | Onespot demoiselle | — | — | — | — | 3 | — |
-| Onespot snapper | 2 | 2 | 2 | — | — | — |
+| Onespot snapper | 2 | 16 | 2 | — | — | — |
 | Orangespine unicornfish | — | — | 3 | — | 3 | — |
 | Orangespotted spinefoot | — | — | — | 3 | — | 3 |
 | Orbicular batfish | 9 | 5 | — | — | — | — |
@@ -609,7 +609,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Saddleback anemonefish | — | — | — | — | — | 2 |
 | Saw-jawed monocle bream | — | — | — | — | — | 2 |
 | Scissortail fusilier | 926 | 464 | 1,280 | 464 | 1,352 | 232 |
-| Scissortail sergeant | 68 | 77 | — | — | — | — |
+| Scissortail sergeant | 68 | 65 | — | — | — | — |
 | Shortspine porcupinefish | — | — | — | 1 | — | — |
 | Singapore parrotfish | — | — | — | — | — | 2 |
 | Sixbar angelfish | — | — | 1 | — | 1 | 1 |
@@ -638,7 +638,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Vermiculated spinefoot | — | — | — | — | — | 4 |
 | Western gregory | — | — | — | 2 | — | 2 |
 | Whale shark | 1 | — | 1 | — | — | — |
-| White-eyed moray | 5 | 2 | 6 | 6 | 6 | 6 |
+| White-eyed moray | 5 | 3 | 6 | 6 | 6 | 6 |
 | White-spotted puffer | — | 4 | — | — | 4 | — |
 | White-spotted rabbitfish | — | — | — | 7 | — | 7 |
 | White-streaked grouper | — | — | 1 | — | 1 | — |

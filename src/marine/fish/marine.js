@@ -6,6 +6,7 @@ import { reticulateDascyllus } from "./species/reticulate-dascyllus.js";
 import { bigeyeBarracuda } from "./barracudas/bigeye-barracuda.js";
 import { pickhandleBarracuda } from "./barracudas/pickhandle-barracuda.js";
 import { lutjanusBiguttatus } from "./reef-schools/two-spot-banded-snapper.js";
+import { lutjanusMonostigma } from "./reef-schools/onespot-snapper.js";
 import { kingAngel } from "./species/king-angelfish.js";
 import { finescale } from "./species/finescale-triggerfish.js";
 import { leopardGrouper } from "./species/leopard-grouper.js";
@@ -2336,6 +2337,48 @@ export function createMarineLife(scene, site, floor, collide) {
       break;
     case 11:
       surround(yellowBarracuda, 4, -10, 14, 7.4, 0.53, 174);
+      // Black Turtle Dive reports a small group immediately below the
+      // stern gun. Let it pass over the hatch between the four supports.
+      // This route has headroom below the steel, unlike open-water lanes.
+      {
+        const underGun = shoalRoute(
+          [
+            [-0.68, 23.17, 18.78],
+            [-0.42, 23.02, 18.07],
+            [0.18, 23.04, 17.94],
+            [0.62, 23.25, 18.34],
+            [0.5, 23.58, 19.06],
+            [0.18, 23.51, 19.52],
+            [-0.34, 23.38, 19.33],
+          ],
+          0.45,
+        );
+        // A small, cohesive school turns together. Filling every point
+        // of the closed route would put fish nose to tail in a ring.
+        underGun.span = 1.82;
+        underGun.refuge = {
+          x: 0,
+          y: -23.48,
+          z: 18.65,
+          rx: 0.83,
+          ry: 0.94,
+          rz: 1.35,
+        };
+        school(
+          lutjanusMonostigma,
+          14,
+          0,
+          18.65,
+          0,
+          23.35,
+          underGun.radius,
+          0.24,
+          0,
+          0.26,
+          floor,
+          underGun,
+        );
+      }
       break;
     case 14:
       surround(yellowBarracuda, -16, 4, 9.6, 7, 0.52, 156);
@@ -2767,6 +2810,16 @@ export function createMarineLife(scene, site, floor, collide) {
             }
           }
           if (count === 1) bounds.center.copy(position);
+        }
+        // Ease startled fish away from steel instead of snapping them
+        // to a hard boundary or letting a pulse carry them through it.
+        if (lane.refuge) {
+          const { x, y, z, rx, ry, rz } = lane.refuge;
+          position.set(
+            x + rx * Math.tanh((position.x - x) / rx),
+            y + ry * Math.tanh((position.y - y) / ry),
+            z + rz * Math.tanh((position.z - z) / rz),
+          );
         }
         // Test actual visible positions. Avoidance and the contour of
         // the reef can carry a fish well away from its nominal lane.

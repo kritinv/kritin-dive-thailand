@@ -153,24 +153,34 @@ function fractureMap() {
       y = n * random();
     const scale = 0.45 + 0.75 * random();
     const slant = (random() - 0.5) * 0.9;
+    // In a few patches broad, fluted growth surrounds the narrow bores.
+    // Use a wider shoulder on those mouths so it survives minification.
+    const fluted = c % 4 === 0;
     for (let k = 0; k < 7; k++) {
       const u = x + (random() - 0.5) * 55;
       const v = y + (random() - 0.5) * 31;
-      const radius = (1.7 + 7 * random() ** 2) * scale;
-      const span = Math.ceil(radius * 1.6);
+      const radius = (1.7 + 7 * random() ** 2) * scale * (fluted ? 1.58 : 1);
+      const span = Math.ceil(radius * 1.85);
       const inv = 1 / radius;
       for (let j = Math.ceil(v - span); j <= v + span; j++) {
         const row = (j & (n - 1)) * n;
         const dy = (j - v) * inv;
         for (let i = Math.ceil(u - span); i <= u + span; i++) {
           const dx = (i - u) * inv + slant * dy;
-          const r2 = dx * dx + dy * dy * (1.14 + 0.42 * dx);
-          if (r2 > 1.4) continue;
-          const pit = 1 - T.MathUtils.smoothstep(r2, 0.05, 0.81);
-          const rim =
-            1 - T.MathUtils.smoothstep(Math.abs(r2 - 0.86), 0.03, 0.52);
+          let r2 = dx * dx + dy * dy * (1.14 + 0.42 * dx);
+          if (r2 > 2.25) continue;
+          // The rolled rim is thicker upstream and interrupted by fine
+          // notches. The central well remains below the surrounding crust.
+          const flute = Math.cos(8 * dx + u) * Math.sin(9 * dy + v);
+          r2 *= 1 + (fluted ? 0.19 : 0.08) * flute;
+          const pit = 1 - T.MathUtils.smoothstep(r2, 0.05, fluted ? 0.58 : 0.81);
+          const rim = fluted
+            ? (1 - T.MathUtils.smoothstep(Math.abs(r2 - 0.66), 0.02, 0.46)) *
+                (0.89 + 0.12 * dy + 0.17 * flute) +
+              0.22 * (1 - T.MathUtils.smoothstep(r2, 0.82, 1.78))
+            : 1 - T.MathUtils.smoothstep(Math.abs(r2 - 0.86), 0.03, 0.52);
           const index = 4 * (row + (i & (n - 1))) + 3;
-          const bump = Math.round(96 * rim - 124 * pit);
+          const bump = Math.min(127, Math.round(96 * rim - 124 * pit));
           if (Math.abs(bump) > Math.abs(bytes[index] - 128))
             bytes[index] = 128 + bump;
         }
@@ -477,16 +487,16 @@ export function cover(material, images, ground = false, index) {
               vec3 uvw=p*rockJoints.w;
               // Filter cuts to the mesh footprint. Finer pits and lips
               // are resolved separately in the fragment shader.
-              vec3 cuts=textureLod(stoneCuts,uvw.yz,2.1).rgb*dirs.x+
-                textureLod(stoneCuts,uvw.xz,2.1).rgb*dirs.y+
-                textureLod(stoneCuts,uvw.xy,2.1).rgb*dirs.z;
+              vec4 cuts=textureLod(stoneCuts,uvw.yz,2.1)*dirs.x+
+                textureLod(stoneCuts,uvw.xz,2.1)*dirs.y+
+                textureLod(stoneCuts,uvw.xy,2.1)*dirs.z;
               float crack=line.y*(1.-smoothstep(.004,.044,line.x));
               float edge=line.y*(1.-smoothstep(.0,.028,abs(line.x-.046)));
               vec2 split=crossJoint(p);
               float slot=split.y*(1.-smoothstep(.009,.084,split.x));
               float rise=split.y*(1.-smoothstep(.004,.063,abs(split.x-.087)));
               float chip=sin(dot(p,vec3(15.1,7.7,-12.2)))*sin(dot(p,vec3(6.7,-17.3,-8.4)));
-              float lift=.014*edge+.009*cuts.b+.011*rise+.011*chip
+              float lift=.014*edge+.009*cuts.b+.011*rise+.011*chip+.027*(cuts.a-128./255.)
                 -max(.098*crack,max(.071*cuts.r,.075*slot));
               lift=clamp(lift,-.103,.024);
               transformed+=normalize(normal)*reach*lift;
@@ -649,11 +659,17 @@ export function cover(material, images, ground = false, index) {
         // The rim of a bore catches the hand light while the centre
         // retains ambient occlusion. The same texture read supplies both
         // the metre-scale fracture and this centimetre-scale relief.
-        float bore=(cuts.a-128./255.)*waterMask*cutFade*
-          (1.-smoothstep(2.5,8.,viewRange))*(.46+.69*colonyMask);
-        diffuseColor.rgb*=1.+min(bore,0.)*1.46+max(bore,0.)*.77;
-        diffuseColor.rgb+=max(bore,0.)*mix(bareStone,crustTone,colonyMask)*.54;
-        relief+=bore*.017;
+        float mouth=cuts.a-128./255.;
+        float bore=mouth*waterMask*cutFade*
+          (1.-smoothstep(2.5,9.,viewRange))*(.46+.69*colonyMask);
+        // Concentrate pigment where growth reaches a lip. Sheltered
+        // faces keep their local crust colour, mineral faces stay bare.
+        float flush=bio*smoothstep(.08,.39,mouth)*(1.-shade);
+        vec3 rimTone=mix(bareStone,crustTone,colonyMask);
+        diffuseColor.rgb*=1.+min(bore,0.)*1.59+max(bore,0.)*.64;
+        diffuseColor.rgb+=max(bore,0.)*(rimTone*.57+
+          flush*mix(crustTone,vec3(.98,.53,.19),island*.61)*1.6);
+        relief+=bore*(.018+.013*flush);
       }
       if(closeFade>0.){
         vec3 crystal=reefDetail(stonePhoto,diveWorld.zxy*5.8,rockDx.zxy*7.1,rockDy.zxy*7.1,mixWeights.zxy);

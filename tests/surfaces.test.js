@@ -68,6 +68,22 @@ test("53 sites use all 64 terrain images with two bounded detail caches", async 
     recessed > 2000 && rimmed > 2000,
     "signed pocket detail in the existing fracture texture",
   );
+  // The near mesh samples the second mip level. A raised lip should
+  // still be visible on either side of the broader openings there.
+  const { width } = surfaces.fractures.image;
+  const size = width / 4;
+  const filtered = new Float32Array(size * size);
+  for (let y = 0; y < width; y++)
+    for (let x = 0; x < width; x++)
+      filtered[(y >> 2) * size + (x >> 2)] +=
+        cuts[4 * (y * width + x) + 3] / 16;
+  let openings = 0;
+  for (let i = 0; i < filtered.length; i++) {
+    if (i % size < 2 || i % size >= size - 2) continue;
+    if (filtered[i] < 110 && filtered[i - 2] > 160 && filtered[i + 2] > 160)
+      openings++;
+  }
+  assert.ok(openings > 200, "rimmed pockets persist after mip filtering");
   for (const id of [0, 1, 2, 3, 4, 5, 43, 6]) await surfaces.prepare(id);
   assert.equal(loaded.length, 19, "site 43 shares only its coarse tile with 0");
   assert.equal(surfaces.strata.size, 6);
@@ -103,6 +119,7 @@ test("53 sites use all 64 terrain images with two bounded detail caches", async 
     );
     assert.match(shader.fragmentShader, /microFade=submerged/);
     assert.match(shader.fragmentShader, /reefDetail\(microTile,/);
+    if (ground) assert.match(shader.vertexShader, /cuts\.a-128\.\/255\./);
   }
   const jpeg = files.map((name) => readFileSync("assets/textures/" + name));
   for (const [i, image] of jpeg.entries()) {

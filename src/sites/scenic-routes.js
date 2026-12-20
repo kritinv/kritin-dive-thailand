@@ -18,7 +18,7 @@ const after = {
   8: [1],
   9: [2, 2],
   10: [5, 0], // Enter the tank deck first, finish with the tower in blue water.
-  11: [4, 2], // Both grouper views occupy the same passage.
+  11: [4, 2, null, 1], // Look under the gun before entering the passage.
   12: [0],
   13: [1],
   14: [4, 0],
@@ -68,8 +68,6 @@ export function scenicStops(site, order) {
   const landmarks = order.map((landmark) => {
     const row = site.points[landmark];
     const p = position(row);
-    // Pass above the stern cannon. Its chart marker sits on the breech.
-    if (site.index === 11 && landmark === 3) p.y = -20.2;
     return { name: row[0], position: p, landmark };
   });
   const legs = after[site.index];

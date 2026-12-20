@@ -29,6 +29,56 @@ test("frog kick lifts both heels, flares the ankles and glides without flutter",
   assert.deepEqual(sample(0.48), sample(0.68));
 });
 
+test("the flexible rail unloads, settles, then feathers on the next recovery", () => {
+  const swimmer = createSwimmer();
+  const pose = (cycle) =>
+    finStroke({ ...swimmer.stroke, phase: 2 * Math.PI * cycle, forward: 1 }, 1);
+  assert.ok(pose(0.24).flex > 0.12);
+  assert.ok(pose(0.4).flex < -0.045 && frogPower(0.8 * Math.PI) === 0);
+  assert.equal(pose(0.45).flex, 0);
+  // Thigh, shin and boot pitch nearly cancel while the fins trail straight.
+  // The blade tips dip before the lower legs sweep back towards the tank.
+  const { hip, knee, ankle } = pose(0.8);
+  assert.ok(hip + knee + ankle > 0.12);
+  assert.ok(pose(0.8).hip > pose(0.45).hip);
+});
+
+test("releasing a loaded kick extends the glide until water speed drops", () => {
+  const flow = new T.Vector3(0, 0, -1);
+  for (const fps of [30, 60, 120]) {
+    const swimmer = createSwimmer(),
+      p = new T.Vector3(0, -12, 0);
+    const step = (drive) =>
+      swimmer.step(p, 1 / fps, 0, 0, drive, 0, 0, 1, flow);
+    for (let i = 0; i < 3 * fps; i++) step(1);
+    for (let i = 0; i < 0.3 * fps; i++) step(0);
+    assert.ok(-swimmer.velocity.z > 0.52);
+    assert.ok(finStroke(swimmer.stroke, 1).knee > -0.5);
+    for (let i = 0; i < 2 * fps; i++) step(0);
+    // A following current still carries the diver, even in a parked pose.
+    assert.ok(-swimmer.velocity.z < 0.02);
+    assert.ok(finStroke(swimmer.stroke, 1).knee < -1.2);
+    swimmer.reset(0);
+    assert.equal(swimmer.stroke.glide, 0);
+  }
+});
+
+test("bank follows water-relative motion, reversing for a back kick", () => {
+  const movingTurn = (drive, direction) => {
+    const s = createSwimmer(),
+      p = new T.Vector3(0, -12, 0),
+      water = new T.Vector3();
+    for (let i = 0; i < 210; i++)
+      s.step(p, 1 / 60, i < 180 ? 0 : direction, 0, drive, 0, 0, 1, water);
+    return s.stroke.bank;
+  };
+  const right = movingTurn(1, 1.35);
+  assert.ok(right > 0.6);
+  assert.equal(movingTurn(1, -1.35), -right);
+  assert.equal(movingTurn(0, 1.35), 0);
+  assert.ok(movingTurn(-1, 1.35) < -0.25);
+});
+
 test("only the loaded sweep adds speed, with five kicks in twelve seconds at cruise", () => {
   const distances = [];
   for (const fps of [30, 60, 120]) {
@@ -127,6 +177,39 @@ test("player and lead both open their fins horizontally, drive aft and glide tog
     assert.ok(glide[i][0].distanceTo(glide[i][1]) < 0.55);
     assert.ok(rest[i][1].distanceTo(glide[i][1]) < 0.01);
   }
+});
+
+test("the lead's hair follows the lead's turn even when the player is still", () => {
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(),
+    water = new T.Vector3(),
+    p = new T.Vector3(0, -10, 0),
+    lead = createSwimmer(),
+    player = createSwimmer();
+  scene.userData.party = {
+    active: true,
+    selected: 1,
+    waiting: [null, null],
+    states: [{ heading: 0, pitch: 0, speed: 0, stroke: lead.stroke }, null],
+    positions: [new T.Vector3(0, -10, -5), p],
+  };
+  const draw = createDivers(
+    scene,
+    {},
+    () => -30,
+    () => {},
+  );
+  const tip = (mesh) =>
+    mesh.skeleton.bones.find((b) => b.name.startsWith("Hair ")).rotation.y;
+  const pose = () => {
+    draw(0.5, p, 0, 0, 0, true, player.stroke, water, camera);
+    return [tip(scene.userData.buddies[0]), tip(scene.userData.player)];
+  };
+  const start = pose();
+  lead.stroke.turn = 0.8;
+  const after = pose();
+  assert.ok(after[0] > start[0] + 0.06);
+  assert.equal(after[1], start[1]);
 });
 
 test("boost and side strokes cannot pass through the guide or pin a diver to the tank", () => {

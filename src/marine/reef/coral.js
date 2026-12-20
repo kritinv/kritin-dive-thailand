@@ -974,12 +974,14 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
           float seed=uv.y;
           vec3 extension=strand.xyz*(dome*abs(strand.w));
           vec3 base=position-extension;
-          float wave=phase+base.x*5.+base.z*6.-s*2.2;
+          // The whole disc rolls with the swell, but individual tips
+          // respond at different delays and have a shorter secondary bend.
+          float wave=phase+base.x*5.+base.z*6.-s*(1.65+.17*seed);
           vec3 sway=vec3(.048*sin(wave)+.027*cos(seed+wave*1.67),0.,
             .038*cos(wave*.86)+.024*sin(seed*2.-wave*1.42));
           // The base barely bends. Flow leads the distal tips with a small
           // delay and short tentacles bow instead of stretching downstream.
-          vec3 disp=flow*(.21+.105*sin(wave))+sway*(.12+sqrt(force));
+          vec3 disp=flow*(.21+.105*sin(wave))+sway*(.23+.89*sqrt(force));
           disp*=inversesqrt(1.+25.*dot(disp,disp));
           offset=disp*s*(.28+.72*s);
           offset.y-=dot(offset,offset)*2.85;
@@ -1008,8 +1010,13 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
           .replace(
             "#include <map_fragment>",
             `
-          vec2 st=vMapUv+.014*vec2(sin(ripple+17.*vMapUv.y),cos(ripple-16.*vMapUv.x));
-          vec2 fibers=texture2D(map,st).rg;
+          // Move the short hairs with the swell. On each long tentacle
+          // the flecks stay attached to its skin, even as its tip flexes.
+          float dome=max(0.,vMapUv.x-1.);
+          vec2 st=filament>.5
+            ? vec2(.24*min(vMapUv.x,1.)+.009*dome,vMapUv.y+.009*rim)
+            : vMapUv+.014*vec2(sin(ripple+17.*vMapUv.y),cos(ripple-16.*vMapUv.x));
+          vec4 fibers=texture2D(map,st);
           if(filament<.5){
             vec3 column=vec3(.69,.46,.54)*(.94+.18*fibers.r);
             diffuseColor.rgb*=mix(column,vec3(.112+fibers.r*1.95),1.+filament);
@@ -1022,14 +1029,37 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         #include <color_fragment>
         if(filament>.5){
           vec3 tip=${lavender ? "vec3(1.48,1.12,2.22)" : "vec3(1.84,1.55,1.21)"};
-          float cap=smoothstep(.86,.998,vMapUv.x);
+          float flush=fract(vMapUv.y*7.83);
+          float cap=smoothstep(.73+.19*flush,1.,vMapUv.x);
           float glint=max(0.,1.-abs(rim+.34)*3.7);
-          float tipTint=.31+.28*fract(vMapUv.y*7.83);
+          float tipTint=.11+.46*flush;
           diffuseColor.rgb=mix(diffuseColor.rgb,tip,cap*tipTint);
-          diffuseColor.rgb*=1.09-.48*rim*rim+.1*(fibers.r-.38);
-          diffuseColor.rgb+=tip*(.018+.09*cap)*glint*glint;
+          diffuseColor.rgb*=1.09-.36*rim*rim+.25*(fibers.r-.38);
+          diffuseColor.rgb+=tip*(.023+.09*cap)*(glint*glint+.68*fibers.g);
         } else {
           diffuseColor.rgb+=vec3(.5,.53,.42)*fibers.g*smoothstep(.21,1.,vColor.g*5.)*(1.+filament);
+        }
+      `,
+          )
+          .replace(
+            "#include <normal_fragment_maps>",
+            `
+        #include <normal_fragment_maps>
+        // Resolve the rounded cross-section between the two edges of
+        // the ribbon, including the hemisphere at its end.
+        vec2 stX=dFdx(st),stY=dFdy(st);
+        vec3 dx=-dFdx(vViewPosition),dy=-dFdy(vViewPosition);
+        if(filament>.5){
+          float edge=1.-sqrt(max(0.,1.-rim*rim-dome*dome));
+          normal=normalize(normal-.52*edge*normalize(vViewPosition));
+        } else {
+          // Convert the disc's UV slopes to view space. Fade out at
+          // the column where the short tentacles stop.
+          vec2 slope=(fibers.ba-128./255.)*3.8*(1.+filament);
+          vec3 tx=cross(dy,normal),ty=cross(normal,dx);
+          float det=dot(dx,tx);
+          vec3 gradient=(tx*dot(stX,slope)+ty*dot(stY,slope))*sign(det)/max(abs(det),1.e-10);
+          normal=normalize(normal-gradient*inversesqrt(1.+dot(gradient,gradient)));
         }
       `,
           );

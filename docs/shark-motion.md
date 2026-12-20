@@ -8,6 +8,12 @@ The [spine model](../src/marine/fish/shark-swim.js) uses 40 fixed-length segment
 
 The [review of fish propulsion](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/undulatory-and-oscillatory-swimming/74B7173131202AE623DFD70215487D30) gives background on how body waves and fin motion propel fish. The game animates the body along a programmed path. It does not solve for water pressure or thrust. [Seasonal encounters](encounters.md) govern sightings separately.
 
+## Whale shark shape and markings
+
+The [Australian Museum](https://australian.museum/learn/animals/fishes/whale-shark-rhincodon-typus/) and [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/whale-shark/) informed the broad head, forward-facing mouth, five gill openings on each side and swept dorsal fin. The [Texas A&M identification guide](https://txmarspecies.tamug.edu/fishdetails.cfm?scinameID=Rhincodon+typus) describes the three ridges along each flank. The lowest widens into a keel near the tail. The [mesh](../src/marine/fish/fish-geometry.js) carries these features so the highlights move as the body bends.
+
+The [skin pattern](../src/marine/fish/species/whale-shark.js) wraps pale spots and crossing bars over the back. Proportions, fold depths and spot placement are artistic estimates. The pattern does not identify a particular shark.
+
 ## Whale shark companions
 
 [NOAA’s species review](https://repository.library.noaa.gov/view/noaa/12536/noaa_12536_DS1.pdf#page=42) describes both remoras and juvenile golden trevallies alongside whale sharks. A [Mid-Atlantic field study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5082610/) recorded up to 23 attached remoras on one shark across several remora species. This observation cannot establish a typical count in Thailand.
