@@ -341,6 +341,14 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
         "const float finLength=" +
         species.spine.finLength +
         ";\n";
+      if (spine.feeding) {
+        shader.uniforms.feeding = spine.feeding;
+        declarations += `
+          #define FILTER_FEEDER
+          attribute vec4 jawPose;
+          uniform float feeding;
+        `;
+      }
       swim = sharkSwim;
     } else if (species === ray || species.wings) {
       swim = mantaSwim;

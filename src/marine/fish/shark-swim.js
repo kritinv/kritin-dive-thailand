@@ -1,5 +1,8 @@
 // Build a fixed-length spine in body units. Each interval stores a frame,
 // not a translation of a rigid flank. Local +X points toward the snout.
+// Horizontal travel per unit of lower jaw drop. Shared by the pose
+// normals baked at load time and the vertex shader used in a dive.
+export const jawSetback = 0.23;
 const segments = 40;
 const { sin, cos, abs, max, min, PI } = Math;
 const smooth = (x) => {
@@ -10,8 +13,10 @@ const smooth = (x) => {
 export function createSharkSpine(profile) {
   const bones = new Float32Array(4 * (segments + 1));
   const controls = new Float32Array(4);
+  const feeding = profile.feeding ? { value: 0 } : null;
   let last, cycles, power, bend;
   function update(t, seed, length, speed, slope, turn) {
+    if (feeding) feeding.value = profile.feeding(t, seed);
     const dt = t - last;
     const reset = !(dt >= 0 && dt < 0.6);
     const climbing = max(-1, min(1, slope * 4));
@@ -95,7 +100,7 @@ export function createSharkSpine(profile) {
     }
     return out;
   }
-  return { bones, controls, update, sample };
+  return { bones, controls, feeding, update, sample };
 }
 
 export const sharkUniforms = `
@@ -127,12 +132,21 @@ export const sharkSwim = `
   }else if(section<.5){
     float breath=.5+.5*sin(swimTime*2.42-13.*point.x+beat.y);
     float gill=smoothstep(.20,.24,point.x)*(1.-smoothstep(.32,.36,point.x));
-    point.z*=1.+gill*.038*breath;
-    point.y-=.004*breath*smoothstep(.39,.49,point.x)*(1.-smoothstep(-.02,.003,point.y));
+    #ifdef FILTER_FEEDER
+      point.y+=jawPose.x*feeding;
+      objectNormal=normalize(mix(objectNormal,jawPose.yzw,feeding));
+      point.z*=1.+gill*(.024*breath+.061*feeding);
+    #else
+      point.z*=1.+gill*.038*breath;
+      point.y-=.004*breath*smoothstep(.39,.49,point.x)*(1.-smoothstep(-.02,.003,point.y));
+    #endif
   }
   // Sweep the same frame through the body, tail and dorsal fin. Keep
   // the skin markings in rest coordinates while turning the highlights.
   point.xz=frame.xy+lateralAxis*point.z;
+  #ifdef FILTER_FEEDER
+    point.xz+=forwardAxis*(${jawSetback}*min(0.,jawPose.x)*feeding);
+  #endif
   objectNormal.xz=mat2(forwardAxis,lateralAxis)*objectNormal.xz;
   vec3 displacement=point-position;
 `;

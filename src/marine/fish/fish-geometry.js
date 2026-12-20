@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { jawSetback } from "./shark-swim.js";
 const TAU = Math.PI * 2;
 const { cos, sin, min, max } = Math;
 // Midpoints of a monotone cubic curve round the profiles without pulling
@@ -33,6 +34,7 @@ function animalGeometry(build, keepFins = false) {
   const distant = [];
   const tiny = [];
   const sections = [];
+  const jaw = build === whaleShark ? [] : null;
   let part = 0;
 
   function loft(rings, axis = "x", sides = 10) {
@@ -41,6 +43,8 @@ function animalGeometry(build, keepFins = false) {
     const subdivided = keepFins || part < 2;
     if (subdivided) rings = smoothProfile(rings);
     const base = vertices.length / 3;
+    const whaleBody = build === whaleShark && part === 0;
+    const lip = whaleBody ? rings.findIndex(([x]) => x === 0.5) : -1;
     for (let i = 0; i < rings.length; i++) {
       const [station, high, low, width, offset = 0] = rings[i];
       for (let j = 0; j < sides; j++) {
@@ -65,9 +69,12 @@ function animalGeometry(build, keepFins = false) {
             : 1;
         const minor =
           offset + width * (armored ? squareEdge(sin(a)) : sin(a)) * ridge;
-        sections.push(axis === "x" ? 0 : axis === "y" ? 1 : 2);
-        if (build === whaleShark && part === 0)
-          whaleFlank(vertices, station, major, minor, a);
+        const palate = whaleBody && i > lip;
+        sections.push(palate ? -1 : axis === "x" ? 0 : axis === "y" ? 1 : 2);
+        if (jaw) {
+          jaw.push(whaleBody ? jawTravel(station, cos(a), palate) : 0);
+        }
+        if (whaleBody) whaleFlank(vertices, station, major, minor, a, palate);
         else if (axis === "x") vertices.push(station, major, minor);
         else if (axis === "y") vertices.push(major, station, -minor);
         else vertices.push(major, minor, station);
@@ -159,6 +166,7 @@ function animalGeometry(build, keepFins = false) {
   );
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  if (jaw) bindFeedingPose(geometry, jaw);
   geometry.setIndex([...indices, ...distant, ...tiny]);
   geometry.userData.detail = indices.length;
   geometry.userData.medium = distant.length;
@@ -166,10 +174,50 @@ function animalGeometry(build, keepFins = false) {
   return geometry;
 }
 
+// The floor of the throat expands all the way back to the gills.
+// At the lips the corners drop with the jaw, rounding the opening into
+// an ellipse. Leave the eye sockets clear of the flexible cheek.
+function jawTravel(station, height, palate) {
+  const along = THREE.MathUtils.clamp((station - 0.235) / 0.255, 0, 1);
+  const throat = along * THREE.MathUtils.smoothstep(station, 0.235, 0.323);
+  const hinge = THREE.MathUtils.lerp(
+    throat,
+    THREE.MathUtils.smoothstep(station, 0.372, 0.49),
+    THREE.MathUtils.smoothstep(height, -0.1, 0.1),
+  );
+  const corner = palate ? 1 : THREE.MathUtils.smoothstep(station, 0.464, 0.492);
+  const arc = (height < 0 ? 0.745 : 0.255) * height;
+  return 0.059 * hinge * (arc - 0.245 * corner * (1 - Math.abs(height)));
+}
+
+// Bake the second set of normals once. The GPU can then roll light over
+// the lips as the jaw drops without rebuilding the mesh during a dive.
+function bindFeedingPose(geometry, jaw) {
+  const { position, normal } = geometry.attributes;
+  const feeding = position.clone();
+  for (let i = 0; i < feeding.count; i++) {
+    feeding.setY(i, feeding.getY(i) + jaw[i]);
+    feeding.setX(i, feeding.getX(i) + jawSetback * min(0, jaw[i]));
+  }
+  geometry.setAttribute("position", feeding);
+  geometry.deleteAttribute("normal");
+  geometry.computeVertexNormals();
+  const open = geometry.attributes.normal;
+  const pose = new THREE.BufferAttribute(
+    new Float32Array(feeding.count * 4),
+    4,
+  );
+  for (let i = 0; i < feeding.count; i++)
+    pose.setXYZW(i, jaw[i], open.getX(i), open.getY(i), open.getZ(i));
+  geometry.setAttribute("jawPose", pose);
+  geometry.setAttribute("position", position);
+  geometry.setAttribute("normal", normal);
+}
+
 // The two upper ridges end on the trunk. The lowest one spreads into a
 // keel at the tail. Sculpt these in the mesh so light follows the ridges
 // as the spine curves. Angle zero is dorsal, pi/2 is the lateral line.
-function whaleFlank(vertices, x, y, z, angle) {
+function whaleFlank(vertices, x, y, z, angle, palate) {
   const arc = Math.acos(cos(angle));
   const ridge = (centre, width) =>
     max(0, 1 - Math.abs(arc - centre) / width) ** 2;
@@ -197,6 +245,15 @@ function whaleFlank(vertices, x, y, z, angle) {
       edge *
       (0.0027 * Math.exp(-62 * (t - 0.21) ** 2) -
         0.003 * Math.exp(-86 * t * t));
+  }
+  if (x > 0.4) {
+    const rim = THREE.MathUtils.smoothstep(x, 0.4, 0.5);
+    const side = (z / 0.095) ** 2;
+    x -= rim * (0.003 * side + 0.01 * side ** 3);
+    y += rim * 0.0016 * side;
+    if (!palate)
+      relief +=
+        0.0022 * Math.exp(-((x - 0.455) ** 2 + (y - 0.005) ** 2) / 0.000038);
   }
   vertices.push(x, y, z + Math.sign(z) * relief);
 }
@@ -226,14 +283,25 @@ function whaleShark(loft, paired) {
       [0.09, 0.084, -0.064, 0.066],
       [0.18, 0.093, -0.068, 0.075],
       ...flaps,
-      [0.36, 0.068, -0.058, 0.093],
-      [0.41, 0.055, -0.049, 0.097],
-      [0.446, 0.044, -0.041, 0.094],
-      [0.468, 0.034, -0.036, 0.09],
-      [0.484, 0.026, -0.029, 0.082],
-      [0.494, 0.017, -0.022, 0.072],
-      [0.499, 0.009, -0.015, 0.062],
-      [0.5, 0.002, -0.01, 0.055],
+      [0.35, 0.07, -0.058, 0.093],
+      [0.4, 0.06, -0.05, 0.098],
+      [0.433, 0.05, -0.046, 0.1005],
+      [0.455, 0.041, -0.041, 0.101],
+      [0.464, 0.037, -0.038, 0.1005],
+      [0.47, 0.033, -0.035, 0.1],
+      [0.481, 0.027, -0.029, 0.099],
+      [0.49, 0.021, -0.022, 0.097],
+      [0.497, 0.014, -0.014, 0.095],
+      [0.5, 0.008, -0.008, 0.0925],
+      // Turn back over the lips to form a continuous tapered cavity.
+      // The cap now closes the throat behind the funnel.
+      [0.498, 0.0035, -0.0035, 0.089],
+      [0.493, 0.0013, -0.0013, 0.081],
+      [0.481, 0.0019, -0.0021, 0.068],
+      [0.472, 0.0025, -0.004, 0.06],
+      [0.452, 0.008, -0.012, 0.054],
+      [0.417, 0.012, -0.021, 0.041],
+      [0.383, 0.005, -0.011, 0.018],
     ],
     "x",
     72,

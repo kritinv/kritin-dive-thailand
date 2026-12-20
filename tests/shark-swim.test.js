@@ -116,3 +116,74 @@ test("whale shark steering eases into a turn instead of snapping to it", () => {
   assert.ok(turn(31, -1) > 0);
   assert.ok(turn(60, -1) < 0);
 });
+
+test("the whale shark mouth narrows behind the lip and opens without pulling the fins", () => {
+  const geometry = animalGeometry(whale.build, true);
+  const { position, section, normal, jawPose } = geometry.attributes;
+  assert.equal(jawPose.count, position.count);
+  const width = [],
+    closed = [],
+    open = [];
+  let innerWidth = 0,
+    rear = 1;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i),
+      y = position.getY(i),
+      z = position.getZ(i);
+    const travel = jawPose.getX(i);
+    if (section.getX(i) > 0 || x < 0.23) assert.equal(Math.abs(travel), 0);
+    if (section.getX(i) < 0) {
+      rear = Math.min(rear, x);
+      if (Math.abs(x - 0.472) < 0.0001 && Math.abs(z) < 0.0001) {
+        closed.push(y);
+        open.push(y + travel);
+      }
+      if (Math.abs(x - 0.471) < 0.001)
+        innerWidth = Math.max(innerWidth, 2 * Math.abs(z));
+    } else if (x > 0.487) width.push(z);
+    // Opposing normals would cancel during the transition and yield a
+    // zero-length vector when the shader interpolates the two poses.
+    const dot =
+      normal.getX(i) * jawPose.getY(i) +
+      normal.getY(i) * jawPose.getZ(i) +
+      normal.getZ(i) * jawPose.getW(i);
+    assert.ok(dot > 0);
+  }
+  assert.ok(rear < 0.4);
+  assert.ok(range(width) > 0.17 && range(width) < 0.2);
+  assert.ok(innerWidth > 0.11 && innerWidth < 0.13);
+  assert.ok(range(closed) < 0.008);
+  assert.ok(range(open) > 0.05 && range(open) < 0.07);
+  geometry.dispose();
+});
+
+test("paired whale sharks sustain different feeding postures with smooth transitions", () => {
+  const first = createSharkSpine(profile),
+    second = createSharkSpine(profile);
+  let independent = 0,
+    glide = 0,
+    filter = 0,
+    longestGlide = 0,
+    longestFilter = 0;
+  for (let frame = 0; frame <= 65 * fps; frame++) {
+    const previous = first.feeding.value;
+    first.update(frame / fps, 2.625, 6.2, 0.8, 0, 0);
+    second.update(frame / fps, 3.176, 4.2, 0.9, 0, 0);
+    const value = first.feeding.value;
+    assert.ok(value >= 0 && value <= 1);
+    if (frame) assert.ok(Math.abs(value - previous) < 0.015);
+    if (Math.abs(value - second.feeding.value) > 0.8) independent++;
+    glide = value < 0.05 ? glide + 1 : 0;
+    filter = value > 0.86 ? filter + 1 : 0;
+    longestGlide = Math.max(longestGlide, glide);
+    longestFilter = Math.max(longestFilter, filter);
+  }
+  assert.ok(
+    independent > 10 * fps &&
+      longestGlide > 15 * fps &&
+      longestFilter > 5 * fps,
+  );
+  const resumed = createSharkSpine(profile);
+  resumed.update(65, 2.625, 6.2, 0.8, 0, 0);
+  assert.equal(resumed.feeding.value, first.feeding.value);
+});

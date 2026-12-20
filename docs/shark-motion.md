@@ -14,6 +14,14 @@ The [Australian Museum](https://australian.museum/learn/animals/fishes/whale-sha
 
 The [skin pattern](../src/marine/fish/species/whale-shark.js) wraps pale spots and crossing bars over the back. Proportions, fold depths and spot placement are artistic estimates. The pattern does not identify a particular shark.
 
+## Whale shark feeding and cruising
+
+[Barry et al., Table 2 and Results](https://link.springer.com/article/10.1007/s00227-026-04900-y) distinguish cruising with the mouth mostly closed from ram filtration with the mouth held open. The [feeding study by Motta et al.](https://pubmed.ncbi.nlm.nih.gov/20817493/) describes the funnel formed by the lips and lateral walls. The game mesh turns back inside the mouth and narrows toward the throat. The jaw drops and draws back, the throat expands and the gill region widens as one continuous motion.
+
+The outer lip spans about 18% of body length. [Measurements of one juvenile from La Paz, Table 1](https://www.scielo.cl/pdf/lajar/v47n3/0718-560X-lajar-47-03-0575.pdf#page=2) provide a scale reference. The internal opening is about 12% across and 6% high at full extension. [Ferry et al., p. 9](https://jan.ucc.nau.edu/acg/publications/Ferry_et_al_2015.pdf#page=9) give a 5–7% range for gape height during feeding. [Tomita et al., Figures 1 and 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0235342) informed the small eyes on the outer corners of the head. [NOAA’s identification photographs](https://www.fisheries.noaa.gov/new-england-mid-atlantic/atlantic-highly-migratory-species/shark-identification-cooperative-shark-0) informed the transition from spots on the head to rows and bars on the body.
+
+Each shark has its own phase, including both animals in a paired Losin sighting. The durations, jaw travel, skin relief and frequency of feeding are animation choices. They do not measure local prey availability, feeding rates or the likelihood of seeing two sharks. These references inform the animal model across sites and leave map scores unchanged.
+
 ## Whale shark companions
 
 [NOAA’s species review](https://repository.library.noaa.gov/view/noaa/12536/noaa_12536_DS1.pdf#page=42) describes both remoras and juvenile golden trevallies alongside whale sharks. A [Mid-Atlantic field study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5082610/) recorded up to 23 attached remoras on one shark across several remora species. This observation cannot establish a typical count in Thailand.

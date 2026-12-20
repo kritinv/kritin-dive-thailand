@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 53 scenes. The repository cites **1346 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 53 scenes. The repository cites **1352 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -519,9 +519,11 @@ The game has 53 scenes. The repository cites **1346 distinct links** after combi
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/sail-rock/) | See source notes | [Map and evidence review](site-review.md) |
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L138) |
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/white-rock/) | Code reference | [gulf.js](../src/sites/gulf.js#L62) |
+| [jan.ucc.nau.edu](https://jan.ucc.nau.edu/acg/publications/Ferry_et_al_2015.pdf#page=9) | See source notes | [Shark movement](shark-motion.md) |
 | [jomtiendivecenter.com](https://jomtiendivecenter.com/hardeep-wreck/) | Code reference | [coral.js](../src/marine/reef/coral.js#L57) |
 | [jomtiendivecenter.com](https://jomtiendivecenter.com/scuba-diving-in-pattaya/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L138) |
 | [journals.plos.org](https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.0040431) | See source notes | [night-life observations](night-life.md) |
+| [journals.plos.org](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0235342) | See source notes | [Shark movement](shark-motion.md) |
 | [kohtaothailand.com](https://kohtaothailand.com/beaches/hin-wong-bay/) | See source notes | [Coast and surface references](coast.md) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/green-rock/) | Code reference | [gulf.js](../src/sites/gulf.js#L118) |
 | [kohtaothailand.com](https://kohtaothailand.com/dive-sites/hin-pee-wee/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L89) |
@@ -537,6 +539,7 @@ The game has 53 scenes. The repository cites **1346 distinct links** after combi
 | [lantadiver.com](https://lantadiver.com/diving-in-thailand/dive-sites-koh-lanta/diving-koh-haa/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L269) |
 | [lifg.australian.museum](https://lifg.australian.museum/Group.html?groupId=s6c0Kodg&hierarchyId=PVWrQCLG) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [link.springer.com](https://link.springer.com/article/10.1007/s00227-023-04314-0) | See source notes | [Baja California Sur site notes](baja.md) · [munks-pygmy-devil-ray.js](../src/marine/baja/munks-pygmy-devil-ray.js#L6) |
+| [link.springer.com](https://link.springer.com/article/10.1007/s00227-026-04900-y) | See source notes | [Shark movement](shark-motion.md) |
 | [lkcnhm.nus.edu.sg](https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/11/app/uploads/2017/06/48rbz031-053.pdf) | See source notes | [guide-fishes observations](guide-fishes.md) |
 | [lkcnhm.nus.edu.sg](https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/11/app/uploads/2019/01/sbr2019-056.pdf) | See source notes | [moray-appearance observations](moray-appearance.md) |
 | [localdivers-koh-chang.com](https://localdivers-koh-chang.com/dive-sites/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L327) |
@@ -611,6 +614,7 @@ The game has 53 scenes. The repository cites **1346 distinct links** after combi
 | [protectedareas.environment.gov.mv](https://protectedareas.environment.gov.mv/en/protected-areas/aa-rasdhoo-madivaru-area) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L311) |
 | [protectedareas.environment.gov.mv](https://protectedareas.environment.gov.mv/en/protected-areas/miyaru-kandu) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L325) |
 | [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/11171296/) | See source notes | [Bony fish motion](fin-motion.md) |
+| [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/20817493/) | See source notes | [Shark movement](shark-motion.md) |
 | [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/30962280/) | See source notes | [Bony fish motion](fin-motion.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/files/856546696/1-s2.0-S0141113621002610-main.pdf#page=9) | See source notes | [Macro and reef evidence](reef.md) |
 | [pure.rug.nl](https://pure.rug.nl/ws/portalfiles/portal/62752357/How_the_body_contributes_to_the_wake_in_undulatory_fish_swimming.pdf#page=5) | See source notes | [Map and evidence review](site-review.md) |
@@ -991,6 +995,7 @@ The game has 53 scenes. The repository cites **1346 distinct links** after combi
 | [fishbase.se](https://www.fishbase.se/summary/Halichoeres-bicolor) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fishbase.se](https://www.fishbase.se/summary/SpeciesSummary.php?id=4889&lang=french) | See source notes | [Wrasses, parrotfish and groupers](labrids.md) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/feature-story/it-seal-or-sea-lion) | Code reference | [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L4) |
+| [fisheries.noaa.gov](https://www.fisheries.noaa.gov/new-england-mid-atlantic/atlantic-highly-migratory-species/shark-identification-cooperative-shark-0) | See source notes | [Shark movement](shark-motion.md) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/s3/2023-09/hawaiian-green-sea-turtle-4x9-brochure-PIRO.pdf#page=5) | See source notes | [Wildlife notes](sattakut.md) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/species/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L4) |
 | [fisheries.noaa.gov](https://www.fisheries.noaa.gov/species/california-sea-lion) | See source notes | [Baja California Sur site notes](baja.md) · [Marine biology references and example photography](nature-notes.md) · [california-sea-lion.js](../src/marine/baja/california-sea-lion.js#L3) |
@@ -1268,6 +1273,7 @@ The game has 53 scenes. The repository cites **1346 distinct links** after combi
 | [saireecottagediving.com](https://www.saireecottagediving.com/chumphon-pinnacle-thailand/) | See source notes | [Credits and research](credits.md) · [Typical school sizes](fish-density.md) |
 | [saireecottagediving.com](https://www.saireecottagediving.com/cleaner-shrimpunderwater-photography-koh-tao-paddys-blog-6/) | See source notes | [Shrimp references](shrimp.md) |
 | [scesap.org](https://www.scesap.org/ce_archive/ce2017/scott2017a.pdf#page=10) | See source notes | [Macro and reef evidence](reef.md) |
+| [scielo.cl](https://www.scielo.cl/pdf/lajar/v47n3/0718-560X-lajar-47-03-0575.pdf#page=2) | See source notes | [Shark movement](shark-motion.md) |
 | [sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S0272771424003809) | See source notes | [Jellyfish references](jellyfish.md) |
 | [sciencedirect.com](https://www.sciencedirect.com/science/article/abs/pii/S0964569117310414) | See source notes | [Seasonal wildlife model](encounters.md) |
 | [scssap.org](https://www.scssap.org/library/publications/900-tha-tda-v20251222-2/file#page=299) | See source notes | [Macro and reef evidence](reef.md) |
