@@ -24,11 +24,20 @@ export function branching(p) {
       tip.y = p.height * (1 - p.slope * t + 0.055 * sin(phase * 1.72));
       const base = joint.clone().addScaledVector(ray, p.width * 0.72);
       const w = p.width * (1 + 0.14 * sin(7 * i));
-      branch(base, tip, w, w * p.taper, 0.48, 1.17, [3, 5, 8][detail], true);
+      const stem = branch(
+        base,
+        tip,
+        w,
+        w * p.taper,
+        0.48,
+        1.17,
+        [3, 5, 8][detail],
+        "axial",
+      );
       const n = detail === 2 ? p.forks : detail ? Math.ceil(p.forks * 0.51) : 0;
       for (let j = 0; j < n; j++) {
         const u = 0.93 - 0.69 * ((j * 0.61803 + i * 0.12) % 1);
-        const origin = base.clone().lerp(tip, u);
+        const origin = stem ? stem(u) : base.clone().lerp(tip, u);
         const a = phase + golden * j + 0.81;
         const v = p.twig * (0.74 + 0.24 * cos(a + i));
         const end = origin
@@ -37,7 +46,7 @@ export function branching(p) {
             point(v * cos(a) * 0.69, v * (1.11 - 0.28 * u), v * sin(a) * 0.69),
           );
         if (p.slope < 0.2) end.y = tip.y + v;
-        branch(
+        const fork = branch(
           origin,
           end,
           w * 0.59,
@@ -48,7 +57,7 @@ export function branching(p) {
           true,
         );
         if (detail === 2 && j % 2 === 0) {
-          const node = origin.clone().lerp(end, 0.61);
+          const node = fork ? fork(0.61) : origin.clone().lerp(end, 0.61);
           branch(
             node,
             end
@@ -83,21 +92,30 @@ export function foliose(p) {
           (a) => {
             const fold = sin(p.waves * a + 0.81 * sin(3 * a + az) + az);
             const gash = Math.max(0, fold) ** 6;
+            // Fine crests taper into the bowl. Both faces follow the
+            // same tilted ribs all the way to the curled margin.
+            const ribs =
+              detail === 2 ? sin(16 * a + 2 * fold + 1.7 * t + az) * t * t : 0;
             const u =
               t *
               p.span *
               (i === 0 ? 1 : 0.8 + 0.15 * cos(az * 2)) *
-              (1 + 0.13 * cos(3 * a) + 0.054 * fold - 0.21 * gash);
+              (1 +
+                0.13 * cos(3 * a) +
+                0.054 * fold -
+                0.21 * gash +
+                0.034 * ribs);
             const roll =
               t *
               (p.flute * fold +
                 0.048 * sin(3 * a + az) +
-                0.017 * t * t * cos(13 * a));
+                0.017 * t * t * cos(13 * a) +
+                0.011 * ribs);
             return [
               cos(az) * shift + u * cos(a),
               height + y + roll + t * t * p.rise,
               sin(az) * shift + u * p.aspect * sin(a),
-              light * (1 - 0.16 * gash + 0.08 * fold),
+              light * (1 - 0.21 * gash + 0.08 * fold + 0.19 * ribs),
             ];
           },
           t === 0,

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createDeck, stride, entryDuration } from "../src/boats/deck.js";
-import { Scene } from "three";
+import { Scene, ShaderLib } from "three";
 import { createBoat } from "../src/boats/boat.js";
 import { region } from "../src/controls/navigation.js";
 import { sites } from "../src/sites/sites.js";
@@ -178,4 +178,46 @@ test("The widened hull clears the existing waterline collision boundary", () => 
     if (p.getY(i) <= 0) assert.ok(x < 3.08);
   }
   assert.ok(beam >= 6.3 && beam < 6.6);
+});
+
+test("night lights follow the boat without extra lights or shadow passes", () => {
+  const scene = new Scene();
+  createBoat(scene, { boat: [6, -5] });
+  const boat = scene.getObjectByName("Dive boat");
+  const equipment = boat.children.filter(
+    (m) => m.geometry?.attributes.lampPower,
+  );
+  assert.equal(equipment.length, 1);
+  assert.equal(scene.getObjectsByProperty("isLight", true).length, 0);
+  const [fixed] = equipment;
+  assert.ok(fixed.castShadow && fixed.receiveShadow);
+  const { lampPower, position, color } = fixed.geometry.attributes;
+  const fixtures = new Set();
+  for (let i = 0; i < lampPower.count; i++) {
+    if (!lampPower.getX(i)) continue;
+    const x = position.getX(i),
+      y = position.getY(i),
+      z = position.getZ(i);
+    if (y > 0) {
+      assert.ok(Math.abs(y - 3.38) < 0.06 && Math.abs(x) < 0.36);
+      const station = Math.round(z / 5) * 5;
+      assert.ok(Math.abs(z - station) < 0.75);
+      assert.ok(color.getX(i) > color.getZ(i));
+      fixtures.add(station);
+    } else {
+      assert.ok(Math.abs(x) > 0.77 && y < -0.1 && z > 8.75);
+      assert.ok(color.getZ(i) > color.getX(i));
+      fixtures.add(x < 0 ? "port" : "starboard");
+    }
+  }
+  assert.deepEqual(fixtures, new Set([-5, 0, 5, 10, "port", "starboard"]));
+  const shader = { ...ShaderLib.phong, uniforms: {} };
+  fixed.material.onBeforeCompile(shader);
+  assert.match(shader.fragmentShader, /totalEmissiveRadiance \+= litLens/);
+  const { workLights } = shader.uniforms;
+  assert.equal(workLights.value, 0);
+  scene.userData.boatLights(true);
+  assert.equal(workLights.value, 1);
+  scene.userData.boatLights(false);
+  assert.equal(workLights.value, 0);
 });

@@ -226,6 +226,8 @@ function batch(parent, name, grain = "none", surfaces = null) {
     m.customProgramCacheKey = () =>
       "coast-" + grain + (surfaces ? "-photo" : "");
     m.onBeforeCompile = (shader) => {
+      shader.uniforms.coastNight =
+        parent.userData.night ?? parent.parent.userData.night;
       shader.vertexShader =
         "varying vec3 shorePos;\n" +
         shader.vertexShader.replace(
@@ -235,6 +237,7 @@ function batch(parent, name, grain = "none", surfaces = null) {
       shader.fragmentShader =
         `
      varying vec3 shorePos;
+     uniform float coastNight;
      float shoreHash(vec3 p){
        vec3 q=fract(p*vec3(.1031,.1030,.0973));
        q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);
@@ -287,6 +290,10 @@ function batch(parent, name, grain = "none", surfaces = null) {
      float range=length(eye-shorePos);
      float haze=1.-exp(-pow(max(0.,range-32.)*.00206,1.83));
      outgoingLight=mix(outgoingLight,vec3(.31,.533,.72),haze);
+     // Shore meshes are rendered in air without the underwater fog
+     // shader. Match the moonlit ridges in the sky and reflection.
+     if(coastNight>.5) outgoingLight=outgoingLight*vec3(.009,.021,.047)
+       +vec3(.001,.002,.005)*haze;
      #include <opaque_fragment>
    `,
           );
@@ -1580,6 +1587,7 @@ export function createCoast(scene, site, floor, surfaces) {
   scene.userData.coast = group;
   group.name = "Harbor and islands";
   group.userData.wind = { value: 0 };
+  group.userData.night = { value: 0 };
   group.position.set(x, 0, z);
   scene.add(group);
   function block(x0, x1, z0, z1) {

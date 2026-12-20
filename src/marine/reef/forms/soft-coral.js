@@ -57,21 +57,11 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
           const a = angle + phase + 0.29 * t;
           const fold = sin(5 * a + phase) * cos(t * 2.5 + phase);
           const r = radius * (1 + 0.106 * fold + 0.077 * sin(3 * a + t));
-          // The mid-distance outline carries the staggered lip of several
-          // feeding crowns without rendering the individual polyps.
-          const bloom =
-            detail === 1 &&
-            sides === 5 &&
-            t > 0.9 &&
-            radius > 0 &&
-            shade > 1.27;
-          const frill = bloom ? sin(2 * a + phase + t * 3.4) : 0;
           const p = centre
             .clone()
-            .addScaledVector(tangent, 0.024 * frill)
             .addScaledVector(right, r * cos(a))
             .addScaledVector(front, r * sin(a));
-          return [p.x, p.y, p.z, shade * (1 + 0.126 * fold + 0.18 * frill)];
+          return [p.x, p.y, p.z, shade * (1 + 0.126 * fold)];
         },
         radius === 0,
       );
@@ -106,8 +96,9 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
     const end = joint.clone().add(axis);
     const curve = point(-0.029 * sin(a), -0.047 + u * 0.027, 0.029 * cos(a));
 
-    // At a distance the complete spray becomes a single broad, tapered
-    // tuft. At swimming distance split it into several cupped bouquets.
+    // Spend the swimming-distance facets on the outline of the spray.
+    // The gold-lit lobes wrap inward over a shaded throat instead of
+    // meeting at a pointed peak. Offset the folds on adjacent sprays.
     if (!detail) {
       shoot(
         joint,
@@ -149,19 +140,29 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
       const tip = end.clone().add(sprig);
       const arch = point(0.009 * cos(b), -0.016, 0.013 * sin(b));
       if (detail === 1) {
-        shoot(
-          end,
-          sprig,
-          arch,
-          5,
-          [
-            [0, 0.034, 0.84],
-            [0.86, 0.052 * fullness, 1.3],
-            [1.31, 0.071 * fullness, 1.76],
-            [1.61, 0, 2.12],
-          ],
-          b,
-        );
+        const normal = sprig.clone().addScaledVector(up, 0.057).normalize();
+        const side = normal.clone().cross(up).normalize();
+        const front = side.clone().cross(normal);
+        const collar = ring(8, undefined, (q) => {
+          const p = end
+            .clone()
+            .addScaledVector(side, 0.026 * cos(q + b))
+            .addScaledVector(front, 0.026 * sin(q + b));
+          return [p.x, p.y, p.z, 0.69];
+        });
+        const rim = ring(8, collar, (q) => {
+          const a = q + b;
+          const petal = cos(4 * q) + 0.35 * sin(3 * a + b);
+          const r = fullness * (0.057 + 0.017 * petal);
+          const p = tip
+            .clone()
+            .addScaledVector(side, r * cos(a))
+            .addScaledVector(front, r * sin(a))
+            .addScaledVector(normal, fullness * (0.036 + 0.023 * petal));
+          return [p.x, p.y, p.z, 1.51 + 0.67 * petal];
+        });
+        const centre = tip.clone().addScaledVector(normal, 0.024 * fullness);
+        ring(8, rim, () => [centre.x, centre.y, centre.z, 1.14], true);
         continue;
       }
       shoot(

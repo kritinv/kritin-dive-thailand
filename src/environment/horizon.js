@@ -174,6 +174,12 @@ export const distantCoastShader = `
     // Low broken rock and a thin pale strand, visible at sheltered coves.
     float strand=(1.-smoothstep(.0001,.0028,d.y))*smoothstep(.43,.68,gullies.g);
     nearHill=mix(nearHill,vec3(.732,.716,.573),strand*.74);
+    if(diveNight>.5){
+      haze=vec3(.085,.137,.202);
+      farHill*=vec3(.14,.22,.3);
+      middle*=vec3(.09,.16,.27);
+      nearHill*=vec3(.07,.14,.22);
+    }
     vec3 c=mix(skyColor,mix(haze,farHill,(.52-mist)*fade),masks.r);
     c=mix(c,mix(haze,middle,(.73-mist)*fade),masks.g);
     c=mix(c,mix(haze,nearHill,(.91-mist)*fade),masks.b);

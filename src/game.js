@@ -1,3 +1,4 @@
+import previews from "dive-previews";
 import { createHookRig } from "./controls/reef-hook.js";
 import { createChaseClearance } from "./controls/diver-contact.js";
 import { startAnalytics } from "./ui/analytics.js";
@@ -77,15 +78,23 @@ let batterySaver = true;
 try {
   batterySaver = localStorage.getItem("kritin-dive-save-power") !== "off";
 } catch {}
-const playLoop = renderLoop((dt) => {
-  if (loading || panel || document.hidden) {
-    playLoop.stop();
-    return;
-  }
-  frame(dt);
-  if (!loading && !panel && !jumping && worldTime - lastAddress > 1.5)
-    syncAddress();
-});
+const playLoop = renderLoop(
+  (dt) => {
+    if (loading || panel) {
+      playLoop.stop();
+      return;
+    }
+    frame(dt);
+    if (!loading && !panel && !jumping && worldTime - lastAddress > 1.5)
+      syncAddress();
+  },
+  requestAnimationFrame,
+  cancelAnimationFrame,
+  (dt) => {
+    if (!panel && !loading) frame(dt, true);
+  },
+);
+playLoop.background(document.hidden);
 let renderer;
 try {
   renderer = new T.WebGLRenderer({
@@ -180,7 +189,6 @@ let site,
   maxDepth;
 let panel = "",
   noticeUntil = 0,
-  active = false,
   drag = null,
   stick = null,
   up = 0,
@@ -244,7 +252,6 @@ $("regulator").onclick = () => {
 let nextSweep = 0;
 $("push").onclick = () => {
   if (aboard || panel || jumping) return;
-  active = true;
   if (surge.push(elapsed, diver, heading, pitch)) {
     nextSweep = elapsed + 0.34;
     if (audible) sound?.push();
@@ -272,7 +279,6 @@ const jumpToBoat = () => {
   heading = Math.atan2(x - diver.x, diver.z - z);
   pitch = 0.067;
   swimmer.reset(heading, 1.04);
-  active = true;
   destination = null;
   resume();
   notify("At the surface  ·  Q to dive  ·  G to board");
@@ -490,12 +496,9 @@ async function start(next, fromBoat, shared = null) {
         .flat()
         .map((label) => portraits.get(label)?.photo),
     );
-    if (document.hidden) {
-      menu("pause");
-      return;
-    }
     playLoop.start();
-    if (audible) sound?.play(elapsed, aboard || surfaceMode);
+    if (audible && !document.hidden)
+      sound?.play(elapsed, aboard || surfaceMode);
   } catch (error) {
     console.error(error);
     reading("loadingStage", "Could not load this dive.");
@@ -516,7 +519,8 @@ async function buildScene(next, fromBoat, shared) {
   zoom(false);
   surfaceMode = false;
   worldTime = 0;
-  settings = defaults(next);
+  const night = settings?.night ?? entry.get("night") === "1";
+  settings = { ...defaults(next), night };
   if (shared) Object.assign(settings, shared.options);
   multiplier = 1;
   $("rate").textContent = "1×";
@@ -628,7 +632,6 @@ async function buildScene(next, fromBoat, shared) {
   displayHealth();
   maxDepth = 0;
   current.setScalar(0);
-  active = false;
   $("title").textContent = site.name;
   $("location").textContent = "Kritin Dive  /  " + region(site);
   $("hints").style.opacity = 1;
@@ -719,7 +722,6 @@ function restorePlace(saved) {
   surfaceMode = diver.y > 0;
   swimmer.reset(heading);
   maxDepth = Math.max(0, -diver.y);
-  active = true;
   notify("Shared spot · " + site.name, 2);
 }
 let lastAddress = -1;
@@ -920,7 +922,6 @@ function toggleAutopilot() {
     divers.recoverRegulator();
     zoom(false);
     release();
-    active = true;
     if (aboard) {
       tourQueued = true;
       jump();
@@ -937,7 +938,6 @@ $("hook").onclick = () => {
     notify("Released · Drifting", 1.2);
   } else if (hookRig.attach(diver)) {
     stopTour();
-    active = true;
     notify("Clipped in · Enter to release", 2);
   } else menu("map");
 };
@@ -1023,7 +1023,6 @@ function launchStride() {
   tourQueued = false;
   leaveHelm();
   party.start();
-  active = true;
   surfaceMode = true;
   heading = nav.yaw + Math.PI;
   pitch = -0.17;
@@ -1168,7 +1167,7 @@ function walkCamera() {
     );
   }
 }
-function drive(dt) {
+function drive(dt, background) {
   const key = (k) => +held(k);
   const forward = clamp(
     key("KeyW") + key("ArrowUp") - key("KeyS") - key("ArrowDown") + swim,
@@ -1212,12 +1211,13 @@ function drive(dt) {
     : 0;
   deck.rpm = T.MathUtils.damp(deck.rpm, rpm, 4, dt);
   if (nav.pilot && dt) deck.rudder = clamp((nav.yaw - oldYaw) / dt, -1, 1);
+  if (background && !strideReady) return;
   boat(worldTime, nav.speed, nav, deck);
   nav.transform();
   vessel.updateMatrixWorld();
   if (strideReady) {
     launchStride();
-    frame(0);
+    if (!background) frame(0);
     return;
   }
   const fov = deck.driving && !deck.external ? 77 : camera.aspect < 1 ? 70 : 58;
@@ -1305,8 +1305,8 @@ function anglesAndWater() {
   water(worldTime, camera, false, settings, drift);
   drawScene(scene, camera, quality);
 }
-function frame(dt) {
-  if (audible && sound)
+function frame(dt, background = false) {
+  if (!background && audible && sound)
     sound.mix(
       aboard || diver.y > 0,
       aboard ? deck.rpm : 0,
@@ -1347,12 +1347,16 @@ function frame(dt) {
     notify(aboard ? "Autopilot off" : "Free swim", 1.4);
   }
   if (aboard) {
-    drive(dt);
-    if (bajaAnimals) bajaAnimals((fishTime += dt), camera, settings.fish / 100);
+    drive(dt, background);
+    if (bajaAnimals) {
+      fishTime += dt;
+      if (!background) bajaAnimals(fishTime, camera, settings.fish / 100);
+    }
     worldTime += dt;
     return;
   }
   elapsed += dt;
+  if (background) divers.stepRegulator(elapsed, camera, thirdPerson);
   diveCurrent(current, site, settings, diver, elapsed, macroMode);
   drift.addScaledVector(current, dt);
   site.fog = 1 / settings.visibility;
@@ -1389,6 +1393,10 @@ function frame(dt) {
   }
   worldTime += dt;
   party.positions[1].copy(diver);
+  if (background) {
+    fishTime += dt;
+    return;
+  }
   showLeadDistance();
   camera.position.copy(diver);
   if (surfaceMode) camera.position.y += 0.033 * Math.sin(1.1 * elapsed);
@@ -1468,7 +1476,13 @@ function frame(dt) {
       camera.position.copy(testPos);
     }
     if (!surfaceMode)
-      clearLead(camera.position, diver, party.positions[0], party.states[0], dt);
+      clearLead(
+        camera.position,
+        diver,
+        party.positions[0],
+        party.states[0],
+        dt,
+      );
     if (camera.position.distanceTo(diver) < 1.6) {
       camera.position.copy(diver);
       showPlayer = false;
@@ -1681,10 +1695,11 @@ function resume() {
   release();
   closeSpecies();
   panel = "";
-  if (!loading && !document.hidden) playLoop.start();
+  if (!loading) playLoop.start();
   $("overlay").hidden = true;
   $("hud").inert = false;
-  if (audible && !loading) sound?.play(elapsed, aboard || surfaceMode);
+  if (audible && !loading && !document.hidden)
+    sound?.play(elapsed, aboard || surfaceMode);
 }
 
 function save() {
@@ -1746,7 +1761,6 @@ function teleport(i) {
   destination = null;
   swimmer.reset(heading);
   resume();
-  active = true;
   notify(
     label +
       "  /  " +
@@ -1768,7 +1782,6 @@ function focusVisitor([label, x, d, z, yaw, tilt, angle = 63]) {
   swimmer.reset(heading);
   destination = null;
   resume();
-  active = true;
   marker.start(label, worldTime);
   notify(label, 1.8);
 }
@@ -2123,7 +2136,6 @@ function menu(which, country) {
       destination = null;
       swimmer.reset(heading);
       resume();
-      active = true;
       notify("Chart position · " + depth.toFixed(1) + " m");
     }
     disconnectMap = linkChart($("chart"), $("list"), areaMap, teleport, {
@@ -2381,28 +2393,32 @@ function menu(which, country) {
     detail(site);
   } else {
     $("close").hidden = true;
-    drawScene(scene, camera, quality);
-    const capture = document.createElement("canvas");
-    capture.width = 960;
-    capture.height = 320;
-    const h = Math.min(view.height, view.width / 3);
-    capture
-      .getContext("2d")
-      .drawImage(
-        view,
-        (view.width - h * 3) / 2,
-        (view.height - h) / 2,
-        h * 3,
-        h,
-        0,
-        0,
-        960,
-        320,
-      );
+    let photo = previews[site.index];
+    if (!document.hidden) {
+      drawScene(scene, camera, quality);
+      const capture = document.createElement("canvas");
+      capture.width = 960;
+      capture.height = 320;
+      const h = Math.min(view.height, view.width / 3);
+      capture
+        .getContext("2d")
+        .drawImage(
+          view,
+          (view.width - h * 3) / 2,
+          (view.height - h) / 2,
+          h * 3,
+          h,
+          0,
+          0,
+          960,
+          320,
+        );
+      photo = capture.toDataURL("image/jpeg", 0.88);
+    }
     showPause(box, {
       site,
       zone: region(site),
-      photo: capture.toDataURL("image/jpeg", 0.88),
+      photo,
       time: clock(elapsed),
       deepest: maxDepth.toFixed(1),
       found: found.size,
@@ -2758,21 +2774,23 @@ window.onkeydown = (e) => {
   if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault();
   if (!e.repeat) pressMotion(e.code);
   keys.add(e.code);
-  active = true;
 };
 window.onkeyup = (e) => {
   keys.delete(e.code);
   if (e.code === "Tab") closePreview();
 };
-window.onblur = () => {
-  release();
-  if (!panel && active) menu("pause");
-};
+// A lost key-up must never leave thrust or a held map engaged.
+window.onblur = release;
 document.onvisibilitychange = () => {
-  if (document.hidden && !panel) menu("pause");
+  if (document.hidden) {
+    release();
+    sound?.pause();
+  }
+  playLoop.background(document.hidden);
+  if (!document.hidden && !panel && !loading && audible)
+    sound?.play(elapsed, aboard || surfaceMode);
 };
 view.onpointerdown = (e) => {
-  active = true;
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
   view.setPointerCapture(e.pointerId);
 };
@@ -2796,7 +2814,6 @@ view.onpointermove = (e) => {
 view.onlostpointercapture = () => (drag = null);
 const padControl = $("stick");
 padControl.onpointerdown = (e) => {
-  active = true;
   stick = e.pointerId;
   padControl.setPointerCapture(stick);
   padControl.onpointermove(e);
@@ -2817,7 +2834,6 @@ padControl.onlostpointercapture = () => {
 for (const control of document.querySelectorAll("[data-key]")) {
   const code = control.dataset.key;
   control.onpointerdown = (e) => {
-    active = true;
     control.setPointerCapture(e.pointerId);
     pointerKeys.add(code);
     pressMotion(code);

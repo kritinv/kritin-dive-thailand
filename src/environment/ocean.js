@@ -18,6 +18,26 @@ vec3 daylight(vec3 d){
   vec2 cloudUV=u*.77+haze*.017;
   float base=bank(cloudUV);
   float clouds=smoothstep(.505,.655,base)*smoothstep(.016,.105,y);
+  if(diveNight>.5){
+    // Stereographic sky coordinates stay fixed when the diver looks
+    // around. Fade subpixel stars out of choppy reflections.
+    vec2 star=d.xz*(226./(1.+y));
+    vec2 bin=floor(star);
+    vec3 p=fract(bin.xyx*vec3(.1031,.103,.0973));
+    p+=dot(p,p.yzx+33.33);
+    vec2 seed=fract((p.xx+p.yz)*p.zy);
+    vec2 offset=fract(star)-.22-.56*seed;
+    float spark=smoothstep(.957,1.,seed.x)*exp(-dot(offset,offset)*96.);
+    float hazeGlow=pow(1.-min(1.,y),5.);
+    vec3 dusk=mix(vec3(.018,.035,.083),vec3(.136,.205,.283),hazeGlow);
+    float arc=length(d-diveSun);
+    float moon=1.-smoothstep(.009,.0115,arc);
+    float aureole=.23*exp(-arc*6.)+.35*exp(-arc*50.);
+    dusk+=vec3(.7,.86,1.)*(aureole+.84*moon);
+    dusk+=vec3(.65,.84,1.)*spark*smoothstep(.08,.46,y);
+    vec3 vapor=vec3(.056,.09,.139)*(.75+base*.7)+vec3(.53,.71,.85)*aureole;
+    return mix(dusk,vapor,clouds*.82);
+  }
   float light=clamp(.79+2.27*(base-bank(cloudUV+diveSun.xz*.018)),0.,1.);
   c=mix(c,mix(vec3(.58,.681,.791),vec3(1.,.996,.969),light),clouds);
   c+=vec3(1.,.896,.684)*(.24*pow(sun,12.)+.67*pow(sun,450.)+smoothstep(.99982,.99991,sun));
@@ -141,6 +161,7 @@ export function createSurface(scene, uniforms, renderer) {
       uniform sampler2D ripples;
       uniform float clarity;
       uniform float irradiance;
+      uniform float diveNight;
       uniform vec3 lagoon;
       uniform sampler2D diveNoise;
       ${atmosphere}
@@ -204,6 +225,7 @@ export function createSurface(scene, uniforms, renderer) {
           vec3 inside=lagoon*mix(vec3(.22,.41,.42),vec3(.85,1.1,.93),grazing);
           inside+=vec3(.05,.13,.085)*smoothstep(-.86,-.27,reflected.y+curl.y*.27);
           inside+=vec3(.22,.37,.31)*pow(max(0.,dot(reflected,underwaterSun)),9.);
+          inside*=mix(1.,.077,diveNight);
           vec3 above=inside;
           if(window>0.){
             above=daylight(transmitted);
@@ -214,7 +236,7 @@ export function createSurface(scene, uniforms, renderer) {
           }
           vec3 transmission=above*vec3(.93,1.,1.);
           vec3 rgb=mix(inside,transmission,window);
-          rgb=mix(rgb,vec3(.78,.96,1.),foam*.86);
+          rgb=mix(rgb,vec3(.78,.96,1.)*mix(1.,.16,diveNight),foam*.86);
           float fog=exp(-dist*(.018+.22/clarity));
           gl_FragColor=vec4(rgb*irradiance,fog*(1.-smoothstep(18.,44.,dist)));
         }else{
@@ -228,6 +250,12 @@ export function createSurface(scene, uniforms, renderer) {
           vec3 deep=mix(vec3(.006,.115,.156),lagoon*vec3(.29,.84,.57),scatter);
           deep+=vec3(.007,.092,.063)*scatter;
           deep+=vec3(.031,.27,.21)*wash*(.77+fizz);
+          if(diveNight>.5){
+            vec2 rel=p-vessel.xy;
+            vec2 aft=vec2(-vessel.z,vessel.w);
+            float stern=length(rel-aft*10.8);
+            deep=deep*vec3(.06,.13,.21)+vec3(.04,.26,.24)*exp(-.37*stern)*(.8+.25*curl.y);
+          }
           float exposure=.54+.46*irradiance;
           float intoSea=(1.-smoothstep(4.,24.,dist))*smoothstep(.16,.82,cosine)*(1.-foam);
           float alpha=1.;
@@ -246,8 +274,8 @@ export function createSurface(scene, uniforms, renderer) {
           float rough=.001+.17*min(.09,dot(fwidth(normal),fwidth(normal)));
           float sun=clamp(dot(reflected,diveSun),0.,1.);
           float glint=exp((sun-1.)/rough)*.0039/rough;
-          rgb+=vec3(1.,.965,.84)*(glint+.117*pow(sun,35.))*(1.-mirror.a);
-          rgb=mix(rgb,vec3(.818,.947,.976)*exposure,foam*.93);
+          rgb+=mix(vec3(1.,.965,.84),vec3(.18,.27,.38),diveNight)*(glint+.117*pow(sun,35.))*(1.-mirror.a);
+          rgb=mix(rgb,vec3(.818,.947,.976)*exposure*mix(1.,.19,diveNight),foam*.93);
           gl_FragColor=vec4(rgb,alpha);
         }
       }`,

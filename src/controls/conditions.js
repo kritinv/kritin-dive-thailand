@@ -126,6 +126,7 @@ export function defaults(site) {
     direction,
     color,
     sun,
+    night: false,
     particles,
     fish: 100,
     month: localMonth(
@@ -152,6 +153,28 @@ export function conditionControls(container, site, settings, browse) {
     site.name +
     "</h2>";
   const sliders = [];
+  const lighting = document.createElement("div");
+  lighting.className = "toggleLife timeOfDay";
+  lighting.setAttribute("role", "group");
+  lighting.setAttribute("aria-label", "Dive lighting");
+  lighting.innerHTML = `<button type="button" data-lighting="day">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Day dive</button>
+    <button type="button" data-lighting="night"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 15A9 9 0 0 1 9 3.4 9 9 0 1 0 20.6 15Z"/><path d="M16 3v5m-2.5-2.5h5"/></svg>Night dive</button>`;
+  container.append(lighting);
+  const lightingButtons = lighting.querySelectorAll("button");
+  function displayLighting() {
+    for (const button of lightingButtons)
+      button.setAttribute(
+        "aria-pressed",
+        String((button.dataset.lighting === "night") === settings.night),
+      );
+    container.querySelector("[data-sunlight]").hidden = settings.night;
+  }
+  for (const button of lightingButtons)
+    button.onclick = () => {
+      settings.night = button.dataset.lighting === "night";
+      displayLighting();
+    };
   const wildlife = document.createElement("div");
   wildlife.className = "encounterControls";
   wildlife.innerHTML = `<div class="lifeHead"><span>Wildlife</span><button type="button" id="whatToSee">What to see <span aria-hidden="true">›</span></button></div>
@@ -195,6 +218,7 @@ export function conditionControls(container, site, settings, browse) {
   sliders.push(displayMode);
   for (const [key, label, min, max, step, unit] of specs) {
     const row = document.createElement("label");
+    if (key === "sun") row.dataset.sunlight = "";
     row.innerHTML =
       label +
       '<output></output><input type="range" min="' +
@@ -241,6 +265,8 @@ export function conditionControls(container, site, settings, browse) {
     container.append(row);
   }
   const note = document.createElement("p");
+  sliders.push(displayLighting);
+  displayLighting();
   displayMode();
   const reset = document.createElement("button");
   reset.textContent = "Reset site conditions";

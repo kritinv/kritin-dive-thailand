@@ -20,7 +20,7 @@ const sides = [-1, 1];
 
 // Shade in the moving vessel's frame. Side light reaches the aisle
 // through the open rails, and falls off underneath the cylinder racks.
-function finishDeck(material) {
+function finishDeck(material, workLights) {
   const finish = material.onBeforeCompile;
   const steelRGB = new T.Color(metal)
     .toArray()
@@ -29,6 +29,21 @@ function finishDeck(material) {
   material.customProgramCacheKey = () => "teak-and-enamel";
   material.onBeforeCompile = (shader, renderer) => {
     finish(shader, renderer);
+    // Diffusers share the equipment draw and shadow pass. Only the
+    // lenses emit. The water shader supplies the wider pools of light.
+    shader.uniforms.workLights = workLights;
+    shader.vertexShader =
+      "uniform float workLights; attribute float lampPower; varying float litLens;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\nlitLens = lampPower * workLights;",
+      );
+    shader.fragmentShader =
+      "varying float litLens;\n" +
+      shader.fragmentShader.replace(
+        "#include <emissivemap_fragment>",
+        "#include <emissivemap_fragment>\ntotalEmissiveRadiance += litLens * vColor.rgb;",
+      );
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <normal_fragment_maps>",
       `#include <normal_fragment_maps>
@@ -95,10 +110,12 @@ function fittings(boat) {
   const vertices = [],
     normals = [],
     indices = [],
-    colors = [];
-  function add(g, color) {
+    colors = [],
+    lenses = [];
+  function add(g, color, power = 0) {
     const offset = vertices.length / 3;
     const { position, normal } = g.attributes;
+    if (power) lenses.push([power, offset, offset + position.count]);
     const paint = new T.Color(color);
     const glass = color === 0x19495e || color === 0x18485a;
     const skyGlint = new T.Color(0x71a9bb);
@@ -163,7 +180,7 @@ function fittings(boat) {
         [B.x, B.y + h, B.z],
       );
   }
-  function commit() {
+  function commit(workLights) {
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
     g.setAttribute("normal", new T.Float32BufferAttribute(normals, 3));
@@ -180,7 +197,12 @@ function fittings(boat) {
       }),
     );
     weatherEquipment(mesh.material, "boat");
-    if (boat.name === "Dive boat") finishDeck(mesh.material);
+    if (workLights) {
+      const power = new Uint8Array(vertices.length / 3);
+      for (const [level, start, end] of lenses) power.fill(level, start, end);
+      g.setAttribute("lampPower", new T.BufferAttribute(power, 1));
+      finishDeck(mesh.material, workLights);
+    }
     mesh.castShadow = mesh.receiveShadow = true;
     boat.add(mesh);
   }
@@ -610,6 +632,48 @@ function propulsion(boat, { rod, box, oval, ring }) {
     screws[0].rotation.z -= turn;
     screws[1].rotation.z += turn;
   };
+}
+
+// Sealed overhead battens and a pair of recessed underwater lamps flanking
+// the boarding ladder. Keep the entry and the stern nameplate clear.
+function workLamps({ add, box, rod, ring }) {
+  const enamel = 0xcad7d9;
+  for (const z of [-5, 0, 5, 9.38]) {
+    const aft = z > 9;
+    const pitch = aft ? -0.28 : 0;
+    for (const side of sides) {
+      const x = 0.396 * side;
+      if (aft) {
+        // Triangulated outriggers put the lamp above the last ladder
+        // rung and angle the lens aft towards the ten-metre light pool.
+        const pivot = [x, 3.44, z];
+        rod(metal, 0.028, [1.12 * side, 3.544, 7.21], pivot);
+        rod(metal, 0.015, [0.56 * side, 4.58, 7.1], pivot);
+      } else box(enamel, x, 3.49, z, 0.068, 0.14, 0.1);
+      box(enamel, x, 3.394, z, 0.087, 0.117, 0.183, pitch);
+      box(black, x * 0.886, 3.39, z, 0.015, 0.11, 0.157, pitch);
+    }
+    box(navy, 0, 3.435, z, 0.874, 0.068, 0.185, pitch);
+    add(
+      new RoundedBoxGeometry(0.7, 0.09, 0.143, 1, 0.039)
+        .rotateX(pitch)
+        .translate(0, 3.375, z),
+      0xffda9b,
+      2,
+    );
+  }
+  for (const side of sides) {
+    const x = 0.88 * side;
+    rod(navy, 0.131, [x, -0.22, 8.636], [x, -0.22, 8.814], 0.127, 16);
+    ring(metal, x, -0.22, 8.823, 0.105, 0.017);
+    add(
+      new T.SphereGeometry(1, 14, 6)
+        .scale(0.095, 0.095, 0.024)
+        .translate(x, -0.22, 8.82),
+      0x24ffde,
+      4,
+    );
+  }
 }
 
 // All fittings remain in the static boat mesh. The centre of the platform
@@ -1490,12 +1554,17 @@ export function createBoat(scene, site) {
   hull(boat, builder);
   const spin = propulsion(boat, builder);
   deckGear(builder);
+  workLamps(builder);
   sternDetails(builder);
   crew(builder, 1.58, 3.78, 5.89, 0.27, teal);
   crew(builder, -1.52, 3.78, 6.57, -0.88, orange);
   const controls = wheelhouse(boat, builder, fittings, site),
     wash = propWash(scene);
-  builder.commit();
+  const workLights = { value: 0 };
+  builder.commit(workLights);
+  scene.userData.boatLights = (night) => {
+    workLights.value = night ? 1 : 0;
+  };
   const wave = flag(boat);
   const random = generator(804);
   const loops = Array.from({ length: 104 }, (_, i) => ({

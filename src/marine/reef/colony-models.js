@@ -22,6 +22,8 @@ import { urchin } from "./forms/long-spined-urchin.js";
 // back inwards (the inside of a sponge) or follow a branching skeleton.
 function colonyMesh(grow, detail, siteIndex = -1) {
   const axial = grow === staghorn || grow === antlers || grow === tableAcropora;
+  const branching = grow.category === 2;
+  const acropora = branching && grow.scientificName.startsWith("Acropora ");
   const positions = [],
     colors = [],
     uv = [],
@@ -74,29 +76,41 @@ function colonyMesh(grow, detail, siteIndex = -1) {
     if (detail && axial)
       return acroporaBranch(ring, a, b, base, tip, shade, light, detail);
     const axis = b.clone().sub(a).normalize();
+    // Keep the slender axial tips hollow rather than reducing the last
+    // few millimetres of a branch to a needle.
+    const crown = acropora && detail === 2 && rounded === "axial";
+    if (acropora) tip = Math.max(tip, base * 0.28);
     const right = point(0, 0, 0)
       .crossVectors(axis, Math.abs(axis.z) < 0.9 ? point(0, 0, 1) : up)
       .normalize();
     const front = right.clone().cross(axis);
     let last;
-    function section(p, r, value) {
+    const phase = b.x * 31 + b.z * 53 + b.y * 19;
+    function section(p, r, value, rim = false) {
       last = ring(
         sides,
         last,
         (angle) => {
+          const flute =
+            branching && detail === 2 && r
+              ? Math.cos(angle * 3 + phase) + 0.42 * Math.sin(angle * 2 - phase)
+              : 0;
+          const radius = r * (1 + 0.105 * flute);
           const v = p
             .clone()
-            .addScaledVector(right, Math.cos(angle) * r)
-            .addScaledVector(front, Math.sin(angle) * r);
-          return [v.x, v.y, v.z, value];
+            .addScaledVector(right, Math.cos(angle) * radius)
+            .addScaledVector(front, Math.sin(angle) * radius);
+          if (rim) v.addScaledVector(axis, r * 0.27 * flute);
+          return [v.x, v.y, v.z, value * (1 + 0.16 * flute)];
         },
         r === 0,
       );
     }
     section(a, base, shade);
     const length = a.distanceTo(b);
+    let middle;
     if (detail === 2 && length > 0.13) {
-      const middle = a
+      middle = a
         .clone()
         .lerp(b, 0.49)
         .addScaledVector(right, Math.sin(b.x * 47 + b.y * 7) * length * 0.128)
@@ -105,9 +119,24 @@ function colonyMesh(grow, detail, siteIndex = -1) {
       section(middle, radius, shade * 0.58 + light * 0.42);
     }
     section(b, tip, light);
-    if (rounded) {
+    if (crown) {
+      section(
+        b.clone().addScaledVector(axis, tip * 0.79),
+        tip * 0.69,
+        2.61,
+        true,
+      );
+      section(b.clone().addScaledVector(axis, tip * 0.39), 0, 0.33);
+    } else if (rounded) {
       section(b.clone().addScaledVector(axis, tip * 0.96), 0, light * 1.37);
     }
+    // Anchor the next generation on the surface mesh's actual axis.
+    // A straight chord can leave forks hanging free on curved branches.
+    if (branching && middle)
+      return (t) =>
+        t <= 0.49
+          ? a.clone().lerp(middle, t / 0.49)
+          : middle.clone().lerp(b, (t - 0.49) / 0.51);
   }
 
   // Two vertices per section let hundreds of fine tentacles react to the
@@ -189,8 +218,13 @@ function bakeRelief(size) {
         }
       const radius = Math.sqrt(nearest),
         t = radius / scale;
-      const spokes = Math.cos(12 * theta);
-      const polyp = Math.exp(-((t - 0.26 - 0.017 * spokes) ** 2) * 64);
+      // A shallow, fluted bowl inside each wall. Alternate long and
+      // short septa and rotate them per cup, all in the existing tile.
+      const spokePhase = 12 * theta + 37 * scale + 1.7 * t;
+      const spokes = Math.cos(spokePhase);
+      const septa = 0.69 * spokes + 0.31 * (2 * spokes * spokes - 1);
+      const polyp = Math.exp(-((t - 0.26 - 0.027 * spokes) ** 2) * 85);
+      const mouth = Math.exp(-83 * t * t);
       const ridge = Math.exp(-12 * (Math.sqrt(second) - radius));
       const grooves = Math.cos(
         9 * u +
@@ -200,14 +234,13 @@ function bakeRelief(size) {
           0.7 * Math.cos(7 * v),
       );
       const p = (i + j * size) * 4;
-      pixels[p] = byte(
-        0.52 + polyp * (0.32 + 0.155 * spokes) - 0.44 * Math.exp(-89 * t * t),
-      );
+      pixels[p] = byte(0.48 + polyp * (0.37 + 0.27 * septa) - 0.43 * mouth);
       pixels[p + 1] = byte(
-        0.29 +
+        0.31 +
           0.35 * radius +
-          0.46 * ridge +
-          0.13 * polyp * Math.cos(14 * theta),
+          0.46 * ridge -
+          0.21 * mouth +
+          0.22 * polyp * septa,
       );
       pixels[p + 2] = byte(
         0.48 + 0.35 * grooves + 0.048 * Math.sin(5 * grooves + 6 * u),

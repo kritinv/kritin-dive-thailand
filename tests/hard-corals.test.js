@@ -1,7 +1,9 @@
 import { galaxea } from "../src/marine/reef/forms/galaxea.js";
+import digitifera from "../src/marine/reef/forms/acropora-digitifera.js";
 import { montipora } from "../src/marine/reef/forms/montipora-shelves.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { Vector3 } from "three";
 import {
   fingers,
   plateCoral,
@@ -20,6 +22,58 @@ function shape(grow, detail, index) {
   mesh.computeBoundingBox();
   return mesh;
 }
+
+test("each close Acropora arm has a pale fluted lip around a recessed mouth", () => {
+  const mesh = shape(digitifera, 2, 13);
+  const { color, position } = mesh.attributes;
+  let tips = 0,
+    pale = 0;
+  for (let i = 0; i < color.count; i++) {
+    const light = color.getY(i);
+    if (light > 2) pale++;
+    else {
+      if (light < 0.35 && pale >= 6) {
+        const rim = new Vector3(),
+          neck = new Vector3();
+        for (let j = 1; j <= pale; j++) {
+          rim.add(new Vector3().fromBufferAttribute(position, i - j));
+          neck.add(new Vector3().fromBufferAttribute(position, i - j - pale));
+        }
+        const pore = new Vector3().fromBufferAttribute(position, i);
+        const axis = rim.divideScalar(pale).sub(neck.divideScalar(pale));
+        const recess = pore.sub(neck).dot(axis) / axis.lengthSq();
+        assert.ok(recess > 0 && recess < 1);
+        tips++;
+      }
+      pale = 0;
+    }
+  }
+  assert.equal(tips, digitifera.arms);
+  mesh.dispose();
+});
+
+test("the Galaxea calices have raised teeth and recessed throats", () => {
+  // Probe the first mound before the other six overlap its margins.
+  const parts = [];
+  galaxea(2, (sides, last, vertex) => {
+    if (last === undefined) parts.push([]);
+    const heights = Array.from(
+      { length: sides },
+      (_, i) => vertex((2 * Math.PI * i) / sides)[1],
+    );
+    return parts.at(-1).push(heights);
+  });
+  const cups = parts.slice(
+    1,
+    parts.findIndex((p, i) => i && p.length === 5),
+  );
+  assert.ok(cups.length > 30);
+  for (const [base, lip, throat, pore] of cups) {
+    assert.ok(Math.min(...lip) > Math.max(...base));
+    assert.ok(Math.min(...lip) > pore[0]);
+    assert.ok(Math.max(...lip) > Math.max(...throat));
+  }
+});
 
 test("folded and finger corals keep their crown and a buried foot through all detail levels", () => {
   for (const grow of [plateCoral, scrolls, cabbage, fingers, pavona]) {

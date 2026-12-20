@@ -238,3 +238,19 @@ test("restoring a moorage checks both ends of the boat and preserves the origina
   nav.update(0.04, 1, 0);
   assert.ok(!nav.castingOff && nav.speed > 0);
 });
+
+test("day and night persist separately from the torch, including on reload", () => {
+  for (const night of [true, false]) {
+    const q = link({
+      settings: { ...settings, night },
+      light: !night,
+    }).searchParams;
+    for (const reload of [false, true]) {
+      const saved = readPosition(q, site, { reload });
+      assert.equal(saved.options.night, night);
+      assert.equal(saved.light, !night);
+    }
+    q.set("night", "maybe");
+    assert.equal(readPosition(q, site).options.night, undefined);
+  }
+});

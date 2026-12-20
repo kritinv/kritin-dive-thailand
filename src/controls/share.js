@@ -60,6 +60,8 @@ export function positionURL(base, state) {
   }
   q.set("time", decimal(fishTime, 2));
   q.set("light", light ? "1" : "0");
+  if (typeof settings.night === "boolean")
+    q.set("night", settings.night ? "1" : "0");
   q.set("wildlife", settings.showcase ? "showcase" : "seasonal");
   for (const key of Object.keys(fields)) q.set(key, decimal(settings[key]));
   return url.href;
@@ -98,6 +100,8 @@ export function readPosition(q, site, { reload = false } = {}) {
   // The address bar tracks the active dive, including custom wildlife from
   // earlier versions. A reload keeps the spot but starts with fresh schools.
   const options = {};
+  if (["0", "1"].includes(q.get("night")))
+    options.night = q.get("night") === "1";
   const mode = q.get("wildlife");
   if (!reload && (mode === "showcase" || mode === "seasonal"))
     options.showcase = mode === "showcase";

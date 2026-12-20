@@ -85,6 +85,7 @@ function makeCollider({ attributes, index }) {
 function weathering(random, steel) {
   const size = 256;
   const field = new Float32Array(size * size);
+  const pixels = new Uint8ClampedArray(field.length * 4);
   for (let interval = 32; interval >= 1; interval /= 2) {
     const n = size / interval;
     const grid = Float32Array.from({ length: n * n }, () => random() - 0.5);
@@ -97,16 +98,19 @@ function weathering(random, steel) {
       const row = (k) =>
         THREE.MathUtils.lerp(sample(a, k), sample(a + 1, k), x - a);
       field[i] += THREE.MathUtils.lerp(row(b), row(b + 1), y - b);
+      // Keep the broad, connected oxide fronts in the spare channel
+      // before the final three octaves break them into grain. All steel
+      // shaders sample the opaque coating separately from this field.
+      if (steel && interval === 8) pixels[i * 4 + 3] = 127 + 121 * field[i];
     }
   }
-  const pixels = new Uint8ClampedArray(field.length * 4);
   field.forEach((f, i) => {
     const rust = steel ? THREE.MathUtils.smoothstep(f, -0.4, 0.38) : 0;
     const value = steel ? 206 - 58 * Math.abs(f) : 175 + 53 * f;
-    pixels.set(
-      [value + 32 * rust, value - 111 * rust, value - 146 * rust, 255],
-      i * 4,
-    );
+    pixels[i * 4] = value + 32 * rust;
+    pixels[i * 4 + 1] = value - 111 * rust;
+    pixels[i * 4 + 2] = value - 146 * rust;
+    if (!steel) pixels[i * 4 + 3] = 255;
   });
   const map = new THREE.DataTexture(new Uint8Array(pixels.buffer), size, size);
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
@@ -1385,20 +1389,22 @@ function trimmedBatch(target) {
 // Streaks and small patches of attached growth break up the plating.
 // Port and hatch openings illuminate the interior at Sattakut, while the
 // open sides of the ferry allow more lateral light onto the car deck.
-function wreckLight(material, ferry) {
+function wreckLight(material, siteIndex) {
+  const ferry = siteIndex === 9;
+  const tilted = siteIndex === 11;
   material.customProgramCacheKey = () =>
-    ferry ? "ferry-metal" : "sattakut-metal";
+    ferry ? "ferry-metal" : tilted ? "sattakut-metal" : "twin-ships-metal";
   material.onBeforeCompile = (shader) => {
     // Keep shafts of light from hatches and portholes in hull coordinates.
-    if (!ferry)
+    if (tilted)
       shader.uniforms.toHull = { value: sattakutTrim.clone().invert() };
     shader.vertexShader =
-      (ferry ? "" : "uniform mat4 toHull;\n") +
+      (tilted ? "uniform mat4 toHull;\n" : "") +
       "varying vec3 steelPos;\n" +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
         "#include <begin_vertex>\nsteelPos = " +
-          (ferry ? "position;" : "(toHull * vec4(position, 1.)).xyz;"),
+          (tilted ? "(toHull * vec4(position, 1.)).xyz;" : "position;"),
       );
     shader.fragmentShader =
       "varying vec3 steelPos;\n" +
@@ -1416,15 +1422,17 @@ function wreckLight(material, ferry) {
        coat=mix(coat,vec3(1.29,1.08,.74),smoothstep(.48,.67,pits.b*.57+scale.b*.43));
        float x=abs(steelPos.x),z=steelPos.z,y=steelPos.y;
        ${
-         ferry
-           ? `
+         siteIndex === 44
+           ? "float daylight = 1.;"
+           : ferry
+             ? `
          float shade=(1.-smoothstep(7.2,12.38,x))*smoothstep(6.,13.,abs(z));
          float low=(1.-smoothstep(-21.64,-21.05,y))*(1.-smoothstep(25.,34.,abs(z)));
          float high=(1.-smoothstep(-17.96,-17.45,y))*(1.-smoothstep(23.,30.,abs(z)));
          float bayLight=.16*(1.-smoothstep(.29,1.72,abs(mod(z+.24*y,4.)-2.)));
          float daylight=1.-shade*(.29*low+.31*high-bayLight);
        `
-           : `
+             : `
          float inside=(1.-smoothstep(-24.58,-24.02,y))*(1.-smoothstep(3.17,3.49,x));
          float ends=1.-smoothstep(1.84,3.14,abs(abs(z)-14.45));
          float hatch=max(ends,1.-smoothstep(1.4,2.75,abs(z+6.)))*(1.-smoothstep(1.27,2.34,x));
@@ -1439,13 +1447,7 @@ function wreckLight(material, ferry) {
        diffuseColor.rgb*=coat*(.73+1.05*pits.g)*daylight;
       `,
         )
-        .replace(
-          "#include <normal_fragment_maps>",
-          `
-       ${paintFlakes}
-       normal=normalize(normal+vec3(pits.g-.37,runoff.g-.41,scale.b-.39)*.44);
-      `,
-        );
+        .replace("#include <normal_fragment_maps>", paintFlakes);
   };
 }
 
@@ -1560,8 +1562,7 @@ export function createLandmarks(scene, site, floor, random) {
       site.index,
     );
   }
-  if (site.index === 9 || site.index === 11)
-    wreckLight(rocks.material, site.index === 9);
+  if ([9, 11, 44].includes(site.index)) wreckLight(rocks.material, site.index);
   if (site.index === 9) moorings(decor, rocks, floor, [anchor]);
   if (site.index === 6)
     moorings(decor, rocks, floor, [anchor, ...extraLineFeet(site)]);

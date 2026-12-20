@@ -534,9 +534,17 @@ function growPatches(site, floor, random, local) {
     // Soft trees grade into violet on the deeper Shark Island boulders
     // and on the eastern side of Hin Wong, away from the summit whips.
     let localColors = pigments[speciesIndex] ?? paletteForSite;
-    if (speciesIndex === 0 && site.index === 16 && depth > 12 + 2 * Math.sin(z * 0.27))
+    if (
+      speciesIndex === 0 &&
+      site.index === 16 &&
+      depth > 12 + 2 * Math.sin(z * 0.27)
+    )
       localColors = [0x85518d, 0xa46299, 0xc795c4];
-    if (speciesIndex === 0 && site.index === 18 && x > 9 + 3 * Math.sin(z * 0.21))
+    if (
+      speciesIndex === 0 &&
+      site.index === 18 &&
+      x > 9 + 3 * Math.sin(z * 0.21)
+    )
       localColors = [0x896299, 0xa57bbf, 0xbb90b5];
     const color = choose(localColors);
     const whipStand = site.index === 18 && speciesIndex === 7;
@@ -740,9 +748,13 @@ function tissue(shader, kind) {
       `,
       soft: `
       // Fine calyces on the terminal sprays, with paler radiating edges.
-      float flower=smoothstep(.54,.89,cups.r)*smoothstep(.39,1.2,polypLight);
-      diffuseColor.rgb*=vec3(.79)+.41*flower+.45*(cups.a-.45);
-      tissueHeight+=.32*flower+.22*(cups.a-.42);
+      float openBud=smoothstep(.65,1.68,polypLight);
+      float flower=smoothstep(.54,.89,cups.r)*openBud;
+      // Patchy groups of smaller flowers and shadowed gaps in a spray
+      // stay legible once individual tentacles shrink below a pixel.
+      float fringe=smoothstep(.33,.76,speck.r+.31*(clouds.g-.5))*openBud;
+      diffuseColor.rgb*=vec3(.73,.69,.72)+.49*flower+.45*(cups.a-.45)+fringe*.29;
+      tissueHeight+=.32*flower+.22*(cups.a-.42)+.28*fringe;
       `,
       platygyra: `
       vec3 valley=vec3(.67,1.38,1.04), wall=vec3(1.26,.92,.71);
@@ -904,7 +916,7 @@ function tissue(shader, kind) {
           kind === "soft"
             ? `
           float tipWash=smoothstep(1.17,2.73,polypLight);
-          diffuseColor.rgb+=vec3(1.,.86,.68)*(.27*tipWash+.28*flower);
+          diffuseColor.rgb+=vec3(1.,.86,.68)*(.18*tipWash+.33*flower+.24*fringe);
           diffuseColor.rgb*=1.+.21*tipWash;
         `
             : kind === "sheet" || kind === "pavona"
@@ -1402,6 +1414,31 @@ export function createCoral(scene, site, floor, random) {
   addCurrent(materials.get(boulderCoral), seconds, flow, "massive");
   for (const form of coralSpecies) {
     if (!types.includes(form)) continue;
+    // Share the existing maze and fine-pore skins with their named
+    // counterparts even where the generic growth form is absent.
+    const genus = form.scientificName.split(" ")[0];
+    if (form.category === 8) {
+      const skin =
+        genus === "Platygyra" || genus === "Leptoria"
+          ? platygyra
+          : genus === "Porites"
+            ? poritesHelmet
+            : undefined;
+      if (skin) {
+        if (!materials.has(skin)) {
+          const variant = material.clone();
+          addCurrent(
+            variant,
+            seconds,
+            flow,
+            skin === platygyra ? "platygyra" : "porites",
+          );
+          materials.set(skin, variant);
+        }
+        materials.set(form, materials.get(skin));
+        continue;
+      }
+    }
     const base =
       form.category === 2
         ? staghorn

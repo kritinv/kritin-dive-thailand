@@ -57,6 +57,14 @@ test("53 sites use all 64 terrain images with two bounded detail caches", async 
     },
   });
   assert.equal(loaded.length, 4);
+  const relief = surfaces.grains.image.data;
+  assert.equal(relief.byteLength, 512 * 512 * 4);
+  for (const layer of [0, 2]) {
+    let raised = 0;
+    for (let i = layer; i < relief.length; i += 4)
+      if (relief[i] > 100) raised++;
+    assert.ok(raised > 500 && raised < (512 * 512) / 2);
+  }
   const cuts = surfaces.fractures.image.data;
   let recessed = 0,
     rimmed = 0;

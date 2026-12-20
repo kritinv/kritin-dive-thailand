@@ -28,32 +28,46 @@ export function galaxea(detail, ring) {
       );
     }
     if (!detail) continue;
-    for (let j = 0; j < (detail === 2 ? 49 : 10); j++) {
-      const phase = j * 2.4 + i,
-        d = size * 0.844 * sqrt(j / (detail === 2 ? 49 : 10));
+    const count = detail === 2 ? 49 : 7;
+    for (let j = 0; j < count; j++) {
+      const phase = j * 2.4 + i + 0.074 * cos(j * 7 + i);
+      // Follow the actual two upper bands. A paraboloid puts many of
+      // the outer cups completely inside the flat top of the skeleton.
+      const s = 0.78 * sqrt(j / count);
+      const d = size * s * (1 + 0.071 * sin(4 * phase + i));
       const u = d * cos(phase),
         v = d * sin(phase);
+      const shoulder = Math.max(0, (s - 0.53) / 0.28);
       const y =
-        top + 0.026 + 0.015 * sin(j * 7) - (0.55 * d * d) / size + 0.09 * v;
+        top * (1 - 0.09 * shoulder) +
+        0.09 * v +
+        0.011 * Math.max(0, 1 - s / 0.53) +
+        0.021 +
+        0.009 * sin(j * 7);
+      const spread = 0.93 + 0.21 * sin(1.86 * phase);
       let row;
-      for (const [r, h, light] of [
-        [0.019, -0.051, 0.41],
-        [0.016, 0.005, 1.85],
-        [0.008, 0, 1.13],
-        [0, -0.009, 0.41],
-      ]) {
+      function level(r, h, light, crest = 0) {
         row = ring(
-          detail === 2 ? 8 : 4,
+          detail === 2 ? 8 : 6,
           row,
-          (t) => [
-            x + u + r * cos(t) + u * h,
-            y + h + (r ? 0.0036 * cos(4 * t) : 0),
-            z + v + r * sin(t) + v * h,
-            light,
-          ],
+          (t) => {
+            const tooth = crest * cos((detail === 2 ? 4 : 3) * t);
+            const radius = r * spread * (1 + 0.13 * tooth);
+            const angle = t + phase;
+            return [
+              x + u + radius * cos(angle) + 2.1 * u * h,
+              y + h + tooth * 0.005 - radius * 0.44 * shoulder * cos(t),
+              z + v + radius * sin(angle) + 2.1 * v * h,
+              light + 0.52 * tooth,
+            ];
+          },
           !r,
         );
       }
+      level(0.018, -0.042, 0.44);
+      level(0.017, 0.005, 1.91, 1);
+      if (detail === 2) level(0.009, -0.001, 1.21, 0.42);
+      level(0, -0.009, 0.19);
     }
   }
 }

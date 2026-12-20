@@ -90,3 +90,41 @@ test("only above-water optics reuse the resolved scene for refraction, then rele
     assert.equal(uniforms.submerged.value, null);
   }
 });
+
+test("night lighting switches the sea, shore and boat in sync and retains the torch setting", async () => {
+  const { createWater } = await import("../src/environment/water.js");
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera();
+  const coast = (scene.userData.coast = new T.Group());
+  coast.userData.night = { value: 0 };
+  const toggles = [];
+  scene.userData.boatLights = (night) => toggles.push(night);
+  const update = createWater(scene, { index: 6, heading: 28, fog: 0.04 });
+  const u = scene.getObjectByName("Ocean surface").material.uniforms;
+  const step = (night, light) =>
+    update(
+      5,
+      camera,
+      light,
+      { night, visibility: 18, sun: 69, color: 0x037c93, particles: 65 },
+      new T.Vector3(),
+    );
+  camera.position.y = -8;
+  step(false, true);
+  const sun = u.diveSun.value.clone();
+  const refraction = u.underwaterSun.value.clone();
+  step(true, true);
+  assert.equal(u.diveNight.value, 1);
+  assert.equal(coast.userData.night.value, 1);
+  assert.ok(u.diveSun.value.y < sun.y);
+  assert.equal(u.torch.value, 1);
+  step(true, false);
+  assert.equal(u.torch.value, 0);
+  camera.position.y = 1.2;
+  step(false, false);
+  assert.equal(u.diveNight.value, 0);
+  assert.equal(coast.userData.night.value, 0);
+  assert.ok(sun.distanceTo(u.diveSun.value) < 1e-6);
+  assert.ok(refraction.distanceTo(u.underwaterSun.value) < 1e-6);
+  assert.deepEqual(toggles, [true, false]);
+});

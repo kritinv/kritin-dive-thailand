@@ -154,7 +154,22 @@ uniform float airPass;
 uniform vec3 lagoon;
 uniform vec3 attenuation;
 uniform float irradiance;
+uniform float diveNight;
+// Water scattered along the line of sight. The torch illuminates
+// suspended particles even if the first opaque hit is the distant sky.
+vec3 nightScatter(vec3 dir, float distanceToHit) {
+  float alignment=dot(dir,beamAxis);
+  float cone=smoothstep(.865,.999,alignment);
+  float fog=clamp(17./clarity,.55,1.9);
+  float path=1.-exp(-.19*distanceToHit);
+  return vec3(.053,.085,.097)*cone*path*torch*fog*(1.-trail);
+}
 vec3 diveWater(vec3 dir){
+  if(diveNight>.5){
+    float moon=pow(max(0.,dot(dir,underwaterSun)),18.);
+    vec3 band=mix(vec3(.003,.009,.019),lagoon*vec3(.06,.105,.129),smoothstep(-.78,1.,dir.y));
+    return (band+vec3(.031,.061,.078)*moon)*exp(min(0.,cameraPosition.y)*.038);
+  }
   float day=exp(min(0.,cameraPosition.y+7.)*(.023+.064/clarity));
   float facing=max(dot(dir,underwaterSun),0.);
   float shallow=smoothstep(-.94,.88,dir.y);
@@ -216,6 +231,17 @@ function underwater(material, uniforms) {
         "#include <fog_fragment>",
         `
         vec3 path=diveWorld-cameraPosition;
+        if(diveNight>.5 && diveWorld.y>=-.03){
+          // Warm working lights run along the deck. Anchor their falloff
+          // to the moving boat for the main view and both optical passes.
+          vec2 rel=diveWorld.xz-vessel.xy;
+          vec2 dock=mat2(vessel.w,-vessel.z,vessel.z,vessel.w)*rel;
+          vec3 lamp=vec3(dock.x,diveWorld.y-3.38,dock.y-clamp(5.*floor(.5+dock.y*.2),-10.,10.));
+          float cabin=1./(1.+.24*dot(lamp,lamp));
+          float reach=1.-smoothstep(2.5,5.,abs(dock.x));
+          vec3 light=vec3(.19,.29,.48)+vec3(1.18,.89,.51)*cabin*reach;
+          gl_FragColor.rgb*=light;
+        }
         if(airPass>.5){
           if(diveWorld.y<-.03) discard;
         }else if(cameraPosition.y<0.&&diveWorld.y>.12){
@@ -223,7 +249,7 @@ function underwater(material, uniforms) {
           // A second, straight sight line would ghost across the underside.
           discard;
         }else if(cameraPosition.y>0.&&diveWorld.y>0.){
-          gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.78,.91,.96),smoothstep(64.,480.,length(path))*.23);
+          gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(vec3(.78,.91,.96),vec3(.079,.13,.19),diveNight),smoothstep(64.,480.,length(path))*.23);
         }else{
         // Only the submerged part of a sight line loses contrast in water.
         float wetFraction=clamp(max(-cameraPosition.y,-diveWorld.y)/max(.0001,abs(path.y)),0.,1.);
@@ -259,6 +285,15 @@ function underwater(material, uniforms) {
           web*(.14+.86*openness)*(1.-shadow));
         float power=0.;
         lit*=1.09;
+        if(diveNight>.5){
+          vec2 transom=vessel.xy+vec2(-vessel.z,vessel.w)*10.8;
+          vec3 stern=vec3(diveWorld.xz-transom,depth);
+          float beacon=1./(1.+.32*dot(stern,stern));
+          // Keep the original material response for the diver's torch.
+          // Only the ambient contribution is moonlit. No daylight web.
+          lit=gl_FragColor.rgb*tint*(vec3(.15,.28,.40)*(.64+.36*openness)+vec3(.12,.69,.62)*beacon);
+          transmission*=exp(-.083*range);
+        }
         ${
           self
             ? ""
@@ -273,9 +308,16 @@ function underwater(material, uniforms) {
           float spot=smoothstep(.924,.993,alignment);
           float spill=smoothstep(.77,.98,alignment);
           float incidence=abs(dot(emission,geometric)/max(length(geometric),1.e-12));
+          #if defined(PHONG) || defined(STANDARD) || defined(LAMBERT)
+            vec3 fineNormal=normal*mat3(viewMatrix);
+            incidence=mix(incidence,abs(dot(emission,fineNormal)),.72);
+          #endif
           float attenuation=exp(-dist*.044)/(1.+dist*dist*.037);
           float hotspot=smoothstep(.967,.999,alignment);
           power=(.62*spot+.23*spill+.47*hotspot)*attenuation*(.56+.44*incidence);
+          if(diveNight>.5){
+            power=power*1.37*exp(-.027*dist)+.12*spill*attenuation;
+          }
           // The short trip from a white light restores reds lost on the
           // sun-to-reef path. Keep the pigments and dark crevices visible.
           vec3 tissue=gl_FragColor.rgb;
@@ -284,6 +326,7 @@ function underwater(material, uniforms) {
           vec3 reflected=pigment*vec3(1.65,1.35,1.18)*exp(-vec3(.047,.013,.006)*dist);
           // Bring out nearby texture with a broad shoulder on the highlights.
           vec3 bounce=(reflected*1.38 + lit*.42) / (1.+reflected*.33);
+          if(diveNight>.5)bounce=reflected*1.92/(1.+reflected*.62);
           lit=mix(lit,bounce,1.-exp(-power*2.34));
           // Roll off the brightest part of a close beam without clipping
           // one colour channel before the others on pale limestone.
@@ -301,7 +344,8 @@ function underwater(material, uniforms) {
           haze*=mix(1.,.16,shade*(1.-outside));
           lit*=mix(1.,.29+.71*min(1.,power*1.85),shade*(1.-outside));
         }
-        gl_FragColor.rgb=mix(haze,lit,mix(transmission,1.,min(.43,power*.54)));
+        gl_FragColor.rgb=mix(haze,lit,mix(transmission,1.,min(.43,power*mix(.54,.73,diveNight))));
+        if(diveNight>.5)gl_FragColor.rgb+=nightScatter(normalize(path),range);
         // Estimate the illuminated water between this surface and the
         // camera. Stop at the closest visible fragment to avoid drawing
         // the cone through objects, including the diver's tank.
@@ -339,6 +383,8 @@ export function createWater(scene, site, renderer) {
   ).normalize();
   const underwaterSun = sun.clone().multiplyScalar(1 / 1.333);
   underwaterSun.y = Math.sqrt(1 - underwaterSun.x ** 2 - underwaterSun.z ** 2);
+  const midday = sun.clone();
+  const moon = sun.clone().setY(0.29).normalize();
   scene.fog = new T.FogExp2(0x006e92, site.fog);
   scene.add(new T.HemisphereLight(0xe5fcff, 0x527481, 1.43));
   const direct = new T.DirectionalLight(0xfffae9, 2.65);
@@ -363,6 +409,7 @@ export function createWater(scene, site, renderer) {
     lagoon: { value: new T.Vector3() },
     attenuation: { value: new T.Vector3() },
     irradiance: { value: 1 },
+    diveNight: { value: 0 },
     torch: { value: 0 },
     trail: { value: 0 },
     lampLens: { value: scene.userData.diveLamp?.lens ?? new T.Vector3() },
@@ -417,10 +464,11 @@ export function createWater(scene, site, renderer) {
         if(cameraPosition.y<=0.){
           rgb=diveWater(d);
           float glare=pow(max(dot(d,underwaterSun),0.),54.);
-          rgb+=vec3(.59,.82,.73)*glare*exp(cameraPosition.y*(.042+.32/clarity))*irradiance;
+          rgb+=vec3(.59,.82,.73)*glare*exp(cameraPosition.y*(.042+.32/clarity))*irradiance*mix(1.,.047,diveNight);
+          if(diveNight>.5)rgb+=nightScatter(d,clarity);
         }else{
           rgb=forestHorizon(d,daylight(d));
-          if(d.y<0.)rgb=mix(vec3(.54,.74,.85),vec3(.78,.887,.96),smoothstep(.0,.01,-d.y));
+          if(d.y<0.)rgb=mix(mix(vec3(.54,.74,.85),vec3(.78,.887,.96),smoothstep(.0,.01,-d.y)),vec3(.08,.14,.209),diveNight);
           rgb*=.54+.46*irradiance;
         }
         gl_FragColor=vec4(rgb,1.);
@@ -451,6 +499,7 @@ export function createWater(scene, site, renderer) {
       blending: T.AdditiveBlending,
       vertexShader: `uniform float diveTime;
       uniform float torch;
+      uniform float diveNight;
 uniform vec3 lampLens;
 uniform vec3 beamAxis;
       uniform vec3 flow;
@@ -463,7 +512,7 @@ uniform vec3 beamAxis;
         gl_PointSize=clamp(21./-mv.z,1.,6.);
         alpha=.49*(1.-smoothstep(1.,14.,length(local)))*smoothstep(.2,.7,-mv.z)*(.75+.25*sin(position.z*47.+diveTime));
         vec3 fromLens=local+cameraPosition-lampLens;
-        alpha*=1.+torch*smoothstep(.91,.986,dot(normalize(fromLens),beamAxis))*1.55/(1.+.08*dot(fromLens,fromLens));
+        alpha*=mix(1.,.056,diveNight)+torch*smoothstep(.91,.986,dot(normalize(fromLens),beamAxis))*mix(1.55,2.9,diveNight)/(1.+.08*dot(fromLens,fromLens));
       }`,
       fragmentShader: `varying float alpha;
       void main(){gl_FragColor=vec4(.69,.96,1.,alpha*(1.-smoothstep(0.,.5,length(gl_PointCoord-.5))));}`,
@@ -500,9 +549,25 @@ uniform vec3 beamAxis;
       0.0108 - 0.0063 * coastal,
       0.0029 + 0.0118 * coastal + 0.0047 * sediment,
     );
-    uniforms.irradiance.value = Math.sqrt(settings.sun / 88);
-    direct.intensity = top ? 2.6 : settings.sun * 0.031;
-    fill.intensity = top ? 1.77 : (wreck ? 0.69 : 0.4) + settings.sun * 0.012;
+    const night = !!settings.night;
+    if (night !== Boolean(uniforms.diveNight.value)) {
+      uniforms.diveNight.value = night ? 1 : 0;
+      if (scene.userData.coast?.userData.night)
+        scene.userData.coast.userData.night.value = uniforms.diveNight.value;
+      scene.userData.boatLights?.(night);
+      sun.copy(night ? moon : midday);
+      underwaterSun.copy(sun).multiplyScalar(1 / 1.333);
+      underwaterSun.y = Math.sqrt(
+        1 - underwaterSun.x ** 2 - underwaterSun.z ** 2,
+      );
+    }
+    uniforms.irradiance.value = night ? 1 : Math.sqrt(settings.sun / 88);
+    direct.intensity = night ? 0.85 : top ? 2.6 : settings.sun * 0.031;
+    fill.intensity = night
+      ? 1.16
+      : top
+        ? 1.77
+        : (wreck ? 0.69 : 0.4) + settings.sun * 0.012;
     specks.visible = !top;
     dust.setDrawRange(0, Math.floor(settings.particles * 74));
 

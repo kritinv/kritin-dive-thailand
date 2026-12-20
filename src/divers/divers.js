@@ -1,6 +1,6 @@
 import { headModel } from "./head.js";
 import { createTorch } from "./torch.js";
-import { weatherEquipment } from "../environment/materials.js";
+import { finishDiver, panel } from "./gear.js";
 import * as T from "three";
 import { createSwimmer, finStroke } from "../controls/swimming.js";
 import { createBubbles } from "./breathing.js";
@@ -48,12 +48,14 @@ function gearSetter(attribute, panels) {
 // Bind a prone diver in metres, with the eyes at the origin, back up and
 // fins along +Z. Rigid equipment follows the spine or the corresponding limb.
 function diverRig(scene, accent, name) {
+  const cylinderPaint = accent === gold ? 0xfac736 : alloy;
   const panels =
     name === "Player" ? { suit: new Map(), mask: new Map() } : null;
   const pos = [],
     normal = [],
     colors = [],
     finishes = [],
+    parts = [],
     indices = [],
     weights = [],
     joints = [],
@@ -83,7 +85,7 @@ function diverRig(scene, accent, name) {
     // The whole diver still uses one skinned draw. Material identity lets
     // the surface shader distinguish neoprene, rubber, metal and mask glass.
     const finish =
-      paint === alloy || paint === piping
+      paint === alloy || paint === piping || paint === cylinderPaint
         ? 2
         : paint === 0x1c6077
           ? 3
@@ -95,6 +97,7 @@ function diverRig(scene, accent, name) {
       pos.push(p.getX(i), p.getY(i), p.getZ(i));
       normal.push(n.getX(i), n.getY(i), n.getZ(i));
       finishes.push(surface ?? finish);
+      parts.push(paint === webbing ? panel.webbing : 0);
       // Occupied space under the cylinder and between the legs receives
       // very little skylight. Bake the contact falloff into the wetsuit.
       const x = Math.abs(p.getX(i)),
@@ -112,7 +115,30 @@ function diverRig(scene, accent, name) {
         finish < 2
       )
         light *= 0.46 + 0.54 * smoothstep(x, 0.045, 0.15);
-      colors.push(c.r * light, c.g * light, c.b * light);
+      if (
+        joint === head &&
+        z < -0.044 &&
+        z > -0.112 &&
+        y > -0.031 &&
+        y < 0.041 &&
+        x < 0.071
+      ) {
+        // Bake the sky tint and rim shadow into the face behind the mask.
+        // This still draws in the same opaque batch as the rest of the rig.
+        const edge = Math.max(
+          Math.abs(x - 0.039) / 0.032,
+          Math.abs(y - 0.005) / 0.034,
+        );
+        const coverage = 1 - smoothstep(edge, 0.85, 1);
+        const sky = coverage * (0.012 + 0.042 * smoothstep(y, 0.004, 0.031));
+        const occlusion =
+          coverage * (0.12 + 0.42 * smoothstep(edge, 0.56, 0.92));
+        colors.push(
+          c.r * (1 - occlusion - 0.13 * coverage) + 0.41 * sky,
+          c.g * (1 - occlusion) + 0.82 * sky,
+          c.b * (1 - occlusion + 0.08 * coverage) + sky,
+        );
+      } else colors.push(c.r * light, c.g * light, c.b * light);
       // Keep the original contact shadow even after many colour edits.
       if (channel && panels) panels[channel].set(i + start, light);
       if (end) {
@@ -274,7 +300,7 @@ function diverRig(scene, accent, name) {
     const vertices = [],
       triangles = [],
       tints = [];
-    const panel = new T.Color(accent).multiplyScalar(0.86);
+    const bladeTint = new T.Color(accent).multiplyScalar(0.86);
     const rail = new T.Color(black),
       channel = new T.Color(rubber);
     function filled(i, j) {
@@ -308,7 +334,7 @@ function diverRig(scene, accent, name) {
               ? rail
               : t < 0.19 || t === 0.83
                 ? channel
-                : panel;
+                : bladeTint;
           tints.push(tint);
           if (!filled(i, j)) continue;
           const a = j * stride + i + (side < 0 ? layer : 0),
@@ -336,13 +362,26 @@ function diverRig(scene, accent, name) {
     blade.computeVertexNormals();
     const base = colors.length;
     add(blade, rubber);
-    tints.forEach((tint, i) => tint.toArray(colors, base + 3 * i));
+    tints.forEach((tint, i) => {
+      tint.toArray(colors, base + 3 * i);
+      // Encode distance from the centreline, following the exact taper
+      // across the blade, including the bent tip and both vent cutouts.
+      const u = Math.abs(columns[i % stride]);
+      parts[base / 3 + i] = panel.blade + Math.round((255 - panel.blade) * u);
+    });
   }
 
   const head = bone(spine);
+  const collar = bone(spine);
+  collar.name = name + " collar";
   joint = head;
   const flowHair = headModel({
     add,
+    bindNeck(geometry, skin, sides, rings) {
+      joint = collar;
+      add(geometry, skin, 4, head, sides, rings);
+      joint = head;
+    },
     bone,
     head,
     oval,
@@ -352,30 +391,6 @@ function diverRig(scene, accent, name) {
     accent,
     player: name === "Player",
   });
-  // A soft silicone skirt seals the two lenses against the cheekbones.
-  oval(black, 0, 0.006, -0.1, 0.094, 0.049, 0.027, 18);
-  function lens(s, color, z, width, height, depth) {
-    const glass = new T.SphereGeometry(1, 20, 12);
-    const a = glass.attributes.position;
-    for (let j = 0; j < a.count; j++) {
-      const x = a.getX(j),
-        y = a.getY(j);
-      const rim = Math.max(0.0001, Math.hypot(x, y));
-      const shape = rim / Math.max(0.0001, Math.pow(x ** 4 + y ** 4, 0.25));
-      a.setXY(j, x * shape * (0.95 + 0.12 * y), y * shape + 0.08 * s * x);
-    }
-    glass.computeVertexNormals();
-    add(
-      glass.scale(width, height, depth).translate(0.047 * s, 0.009, z),
-      color,
-    );
-  }
-  for (const s of sides) {
-    lens(s, maskFrame, -0.127, 0.051, 0.043, 0.021);
-    lens(s, 0x1c6077, -0.14, 0.043, 0.035, 0.013);
-    oval(0x8fdfeb, s * 0.06, 0.029, -0.147, 0.011, 0.001, 0.001);
-  }
-  oval(black, 0, -0.023, -0.139, 0.02, 0.027, 0.022);
   const stageStart = { vertex: pos.length / 3, index: indices.length };
   const secondStage = bone(head, 0.044, -0.066, -0.148);
   secondStage.name = name + " second stage";
@@ -391,14 +406,30 @@ function diverRig(scene, accent, name) {
     0.013,
     12,
   );
-  rod(black, V(0, -0.064, -0.118), V(0, -0.064, -0.18), 0.045, 0.039, 24);
-  rod(alloy, V(0, -0.064, -0.179), V(0, -0.064, -0.188), 0.034);
-  rod(charcoal, V(0, -0.064, -0.187), V(0, -0.064, -0.192), 0.026);
-  rod(accent, V(0, -0.064, -0.192), V(0, -0.064, -0.195), 0.012, 0.012, 18);
+  // The bite stem drops away from the mask nose pocket. Roll the rim
+  // around the purge cover and keep its ports recessed behind the lip.
+  const coverY = -0.073;
+  rod(black, V(0, -0.065, -0.116), V(0, coverY, -0.15), 0.016, 0.027, 16);
+  rod(black, V(0, coverY, -0.142), V(0, coverY, -0.18), 0.035, 0.038, 32);
+  rod(alloy, V(0, coverY, -0.179), V(0, coverY, -0.186), 0.036, 0.033, 32);
+  rod(charcoal, V(0, coverY, -0.185), V(0, coverY, -0.192), 0.031, 0.027, 32);
+  rod(accent, V(0, coverY, -0.192), V(0, coverY, -0.195), 0.013, 0.011, 24);
+  for (const [r, z, paint] of [
+    [0.036, -0.181, rubber],
+    [0.029, -0.191, alloy],
+    [0.014, -0.193, rubber],
+  ])
+    add(new T.TorusGeometry(r, 0.0018, 6, 32).translate(0, coverY, z), paint);
   for (let i = 0; i < 12; i++) {
-    const x = 0.021 * cos((i * PI) / 6),
-      y = -0.064 + 0.021 * sin((i * PI) / 6);
-    rod(black, V(x, y, -0.191), V(x, y, -0.193), 0.0035, 0.0035, 8);
+    const angle = (i * PI) / 6;
+    add(
+      new T.SphereGeometry(1, 8, 5)
+        .scale(0.0048, 0.0026, 0.0005)
+        .translate(0.021, 0, 0)
+        .rotateZ(angle)
+        .translate(0, coverY, -0.192),
+      0x090d12,
+    );
   }
   for (const s of sides) {
     for (let k = 0; k < 3; k++)
@@ -621,13 +652,16 @@ function diverRig(scene, accent, name) {
   function cylinder(color, a, b, r, s = r) {
     rod(color, V(0, 0.231, a), V(0, 0.231, b), r, s, 48);
   }
-  const cylinderPaint = accent === gold ? 0xfac736 : alloy;
+  const shellStart = parts.length;
   cylinder(cylinderPaint, 0.23, 0.778, 0.097);
   oval(cylinderPaint, 0, 0.231, 0.232, 0.097, 0.097, 0.077, 32);
+  parts.fill(panel.tank, shellStart);
+  const bootStart = parts.length;
   cylinder(black, 0.741, 0.802, 0.102, 0.098);
   cylinder(charcoal, 0.797, 0.805, 0.087);
   cylinder(webbing, 0.805, 0.807, 0.073);
   cylinder(black, 0.807, 0.809, 0.059);
+  parts.fill(panel.boot, bootStart);
   // Drain holes recessed into the rubber tank boot.
   for (let i = 0; i < 6; i++) {
     const x = 0.046 * cos((i * PI) / 3),
@@ -717,6 +751,14 @@ function diverRig(scene, accent, name) {
     }
     for (const [x, y, u, v] of glyphs[key])
       rod(0xe5e7d9, ink(x, y), ink(u, v), 0.00175, 0.00175, 5);
+    function stamp(x, y) {
+      const u = (j - 2.5) * 0.012 + (x - 0.5) * 0.0075;
+      return V(u, 0.024 + 0.013 * (0.5 - y), 0.129 - 8.55 * u * u);
+    }
+    joint = head;
+    for (const [x, y, u, v] of glyphs[key])
+      rod(0xdde6db, stamp(x, y), stamp(u, v), 0.00105, 0.00105, 5);
+    joint = spine;
   }
   for (const z of [0.31, 0.615]) {
     cylinder(black, z, z + 0.053, 0.104);
@@ -1135,6 +1177,7 @@ function diverRig(scene, accent, name) {
       ],
       16,
     );
+    parts.fill(panel.leg, start);
     // Folded seam follows the hamstring into a ribbed flex panel with the
     // same thigh-to-shin skinning as the wetsuit underneath it.
     hose(
@@ -1218,6 +1261,7 @@ function diverRig(scene, accent, name) {
     blades.set(ankle, bones.indexOf(blade));
     joint = ankle;
     // Molded foot pocket, rounded toe and an open heel with a bungee pull.
+    const pocketStart = parts.length;
     suit(
       rubber,
       [
@@ -1234,6 +1278,7 @@ function diverRig(scene, accent, name) {
       ],
       16,
     );
+    parts.fill(panel.pocket, pocketStart);
     for (const edge of sides) {
       const x = edge * 0.059;
       rod(
@@ -1317,6 +1362,7 @@ function diverRig(scene, accent, name) {
   geometry.setAttribute("normal", new T.Float32BufferAttribute(normal, 3));
   geometry.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
   geometry.setAttribute("finish", new T.Uint8BufferAttribute(finishes, 1));
+  geometry.setAttribute("gearPanel", new T.Uint8BufferAttribute(parts, 1));
   geometry.setAttribute("skinIndex", new T.Uint16BufferAttribute(joints, 4));
   geometry.setAttribute("skinWeight", new T.Float32BufferAttribute(weights, 4));
   geometry.setIndex(indices);
@@ -1328,10 +1374,13 @@ function diverRig(scene, accent, name) {
       specular: 0x343a40,
     }),
   );
-  weatherEquipment(mesh.material, "diver");
+  finishDiver(mesh.material);
   mesh.name = name;
   mesh.add(spine);
   mesh.bind(new T.Skeleton(bones));
+  // Neck sections are authored upright with the face. Keep the lower
+  // section inside the wetsuit as the diver raises their chin to swim.
+  collar.rotation.x = -PI * 0.5;
   mesh.boundingSphere = new T.Sphere(V(0, 0, 1), 1.8);
   geometry.addEventListener("dispose", () => mesh.skeleton.dispose());
   scene.add(mesh);
@@ -2074,6 +2123,7 @@ export function createDivers(scene, site, floor, collide) {
   }
   update.setGear = player.setGear;
   update.toggleRegulator = regulator.toggle;
+  update.stepRegulator = regulator.update;
   update.recoverRegulator = regulator.recover;
   Object.defineProperty(update, "regulatorOut", { get: () => regulator.out });
   return update;

@@ -3151,6 +3151,27 @@ kbd {
 #conditions .toggleLife button:hover {
   color: white;
 }
+#conditions .timeOfDay {
+  margin: 0 0 14px;
+}
+#conditions .timeOfDay button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+}
+#conditions .timeOfDay svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+#conditions [data-sunlight][hidden] {
+  display: none;
+}
 #conditions .toggleLife button[aria-pressed="true"] {
   background: #18434d;
   color: var(--accent);
