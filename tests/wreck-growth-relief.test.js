@@ -1,10 +1,53 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Matrix4, Raycaster, Scene, Vector3 } from "three";
+import { Matrix4, Raycaster, Scene, Triangle, Vector3 } from "three";
 import { createFloor, generator } from "../src/environment/terrain.js";
 import { createLandmarks } from "../src/sites/landmarks.js";
+import { crustRelief, finishWreck } from "../src/sites/wrecks/encrustation.js";
 import { preloadWreck } from "../src/sites/wrecks/growth.js";
 import { sites } from "../src/sites/sites.js";
+
+test("wreck crust and tubes have upright skins with one recessed foot", () => {
+  for (const tube of [false, true]) {
+    const { index, attributes } = crustRelief(40, tube);
+    const { position, normal } = attributes;
+    assert.ok(index.count / 3 <= (tube ? 47 : 43));
+    const triangle = new Triangle();
+    const edges = new Map();
+    let top = 0;
+    for (let i = 0; i < index.count; i += 3) {
+      const [a, b, c] = index.array.subarray(i, i + 3);
+      triangle.setFromAttributeAndIndices(position, a, b, c);
+      assert.ok(triangle.getArea() > 1e-9);
+      for (const [u, v] of [
+        [a, b],
+        [b, c],
+        [c, a],
+      ]) {
+        if (position.getY(u) > position.getY(top)) top = u;
+        const key = u * position.count + v;
+        assert.ok(!edges.has(key), "repeated directed edge");
+        edges.set(key, [u, v]);
+      }
+    }
+    assert.ok(position.getY(top) > 0 && normal.getY(top) > 0);
+    const foot = new Map();
+    for (const [u, v] of edges.values()) {
+      if (edges.has(v * position.count + u)) continue;
+      assert.ok(position.getY(u) < 0 && !foot.has(u));
+      foot.set(u, v);
+    }
+    assert.ok(foot.size >= 3);
+    const start = foot.keys().next().value;
+    let current = start;
+    do {
+      const next = foot.get(current);
+      assert.ok(foot.delete(current), "broken foot perimeter");
+      current = next;
+    } while (current !== start);
+    assert.equal(foot.size, 0);
+  }
+});
 
 const budgets = [
   [9, 5590],
@@ -32,6 +75,29 @@ test("fixed wreck relief is rooted on the actual steel with clear insignia and n
       site.name,
     );
     assert.equal(new Set(meshes.map((m) => m.material)).size, 1);
+    // The fragment stage must receive its own marker. Three injects
+    // USE_INSTANCING only into the vertex shader.
+    finishWreck(scene, id, {});
+    const skin = meshes[0].material;
+    const metal = scene.children.find((m) => m.userData.wreckDetails).material;
+    assert.equal(skin.defines?.HULL_GROWTH, 1);
+    assert.equal(metal.defines?.HULL_GROWTH, undefined);
+    const shader = {
+      uniforms: {},
+      vertexShader: "#include <begin_vertex>",
+      fragmentShader: "#include <normal_fragment_maps>",
+    };
+    skin.onBeforeCompile(shader);
+    assert.match(shader.fragmentShader, /#ifdef HULL_GROWTH/);
+    assert.doesNotMatch(shader.fragmentShader, /USE_INSTANCING/);
+    assert.ok(
+      meshes.some((m) => m.geometry.attributes.margin.array.some((v) => v > 0)),
+    );
+    for (const { geometry } of meshes)
+      assert.equal(
+        geometry.attributes.margin.count,
+        geometry.attributes.position.count,
+      );
     const pieces = scene.children.filter(
       (m) => m.material === steel.material || m.userData.hullGrowth,
     );

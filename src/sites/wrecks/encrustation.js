@@ -26,60 +26,93 @@ function skin() {
       indices.push(a, a + sides, b, b, a + sides, b + sides);
     }
   }
+  // Zip rings of unequal resolution in angular order, sharing edges
+  // around the complete circumference including the wrap at 2π.
+  function join(start, lower, upper) {
+    let i = 0,
+      j = 0;
+    while (i < lower || j < upper) {
+      const a = start + (i % lower),
+        b = start + lower + (j % upper);
+      if ((i + 1) * upper <= (j + 1) * lower)
+        indices.push(a, b, start + (++i % lower));
+      else indices.push(a, b, start + lower + (++j % upper));
+    }
+  }
   function cap(start, sides, tip) {
     for (let i = 0; i < sides; i++)
       indices.push(start + i, tip, start + ((i + 1) % sides));
   }
-  function geometry() {
+  function geometry(spreading = false) {
     const g = new BufferGeometry();
     g.setAttribute("position", new Float32BufferAttribute(p, 3));
     g.setAttribute("color", new Float32BufferAttribute(rgb, 3));
+    const margin = new Float32Array(p.length / 3);
+    // Only spreading crust can erode at the perimeter. Tubes and stems
+    // retain a closed wall, including their slender attachment points.
+    if (spreading) {
+      for (let i = 0; i < margin.length; i++) {
+        const x = p[3 * i],
+          z = p[3 * i + 2];
+        margin[i] = Math.hypot(x, z / 0.73);
+      }
+    }
+    g.setAttribute("margin", new Float32BufferAttribute(margin, 1));
     g.setIndex(indices);
     g.computeVertexNormals();
     return g;
   }
-  return { point, connect, cap, geometry };
+  return { point, connect, join, cap, geometry };
 }
 
 // The outer patch creeps in uneven tongues along a plate. The smaller
 // upright tubes curl back inward from a bleached rim to a dark throat.
 export function crustRelief(site, tube = false) {
-  const { point, connect, cap, geometry } = skin();
-  const n = tube ? 5 : 8;
+  const { point, join, cap, geometry } = skin();
+  // Spend triangles on the outline and throat. Both the small sponges
+  // and the low, spreading crust share the same anchored foot.
   const profile = tube
     ? [
-        [0.7, -0.14, 0.12],
-        [0.56, 0.33, 0.78],
-        [0.37, 0.88, 1.52],
-        [0.21, 0.84, 1.15],
-        [0.16, 0.45, 0.08],
+        [5, 0.74, -0.14, 0.12],
+        [5, 0.61, 0.38, 0.57],
+        [8, 0.44, 0.9, 1.4],
+        [8, 0.28, 0.86, 0.87],
       ]
     : [
-        [0.89, -0.1, 0.08],
-        [1, 0.135, 0.78],
-        [0.55, 0.31, 1.21],
+        [5, 0.83, -0.12, 0.06],
+        [12, 1, 0.098, 0.49],
+        [7, 0.54, 0.285, 0.93],
       ];
-  for (const [row, [r, h, light]] of profile.entries()) {
+  let start = 0,
+    previous = 0;
+  for (const [row, [n, r, h, light]] of profile.entries()) {
     for (let i = 0; i < n; i++) {
       const a = (i * 2 * PI) / n;
       const fold = sin(2 * a + site) + 0.68 * cos(3 * a - 0.51 * site);
-      const radius = r * (1 + fold * (tube ? 0.069 : 0.179));
-      const y = h + (row ? fold * (tube ? 0.051 : 0.074) : 0);
+      const fluting = cos(5 * a + 0.82 * site);
+      const radius =
+        r *
+        (1 +
+          fold * (tube ? 0.061 : 0.14) +
+          (row === 1 && !tube ? 0.148 * fluting : 0));
+      const y = h + (row ? fold * (tube ? 0.059 : 0.066) : 0);
       point(
         radius * cos(a) + h * 0.107,
         y,
-        radius * sin(a) * (tube ? 1 : 0.68) + h * 0.12,
-        light * (0.96 + 0.19 * fold),
+        radius * sin(a) * (tube ? 1 : 0.73) + h * 0.12,
+        light * (0.91 + 0.17 * fold + 0.18 * fluting),
       );
     }
-    if (row) connect((row - 1) * n, n);
+    if (row) join(start - previous, previous, n);
+    previous = n;
+    start += n;
   }
   cap(
-    (profile.length - 1) * n,
-    n,
-    tube ? point(0.04, 0.29, 0.04, 0.015) : point(-0.04, 0.24, 0.06, 0.31),
+    start - previous,
+    previous,
+    tube ? point(0.04, 0.32, 0.04, 0.015) : point(-0.12, 0.34, 0.05, 1.03),
   );
-  return geometry();
+  return geometry(!tube);
 }
 
 export function forkedRelief(site) {
@@ -180,6 +213,10 @@ export function finishWreck(scene, site, images) {
   const growth = scene.children.find((m) => m.userData.hullGrowth);
   for (const material of [growth?.material, details.material]) {
     if (!material) continue;
+    // Three's USE_INSTANCING flag is vertex-only. Set our own define so
+    // the fragment stage can distinguish soft growth from steel fittings.
+    if (material === growth?.material)
+      material.defines = { ...material.defines, HULL_GROWTH: 1 };
     material.customProgramCacheKey = () => "wreck-skin";
     material.onBeforeCompile = (shader) => {
       shader.uniforms.hullBranches = { value: field };
@@ -188,18 +225,29 @@ export function finishWreck(scene, site, images) {
       shader.vertexShader =
         `
         uniform highp sampler3D hullBranches;
+        #ifdef HULL_GROWTH
+          attribute float margin;
+          varying float crustMargin;
+        #endif
       ` +
         shader.vertexShader.replace(
           "#include <begin_vertex>",
           `
         #include <begin_vertex>
-        #ifdef USE_INSTANCING
+        #ifdef HULL_GROWTH
+          crustMargin=margin;
           // Distort only the free end. Neither roots nor ship fittings move.
           vec3 onPlate=(instanceMatrix*vec4(position,1.)).xyz;
           float relief=textureLod(hullBranches,onPlate*1.91,0.).r;
           float exposed=smoothstep(-.01,.21,position.y);
           transformed.xz*=1.+exposed*(relief-.32)*.32;
           transformed.y+=exposed*(relief-.17)*.19;
+          // The short skin follows the same mass of lobes as its pigment.
+          // An irregular broken hem hides the regular sweep of the mesh.
+          float hem=textureLod(hullBranches,onPlate.zxy*5.61,0.).r;
+          float shoulder=exposed*(1.-smoothstep(.24,.44,position.y));
+          transformed.y+=shoulder*(hem-.34)*.29;
+          transformed.xz*=1.+shoulder*(hem-.34)*.26;
         #endif
       `,
         );
@@ -207,9 +255,12 @@ export function finishWreck(scene, site, images) {
         `
         uniform highp sampler3D hullBranches;
         uniform sampler2D colonySkin, colonyGrain;
-        vec3 hullSample(sampler2D image, vec3 p,vec3 w){
-          return texture2D(image,p.yz).rgb*w.x + texture2D(image,p.xz).rgb*w.y
-               + texture2D(image,p.xy).rgb*w.z;
+        #ifdef HULL_GROWTH
+          varying float crustMargin;
+        #endif
+        vec4 hullSample(sampler2D image, vec3 p,vec3 w){
+          return texture2D(image,p.yz)*w.x + texture2D(image,p.xz)*w.y
+               + texture2D(image,p.xy)*w.z;
         }
       ` +
         shader.fragmentShader.replace(
@@ -223,8 +274,8 @@ export function finishWreck(scene, site, images) {
           vec3 p=diveWorld;
           float knobs=texture(hullBranches,p*1.91).r;
           float cups=texture(hullBranches,p.zxy*5.61).r;
-          vec3 tissue=hullSample(colonySkin,p*1.26+.027*knobs,w);
-          vec3 grain=hullSample(colonyGrain,p*2.21,w);
+          vec3 tissue=hullSample(colonySkin,p*1.26+.027*knobs,w).rgb;
+          vec4 grain=hullSample(colonyGrain,p*2.21,w);
           float wash=dot(tissue,vec3(.43,.48,.09));
           float edge=1.-smoothstep(.03,.21,abs(cups-.4));
           float pit=smoothstep(.51,.84,cups);
@@ -233,7 +284,7 @@ export function finishWreck(scene, site, images) {
           living*=.68+.72*knobs+.41*edge-.61*pit;
           living+=tissue*tissue*(.66+.6*knobs) + vec3(.37,.31,.2)*fleck;
           living*=.57+.51*smoothstep(-.75,.55,face.y);
-          #ifdef USE_INSTANCING
+          #ifdef HULL_GROWTH
             diffuseColor.rgb=living;
           #else
             // Leave the colour and outline of the older steelwork readable.
@@ -241,10 +292,31 @@ export function finishWreck(scene, site, images) {
           #endif
           vec3 dx=dFdx(p), dy=dFdy(p);
           float height=.008*knobs+.004*wash+.002*grain.r+.0019*edge-.003*pit;
+          #ifdef HULL_GROWTH
+            // Use the fourth channel for the actual openings. A closer
+            // look resolves fluting on the pale, thickened lip.
+            float closeUp=1.-smoothstep(.0016,.0065,max(length(dx),length(dy)));
+            float mouth=grain.a;
+            float chip=grain.g-.5;
+            float pore=grain.b-.86*mouth;
+            float shell=smoothstep(.09,.46,pore);
+            vec3 warm=vec3(1.17,.88,.68);
+            diffuseColor.rgb*=mix(vec3(.46,.43,.41),warm,.31+.69*knobs);
+            diffuseColor.rgb*=1.+closeUp*(.51*chip+.57*shell-.81*mouth+.27*(wash-.47));
+            // An uneven tide line of exposed steel divides adjacent lobes.
+            // Keep this fixed in world metres, independent of camera depth.
+            float boundary=.584+.38*knobs+.26*cups+.083*chip;
+            float apron=smoothstep(boundary-.32,boundary,crustMargin);
+            diffuseColor.rgb*=1.-.83*apron;
+            height+=closeUp*(.0026*pore+.001*chip)-.0035*apron;
+          #endif
           vec3 u=cross(dy,face),v=cross(face,dx);
           float area=dot(dx,u);
           vec3 slope=(u*dFdx(height)+v*dFdy(height))*sign(area)/max(abs(area),1.e-11);
           normal=normalize(normal-mat3(viewMatrix)*slope*inversesqrt(1.+dot(slope,slope)*1.45));
+          #ifdef HULL_GROWTH
+            if(crustMargin>boundary) discard;
+          #endif
         }
       `,
         );
