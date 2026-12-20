@@ -1,6 +1,10 @@
 import previews from "dive-previews";
 import { createHookRig } from "./controls/reef-hook.js";
-import { createChaseClearance } from "./controls/diver-contact.js";
+import {
+  createChaseClearance,
+  chaseArm,
+  frameFins,
+} from "./controls/diver-contact.js";
 import { startAnalytics } from "./ui/analytics.js";
 import { createAutopilot } from "./controls/autopilot.js";
 import { diveCurrent } from "./controls/current.js";
@@ -20,7 +24,7 @@ import { createImpactMeter } from "./controls/impact.js";
 import { readPosition, positionURL, copyPosition } from "./controls/share.js";
 import { createOptics, displayMaterials } from "./environment/optics.js";
 import { entries } from "./sites/entries.js";
-import { createDeck } from "./boats/deck.js";
+import { createDeck, entryLimit } from "./boats/deck.js";
 import { createExpedition } from "./divers/expedition.js";
 import { createSilt } from "./divers/silt.js";
 import { showPause } from "./ui/pause.js";
@@ -961,7 +965,8 @@ function board() {
   party.board();
   deck.yaw = Math.PI;
   deck.pitch = -0.29;
-  if (elapsed > 0) deck.climb = 1.32;
+  if (elapsed > 0)
+    deck.reboard(diver.x - site.boat[0], diver.z - site.boat[1], nav.yaw);
   for (const mesh of animals) mesh.visible = false;
   vessel = scene.getObjectByName("Dive boat");
   $("depth").textContent = "0.0";
@@ -1024,7 +1029,7 @@ function launchStride() {
   const follow = tourQueued;
   tourQueued = false;
   leaveHelm();
-  party.start();
+  party.start(deck.x);
   surfaceMode = true;
   heading = nav.yaw + Math.PI;
   pitch = -0.17;
@@ -1105,18 +1110,28 @@ function sail(kind, next) {
     );
 }
 function walkCamera() {
-  const climb = T.MathUtils.smoothstep(deck.climb, 0, 1.32);
-  const moving = climb > 0 ? 1 : deck.effort;
-  const phase = climb > 0 ? -deck.climb * 8 : deck.phase;
+  const boarding = deck.climb > 0 ? deck.boardingPose() : null;
+  const moving = boarding
+    ? T.MathUtils.smoothstep(deck.climb, 0, 0.16)
+    : deck.effort;
+  const phase = boarding ? -deck.climb * 10 : deck.phase;
   const y =
-    deck.height() + 1.51 + 0.026 * moving * Math.sin(2 * phase) - 2.64 * climb;
-  const z = deck.z + 1.62 * T.MathUtils.smoothstep(climb, 0, 0.38);
-  const pos = vessel.localToWorld(probe.set(deck.x, y, z));
-  const yaw = nav.yaw + deck.yaw;
+    deck.height() +
+    1.51 +
+    0.026 * moving * Math.sin(2 * phase) -
+    (boarding?.drop ?? 0);
+  const x = boarding?.x ?? deck.x,
+    z = boarding?.z ?? deck.z;
+  const pos = vessel.localToWorld(probe.set(x, y, z));
+  const localYaw = deck.yaw + (boarding?.turn ?? 0);
+  const yaw = nav.yaw + localYaw;
   const compact = clamp((0.69 - camera.aspect) / 0.27, 0, 1);
   const back = deck.onPier() ? 3.4 : 2.43 + compact * 1.07;
-  const dx = -Math.sin(deck.yaw),
-    dz = Math.cos(deck.yaw);
+  // Swing through the open centre on a return, away from the stair and
+  // the port fin rack. Keep the ladder in view until the diver steps off.
+  const chaseYaw = deck.yaw - (boarding?.turn ?? 0);
+  const dx = -Math.sin(chaseYaw),
+    dz = Math.cos(chaseYaw);
   const length = deck.cameraReach(z, dx, dz, back);
   const chase = thirdPerson && !deck.driving && length > 1.06;
   scene.userData.stand(
@@ -1127,12 +1142,16 @@ function walkCamera() {
     phase,
     0,
     0,
-    climb > 0
-      ? 1
+    boarding
+      ? 0
       : deck.target === "entry" ||
-          (Math.cos(deck.yaw) < -0.85 && Math.abs(deck.x) <= 0.32)
+          (Math.cos(deck.yaw) < -0.85 && Math.abs(deck.x) <= entryLimit)
         ? T.MathUtils.smoothstep(deck.z, 8.12, 8.68)
         : 0,
+    undefined,
+    elapsed,
+    0,
+    boarding?.climbing ?? 0,
   );
   if (deck.driving && deck.external) {
     const range = camera.aspect < 1 ? 29 : 22,
@@ -1145,10 +1164,15 @@ function walkCamera() {
     camera.lookAt(site.boat[0], 2.39, site.boat[1]);
   } else if (chase) {
     const aft = z + dz * length;
+    const sideReach = boarding ? (deck.ladderSide > 0 ? 2.05 : 1.8) : length;
+    const aimDistance = boarding ? length * dz * dz + 0.85 * dx * dx : length;
+    // Keep the returning camera beneath the low light over the stern.
     const lift =
-      0.25 + (0.39 + compact * 0.16) * T.MathUtils.smoothstep(aft, 7.15, 8.3);
+      0.25 +
+      (boarding ? 0.21 : 0.39 + compact * 0.16) *
+        T.MathUtils.smoothstep(aft, 7.15, 8.3);
     camera.position.set(
-      deck.x + dx * length,
+      x + dx * sideReach,
       y + lift - 0.01 * moving * Math.sin(phase * 2),
       aft,
     );
@@ -1156,8 +1180,13 @@ function walkCamera() {
     camera.lookAt(
       testPos
         .copy(pos)
-        .addScaledVector(safeCam.set(Math.sin(yaw), 0, -Math.cos(yaw)), 0.65)
-        .setY(pos.y - 0.2 + Math.sin(deck.pitch - 0.042 * compact) * length),
+        .addScaledVector(
+          safeCam.set(Math.sin(yaw), 0, -Math.cos(yaw)),
+          boarding ? 0.65 * dz * dz : 0.65,
+        )
+        .setY(
+          pos.y - 0.2 + Math.sin(deck.pitch - 0.042 * compact) * aimDistance,
+        ),
     );
   } else {
     camera.position.copy(pos);
@@ -1168,6 +1197,7 @@ function walkCamera() {
       "YXZ",
     );
   }
+  return boarding && chase ? nav.yaw + chaseYaw : yaw;
 }
 function drive(dt, background) {
   const key = (k) => +held(k);
@@ -1227,7 +1257,7 @@ function drive(dt, background) {
     camera.fov = fov;
     camera.updateProjectionMatrix();
   }
-  walkCamera();
+  const walkHeading = walkCamera();
   party.deck(dt, worldTime, scene.userData.player.position);
   scene.userData.drawGuide(worldTime, dt);
   showLeadDistance();
@@ -1290,7 +1320,7 @@ function drive(dt, background) {
   hide("steer", !deck.driving);
   hide("target", true);
   reading("progress", region(site));
-  const h = nav.yaw + (deck.driving ? 0 : deck.yaw);
+  const h = deck.driving ? nav.yaw : walkHeading;
   drawCompass((h * 180) / Math.PI, site);
   chart(testPos.set(site.boat[0], 0, site.boat[1]), h, found);
   if (worldTime > noticeUntil) $("notice").style.opacity = 0;
@@ -1431,18 +1461,20 @@ function frame(dt, background = false) {
   if (showPlayer && !jumping) {
     // Walk the camera arm back until the first obstruction to avoid seeing through walls.
     const chase = clamp(pitch, -1.05, 1.01);
-    // Give the blade tips more room when looking down across a level
-    // body. A portrait view has extra vertical space from its wider FOV.
     const sideOn = Math.abs(Math.sin(chase - swimmer.pitch));
-    const clearance = camera.aspect < 1 ? 0.09 : 0.39;
     // When looking down, the near blade can fill the lower edge before
     // the diver levels out. Shift the aim smoothly back towards the tank
     // instead of zooming out or chasing each individual kick.
     const downward = T.MathUtils.smoothstep(-chase, 0.05, 0.72);
     let lookAhead = 0.45 - downward * (0.46 + 0.38 * sideOn);
-    safeCam
-      .set(0, 1.04, 3.21 + clearance + 0.53 * sideOn)
-      .applyEuler(new T.Euler(chase, -heading, 0, "YXZ"));
+    const shoulder = chaseArm(
+      safeCam,
+      chase,
+      heading,
+      swimmer.pitch,
+      camera.aspect,
+      -diver.y,
+    );
     // The stern leaves too little room for fins and a straight camera
     // arm. Swing out toward starboard until the whole diver clears the hull.
     const c = Math.cos(nav.yaw),
@@ -1507,6 +1539,8 @@ function frame(dt, background = false) {
           lookAhead,
         );
       probe.y += surfaceMode ? 0.11 : -0.03 - 0.19 * downward;
+      if (!surfaceMode)
+        frameFins(probe, camera.position, diver, swimmer, shoulder, camera.fov);
       camera.lookAt(probe);
     }
   }
@@ -2810,7 +2844,7 @@ view.onpointerdown = (e) => {
 view.onpointermove = (e) => {
   if (drag?.id !== e.pointerId) return;
   if (aboard && (!deck.driving || !deck.external) && !deck.target) {
-    deck.yaw += (e.clientX - drag.x) * 0.005;
+    if (!deck.climb) deck.yaw += (e.clientX - drag.x) * 0.005;
     deck.pitch = clamp(deck.pitch - (e.clientY - drag.y) * 0.004, -1.18, 1.04);
   } else if (aboard) {
     orbit += (e.clientX - drag.x) * 0.005;

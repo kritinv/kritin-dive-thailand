@@ -14,9 +14,9 @@ At Losin, [an August 2017 survey](https://www.frontiersin.org/journals/marine-sc
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **25 m**. The guide gives **20–30 m**. Conditions vary.
+The [game preset](../../visibility.md) is **20 m**. The guide gives **20–30 m**. Conditions vary.
 
-[Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Island estimate. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/losin) gives a lower island range of 10–20 m.
+[Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · The two island guides agree at 20 m. [FreedomDIVE](https://www.freedomdive.com/en/dive_location/losin) gives 10–20 m.
 
 [Regional reef fishes](../../reef-fish.md#38-39--losin) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#38--losin-northwest) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Losin survey and modeled relief](../../losin-review.md#38--losin-northwest) · [Gulf site audit](../../gulf-audit.md#38--losin-northwest) · [Wildlife notes](../../sattakut.md#38--losin-northwest) · [Coast and surface landmarks](../../coast.md#38-39--losin)
 

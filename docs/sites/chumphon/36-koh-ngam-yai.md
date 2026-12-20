@@ -10,9 +10,9 @@
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **15 m**. The guide gives **3–15 m**. Conditions vary.
+The [game preset](../../visibility.md) is **10 m**. The guide gives **3–15 m**. Conditions vary.
 
-[Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · Clear end of the range at Ngam Yai.
+[Sea-Ex](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) · The preset falls midway through the overlap with the 5–20 m range from [Asia Dive Site](https://www.asiadivesite.com/thailand-dive-sites/chumphon/koh-ngam-yai.php).
 
 [Regional reef fishes](../../reef-fish.md#36-37-41-42--chumphon-islands) · [Gulf site audit](../../gulf-audit.md#36--koh-ngam-yai) · [Wildlife notes](../../sattakut.md#36--koh-ngam-yai) · [Coast and surface landmarks](../../coast.md#36-37--chumphon-islands)
 

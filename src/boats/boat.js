@@ -1,3 +1,4 @@
+import { ladderOffset, railSpread } from "./deck.js";
 import { wheelhouse, propWash } from "./helm.js";
 import { weatherEquipment } from "../environment/materials.js";
 import * as T from "three";
@@ -73,10 +74,11 @@ function finishDeck(material, workLights) {
         // The cross-laid tread at the stern is often wet near the ladder.
         float platform=smoothstep(7.48,7.59,deckP.z)*(1.-smoothstep(1.2,1.24,deckP.y));
         if(platform>.01){
-          vec2 stem=vec2(edge-.43,deckP.z-8.36);
+          float lane=abs(edge-${ladderOffset});
+          vec2 stem=vec2(lane-${railSpread},deckP.z-8.36);
           float apron=length(stem);
           float wet=platform*smoothstep(7.96,8.87,deckP.z)
-                    *(1.-smoothstep(.43,1.25,edge+.36*stipple(deckP*8.)));
+                    *(1.-smoothstep(.39,.96,lane+.29*stipple(deckP*8.)));
           ambient*=1.-.43*platform*(1.-smoothstep(.08,.24,apron));
           diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.59,.67,.74),wet);
           float glancing=1.-abs(dot(normal,normalize(vViewPosition)));
@@ -635,7 +637,7 @@ function propulsion(boat, { rod, box, oval, ring }) {
 }
 
 // Sealed overhead battens and a pair of recessed underwater lamps flanking
-// the boarding ladder. Keep the entry and the stern nameplate clear.
+// the stride lane. Keep the entry and the stern nameplate clear.
 function workLamps({ add, box, rod, ring }) {
   const enamel = 0xcad7d9;
   for (const z of [-5, 0, 5, 9.38]) {
@@ -644,8 +646,8 @@ function workLamps({ add, box, rod, ring }) {
     for (const side of sides) {
       const x = 0.396 * side;
       if (aft) {
-        // Triangulated outriggers put the lamp above the last ladder
-        // rung and angle the lens aft towards the ten-metre light pool.
+        // Triangulated outriggers put the lamp above the centre
+        // of the platform and angle the lens aft towards the ten-metre light pool.
         const pivot = [x, 3.44, z];
         rod(metal, 0.028, [1.12 * side, 3.544, 7.21], pivot);
         rod(metal, 0.015, [0.56 * side, 4.58, 7.1], pivot);
@@ -676,6 +678,10 @@ function workLamps({ add, box, rod, ring }) {
   }
 }
 
+// A steeper stair to the sun deck leaves a landing between its bottom
+// step and the inboard ends of the starboard ladder grips.
+const stairZ = (y) => 7.55 - (y - 1.05) * (0.5 / 3.55);
+
 // All fittings remain in the static boat mesh. The centre of the platform
 // stays open for a finned stride, with the port boarding gate just forward.
 function sternDetails({ add, box, rod, line, ring }) {
@@ -692,9 +698,8 @@ function sternDetails({ add, box, rod, line, ring }) {
     }
   }
   for (const s of sides) {
-    // Curved returns on the quarter rails. The starboard one faces the
-    // stair, the port one carries the recovery ring clear of the ladder.
-    const end = s > 0 ? 1.02 : -1.24;
+    // Short end stops leave both recovery lanes clear.
+    const end = s * 1.914;
     const outside = s * 2.1;
     line(
       metal,
@@ -703,7 +708,7 @@ function sternDetails({ add, box, rod, line, ring }) {
         [end, 1.176, 8.81],
         [end, 1.756, 8.81],
         [end + 0.028 * s, 1.91, 8.81],
-        [end + 0.126 * s, 1.981, 8.81],
+        [end + 0.056 * s, 1.981, 8.81],
         [outside - 0.105 * s, 1.99, 8.81],
         [outside - 0.018 * s, 1.954, 8.81],
         [outside, 1.88, 8.81],
@@ -718,29 +723,32 @@ function sternDetails({ add, box, rod, line, ring }) {
       rod(steel, 0.036, [x, 1.517, 8.81], [x, 1.585, 8.81]);
     }
     // A fluted rubber grip and bright ferrules wrap the boarding ladder.
-    collar(0.43 * s, 8.36, 1.175, 0.109);
-    const grip = new T.CatmullRomCurve3([
-      V(0.43 * s, 1.756, 8.98),
-      V(0.43 * s, 1.83, 8.74),
-      V(0.43 * s, 1.792, 8.48),
-    ]);
-    for (let i = 0; i <= 14; i++) {
-      const p = grip.getPointAt(i / 14),
-        q = grip.getTangentAt(i / 14);
-      const cap = i === 0 || i === 14;
-      rod(
-        cap ? metal : rubber,
-        cap ? 0.052 : 0.047,
-        p.clone().addScaledVector(q, -0.005).toArray(),
-        p.addScaledVector(q, cap ? 0.016 : 0.003).toArray(),
-        0.048,
-        10,
-      );
+    for (const edge of sides) {
+      const x = ladderOffset * s + edge * railSpread;
+      collar(x, 8.36, 1.175, 0.087);
+      const grip = new T.CatmullRomCurve3([
+        V(x, 1.756, 8.98),
+        V(x, 1.83, 8.74),
+        V(x, 1.792, 8.48),
+      ]);
+      for (let i = 0; i <= 14; i++) {
+        const p = grip.getPointAt(i / 14),
+          q = grip.getTangentAt(i / 14);
+        const cap = i === 0 || i === 14;
+        rod(
+          cap ? metal : rubber,
+          cap ? 0.052 : 0.047,
+          p.clone().addScaledVector(q, -0.005).toArray(),
+          p.addScaledVector(q, cap ? 0.016 : 0.003).toArray(),
+          0.048,
+          10,
+        );
+      }
     }
     // Flush tread inserts. Leave end grain and the fasteners visible.
     for (let i = 4; i < 9; i++) {
       const z = 7.58 + 0.157 * i;
-      const x = 0.81 * s;
+      const x = 0.327 * s;
       box(rubber, x, 1.177, z, 0.312, 0.007, 0.081);
       for (let j = -1; j <= 1; j++)
         box(0x354d59, x, 1.182, z + j * 0.022, 0.296, 0.004, 0.009);
@@ -779,10 +787,16 @@ function sternDetails({ add, box, rod, line, ring }) {
   box(black, 0, 0.964, 8.913, 4.24, 0.079, 0.064);
   rod(steel, 0.013, [-2.114, 0.968, 8.947], [2.114, 0.968, 8.947]);
   // A removable port ring with four reflective wraps and a loose grab line.
-  const x = -1.676,
-    y = 1.819,
-    z = 8.704,
+  const x = -2.396,
+    y = 2.345,
+    z = 7.433,
     r = 0.304;
+  // Hang the ring on its own bracket above the fin rack.
+  for (const side of sides) {
+    const u = x + side * 0.302;
+    rod(metal, 0.023, [u, 1.839, 7.243], [u, 2.575, 7.547]);
+  }
+  rod(metal, 0.021, [x - 0.32, 2.575, 7.547], [x + 0.32, 2.575, 7.547]);
   ring(orange, x, y, z, r, 0.082);
   const cord = [];
   for (let i = 0; i <= 48; i++) {
@@ -812,20 +826,20 @@ function sternDetails({ add, box, rod, line, ring }) {
     line(navy, 0.018, [
       [x + u * 0.244, y + 0.216, z - 0.052],
       [x + u * 0.253, y + 0.236, z + 0.044],
-      [x + u * 0.252, 2.017, 8.837],
-      [x + u * 0.253, 1.964, 8.832],
+      [x + u * 0.252, 2.601, 7.556],
+      [x + u * 0.253, 2.548, 7.556],
     ]);
   // Foot plates and collars at each stair tread.
   for (const s of sides) {
     const u = 1.48 + s * 0.457;
-    collar(u, 7.899, 1.184, 0.078);
+    collar(u, stairZ(1.184), 1.184, 0.078);
     for (let i = 1; i <= 10; i++) {
       const h = 1.29 + i * 0.249;
       rod(
         steel,
         0.039,
-        [u, h - 0.053, 7.94 - (h - 1.103) * 0.251],
-        [u, h + 0.012, 7.94 - (h - 0.988) * 0.251],
+        [u, h - 0.053, stairZ(h - 0.053)],
+        [u, h + 0.012, stairZ(h + 0.012)],
       );
     }
   }
@@ -1060,7 +1074,7 @@ function centreStation({ add, rod, oval, box, line }) {
 }
 
 function deckGear({ add, rod, oval, ring, box, rail, line }) {
-  // Swim platform, sturdy boarding ladder and twin handholds.
+  // Open swim platform with independent port and starboard ladders.
   box(navy, 0, 1.025, 8.2, 4.3, 0.17, 1.43);
   for (let i = 0; i < 9; i++)
     box(
@@ -1073,51 +1087,81 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
       0.13,
     );
   for (const s of sides) {
-    const x = s * 0.43;
-    line(
-      metal,
-      0.041,
-      [
-        [x, -1.28, 9.32],
-        [x, 0.51, 9.15],
-        [x, 1.48, 9.064],
-        [x, 1.762, 8.97],
-        [x, 1.83, 8.74],
-        [x, 1.79, 8.48],
-        [x, 1.629, 8.36],
-        [x, 1.09, 8.36],
-      ],
-      32,
-    );
-    line(black, 0.045, [
-      [x, 1.756, 8.98],
-      [x, 1.83, 8.74],
-      [x, 1.792, 8.48],
-    ]);
-    rod(metal, 0.075, [x, 1.17, 8.36], [x, 1.219, 8.36]);
-    for (const h of [0.08, 0.84]) {
-      rod(metal, 0.028, [x, h, 9.2 - 0.095 * h], [s * 0.63, h - 0.14, 8.808]);
-      ring(metal, s * 0.63, h - 0.14, 8.831, 0.048, 0.013);
-    }
-    for (const y of [-1.21, 0.99])
-      rod(
-        gold,
-        0.046,
-        [x, y, 9.205 - y * 0.102],
-        [x, y + 0.087, 9.197 - y * 0.102],
+    const center = s * ladderOffset;
+    for (const edge of sides) {
+      const x = center + edge * railSpread;
+      const anchor = x + edge * 0.11;
+      line(
+        metal,
+        0.041,
+        [
+          [x, -1.28, 9.32],
+          [x, 0.51, 9.15],
+          [x, 1.48, 9.064],
+          [x, 1.762, 8.97],
+          [x, 1.83, 8.74],
+          [x, 1.79, 8.48],
+          [x, 1.629, 8.36],
+          [x, 1.09, 8.36],
+        ],
+        32,
       );
-    if (s > 0) rail([2.98, 1.2, 7.6], [2.1, 1.18, 8.81]);
-  }
-  for (let i = 0; i < 8; i++) {
-    const y = -1.17 + i * 0.304,
-      z = 9.31 - i * 0.03;
-    box(metal, 0, y, z, 0.905, 0.045, 0.145);
-    box(i === 7 ? gold : black, 0, y + 0.025, z, 0.735, 0.021, 0.119);
-    for (const s of sides) {
-      box(0x3d4649, 0, y + 0.036, z + s * 0.031, 0.695, 0.008, 0.009);
-      oval(0x516472, s * 0.463, y, z, 0.017, 0.023, 0.023);
+      line(black, 0.045, [
+        [x, 1.756, 8.98],
+        [x, 1.83, 8.74],
+        [x, 1.792, 8.48],
+      ]);
+      rod(metal, 0.075, [x, 1.17, 8.36], [x, 1.219, 8.36]);
+      for (const h of [0.08, 0.84]) {
+        rod(metal, 0.028, [x, h, 9.2 - 0.095 * h], [anchor, h - 0.14, 8.808]);
+        ring(metal, anchor, h - 0.14, 8.831, 0.048, 0.013);
+      }
+      for (const y of [-1.21, 0.99])
+        rod(
+          gold,
+          0.046,
+          [x, y, 9.205 - y * 0.102],
+          [x, y + 0.087, 9.197 - y * 0.102],
+        );
+    }
+    for (let i = 0; i < 8; i++) {
+      const y = -1.17 + i * 0.304,
+        z = 9.31 - i * 0.03;
+      box(metal, center, y, z, 2 * railSpread + 0.045, 0.045, 0.145);
+      box(
+        i === 7 ? gold : black,
+        center,
+        y + 0.025,
+        z,
+        2 * railSpread - 0.095,
+        0.021,
+        0.119,
+      );
+      for (const edge of sides) {
+        box(
+          0x3d4649,
+          center,
+          y + 0.036,
+          z + edge * 0.031,
+          2 * railSpread - 0.14,
+          0.008,
+          0.009,
+        );
+        oval(
+          0x516472,
+          center + edge * (railSpread + 0.035),
+          y,
+          z,
+          0.017,
+          0.023,
+          0.023,
+        );
+      }
     }
   }
+  rail([2.98, 1.2, 7.6], [2.1, 1.18, 8.81]);
+  // Painted edge, flush with the last board. No step in the stride lane.
+  box(gold, 0, 1.178, 8.883, 1.64, 0.005, 0.037);
   // Wide side benches leave room on both sides of the centre station.
   centreStation({ add, rod, oval, box, line });
   for (const s of sides) {
@@ -1264,22 +1308,22 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
       const rope = Array.from({ length: 91 }, (_, j) => {
         const a = (j * PI) / 9;
         return [
-          s * (1.742 + 0.153 * cos(a)),
+          s * (1.985 + 0.101 * cos(a)),
           1.206 + 0.0019 * j,
-          8.024 + 0.29 * sin(a),
+          8.024 + 0.247 * sin(a),
         ];
       });
       line(0xc5ac7e, 0.023, rope, 96);
       line(0xbca878, 0.021, [
-        [s * 1.891, 1.39, 8.024],
-        [s * 1.989, 1.416, 8.32],
-        [s * 1.763, 1.224, 8.527],
-        [s * 1.594, 1.261, 8.648],
-        [s * 1.431, 1.268, 8.698],
-        [s * 1.559, 1.235, 8.793],
+        [2.086, 1.39, 8.024],
+        [2.074, 1.366, 8.32],
+        [2.04, 1.224, 8.487],
+        [1.923, 1.261, 8.566],
+        [2.041, 1.268, 8.625],
+        [2.073, 1.235, 8.48],
       ]);
-      rod(metal, 0.05, [s * 1.51, 1.129, 8.708], [s * 1.51, 1.311, 8.708]);
-      rod(metal, 0.04, [s * 1.343, 1.302, 8.708], [s * 1.697, 1.302, 8.708]);
+      rod(metal, 0.05, [1.99, 1.129, 8.541], [1.99, 1.311, 8.541]);
+      rod(metal, 0.04, [1.99, 1.302, 8.38], [1.99, 1.302, 8.694]);
     }
     for (const z of [1.35, 5.925]) {
       rod(metal, 0.019, [s * 2.8, 2.925, z], [s * 2.8, 3.535, z + 0.692]);
@@ -1333,12 +1377,12 @@ function deckGear({ add, rod, oval, ring, box, rail, line }) {
     rod(
       metal,
       0.031,
-      [1.48 + s * 0.457, 1.05, 7.94],
-      [1.48 + s * 0.457, 4.6, 7.05],
+      [1.48 + s * 0.457, 1.05, stairZ(1.05)],
+      [1.48 + s * 0.457, 4.6, stairZ(4.6)],
     );
   for (let i = 0; i < 11; i++) {
     const h = 1.29 + i * 0.249,
-      z = 7.9 - i * 0.071;
+      z = stairZ(h);
     box(wood, 1.48, h, z, 0.91, 0.064, 0.15);
     box(0x354555, 1.48, h + 0.033, z, 0.863, 0.012, 0.081);
     for (const side of sides) {

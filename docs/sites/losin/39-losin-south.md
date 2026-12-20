@@ -14,9 +14,9 @@ At Losin, [an August 2017 survey](https://www.frontiersin.org/journals/marine-sc
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **23 m**. The guide gives **20–30 m**. Conditions vary.
+The [game preset](../../visibility.md) is **20 m**. The guide gives **20–30 m**. Conditions vary.
 
-[Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Same island evidence as the northwest sector. The difference of 2 m is a design choice.
+[Sea-Ex](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) · Both sectors share the island estimate. Neither this guide nor [FreedomDIVE](https://www.freedomdive.com/en/dive_location/losin) distinguishes the southern reef.
 
 [Regional reef fishes](../../reef-fish.md#38-39--losin) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Jellyfish observations](../../jellyfish.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#39--losin-south) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Losin survey and modeled relief](../../losin-review.md#39--losin-south) · [Gulf site audit](../../gulf-audit.md#39--losin-south) · [Wildlife notes](../../sattakut.md#39--losin-south) · [Coast and surface landmarks](../../coast.md#38-39--losin)
 
@@ -25,7 +25,6 @@ Additional references from the site notes
 - [*Acropora hyacinthus* model reference](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-hyacinthus/?version=0.01)
 - [lower Gulf survey](https://dmcrth.dmcr.go.th/attachment/dw/download.php?WP=rUqjMT0mqmMZG22DM7y04TyerPMjA20mqmuZAJ1CM5O0hJatrTDo7o3Q#page=1)
 - [regional field guide](https://ioc-westpac.org/wp-content/uploads/2022/09/Field-Guide-to-the-Jellyfish-of-Western-Pacific.pdf#page=65)
-- [whale shark reports](https://www.freedomdive.com/en/dive_location/losin)
 - [trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks)
 - [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/)
 - [Koh Tao Thailand](https://kohtaothailand.com/dive-sites/hin-pee-wee/)

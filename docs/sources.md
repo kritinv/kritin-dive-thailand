@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 53 scenes. The repository cites **1334 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 53 scenes. The repository cites **1341 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -11,7 +11,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | ID | Site | Sample times or guide | Evidence | Visibility preset |
 | --- | --- | --- | --- | --- |
 | 0 | [Richelieu Rock](sites/north-andaman/00-richelieu-rock.md) | [0:47, 2:21, 5:29](https://www.youtube.com/watch?v=NJg0zsLDKaA) | [Named site](references-gulf.md) | [24 m](visibility.md) |
-| 1 | [Koh Bon West Ridge](sites/north-andaman/01-koh-bon-west-ridge.md) | [5:05, 5:48](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=305s) | [Island chapter](references-gulf.md) | [26 m](visibility.md) |
+| 1 | [Koh Bon West Ridge](sites/north-andaman/01-koh-bon-west-ridge.md) | [5:05, 5:48](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=305s) | [Island chapter](references-gulf.md) | [22 m](visibility.md) |
 | 2 | [Koh Tachai Pinnacle](sites/north-andaman/02-koh-tachai-pinnacle.md) | [1:27, 2:54](https://www.youtube.com/watch?v=tDCFIQDe7Ds&t=87s) | [Island chapter](references-gulf.md) | [24 m](visibility.md) |
 | 3 | [Elephant Head Rock](sites/north-andaman/03-elephant-head-rock.md) | [0:40, 1:35](https://www.youtube.com/watch?v=lJ_Qzy9fCts) | [Named site](references-gulf.md) | [23 m](visibility.md) |
 | 4 | [Hin Daeng](sites/south-andaman/04-hin-daeng.md) | [15:03, 25:08, 35:09](https://www.youtube.com/watch?v=-cV1CTr5SeI) | [Named site](references-gulf.md) | [19 m](visibility.md) |
@@ -19,13 +19,13 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | 6 | [Chumphon Pinnacle](sites/chumphon/06-chumphon-pinnacle.md) | [0:01, 1:37, 4:02, 6:28](https://www.youtube.com/watch?v=OgFlU6xMm0M) | [Named site](references-gulf.md) | [16 m](visibility.md) |
 | 7 | [Sail Rock](sites/koh-tao/07-sail-rock.md) | [0:52, 1:59, 2:00](https://www.youtube.com/watch?v=4fi81BXqrfY) | [Named site](references-gulf.md) | [17 m](visibility.md) |
 | 8 | [Shark Point](sites/south-andaman/08-shark-point.md) | [1:03, 1:45, 2:28](https://www.youtube.com/watch?v=ZfN9sUT4uNE) | [Named site](references-gulf.md) | [12 m](visibility.md) |
-| 9 | [King Cruiser Wreck](sites/south-andaman/09-king-cruiser-wreck.md) | [0:31, 0:54](https://www.youtube.com/watch?v=8RBTL3hMSZ4) | [Named site](references-gulf.md) | [11 m](visibility.md) |
+| 9 | [King Cruiser Wreck](sites/south-andaman/09-king-cruiser-wreck.md) | [0:31, 0:54](https://www.youtube.com/watch?v=8RBTL3hMSZ4) | [Named site](references-gulf.md) | [10 m](visibility.md) |
 | 10 | [HTMS Chang](sites/koh-chang/10-htms-chang.md) | [2:43, 3:37, 5:26, 6:20, 7:14, 8:09](https://www.youtube.com/watch?v=geboPs9nc68) | [Named site](references-gulf.md) | [12 m](visibility.md) |
-| 11 | [HTMS Sattakut](sites/koh-tao/11-htms-sattakut.md) | [0:19, 0:41](https://www.youtube.com/watch?v=UqqHiXSJO1w) | [Named site](references-gulf.md) | [14 m](visibility.md) |
-| 12 | [Southwest Pinnacle](sites/koh-tao/12-southwest-pinnacle.md) | [1:19, 1:20, 1:58](https://www.youtube.com/watch?v=kjx52W6nCto) | [Named site](references-gulf.md) | [19 m](visibility.md) |
+| 11 | [HTMS Sattakut](sites/koh-tao/11-htms-sattakut.md) | [0:19, 0:41](https://www.youtube.com/watch?v=UqqHiXSJO1w) | [Named site](references-gulf.md) | [10 m](visibility.md) |
+| 12 | [Southwest Pinnacle](sites/koh-tao/12-southwest-pinnacle.md) | [1:19, 1:20, 1:58](https://www.youtube.com/watch?v=kjx52W6nCto) | [Named site](references-gulf.md) | [14 m](visibility.md) |
 | 13 | [White Rock](sites/koh-tao/13-white-rock.md) | [0:02, 0:25, 0:43](https://www.youtube.com/watch?v=ChE8otCmoFI) | [Named site](references-gulf.md) | [16 m](visibility.md) |
-| 14 | [Green Rock](sites/koh-tao/14-green-rock.md) | [0:02, 0:25, 0:43](https://www.youtube.com/watch?v=nkZUFeinUo0) | [Named site](references-gulf.md) | [15 m](visibility.md) |
-| 15 | [Japanese Gardens](sites/koh-tao/15-japanese-gardens.md) | [0:02, 0:24, 0:42](https://www.youtube.com/watch?v=N3p9fp33CIA) | [Named site](references-gulf.md) | [18 m](visibility.md) |
+| 14 | [Green Rock](sites/koh-tao/14-green-rock.md) | [0:02, 0:25, 0:43](https://www.youtube.com/watch?v=nkZUFeinUo0) | [Named site](references-gulf.md) | [10 m](visibility.md) |
+| 15 | [Japanese Gardens](sites/koh-tao/15-japanese-gardens.md) | [0:02, 0:24, 0:42](https://www.youtube.com/watch?v=N3p9fp33CIA) | [Named site](references-gulf.md) | [10 m](visibility.md) |
 | 16 | [Shark Island](sites/koh-tao/16-shark-island.md) | [0:02, 0:17, 0:39](https://www.youtube.com/watch?v=TDjojIFLRr0) | [Named site](references-gulf.md) | [16 m](visibility.md) |
 | 17 | [Aow Leuk](sites/koh-tao/17-aow-leuk.md) | [0:01, 0:24, 0:43](https://www.youtube.com/watch?v=02rccKg5SfA) | [Named site](references-gulf.md) | [10 m](visibility.md) |
 | 18 | [Hin Wong Pinnacle](sites/koh-tao/18-hin-wong-pinnacle.md) | [0:02, 0:23, 0:40](https://www.youtube.com/watch?v=YLZl_SAZGLw) | [Named site](references-gulf.md) | [14 m](visibility.md) |
@@ -33,7 +33,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | 20 | [Koh Bida Nok](sites/south-andaman/20-koh-bida-nok.md) | [0:57, 2:11](https://www.youtube.com/watch?v=4PlAZfS86iI&t=57s) | [Named site](references-andaman.md) | [16 m](visibility.md) |
 | 21 | [Koh Bida Nai](sites/south-andaman/21-koh-bida-nai.md) | [1:56–1:59](https://www.youtube.com/watch?v=Q46pIMnUNmY&t=116s) | [Named site](references-andaman.md) | [14 m](visibility.md) |
 | 22 | [Anemone Reef](sites/south-andaman/22-anemone-reef.md) | [0:38–0:39](https://www.youtube.com/watch?v=LfvRvOS7TWg&t=38s) | [Named site](references-andaman.md) | [12 m](visibility.md) |
-| 23 | [Koh Dok Mai](sites/south-andaman/23-koh-dok-mai.md) | [13:15, 23:09](https://www.youtube.com/watch?v=ruyQo78eBb4&t=795s) | [Named site](references-andaman.md) | [14 m](visibility.md) |
+| 23 | [Koh Dok Mai](sites/south-andaman/23-koh-dok-mai.md) | [13:15, 23:09](https://www.youtube.com/watch?v=ruyQo78eBb4&t=795s) | [Named site](references-andaman.md) | [10 m](visibility.md) |
 | 24 | [Christmas Point](sites/north-andaman/24-christmas-point.md) | [1:03, 1:50](https://www.youtube.com/watch?v=3h1JY6_tfUM&t=63s) | [Named site](references-andaman.md) | [25 m](visibility.md) |
 | 25 | [East of Eden](sites/north-andaman/25-east-of-eden.md) | [1:06, 2:57](https://www.youtube.com/watch?v=aUetVpONBr4&t=66s) | [Named site](references-andaman.md) | [24 m](visibility.md) |
 | 26 | [Boulder City](sites/north-andaman/26-boulder-city.md) | [1:02, 3:06](https://www.youtube.com/watch?v=KWufnCmaCaY&t=186s) | [Named site](references-andaman.md) | [24 m](visibility.md) |
@@ -43,14 +43,14 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | 30 | [Shark Fin Rock](sites/samae-san/30-shark-fin-rock.md) | [5:16, 6:01](https://www.youtube.com/watch?v=E5f024s_Y4E&t=316s) | [Mixed sites](references-outer-gulf.md) | [10 m](visibility.md) |
 | 31 | [Koh Chan South Point](sites/samae-san/31-koh-chan-south-point.md) | [5:16, 6:46](https://www.youtube.com/watch?v=E5f024s_Y4E&t=406s) | [Regional](references-outer-gulf.md) | [12 m](visibility.md) |
 | 32 | [Hin Phloeng](sites/rayong/32-hin-phloeng.md) | [2:53, 3:27](https://www.youtube.com/watch?v=4guH_s9VFbI&t=173s) | [Named site](references-outer-gulf.md) | [16 m](visibility.md) |
-| 33 | [Koh Talu](sites/rayong/33-koh-talu.md) | [13:03, 14:50](https://www.youtube.com/watch?v=c68ZEciXmY8&t=890s) | [Regional](references-outer-gulf.md) | [13 m](visibility.md) |
+| 33 | [Koh Talu](sites/rayong/33-koh-talu.md) | [13:03, 14:50](https://www.youtube.com/watch?v=c68ZEciXmY8&t=890s) | [Regional](references-outer-gulf.md) | [10 m](visibility.md) |
 | 34 | [Hin Luk Bat](sites/koh-chang/34-hin-luk-bat.md) | [1:18, 1:32](https://www.youtube.com/watch?v=2e5GFdiu7_U&t=78s) | [Mixed sites](references-outer-gulf.md) | [14 m](visibility.md) |
 | 35 | [Hin Raab South](sites/koh-chang/35-hin-raab-south.md) | [0:35, 0:56](https://www.youtube.com/watch?v=2e5GFdiu7_U&t=35s) | [Mixed sites](references-outer-gulf.md) | [13 m](visibility.md) |
-| 36 | [Koh Ngam Yai](sites/chumphon/36-koh-ngam-yai.md) | [1:33, 2:21](https://www.youtube.com/watch?v=SixyQPqRpic&t=93s) | [Dive order](references-outer-gulf.md) | [15 m](visibility.md) |
+| 36 | [Koh Ngam Yai](sites/chumphon/36-koh-ngam-yai.md) | [1:33, 2:21](https://www.youtube.com/watch?v=SixyQPqRpic&t=93s) | [Dive order](references-outer-gulf.md) | [10 m](visibility.md) |
 | 37 | [Hin Pae](sites/chumphon/37-hin-pae.md) | [6:13, 7:00](https://www.youtube.com/watch?v=SixyQPqRpic&t=373s) | [Dive order](references-outer-gulf.md) | [19 m](visibility.md) |
-| 38 | [Losin Northwest](sites/losin/38-losin-northwest.md) | [0:35, 0:52, 1:07](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=35s) | [Reef-wide](references-outer-gulf.md) | [25 m](visibility.md) |
-| 39 | [Losin South](sites/losin/39-losin-south.md) | [1:41, 2:14](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=101s) | [Reef-wide](references-outer-gulf.md) | [23 m](visibility.md) |
-| 40 | [Hardeep · SS Suddhadib](sites/samae-san/40-hardeep-ss-suddhadib.md) | [0:18, 0:34, 0:50, 1:05, 1:22, 1:38, 2:09](https://www.youtube.com/watch?v=xuRB2rVYAqM) | [Named site](references-outer-gulf.md) | [8 m](visibility.md) |
+| 38 | [Losin Northwest](sites/losin/38-losin-northwest.md) | [0:35, 0:52, 1:07](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=35s) | [Reef-wide](references-outer-gulf.md) | [20 m](visibility.md) |
+| 39 | [Losin South](sites/losin/39-losin-south.md) | [1:41, 2:14](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=101s) | [Reef-wide](references-outer-gulf.md) | [20 m](visibility.md) |
+| 40 | [Hardeep · SS Suddhadib](sites/samae-san/40-hardeep-ss-suddhadib.md) | [0:18, 0:34, 0:50, 1:05, 1:22, 1:38, 2:09](https://www.youtube.com/watch?v=xuRB2rVYAqM) | [Named site](references-outer-gulf.md) | [7 m](visibility.md) |
 | 41 | [Ran Ped](sites/chumphon/41-ran-ped.md) | [1:13, 1:50, 2:27](https://www.youtube.com/watch?v=iFme5958gME&t=73s) | [Mixed islands](references-additions.md) | [9 m](visibility.md) |
 | 42 | [Ran Gai](sites/chumphon/42-ran-gai.md) | [1:13, 1:50, 2:27](https://www.youtube.com/watch?v=iFme5958gME&t=73s) | [Mixed islands](references-additions.md) | [10 m](visibility.md) |
 | 43 | [Koh Rong Nang](sites/samae-san/43-koh-rong-nang.md) | [2:02, 4:44](https://www.youtube.com/watch?v=FEw0toXEjgc&t=122s) | [Named site](references-additions.md) | [15 m](visibility.md) |
@@ -62,7 +62,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | 49 | [Kandooma Thila](sites/central-atolls/49-kandooma-thila.md) | [DivePoint illustrated guide, p. 36](https://divepoint-maldives.com/wp-content/uploads/2024/01/All-dive-sites-Rannalhi-compressed.pdf#page=36) | [Site guide](drift.md#49--kandooma-thila) | [22 m](visibility.md) |
 | 50 | [The Cauldron](sites/north-komodo/50-the-cauldron.md) | [Komodo Dive Center](https://www.komododivecenter.com/diving/dive-sites/) | [Site guide](drift.md#50--the-cauldron) | [19 m](visibility.md) |
 | 51 | [Castle Rock](sites/north-komodo/51-castle-rock.md) | [PADI and Dive Komodo](https://travel.padi.com/dive-site/indonesia/castle-rock/) | [Site guide](drift.md#51--castle-rock) | [25 m](visibility.md) |
-| 52 | [Hammerhead Point](sites/central-atolls/52-hammerhead-point.md) | [Eastern Rasdhoo Atoll, p. 7](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) | [Site guide](drift.md#52--hammerhead-point) | [28 m](visibility.md) |
+| 52 | [Hammerhead Point](sites/central-atolls/52-hammerhead-point.md) | [Eastern Rasdhoo Atoll, p. 7](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) | [Site guide](drift.md#52--hammerhead-point) | [20 m](visibility.md) |
 
 ## Link register
 
@@ -71,6 +71,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [advanceddivermagazine.com](https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L201) |
 | [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [baja-landmarks.js](../src/sites/baja-landmarks.js#L233) · [baja.js](../src/sites/baja.js#L215) |
 | [alertdiver.eu](https://alertdiver.eu/en_US/articles/efficient-propulsion-techniques/) | See source notes | [boats observations](boats.md) |
+| [alohadiving.com](https://alohadiving.com/koh-doc-mai) | See source notes | [Visibility guide](visibility.md) |
 | [amazingthailand.com](https://amazingthailand.com/similan-islands) | See source notes | [Coast and surface references](coast.md) |
 | [andyscubadiving.com](https://andyscubadiving.com/similans-dive-sites-thailand/similans-dive-sites-koh-tachai/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [animaldiversity.org](https://animaldiversity.org/collections/contributors/jeffrey_jeffords/fish/boxfish/) | See source notes | [Fish reports and indexed captions](fish.md) |
@@ -297,6 +298,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [divepoint-maldives.com](https://divepoint-maldives.com/wp-content/uploads/2024/01/All-dive-sites-Rannalhi-compressed.pdf#page=36) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L337) · [shoal-records.js](../src/sites/shoal-records.js#L224) |
 | [diverace.com](https://diverace.com/dive-with-us-in-the-similan-islands-11-richelieu-rock/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L37) |
 | [diverace.com](https://diverace.com/dive-with-us-in-the-similan-islands-4-elephant-head-rock/) | See source notes | [Map and evidence review](site-review.md) |
+| [divernet.com](https://divernet.com/scuba-diving/dive-like-a-pro-finning-techniques/) | See source notes | [boats observations](boats.md) |
 | [divewithfin.com](https://divewithfin.com/sites/thailand/chumphon/hin-pae) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L349) |
 | [divinginthailand.blog](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/aow-leuk/) | See source notes | [Visibility guide](visibility.md) |
 | [divinginthailand.blog](https://divinginthailand.blog/diving/gulf-of-thailand/koh-tao/dive-sites/chumphon-pinnacle/) | See source notes | [Visibility guide](visibility.md) |
@@ -702,6 +704,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [animal.photos](https://www.animal.photos/fish4/mor-weye.htm) | See source notes | [night-life observations](night-life.md) |
 | [aquariumofpacific.org](https://www.aquariumofpacific.org/onlinelearningcenter/species/california_moray) | See source notes | [moray-appearance observations](moray-appearance.md) · [Map and evidence review](site-review.md) |
 | [aquariumofpacific.org](https://www.aquariumofpacific.org/onlinelearningcenter/species/pacific_cleaner_shrimp) | See source notes | [Shrimp references](shrimp.md) |
+| [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/koh-ngam-yai.php) | See source notes | [Visibility guide](visibility.md) |
 | [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php) | See source notes | [Chumphon reef notes](chumphon.md) · [Island and patrol boat wildlife](new-fish.md) · [chumphon.js](../src/sites/chumphon.js#L107) |
 | [asiadivesite.com](https://www.asiadivesite.com/thailand-dive-sites/koh-tao/hin-wong-pinnacle.php) | See source notes | [Gulf site audit](gulf-audit.md) |
 | [atmec.org](https://www.atmec.org/articles/our-sea-turtle-project-update-2024) | See source notes | [Tuna and large visitors](tuna.md) |
@@ -735,7 +738,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/green-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [gulf.js](../src/sites/gulf.js#L117) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/hin-pee-wee/) | See source notes | [Wildlife notes](sattakut.md) · [sites.js](../src/sites/sites.js#L88) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/hin-wong-pinnacle/) | See source notes | [Gulf site audit](gulf-audit.md) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) · [Wreck notes](wrecks.md) · [entries.js](../src/sites/entries.js#L93) · [routes.js](../src/sites/routes.js#L127) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) · [entries.js](../src/sites/entries.js#L93) · [routes.js](../src/sites/routes.js#L127) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) | See source notes | [Gulf site audit](gulf-audit.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L163) · [shoal-records.js](../src/sites/shoal-records.js#L74) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/laem-thian/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L392) · [routes.js](../src/sites/routes.js#L196) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L89) |
@@ -900,6 +903,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) | See source notes | [Macro and reef evidence](reef.md) |
 | [crwflags.net](https://www.crwflags.net/FOTW/flags/th~w.html) | Code reference | [chang.js](../src/sites/wrecks/chang.js#L6) |
 | [dive-sites.com](https://www.dive-sites.com/dive-sites/kandooma-thila/) | Code reference | [drift.js](../src/sites/drift.js#L339) |
+| [dive-sites.com](https://www.dive-sites.com/dive-sites/rasdhoo-madivaru/) | See source notes | [Visibility guide](visibility.md) |
 | [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-hin-daeng-hin-muang/) | See source notes | [Macro and reef evidence](reef.md) · [Map and evidence review](site-review.md) |
 | [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-haa/) | See source notes | [Andaman site audit](andaman-audit.md) · [Wildlife notes](sattakut.md) · [andaman.js](../src/sites/andaman.js#L459) · [entries.js](../src/sites/entries.js#L158) |
 | [diveandrelax.com](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) | See source notes | [Andaman site audit](andaman-audit.md) · [Fish reports and indexed captions](fish.md) · [andaman observations](references-andaman.md) · [Wildlife notes](sattakut.md) · [Reported schools](shoal-records.md) · [Encounter labels](sightings.md) · [Visibility guide](visibility.md) · [andaman.js](../src/sites/andaman.js#L524) · [routes.js](../src/sites/routes.js#L278) · [shoal-records.js](../src/sites/shoal-records.js#L134) |
@@ -1035,7 +1039,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/elephant-head-rock-islands-7-8/) | See source notes | [Encounter labels](sightings.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L48) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/hin-daeng-ko-lanta-dive-site/) | See source notes | [Map and evidence review](site-review.md) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/hin-muang-dive-site-ko-lanta/) | Code reference | [entries.js](../src/sites/entries.js#L59) |
-| [idcphuket.com](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/) | See source notes | [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L108) |
+| [idcphuket.com](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/) | See source notes | [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) · [routes.js](../src/sites/routes.js#L108) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/ko-bon-west-ridge-surin/) | See source notes | [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [routes.js](../src/sites/routes.js#L28) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/) | See source notes | [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L228) |
 | [idcphuket.com](https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/) | See source notes | [Shrimp references](shrimp.md) · [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L38) |
@@ -1174,6 +1178,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [mediawiki.org](https://www.mediawiki.org/wiki/API:Imageinfo) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [mediawiki.org](https://www.mediawiki.org/wiki/Extension:PageImages#API) | See source notes | [Marine biology references and example photography](nature-notes.md) |
 | [meridis.de](https://www.meridis.de/en/diving-gb/cocogiri/dive-spots_dhonveli-gb) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L326) · [shoal-records.js](../src/sites/shoal-records.js#L219) |
+| [monkeydivethailand.com](https://www.monkeydivethailand.com/koh-bon) | See source notes | [Visibility guide](visibility.md) |
 | [monkeydivethailand.com](https://www.monkeydivethailand.com/koh-tachai) | See source notes | [Map and evidence review](site-review.md) |
 | [montereybayaquarium.org](https://www.montereybayaquarium.org/about-us/stories/mucus-slime-snot) | See source notes | [Marine biology references and example photography](nature-notes.md) · [nature-notes.js](../src/ui/nature-notes.js#L98) |
 | [montereybayaquarium.org](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/) | Code reference | [nature-notes.js](../src/ui/nature-notes.js#L168) |
@@ -1207,6 +1212,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [oca.gov.tw](https://www.oca.gov.tw/ch/home.jsp?dataserno=202103170016&id=289&mcustomize=ocamaritime_view.jsp&parentpath=0%2C5) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [oceanicdivecenter.com](https://www.oceanicdivecenter.com/liveaboards-dive-courses-day-trips/anenome-reef-phuket-day-trip-dive-site/) | See source notes | [Encounter labels](sightings.md) |
 | [oceansoundkohtao.com](https://www.oceansoundkohtao.com/dive-boat) | See source notes | [boats observations](boats.md) |
+| [ocusdiver.com](https://www.ocusdiver.com/en/dive-sites/hammerhead-point) | See source notes | [Visibility guide](visibility.md) |
 | [ocusdiver.com](https://www.ocusdiver.com/en/dive-sites/kandooma-thila) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Visibility guide](visibility.md) · [drift.js](../src/sites/drift.js#L338) |
 | [padi.com](https://www.padi.com/ca/en/blog/one-small-step-choosing-correct-entry-method) | See source notes | [boats observations](boats.md) |
 | [padi.com](https://www.padi.com/dive-site/indonesia/cauldron/) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L351) |
@@ -1266,6 +1272,7 @@ The game has 53 scenes. The repository cites **1334 distinct links** after combi
 | [scubabirds.com](https://www.scubabirds.com/news/dive-sites-of-koh-tao-green-rock.html) | See source notes | [Shrimp references](shrimp.md) |
 | [scubacat.com](https://www.scubacat.com/en/eco_portal/dive_sites/phi_phi/Koh_Bidah_Nok.php) | See source notes | [Andaman site audit](andaman-audit.md) |
 | [scubacat.com](https://www.scubacat.com/fr/eco_portal/dive_sites/similans/Boulder_City.php) | Code reference | [entries.js](../src/sites/entries.js#L148) |
+| [scubadiving.com](https://www.scubadiving.com/how-finning-can-improve-your-buoyancy) | See source notes | [boats observations](boats.md) |
 | [scubago.com](https://www.scubago.com/en/explore/divesite/koh-rong-nang-128608) | See source notes | [Samae San reef and wreck notes](samae-san.md) |
 | [sea-ex.com](https://www.sea-ex.com/thailand/diving/dive-locations-chumphon.htm) | See source notes | [Chumphon reef notes](chumphon.md) · [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [Encounter labels](sightings.md) · [Visibility guide](visibility.md) · [chumphon.js](../src/sites/chumphon.js#L9) |
 | [sharkeyscuba.com](https://www.sharkeyscuba.com/Articles/trip-reports/Koh-Doc-Mai.htm) | See source notes | [Macro and reef evidence](reef.md) |

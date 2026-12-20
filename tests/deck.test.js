@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createDeck, stride, entryDuration } from "../src/boats/deck.js";
+import {
+  createDeck,
+  stride,
+  entryDuration,
+  entryLimit,
+  ladderOffset,
+  railSpread,
+} from "../src/boats/deck.js";
 import { Scene, ShaderLib } from "three";
 import { createBoat } from "../src/boats/boat.js";
 import { region } from "../src/controls/navigation.js";
@@ -34,6 +41,8 @@ test("Forward walking through the stern flows into a centred stride, including t
   for (const docked of [false, true]) {
     for (const [forward, side, x, yaw] of [
       [1, 0, 0, Math.PI],
+      [1, 0, -entryLimit, Math.PI],
+      [1, 0, entryLimit, Math.PI],
       [0.56, 0.08, -0.22, Math.PI + 0.15],
       [0.76, -0.07, 0.24, -Math.PI + 0.12],
     ]) {
@@ -54,6 +63,58 @@ test("Forward walking through the stern flows into a centred stride, including t
   }
 });
 
+test("Both ladders leave the whole stride lane open above and below the platform", () => {
+  const scene = new Scene();
+  createBoat(scene, { boat: [0, 0] });
+  const { position } = scene
+    .getObjectByName("Dive boat")
+    .children.find((m) => m.geometry?.attributes.lampPower).geometry.attributes;
+  const rungs = [new Set(), new Set()];
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i),
+      y = position.getY(i),
+      z = position.getZ(i);
+    if ((z > 9.02 && y < 1.9) || (z > 8.15 && y > 1.2 && y < 3.1))
+      assert.ok(
+        Math.abs(x) > entryLimit + 0.32,
+        `obstruction at ${x}, ${y}, ${z}`,
+      );
+    if (z < 9.02 || y > 1.02) continue;
+    const lane = Math.abs(Math.abs(x) - ladderOffset);
+    if (lane > railSpread - 0.03 || lane < 0.26) continue;
+    const iStep = Math.round((y + 1.17) / 0.304);
+    if (Math.abs(y + 1.17 - iStep * 0.304) < 0.05) rungs[+(x > 0)].add(iStep);
+  }
+  for (const ladder of rungs)
+    assert.deepEqual(ladder, new Set([0, 1, 2, 3, 4, 5, 6, 7]));
+});
+
+test("Boarding chooses the nearer side, climbs clear and crosses on deck", () => {
+  for (const sign of [-1, 1])
+    for (const heading of [0, Math.PI / 2, -1.87, Math.PI]) {
+      const d = createDeck();
+      d.reboard(
+        sign * 3 * Math.cos(heading) - 11 * Math.sin(heading),
+        sign * 3 * Math.sin(heading) + 11 * Math.cos(heading),
+        heading,
+      );
+      assert.equal(d.ladderSide, sign);
+      const start = d.boardingPose();
+      assert.equal(start.x, sign * ladderOffset);
+      assert.ok(start.z > 9.58 && start.drop > 2.5);
+      while (d.climb > 0) {
+        const p = d.boardingPose();
+        if (p.z > 8.25) assert.equal(p.x, sign * ladderOffset);
+        if (p.z < 8.98) assert.equal(p.drop, 0);
+        assert.ok(!d.update(0.025, 0, 0, 0, true));
+      }
+      const end = d.boardingPose();
+      assert.ok(end.x === 0);
+      assert.ok(Math.abs(end.z - d.z) < 0.001);
+      assert.ok(!d.onPier());
+    }
+});
+
 test("Reboarding and pausing at the edge never carry the diver into the water", () => {
   const d = createDeck();
   d.yaw = Math.PI;
@@ -68,7 +129,7 @@ test("Reboarding and pausing at the edge never carry the diver into the water", 
   assert.equal(walk(d, 5, 1, 0, false), true);
 });
 
-test("Backing up, strafing, pushing against rails, and using the helm cannot launch a stride", () => {
+test("Backing up, strafing, approaching diagonally, and using the helm cannot launch a stride", () => {
   const d = createDeck();
   assert.equal(walk(d, 40, -1, 0, false), false);
   assert.equal(d.z, 8.68);
@@ -77,7 +138,7 @@ test("Backing up, strafing, pushing against rails, and using the helm cannot lau
   for (const side of [-1, 1]) {
     d.x = side * 0.54;
     d.z = 7.96;
-    d.yaw = Math.PI;
+    d.yaw = Math.PI + side * 0.82;
     assert.equal(walk(d, 45, 1, 0, false), false);
   }
   d.walkTo("wheel");
@@ -86,6 +147,21 @@ test("Backing up, strafing, pushing against rails, and using the helm cannot lau
   d.walkTo("");
   d.yaw = Math.PI;
   assert.ok(walk(d, 330, 1, 0, false));
+});
+
+test("The port gate routes a docked walker in front of both ladder posts", () => {
+  const d = createDeck();
+  d.z = 8.36;
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 140; i++) {
+      assert.ok(!d.update(0.025, 0, side, 0, true));
+      for (const edge of [-1, 1])
+        assert.ok(
+          Math.hypot(d.x + ladderOffset + edge * railSpread, d.z - 8.36) > 0.33,
+        );
+    }
+    assert.equal(d.onPier(), side < 0);
+  }
 });
 
 test("Walk ashore, explore the pontoon and return via the gangway", () => {

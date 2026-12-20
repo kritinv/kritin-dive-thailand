@@ -302,10 +302,11 @@ export function createNavigation(site, floor, collide, scene) {
     site.boatHeading = nav.yaw;
     vessel.rotation.y -= nav.yaw;
   };
-  nav.jump = () => {
+  nav.jump = (offset = 0) => {
     const c = Math.cos(nav.yaw),
       s = Math.sin(nav.yaw);
     for (const [lateral, aft] of [
+      ...(offset ? [[offset, 11.35]] : []),
       [0, 11.35],
       [4.6, 6],
       [-4.6, 6],

@@ -89,6 +89,8 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 
 ## Controls
 
+[Try a third-person swim at Chumphon Pinnacle](https://kritin-dive-thailand.vercel.app/?site=Chumphon+Pinnacle&seed=1435&view=third&x=0.3&depth=8.25&z=23&yaw=0&pitch=-0.16&visibility=23&current=0&light=1&fish=100&time=0.2). Hold **W** to see the [frog kick and glide](docs/boats.md#finning-and-following-the-guide). Press **Space** to switch perspectives.
+
 | Action | Keyboard or pointer |
 | --- | --- |
 | Swim, back kick or move sideways | W, S, A, D or the touch stick |
@@ -96,7 +98,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Look around | Drag, turn with ← and →, or tilt with I and K |
 | Surface by the boat | B |
 | Board from the water or take and leave the helm | G |
-| Walk or enter the water | WASD on deck. Walk forward off the stern or press Enter |
+| Walk or enter the water | WASD on deck. Walk between the stern ladders or press Enter |
 | Follow dive lead or resume manual control | P or Autopilot |
 | Open the fish log | Shift + J |
 | Start or stop engine | I at the helm. Sound starts on first interaction. The speaker remembers your mute setting |

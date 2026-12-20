@@ -10,9 +10,9 @@
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **15 m**. The guide gives **5–15 m**. Conditions vary.
+The [game preset](../../visibility.md) is **10 m**. The guide gives **5–15 m**. Conditions vary.
 
-[Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/)
+[Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/green-rock-dive-site/) · Midpoint of the usual range.
 
 [Fish and habitat evidence](../../new-fish.md#14--green-rock) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Shrimp observations](../../shrimp.md#14--green-rock) · [Gulf site audit](../../gulf-audit.md#14--green-rock) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 

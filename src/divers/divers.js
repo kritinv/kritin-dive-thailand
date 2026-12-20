@@ -8,7 +8,7 @@ import { createRegulator } from "./regulator.js";
 
 const V = (x, y, z) => new T.Vector3(x, y, z);
 const { sin, cos, PI } = Math;
-const { clamp, smoothstep } = T.MathUtils;
+const { clamp, lerp, smoothstep } = T.MathUtils;
 const sides = [-1, 1];
 const trimOffsets = [-0.19, 0.19, -0.38, 0.38, -0.61, 0.61, -0.86, -1.07];
 const black = 0x182330,
@@ -97,15 +97,28 @@ function diverRig(scene, accent, name) {
       pos.push(p.getX(i), p.getY(i), p.getZ(i));
       normal.push(n.getX(i), n.getY(i), n.getZ(i));
       finishes.push(surface ?? finish);
-      parts.push(paint === webbing ? panel.webbing : 0);
+      parts.push(
+        paint === webbing
+          ? panel.webbing
+          : joint === head && surface === 4
+            ? panel.face
+            : 0,
+      );
       // Occupied space under the cylinder and between the legs receives
       // very little skylight. Bake the contact falloff into the wetsuit.
       const x = Math.abs(p.getX(i)),
         y = p.getY(i),
         z = p.getZ(i);
       let light = 1;
-      if (z > 0.74 && z < 1.55 && finish === 0)
-        light *= 0.57 + 0.43 * smoothstep(x, 0.01, 0.08);
+      if (z > 0.74 && z < 1.55 && finish === 0) {
+        const crotch =
+          (1 - smoothstep(x, 0.01, 0.092)) * (1 - smoothstep(z, 0.92, 1.22));
+        const pack =
+          (1 - smoothstep(x, 0.045, 0.145)) *
+          (1 - smoothstep(z, 0.77, 0.91)) *
+          smoothstep(y, 0.015, 0.108);
+        light *= (1 - 0.59 * crotch) * (1 - 0.53 * pack);
+      }
       if (
         joint === spine &&
         z > 0.2 &&
@@ -142,8 +155,9 @@ function diverRig(scene, accent, name) {
       // Keep the original contact shadow even after many colour edits.
       if (channel && panels) panels[channel].set(i + start, light);
       if (end) {
-        const t = Math.floor(i / sides) / (rings - 1);
-        const curl = T.MathUtils.smoothstep(t, 0.23, 1);
+        const curl =
+          geometry.attributes.blinkWeight?.getX(i) ??
+          smoothstep(Math.floor(i / sides) / (rings - 1), 0.23, 1);
         joints.push(id, bones.indexOf(end), 0, 0);
         weights.push(1 - curl, curl, 0, 0);
         continue;
@@ -375,7 +389,7 @@ function diverRig(scene, accent, name) {
   const collar = bone(spine);
   collar.name = name + " collar";
   joint = head;
-  const flowHair = headModel({
+  const poseHead = headModel({
     add,
     bindNeck(geometry, skin, sides, rings) {
       joint = collar;
@@ -1141,6 +1155,12 @@ function diverRig(scene, accent, name) {
       hand.quaternion.identity();
       if (strength) secure(strength);
     }
+    const graspHigh = reach(V(s * 0.188, -0.36, -0.18), V(0, -0.055, -0.085));
+    const graspLow = reach(V(s * 0.188, -0.31, 0.18), V(0, -0.062, -0.084));
+    function pullRail(amount, pull) {
+      graspHigh(amount);
+      graspLow(amount * pull);
+    }
     const thigh = bone(spine, 0.092 * s, 0, 0.763);
     const shin = bone(thigh, 0, 0, 0.42);
     joint = thigh;
@@ -1347,6 +1367,7 @@ function diverRig(scene, accent, name) {
       forearm,
       hand,
       braceHands,
+      pullRail,
       inflator,
       retrieve,
       secure,
@@ -1390,7 +1411,7 @@ function diverRig(scene, accent, name) {
     limbs,
     spine,
     head,
-    flowHair,
+    poseHead,
     phase: 0,
     adjustment: 0,
     setGear,
@@ -1398,6 +1419,44 @@ function diverRig(scene, accent, name) {
     stageStart,
     stageEnd,
   };
+}
+
+// A new input can restart the stroke clock while the legs are still
+// extended. Move all joints of that leg through the same fraction of the
+// transition so the boot continues to compensate for the bent knee.
+function poseLeg(thigh, shin, ankle, blade, k, dt) {
+  const t = thigh.rotation,
+    s = shin.rotation,
+    a = ankle.rotation,
+    b = blade.rotation;
+  const travel = Math.max(
+    Math.abs(t.x - k.hip) / 1.8,
+    Math.abs(t.y - k.spread) / 1.6,
+    Math.abs(t.z - k.twist) / 2,
+    Math.abs(s.x - k.knee) / 3.85,
+    Math.abs(a.x - k.ankle) / 4.6,
+    Math.abs(a.y - k.toe) / 3.5,
+    Math.abs(a.z - k.roll) / 6.4,
+    Math.abs(b.x - k.flex) / 2.25,
+    Math.abs(b.y - k.sweep) / 2.25,
+  );
+  const u = dt > 0 && dt < travel ? dt / travel : 1;
+  // Yaw around the hip, then turn the foot in the plane of the
+  // water after compensating for the knee, even with the shin upright.
+  t.set(
+    lerp(t.x, k.hip, u),
+    lerp(t.y, k.spread, u),
+    lerp(t.z, k.twist, u),
+    "YXZ",
+  );
+  s.set(lerp(s.x, k.knee, u), 0, 0);
+  a.set(
+    lerp(a.x, k.ankle, u),
+    lerp(a.y, k.toe, u),
+    lerp(a.z, k.roll, u),
+    "XYZ",
+  );
+  b.set(lerp(b.x, k.flex, u), lerp(b.y, k.sweep, u), 0);
 }
 
 // Two companions swim in loose formation. The second pair make independent
@@ -1757,13 +1816,16 @@ export function createDivers(scene, site, floor, collide) {
     trim = 0,
     brace = 0,
     slot = scene.userData.party?.selected ?? 1,
+    time = 0,
     lean = 0,
+    climbing = 0,
   ) => {
     const { mesh, limbs, spine, head } = rigs[slot];
+    rigs[slot].lastSwim = undefined;
     mesh.position.copy(position);
     mesh.visible = visible;
     if (!visible) return;
-    rigs[slot].flowHair(0, stillWater, 0, 0);
+    rigs[slot].poseHead(time, stillWater, 0, 0);
     mesh.rotation.set(PI * 0.5 * (1 - trim), -yaw, 0, "YXZ");
     spine.scale.y = 1;
     // In a walking stance the pelvis shifts toward the planted foot. Keep
@@ -1784,62 +1846,70 @@ export function createDivers(scene, site, floor, collide) {
       -lean * 4,
       -0.045 * effort * cos(phase),
     );
-    limbs.forEach(({ arm, braceHands, thigh, shin, ankle, blade }, i) => {
-      const sign = sides[i],
-        swing = effort * sign * sin(phase);
-      // Two-link inverse kinematics: stance travels aft at walking speed,
-      // recovery lifts the heel while the fin stays almost flat.
-      const cycle = (((phase / (2 * PI) + (i ? 0.5 : 0)) % 1) + 1) % 1;
-      const swingTime = clamp((cycle - 0.56) / 0.44, 0, 1);
-      const reach =
-        effort *
-        (cycle < 0.56
-          ? 0.24 - (0.48 * cycle) / 0.56
-          : -0.24 + 0.48 * smoothstep(swingTime, 0, 1));
-      const lift = effort * 0.104 * sin(PI * swingTime);
-      const extension = 0.801 - 0.026 * effort - lift;
-      const length = Math.min(0.814, Math.hypot(reach, extension));
-      const bend = Math.acos(
-        clamp(
-          (length ** 2 - 0.42 ** 2 - 0.395 ** 2) / (2 * 0.42 * 0.395),
-          -1,
-          1,
-        ),
-      );
-      const hip =
-        Math.atan2(reach, extension) +
-        Math.atan2(0.395 * sin(bend), 0.42 + 0.395 * cos(bend)) +
-        0.03;
-      const knee = -(1 - trim) * (bend + 0.095 * split) - 0.53 * trim;
-      arm.rotation.set(
-        (-1.42 - 0.22 * swing) * (1 - trim),
-        0,
-        sign * (-0.15 + 0.24 * trim),
-      );
-      braceHands(brace, 1 - trim);
-      thigh.rotation.set(
-        hip * (1 - trim) + sign * 0.56 * split + 0.12 * trim,
-        sign * (0.068 + 0.064 * split + 0.028 * trim),
-        0,
-        "YXZ",
-      );
-      shin.rotation.set(knee, 0, 0);
-      ankle.rotation.set(
-        (PI * 0.5 -
-          hip -
-          knee -
-          0.112 -
-          0.018 * effort * cos(phase * 2) +
-          (0.19 - sign * 0.29) * split +
-          0.86 * lift) *
-          (1 - trim) +
-          0.36 * trim,
-        -sign * 0.067 * (1 - trim),
-        sign * 0.075 * (1 - trim),
-        "YXZ",
-      );
-      blade.rotation.set(-0.005 - 0.13 * split, 0, 0);
-    });
+    limbs.forEach(
+      ({ arm, braceHands, pullRail, thigh, shin, ankle, blade }, i) => {
+        const sign = sides[i],
+          swing = effort * sign * sin(phase);
+        // Two-link inverse kinematics: stance travels aft at walking speed,
+        // recovery lifts the heel while the fin stays almost flat.
+        const cycle = (((phase / (2 * PI) + (i ? 0.5 : 0)) % 1) + 1) % 1;
+        const swingTime = clamp((cycle - 0.56) / 0.44, 0, 1);
+        const stepReach =
+          effort *
+          (cycle < 0.56
+            ? 0.24 - (0.48 * cycle) / 0.56
+            : -0.24 + 0.48 * smoothstep(swingTime, 0, 1));
+        // On the ladder the boots stay in front of the hips. The opposite
+        // glove slides up a rail as the knee rises to the next tread.
+        const reach = stepReach + climbing * (0.22 - 0.054 * swing - stepReach);
+        const lift =
+          effort * 0.104 * sin(PI * swingTime) * (1 - climbing) +
+          climbing * (0.172 + 0.152 * swing);
+        const extension = 0.801 - 0.026 * effort - lift;
+        const length = Math.min(0.814, Math.hypot(reach, extension));
+        const bend = Math.acos(
+          clamp(
+            (length ** 2 - 0.42 ** 2 - 0.395 ** 2) / (2 * 0.42 * 0.395),
+            -1,
+            1,
+          ),
+        );
+        const hip =
+          Math.atan2(reach, extension) +
+          Math.atan2(0.395 * sin(bend), 0.42 + 0.395 * cos(bend)) +
+          0.03;
+        const knee = -(1 - trim) * (bend + 0.095 * split) - 0.53 * trim;
+        arm.rotation.set(
+          (-1.42 - 0.22 * swing) * (1 - trim),
+          0,
+          sign * (-0.15 + 0.24 * trim),
+        );
+        braceHands(brace, 1 - trim);
+        if (climbing) pullRail(climbing, 0.5 + 0.5 * swing);
+        thigh.rotation.set(
+          hip * (1 - trim) + sign * 0.56 * split + 0.12 * trim,
+          sign * (0.068 + 0.064 * split + 0.028 * trim),
+          0,
+          "YXZ",
+        );
+        shin.rotation.set(knee, 0, 0);
+        ankle.rotation.set(
+          (PI * 0.5 -
+            hip -
+            knee -
+            0.112 -
+            0.018 * effort * cos(phase * 2) +
+            (0.19 - sign * 0.29) * split +
+            0.86 * lift) *
+            (1 - trim) +
+            0.36 * trim,
+          -sign * 0.067 * (1 - trim),
+          sign * 0.075 * (1 - trim),
+          "YXZ",
+        );
+        blade.rotation.set(-0.005 - 0.13 * split, 0, 0);
+      },
+    );
     mesh.updateMatrixWorld(true);
   };
   const group = (
@@ -1878,6 +1948,14 @@ export function createDivers(scene, site, floor, collide) {
     current = stillWater,
   ) {
     const { mesh, limbs, spine, head } = rig;
+    // Reseed poses when a diver returns to view or the clock jumps.
+    const legStep =
+      rig.lastSwim !== undefined &&
+      t >= rig.lastSwim &&
+      t - rig.lastSwim <= 0.12
+        ? dt
+        : 0;
+    rig.lastSwim = t;
     if (!motion) {
       const effort = Math.min(1, speed * 0.93);
       rig.phase += dt * (1.5 + 3.56 * effort);
@@ -1903,7 +1981,7 @@ export function createDivers(scene, site, floor, collide) {
     } = motion;
     const scull = side * sin(phase - 0.36);
     const back = Math.max(0, -forward);
-    rig.flowHair(t, current, speed, turn);
+    rig.poseHead(t, current, speed, turn);
     spine.scale.y = 1 + 0.012 * breath;
     spine.rotation.set(
       0.023 * back * sin(phase - 0.49),
@@ -1981,12 +2059,7 @@ export function createDivers(scene, site, floor, collide) {
           arm.rotation.x -= 0.84 * reach;
           arm.rotation.y -= 0.72 * sign * reach;
         }
-        thigh.rotation.set(k.hip, k.spread, k.twist, "YXZ");
-        shin.rotation.set(k.knee, 0, 0);
-        // Compensate knee bend first. With the shin near vertical the
-        // outward turn must still swing the tip across the horizontal.
-        ankle.rotation.set(k.ankle, k.toe, k.roll, "XYZ");
-        blade.rotation.set(k.flex, k.sweep, 0);
+        poseLeg(thigh, shin, ankle, blade, k, legStep);
       },
     );
     // Probe the rigid pack, knees and moving blades, then adjust trim near
@@ -2091,6 +2164,7 @@ export function createDivers(scene, site, floor, collide) {
             pose.trim,
             pose.brace,
             i,
+            time,
           );
         } else {
           rig.mesh.visible = visible;

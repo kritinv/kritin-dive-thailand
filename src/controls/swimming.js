@@ -262,7 +262,9 @@ export function finStroke(motion, sign) {
   const drive = clamp(
     Math.max(0, forward) * (1 - pivot) +
       Math.max(0, -sign * turn) +
-      abs(lift) * (0.45 - 0.37 * vent),
+      // A buoyancy-only ascent or descent has no fin catch. Blend the
+      // extra thrust out before the stroke parks for a vertical change.
+      abs(lift) * (0.45 - 0.37 * vent) * smoothstep(abs(forward), 0.025, 0.5),
     0,
     1,
   );
@@ -274,7 +276,7 @@ export function finStroke(motion, sign) {
     smoothstep(cycle, a, b) - smoothstep(cycle, c, d);
   const tuck = window(0, 0.247, 0.405, 0.655);
   const fan = window(0.212, 0.39, 0.419, 0.646);
-  const cup = window(0.33, 0.471, 0.571, 0.672);
+  const cup = window(0.324, 0.463, 0.555, 0.677);
   const flex = window(0.415, 0.546, 0.573, 0.699);
   // The blade briefly springs past neutral as pressure falls away. On
   // recovery, feet turn edge-on to the water before the heels rise.
@@ -308,7 +310,7 @@ export function finStroke(motion, sign) {
     0.044 * lateralWeight;
   const knee =
     idle * lerp(-1.29 + 0.886 * glide, -0.61, upright) +
-    forwardWeight * (-0.363 - 1.21 * tuck) +
+    forwardWeight * (-0.389 - 1.184 * tuck) +
     reverseWeight * (-0.401 - 1.19 * draw) +
     lateralWeight * ((leading ? -0.57 : -0.84) - 0.5 * fold);
   const ankle =
@@ -316,13 +318,18 @@ export function finStroke(motion, sign) {
     knee -
     0.058 +
     forwardWeight *
-      (0.091 * cup - 0.041 * tuck - 0.177 * fan + 0.254 * feather) +
+      (0.084 * cup - 0.047 * tuck - 0.154 * fan + 0.29 * feather) +
     reverseWeight * (0.31 * (1 - draw) - 0.09 * brake) +
     lateralWeight * (0.11 * cos(pull) - 0.08);
+  // A boot cannot point in a straight line with the shin. Ease into
+  // the end of ankle travel as the knee opens, leaving the fin tip
+  // just below the heel through the glide.
+  const extension = clamp(ankle - 0.435, 0, 0.28);
+  const boot = ankle > 0.715 ? ankle : 0.575 + (extension * extension) / 0.56;
   return {
     hip: clamp(hip, -0.19, 0.78),
     knee: clamp(knee, -1.94, -0.055),
-    ankle: clamp(ankle, -0.37, 1.55),
+    ankle: Math.min(boot, 1.55),
     spread:
       sign *
         (0.046 +
@@ -338,7 +345,7 @@ export function finStroke(motion, sign) {
     roll: clamp(
       sign *
         (back * (0.35 - 1.13 * brake) +
-          drive * (0.84 * cup + 0.18 * (1 - tuck))) +
+          drive * (1.02 * cup + 0.13 * (1 - tuck))) +
         side * (0.67 + 0.5 * sin(pull + 0.19)),
       -1.21,
       1.21,

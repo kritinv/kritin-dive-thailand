@@ -26,6 +26,25 @@ function berth() {
   return { nav, site, advance };
 }
 
+test("Short walk-offs stay in the open lane even with one landing obstructed", () => {
+  const site = {
+    index: 40,
+    radius: 100,
+    boat: [0, 0],
+    dock: [0, -138],
+    coastBlocked: () => false,
+  };
+  const nav = createNavigation(
+    site,
+    () => -20,
+    () => {},
+    new Scene(),
+  );
+  assert.deepEqual(nav.jump(0.51), [0.51, 11.35]);
+  site.coastBlocked = (x, z) => x > 0.4 && z > 10;
+  assert.deepEqual(nav.jump(0.51), [0, 11.35]);
+});
+
 test("holding forward backs clear of the pier and turns seaward before accelerating", () => {
   const { nav, site, advance } = berth();
   advance(1, 0, 1);

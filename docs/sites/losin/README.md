@@ -6,8 +6,8 @@ Select a site to compare its game settings with the observations behind it. The 
 
 | ID | Site | Main film | Scope | Game visibility | Guide range |
 | --- | --- | --- | --- | ---: | ---: |
-| 38 | [Losin Northwest](38-losin-northwest.md) | [0:35](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=35s), [0:52](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=52s), [1:07](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=67s) | Reef-wide | 25 m | [20–30 m](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) |
-| 39 | [Losin South](39-losin-south.md) | [1:41](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=101s), [2:14](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=134s) | Reef-wide | 23 m | [20–30 m](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) |
+| 38 | [Losin Northwest](38-losin-northwest.md) | [0:35](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=35s), [0:52](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=52s), [1:07](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=67s) | Reef-wide | 20 m | [20–30 m](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) |
+| 39 | [Losin South](39-losin-south.md) | [1:41](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=101s), [2:14](https://www.youtube.com/watch?v=QXYmCHe0ze4&t=134s) | Reef-wide | 20 m | [20–30 m](https://sea-ex.com/thailand/diving/dive-locations-losin.htm) |
 
 ## Regional references
 

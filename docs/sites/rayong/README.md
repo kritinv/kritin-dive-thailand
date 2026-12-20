@@ -7,7 +7,7 @@ Select a site to compare its game settings with the observations behind it. The 
 | ID | Site | Main film | Scope | Game visibility | Guide range |
 | --- | --- | --- | --- | ---: | ---: |
 | 32 | [Hin Phloeng](32-hin-phloeng.md) | [2:53](https://www.youtube.com/watch?v=4guH_s9VFbI&t=173s), [3:27](https://www.youtube.com/watch?v=4guH_s9VFbI&t=207s) | Named site | 16 m | [15–30 m](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) |
-| 33 | [Koh Talu](33-koh-talu.md) | [13:03](https://www.youtube.com/watch?v=c68ZEciXmY8&t=783s), [14:50](https://www.youtube.com/watch?v=c68ZEciXmY8&t=890s) | Regional | 13 m | [5–15 m](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) |
+| 33 | [Koh Talu](33-koh-talu.md) | [13:03](https://www.youtube.com/watch?v=c68ZEciXmY8&t=783s), [14:50](https://www.youtube.com/watch?v=c68ZEciXmY8&t=890s) | Regional | 10 m | [5–15 m](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) |
 
 ## Regional references
 

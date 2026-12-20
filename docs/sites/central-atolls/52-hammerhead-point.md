@@ -12,9 +12,9 @@ This record draws on written sources. No film frames have been reviewed for this
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) of **28 m** is a visual estimate. Conditions vary.
+The [game preset](../../visibility.md) is **20 m**. The source reports **19 m**. Conditions vary.
 
-[Kuramathi Dive Club](https://kuramathidiveclub.com/dive-sites/) · Clear open-water scenario for a dawn descent. No visibility survey was available.
+[OcusDiver](https://www.ocusdiver.com/en/dive-sites/hammerhead-point) · The 20 m preset is close to the guide’s 19 m estimate. [Dive Sites](https://www.dive-sites.com/dive-sites/rasdhoo-madivaru/) gives a seasonal range of 15–30 m for Rasdhoo Madivaru. [Kuramathi Dive Club](https://kuramathidiveclub.com/dive-sites/) describes the dawn dive.
 
 [Drift dive notes](../../drift.md#52--hammerhead-point)
 

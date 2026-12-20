@@ -69,12 +69,12 @@ export function createExpedition(scene, site, floor, collide, nav) {
     party.waiting[1] = null;
     party.entering = false;
   };
-  party.start = () => {
+  party.start = (offset = 0) => {
     party.clock = 0;
     party.entering = true;
     splashDone = false;
-    vessel.localToWorld(launch.set(0, 2.69, 8.68));
-    const [x, z] = nav.jump();
+    vessel.localToWorld(launch.set(offset, 2.69, 8.68));
+    const [x, z] = nav.jump(offset);
     landing.set(x, -0.92, z);
   };
   party.step = (dt, time, diver, current, heading, splash) => {

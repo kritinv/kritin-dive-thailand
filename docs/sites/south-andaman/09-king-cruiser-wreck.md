@@ -20,9 +20,9 @@ Encrusted, diagonal rails frame a dark gap under the deck. Small dark and yellow
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **11 m**. The guide gives **5–20 m**. Conditions vary.
+The [game preset](../../visibility.md) is **10 m**. The guide gives **5–25 m**. Conditions vary.
 
-[Phuket 101](https://www.phuket101.net/the-king-cruiser-wreck/)
+[Indepth Dive Centre](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/) · The operator puts the average at about 10 m. [Phuket 101](https://www.phuket101.net/the-king-cruiser-wreck/) gives 5–20 m.
 
 [Map and evidence review](../../site-review.md#9--king-cruiser-wreck) · [Wreck details](../../wrecks.md#9--king-cruiser) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#9--king-cruiser-wreck) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
@@ -37,7 +37,6 @@ Additional references from the site notes
 - [Dive Phuket](https://divephuket.net/th/king-cruiser-wreck/)
 - [Freedom Dive](https://www.freedomdive.com/en/dive_location/king-cruiser)
 - [Royal Thai Navy’s account of a 2022 net removal](https://www.navy.mi.th/e6fed8ce21c05dc50ec723c8d9333626)
-- [IDC Phuket](https://www.idcphuket.com/scuba-diving/king-cruiser-phuket-wreck-diving/)
 - [The King Cruiser wreck report](https://www.thailand-diving.org/english/wreck-thailand.com/king-cruiser.php)
 
 ## Boat and descent

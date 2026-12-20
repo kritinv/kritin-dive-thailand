@@ -10,9 +10,9 @@
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **19 m**. The guide gives **5–20 m**. Conditions vary.
+The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**. Conditions vary.
 
-[Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/)
+[Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/) · Moderately clear day within a variable range.
 
 [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Tuna and large visitors](../../tuna.md#12--southwest-pinnacle) · [Gulf site audit](../../gulf-audit.md#12--southwest-pinnacle) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 

@@ -21,6 +21,67 @@ function aft(out, { heading, pitch }) {
   );
 }
 
+// Frame the whole kick with a fixed envelope. Following the actual toes
+// would pitch the camera on every stroke. The arm is collision tested by
+// the caller before we decide how far down to look.
+export function chaseArm(out, chase, heading, trim, aspect, depth) {
+  const profile = Math.abs(Math.sin(chase - trim));
+  const submerged = MathUtils.smoothstep(depth, 0.08, 2.2);
+  const wide = MathUtils.smoothstep(aspect, 0.68, 1.38);
+  const shoulder = 0.59 * submerged * wide;
+  // Leave room either side of the blade sweep on narrow phone screens.
+  const portrait = 1 - MathUtils.smoothstep(aspect, 0.4, 0.87);
+  const arm =
+    3.6 +
+    0.53 * profile +
+    submerged * (-0.08 + 0.23 * profile + 1.18 * portrait);
+  const y = 1.04 * Math.cos(chase) - arm * Math.sin(chase);
+  const z = 1.04 * Math.sin(chase) + arm * Math.cos(chase);
+  const c = Math.cos(heading),
+    s = Math.sin(heading);
+  out.set(shoulder * c - z * s, y, shoulder * s + z * c);
+  return shoulder;
+}
+
+export function frameFins(target, eye, diver, pose, shoulder, fov) {
+  const c = Math.cos(pose.heading),
+    s = Math.sin(pose.heading);
+  target.x += shoulder * 0.48 * c;
+  target.z += shoulder * 0.48 * s;
+  const dx = target.x - eye.x,
+    dz = target.z - eye.z;
+  const distance = Math.hypot(dx, dz);
+  if (distance < 0.1) return;
+  // The extended blade is about 2 m behind the mask, measured in
+  // swimmer space. Project onto the view bearing, including in turns.
+  const reach = 2.05 * Math.cos(pose.pitch);
+  const along = Math.max(
+    0.01,
+    ((diver.x - eye.x - reach * s) * dx + (diver.z - eye.z + reach * c) * dz) /
+      distance,
+  );
+  // A wall shortens the arm, whereas looking straight down can shrink
+  // its horizontal projection while leaving the full arm unobstructed.
+  const gain = MathUtils.smoothstep(
+    eye.distanceToSquared(diver),
+    1.6 ** 2,
+    2.9 ** 2,
+  );
+  if (!gain) return;
+  const y = diver.y - eye.y - 2.05 * Math.sin(pose.pitch);
+  // Allow for toe drop in any trim and for the closer rail in a turn.
+  const lateral = Math.abs(dx * c + dz * s) / distance;
+  const radius = Math.atan2(0.17 + 0.25 * lateral, Math.hypot(y, along));
+  const half = Math.max(
+    0.08,
+    Math.atan(0.86 * Math.tan((fov * Math.PI) / 360)) - radius,
+  );
+  const desired = Math.atan2(target.y - eye.y, distance);
+  const center = Math.atan2(y, along);
+  const angle = MathUtils.clamp(desired, center - half, center + half);
+  target.y = MathUtils.lerp(target.y, eye.y + distance * Math.tan(angle), gain);
+}
+
 // Reuse the swimmer's body volumes for the trailing camera. Begin easing
 // in before the mask, cylinder or sweeping blades reach the sight line.
 // Shorten only the already-tested segment from the player to the eye, so

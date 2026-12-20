@@ -10,9 +10,9 @@
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **18 m**. The guide gives **2–20 m**. Conditions vary.
+The [game preset](../../visibility.md) is **10 m**. The guide gives **2–20 m**. Conditions vary.
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) · Clear day. The operator gives 10 m as the average.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) · The operator gives 10 m as the average.
 
 [Fish and habitat evidence](../../new-fish.md#15--japanese-gardens) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#15--japanese-gardens) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 

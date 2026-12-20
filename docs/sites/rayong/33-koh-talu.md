@@ -10,9 +10,9 @@
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **13 m**. The guide gives **5–15 m**. Conditions vary.
+The [game preset](../../visibility.md) is **10 m**. The guide gives **5–15 m**. Conditions vary.
 
-[FreedomDIVE](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) · Rayong regional estimate. The guide lists Koh Talu among the sites covered.
+[FreedomDIVE](https://www.freedomdive.com/en/dive_location/rayong-hin-ploeng) · Midpoint of the regional range for Rayong. The guide includes Koh Talu.
 
 [Regional reef fishes](../../reef-fish.md#32-33--rayong) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#33--koh-talu) · [Wildlife notes](../../sattakut.md#33--koh-talu) · [Coast and surface landmarks](../../coast.md#32-33--rayong)
 

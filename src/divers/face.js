@@ -33,8 +33,55 @@ export function eyeDepth(u) {
   return -0.098 + 0.006 * u + 0.003 * u * u;
 }
 
+// Move the lid over the eye instead of scaling the iris. The corners
+// and the upper crease stay attached to the socket as the lash descends.
+function upperLid(add, blink, side, eye, tint, lash) {
+  const vertices = [],
+    weights = [],
+    triangles = [];
+  const rows = lash
+    ? [
+        [0.00375, 1, 0.0032],
+        [0.00475, 1, 0.00315],
+      ]
+    : [
+        [0.004, 1, 0.003],
+        [0.0055, 0.84, 0.00315],
+        [0.0073, 0.38, 0.0022],
+        [0.0086, 0, 0.00045],
+      ];
+  const width = 21;
+  for (const [j, [height, weight, rise]] of rows.entries()) {
+    for (let i = 0; i < width; i++) {
+      const u = (2 * i) / (width - 1) - 1;
+      const arc = Math.pow(Math.max(0, 1 - u * u), 0.7);
+      const [x, y, z] = eye(u, height);
+      vertices.push(x, y, z - 0.00024 - rise * arc);
+      weights.push(weight * arc);
+      if (i && j) {
+        const corner = j * width + i;
+        triangles.push(
+          corner - width - 1,
+          corner - 1,
+          corner - width,
+          corner - width,
+          corner - 1,
+          corner,
+        );
+      }
+    }
+  }
+  const patch = new T.BufferGeometry();
+  patch.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+  patch.setAttribute("blinkWeight", new T.Float32BufferAttribute(weights, 1));
+  patch.setIndex(side === 1 ? triangles : triangles.reverse());
+  patch.computeVertexNormals();
+  add(patch, tint, 4, blink);
+}
+
 export function faceAndMask({
   add,
+  blink,
   oval,
   hose,
   maskFrame,
@@ -93,12 +140,8 @@ export function faceAndMask({
       3,
     );
     hose(lid, 0.0015, ...rows[0]);
-    hose(skin, 0.0024, ...arc(0.0064));
-    hose(
-      0x301e17,
-      0.00082,
-      ...arc(0.0048).map(([x, y, z]) => [x, y, z - 0.002]),
-    );
+    upperLid(add, blink, side, eye, skin, false);
+    upperLid(add, blink, side, eye, 0x301e17, true);
     hose(
       0x31231d,
       0.0026,

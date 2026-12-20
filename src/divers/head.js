@@ -112,7 +112,9 @@ export function headModel({
     32,
     neck.length,
   );
-  faceAndMask({ add, oval, hose, maskFrame, skin, shell, player });
+  const blink = bone(head);
+  blink.name = "Upper eyelids";
+  faceAndMask({ add, blink, oval, hose, maskFrame, skin, shell, player });
   for (const side of [-1, 1]) {
     oval(skin, 0.077 * side, -0.016, 0.005, 0.012, 0.03, 0.018, 14, 4);
     oval(0x854333, 0.087 * side, -0.014, 0.005, 0.003, 0.019, 0.011, 12, 4);
@@ -186,5 +188,17 @@ export function headModel({
     });
     hose(0x566372, 0.0014, ...path);
   }
-  return diverHair({ head, bone, add, player, rings, shell });
+  const flowHair = diverHair({ head, bone, add, player, rings, shell });
+  return (time, current, speed, turn) => {
+    flowHair(time, current, speed, turn);
+    // Longer between some blinks, with a quicker close than reopening.
+    // Keep the guide on a different beat, including in paused frames.
+    const t = (time + (player ? 0 : 2.8)) % 13.7;
+    const age = t - (t >= 12.1 ? 12.1 : t >= 6.4 ? 6.4 : 2.35);
+    const closed =
+      T.MathUtils.smoothstep(age, 0, 0.094) -
+      T.MathUtils.smoothstep(age, 0.124, 0.3);
+    blink.position.y = -0.00856 * closed;
+    blink.position.z = -0.00075 * closed;
+  };
 }

@@ -18,7 +18,7 @@ Depths under named stops are rounded samples of the simulated seabed. A chart st
 
 ## 11 · HTMS Sattakut
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) places the 49 m wreck southeast of Hin Pee Wee and describes two guns and an interior corridor. The game includes both guns and the passage. The [reef beyond the bow](sattakut.md#11--htms-sattakut) lies just west of north. The 14 m visibility preset exceeds this operator’s 2–10 m estimate. [School sizes](sattakut.md#11--htms-sattakut) are estimates too.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) places the 49 m wreck southeast of Hin Pee Wee and describes two guns and an interior corridor. The game includes both guns and the passage. The [reef beyond the bow](sattakut.md#11--htms-sattakut) lies just west of north. The 10 m visibility preset is at the upper end of this operator’s 2–10 m estimate. [School sizes](sattakut.md#11--htms-sattakut) are estimates too.
 
 ## 12 · Southwest Pinnacle
 

@@ -256,7 +256,7 @@ test("Hardeep has clear viewpoints, hull growth, sheltered groupers, one lionfis
   const rig = createDivers(scene, site, floor, collide);
   const camera = new T.PerspectiveCamera(58, 1.6, 0.04, 650);
   const conditions = defaults(site);
-  assert.equal(conditions.visibility, 8);
+  assert.equal(conditions.visibility, 7);
   assert.equal(conditions.fish, 100);
   assert.equal(typicalFish[site.index], 60);
   assert.equal(scene.getObjectByName("Red lionfish").count, 1);

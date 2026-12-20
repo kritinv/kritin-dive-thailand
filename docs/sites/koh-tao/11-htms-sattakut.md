@@ -18,15 +18,14 @@ Close views show the gun pedestal, two perforated seats, narrow rods beside the 
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**. Conditions vary.
+The [game preset](../../visibility.md) is **10 m**. The guide gives **5–20 m**. Conditions vary.
 
-[Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/htms-sattakut-wreck-dive-site/)
+[Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/htms-sattakut-wreck-dive-site/) · The 10 m preset also fits the 2–10 m range from [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/). Funky Turtle reports a frequent thermocline around 18 m depth. One setting covers the whole wreck in the game.
 
 [Wreck details](../../wrecks.md#11--htms-sattakut) · [Regional reef fishes](../../reef-fish.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-reefs-and-offshore-pinnacles) · [Seasonal wildlife](../../encounters.md#6-7-10-11-12-37-38-39--trevally-schools) · [Tuna and large visitors](../../tuna.md#6-7-11-12-13-15-16-17-18-19--koh-tao-and-offshore-pinnacles) · [Gulf site audit](../../gulf-audit.md#11--htms-sattakut) · [Wildlife notes](../../sattakut.md#11--htms-sattakut) · [Location notes](../../geography.md#11--htms-sattakut) · [Coast and surface landmarks](../../coast.md#6-7-11-12-13-14-15-16-17-18-19--koh-tao-approaches)
 
 Additional references from the site notes
 
-- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/)
 - [Underwater Clicks](https://www.underwaterclicks.com/htms-sattakut-wreck-dive-koh-tao-thailand/)
 - [Rungruangthongthavee, Thamrongnawasawat and Manthachitra (2014), pp. 3–5 and figure 2](https://www.repository.rmutsv.ac.th/bitstream/handle/123456789/1228/FullText.pdf?isAllowed=y&sequence=1#page=4)
 - [Nick Shallcross's illustrated account](https://xray-mag.com/content/htms-sattakut)

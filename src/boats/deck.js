@@ -5,6 +5,10 @@ const { clamp, damp, smoothstep } = MathUtils;
 const wheel = -2.3,
   stern = 8.68,
   ramp = 8.1;
+export const ladderOffset = 1.405,
+  railSpread = 0.39,
+  entryLimit = 0.54;
+const boardingTime = 2.8;
 
 // The rack is mounted above the engine hatch, between two open aisles.
 // Inflate its footprint to account for shoulders, tank and hoses.
@@ -18,7 +22,8 @@ function aisle(z) {
 }
 function width(z) {
   return (
-    0.54 + 0.83 * smoothstep(z, -0.23, 1.44) * smoothstep(7.56 - z, 0, 1.88)
+    entryLimit +
+    0.83 * smoothstep(z, -0.23, 1.44) * smoothstep(7.56 - z, 0, 1.88)
   );
 }
 
@@ -39,6 +44,25 @@ export function createDeck() {
     rudder: 0,
     rpm: 0,
     climb: 0,
+    ladderSide: 1,
+  };
+  d.reboard = (dx, dz, heading) => {
+    // Project the swimmer onto the boat's transverse axis, even under way.
+    d.ladderSide = dx * Math.cos(heading) + dz * Math.sin(heading) < 0 ? -1 : 1;
+    d.climb = boardingTime;
+  };
+  d.boardingPose = () => {
+    // Rise outside the transom, clear the last rung, then move across the
+    // landing. Keep the simulated walker out of the dock's port gate.
+    const t = 1 - d.climb / boardingTime;
+    const across = smoothstep(t, 0.68, 1);
+    return {
+      x: d.ladderSide * ladderOffset * (1 - across),
+      z: 9.59 - 0.24 * smoothstep(t, 0, 0.5) - 1.39 * smoothstep(t, 0.48, 0.69),
+      drop: 2.64 * (1 - smoothstep(t, 0, 0.54)),
+      turn: d.ladderSide * Math.PI * (1 - smoothstep(t, 0.62, 1)),
+      climbing: 1 - smoothstep(t, 0.46, 0.69),
+    };
   };
   d.walkTo = (target) => {
     guidedSide = d.x < 0 ? -1 : 1;
@@ -143,13 +167,12 @@ export function createDeck() {
           d.x = oldX + clamp(lane * target - oldX, -travel, travel);
         }
       }
-      // The ladder grips sit at x = ±0.43 m. Walking forward between
-      // them lines up the last step with the centre of the stride animation.
-      // Tie the correction to actual input so releasing the stick stops it.
+      // Guide a forward walk across the whole open lane. At the lip allow
+      // a short run-up to carry its residual offset into the stride.
       if (
-        d.z > ramp &&
+        d.z > ramp - 0.23 &&
         d.z > oldZ &&
-        Math.abs(oldX) <= 0.32 &&
+        Math.abs(oldX) <= entryLimit &&
         !turn &&
         cos < -0.85 &&
         forward > 0 &&
@@ -158,8 +181,8 @@ export function createDeck() {
         const advance = d.z - oldZ;
         const correction = Math.atan2(sin, -cos);
         d.yaw += clamp(correction, -advance, advance);
-        d.x = oldX - clamp(oldX, -advance * 0.65, advance * 0.65);
-        stepOff = d.z >= stern && d.x === 0 && Math.abs(correction) <= advance;
+        d.x = oldX - clamp(oldX, -advance * 0.8, advance * 0.8);
+        stepOff = d.z >= stern;
       }
     }
     if (
@@ -171,10 +194,18 @@ export function createDeck() {
       d.z = clamp(d.z, -14.54, 11.33);
     } else if (
       docked &&
-      ((oldX < -0.5 && oldX >= -3.96 && Math.abs(oldZ - ramp) < 0.37) ||
-        (Math.abs(oldZ - ramp) < 0.36 && d.x < -0.5))
+      ((oldX < -entryLimit && oldX >= -3.96 && Math.abs(oldZ - ramp) < 0.37) ||
+        (Math.abs(oldZ - ramp) < 0.36 && d.x < -entryLimit))
     ) {
-      d.z = clamp(d.z, ramp - 0.36, ramp + 0.36);
+      // Bend the path forward only where the new port handrails meet
+      // the deck. Leave the full gate available on the pontoon side.
+      const landing =
+        smoothstep(-d.x, entryLimit, 0.83) * smoothstep(d.x, -2.58, -2);
+      d.z = clamp(
+        d.z,
+        ramp - 0.36 + 0.1 * landing,
+        ramp + 0.36 - 0.47 * landing,
+      );
       d.x = clamp(d.x, -4.5, 0);
     } else {
       d.z = clamp(d.z, wheel, stern);

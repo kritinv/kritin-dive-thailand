@@ -179,6 +179,53 @@ test("player and lead both open their fins horizontally, drive aft and glide tog
   }
 });
 
+test("the lid closes over each iris while its outer corner and the guide remain still", () => {
+  const scene = new T.Scene();
+  scene.userData.party = { selected: 1 };
+  createDivers(
+    scene,
+    {},
+    () => -30,
+    () => {},
+  );
+  const mesh = scene.userData.player;
+  const { position, skinIndex, skinWeight } = mesh.geometry.attributes;
+  const lid = mesh.getObjectByName("Upper eyelids");
+  const id = mesh.skeleton.bones.indexOf(lid);
+  const p = new T.Vector3(0, 2, 0);
+  function pose(time) {
+    for (const slot of [0, 1])
+      scene.userData.stand(p, 0, true, 0, 0, 0, 0, 0, slot, time);
+  }
+  pose(0);
+  const open = new Map();
+  for (let i = 0; i < position.count; i++) {
+    if (skinIndex.getY(i) === id)
+      open.set(i, mesh.getVertexPosition(i, new T.Vector3()));
+  }
+  assert.ok(open.size > 120);
+  pose(2.46);
+  const covered = new Set();
+  let fixed = 0;
+  for (const [i, point] of open) {
+    const d = point.distanceTo(mesh.getVertexPosition(i, new T.Vector3()));
+    if (skinWeight.getY(i) === 0) {
+      assert.ok(d < 1e-6);
+      fixed++;
+    }
+    if (d > 0.008) covered.add(Math.sign(point.x));
+  }
+  assert.ok(fixed >= 40);
+  assert.equal(covered.size, 2);
+  assert.ok(
+    Math.abs(
+      scene.userData.buddies[0].getObjectByName("Upper eyelids").position.y,
+    ) < 1e-6,
+  );
+  pose(2.75);
+  assert.ok(lid.position.length() < 1e-6);
+});
+
 test("the lead's hair follows the lead's turn even when the player is still", () => {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(),

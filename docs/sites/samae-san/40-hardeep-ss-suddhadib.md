@@ -18,9 +18,9 @@ The [Thai Scuba gallery](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **8 m**. The guide gives **5–15 m**. Conditions vary.
+The [game preset](../../visibility.md) is **7 m**. The guide gives **5–15 m**. Conditions vary.
 
-[Seafari Pattaya](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) · Seasonal range for the wreck. The [Thai Scuba survey](https://thai-scuba.com/wp/project/suddhadib-resurrection/) reports 6–8 m on average.
+[Seafari Pattaya](https://seafari.co.th/wreck-diving-pattaya/hardeep-wreck-diving-thailand/) · Seasonal range for the wreck. The preset uses the midpoint of the 6–8 m average reported in the [Thai Scuba survey](https://thai-scuba.com/wp/project/suddhadib-resurrection/).
 
 [Map and evidence review](../../site-review.md#40--hardeep--ss-suddhadib) · [Wreck details](../../wrecks.md#40--hardeep) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#40--hardeep--ss-suddhadib) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san) · [Hull and descent line](../../hardeep.md)
 

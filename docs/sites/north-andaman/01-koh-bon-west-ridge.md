@@ -10,9 +10,9 @@
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **26 m**. The guide gives **20–30 m**. Conditions vary.
+The [game preset](../../visibility.md) is **22 m**. The guide gives **20–30 m**. Conditions vary.
 
-[Diver Atlas](https://www.diveratlas.com/sites/koh-bon-west-ridge)
+[Diver Atlas](https://www.diveratlas.com/sites/koh-bon-west-ridge) · The preset sits toward the lower end of the ridge range because [Monkey Dive Thailand](https://www.monkeydivethailand.com/koh-bon) reports 10–30 m around Koh Bon.
 
 [Map and evidence review](../../site-review.md#1--koh-bon-west-ridge) · [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#1--koh-bon-west-ridge) · [Coast and surface landmarks](../../coast.md#0-1-2-3-24-25-26--north-andaman) · [Andaman site audit](../../andaman-audit.md#north-andaman)
 

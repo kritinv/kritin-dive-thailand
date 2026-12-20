@@ -10,9 +10,9 @@
 
 ## Visibility and site references
 
-The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**. Conditions vary.
+The [game preset](../../visibility.md) is **10 m**. The guide gives **5–15 m**. Conditions vary.
 
-[Indepth Dive Centre](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/) · The operator associates 5 m with strong current and 20 m with calm water. [Phuket 101](https://www.phuket101.net/koh-dok-mai/) gives 3–10 m.
+[Aloha Diving](https://alohadiving.com/koh-doc-mai) · Midpoint of the operator’s range. [Indepth Dive Centre](https://www.idcphuket.com/scuba-diving/ko-doc-mai-dive-site/) associates 5 m with strong current and 20 m with calm water. [Phuket 101](https://www.phuket101.net/koh-dok-mai/) gives 3–10 m.
 
 [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Tuna and large visitors](../../tuna.md#5-8-21-22-23--southern-andaman) · [Coast and surface landmarks](../../coast.md#4-5-8-9-20-21-22-23-28--southern-cliffs-and-exposed-pinnacles) · [Andaman site audit](../../andaman-audit.md#south-andaman)
 
