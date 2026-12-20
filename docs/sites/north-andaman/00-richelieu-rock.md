@@ -18,6 +18,9 @@ The [game preset](../../visibility.md) is **24 m**. The guide gives **15–30+ m
 
 Additional references from the site notes
 
+- [FFESSM DORIS identification guide](https://doris.ffessm.fr/Especes/Dendronephthya-spp.-Alcyonaire-epineux-2236)
+- [Australian Museum guide](https://lifg.australian.museum/Group.html?groupId=8lf5GoaN&hierarchyId=PVWrQCLG)
+- [Richelieu photo report](https://surgeonphoto.com/richelieu-rock-en)
 - [Thai Department of Marine and Coastal Resources handbook, p. 37](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37)
 - [At 2:50](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=170s)
 - [At 3:08](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=188s)

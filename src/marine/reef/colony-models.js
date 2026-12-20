@@ -36,9 +36,12 @@ function colonyMesh(grow, detail, siteIndex = -1) {
         indices.push(previous + i, first, previous + j);
         if (i > 0) continue;
       }
-      const [x, y, z, light] = vertex((TAU * i) / count);
+      const [x, y, z, light, u, v] = vertex((TAU * i) / count);
       positions.push(x, y, z);
-      if (grow === anemone) uv.push(x + 0.32 * y, z - 0.08 * y);
+      // Only free-standing octocoral crowns sample the tentacle map.
+      // Stalks use three local projections, so their UVs are free.
+      if (grow === softCoral) uv.push(u ?? -1, v ?? -1);
+      else if (grow === anemone) uv.push(x + 0.32 * y, z - 0.08 * y);
       else if (grow === plateCoral || grow.category === 4)
         uv.push(2.35 * x + 0.4 * y, 2.35 * z - 0.7 * y);
       else if (

@@ -148,3 +148,17 @@ The [placement pass](../src/marine/reef/juvenile-colonies.js) tests nearby rock 
 ### 38, 39 · Losin
 
 [Published transects](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) support dense hard coral stands, with differences by exposure. These historical observations cannot predict present-day cover. [Acropora grandis](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/) and [Acropora cytherea](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-cytherea/) inform the contrast between heavy branching forms and thin tables with upright branchlets. The models vary the fork heights and the shape of the table margins. Individual placements are inferred.
+
+## Close views of living branches
+
+### 0, 4, 5 · Richelieu Rock, Hin Daeng and Hin Muang
+
+The [FFESSM DORIS identification guide](https://doris.ffessm.fr/Especes/Dendronephthya-spp.-Alcyonaire-epineux-2236) shows the translucent branches, short embedded mineral rods and terminal groups of eight-tentacled polyps of *Dendronephthya*. The [Australian Museum guide](https://lifg.australian.museum/Group.html?groupId=8lf5GoaN&hierarchyId=PVWrQCLG) places these groups on the upper branches. This guided the relatively bare stems and the feathered tips in the game's tree-shaped soft coral model. The visible clusters represent many smaller polyps. Their size is exaggerated to keep the outline legible in motion.
+
+[Local observations at the two pinnacles](https://www.flipflopdivers.com/hin-daeng-hin-muang) support the red and purple palettes.
+
+A [Richelieu photo report](https://surgeonphoto.com/richelieu-rock-en) describes fuller colonies in moving water and drooping in slack water. The simulated sway and extension are illustrative. Colour does not establish species identity. Leather and black corals keep their separate surfaces.
+
+### 38, 39 · Losin Northwest and Losin South
+
+The [Losin transect study](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) supports branching *Acropora* on these reefs. The [illustrated description of A. intermedia](https://www.vliz.be/imisdocs/publications/245731.pdf#page=65) and the [A. grandis profile](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/) inform the staggered forks and projecting radial cups. The paired cups are a close-view rendering sample. These morphology references provide no new measurements of local cover, colony positions or navigation routes.

@@ -18,11 +18,13 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **15–30 m*
 
 Additional references from the site notes
 
+- [FFESSM DORIS identification guide](https://doris.ffessm.fr/Especes/Dendronephthya-spp.-Alcyonaire-epineux-2236)
+- [Australian Museum guide](https://lifg.australian.museum/Group.html?groupId=8lf5GoaN&hierarchyId=PVWrQCLG)
+- [Local observations at the two pinnacles](https://www.flipflopdivers.com/hin-daeng-hin-muang)
 - [IUCN SSC Shark Specialist Group habitat account](https://sharkrayareas.org/portfolio-item/hin-muang-hin-daeng-isra/)
 - [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-hin-daeng-hin-muang/)
 - [Indepth](https://www.idcphuket.com/scuba-diving/hin-daeng-ko-lanta-dive-site/)
 - [Phuket 101](https://www.phuket101.net/liveaboard-diving-in-phuket-surrounding-provinces/)
-- [Flip Flop Divers](https://www.flipflopdivers.com/hin-daeng-hin-muang)
 - [Thailand Aggressor itinerary](https://www.premierliveaboarddiving.com/assets/itineraries/Thai-Aggressor/South-Andaman.pdf#page=1)
 - [MV Philkade](https://www.philkade.com/content.php?page=diving-site-hin-daeng-hin-muang)
 - [Go Dive Lanta](https://www.godive-lanta.com/hin-deang-hin-muang)

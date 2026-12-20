@@ -1,5 +1,6 @@
 import { generator } from "../../../environment/terrain.js";
 import { point, forkSides } from "../colony-math.js";
+import { radialCups } from "./staghorn-coral.js";
 
 // Broad, interlocking Acropora at Losin. A dark encrusting foot holds
 // long axial branches with short, upward-facing daughter branches. All
@@ -45,15 +46,15 @@ export function antlers(detail, ring, branch) {
     const x = Math.cos(a) * r * (1.06 + 0.21 * shoulder),
       z = Math.sin(a) * r * (0.94 - 0.14 * shoulder);
     const base = point(0.38 * x, 0.01, 0.38 * z);
-    const tip = point(x, height, z);
+    const tip = point(x, height + r * 0.2 * shoulder, z);
     const shade = 0.78 + random() * 0.61;
     const width =
-      [0.048, 0.035, 0.03][detail] * (1 + 0.095 * Math.cos(i * 4.81));
+      [0.048, 0.035, 0.031][detail] * (1 + 0.135 * Math.cos(i * 4.81));
     const stem = branch(
       base,
       tip,
       width,
-      width * 0.49,
+      width * (0.4 + 0.08 * shoulder),
       0.18,
       shade,
       [3, 4, 5][detail],
@@ -64,7 +65,7 @@ export function antlers(detail, ring, branch) {
       const sweep = Math.sin(4.57 * i + 2.21 * j);
       const turn = a + j * 2.398 + random() * 0.57 + 0.46 * sweep;
       const len = 0.121 + random() * 0.138;
-      const span = len * (0.8 + 0.23 * sweep);
+      const span = len * (0.79 + 0.31 * sweep - 0.17 * shoulder);
       const dx = Math.cos(turn) * span,
         dz = Math.sin(turn) * span;
       const at = 0.849 - 0.113 * j + 0.042 * Math.sin(turn * 1.7);
@@ -72,20 +73,28 @@ export function antlers(detail, ring, branch) {
       const end = start
         .clone()
         .add(
-          point(dx + 0.084 * x, len * (1.21 - 0.17 * sweep), dz + 0.084 * z),
+          point(
+            dx + 0.084 * x,
+            len * (1.16 - 0.26 * sweep + 0.19 * shoulder),
+            dz + 0.084 * z,
+          ),
         );
       if (j >= twigs) continue;
+      const girth = width * (0.62 + 0.028 * j + 0.068 * sweep);
       const twig = branch(
         start,
         end,
-        width * 0.72,
-        width * 0.37,
+        girth,
+        girth * (0.43 - 0.067 * sweep),
         0.53,
         shade * 1.68,
         detail === 2 ? 4 : 3,
         true,
       );
       if (detail !== 2) continue;
+      // Tubular corallites crowd the exposed ends. Keep the lower joints
+      // open, leaving room for daughters to branch in different directions.
+      if (j < 3) radialCups(ring, twig, 0.6 * girth, turn, shade * 1.46);
       for (const s of forkSides) {
         // Vary terminal fork density without consuming the shared scaffold's
         // random sequence. Leave some lower twigs with only one daughter.
@@ -100,33 +109,21 @@ export function antlers(detail, ring, branch) {
           .add(
             point(
               dz * s * (0.49 + 0.17 * noise) + 0.11 * dx + 0.022 * x,
-              0.064 + len * 0.28 + 0.044 * noise,
+              0.058 + len * 0.24 + 0.044 * noise,
               -dx * s * (0.49 - 0.15 * noise) + 0.11 * dz + 0.023 * z,
             ),
           );
-        const terminal = branch(
+        const radius = girth * (0.58 + 0.067 * noise);
+        branch(
           p,
           q,
-          0.013,
-          0.007 + 0.0017 * noise,
+          radius,
+          radius * (0.45 + 0.081 * noise),
           0.88,
           shade * (2.15 + 0.29 * noise),
           3,
           true,
         );
-        if (j < 3 && s === 1 && noise > 0) {
-          const bud = terminal(0.48 + 0.13 * sweep);
-          const spur = bud
-            .clone()
-            .add(
-              point(
-                0.049 * Math.cos(turn + noise),
-                0.042 + 0.029 * noise,
-                0.049 * Math.sin(turn + noise),
-              ),
-            );
-          branch(bud, spur, 0.008, 0.0047, 0.94, shade * 2.24, 3, true);
-        }
       }
     }
   }

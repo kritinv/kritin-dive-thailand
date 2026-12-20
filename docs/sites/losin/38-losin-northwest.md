@@ -22,6 +22,8 @@ The [game preset](../../visibility.md) is **20 m**. The guide gives **20–30 m*
 
 Additional references from the site notes
 
+- [illustrated description of A. intermedia](https://www.vliz.be/imisdocs/publications/245731.pdf#page=65)
+- [A. grandis profile](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/)
 - [*Acropora hyacinthus* model reference](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-hyacinthus/?version=0.01)
 - [2020 survey of six coastal stations in the lower Gulf of Thailand](https://dmcrth.dmcr.go.th/attachment/dw/download.php?WP=rUqjMT0mqmMZG22DM7y04TyerPMjA20mqmuZAJ1CM5O0hJatrTDo7o3Q#page=1)
 - [Western Pacific field guide](https://ioc-westpac.org/wp-content/uploads/2022/09/Field-Guide-to-the-Jellyfish-of-Western-Pacific.pdf#page=117)

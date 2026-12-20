@@ -179,6 +179,10 @@ function supplementalNotes(texts, sites) {
   select([40], outer, /^The \[Thai Scuba gallery|^\[Seafari’s Hardeep/);
   // Keep regional habitat accounts with the sites they describe. Shape
   // references for widely used models come from the reef inventory below.
+  select([0, 4, 5], "reef", /^The \[FFESSM DORIS identification guide\]/);
+  select([0], "reef", /^A \[Richelieu photo report\]/);
+  select([4, 5], "reef", /^\[Local observations at the two pinnacles\]/);
+  select([38, 39], "reef", /^The \[Losin transect study\]/);
   select([0, 8], "reef", /^- \*\*Richelieu Rock and Shark Point\./);
   select([4, 5], "reef", /^- \*\*Hin Daeng and Hin Muang\./);
   select([6, 13], "reef", /^- \*\*Chumphon Pinnacle and White Rock\./);

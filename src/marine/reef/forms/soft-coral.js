@@ -31,7 +31,7 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
         ? 0.435
         : 0.335 + 0.05 * cos(seed);
   const fullness = fluffy ? 1.14 : tree ? 0.81 : spreading ? 1.05 : 0.96;
-  const lean = point(0.095 * sin(seed), 0, 0.07 * cos(seed));
+  const lean = point(0.107 * sin(seed), 0, 0.078 * cos(seed));
 
   // Fit the forks to the same curved centreline at every detail level.
   function along(base, axis, bow, t) {
@@ -78,47 +78,70 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
   const bow = point(0.043 * cos(seed), 0, 0.035 * sin(seed));
   const baseWidth = tree ? 0.081 : fluffy ? 0.116 : 0.103;
   const sections = [[0, baseWidth * 1.25, 0.22]];
+  if (detail === 2) sections.push([0.15, baseWidth * 0.93, 0.51]);
   if (detail) sections.push([0.28, baseWidth, 0.66]);
-  if (detail === 2) sections.push([0.5, baseWidth * 1.09, 0.86]);
+  if (detail === 2)
+    sections.push(
+      [0.51, baseWidth * 1.08, 0.8],
+      [0.66, baseWidth * 0.86, 0.89],
+    );
   sections.push([0.79, 0.074, 0.91], [1, 0.043, 1.08], [1.065, 0, 1.17]);
   shoot(foot, trunk, bow, [4, 7, 14][detail], sections, seed);
 
-  // A short terminal twig supports a cluster of folded buds. One lifted
-  // crown breaks the outline with eight cupped rays. Start the cup inside
-  // the bud so it stays attached when the material flexes the growing tips.
+  // Cupped crowns face away from the fork. Each carries
+  // a radial map of the eight pinnate tentacles. Their stems overlap
+  // at the joint, so we can spend those hidden end faces on the rim.
   function cluster(root, direction, width, phase) {
     const cap = root.clone().addScaledVector(direction, width);
-    branch(root, cap, 0.014 * fullness, 0.011 * fullness, 1.2, 1.48, 4, true);
+    branch(root, cap, 0.016 * fullness, 0.013 * fullness, 1.18, 1.48, 4);
     const side = direction.clone().cross(up).normalize();
     const front = side.clone().cross(direction);
     const buds = sin(phase * 5) < -0.68 ? 2 : sin(phase * 5) > 0.68 ? 4 : 3;
+    const open = sin(phase * 3.9) > 0.12 ? 3 : 2;
     for (let i = 0; i < buds; i++) {
       const a = phase + i * 2.39996;
-      const angle = i ? 0.69 + 0.24 * sin(a * 3.5) : 0.17;
+      const angle = i ? 0.89 + 0.27 * sin(a * 3.5) : 0.27;
       const stem = direction
         .clone()
         .multiplyScalar(cos(angle))
         .addScaledVector(side, sin(angle) * cos(a))
         .addScaledVector(front, sin(angle) * sin(a));
-      const r = fullness * ((fluffy ? 0.015 : 0.012) + 0.0025 * cos(2.1 * a));
+      const r = fullness * ((fluffy ? 0.015 : 0.012) + 0.0032 * cos(2.1 * a));
       const bud = cap
         .clone()
         .addScaledVector(stem, r * (2.43 + 0.51 * sin(a * 4)));
-      branch(cap, bud, 0.012 * fullness, r, 1.48, 1.87, 3, true);
-      if (i) continue;
+      branch(
+        cap,
+        bud,
+        0.012 * fullness,
+        r * 0.94,
+        1.18,
+        1.74,
+        i < 2 ? 4 : 3,
+        i >= open,
+      );
+      if (i >= open) continue;
       const right = stem.clone().cross(direction).normalize();
       const face = right.clone().cross(stem);
-      const rim = ring(16, undefined, (q) => {
+      const sides = i ? 8 : 16;
+      const rim = ring(sides, undefined, (q) => {
         const tip = (1 + cos(8 * q)) / 2;
-        const radius = r * (0.36 + tip * (1.19 + 0.29 * sin(3 * q + a)));
+        const radius = r * (1.88 + 0.53 * tip + 0.43 * sin(3 * q + a));
         const p = bud
           .clone()
           .addScaledVector(right, cos(q) * radius)
           .addScaledVector(face, sin(q) * radius)
-          .addScaledVector(stem, r * (0.75 + tip * (0.94 + 0.42 * cos(q + a))));
-        return [p.x, p.y, p.z, 1.74 + 1.1 * tip];
+          .addScaledVector(stem, r * (0.8 + 0.8 * tip + 0.58 * sin(2 * q + a)));
+        return [
+          p.x,
+          p.y,
+          p.z,
+          1.58 + 0.78 * tip,
+          0.5 + 0.5 * cos(q),
+          0.5 + 0.5 * sin(q),
+        ];
       });
-      ring(16, rim, () => [bud.x, bud.y, bud.z, 1.6], true);
+      ring(sides, rim, () => [bud.x, bud.y, bud.z, 1.51, 0.5, 0.5], true);
     }
   }
 
@@ -143,10 +166,9 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
 
     const envelope = [];
     if (detail) {
-      const stem = [
-        [0, 0.058, 0.58],
-        [0.48, 0.045, 0.94],
-      ];
+      const stem = [[0, 0.055, 0.45]];
+      if (detail === 2) stem.push([0.27, 0.048, 0.73]);
+      stem.push([0.48, 0.042, 0.94]);
       if (detail === 2) stem.push([0.76, 0.035, 1.01]);
       stem.push([1, 0.025 * fullness, 1.09], [1.07, 0, 1.18]);
       shoot(joint, axis, curve, detail === 2 ? 7 : 5, stem, a);
@@ -170,8 +192,8 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
         continue;
       }
       const arch = point(
-        0.017 * cos(b),
-        -0.024 + 0.008 * cos(2 * b),
+        0.022 * cos(b),
+        -0.031 + 0.013 * cos(2 * b),
         0.019 * sin(b),
       );
       const normal = sprig.clone().addScaledVector(up, 0.069).normalize();
@@ -181,22 +203,22 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
         const collar = ring(8, undefined, (q) => {
           const p = root
             .clone()
-            .addScaledVector(side, 0.023 * cos(q + b))
-            .addScaledVector(front, 0.023 * sin(q + b));
+            .addScaledVector(side, 0.019 * cos(q + b))
+            .addScaledVector(front, 0.019 * sin(q + b));
           return [p.x, p.y, p.z, 0.89];
         });
         const rim = ring(8, collar, (q) => {
           const a = q + b;
           const petal = cos(4 * q) + 0.21 * sin(3 * a + b);
-          const r = fullness * (0.046 + 0.026 * petal);
+          const r = fullness * (0.057 + 0.016 * petal);
           const p = tip
             .clone()
             .addScaledVector(side, r * cos(a))
             .addScaledVector(front, r * sin(a))
-            .addScaledVector(normal, fullness * (0.019 + 0.047 * petal));
+            .addScaledVector(normal, fullness * (0.028 + 0.039 * petal));
           return [p.x, p.y, p.z, 1.62 + 0.61 * petal];
         });
-        const centre = tip.clone().addScaledVector(normal, 0.041 * fullness);
+        const centre = tip.clone().addScaledVector(normal, 0.072 * fullness);
         ring(8, rim, () => [centre.x, centre.y, centre.z, 1.56], true);
         continue;
       }
@@ -206,8 +228,8 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
         arch,
         5,
         [
-          [0, 0.026, 1.02],
-          [0.63, 0.019, 1.19],
+          [0, 0.021, 0.76],
+          [0.63, 0.019, 1.12],
           [1, 0.016 * fullness, 1.3],
           [1.065, 0, 1.36],
         ],
@@ -227,7 +249,7 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
         cluster(
           origin,
           direction,
-          fullness * (0.037 + 0.009 * cos(3.4 * phase)),
+          fullness * (0.043 + 0.014 * cos(3.4 * phase)),
           phase,
         );
       }
@@ -266,7 +288,7 @@ export function softCoral(detail, ring, branch, siteIndex = -1) {
         return outline(
           angle,
           tipCentre,
-          extent + 0.105 * fullness,
+          extent + 0.127 * fullness,
           1.57 + 0.39 * sin(2 * angle),
         );
       });

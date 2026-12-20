@@ -1,3 +1,4 @@
+import { plumeSkin, plumeTexture } from "./soft-tissue.js";
 import { fillReef } from "./juvenile-colonies.js";
 import { magnificentBed } from "./forms/carpet-anemone.js";
 import { fireCoral } from "./forms/fire-coral.js";
@@ -994,7 +995,8 @@ function addCurrent(
   material.onBeforeCompile = (shader) => {
     shader.uniforms.reefTime = seconds;
     shader.uniforms.reefFlow = flow;
-    if (kind !== "fan" && kind !== "anemone") tissue(shader, kind);
+    if (kind === "tree") plumeSkin(shader);
+    else if (kind !== "fan" && kind !== "anemone") tissue(shader, kind);
     // Rotate the world current into each colony's tangent space. Project
     // out the normal so that a strong downflow doesn't pull tips through rock.
     const drift = `
@@ -1147,8 +1149,13 @@ function addCurrent(
         diffuseColor.rgb=mix(diffuseColor.rgb,growingEdge*(.67+.57*tissueHeight),tip*.43);
         `,
       );
-    } else if (kind === "whip" || kind === "soft" || kind === "fan") {
-      const flex = { whip: 1, soft: 0.35, fan: 0.3 }[kind];
+    } else if (
+      kind === "whip" ||
+      kind === "soft" ||
+      kind === "fan" ||
+      kind === "tree"
+    ) {
+      const flex = { whip: 1, soft: 0.35, fan: 0.3, tree: 0.39 }[kind];
       bend = `
         ${drift}
         float h=clamp(position.y,0.,1.45);
@@ -1157,6 +1164,17 @@ function addCurrent(
           flow*(.29+.11*sin(arc))+
           vec3(.068*sin(arc),-.012*force,.032*cos(arc*.8))*(.55+force));
         `;
+      if (kind === "tree") {
+        // Sample the same travelling wave on both sides of each fork.
+        // All levels share this displacement, including the narrow rim.
+        bend += `
+          float surge = sin(phase*1.38-4.6*h+dot(position.xz,vec2(5.4,-3.8)));
+          float reach = smoothstep(.075,.65,h);
+          float fold = reach*(.021+.026*force)*surge;
+          transformed.xz += fold*(position.xz+.72*flow.xz);
+          transformed.y += reach*(.011*surge-.033*(1.-force));
+        `;
+      }
       if (kind === "fan") {
         // Pressure across the sheet twists its free edges in opposite
         // directions. Use the existing twig texture to round the branches.
@@ -1443,8 +1461,10 @@ export function createCoral(scene, site, floor, random) {
   materials.set(montipora, materials.get(plateCoral));
   materials.set(galaxea, materials.get(boulderCoral));
   materials.set(cabbage, materials.get(plateCoral));
-  materials.set(leather, materials.get(softCoral));
-  materials.set(blackCoral, materials.get(softCoral));
+  const flexible = material.clone();
+  addCurrent(flexible, seconds, flow, "soft");
+  materials.set(leather, flexible);
+  materials.set(blackCoral, flexible);
   materials.set(scrolls, materials.get(plateCoral));
   if (!forest) {
     const branches = material.clone();
@@ -1471,7 +1491,8 @@ export function createCoral(scene, site, floor, random) {
     magnificentBed(site.index),
   );
   addCurrent(materials.get(seaWhip), seconds, flow, "whip");
-  addCurrent(materials.get(softCoral), seconds, flow, "soft");
+  materials.get(softCoral).map = plumeTexture();
+  addCurrent(materials.get(softCoral), seconds, flow, "tree");
   addCurrent(materials.get(boulderCoral), seconds, flow, "massive");
   for (const form of coralSpecies) {
     if (!types.includes(form)) continue;
