@@ -1,5 +1,6 @@
-import { MeshLambertMaterial } from "three";
+import { Color, MeshLambertMaterial } from "three";
 import { growReef } from "./reef-growth.js";
+import { crustDetail } from "./seabed-grains.js";
 
 // World-space projection keeps millimetre-scale pores the same size on
 // neighbouring colonies of very different sizes, including vertical faces.
@@ -17,6 +18,8 @@ export function outcropMaterial(images, bed, index) {
     shader.uniforms.lithic = { value: images.rock };
     shader.uniforms.liveSkin = { value: images.coralline };
     shader.uniforms.pitting = { value: images.grains };
+    shader.uniforms.microTile = { value: images.microAt(index) };
+    shader.uniforms.crustTone = { value: new Color(bed.crust) };
     shader.vertexShader =
       `
       uniform highp sampler3D reefField;
@@ -47,17 +50,20 @@ export function outcropMaterial(images, bed, index) {
       varying float reliefCoverage;
       uniform highp sampler3D reefField;
       uniform float crustCover, skinScale;
+      uniform vec3 crustTone;
+      ${crustDetail}
       uniform sampler2D lithic,liveSkin,pitting;
-      vec3 textureAt(sampler2D tile,vec3 p,vec3 w){
-        return texture2D(tile,p.yz).rgb*w.x+texture2D(tile,p.xz).rgb*w.y+texture2D(tile,p.xy).rgb*w.z;
+      vec4 textureAt(sampler2D tile,vec3 p,vec3 w){
+        return texture2D(tile,p.yz)*w.x+texture2D(tile,p.xz)*w.y+texture2D(tile,p.xy)*w.z;
       }
       // Offset adjacent rows and vary the centre and diameter of each cup.
       float calyx(vec2 p){
         p.x+=.5*mod(floor(p.y),2.);
         vec2 seed=fract(floor(p)*vec2(.161,.713)+floor(p.yx)*vec2(.737,.533));
-        vec2 v=fract(p)-.5+.18*(seed-.5);
-        float r=length(v)*(.86+.23*seed.x);
-        return smoothstep(.04,.34,r)*(1.-smoothstep(.35,.55,r))-.25*(1.-smoothstep(.01,.18,r));
+        vec2 v=fract(p)-.5+.27*(seed-.5);
+        float r=length(v)*(.96+.33*seed.x);
+        float lip=smoothstep(.045,.30,r)*(1.-smoothstep(.31,.49,r));
+        return lip*(.85+.29*seed.y)-.23*(1.-smoothstep(.01,.18,r));
       }
     ` +
       shader.fragmentShader
@@ -78,19 +84,26 @@ export function outcropMaterial(images, bed, index) {
           `
       #include <normal_fragment_maps>
       vec3 axis=normalize(normal*mat3(viewMatrix));
-      vec3 w=pow(abs(axis),vec3(4.));
-      w/=dot(w,vec3(1.));
       vec3 dx=dFdx(diveWorld),dy=dFdy(diveWorld);
+      // The interpolated normal still describes the original surface.
+      // At a displaced lip it can select an edge-on projection, stretching
+      // pores into stripes. Use the true face where the two disagree.
+      vec3 face=cross(dx,dy);
+      face/=max(length(face),1.e-12);
+      float fold=1.-smoothstep(.37,.86,abs(dot(axis,face)));
+      vec3 w=mix(axis*axis,face*face,.91*fold);
+      w*=w;
+      w/=dot(w,vec3(1.));
       float footprint=max(length(dx),length(dy));
       // Match the projection on exposed slabs so the seam disappears
       // where the thin flakes meet the side of the parent boulder.
       float slab=1.-smoothstep(.32,.72,crustCover);
-      vec3 stone=textureAt(lithic,diveWorld*mix(.71,.44,slab),w);
+      vec3 stone=textureAt(lithic,diveWorld*mix(.71,.44,slab),w).rgb;
       vec3 parent=diveWorld*skinScale+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
-      vec3 skin=textureAt(liveSkin,mix(diveWorld*.61+.015*sin(5.2*diveWorld.zxy),parent,slab),w);
-      vec3 chips=textureAt(pitting,diveWorld*1.26,w);
-      vec3 p=diveWorld*69.+.12*stone.gbr+.15*sin(29.*diveWorld.zxy);
-      float cells=dot(w,vec3(calyx(p.yz),calyx(p.xz),calyx(p.xy)))-.34;
+      vec3 skin=textureAt(liveSkin,mix(diveWorld*.61+.015*sin(5.2*diveWorld.zxy),parent,slab),w).rgb;
+      vec4 chips=textureAt(pitting,grainCoords(diveWorld),w);
+      vec3 p=diveWorld*76.+.12*stone.gbr+.37*sin(35.*diveWorld.zxy+19.*diveWorld.yzx);
+      float cells=dot(w,vec3(calyx(p.yz),calyx(p.xz),calyx(p.xy)))-.29;
       float fine=1.-smoothstep(.0015,.007,footprint);
       float mouths=cells*polyps*fine;
       // A broad, low-frequency exposure field leaves mineral faces
@@ -99,7 +112,9 @@ export function outcropMaterial(images, bed, index) {
       float coat=smoothstep(.39,.89,crustCover+.53*(bands.b-.49));
       vec3 tint=mix(vec3(1.),.22+2.88*skin*skin,coat*(.82-.64*polyps));
       float body=stone.g-.436+coat*.56*(skin.g-.37)+.34*(bands.g-.5);
-      float pits=chips.r+.65*chips.g-.32;
+      float microFade=(1.-smoothstep(1.25,3.7,length(vViewPosition)))*
+        (1.-smoothstep(-.65,-.06,diveWorld.y))*(1.-polyps);
+      float pits=(chips.r+.65*chips.g-.32)*(1.-microFade*.72);
       vec3 pattern=clamp(tint*(1.+2.19*body+.92*pits+1.57*mouths),vec3(.054),vec3(3.6));
       diffuseColor.rgb*=pattern*(.25+1.29*smoothstep(-.29,.81,axis.y));
       diffuseColor.rgb*=mix(vec3(1.34,1.15,.89),vec3(1.),coat);
@@ -119,6 +134,17 @@ export function outcropMaterial(images, bed, index) {
       float buds=(.65*branch+.35*tip)*(.58+.42*coat);
       diffuseColor.rgb*=mix(vec3(.83,.86,.89),vec3(1.52,1.32,1.06),buds);
       float bump=buds*.013+body*.008+pits*.0021+.0031*mouths+.0037*open+slab*mineral*.009;
+      if(microFade>.001){
+        vec3 q=poreCoords(diveWorld);
+        vec3 rockDx=dx*4.17,rockDy=dy*4.17;
+        vec3 structure=textureGrad(microTile,q.yz,rockDx.yz,rockDy.yz).rgb*w.x
+                     +textureGrad(microTile,q.xz,rockDx.xz,rockDy.xz).rgb*w.y
+                     +textureGrad(microTile,q.xy,rockDx.xy,rockDy.xy).rgb*w.z;
+        // Leave exposed faces between patches, especially on bare granite.
+        float settlement=.47*bands.g+.23*skin.g+.26*coat+.19*branch;
+        float colonies=smoothstep(.47,.80,settlement);
+        bump+=rockSkin(diffuseColor.rgb,chips,structure,crustTone,colonies,footprint,microFade);
+      }
       vec3 u=cross(dy,axis),v=cross(axis,dx);
       float area=dot(dx,u);
       vec3 slope=(u*dFdx(bump)+v*dFdy(bump))*sign(area)/max(1e-12,abs(area));

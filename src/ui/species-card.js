@@ -1,3 +1,5 @@
+import { defenseNote } from "../marine/fish/defense.js";
+import { canInflate } from "../marine/fish/puffer-inflation.js";
 import { fishIndex } from "./fish-index.js";
 import { localPhoto, photoRecord } from "./local-photos.js";
 import { photoFallbacks } from "./photo-fallbacks.js";
@@ -272,6 +274,11 @@ export function speciesCard(
     body.append(el("h2", "", "Field notes"), el("p", "", note.text));
     links.append(link("Field guide", note.url));
   }
+  const behavior = canInflate(taxon)
+    ? "A sudden water push nearby can make this fish swell up. Watch its fins slow as it recovers."
+    : defenseNote(name);
+  if (behavior)
+    body.append(el("h2", "", "Reaction in game"), el("p", "", behavior));
   if (real === "Recorded")
     body.append(
       el("p", "uncertain", "Reported here. Sighting frequency is unknown."),

@@ -56,7 +56,7 @@ The guide describes both directions through the chimney. This circuit uses the u
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. A tightly packed barracuda school fills a view, with separate passes by larger fish.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **21,330 swimmers**, **61 macro animals** and **3,276 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **21,330 swimmers**, **70 macro animals** and **3,628 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 7. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
@@ -71,5 +71,6 @@ The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes e
 - Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
 - Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+- Orange cup coral · [yellow feeding tentacles](https://www.aquariumofpacific.org/onlinelearningcenter/species/sun_coral)
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

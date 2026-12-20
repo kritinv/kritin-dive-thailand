@@ -23,6 +23,15 @@ function ribEnd(column, seed) {
   return 0.51 + Math.sin(3.4 * column + seed) * 0.095;
 }
 
+// The main stem and its daughter share a centre until the fourth near
+// ring. Both the shaded texture and the swept skeleton follow this curve.
+function ribU(column, t, seed, fork) {
+  const phase = seed + column * 2.37;
+  const arc = 0.013 * Math.sin(11 * t + phase) + 0.024 * t * Math.cos(phase);
+  const side = column % 2 ? 1 : -1;
+  return column / 8 + arc + (fork ? side * 0.148 * Math.max(0, t - 0.25) : 0);
+}
+
 // A pleated gorgonian. Fine interlocking branches are baked into its
 // curved membrane so the same delicate silhouette survives at every scale.
 export function fanTexture(siteIndex) {
@@ -60,109 +69,126 @@ export function fanTexture(siteIndex) {
       }
     }
   }
+  // A segment is shaded once across its width. Prevent a twig crossing
+  // from carving a dark groove in the centre of the supporting branch.
   function stroke(a, b, radius, brightness) {
-    const [x, y] = a,
-      dx = b[0] - x,
-      dy = b[1] - y;
-    const steps = Math.ceil(1.5 * Math.hypot(dx, dy));
-    for (let k = 0; k < steps; k++) {
-      const cx = 2 * (x + (dx * k) / steps),
-        cy = 2 * (y + (dy * k) / steps);
-      const r = radius * (1.61 + 0.52 * grain());
-      for (let j = Math.floor(cy - r); j <= cy + r; j++) {
-        if (j < 0 || j >= h) continue;
-        for (let i = Math.floor(cx - r); i <= cx + r; i++) {
-          if (i < 0 || i >= w) continue;
-          const d = ((i - cx) ** 2 + (j - cy) ** 2) / (r * r);
-          if (d > 1) continue;
-          const n = (j * w + i) * 4;
-          const c = Math.min(
-            255,
-            (1 - d * 0.68) * brightness + grain() * (spotted ? 5 : 32),
-          );
-          pixels[n] = c;
-          pixels[n + 1] = c * (spotted ? 0.91 : 0.72 + grain() * 0.28);
-          pixels[n + 2] = c * (spotted ? 1 : peach ? 0.93 : 0.78);
-          pixels[n + 3] = 255;
-        }
+    const x = 2 * a[0],
+      y = 2 * a[1];
+    const dx = 2 * b[0] - x,
+      dy = 2 * b[1] - y;
+    const inv = 1 / Math.max(0.01, dx * dx + dy * dy);
+    const r = 2 * radius;
+    const x0 = Math.max(0, Math.ceil(x + Math.min(0, dx) - r));
+    const x1 = Math.min(w - 1, x + Math.max(0, dx) + r);
+    const y0 = Math.max(0, Math.ceil(y + Math.min(0, dy) - r));
+    const y1 = Math.min(h - 1, y + Math.max(0, dy) + r);
+    for (let j = y0; j <= y1; j++) {
+      for (let i = x0; i <= x1; i++) {
+        const t = Math.min(1, Math.max(0, ((i - x) * dx + (j - y) * dy) * inv));
+        const d = ((i - x - dx * t) ** 2 + (j - y - dy * t) ** 2) / (r * r);
+        if (d > 1) continue;
+        const n = (j * w + i) * 4;
+        const c = Math.min(
+          255,
+          (1 - d * 0.67) * brightness + grain() * (spotted ? 5 : 24),
+        );
+        if (pixels[n] > c) continue;
+        pixels[n] = c;
+        pixels[n + 1] = c * (spotted ? 0.91 : 0.8 + grain() * 0.2);
+        pixels[n + 2] = c * (spotted ? 1 : peach ? 0.93 : 0.77);
+        pixels[n + 3] = 255;
       }
     }
   }
-  function tendril(p, angle, length, radius, level) {
-    let heading = angle;
-    for (let k = 0; k < length; k++) {
-      heading += (random() - 0.5) * 0.42 - 0.095 * (heading - angle);
-      const q = [p[0] + 7 * Math.sin(heading), p[1] + 7 * Math.cos(heading)];
-      const r = radius * (1.1 - (0.55 * k) / length);
-      // Hin Wong's dark skeleton carries small light polyps on its outer
-      // branchlets. Keep the dots distinct when seen from close up.
-      stroke(
-        p,
-        q,
-        r,
-        spotted ? 4 + level * 4 : 143 + level * 28 + random() * 40,
-      );
-      if (spotted && level > 0 && (k + 1 >= length || random() < 0.49)) {
-        const side = random() < 0.5 ? -1 : 1;
-        const x = q[0] + side * r * Math.cos(heading);
-        const y = q[1] - side * r * Math.sin(heading);
-        stroke([x, y], [x, y + 1], 1.75 + random() * 1.55, 245);
+  // Annella-like, elongated openings and small polyps along branchlets.
+  // Shape reference only: https://www.vliz.be/imisdocs/publications/376279.pdf#page=158
+  // The sheet is a radial projection. Divide a growing ray when there is
+  // room for another, and fuse the neighbouring rays at uneven intervals.
+  // A shorter group leaves a notch in the rim, never an isolated tip.
+  const count = spotted ? 88 : peach ? 160 : 148;
+  const rays = Array.from({ length: count }, (_, i) => {
+    const x = 26 + ((i + 0.28 + random() * 0.42) * (width - 52)) / count;
+    const age =
+      i % 2 ? 0.29 + random() * 0.48 : i % 4 ? 0.08 + random() * 0.18 : 0;
+    const edge =
+      0.897 +
+      0.042 * Math.sin(0.041 * x + seed) +
+      0.029 * Math.sin(0.105 * x) +
+      0.053 * random();
+    const wound = Math.max(0, Math.cos(x * 0.026 + seed) - 0.915);
+    return {
+      x,
+      parent: i % 2 ? i - 1 : i - 2,
+      split: age * height,
+      end: height * (edge - 1.48 * wound),
+      scale: 0.87 + random() * 0.31,
+      point: null,
+    };
+  });
+  for (let y = 0; y < height; y += 6) {
+    let previous;
+    const f = y / height;
+    for (const ray of rays) {
+      if (y < ray.split || y > ray.end) {
+        if (y > ray.end) previous = null;
+        continue;
       }
-      if (!spotted && level === 2 && bud() < 0.29) {
-        const reach = (bud() < 0.5 ? -1 : 1) * (0.74 * r + 0.34);
+      const { x, point } = ray;
+      const lean =
+        Math.sin(0.036 * x + f * 14 + seed) * 5 +
+        Math.cos(35 * f + 0.09 * x) * 2.4;
+      const q = [x + lean + random() * 2.8, y + random() * 5.5];
+      const r = ray.scale * (1.01 + 3.7 * (1 - f) ** 3);
+      const value = spotted ? 9 : 120 + f * 60 + random() * 34;
+      if (point) stroke(point, q, r, value);
+      else if (y === 0) stroke([q[0], 0], q, 16, spotted ? 6 : 128);
+      else stroke(rays[ray.parent].point, q, r, value);
+
+      if (previous && point && previous.point && random() < 0.48) {
+        const backwards = random() < 0.45;
+        const start = backwards ? point : previous.point;
+        const end = backwards ? previous.next : q;
+        const mid = [
+          (start[0] + end[0]) * 0.5 + random() * 3 - 1.5,
+          (start[1] + end[1]) * 0.5 + random() * 5 - 2.5,
+        ];
+        stroke(start, mid, r * 0.84, value);
+        stroke(mid, end, r * 0.79, value);
+      }
+      if (f > 0.12 && bud() < (spotted ? 0.21 : 0.47)) {
+        const side = bud() < 0.5 ? 1 : -1;
         polyp(
-          q[0] + Math.cos(heading) * reach,
-          q[1] - Math.sin(heading) * reach,
-          1.2 + bud() * 1.2,
+          q[0] + side * r * 0.89,
+          q[1],
+          spotted ? 1.55 + bud() * 1.5 : 0.85 + bud() * 0.93,
         );
       }
-      if (level < 2 && k % 3 === 1) {
-        const side = random() < 0.5 ? -1 : 1;
-        tendril(
-          q,
-          heading + side * (0.57 + random() * 0.69),
-          4 + random() * 6,
-          r * 0.73,
-          level + 1,
-        );
-      }
-      p = q;
+      ray.next = q;
+      previous = ray;
     }
+    for (const ray of rays) if (ray.next) ray.point = ray.next;
   }
-  const stems = spotted ? 14 : peach ? 24 : 18 + Math.round(3 * Math.cos(seed));
-  for (let i = 0; i < stems; i++) {
-    const x = ((i + 0.27 + random() * 0.46) * width) / stems;
-    tendril(
-      [x, 38 + random() * 18],
-      (random() - 0.5) * 0.11,
-      46 + random() * 16,
-      peach ? 5.05 : 4.38,
-      0,
-    );
-    stroke([x, 0], [x, 62], 17, spotted ? 3 : 120);
-  }
-  // The central strokes meet the 3D ribs at precisely the same UVs.
-  // The ribs taper to smaller branches rather than ending in cut stubs.
+  // Let the main veins taper into the mesh beyond their raised axes.
   for (const column of ribs) {
-    const x = (column * width) / 8;
-    const end = height * ribEnd(column, seed);
-    for (let y = 0; y < end; y += 6) {
-      const t = y / end;
-      stroke([x, y], [x, y + 6], 9.5 - 6.4 * t, spotted ? 11 : 131 + 70 * t);
+    for (const fork of [false, true]) {
+      const start = fork ? 0.25 : 0;
+      const end = fork ? 0.64 : ribEnd(column, seed) + 0.145;
+      let p = [ribU(column, start, seed, fork) * width, start * height];
+      for (let y = p[1] + 4; y <= height * end; y += 4) {
+        const t = y / height;
+        const q = [ribU(column, t, seed, fork) * width, y];
+        const radius = 1.1 + ((fork ? 4.2 : 10.5) * (end - t)) / (end - start);
+        stroke(p, q, radius, spotted ? 11 : 173 + 72 * t);
+        p = q;
+      }
     }
   }
   // Preserve open gaps between branchlets. Colour the clear texels so
   // a distant mip level averages the local pigment instead of black.
   for (let y = 0; y < h; y++) {
-    const edge = 32 + 16 * Math.cos(0.06 * y) + 10 * Math.sin(0.19 * y);
     for (let x = 0; x < w; x++) {
       const n = (y * w + x) * 4;
-      if (
-        x < edge ||
-        x > w - 64 + edge ||
-        y > h - 24 - 18 * Math.cos(x * 0.065)
-      )
-        pixels[n + 3] = 0;
+
       if (!pixels[n + 3]) {
         pixels[n] = spotted ? 44 : 183;
         pixels[n + 1] = spotted ? 43 : 155;
@@ -227,22 +253,34 @@ export function seaFan(detail, siteIndex) {
   // edge of a fan. Sample the sheet vertices so the two surfaces share
   // their arc, growth direction and current animation without extra draws.
   if (detail) {
-    const sides = detail === 2 ? 6 : 4;
-    for (const column of ribs) {
-      const u = column / 8;
-      const steps = Math.round(rows * ribEnd(column, seed));
+    function rib(column, fork) {
+      const sides = fork ? 3 : detail === 2 ? 5 : 4;
+      const start = fork ? rows / 4 : 0;
+      const steps = fork ? rows / 2 : Math.round(rows * ribEnd(column, seed));
       let previous;
-      for (let row = 0; row <= steps; row++) {
+      for (let row = start; row <= steps; row++) {
         const t = row / rows;
-        const centre = surface(u, t);
-        const tangent = surface(u, t + 0.01)
-          .sub(surface(u, t - 0.01))
+        const u = ribU(column, t, seed, fork);
+        // Interpolate along the actual row of the folded sheet. Evaluating
+        // its smooth function directly can leave the rib floating above it.
+        const col = Math.floor(u * columns);
+        const first = row * (columns + 1) + col;
+        const centre = new Vector3()
+          .fromArray(positions, 3 * first)
+          .lerp(
+            new Vector3().fromArray(positions, 3 * (first + 1)),
+            u * columns - col,
+          );
+        const tangent = surface(ribU(column, t + 0.01, seed, fork), t + 0.01)
+          .sub(surface(ribU(column, t - 0.01, seed, fork), t - 0.01))
           .normalize();
         const side = new Vector3(tangent.y, -tangent.x, 0).normalize();
         const front = side.clone().cross(tangent);
         const radius =
-          0.002 + (column === 4 ? 0.027 : 0.017) * (1 - row / steps);
-        const first = positions.length / 3;
+          0.0015 +
+          (fork ? 0.008 : column === 4 ? 0.027 : 0.017) *
+            (1 - (row - start) / (steps - start));
+        const ring = positions.length / 3;
         for (let i = 0; i < sides; i++) {
           const a = (2 * Math.PI * i) / sides;
           const p = centre
@@ -250,20 +288,24 @@ export function seaFan(detail, siteIndex) {
             .addScaledVector(side, radius * cos(a))
             .addScaledVector(front, radius * sin(a));
           vertex(p, u, t, 0.62 + 1.94 * t);
-          if (row) {
+          if (row > start) {
             const j = (i + 1) % sides;
             indices.push(
               previous + i,
-              first + i,
-              first + j,
+              ring + i,
+              ring + j,
               previous + i,
-              first + j,
+              ring + j,
               previous + j,
             );
           }
         }
-        previous = first;
+        previous = ring;
       }
+    }
+    for (const column of ribs) {
+      rib(column, false);
+      if (detail === 2) rib(column, true);
     }
   }
   const geometry = new THREE.BufferGeometry();

@@ -14,6 +14,30 @@ const territories = {
   "Halfmoon triggerfish": [0.29, 3.2, 2.4, 4, 1],
 };
 
+// These fish use defensive spines on contact. A passing pressure wave
+// cannot sting the player. Damage is an arcade value, not venom potency.
+const spines = new Map([
+  ["Zebra lionfish", 6],
+  ["Plaintail turkeyfish", 6],
+  ["Raggy scorpionfish", 6],
+  ["Yellowfin scorpionfish", 6],
+  ["Tasselled scorpionfish", 6],
+  ["False stonefish", 6],
+  ["Estuarine stonefish", 9],
+  ["Reef stonefish", 9],
+]);
+const sergeant = "Indo-Pacific sergeant";
+const rush = [0.44, 1.95, 1.94, 0, 0];
+
+export function defenseNote(name) {
+  if (spines.has(name))
+    return "A close hand strike can catch a spine and cost HP. A water pulse from farther away is harmless to you.";
+  if (name === sergeant)
+    return "A guard near the reef may dart at you once, then turn back to its patch.";
+  if (territories[name])
+    return "A threatened fish can turn and charge. Swim sideways to dodge the rush or leave its territory.";
+}
+
 const flight = {
   damsel: 1.48,
   wrasse: 1.18,
@@ -22,10 +46,15 @@ const flight = {
   batfish: 0.67,
 };
 export function reaction(species) {
-  const territory = territories[species.name];
+  const territory =
+    species.name === sergeant ? rush : territories[species.name];
   return {
     territory,
-    scatter: territory ? 0.34 : (flight[species.gait?.[0]] ?? 1),
+    scatter: spines.has(species.name)
+      ? 0.22
+      : territory
+        ? 0.34
+        : (flight[species.gait?.[0]] ?? 1),
   };
 }
 
@@ -107,7 +136,15 @@ export function createDefense(floor, collide) {
     )
       return false;
     lastStrike = pulse.id;
-    event = { kind: "hit", name, damage: 0, message: name + " · Hit" };
+    const damage = spines.get(name);
+    event = damage
+      ? {
+          kind: "sting",
+          name,
+          damage,
+          message: name + " · Spine contact −" + damage + " HP",
+        }
+      : { kind: "hit", name, damage: 0, message: name + " · Hit" };
     return true;
   }
 
@@ -147,6 +184,10 @@ export function createDefense(floor, collide) {
         pulse.id !== a.pulse &&
         hit(pulse, a.position, diver, a.size, 0.053)
       ) {
+        if (a.rush) {
+          escape(time);
+          return;
+        }
         a.pulse = pulse.id;
         a.counters--;
         phase(a.counters ? "recover" : "flee", time);
@@ -161,7 +202,7 @@ export function createDefense(floor, collide) {
     if (a.phase === "display") {
       goal.copy(diver);
       // Give the diver time to see the turn and release another sweep.
-      if (elapsed > 1.31) {
+      if (elapsed > (a.rush ? 0.32 : 1.31)) {
         phase("lunge", time);
         a.aim.copy(diver);
       } else pace = distance < 1.22 ? -0.72 : 0.13;
@@ -169,7 +210,18 @@ export function createDefense(floor, collide) {
       // Commit to the original line of attack. Lateral motion can dodge it.
       goal.copy(a.aim);
       pace = speed * min(1, 0.44 + elapsed * 3.7);
-      if (
+      if (a.rush) {
+        // A single short feint ends outside the diver's mask. Guards
+        // never enter the triggerfish bite, defeat or removal states.
+        if (
+          distance < 0.42 ||
+          elapsed > 0.83 ||
+          a.position.distanceTo(a.aim) < 0.18
+        ) {
+          phase("return", time);
+          pace = 0;
+        }
+      } else if (
         distance < 0.34 + 0.5 * a.size &&
         time >= nextBite &&
         freePath(a.position, diver)
@@ -232,6 +284,14 @@ export function createDefense(floor, collide) {
     if (actor || time < quietUntil || diver.y > -0.16) return;
     const [threshold, radius, , , counters] = group.response.territory;
     const size = group.fish[index].size;
+    const guarding = group.species.name === sergeant;
+    // Only occasional members near the bottom are territorial. Keep the
+    // rest with the school, even when several are struck by the same wave.
+    if (
+      guarding &&
+      (index % 4 || point.y - floor(point.x, point.z) > 1.8 || event)
+    )
+      return;
     if (
       point.distanceToSquared(diver) > radius * radius ||
       !hit(pulse, point, diver, size, threshold)
@@ -242,6 +302,7 @@ export function createDefense(floor, collide) {
       index,
       size,
       counters,
+      rush: guarding,
       yaw,
       pitch,
       bank: 0,
@@ -255,11 +316,15 @@ export function createDefense(floor, collide) {
       lane: point.clone(),
       aim: point.clone(),
     };
-    announce("warning", "Charging · Push again or swim away");
+    announce(
+      "warning",
+      guarding ? "Guarding the reef" : "Charging · Push again or swim away",
+    );
   }
 
   return {
     begin,
+    freePath,
     strike,
     engage,
     get actor() {

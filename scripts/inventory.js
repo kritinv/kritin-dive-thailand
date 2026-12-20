@@ -51,6 +51,7 @@ const forms = [
   "Sea whip",
   "Massive coral",
   "Black coral",
+  "Orange cup coral",
 ];
 const total = (counts) =>
   [...counts.values()].reduce((n, count) => n + count, 0);

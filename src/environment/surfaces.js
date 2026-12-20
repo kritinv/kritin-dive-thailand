@@ -65,7 +65,7 @@ import corallineUrl from "../../assets/textures/coralline.jpg";
 import sandUrl from "../../assets/textures/sand.jpg";
 import normalUrl from "../../assets/textures/rock-normal.jpg";
 import { generator } from "./terrain.js";
-import { seabedGrains } from "./seabed-grains.js";
+import { crustDetail, seabedGrains } from "./seabed-grains.js";
 import { reefShade } from "./reef-shade.js";
 
 // Bake a periodic height field once. Long joints change bearing in steps,
@@ -393,6 +393,7 @@ export async function loadSurfaces(progress, loader = new T.TextureLoader()) {
     coralline,
     strata,
     micro,
+    microAt: (index) => micro.get(microLayer(index)),
     prepare,
     fractures: fractureMap(),
     grains: seabedGrains(),
@@ -450,7 +451,7 @@ export function cover(material, images, ground = false, index) {
     shader.uniforms.crustTone = { value: pigment(bed.crust) };
     shader.uniforms.sediment = { value: pigment(bed.sand) };
     shader.uniforms.stratum = { value: images.strata.get(detailLayer(index)) };
-    shader.uniforms.microTile = { value: images.micro.get(microLayer(index)) };
+    shader.uniforms.microTile = { value: images.microAt(index) };
     shader.uniforms.reefCover = { value: bed.cover };
     shader.uniforms.rockJoints = { value: joints };
     shader.uniforms.growthScale = {
@@ -568,7 +569,7 @@ export function cover(material, images, ground = false, index) {
       uniform float growthScale;
       uniform float looseDeposit;
       uniform sampler2D stratum;
-      uniform sampler2D microTile;
+      ${crustDetail}
       uniform sampler2D stonePhoto;
       uniform sampler2D stoneNormal;
       uniform sampler2D reefCrust;
@@ -788,7 +789,7 @@ export function cover(material, images, ground = false, index) {
         float submerged=1.-smoothstep(-.65,-.06,diveWorld.y);
         float microFade=submerged*(1.-smoothstep(1.25,3.7,viewRange));
         if(microFade>.001){
-          vec3 grainPos=diveWorld*1.09+.047*surfacePatch+.028*sin(diveWorld.yzx*3.6);
+          vec3 grainPos=grainCoords(diveWorld);
           vec4 detail=reefSample(bedGrains,grainPos,rockDx*1.09,rockDy*1.09,mixWeights);
           float loose=microFade*(1.-blend)*smoothstep(.24,.53,surfacePatch.r+.12*looseDeposit);
           float fragmentTone=detail.g-128./255.;
@@ -797,17 +798,16 @@ export function cover(material, images, ground = false, index) {
           // Fluted encrustations occur in patches, leaving exposed ledges
           // between them. Occluded centres stay dark under a torch.
           float habitat=smoothstep(.35,.63,coat.r*.49+surfacePatch.b*.51+.17*reefCover);
-          float colonies=habitat*blend*microFade*(.55+.45*colonyMask);
-          vec3 shellTint=mix(vec3(.65,.57,.42),crustTone*1.2,.51*surfacePatch.g);
-          diffuseColor.rgb=mix(diffuseColor.rgb,shellTint,detail.b*colonies*.82);
-          diffuseColor.rgb*=1.-.87*detail.a*colonies;
-          relief+=colonies*(.008*detail.b-.003*detail.a);
-          vec3 point=diveWorld*4.17+.027*surfacePatch;
+          float colonies=habitat*(.55+.45*colonyMask);
+          vec3 point=poreCoords(diveWorld);
           vec3 structure=reefDetail(microTile,point,rockDx*4.17,rockDy*4.17,mixWeights);
+          float footprint=max(length(rockDx),length(rockDy));
+          relief+=rockSkin(diffuseColor.rgb,detail,structure,crustTone,
+                           colonies,footprint,blend*microFade);
           float height=structure.r-.50;
           float pores=structure.g-.46;
           float grainsTone=structure.b-.50;
-          float amount=microFade*mix(mix(.24,.92,looseDeposit),1.,blend);
+          float amount=microFade*mix(.24,.92,looseDeposit)*(1.-blend);
           float shadow=clamp(.78*height-.58*pores+.35*grainsTone,-.46,.53);
           diffuseColor.rgb*=1.+amount*shadow;
           relief+=amount*(.00155*height-.00065*pores+.00023*grainsTone);

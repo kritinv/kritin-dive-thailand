@@ -29,6 +29,37 @@ function crown(a, t) {
   );
 }
 
+// Short upright branchlets crowd the top of each radial arm. Grow these
+// from the actual curved axis, including on the outward-reaching fringe.
+// A four-sided lip and a recessed centre cost just 12 triangles per shoot.
+function comb(ring, stem, angle, seed, edge) {
+  const count = edge || sin(seed * 5.33) > -0.44 ? 2 : 1;
+  for (let j = 0; j < count; j++) {
+    const phase = seed * 2.39996 + j * Math.PI;
+    const root = stem(0.32 + j * 0.29 + 0.065 * sin(phase * 5));
+    const direction = angle + (j ? -1 : 1) * (1.19 + 0.72 * cos(phase));
+    const reach = 0.029 + 0.013 * sin(phase * 3);
+    const height = (edge ? 0.052 : 0.041) + 0.013 * cos(phase * 4);
+    const radius = 0.011 + 0.0027 * sin(phase * 7);
+    const x = root.x + reach * cos(direction);
+    const y = root.y + height;
+    const z = root.z + reach * sin(direction);
+    const base = ring(4, undefined, (v) => [
+      root.x + radius * cos(v + phase),
+      root.y,
+      root.z + radius * sin(v + phase),
+      0.59 + 0.18 * sin(v + direction),
+    ]);
+    const lip = ring(4, base, (v) => [
+      x + radius * 0.58 * cos(v + phase),
+      y + radius * 0.15 * cos(v + direction),
+      z + radius * 0.58 * sin(v + phase),
+      2.33 + 0.49 * sin(phase + v) + (edge ? 0.35 : 0),
+    ]);
+    ring(4, lip, () => [x, y - radius * 0.36, z, 0.31], true);
+  }
+}
+
 export function tableAcropora(detail, ring, branch) {
   const n = [13, 32, 92][detail];
   let last;
@@ -94,6 +125,7 @@ export function tableAcropora(detail, ring, branch) {
     foot.y -= 0.015;
     const w = [0.038, 0.026, 0.016][detail] * (1 + 0.16 * sin(i * 6.89));
     stem = branch(foot, tip, w, w * 0.46, 0.6, light, 3, true);
+    if (detail === 2) comb(ring, stem, lean, i, false);
   }
   if (!detail) return;
   for (let i = 0; i < 60; i += detail === 2 ? 1 : 5) {
@@ -110,5 +142,6 @@ export function tableAcropora(detail, ring, branch) {
     tip.y += (fork ? 0.047 : 0.019) + 0.017 * cos(7 * a);
     const w = fork ? 0.011 : 0.017;
     stem = branch(foot, tip, w, w * 0.51, 0.89, 1.91 + 0.21 * sin(i), 3, true);
+    if (detail === 2) comb(ring, stem, angle, i + 180, true);
   }
 }

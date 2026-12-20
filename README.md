@@ -26,6 +26,8 @@ Hold **Tab** for a live map preview. Release it to close. Press **T** or click t
 
 Open **F → What to see** to browse likely highlights first. The [sighting labels](docs/sightings.md) refer to real observations. The game starts in Showcase at full density. **/** finds wildlife on the current dive. Choose a result to jump to it. Gold brackets follow a visible subject for up to five seconds. A species can be absent or obscured. **Z** widens the view again.
 
+Use **X** near a puffer to see it inflate and gradually recover. Porcupinefish also raise their spines. A reef sergeant can dart out and retreat. Direct contact with a spiny fish can cost health. These interactions are simulated. Give wildlife space on real dives.
+
 Click or tap a fish to pause and log it. Open **Fish log** with **Shift + J** or from Wildlife and Dive log. Search common names, scientific names and aliases. **This site** includes simulated encounters. **Seen** combines your own inspections and photos on this device. Browsing the index does not log a sighting. Jump to a subject from its card when it occurs on this dive.
 
 The [photo register](docs/photographs.csv) includes authors, original records and licenses. The [full checklist](docs/field-log.csv) cross-references the [Fishipedia and Thai Scuba records](docs/thailand-habitats.md), local photos and model placements. A country listing alone never causes a fish to spawn. Reference-only entries include freshwater species. See [the new reef profiles](docs/reef-specialists.md) for model details.
@@ -112,7 +114,7 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Hardeep descent line, wartime remnants and ray | 7, 8 and 9 |
 | Ran Ped western garden, arch, fan wall and black coral thicket | 6, 7, 8 and 9 |
 | Change swim speed | R cycles 1×, 2×, 4× and 8× |
-| Dive scooter | Hold Shift underwater to deploy. Steer by looking around, add power with W and brake with S. Release Shift to stow it. |
+| Dive scooter | Hold Shift underwater to cruise. Add W for full boost, steer by looking around and brake with S. The game uses 10× travel speed or 16× when R is set to 8×. Hold Shift with E or Q for a straight boosted ascent or descent. Release Shift to stow it. |
 | Bubble rings | Press . underwater to blow a ring. Push through it with X to scatter the bubbles. |
 | Share this spot | Y or Copy dive link |
 | Set wildlife, month, density, water clarity, current, buoyancy and light | F |

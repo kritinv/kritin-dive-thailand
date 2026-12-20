@@ -7,6 +7,8 @@ import { TAU, up } from "./colony-math.js";
 // band on the wall groups neighbouring patches into a single colour family.
 const beds = {
   3: [8, 0xa63720, 0xd7742d, 0x922f31],
+  7: [0.58, 0xbd5018, 0xc84611, 0xe99b28],
+  28: [0.89, 0xe68821, 0xaa3a15, 0xf29b19],
   6: [0.35, 0x953a1b, 0xb96339, 0x793d31],
   21: [0.51, 0xe8a653, 0xcc571e, 0x9d3b13],
   23: [1.38, 0xffbb29, 0xde5616, 0xf0981d],
@@ -25,6 +27,8 @@ export function wallGrowth(scene, id) {
   if (!beds[id]) return [];
   const [abundance, ...palette] = beds[id];
   const random = generator(280177 + id);
+  const cupsOnly = id === 28 || id === 7;
+  const hasCups = cupsOnly || id === 23 || id === 41 || id === 42;
   const terrain = [],
     walls = [];
   let floorSamples = 0,
@@ -48,7 +52,8 @@ export function wallGrowth(scene, id) {
     const { position, normal } = attribs;
     const indices = mesh.geometry.index.array;
     const list = face ? walls : terrain;
-    const limit = id === 3 ? 670 : id === 23 ? 2850 : face ? 1250 : 1350;
+    const limit =
+      id === 7 ? 176 : id === 3 ? 670 : id === 23 ? 2850 : face ? 1250 : 1350;
     let quota = random();
     for (let i = 0; i < indices.length; i += 3) {
       const ia = indices[i],
@@ -72,7 +77,7 @@ export function wallGrowth(scene, id) {
       n.divideScalar(twiceArea);
       if (n.dot(origin.fromBufferAttribute(normal, ia)) < 0) n.negate();
       // Leave sand and sunlit flat tops to the reef builders.
-      if (!face && n.y > 0.94) continue;
+      if (cupsOnly ? n.y >= 0.64 : !face && n.y > 0.94) continue;
       quota += 0.5 * twiceArea * abundance * (face && id !== 3 ? 2.65 : 1);
       while (quota >= 1) {
         quota--;
@@ -109,12 +114,23 @@ export function wallGrowth(scene, id) {
         const tint = new Color(
           palette[tone < -0.39 ? 0 : tone > 0.5 ? 1 : 2],
         ).multiplyScalar(0.72 + random() * 0.53);
+        // Sample steep sides and ceilings for sun corals. Keep the reservoir
+        // sequence independent of the form so other wall patches stay put.
+        const cup =
+          hasCups &&
+          !spray &&
+          n.y < 0.64 &&
+          (cupsOnly || tone < -0.21 || n.y < -0.24);
+        if (cup) {
+          tint.setHex(tone < 0 ? 0xd05b1a : 0xe88028);
+          size.multiplyScalar(0.44);
+        }
         list[slot] = {
           p,
           tint,
           transform: new Matrix4().compose(p, rotation, size),
-          scale,
-          speciesIndex: spray ? 0 : 3,
+          scale: cup ? scale * 0.44 : scale,
+          speciesIndex: cup ? 10 : spray ? 0 : 3,
           distance: 0,
           crust: !spray,
         };

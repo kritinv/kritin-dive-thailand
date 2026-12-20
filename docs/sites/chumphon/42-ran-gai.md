@@ -18,6 +18,7 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **3–10 m**
 
 Additional references from the site notes
 
+- [Thailand's guide to Ran Ped and Ran Gai](https://thailand.go.th/public/guide-book-detail/001_02_324)
 - [Freedom Dive](https://www.freedomdive.com/th/dive_location/ranped-rankai)
 - [regional tourism guide, page 38](https://www.visitsoutheastasia.travel/wp-content/uploads/2019/11/asean-connectivity.pdf#page=38)
 - [Asia Dive Site](https://www.asiadivesite.com/thailand-dive-sites/chumphon/ran-gai-ran-bped.php)
@@ -61,7 +62,7 @@ Thai Scuba reports a rise from about 20 m to 10 m. Operators distinguish the hea
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Shared island evidence supports mixed reef activity. The cave footage gives no independent school count.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **27,807 swimmers**, **59 macro animals** and **8,856 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **27,807 swimmers**, **72 macro animals** and **9,977 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 42. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
@@ -76,6 +77,7 @@ The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes e
 - Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
 - Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+- Orange cup coral · [yellow feeding tentacles](https://www.aquariumofpacific.org/onlinelearningcenter/species/sun_coral)
 
 ## Pending checks
 

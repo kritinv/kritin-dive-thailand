@@ -75,6 +75,7 @@ record([23], "Regular", "Soft coral");
 record([24], "Recorded", "Anemone");
 record([41], "Regular", "Anemone");
 record([41], "Recorded", "Black coral");
+record([28, 41, 42], "Recorded", "Orange cup coral");
 record([41], "Recorded", "Pink anemonefish", "Sea fan");
 record([25, 28, 33], "Recorded", "Branching coral");
 record([26], "Regular", "Sea fan", "Giant moray");

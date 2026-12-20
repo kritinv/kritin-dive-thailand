@@ -22,6 +22,7 @@ The [game preset](../../visibility.md) is **25 m**. The guide gives **15–30 m*
 
 Additional references from the site notes
 
+- [the Similans](https://www.thainationalparks.com/mu-ko-similan-national-park)
 - [Big Blue Diving Khao Lak](https://www.bigbluedivingkhaolak.com/dive-site/christmas-point/)
 - [Indepth](https://www.idcphuket.com/scuba-diving/christmas-point-island-9/)
 
@@ -55,7 +56,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Anemonefish shelter in a group and mixed fish spread over the plates.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **15,223 swimmers**, **146 macro animals** and **3,205 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea fan. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **15,223 swimmers**, **153 macro animals** and **3,336 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea fan. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 24. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

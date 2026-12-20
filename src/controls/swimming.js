@@ -2,6 +2,12 @@ import * as T from "three";
 const { sin, cos, atan2, exp, abs } = Math;
 const { clamp, lerp, smoothstep } = T.MathUtils;
 
+// Shift uses the original fast-travel scale, including the 8× setting.
+// The scooter's deployment animation runs on the ordinary dive clock.
+export function swimPace(multiplier, fast) {
+  return fast ? Math.max(10, multiplier * 2) : multiplier;
+}
+
 const tau = 2 * Math.PI;
 const catchAt = 0.093,
   releaseAt = 0.363,
@@ -92,12 +98,19 @@ export function createSwimmer(breathOffset = 0) {
       );
       if (!powered && stroke.scooter < 0.001) stroke.scooter = 0;
     }
-    if (powered) pace = 1;
     const fins = 1 - stroke.scooter;
+    // The motor catches before the handles finish swinging into view.
+    // Shift alone cruises. A dedicated strafe or lift stays on that axis.
+    const motor = powered ? smoothstep(stroke.scooter, 0, 0.46) : 0;
     const throttle = powered
-      ? (3.2 + 0.6 * clamp(forward, 0, 1)) * clamp(1 + forward, 0, 1)
+      ? (0.84 + 0.16 * clamp(forward, 0, 1)) * clamp(1 + forward, 0, 1)
       : 0;
-    stroke.throttle = clamp(throttle / 3.8, 0, 1);
+    stroke.throttle = throttle;
+    const drive = powered
+      ? !forward && (side || lift)
+        ? 0
+        : throttle
+      : forward;
     const error = atan2(sin(heading - yaw), cos(heading - yaw));
     const desired = clamp(4.2 * error, -1.46, 1.46);
     omega = lerp(omega, desired, 1 - exp(-11 * dt));
@@ -106,16 +119,12 @@ export function createSwimmer(breathOffset = 0) {
     const surface = smoothstep(position.y, -0.81, 0.05);
     const a = smoothstep(abs(pitch), 0.11, 0.48) * pitch;
     const incline = pitch > -0.2 ? a * (1 - surface) : a;
-    const vertical = clamp(
-      lift || sin(incline) * (powered ? throttle : forward),
-      -1,
-      1,
-    );
-    const longitudinal = forward * (lift ? 1 : cos(incline));
+    const vertical = clamp(lift || sin(incline) * drive, -1, 1);
+    const longitudinal = drive * (lift ? 1 : cos(incline));
     const norm = Math.max(1, Math.hypot(longitudinal, side, vertical));
-    const f = (longitudinal / norm) * fins,
+    const f = powered ? 0 : (longitudinal / norm) * fins,
       s = (side / norm) * fins,
-      h = powered ? vertical * stroke.scooter : vertical / norm;
+      h = (vertical / norm) * (powered && !lift ? motor : 1);
     const blend = 1 - exp(-dt * 6.5);
     const oldForward = stroke.forward;
     stroke.forward = lerp(stroke.forward, f, blend);
@@ -177,10 +186,10 @@ export function createSwimmer(breathOffset = 0) {
       clamp(pitch - trim, -0.52 - 0.63 * stroke.upright, 0.53),
       blend,
     );
-    // Changing swim speed can leave excess velocity. Let the scooter
-    // coast down under drag before reapplying this limit.
+    // Shed excess speed as soon as Shift is released, even while the
+    // scooter is still folding away. Normal fin drag handles the glide.
     const speed = Math.hypot(velocity.x, velocity.z);
-    if (!stroke.scooter && speed > 1.8 * pace) {
+    if (!powered && speed > 1.8 * pace) {
       const drag = (1 - (1.8 * pace) / speed) * (1 - exp(-dt * 9));
       velocity.x *= 1 - drag;
       velocity.z *= 1 - drag;
@@ -200,17 +209,11 @@ export function createSwimmer(breathOffset = 0) {
       // Steer a little ahead of the shoulders. A sharp look back cannot
       // turn the thrust through 180 degrees in one frame. S brakes the tow.
       const aim = clamp(error, -0.26, 0.26);
-      const pull = throttle * stroke.scooter * (lift ? 0.94 : cos(incline));
-      surge = lerp(
-        along,
-        pull * cos(aim),
-        1 - exp(-dt * (forward < 0 ? 4.2 : 1.9)),
-      );
-      sway = lerp(
-        across,
-        pull * sin(aim) + 0.41 * clamp(side, -1, 1),
-        1 - exp(-dt * 3.1),
-      );
+      const pull = (0.92 * pace * motor * longitudinal) / norm;
+      const lateral = (0.52 * pace * motor * side) / norm;
+      const response = 1 - exp(-dt * 10);
+      surge = lerp(along, pull * cos(aim), response);
+      sway = lerp(across, pull * sin(aim) + lateral, response);
     } else {
       const power = (frogPower(stroke.phase) * 2) / (releaseAt - catchAt);
       // Small station-keeping corrections use shorter ankle strokes. A
@@ -235,7 +238,7 @@ export function createSwimmer(breathOffset = 0) {
     // forward faces during a turn or a sudden reversal.
     const dx = sin(yaw) * surge + cos(yaw) * sway - velocity.x;
     const dz = -cos(yaw) * surge + sin(yaw) * sway - velocity.z;
-    const acceleration = powered && forward < 0 ? 5 : 3.25 * pace * tempo;
+    const acceleration = 3.25 * pace * tempo;
     const scale = Math.min(
       1,
       (dt * acceleration) / Math.max(1e-8, Math.hypot(dx, dz)),

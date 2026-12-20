@@ -287,7 +287,8 @@ test("formation poses stay fixed throughout approach and both meshes share the t
 test("the reef grows once in world space and releases its volume on site change", () => {
   const volume = (id) => {
     const scene = face();
-    createOutcrops(scene, id, {});
+    const local = new Map([[id, { id }]]);
+    createOutcrops(scene, id, { microAt: (index) => local.get(index) });
     const material = scene.children.find((m) => m.isInstancedMesh).material;
     const shader = {
       uniforms: {},
@@ -296,6 +297,8 @@ test("the reef grows once in world space and releases its volume on site change"
         "#include <clipping_planes_fragment>\\n#include <normal_fragment_maps>",
     };
     material.onBeforeCompile(shader);
+    assert.equal(shader.uniforms.microTile.value, local.get(id));
+    assert.match(shader.fragmentShader, /rockSkin\(diffuseColor\.rgb,chips/);
     assert.doesNotMatch(
       shader.vertexShader,
       /cameraPosition|retract|drawRange/,

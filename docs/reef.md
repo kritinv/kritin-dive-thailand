@@ -2,6 +2,24 @@
 
 Open **Macro life** with **Z** to visit a close-up subject. Press **Z** again to widen the view. The 45 scenes draw from [16 nudibranch models, two sea stars, a giant clam and four shrimp](../src/marine/macro/species/). Find the individual [reef models](../src/marine/reef/forms/) by growth form. The models are original procedural geometry. Photographs informed the designs and remain on their publishers’ sites.
 
+## Close views of the reef
+
+The [Oman Observer photograph](https://www.omanobserver.om/uploads/imported_images/uploads/2018/01/1214752.jpg) informed the overlap of small and large colonies. The [Andaman coral guide](https://www.thesmilingseahorse.com/2021/the-corals-of-the-andaman-sea/) and [Thai DMCR handbook](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37) give regional context for fans, soft corals and shaded walls. Broad, reticulated fans draw on [Annella](https://www.vliz.be/imisdocs/publications/376279.pdf#page=158). The game uses the silhouettes and spacing in those examples. Individual colonies have simulated coordinates, ages and feeding cycles.
+
+The close models distinguish [flat branching tables](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-hyacinthus/), [overlapping tiers](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/montipora-foliosa/), [curved scrolls](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-mesenterina/), [warty branchlets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pocillopora-verrucosa/), [rounded fingers](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-cylindrica/) and [lobed domes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-solida/). The [pitted surfaces of Porites](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lutea/) and [projecting Acropora cups](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/) inform the close surface relief. These species illustrate growth forms. A shared form alone cannot establish species identity.
+
+At East of Eden, [Wicked Diving](https://wickeddiving.com/similan-islands-dive-sites/east-of-eden/) describes a mix of staghorn, table and pore corals.
+
+Christmas Point uses a regional inference from [the Similans](https://www.thainationalparks.com/mu-ko-similan-national-park) for shallow tables.
+
+The cup colonies at Sail Rock draw on [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/).
+
+The cups at Koh Dok Mai draw on [Blue Dive Center](https://bluedivecenter.com/scuba-diving-in-phuket/). Those accounts support the growth form. Orange colour and exact genus remain uncertain at both sites.
+
+At Koh Haa Lagoon, [Indepth](https://www.idcphuket.com/scuba-diving/ko-haa-lagoon-dive-site-ko-lanta/) describes orange cups opening at night.
+
+[Thailand's guide to Ran Ped and Ran Gai](https://thailand.go.th/public/guide-book-detail/001_02_324) reports orange cups across the island pair. The game places some in shelter on both islands. Their distribution between the islands is unresolved.
+
 ## Nudibranchs
 
 The [Thai Scuba photo archive](https://thai-scuba.com/wp/project/nudibranchs/) supplied the main visual comparisons. The new forms follow the photographed color patterns below. Individual animals vary. The game uses one representative pattern for each label.
@@ -86,6 +104,8 @@ Each colony keeps its original `speciesIndex` for the [wildlife inventory](wildl
 | 6 | Sea urchin | Dark long-spined urchins |
 | 7 | Sea whip | Slender clustered whips |
 | 8 | Massive coral | Thick-walled domes, *Porites* helmets, *Platygyra* maze corals, rounded heads and [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/) |
+| 9 | Black coral | Branching colonies inspired by the [southern thicket at Ran Ped](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) |
+| 10 | Orange cup coral | A hollow orange skeleton and retracting [yellow feeding tentacles](https://www.aquariumofpacific.org/onlinelearningcenter/species/sun_coral) |
 
 The mostly horizontal tiers of *Turbinaria reniformis* and the curling, sometimes upright fronds of *T. frondens* informed the plate silhouettes. Compare the low scalloped shelves of Hin Luk Bat, broad ruffles at Japanese Gardens and taller folds at Hin Raab South. The table links are visual references. Similar shapes occur in several species.
 

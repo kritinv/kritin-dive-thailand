@@ -13,6 +13,11 @@ function note(pattern, text, url = fieldGuide) {
 }
 
 note(
+  /^orange cup coral$/i,
+  "Watch the yellow tentacles reach out of the orange cups to catch drifting food. More of them open during a night dive.",
+  "https://www.aquariumofpacific.org/onlinelearningcenter/species/sun_coral",
+);
+note(
   /^black coral$/i,
   "Look for branching colonies along the southern slope of Ran Ped around 15 m, where schools of fusiliers pass.",
   "https://thai-scuba.com/wp/project/ko-ran-ped-gallery/",

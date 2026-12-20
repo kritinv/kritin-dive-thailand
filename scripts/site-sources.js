@@ -194,6 +194,12 @@ function supplementalNotes(texts, sites) {
   select([35], "reef", /^- \*\*Hin Raab South\./);
   select([38, 39], "reef", /^\[Losin footage\]/);
   select([40], "reef", /^The \[wreck references\]/);
+  select([24], "reef", /^Christmas Point uses/);
+  select([25], "reef", /^At East of Eden,/);
+  select([7], "reef", /^The cup colonies at Sail Rock/);
+  select([23], "reef", /^The cups at Koh Dok Mai/);
+  select([28], "reef", /^At Koh Haa Lagoon,/);
+  select([41, 42], "reef", /^\[Thailand's guide to Ran Ped/);
   add([40], texts.get("docs/hardeep.md"));
   // Keep shared footage explicitly separate from site-specific evidence.
   const clips = new Map();

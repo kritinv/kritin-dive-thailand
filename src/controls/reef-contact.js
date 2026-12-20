@@ -14,7 +14,8 @@ export function reefContact(colonies, meshes) {
     return g.boundingBox;
   });
   for (const c of colonies) {
-    if (c.crust || c.speciesIndex === 6 || c.speciesIndex === 7) continue;
+    if (c.crust || c.hull || c.speciesIndex === 6 || c.speciesIndex === 7)
+      continue;
     bounds
       .copy(templates[c.renderIndex ?? c.speciesIndex])
       .applyMatrix4(c.transform);

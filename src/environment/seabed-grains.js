@@ -1,6 +1,48 @@
 import * as T from "three";
 import { generator } from "./terrain.js";
 
+// Both the large wall and the smaller outcrops cutting through it use
+// this projection. Warp each scale independently. A random texel offset
+// on the grain coordinates can stretch a whole cup into a streak.
+export const crustDetail = `
+  uniform sampler2D microTile;
+  vec3 grainCoords(vec3 p) {
+    return p*1.09+.048*sin(p.yzx*4.39+p.zxy*2.67);
+  }
+  vec3 poreCoords(vec3 p) {
+    return p*4.17+.103*sin(p.zxy*7.31+p.yzx*4.37);
+  }
+  // Projected grain size limits the rim contrast even at a glancing
+  // angle. The occluded throat and its raised wall use the same sample
+  // for pigment and height so sidelight tracks the edge of a pore.
+  float rockSkin(inout vec3 pigment,vec4 grains,vec3 structure,vec3 tint,
+                 float coverage,float footprint,float weight) {
+    vec3 fine=structure-vec3(.5,.46,.5);
+    float groove=fine.r-.73*fine.g+.38*fine.b;
+    float scale=weight*(1.-smoothstep(.001,.008,footprint));
+    float pocket=smoothstep(.045,.31,-groove);
+    float crystal=smoothstep(.065,.35,groove);
+    float worn=grains.g-128./255.;
+    float shelf=grains.r+.33*worn;
+    float spall=smoothstep(.085,.58,shelf);
+    float notch=smoothstep(.08,.34,-worn);
+    pigment*=1.+weight*(.41*spall-.51*notch)+scale*(.44*crystal-.52*pocket);
+    float wall=grains.b;
+    float rim=wall*smoothstep(.06,.62,wall);
+    // Salt-white rims only survive on fresh exposed edges. The same
+    // chipped mineral field stains the remaining shell down to the rock.
+    float growth=weight*coverage;
+    float fresh=smoothstep(-.13,.34,shelf+.24*fine.r-.12*pocket);
+    vec3 lip=mix(tint,vec3(.73,.63,.44),.28+.45*fresh);
+    vec3 stained=mix(pigment,lip,.15+.42*fresh);
+    pigment=mix(pigment,stained,growth*rim);
+    pigment*=1.-.74*growth*grains.a;
+    return growth*(.006*wall-.0036*grains.a)
+      +weight*(.0029*shelf-.0015*notch)
+      +scale*(.0021*groove-.00055*pocket);
+  }
+`;
+
 // One periodic, packed height field for near shots. R and G describe
 // shell grit (height and signed exposure). B and A hold calcified cups
 // (height and the open centre). The virtual tile spans about 90 cm.
@@ -25,7 +67,7 @@ export function seabedGrains() {
     for (let j = 0; j < count; j++) {
       const size =
         scale *
-        (attached ? 3.7 + random() ** 2 * 11 : 1.2 + random() ** 4 * 12);
+        (attached ? 3.15 + random() ** 2.3 * 9.2 : 1.2 + random() ** 4 * 12);
       // Thin, curved ribbons of debris with denser pockets at the bend.
       const run = random() * 2 - 1;
       const du = (attached ? 29 : 54) * run;

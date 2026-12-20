@@ -22,6 +22,7 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **15–25 m*
 
 Additional references from the site notes
 
+- [Indepth](https://www.idcphuket.com/scuba-diving/ko-haa-lagoon-dive-site-ko-lanta/)
 - [opening chapter of Shrimps and Cleaners](https://www.youtube.com/watch?v=P1JMkPi3_oE&t=6s)
 - [species description](https://www.mcsuk.org/ocean-learning/wildlife-a-z/harlequin-shrimp/)
 - [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-haa/)
@@ -55,7 +56,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Small fish appear beside a fan. The second view focuses on coral polyps.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,710 swimmers**, **164 macro animals** and **11,021 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,710 swimmers**, **196 macro animals** and **13,306 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 28. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 
@@ -76,5 +77,6 @@ The [fish](../../fish.md) and [reef](../../reef.md#how-the-reefs-differ) notes e
 - Branching coral · [Staghorn thickets](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/) · [finger-like colonies](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-gemmifera/)
 - Plate or table coral · [tiered shelves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-reniformis/) · [upright fronds](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) · [folded leaves](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pachyseris-foliosa/)
 - Massive coral · [coalescing lobes](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-lobata/)
+- Orange cup coral · [yellow feeding tentacles](https://www.aquariumofpacific.org/onlinelearningcenter/species/sun_coral)
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

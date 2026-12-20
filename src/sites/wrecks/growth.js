@@ -1,4 +1,5 @@
 import * as T from "three";
+import { generator } from "../../environment/terrain.js";
 import { crustRelief, forkedRelief } from "./encrustation.js";
 const V = (...p) => new T.Vector3(...p);
 const { abs, PI } = Math;
@@ -60,7 +61,7 @@ const habitats = {
 
 // Exclusions are in the same world metres as the merged hull triangles.
 // Allow a margin for the crowns, including Sattakut's stern-down trim.
-function clear(site, { x, y, z }) {
+function clear(site, { x, y, z }, low = false) {
   const side = abs(x);
   switch (site) {
     case 9:
@@ -88,8 +89,8 @@ function clear(site, { x, y, z }) {
         side > 2.95 &&
         z > -18 &&
         z < 22 &&
-        abs(level + 25.34) < 0.77 &&
-        abs(z - Math.round((z - 1) * 0.5) * 2 - 1) < 0.78
+        abs(level + 25.34) < (low ? 0.57 : 0.77) &&
+        abs(z - Math.round((z - 1) * 0.5) * 2 - 1) < (low ? 0.57 : 0.78)
       )
         return false;
       return side > 0.75 || level < -26.8 || level > -24.1;
@@ -108,6 +109,124 @@ function clear(site, { x, y, z }) {
         y < -14.36
       );
   }
+}
+
+// Outward plating in ship coordinates. Suddhadib lies on its side,
+// so port faces up and its former deck faces +X. Keep colonies off the
+// sheltered inside wall of the same panel and out of the access windows.
+function plating(id, p, n) {
+  if (id === 40) {
+    if (Math.abs(n.x) > 0.57 && (p.x < -2.4 || p.x > 2.46)) return true;
+    return p.y > -19.5 && Math.abs(n.y) > 0.55;
+  }
+  const x = id === 44 ? p.x - 15 * Math.sign(p.x) : p.x;
+  return Math.abs(x) > habitats[id].beam && n.x * Math.sign(x) > 0.61;
+}
+
+// Sample large plates by true area, independently of their triangulation.
+// A patchy band of colonies on the outer skin shares the reef's instancing,
+// lighting, current and LOD budgets. Fittings and thin hull crust keep
+// their own much cheaper mesh. No additional opaque collision surfaces.
+function livingPlates(scene, geometry, id) {
+  const { position } = geometry.attributes,
+    index = geometry.index.array;
+  const { base, colors } = habitats[id];
+  const rolled = id === 40,
+    small = id === 11 || id === 44;
+  const random = generator(521834 + id);
+  const tri = new T.Triangle(),
+    p = V(),
+    n = V(),
+    up = V(0, 1, 0),
+    size = V();
+  const q = new T.Quaternion(),
+    turn = new T.Quaternion();
+  const colonies = [];
+  const density = { 9: 1.33, 10: 1.21, 11: 4.88, 40: 4.75, 44: 1.2 }[id];
+  let quota = random();
+  for (let i = 0; i < index.length; i += 3) {
+    tri.setFromAttributeAndIndices(
+      position,
+      index[i],
+      index[i + 1],
+      index[i + 2],
+    );
+    tri.getMidpoint(p);
+    const area = tri.getArea();
+    if (
+      area < (id === 11 ? 0.006 : 0.024) ||
+      p.y < base ||
+      !plating(id, p, tri.getNormal(n))
+    )
+      continue;
+    if (rolled) {
+      if (Math.abs(n.y) > 0.55 && p.y > -19.5) {
+        if (n.y < 0) n.negate();
+      } else if (p.x * n.x < 0) n.negate();
+    }
+    quota += area * density;
+    while (quota >= 1) {
+      quota--;
+      const t = Math.sqrt(random()),
+        u = t * random();
+      p.copy(tri.a)
+        .multiplyScalar(1 - t)
+        .addScaledVector(tri.b, t - u)
+        .addScaledVector(tri.c, u);
+      if (p.y < base + 0.15 || !clear(id, p, small)) continue;
+      const band =
+        Math.sin(0.88 * p.z + 1.43 * p.y + 0.87 * p.x) +
+        0.63 * Math.cos(3.65 * p.z - 2.04 * p.y);
+      if (band + random() * 0.95 < -0.24) continue;
+      const r = random(),
+        deck = rolled && p.x > 2.46;
+      const kind = small
+        ? r < 0.76
+          ? 3
+          : 8
+        : rolled
+          ? r < 0.16
+            ? 7
+            : r < (deck ? 0.79 : 0.58)
+              ? 0
+              : 3
+          : r < (id === 9 ? 0.78 : 0.42)
+            ? 0
+            : 3;
+      const scale =
+        (small ? 0.17 : rolled ? 0.25 : 0.22) *
+        (0.66 + 1.55 * random() ** 1.7 + 0.32 * band) *
+        (kind === 7 ? 1.32 : 1);
+      const atPorts =
+        id === 11 && Math.abs(p.y + (p.z + 9) / 32 + 25.34) < 0.82;
+      const span = Math.min(
+        scale,
+        atPorts ? 0.23 : 0.21 + 0.51 * Math.sqrt(area),
+      );
+      size.set(
+        span,
+        span * (small ? 0.54 + random() * 0.26 : 0.81 + random() * 0.52),
+        span * (0.73 + 0.48 * random()),
+      );
+      q.setFromUnitVectors(up, n).multiply(
+        turn.setFromAxisAngle(up, random() * 2 * PI),
+      );
+      const tint = new T.Color(
+        kind === 7 ? 0xe8b057 : colors[Math.floor(random() * colors.length)],
+      );
+      if (kind === 3) tint.lerp(new T.Color(small ? 0x968348 : 0xbe6d33), 0.42);
+      colonies.push({
+        p: p.clone(),
+        transform: new T.Matrix4().compose(p, q, size),
+        tint: tint.multiplyScalar(0.71 + 0.43 * random()),
+        scale: span,
+        speciesIndex: kind,
+        hull: true,
+        distance: 0,
+      });
+    }
+  }
+  scene.userData.hullColonies = colonies;
 }
 
 // Sample the actual bent steel triangles. The fine growth stays attached
@@ -148,6 +267,7 @@ export function hullColonies(scene, geometry, random, site) {
     beam,
     size,
   } = habitats[site];
+  livingPlates(scene, geometry, site);
   const { position } = geometry.attributes,
     ind = geometry.index.array;
   const tri = new T.Triangle(),
@@ -167,10 +287,11 @@ export function hullColonies(scene, geometry, random, site) {
     if (area < 0.00016) continue;
     const cross =
       site === 44 ? abs(abs(p.x) - 15) : site === 40 ? p.x : abs(p.x);
+    const wall = plating(site, p, tri.getNormal(n));
     total +=
-      Math.pow(area, 0.77) *
+      (wall ? 2.52 * area : Math.pow(area, 0.77)) *
       (p.y > surface ? 1.87 : 1) *
-      (cross > beam ? 1.82 : 1);
+      (wall ? 1 : cross > beam ? 1.82 : 1);
     faces.push(i);
     weights.push(total);
   }
@@ -219,7 +340,7 @@ export function hullColonies(scene, geometry, random, site) {
     // Hardeep's rolled hull has patches of reversed winding on the
     // upper shell. Leave the other ships' inside faces inward-facing.
     if (site !== 40) return;
-    if (p.y > -18 && n.y < -0.32) n.negate();
+    if (p.y > -19.5 && n.y < -0.55) n.negate();
     else if (Math.abs(p.x) > 2.45 && p.x * n.x < -0.78) n.negate();
   }
   // Fixed longitudinal sections let the renderer cull a whole unseen end
@@ -258,7 +379,11 @@ export function hullColonies(scene, geometry, random, site) {
         }
       }
       if (!settled) continue;
-      const width = scale * size * (0.42 + random() ** 1.5);
+      const width =
+        scale *
+        size *
+        (0.42 + random() ** 1.5) *
+        (plating(site, p, n) ? (site === 40 ? 1.42 : 1.27) : 1);
       // Keep branching growth on railings, but smaller on narrow strips and
       // around apertures. Avoid covering a tiny fitting with a huge bush.
       const spread = Math.min(width, 0.042 + Math.sqrt(tri.getArea()) * 0.56);

@@ -276,6 +276,7 @@ export function scatter(
   f.fleeSide = force * side;
   f.fleeUp = force * lift;
   f.alarm = max(f.alarm, force);
+  return true;
 }
 
 // Track the final centres, including curvature, neighbour separation,

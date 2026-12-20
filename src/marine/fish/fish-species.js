@@ -356,7 +356,8 @@ function skin(species, clock, spine, chaseCamera = { value: false }) {
       shader.uniforms.gait = {
         value: new THREE.Vector4(...swimmingProfile(species)),
       };
-      declarations = "uniform vec4 gait; attribute vec3 effort;";
+      declarations =
+        "uniform vec4 gait; attribute vec4 effort; attribute vec3 puffPosition; attribute vec3 puffNormal;";
       swim = fishSwim;
     }
     shader.vertexShader =

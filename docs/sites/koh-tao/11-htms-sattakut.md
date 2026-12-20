@@ -26,6 +26,9 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **5–20 m**
 
 Additional references from the site notes
 
+- [side gallery](https://divemasteraustin.com/dive-sites/htms-sattakut)
+- [X-Ray photographs](https://pdfs.xray-mag.com/articles/WreckRap_Sattakut_NickShallcross_62_locked.pdf#page=6)
+- [Monchanin and colleagues](https://pure.rug.nl/ws/files/856546696/1-s2.0-S0141113621002610-main.pdf#page=10)
 - [Underwater Clicks](https://www.underwaterclicks.com/htms-sattakut-wreck-dive-koh-tao-thailand/)
 - [Rungruangthongthavee, Thamrongnawasawat and Manthachitra (2014), pp. 3–5 and figure 2](https://www.repository.rmutsv.ac.th/bitstream/handle/123456789/1228/FullText.pdf?isAllowed=y&sequence=1#page=4)
 - [Nick Shallcross's illustrated account](https://xray-mag.com/content/htms-sattakut)
@@ -68,7 +71,7 @@ Black Turtle Dive describes the stern-to-bow progression and continuation north 
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Reports of abundant fusiliers contrast with loose groups around the guns in the films.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **27,588 swimmers**, **33 macro animals** and **873 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **27,588 swimmers**, **38 macro animals** and **2,625 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 11. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

@@ -37,6 +37,8 @@ export const fishSwim = `
     bool trigger = kind == ${mode.trigger};
     bool boxBody = kind == ${mode.boxfish};
     bool opposed = trigger || boxBody || kind == ${mode.puffer};
+    // Only inflatable fish carry a fourth per-instance channel.
+    float puff = kind == ${mode.puffer} ? effort.w : 0.;
     bool paddle = kind == ${mode.wrasse} || kind == ${mode.reef};
     // Integrated phase correction preserves the stroke through turns,
     // accelerated kicks and changes in the level of detail.
@@ -55,6 +57,7 @@ export const fishSwim = `
     float stroke = amplitude * gait.y * (1.-coast*gait.z);
     float sprint = max(gait.y*1.23, boxBody ? .053 : tall ? .076 : .111);
     stroke = mix(stroke,sprint,kick);
+    stroke *= 1.-.88*puff;
 
     // Moving the start of the wave aft keeps the tuna shoulder quiet and
     // the bony boxfish shell rigid. Only its projecting tail can bend.
@@ -71,7 +74,7 @@ export const fishSwim = `
     float wave = phase + x * frequency - blade*lag;
     float at=clamp((x+.49)/.176,0.,1.);
     float gradient=frequency+lag*6.*at*(1.-at)/.176;
-    float bend = steer * min(.069, .14*reach);
+    float bend = steer * min(.069, .14*reach)*(1.-.84*puff);
     float sweep = stroke*sin(wave) + bend;
     float nod = tunaStroke ? .009*amplitude*sin(phase) : 0.;
     // A short reaction at the shoulder balances the lateral tail impulse.
@@ -107,7 +110,7 @@ export const fishSwim = `
       float power = jackStroke ? .039 : tall ? .047 : opposed ? .033 :
         paddle ? .054 : kind == ${mode.damsel} ? .039 :
         kind == ${mode.grouper} ? .031 : .016;
-      float arm = min(power,span*.34)*tip*(1.-.37*kick);
+      float arm = min(power,span*.34)*tip*(1.-.37*kick)*(1.-.52*puff);
       // The inside fin brakes while the outer fin sweeps farther aft.
       float oar = sin(angle), lift = cos(angle);
       float flare = jackStroke ? lift+.62*coast-.38*kick : oar;
@@ -151,6 +154,10 @@ export const fishSwim = `
       displacement.z += position.z*gill*(jackStroke ? .046 : .029)*breath;
       float chin=(1.-smoothstep(-.046,.0,position.y))*smoothstep(.34,.48,x);
       displacement.y-=.0034*chin*breath;
+    }
+    if(puff>0.){
+      displacement += puff*(puffPosition-position);
+      objectNormal = normalize(mix(objectNormal,puffNormal,puff));
     }
   }
 `;

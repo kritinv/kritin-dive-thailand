@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Vector3 } from "three";
-import { createSwimmer, finStroke } from "../src/controls/swimming.js";
+import {
+  createSwimmer,
+  finStroke,
+  swimPace,
+} from "../src/controls/swimming.js";
 
 function dive(fps = 60) {
   const swimmer = createSwimmer();
@@ -28,7 +32,7 @@ function dive(fps = 60) {
         forward,
         side,
         lift,
-        pace,
+        swimPace(pace, powered),
         current,
         0,
         0,
@@ -47,9 +51,9 @@ test("the trigger alone spins up, pulls through the current and coasts on releas
     move(1);
     assert.ok(stroke.scooter > 0 && stroke.scooter < 0.2);
     assert.ok(stroke.throttle > 0.8 && stroke.throttle < 0.9);
-    assert.ok(-velocity.z > 0 && -velocity.z < 0.12);
+    assert.ok(-velocity.z > 0 && -velocity.z < 0.51);
     move(3 * fps - 1);
-    assert.ok(-velocity.z > 3 && -velocity.z < 3.3);
+    assert.ok(Math.abs(-velocity.z - 7.728) < 1e-5);
     assert.ok(Math.abs(position.x - 0.9) < 1e-6);
     assert.equal(position.y, -12);
     distances.push(-position.z);
@@ -61,15 +65,15 @@ test("the trigger alone spins up, pulls through the current and coasts on releas
     assert.ok(velocity.length() < 0.05);
     assert.equal(stroke.scooter, 0);
   }
-  assert.ok(Math.max(...distances) - Math.min(...distances) < 0.1);
+  assert.ok(Math.max(...distances) - Math.min(...distances) < 0.2);
 });
 
 test("W adds thrust, S brakes without reversing, and fins settle into a glide", () => {
   const { swimmer, move } = dive();
   const { velocity, stroke } = swimmer;
   move(180, { forward: 1, side: 1, pace: 8 });
-  assert.ok(-velocity.z > 3.5 && -velocity.z < 3.9);
-  assert.ok(velocity.x > 0.2 && velocity.x < 0.5);
+  assert.ok(Math.abs(-velocity.z - (0.92 * 16) / Math.SQRT2) < 0.01);
+  assert.ok(Math.abs(velocity.x - (0.52 * 16) / Math.SQRT2) < 0.01);
   assert.ok(stroke.scooter > 0.99 && stroke.glide > 0.99);
   assert.equal(stroke.throttle, 1);
   for (const leg of [-1, 1]) {
@@ -92,11 +96,44 @@ test("scooter follows a turn without snapping and limits vertical speed", () => 
   const anchor = position.clone();
   const heading = Math.PI / 2;
   move(1, { heading });
-  assert.ok(position.distanceTo(anchor) < 0.08);
-  assert.ok(swimmer.velocity.x < 0.1 && -swimmer.velocity.z > 3);
+  assert.ok(position.distanceTo(anchor) < 0.13);
+  assert.ok(swimmer.velocity.x < 0.32 && -swimmer.velocity.z > 7.6);
   move(240, { heading, pitch: -0.55 });
-  assert.ok(swimmer.velocity.x > 2.5 && Math.abs(swimmer.velocity.z) < 0.1);
-  assert.ok(swimmer.velocity.y < -0.6 && swimmer.velocity.y >= -0.85);
+  assert.ok(swimmer.velocity.x > 6.5 && Math.abs(swimmer.velocity.z) < 0.1);
+  assert.ok(Math.abs(swimmer.velocity.y + Math.sin(0.55) * 0.84 * 8.5) < 0.01);
   move(120, { heading, lift: 1, pace: 8 });
-  assert.ok(swimmer.velocity.y > 0.6 && swimmer.velocity.y <= 0.85);
+  assert.ok(Math.abs(swimmer.velocity.y - 13.04) < 0.001);
+});
+
+test("Shift restores straight ascents and descents regardless of camera pitch", () => {
+  for (const pace of [1, 2, 4, 8]) {
+    assert.equal(swimPace(pace, false), pace);
+    for (const lift of [-1, 1]) {
+      const { move, position, swimmer } = dive(90);
+      const command = { lift, pace, pitch: -lift * 0.75 };
+      move(90, command);
+      // One second from rest in the original, pre-scooter simulation.
+      const target = pace === 8 ? [12.5, 11.98] : [7.71, 7.39];
+      assert.ok(
+        Math.abs((position.y + 12) * lift - target[+(lift > 0)]) < 0.015,
+      );
+      move(90, command);
+      const limit = (pace === 8 ? 16 : 10) * (lift > 0 ? 0.815 : -0.85);
+      assert.ok(Math.abs(swimmer.velocity.y - limit) < 0.001);
+      assert.deepEqual([position.x, position.z], [0, 0]);
+      move(90, { ...command, lift: -lift });
+      assert.ok(swimmer.velocity.y * lift < -8);
+    }
+  }
+});
+
+test("Shift plus W keeps long runs within two percent of pre-scooter speed", () => {
+  for (const [pace, distance] of [
+    [1, 91.04],
+    [8, 147.03],
+  ]) {
+    const { move, position } = dive(90);
+    move(900, { forward: 1, pace });
+    assert.ok(Math.abs(-position.z / distance - 1) < 0.02);
+  }
 });

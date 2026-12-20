@@ -1,3 +1,4 @@
+import { cupGeometry, feedCups } from "./forms/orange-cup-coral.js";
 import { plumeSkin, plumeTexture } from "./soft-tissue.js";
 import { fillReef } from "./juvenile-colonies.js";
 import { magnificentBed } from "./forms/carpet-anemone.js";
@@ -688,14 +689,23 @@ function growPatches(site, floor, random, local) {
 // Tangents come from the camera-space surface, so the relief follows the
 // individual colony's rotation on sloping rock as well as both sides of a fold.
 function tissue(shader, kind) {
+  // Spacing is illustrative. Each repeat contains twelve cups. Small
+  // Porites pores resolve much later than the flared tubes on a branch.
+  const skeleton = {
+    massive: 8.2,
+    porites: 39.4,
+    lobes: 18.8,
+    sheet: 22.1,
+    acropora: 18.4,
+  }[kind];
   const surface =
     {
-      massive: ".64*cups.g+.23*cups.r+.13*fine.a",
-      porites: ".52+.53*(cups.r-.5)+.32*(cups.g-.5)+.13*(fine.a-.5)",
+      massive: ".72*cups.g+.46*(cups.r-.5)+.18*fine.a+.09",
+      porites: ".52+.48*(cups.r-.5)+.63*(cups.g-.5)+.23*(fine.a-.5)",
       pavona: ".49*cups.r+.31*fine.r+.20*cups.g",
       platygyra: ".18+.64*smoothstep(.21,.73,cups.b)+.24*(fine.g-.45)",
-      lobes: ".61*cups.r+.25*cups.g+.14*fine.a",
-      sheet: ".58*cups.r+.25*cups.g+.17*fine.r",
+      lobes: ".54+.65*(cups.r-.5)+.49*(cups.g-.5)+.16*(fine.a-.5)",
+      sheet: ".69*cups.r+.13*cups.g+.18*fine.r",
       sponge: ".58*cups.a+.26*fine.a+.16*clouds.g",
       soft: "mix(cups.r,cups.a,.22)",
       acropora: "mix(cups.r,fine.r,.18)",
@@ -703,15 +713,11 @@ function tissue(shader, kind) {
     }[kind] ?? "cups.r";
   const frequency =
     {
-      massive: 7.85,
-      porites: 11.38,
+      cup: 3.6,
       pavona: 12.7,
       platygyra: 4.14,
-      lobes: 3.91,
-      sheet: 2.46,
       sponge: 1.97,
       soft: 2.13,
-      acropora: 8.6,
       stone: 5.14,
       whip: 2.71,
     }[kind] ?? 1.95;
@@ -719,7 +725,7 @@ function tissue(shader, kind) {
     kind === "mushroom" ? radialSepta : kind === "dome" ? domeCups : "";
   // On vertical faces a single flat projection turns tiny polyps into
   // streaks. Reuse the fine detail lookup on a second axis for upright forms.
-  const upright = ["acropora", "sponge", "soft", "lobes"].includes(kind);
+  const upright = ["sponge", "soft", "cup"].includes(kind);
   const features =
     {
       massive: `
@@ -737,7 +743,7 @@ function tissue(shader, kind) {
       float hollow=1.-smoothstep(.12,.37,cups.r);
       tissueHeight+=.22*raised-.16*hollow+.12*(fine.g-.5);
       // Broken mineral bands follow the plate instead of a world axis.
-      float bandPhase=phaseUv.y*82.+2.91*clouds.r+1.36*speck.g;
+      float bandPhase=length(restPoint.xz)*163.+restPoint.y*49.+1.67*clouds.r+1.36*speck.g;
       float rings=(1.-smoothstep(.48,2.7,fwidth(bandPhase)))*sin(bandPhase);
       diffuseColor.rgb*=1.+rings*.107;
       tissueHeight+=.083*rings;
@@ -784,6 +790,7 @@ function tissue(shader, kind) {
     }[kind] ?? "";
   const varyings =
     "varying float colonySeed; varying float colonyScale; varying float polypLight;\n" +
+    (skeleton ? "varying vec3 restPoint; varying vec3 axisWeight;\n" : "") +
     (upright ? "varying vec3 sideProjection;\n" : "") +
     (reliefPattern ? "varying vec3 coralLocal;\n" : "");
   shader.vertexShader =
@@ -792,6 +799,7 @@ function tissue(shader, kind) {
       "#include <begin_vertex>",
       `
       #include <begin_vertex>
+      ${skeleton ? "restPoint=position; axisWeight=objectNormal*objectNormal;" : ""}
       ${reliefPattern ? "coralLocal=position;" : ""}
       ${
         upright
@@ -841,12 +849,39 @@ function tissue(shader, kind) {
       .replace(
         "#include <map_fragment>",
         `
+      ${
+        skeleton
+          ? `
+      // Three projections in undeformed space avoid streaking down the
+      // side of a finger or across a folded lip. Both scales share the
+      // same blend. All six reads use the existing mipmapped relief tile.
+      vec3 axis=axisWeight*axisWeight*axisWeight;
+      axis/=max(.00001,axis.x+axis.y+axis.z);
+      vec3 tissuePoint=restPoint*clamp(colonyScale,.24,4.);
+      vec3 twistPhase=sin(26.*tissuePoint.zxy+colonySeed*6.28);
+      vec3 warped=tissuePoint+.007*twistPhase;
+      vec3 pores=warped*(.94+.12*colonySeed)*${skeleton.toFixed(2)}+vec3(.7,1.41,2.1)*colonySeed;
+      vec4 cups=axis.x*texture2D(map,pores.zy)+axis.y*texture2D(map,pores.xz)+axis.z*texture2D(map,pores.xy);
+      // Stains diffuse across groups of neighbouring corallites. The
+      // offsets are independent between colonies and stable across LODs.
+      vec3 wave=sin(tissuePoint*vec3(27.,38.,56.)+1.7*twistPhase+colonySeed*9.);
+      vec3 patchUV=(warped+.008*wave.yzx)*${(2.42 + skeleton * 0.26).toFixed(2)}+vec3(.51,1.41,.91)*colonySeed;
+      vec4 grit=axis.x*texture2D(map,patchUV.zy)+axis.y*texture2D(map,patchUV.xz)+axis.z*texture2D(map,patchUV.xy);
+      // Irregular bands spanning several cups. Cancel the repeated dark
+      // centres in the coarser sample so only the fine pores read as holes.
+      float stain=.064*wave.x*wave.y*wave.z+.10*(grit.b-.5);
+      float ridges=.73*grit.g+.17*grit.b+.10*(.93-grit.r);
+      vec4 clouds=vec4(grit.r, ridges+stain, grit.b, .51+stain+.61*(grit.a-grit.r));
+      vec4 fine=vec4(clouds.grb,cups.a);
+      vec4 speck=vec4(clouds.bag,cups.g);
+      `
+          : `
       vec2 phaseUv=vMapUv*(.94+colonySeed*.23)+vec2(.2,.73)*colonySeed;
       vec4 cups=texture2D(map,phaseUv*${frequency.toFixed(2)});
       ${
         upright
           ? `
-      vec4 fine=texture2D(map,sideProjection.xy*${kind === "acropora" ? "8.6" : "3.15"}+colonySeed);
+      vec4 fine=texture2D(map,sideProjection.xy*3.15+colonySeed);
       cups=mix(fine,cups,smoothstep(.09,.48,sideProjection.z));
       `
           : `vec4 fine=texture2D(map,mat2(3.11,5.13,-5.13,3.11)*phaseUv);`
@@ -855,6 +890,8 @@ function tissue(shader, kind) {
       // Overlapping growth patches and small scars on living tissue. UVs
       // stay local through current deformation and change of viewing angle.
       vec4 speck=texture2D(map,phaseUv*.831+vec2(.1,.4)*colonySeed);
+      `
+      }
       float fleck=(speck.g-.47)*.31+(speck.a-.46)*.57;
       float tissueHeight=${surface};
       ${reliefPattern}
@@ -864,34 +901,28 @@ function tissue(shader, kind) {
       // Corallites resolve to pigment first, then to recesses surrounded
       // by a raised wall and radial septa. Filter each by pixel footprint.
       ${
-        [
-          "sheet",
-          "massive",
-          "porites",
-          "lobes",
-          "acropora",
-          "soft",
-          "pavona",
-          "sponge",
-        ].includes(kind)
+        skeleton
           ? `
+      // Mouths, calyx walls and the alternating septa are a single field.
+      // Reuse it for pigment and slope so highlights move with the torch.
+      float recess=1.-smoothstep(.13,.45,cups.r);
+      float septum=smoothstep(.57,.98,cups.r);
+      float pigment=smoothstep(.24,.71,clouds.g+.41*(clouds.a-.5));
+      float raisedWall=smoothstep(.47,.83,cups.g);
+      float fleckHeight=.23*raisedWall+.16*septum-.23*recess;
+      tissueHeight+=fleckHeight+.37*(clouds.g-.47);
+      diffuseColor.rgb*=mix(vec3(.69,.77,.78),vec3(1.23,1.12,1.01),pigment);
+      diffuseColor.rgb*=1.+.31*raisedWall+.21*septum-.42*recess;
+      diffuseColor.rgb+=vec3(.041,.048,.035)*septum;
+      `
+          : ["soft", "pavona", "sponge"].includes(kind)
+            ? `
       // Scale the cell field along with the actual colony in metres. The
       // smallest cups should only resolve through the macro lens.
       vec2 growUV=phaseUv*clamp(colonyScale,.4,3.3);
-      vec2 polyPos=growUV*${{ massive: "65.", porites: "415.", sheet: "97.", soft: "51.", sponge: "48.", pavona: "105.", lobes: "85.", acropora: "104." }[kind]};
+      vec2 polyPos=growUV*${{ soft: "51.", sponge: "48.", pavona: "105." }[kind]};
       vec4 weather=texture2D(map,mat2(.469,-.863,.863,.469)*growUV*1.41+.076*speck.rb);
       float wear=weather.g+.19*weather.r+.23*clouds.b;
-      ${
-        ["porites", "massive", "sheet", "lobes"].includes(kind)
-          ? `
-      // Irregular fine ridges and mineral flecks on the outer tissue.
-      vec4 grainLayer=texture2D(map,4.69*growUV+.033*weather.gb);
-      float grit=grainLayer.g-.41+.51*(grainLayer.r-.51);
-      diffuseColor.rgb*=max(.46,1.+1.07*grit);
-      tissueHeight+=.26*grit;
-      `
-          : ""
-      }
       float edgeStain=smoothstep(.49,.73,wear);
       float age=1.-smoothstep(.007,.042,abs(wear-.565));
       float reliefFade=1.-smoothstep(.012,.048,max(length(dFdx(growUV)),length(dFdy(growUV))));
@@ -929,7 +960,7 @@ function tissue(shader, kind) {
         diffuseColor.rgb+=${kind === "soft" ? "vec3(.26,.12,.061)" : "vec3(.077,.085,.065)"}*resolve*rim;
       }
       `
-          : ""
+            : ""
       }
       float marbling=smoothstep(.31,.66,clouds.g+.49*fleck+.16*(colonySeed-.5));
       diffuseColor.rgb*=mix(vec3(.79,.86,.91),vec3(1.31,1.08,.92),marbling);
@@ -986,6 +1017,7 @@ function addCurrent(
   kind,
   lavender = false,
   magnificent = false,
+  night,
 ) {
   material.customProgramCacheKey = () =>
     "reef-" +
@@ -997,6 +1029,7 @@ function addCurrent(
     shader.uniforms.reefFlow = flow;
     if (kind === "tree") plumeSkin(shader);
     else if (kind !== "fan" && kind !== "anemone") tissue(shader, kind);
+    if (kind === "cup") feedCups(shader, night);
     // Rotate the world current into each colony's tangent space. Project
     // out the normal so that a strong downflow doesn't pull tips through rock.
     const drift = `
@@ -1155,7 +1188,7 @@ function addCurrent(
       kind === "fan" ||
       kind === "tree"
     ) {
-      const flex = { whip: 1, soft: 0.35, fan: 0.3, tree: 0.39 }[kind];
+      const flex = { whip: 1.19, soft: 0.35, fan: 0.3, tree: 0.48 }[kind];
       bend = `
         ${drift}
         float h=clamp(position.y,0.,1.45);
@@ -1164,6 +1197,15 @@ function addCurrent(
           flow*(.29+.11*sin(arc))+
           vec3(.068*sin(arc),-.012*force,.032*cos(arc*.8))*(.55+force));
         `;
+      if (kind === "tree" || kind === "whip") {
+        // Sweep the tops of small wall colonies with the current. Root
+        // positions and the hard calcareous part stay fixed to the plate.
+        bend += `
+          float tuft=smoothstep(.11,.72,h);
+          float roll=sin(phase*1.24-3.42*h+position.x*2.);
+          transformed.xz+=tuft*force*(.12*flow.xz*roll+.028*vec2(cos(arc),roll));
+        `;
+      }
       if (kind === "tree") {
         // Sample the same travelling wave on both sides of each fork.
         // All levels share this displacement, including the narrow rim.
@@ -1264,6 +1306,7 @@ function growthForms(site, colonies) {
     [platygyra, new THREE.Color(0x9b9d72)],
   ]);
   const r = generator(10473 + site.index);
+  const tables = generator(52711 + site.index);
   // The Pathew study records the dominant genera for both islands.
   // Keep some broad stretches of anemones between these stands.
   const ranIslands = site.index === 41 || site.index === 42;
@@ -1337,6 +1380,18 @@ function growthForms(site, colonies) {
       colony.tint.lerp(new THREE.Color(variant.tint), 0.47);
       colony.scientificName = variant.scientificName;
     }
+    // Flat, lit shoulders on the Similan reef. Do not displace a
+    // named record with a generic table, or put shelves on vertical walls.
+    if (
+      id === 4 &&
+      (site.index === 25 || site.index === 24) &&
+      !colony.scientificName &&
+      p.y > -19
+    ) {
+      const m = colony.transform.elements;
+      if (m[5] > 0.81 * Math.hypot(m[4], m[5], m[6]) && tables() < 0.61 + patch)
+        variant = tableAcropora;
+    }
     if (!variant) continue;
     if (tints.has(variant)) colony.tint.lerp(tints.get(variant), 0.22);
 
@@ -1378,14 +1433,18 @@ export function createCoral(scene, site, floor, random) {
   if (site.index === 40) hardeepBottom(scene, floor, colonies);
   if (scene.userData.rockColonies)
     colonies.push(...scene.userData.rockColonies);
-  const crusts = [];
+  const crusts = [],
+    cups = [];
   for (const colony of wallGrowth(scene, site.index)) {
-    if (colony.crust) crusts.push(colony);
+    if (colony.speciesIndex === 10) cups.push(colony);
+    else if (colony.crust) crusts.push(colony);
     else colonies.push(colony);
   }
   const labels = new Map([
     [softCoral, "Soft coral"],
     [blackCoral, "Black coral"],
+    [cupGeometry, "Orange cup coral"],
+    [tableAcropora, "Table coral"],
     [seaFan, "Sea fan"],
     [staghorn, "Staghorn coral"],
     [fireCoral, "Fire coral"],
@@ -1407,6 +1466,14 @@ export function createCoral(scene, site, floor, random) {
   if (site.index === 41)
     southernThicket(floor, colonies, types.push(blackCoral) - 1);
   fillReef(site, floor, colonies, freeCount, types);
+  for (const colony of scene.userData.hullColonies ?? []) colonies.push(colony);
+  if (cups.length) {
+    const renderIndex = types.push(cupGeometry) - 1;
+    for (const cup of cups) {
+      cup.renderIndex = renderIndex;
+      colonies.push(cup);
+    }
+  }
   scene.userData.colonies = colonies;
   scene.userData.anemones = colonies
     .filter((c) => c.speciesIndex === 5 && c.scale > 0.8)
@@ -1430,7 +1497,8 @@ export function createCoral(scene, site, floor, random) {
   // Warm, pale tissue catches light even when seen from the shaded side.
   if (site.index === 0) fan.color.setRGB(3.1, 2.25, 1.98);
   if (site.index === 18) fan.color.setRGB(1.86, 1.88, 1.87);
-  const seconds = { value: 0 };
+  const seconds = { value: 0 },
+    night = { value: 0 };
   const tentacles = material.clone();
   tentacles.map = carpetTexture();
   tentacles.color.setRGB(1.95, 1.57, 1.3);
@@ -1444,7 +1512,21 @@ export function createCoral(scene, site, floor, random) {
     [tubeSponge, material.clone()],
     [plateCoral, material.clone()],
   ]);
-  if (types.includes(lobes)) materials.set(lobes, material.clone());
+  if (cups.length) {
+    const cupsMaterial = material.clone();
+    addCurrent(cupsMaterial, seconds, flow, "cup", false, false, night);
+    materials.set(cupGeometry, cupsMaterial);
+  }
+  if (
+    types.includes(lobes) ||
+    types.includes(fingers) ||
+    types.includes(cauliflower)
+  ) {
+    const nodules = material.clone();
+    addCurrent(nodules, seconds, flow, "lobes");
+    for (const form of [lobes, fingers, cauliflower])
+      materials.set(form, nodules);
+  }
   for (const [form, kind] of [
     [mushroom, "mushroom"],
     [honeycombDome, "dome"],
@@ -1479,8 +1561,7 @@ export function createCoral(scene, site, floor, random) {
     flow,
     forest ? "acropora" : "sheet",
   );
-  if (types.includes(lobes))
-    addCurrent(materials.get(lobes), seconds, flow, "lobes");
+  materials.set(tableAcropora, materials.get(staghorn) ?? material);
   addCurrent(fan, seconds, flow, "fan");
   addCurrent(
     tentacles,
@@ -1539,15 +1620,18 @@ export function createCoral(scene, site, floor, random) {
     types.map((grow, index) => {
       const capacity = Math.min(limit, populations[index] || 1);
       const mesh = new THREE.InstancedMesh(
-        grow === seaFan
-          ? seaFan(detail, site.index)
-          : forest && grow === staghorn
-            ? colonyMesh(antlers, detail)
-            : forest && grow === plateCoral
-              ? colonyMesh(tableAcropora, detail)
-              : grow === softCoral || grow === anemone
-                ? colonyMesh(grow, detail, site.index)
-                : regionalMesh(grow, detail, site),
+        grow === cupGeometry
+          ? cupGeometry(detail)
+          : grow === seaFan
+            ? seaFan(detail, site.index)
+            : forest && grow === staghorn
+              ? colonyMesh(antlers, detail)
+              : (forest && grow === plateCoral) ||
+                  grow.scientificName === "Acropora hyacinthus"
+                ? colonyMesh(tableAcropora, detail)
+                : grow === softCoral || grow === anemone
+                  ? colonyMesh(grow, detail, site.index)
+                  : regionalMesh(grow, detail, site),
         materials.get(grow) ?? material,
         capacity,
       );
@@ -1642,7 +1726,8 @@ export function createCoral(scene, site, floor, random) {
     }
   }
   let previousTime = 0;
-  return function update(camera, time = 0, velocity) {
+  return function update(camera, time = 0, velocity, dark = false) {
+    night.value = dark ? 1 : 0;
     if (velocity) flow.value.copy(velocity);
     // Integrate phase to avoid snapping when the current slider changes.
     seconds.value +=

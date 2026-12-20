@@ -30,6 +30,7 @@ const forms = [
     "Mushroom disk",
   ],
   ["Black coral"],
+  ["Orange cup coral"],
 ];
 
 function realCenter(mesh, index, pose, point) {
@@ -75,7 +76,10 @@ export function findOtherLife(
         : colony.p;
       candidates.push({
         point,
-        radius: Math.max(0.24, (colony.scale ?? 1) * 0.58),
+        radius:
+          kind === 10
+            ? colony.scale * 0.48
+            : Math.max(0.24, (colony.scale ?? 1) * 0.58),
       });
     }
   }

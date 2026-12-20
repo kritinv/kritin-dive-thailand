@@ -2,6 +2,12 @@
 
 These 20 additions use the same site numbers as the [wildlife inventory](wildlife.md). The inventory lists actual spawned animals. The tables describe the designs and where the generator can place each fish.
 
+## Defensive responses
+
+[Pufferfishes](https://ocean.si.edu/ocean-life/fish/pufferfishes-and-their-relatives) inflate when threatened. [Porcupinefishes](https://australian.museum/learn/animals/fishes/diodontidae-porcupinefishes/) also raise spines, as in the [balloonfish](https://www.aquariumofpacific.org/onlinelearningcenter/species/balloonfish). A close water push triggers a short inflation and recovery in the game. It affects only the individual in range with an unobstructed path.
+
+The [Indo-Pacific sergeant](https://www.surg.org.au/species/abudefduf-vaigiensis-quoy-and-gaimard-1825/) guards eggs. Its short defensive dash near the reef is an interpretation of nest guarding. It returns without hurting the player. [Lionfish](https://floridakeys.noaa.gov/permits/fwc_lionfish_brochure.pdf#page=2), [scorpionfish](https://australian.museum/learn/animals/fishes/false-stonefish-scorpaenopsis-diabolus/) and [stonefish](https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/envenomations/) use defensive spines. In the game only a direct strike triggers their sting. Range, damage and timing are gameplay choices. Observe wildlife without touching or provoking it on real dives.
+
 ## Evidence reviewed
 
 - [Satapoomin, 2011, provisional checklist of southwestern Thailand](https://www.researchgate.net/publication/266171833_The_fishes_of_southwestern_Thailand_the_Andaman_Sea_-_a_review_of_research_and_a_provisional_checklist_of_species) supports the Andaman range of the 18 fish in the model details table. The [Similan park list](https://www.thainationalparks.com/mu-ko-similan-national-park/wildlife) gives narrower evidence for clown, redtooth and blue triggers, coral hind, humphead wrasse, yellow boxfish and yellow longnose butterflyfish.

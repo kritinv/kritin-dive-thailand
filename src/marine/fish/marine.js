@@ -81,6 +81,13 @@ import {
   skin,
 } from "./fish-species.js";
 import { animalGeometry } from "./fish-geometry.js";
+import {
+  canInflate,
+  pufferGeometry,
+  fullness,
+  laneDelay,
+  startInflation,
+} from "./puffer-inflation.js";
 import { specials } from "../../sites/views.js";
 import { swimLane, shoalRoute } from "./paths.js";
 import { createSchoolDetail, uploadSchoolBatch } from "./school-detail.js";
@@ -100,10 +107,10 @@ const TAU = Math.PI * 2;
 const { sin, cos, min, max, hypot } = Math;
 
 // Fin effort, steering and additional tail-beat phase per fish.
-function effortBuffer(geometry, count) {
+function effortBuffer(geometry, count, channels = 3) {
   const buffer = new THREE.InstancedBufferAttribute(
-    new Float32Array(count * 3),
-    3,
+    new Float32Array(count * channels),
+    channels,
   );
   buffer.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute("effort", buffer);
@@ -571,14 +578,15 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
       );
     if (!lane) return false;
     const spine = species.spine ? createSharkSpine(species.spine) : null;
-    const geometry = animalGeometry(
-      species.build,
-      !!spine || species.style !== undefined,
-    );
+    const inflatable =
+      species.gait?.[0] === "puffer" && canInflate(species.scientificName);
+    const geometry = inflatable
+      ? pufferGeometry(species.scientificName)
+      : animalGeometry(species.build, !!spine || species.style !== undefined);
     const effort =
       spine || species === ray || species.wings
         ? null
-        : effortBuffer(geometry, count);
+        : effortBuffer(geometry, count, inflatable ? 4 : 3);
     // Separate articulated sharks cannot share the same bone uniforms.
     if (spine || !materials.has(species))
       materials.set(species, skin(species, clock, spine, chaseCamera));
@@ -653,6 +661,7 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
             : 0.17;
     schools.push({
       nightHabit: nightHabit(species),
+      inflatable,
       response: reaction(species),
       losses: 0,
       schoolRadius: mesh.boundingSphere.radius,
@@ -2753,11 +2762,15 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
       for (let i = 0; i < count; i++) {
         const f = fish[i];
         const { size, phase, along, side, up } = f;
+        const age =
+          group.inflatable && f.inflatedAt != null ? time - f.inflatedAt : 0;
+        const puff = age > 0 ? fullness(age) : 0;
         const t = tick + phase;
         const a =
           angle +
           (solitary ? 0 : along) +
-          (f.surge +
+          (f.surge -
+            (age > 0 ? speed * laneDelay(age) : 0) +
             f.scatterAlong +
             0.037 * (solitary ? 1 : spread) * sin(t)) /
             lane.radius;
@@ -2943,7 +2956,7 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
           const direct =
             !group.response.territory &&
             defense.strike(species.name, position, size, swimmer, pulse);
-          scatter(
+          const hit = scatter(
             f,
             position.x,
             position.y,
@@ -2952,9 +2965,11 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
             cb,
             pulse,
             dt,
-            group.response.scatter,
+            group.inflatable ? 0.085 : group.response.scatter,
             direct,
           );
+          if (group.inflatable && hit)
+            startInflation(f, time, pulse, position, defense.freePath);
         }
         let target = mesh;
         let slot = i;
@@ -3056,7 +3071,9 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
             pitch = track[k + 4] - 0.32 * peck;
             bank -= track[k + 6] * 0.22;
           }
-          target.geometry.attributes.effort.setXYZ(
+          const stroke = target.geometry.attributes.effort;
+          if (group.inflatable) stroke.setW(slot, puff);
+          stroke.setXYZ(
             slot,
             holding ? -1 : distant ? 0 : track[k + 5],
             distant || holding ? 0 : track[k + 6],

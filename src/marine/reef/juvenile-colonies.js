@@ -12,6 +12,10 @@ export function fillReef(site, floor, colonies, limit, types = []) {
   const { cover, crown } = reefProfile(site.index);
   if (crown == null || !floor.rock || !limit) return;
   const random = generator(150337 + site.index);
+  const andaman = site.sea === "Andaman Sea";
+  // A second, shorter tier grows between adult stands in the Andaman.
+  // Keep the first cohort's seed, and never use a recruit as a parent.
+  const recruits = generator(28453 + site.index);
   const occupied = new Map();
   function plant(c) {
     const { x, y, z } = c.p;
@@ -44,24 +48,37 @@ export function fillReef(site, floor, colonies, limit, types = []) {
   const spin = new Quaternion(),
     tilt = new Quaternion();
   const entry = new Vector3(site.spawn[0], -site.spawn[1], site.spawn[2]);
-  for (let i = 0; i < limit; i++) {
-    const parent = colonies[i];
+  for (let i = 0; i < limit; i++) grow(colonies[i], random, false);
+  if (andaman)
+    for (let i = 0; i < limit; i++) grow(colonies[i], recruits, true);
+  function grow(parent, random, small) {
     const kind = parent.speciesIndex;
     if (![0, 2, 4, 8].includes(kind) || parent.scale < 0.59 || parent.p.y < -29)
-      continue;
+      return;
+    if (small && parent.p.y < -19) return;
     const { x, z } = parent.p;
     const band =
       0.5 +
       0.29 * Math.sin(x * 0.47 + z * 0.35) +
       0.21 * Math.sin(z * 0.72 - 0.22 * x);
-    if (random() > (0.19 + 0.84 * cover) * (0.42 + 0.76 * band)) continue;
-    const scale = Math.min(0.78, parent.scale * (0.31 + 0.33 * random()));
+    if (
+      small
+        ? band < 0.35 || random() > 0.28 + 0.54 * band
+        : random() > (0.19 + 0.84 * cover) * (0.42 + 0.76 * band)
+    )
+      return;
+    const scale = small
+      ? Math.min(0.55, parent.scale * (0.23 + 0.2 * random()))
+      : Math.min(0.78, parent.scale * (0.31 + 0.33 * random()));
     const spread = radius[kind] * scale + 0.07;
     const range = types[parent.renderIndex]?.depthRange;
     const angle = random() * Math.PI * 2;
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < (small ? 5 : 3); attempt++) {
       const a = angle + 2.4 * attempt,
-        r = parent.scale * radius[kind] + spread + 0.12 + 0.42 * random();
+        r =
+          parent.scale * radius[kind] +
+          spread +
+          (small ? 0.035 + 0.24 * random() : 0.12 + 0.42 * random());
       const u = x + r * Math.sin(a),
         v = z + r * Math.cos(a),
         h = floor(u, v);
@@ -108,6 +125,17 @@ export function fillReef(site, floor, colonies, limit, types = []) {
         distance: 0,
         juvenile: true,
       };
+      if (small) {
+        // Pigment follows the patch. Limit the chalkier tips to shallow
+        // hard growth. Keep the separate red and violet wall palettes.
+        if (kind !== 0)
+          juvenile.tint.offsetHSL(
+            0.045 * Math.sin(1.38 * u + 0.54 * v),
+            -0.025,
+            0.057,
+          );
+        juvenile.recruit = true;
+      }
       plant(juvenile);
       colonies.push(juvenile);
       break;

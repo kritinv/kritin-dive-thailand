@@ -39,6 +39,7 @@ export const photoExamples = {
     title: "Ellisellidae",
     image: "Junceella fragilis, Koh Phangan.jpg",
   },
+  "Orange cup coral": { title: "Tubastraea coccinea" },
   "Black coral": { title: "Antipatharia" },
   "Massive coral": {
     title: "Porites lutea",

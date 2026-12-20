@@ -37,6 +37,7 @@ Additional references from the site notes
 - [Dive Phuket](https://divephuket.net/th/king-cruiser-wreck/)
 - [Freedom Dive](https://www.freedomdive.com/en/dive_location/king-cruiser)
 - [Royal Thai Navy’s account of a 2022 net removal](https://www.navy.mi.th/e6fed8ce21c05dc50ec723c8d9333626)
+- [Scuba Cat](https://www.scubacat.com/en/eco_portal/dive_sites/King_Cruiser_Wreck.php)
 - [The King Cruiser wreck report](https://www.thailand-diving.org/english/wreck-thailand.com/king-cruiser.php)
 
 ## Boat and descent
@@ -67,7 +68,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. Schools pass over the wreck and smaller groups cluster around the ladder and deck fittings.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **21,045 swimmers**, **22 macro animals** and **788 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **21,045 swimmers**, **22 macro animals** and **2,074 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 9. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

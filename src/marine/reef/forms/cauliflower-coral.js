@@ -1,60 +1,118 @@
-import { point } from "../colony-math.js";
-const { cos, sin, sqrt } = Math;
+import { point, forkSides } from "../colony-math.js";
 
-// Closely spaced knots on short interleaving twigs. The major forks stay
-// fixed across detail levels so the silhouette survives a long approach.
-export function cauliflower(detail, ring, branch) {
-  const segments = [3, 4, 6][detail];
-  const foot = point(0, -0.032, 0);
-  for (let i = 0; i < 9; i++) {
-    const a = i * 2.39996;
-    const axis = point(cos(a), 0, sin(a)),
-      side = point(-sin(a), 0, cos(a));
-    const r = 0.24 * sqrt(((i * 5) % 9) / 8);
-    const joint = axis.clone().multiplyScalar(r * 0.55);
-    joint.y = 0.147 - 0.22 * r;
-    const tip = axis.clone().multiplyScalar(r);
-    tip.y = 0.325 - 0.43 * r + 0.019 * cos(3 * i);
-    const base = foot.clone().addScaledVector(axis, r * 0.28);
-    if (!detail) {
-      branch(base, tip, 0.077, 0.042, 0.27, 1.28, segments, true);
-      continue;
+const { cos, sin, sqrt, PI } = Math;
+const golden = 2.399963;
+
+// A compact Pocillopora-like bush. Side shoots grow from the bent parent
+// axis, while the much smaller verrucae sit on the skin of each shoot.
+export function cauliflower(detail, ring) {
+  function shoot(start, tip, width, seed, order) {
+    const sides = order
+      ? [0, 4, order === 1 ? 7 : 6][detail]
+      : [5, 5, 9][detail];
+    const steps = [1, order ? 3 : 4, order === 2 ? 3 : 5][detail];
+    const axis = tip.clone().sub(start).normalize();
+    const right = point(cos(seed), 0, sin(seed)).cross(axis).normalize();
+    const front = right.clone().cross(axis);
+    const bowed = width * (0.34 + 0.18 * sin(seed * 7));
+    const tint = 1 + 0.14 * cos(seed * 13);
+    function centre(t) {
+      return start
+        .clone()
+        .lerp(tip, t)
+        .addScaledVector(right, bowed * sin(PI * t))
+        .addScaledVector(front, width * 0.15 * sin(2 * PI * t));
     }
-    branch(base, joint, 0.063, 0.048, 0.22, 0.68, segments);
-    branch(joint, tip, 0.049, 0.021, 0.59, 1.2, segments, true);
-    for (const sign of [-1, 1]) {
-      const twig = joint.clone().lerp(tip, 0.4 + sign * 0.126);
+    function girth(t, a) {
+      const fluting =
+        0.09 * sin(3 * a + seed + 1.7 * t) + 0.055 * cos(5 * a - 3 * t);
+      return width * (1 - 0.46 * t + 0.08 * sin(9 * t + seed)) * (1 + fluting);
+    }
+    const neck = order ? 0.88 : 0.94;
+    let last;
+    for (let j = 0; j <= steps; j++) {
+      const t = (neck * j) / steps;
+      const c = centre(t);
+      const light =
+        tint * ((order ? 0.47 : 0.21) + 0.81 * t + (j === steps ? 0.31 : 0));
+      last = ring(sides, last, (a) => {
+        const r = girth(t, a) * (j === steps ? 0.78 : 1);
+        const v = c
+          .clone()
+          .addScaledVector(right, r * cos(a))
+          .addScaledVector(front, r * sin(a) * 0.88);
+        return [v.x, v.y, v.z, light];
+      });
+    }
+    ring(sides, last, () => [tip.x, tip.y, tip.z, 1.82 * tint], true);
+
+    // Short, staggered and unequal warts with shaded seams and blunt caps.
+    // Bury each base inside the branch even between adjacent ring samples.
+    const count = detail === 2 ? [10, 5, 2][order] : 0;
+    for (let j = 0; j < count; j++) {
+      const a = seed * 9 + j * golden;
+      const t = 0.34 + (0.55 * (j + 0.26 * sin(a * 3))) / count;
+      const radial = right
+        .clone()
+        .multiplyScalar(cos(a))
+        .addScaledVector(front, sin(a));
+      const tangent = radial.clone().cross(axis);
+      const r = girth(t, a);
+      const size = width * (0.22 + 0.08 * cos(7.21 * a));
+      const root = centre(t).addScaledVector(radial, r * 0.56);
+      const crown = centre(t)
+        .addScaledVector(radial, r + size * 0.49)
+        .addScaledVector(axis, size * (0.65 + 0.39 * sin(3 * a)));
+      const shade = tint * (0.67 + 0.79 * t);
+      function knob(c, radius, light, prev) {
+        return ring(5, prev, (b) => {
+          const v = c
+            .clone()
+            .addScaledVector(tangent, radius * cos(b))
+            .addScaledVector(axis, radius * 1.17 * sin(b));
+          return [v.x, v.y, v.z, light];
+        });
+      }
+      const base = knob(root, size * 1.33, shade * 0.38);
+      const lip = knob(crown, size * 0.72, shade, base);
+      crown.addScaledVector(radial, size * 0.46);
+      ring(5, lip, () => [crown.x, crown.y, crown.z, shade * 1.34], true);
+    }
+    return centre;
+  }
+
+  for (let i = 0; i < 9; i++) {
+    const a = i * golden;
+    const ray = point(cos(a), 0, sin(a));
+    const side = point(-sin(a), 0, cos(a));
+    const r = 0.219 * sqrt(((i * 5) % 9) / 8);
+    const base = ray.clone().multiplyScalar(r * 0.38);
+    base.y = -0.033;
+    const tip = ray.clone().multiplyScalar(r);
+    tip.y = 0.338 - 0.44 * r + 0.011 * cos(3 * i);
+    const width = (detail ? 0.063 : 0.082) * (1 + 0.09 * sin(a * 7));
+    const stem = shoot(base, tip, width, a, 0);
+    if (!detail) continue;
+    for (const sign of forkSides) {
       const end = tip
         .clone()
-        .addScaledVector(side, 0.065 * sign)
-        .addScaledVector(axis, 0.029);
-      end.y += sign * 0.021 - 0.026;
-      branch(twig, end, 0.042, 0.018, 0.65, 1.22, segments, true);
+        .addScaledVector(side, (0.071 + 0.01 * cos(i)) * sign)
+        .addScaledVector(ray, 0.019 + 0.015 * sin(a));
+      end.y += 0.018 * sign - 0.036;
+      const twig = shoot(
+        stem(0.35 + 0.11 * sign),
+        end,
+        width * 0.61,
+        a + sign,
+        1,
+      );
       if (detail !== 2) continue;
       const split = end
         .clone()
-        .addScaledVector(axis, 0.034)
-        .addScaledVector(side, -sign * 0.012);
-      split.y += 0.025;
-      branch(
-        twig.clone().lerp(end, 0.52),
-        split,
-        0.024,
-        0.015,
-        0.82,
-        1.49,
-        4,
-        true,
-      );
-      for (let k = 0; k < 3; k++) {
-        const from = twig.clone().lerp(end, 0.27 + k * 0.256);
-        const bud = from
-          .clone()
-          .addScaledVector(axis, k % 2 ? 0.029 : -0.024)
-          .addScaledVector(side, 0.022 * sign);
-        bud.y += 0.017;
-        branch(from, bud, 0.016, 0.011, 0.74, 1.22, 4, true);
-      }
+        .addScaledVector(ray, 0.038)
+        .addScaledVector(side, -sign * 0.016);
+      split.y += 0.023;
+      shoot(twig(0.54), split, width * 0.37, a + 3 * sign, 2);
     }
   }
 }

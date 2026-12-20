@@ -52,7 +52,7 @@ import { enhanceFish } from "./marine/fish/scales.js";
 import * as T from "three";
 import { cover, loadSurfaces } from "./environment/surfaces.js";
 import { createDivers } from "./divers/divers.js";
-import { createSwimmer } from "./controls/swimming.js";
+import { createSwimmer, swimPace } from "./controls/swimming.js";
 import { createSound, prepareSound } from "./divers/breathing.js";
 import {
   logEntry,
@@ -739,7 +739,7 @@ async function buildScene(next, fromBoat, shared) {
     0,
   );
   water(0, camera, true, settings, drift);
-  coral(camera, 0, current);
+  coral(camera, 0, current, settings.night);
   updateSchools();
   extras(fishTime, camera, settings.fish / 100);
   bajaAnimals?.(fishTime, camera, settings.fish / 100);
@@ -895,13 +895,10 @@ function move(dt) {
     key("KeyQ") -
     key("ArrowDown") -
     key("ControlLeft");
-  const powered =
-    !!(key("ShiftLeft") || key("ShiftRight")) &&
-    diver.y < -0.14 &&
-    !jumping &&
-    !macroMode &&
-    !hookRig.attached &&
-    !divers.regulatorOut;
+  const fast =
+    (key("ShiftLeft") || key("ShiftRight")) && !jumping && !hookRig.attached;
+  const pace = swimPace(multiplier, fast);
+  const powered = fast && diver.y < -0.14 && !macroMode && !divers.regulatorOut;
   const old = testPos.copy(diver);
   swimmer.step(
     diver,
@@ -911,7 +908,7 @@ function move(dt) {
     forward,
     side,
     lift,
-    multiplier,
+    pace,
     current,
     settings.buoyancy * 0.01,
     macroMode ? 0.09 : 1,
@@ -922,7 +919,7 @@ function move(dt) {
   // Ignore the surface cap. It is a waterline, never an impact.
   wanted.copy(diver);
   wanted.y = Math.min(0.22, wanted.y);
-  nav.clearHull(diver, old, dt, powered ? 1 : multiplier);
+  nav.clearHull(diver, old, dt, pace);
   if (
     Math.max(Math.abs(diver.x), Math.abs(diver.z)) > nav.bound + 18 ||
     site.coastBlocked(diver.x, diver.z, 0.5)
@@ -1797,12 +1794,13 @@ function frame(dt, background = false) {
   if (!showPlayer && scooter.body.visible)
     scene.userData.diveLamp.body.visible = false;
   water(worldTime, camera, beam, settings, drift);
-  coral(camera, elapsed, current);
+  coral(camera, elapsed, current, settings.night);
   fishTime += dt;
   updateSchools(showPlayer);
   const event = marine.defense?.();
   if (event) {
-    if (event.kind === "hit" && audible) sound?.hit();
+    if ((event.kind === "hit" || event.kind === "sting") && audible)
+      sound?.hit();
     if (event.damage) displayHealth(health.bite(event.damage));
     notify(event.message, 2.3);
     if (!canDive()) return menu("finish");
