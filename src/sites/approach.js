@@ -18,11 +18,24 @@ export function lineFoot(site) {
     site.index
   ];
   if (custom) return custom;
+  if (site.lineBase) return site.lineBase;
   const [, x, , z] = site.points[entry.point];
   return [x, z];
 }
 export function secondaryLineFoot(site) {
-  return { 11: [-35, -1], 40: [-6, 28] }[site.index] ?? null;
+  return { 11: [-35, -1], 40: [-6, 28], 44: [11, 1] }[site.index] ?? null;
+}
+
+// Additional reef lines share the same floor projection for the scene and
+// chart. Wreck lines on concrete blocks use secondaryLineFoot instead.
+export function extraLineFeet(site) {
+  if (site.index === 6)
+    return [
+      [-20, 3],
+      [14, -47],
+    ];
+  if (site.index === 10) return [[0, -31]];
+  return site.extraLines ?? [];
 }
 
 // The top of each line is slightly offset from the foot in still water.

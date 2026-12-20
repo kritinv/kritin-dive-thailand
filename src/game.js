@@ -603,8 +603,13 @@ async function buildScene(next, fromBoat, shared) {
   water = createWater(scene, site, renderer);
   displayMaterials(scene);
   await stage("Drawing the local chart", 72);
-  chart = makeChart(site, floor, specials[site.index], party.positions[0], () =>
-    marine.contacts(settings.fish / 100),
+  chart = makeChart(
+    site,
+    floor,
+    specials[site.index],
+    party.positions[0],
+    () => marine.contacts(settings.fish / 100),
+    scene.userData.landmarkGeometry,
   );
   found = new Set();
   heading = (site.heading * Math.PI) / 180;
@@ -2093,14 +2098,17 @@ function menu(which, country) {
       )
         return null;
       const bed = -floor(x, z);
-      const depth = chartDepth(bed, desired, (d) => {
+      // An open-water jump approaches from above. Named interior views
+      // remain available underneath a roof or on a lower deck.
+      const top = chart.map.obstruction(x, z);
+      const depth = chartDepth(Math.min(bed, top), desired, (d) => {
         if (d < 2 && nav.underHull(x, z)) return false;
         const p = new T.Vector3(x, -d, z);
         if (scene.userData.reefContact.contains(p)) return false;
         collide(p);
         return Math.hypot(x - p.x, d + p.y, z - p.z) < 0.001;
       });
-      return depth === null ? null : { x, z, depth, bed };
+      return depth === null ? null : { x, z, depth, bed, top };
     }
     function moveTo({ x, z, depth }) {
       leaveHelm();

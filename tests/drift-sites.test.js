@@ -5,6 +5,7 @@ import { createFloor, generator } from "../src/environment/terrain.js";
 import { createLandmarks } from "../src/sites/landmarks.js";
 import { createCoral } from "../src/marine/reef/coral.js";
 import { createMarineLife } from "../src/marine/fish/marine.js";
+import { surfaceDepths } from "../src/ui/chart-relief.js";
 import { driftSites, driftViews } from "../src/sites/drift.js";
 import { createEncounters } from "../src/marine/encounters.js";
 import { defaults } from "../src/controls/conditions.js";
@@ -73,7 +74,21 @@ test("each drift route has a blue water drop, bare rock fixtures and individual 
     const collide = createLandmarks(scene, site, floor, generator(911));
     createCoral(scene, site, floor, generator(648));
     assert.ok(site.hookPoints.length >= 2);
+    const projection = surfaceDepths(
+      scene.userData.landmarkGeometry,
+      site.radius,
+      640,
+    );
+    const cell = (v) => Math.floor(((v + site.radius) * 320) / site.radius);
     for (const [x, d, z] of site.hookPoints) {
+      // The eye and the chart landing must both be clear of the rock.
+      assert.ok(projection[cell(z) * 640 + cell(x)] >= -floor(x, z), site.name);
+      for (const dy of [0.34, 1.7]) {
+        const p = new Vector3(x, floor(x, z) + dy, z);
+        const before = p.clone();
+        collide(p);
+        assert.ok(p.distanceTo(before) < 0.001, site.name);
+      }
       assert.ok(Math.abs(floor(x, z) + d) < 0.05, site.name);
       assert.ok(floor.rock(x, z), site.name);
       assert.ok(

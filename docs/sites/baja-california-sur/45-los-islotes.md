@@ -32,7 +32,7 @@ Additional references from the site notes
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/baja.js#L215) · [cadivingnews.com](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) · [world.dan.org](https://world.dan.org/alert-diver/article/la-paz/) · [fun-azulfleet.net](https://www.fun-azulfleet.net/areaguide/189) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/TE888.pdf#page=18)
+[Entry data](../../../src/sites/baja.js#L224) · [cadivingnews.com](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) · [world.dan.org](https://world.dan.org/alert-diver/article/la-paz/) · [fun-azulfleet.net](https://www.fun-azulfleet.net/areaguide/189) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/TE888.pdf#page=18)
 
 ## Chart route
 
@@ -46,7 +46,7 @@ Follow the south ledges through the arch, then turn east along the north wall.
 
 The southern approach, eastern arch and depth changes at the ends follow local accounts and a six-zone reef survey. The islands are compressed and the opening is estimated. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/baja.js#L176) · [cadivingnews.com](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) · [world.dan.org](https://world.dan.org/alert-diver/article/la-paz/) · [fun-azulfleet.net](https://www.fun-azulfleet.net/areaguide/189) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/TE888.pdf#page=18)
+[Route data](../../../src/sites/baja.js#L183) · [cadivingnews.com](https://cadivingnews.com/dive-spots/sea-of-cortez-enchanting-los-islotes/) · [world.dan.org](https://world.dan.org/alert-diver/article/la-paz/) · [fun-azulfleet.net](https://www.fun-azulfleet.net/areaguide/189) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/TE888.pdf#page=18)
 
 ## In the simulation
 

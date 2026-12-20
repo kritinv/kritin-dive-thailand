@@ -20,7 +20,7 @@ export const driftSites = [
     ...maldives,
     name: "Miyaru Kandu",
     description:
-      "Enter the northern passage in Vaavu Atoll. Watch reef sharks patrol the lip, then drift west along the soft coral wall.",
+      "Descend beside the north corner cave. Watch reef sharks patrol the lip, then follow the sandy channel west to the coral garden.",
     radius: 112,
     maxDepth: 40,
     spawn: [59, 13, 6],
@@ -31,7 +31,11 @@ export const driftSites = [
     // A narrow slice of the northern pass. The south bank represents
     // the tip of the dividing reef. The seaward channel lip slopes away.
     bedDepth(x, z) {
-      return 31 + 6.6 * Math.tanh((x - 20) / 26) + 1.5 * Math.cos(z / 15);
+      // Sand at 25 m within the channel, then a 30–35 m sill. The last
+      // drop represents the edge of the ocean, truncated by the dive area.
+      const sill = 0.5 + 0.5 * Math.tanh((x - 16) / 15);
+      const outside = 0.5 + 0.5 * Math.tanh((x - 52) / 4);
+      return 25 + 9.5 * sill + 5 * outside + 0.37 * Math.cos(z / 5 + x / 13);
     },
     reefs: [
       [-22, -46, 91, 32, 4.8, 7],
@@ -54,17 +58,21 @@ export const driftSites = [
       [-28, 19, 10, 12, 14],
       [-17, 2, 5, 4, 19],
       [-53, 8, 9, 6, 16],
+      // Broken low hard bottom in the lagoon, clear of the sandy centre.
+      [-67, 4, 7, 6, 21, 4],
+      [-76, 7, 8, 5, 20],
+      [-62, -4, 8, 4, 18],
     ],
     hookPoints: [
-      [28, 24.38, -7],
-      [-26, 15.63, -12],
+      [35, 28.77, -5],
+      [-26, 14.5, -13],
     ],
     points: [
-      ["Ocean mouth", 48, 18, 5],
+      ["North cave lookout", 47, 26, -5],
       ["Shark lip", 29, 21, -3],
       ["North wall", 7, 14, 1],
       ["Soft coral ledges", -26, 11, -8],
-      ["Lagoon shoulder", -57, 8, -9],
+      ["Lagoon garden", -60, 12, -3],
     ],
   },
   {
@@ -100,9 +108,13 @@ export const driftSites = [
       [-12, 21, 11, 9, 23],
       [-29, -13, 10, 9, 24],
       [-48, 9, 8, 8, 27],
+      // ISRA Biyaadhoo Kandu describes submerged NW outcrops at 25–30 m.
+      [-51, -16, 7.8, 5.2, 28, 5],
+      [-42, -22, 6.3, 7, 26, 4],
+      [-31, -26, 5.9, 4.9, 27, 4],
     ],
     hookPoints: [
-      [-45, 21.61, -4],
+      [-45, 20.71, -3],
       [42, 19.24, -14],
     ],
     points: [
@@ -118,7 +130,7 @@ export const driftSites = [
     ...indonesia,
     name: "The Cauldron",
     description:
-      "Ride the eastbound current from the glassfish bommie into the sandy bowl. Rise with the Shotgun passage and coast over the far garden.",
+      "Pass the glassfish bommie and cross the rubble lip into a fan-lined bowl. Ride the Shotgun passage east to the hard corals of China Shop.",
     radius: 120,
     maxDepth: 31,
     spawn: [-76, 6, 4],
@@ -126,11 +138,16 @@ export const driftSites = [
     pitch: -0.17,
     fog: 0.04,
     habitat: 28,
-    // Depressed sand basin and a shallow saddle between two rock walls.
+    // The western sand run rises to a rubble sill before the roughly
+    // 40 m bowl. Keep a broad, nearly flat bed inside the wall ring.
     bedDepth(x, z) {
-      const basin = Math.exp(-(((x - 4) / 22) ** 2 + (z / 19) ** 2));
-      const chute = Math.exp(-(((x - 39) / 17) ** 2 + (z / 17) ** 2));
-      return 16 + 14 * basin - 6.6 * chute + 0.6 * Math.sin(z / 7);
+      const west = 0.5 - 0.5 * Math.tanh((x + 37) / 6);
+      const radius = Math.hypot(x - 4, z * 1.04);
+      const basin = 0.5 - 0.5 * Math.tanh((radius - 18.8) / 3.7);
+      const chute = Math.exp(-(((x - 39) / 15) ** 2 + (z / 12) ** 2));
+      return (
+        15.2 + 7.2 * west + 14.6 * basin - 5.5 * chute + 0.32 * Math.sin(z / 4)
+      );
     },
     reefs: [
       [-64, -28, 46, 25, 4, 3],
@@ -140,11 +157,13 @@ export const driftSites = [
       [-36, 15, 10, 12, 7],
       [-24, 25, 19, 13, 6],
       [-21, -20, 18, 12, 7],
-      [-8, -24, 13, 12, 9],
-      [10, -26, 23, 12, 7],
-      [3, 26, 19, 12, 6],
-      [32, -24, 28, 20, 3, 4],
-      [32, 22, 29, 17, 3, 4],
+      [-8, -26, 13, 12, 9, 5],
+      [10, -28, 23, 11, 7, 5],
+      [3, 28, 19, 11, 6, 5],
+      [32, -24, 22, 20, 3, 4],
+      [32, 22, 22, 17, 3, 4],
+      [23, -11, 6, 8, 8, 5],
+      [23, 11, 6, 8, 7, 5],
       [34, 10, 13, 6, 5.8, 4],
       [43, -12, 12, 8, 4.8, 4],
       [48, 15, 13, 9, 6],
@@ -154,15 +173,15 @@ export const driftSites = [
       [87, -21, 14, 16, 4.7],
     ],
     hookPoints: [
-      [-54, 9.54, 5],
-      [24, 14.06, -6],
+      [-54, 9.57, 5],
+      [21, 15.6, -4],
     ],
     points: [
       ["Glassfish bommie", -54, 6, 4],
-      ["Sand tongue", -25, 9, 3],
-      ["The bowl", 3, 19, 0],
+      ["Western lip", -22, 11, 3],
+      ["The bowl", 6, 19, -6],
       ["Shotgun", 37, 6, 0],
-      ["Exit garden", 70, 4.5, 7],
+      ["China Shop", 70, 4.5, 7],
     ],
   },
   {
@@ -173,7 +192,7 @@ export const driftSites = [
       "Meet the current split at the western shoulder. Sweep around the submerged volcanic towers into calmer water behind the crown.",
     radius: 92,
     maxDepth: 42,
-    spawn: [-50, 12, -3],
+    spawn: [-36, 12, -3],
     heading: 87,
     pitch: -0.21,
     fog: 0.031,
@@ -181,7 +200,11 @@ export const driftSites = [
     reefs: [
       [3, 1, 48, 37, 22, 4],
       [-18, 1, 24, 20, 16],
-      [-32, 0, 15, 14, 20, 4],
+      [-34, 0, 15, 15, 23, 6],
+      // The 12 m plateau runs below the crown and above a depression
+      // between the spires. The split is on the upstream 23 m ledge.
+      [-8, 4, 17, 10, 12, 6],
+      [3, -6, 10, 11, 15, 4],
       [-8, -4, 15, 15, 8, 3.4],
       [4, 6, 15, 13, 6.5, 3.9],
       [14, -3, 13, 11, 5, 4.2],
@@ -199,11 +222,11 @@ export const driftSites = [
       [-48, 7, 9, 7, 29],
     ],
     hookPoints: [
-      [-32, 19.34, 0],
+      [-37, 22.83, 0],
       [-13, 15.65, -20],
     ],
     points: [
-      ["Current split", -34, 16, -4],
+      ["Current split", -37, 18, -4],
       ["Shark shoulder", -22, 15, -19],
       ["Volcanic towers", -6, 7, -10],
       ["Shallow crown", 14, 3, -3],
@@ -287,12 +310,13 @@ export const driftRoutes = {
       "https://kuramathidiveclub.com/dive-sites/",
       "https://protectedareas.environment.gov.mv/en/protected-areas/aa-rasdhoo-madivaru-area",
       "https://www.bigbluediversmaldives.com/dive-sites.html",
+      "https://familydiversmaldives.com/dive-sites",
       "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/",
     ],
   },
   48: {
     order: [0, 1, 2, 3, 4],
-    note: "Start east of the split reef and follow the north wall toward the lagoon.",
+    note: "Look down toward the north corner cave, then pass the shark lip and follow the north wall toward the lagoon.",
     basis:
       "The guides identify a shark-watching corner and a deep north wall. Only the first section of this passage is reconstructed.",
     sources: [
@@ -300,6 +324,8 @@ export const driftRoutes = {
       "https://www.padi.com/dive-site/maldives/miyaru-kandu/",
       "https://protectedareas.environment.gov.mv/en/protected-areas/miyaru-kandu",
       "https://www.meridis.de/en/diving-gb/cocogiri/dive-spots_dhonveli-gb",
+      "https://masterliveaboards.com/the-best-dive-sites-in-the-maldives/",
+      "https://www.diveplanit.com/dive-site/miyaru-kandu/",
     ],
   },
   49: {
@@ -311,17 +337,20 @@ export const driftRoutes = {
       "https://divepoint-maldives.com/wp-content/uploads/2024/01/All-dive-sites-Rannalhi-compressed.pdf#page=36",
       "https://www.ocusdiver.com/en/dive-sites/kandooma-thila",
       "https://www.dive-sites.com/dive-sites/kandooma-thila/",
+      "https://sharkrayareas.org/portfolio-item/biyaadhoo-kandu-isra/",
     ],
   },
   50: {
     order: [0, 1, 2, 3, 4],
-    note: "Pass the western bommie, look into the sandy bowl and rise through Shotgun into the exit garden.",
+    note: "Pass the western bommie, cross the rubble lip and rise from the fan-lined bowl through Shotgun to China Shop.",
     basis:
       "The basin, narrowing reef and garden follow published descriptions. The game shortens the channel and models eastbound flow.",
     sources: [
       "https://www.komododivecenter.com/diving/dive-sites/",
       "https://dragondivekomodo.com/the-cauldron-shotgun-dive-site-in-komodo/",
       "https://www.padi.com/dive-site/indonesia/cauldron/",
+      "https://diveconcepts.com/cauldron-komodo",
+      "https://www.lagaligoliveaboard.com/diving/komodo/dive-site/the-cauldron/",
     ],
   },
   51: {
@@ -332,6 +361,7 @@ export const driftRoutes = {
     sources: [
       "https://travel.padi.com/dive-site/indonesia/castle-rock/",
       "https://www.lagaligoliveaboard.com/diving/komodo/dive-site/castle-rock/",
+      "https://www.komodonationalpark.org/dive_sites.htm",
       "https://www.komododivecenter.com/diving/dive-sites/",
     ],
   },

@@ -996,6 +996,9 @@ export function createMarineLife(scene, site, floor, collide) {
       const n =
         Math.floor((count * (i + 1)) / route.sections) -
         Math.floor((count * i) / route.sections);
+      // A loose group can have fewer fish than the route has sections.
+      // Preserve each occupied section's timing without creating empty meshes.
+      if (n === 0) continue;
       school(
         type,
         n,
@@ -1296,7 +1299,8 @@ export function createMarineLife(scene, site, floor, collide) {
       );
       if (site.index === 45)
         surround(silversides, sx, sz, depth - 1.6, 5.1, 0.41, 1470);
-      else if (!pacific) surround(glassfish, sx, sz, depth + 1.3, 6.2, 0.32, 820);
+      else if (!pacific)
+        surround(glassfish, sx, sz, depth + 1.3, 6.2, 0.32, 820);
     }
     if ([20, 21, 22, 26].includes(site.index))
       school(leopard, 1, sx + 6, sz, heading, site.maxDepth, 5, 0.51, 2, 2.43);
@@ -1960,6 +1964,19 @@ export function createMarineLife(scene, site, floor, collide) {
     surround(snapper, 25, -9, 10.35, 5.5, 0.35, 610);
   }
   if (site.index === 43) {
+    // Loose batfish above the fan-covered eastern rocks, turning out
+    // towards the bannerfish before returning to the edge of the wall.
+    stream(batfish, 9, 1.25, 0.23, [
+      [7, 8.5, -9],
+      [8, 9.4, -3],
+      [7.6, 8.7, 7],
+      [6.2, 9.8, 15],
+      [7.8, 10.8, 21],
+      [11, 10.3, 18],
+      [10.4, 9.9, 8],
+      [11.2, 9.2, -1],
+      [9.3, 9.1, -8],
+    ]);
     surround(schoolingBanner, 18, 19, 10.4, 4.9, 0.34, 124, 5);
     surround(yellowtail, 22, 4, 11.2, 6.4, -0.49, 781);
     school(grouper, 1, 25.2, 10, 0, 17.58, 2.38, 0.16, 0, 0.68);
@@ -2193,6 +2210,19 @@ export function createMarineLife(scene, site, floor, collide) {
       [42.3, 10.9, 23],
       [37, 9.6, 27.4],
       [35.9, 9.6, 25.4],
+    ]);
+    // Longfin batfish keep to the shallow lip above the inner face.
+    stream(longfin, 17, 0.88, 0.22, [
+      [-13, 4.3, -10],
+      [-10, 4.4, -9],
+      [-5, 4.6, -8],
+      [0, 4.2, -7.6],
+      [6, 4.5, -8.4],
+      [10, 4.9, -11],
+      [8, 5.2, -6.8],
+      [3, 5.1, -4.6],
+      [-6, 4.8, -5.1],
+      [-10.5, 4.5, -6.3],
     ]);
     // The largest jack school stays closer to the eastern satellite.
     stream(jack, 330, 2.44, 0.94, [

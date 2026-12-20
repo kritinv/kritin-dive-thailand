@@ -1,6 +1,6 @@
 # Koh Ngam Yai
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 36](../../../src/sites/outer-gulf.js#L410)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 36](../../../src/sites/outer-gulf.js#L453)
 
 ## Observed on film
 
@@ -18,9 +18,12 @@ The [game preset](../../visibility.md) is **15 m**. The guide gives **3–15 m**
 
 Additional references from the site notes
 
-- [Sensui Dive Center’s PADI listing](https://www.padi.com/dive-site/thailand/koh-ngam-yai/)
+- [Prince of Songkla University, section 7](https://clib.psu.ac.th/southerninfo/content/1/1af5ecc9)
+- [Tourism Authority](https://www.tourismthailand.org/Attraction/ko-ngam-yai-and-ko-ngam-noi)
+- [field study, table 1](https://ph02.tci-thaijo.org/index.php/RIST/article/download/245765/166825/868370#page=2)
+- [PADI's Rhino Island entry](https://www.padi.com/dive-site/thailand/koh-ngam-yai/)
 
-The scene code also cites [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-ko-ngam-yai/) · [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-ngam-yai-and-ko-ngam-noi).
+The scene code also cites [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-ko-ngam-yai/).
 
 ## Boat and descent
 
@@ -37,8 +40,8 @@ Visit the sand beyond the southern boulders and follow the western spur back tow
 1. Eastern blocks · 9 m
 2. Sand edge · 10 m
 3. South boulders · 6.3 m
-4. Western spur · 5 m
-5. Cliff foot · 3.2 m
+4. Western spur · 1.35 m
+5. Cliff foot · 2.2 m
 
 The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
 
@@ -46,11 +49,11 @@ The site references provide context for the landmarks. The five-stop order is il
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/36-koh-ngam-yai.jpg) · Use **6** for **Yellowtail channel**. At the south end of a long limestone island, blocks have tumbled from the cliffs into shallow water. Follow the coral-covered boulders out toward the sand.
+[Game preview](../../../assets/previews/36-koh-ngam-yai.jpg) · Use **6** for **Yellowtail channel**. Swim from the southern cliffs to the boulder passage on the eastern reef. Across the cape, anemones spread over the shallow western shelf.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Yellow-tailed fish gather along the channel. The location follows the film’s dive order.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **17,131 swimmers**, **75 macro animals** and **3,359 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **16,856 swimmers**, **72 macro animals** and **3,461 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 36. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

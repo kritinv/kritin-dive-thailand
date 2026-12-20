@@ -1,6 +1,6 @@
 # Twin Ships · T94 & T95
 
-[Samae San](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 44](../../../src/sites/samae-san.js#L51)
+[Samae San](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 44](../../../src/sites/samae-san.js#L55)
 
 ## Observed on film
 
@@ -25,14 +25,17 @@ Additional references from the site notes
 - [Royal Thai Navy placement video description](https://www.youtube.com/watch?v=I9NH8cm5kvY)
 - [Underwater Clicks](https://www.underwaterclicks.com/new-wreck-dive-sites-in-koh-tao-and-pattaya/)
 - [The September 2024 interior dive report and video](https://nabejizo.me/2024/09/22/diving-462/)
+- [Pattaya Dive Centre](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/wreck-diving-dive-sites/)
+- [FreedomDIVE](https://www.freedomdive.com/th/tip/wreck-t94-t95)
+- [Pro Dive Center](https://www.prodivecenter.com/dive-sites-pattaya)
 
 ## Boat and descent
 
-**Inferred game approach.** You descend in open water just off the stern quarter of T94.
+**Reported approach.** Two lines serve the wrecks. The game places one beside each wheelhouse on the channel side.
 
-No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+The closest game landmark is **T94 wheelhouse**. The selected position is approximate. Actual entries vary with conditions.
 
-[Entry data](../../../src/sites/samae-san.js#L112) · [blueculturediving.com](https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan) · [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/) · [nolimitdive.com](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/)
+[Entry data](../../../src/sites/samae-san.js#L128) · [blueculturediving.com](https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan) · [freedomdive.com](https://www.freedomdive.com/th/tip/wreck-t94-t95) · [divecentrepattaya.com](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/wreck-diving-dive-sites/) · [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/) · [nolimitdive.com](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/)
 
 ## Chart route
 
@@ -46,7 +49,7 @@ Pass T94’s bridge and cross the sand off its stern to the T95 wheelhouse and m
 
 Published length, beam and approximate separation. Hull headings and route are illustrative. Reports differ on bottom depth. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/samae-san.js#L90) · [blueculturediving.com](https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan) · [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/) · [nolimitdive.com](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/)
+[Route data](../../../src/sites/samae-san.js#L103) · [blueculturediving.com](https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan) · [freedomdive.com](https://www.freedomdive.com/th/tip/wreck-t94-t95) · [divecentrepattaya.com](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/wreck-diving-dive-sites/) · [seafari.co.th](https://seafari.co.th/wreck-diving-pattaya/) · [nolimitdive.com](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/)
 
 ## In the simulation
 
@@ -54,7 +57,7 @@ Published length, beam and approximate separation. Hull headings and route are i
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. The sinking film gives no underwater counts. A conservative Samae San estimate stands in pending evidence.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **16,025 swimmers**, **42 macro animals** and **176 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **16,007 swimmers**, **42 macro animals** and **185 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is tube sponge. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 44. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

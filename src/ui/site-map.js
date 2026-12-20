@@ -2,6 +2,8 @@ import {
   chartOffset,
   approach,
   secondaryBuoy,
+  buoyTop,
+  extraLineFeet,
   lineFoot,
 } from "../sites/approach.js";
 import { extraViews } from "../sites/views.js";
@@ -11,7 +13,8 @@ const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
 
 // The camera stores its centre in east/south metres, independent of the
 // aspect ratio, device pixel ratio and rotation of the site's local axes.
-export function mapCamera(site) {
+export function mapCamera(site, chartRadius = site.radius) {
+  const limit = Math.max(chartRadius, site.radius, site.chartExtent || 0);
   let cx = 0,
     cz = 0,
     k = 1,
@@ -32,7 +35,6 @@ export function mapCamera(site) {
     return { x: c * a + s * b, z: c * b - s * a };
   }
   function constrain() {
-    const limit = Math.max(site.radius, site.chartExtent || 0);
     cx = clamp(cx, -limit, limit);
     cz = clamp(cz, -limit, limit);
   }
@@ -72,8 +74,7 @@ export function mapCamera(site) {
     resize(width, height) {
       w = width;
       h = height;
-      base =
-        Math.min(w, h) / (2 * Math.max(site.radius, site.chartExtent || 0));
+      base = Math.min(w, h) / (2 * limit);
       k = clamp(k, base * 0.78, base * 18);
     },
     centre(x, z) {
@@ -105,7 +106,7 @@ export function openSiteMap(
   hooks,
 ) {
   const { layer, site, special, lead, contacts } = chart.map;
-  const view = mapCamera(site);
+  const view = mapCamera(site, chart.map.radius);
   let fish = contacts();
   const g = canvas.getContext("2d"),
     frame = canvas.parentElement;
@@ -189,27 +190,17 @@ export function openSiteMap(
       h = view.height,
       k = view.scale;
     const zero = project(0, 0),
-      R = k * site.radius;
+      R = k * chart.map.radius;
     markers.length = 0;
     g.fillStyle = "#092b41";
     g.fillRect(0, 0, w, h);
     g.save();
     g.translate(zero.x, zero.z);
     g.rotate(view.angle);
-    // Bleed the last samples into the margins beyond the modelled square.
-    const pad = Math.hypot(w, h) + R,
-      n = layer.width;
-    for (const [a, b, u, v] of [
-      [0, 1, -R - pad, pad],
-      [0, n, -R, 2 * R],
-      [n - 1, 1, R, pad],
-    ])
-      for (const [e, f, q, r] of [
-        [0, 1, -R - pad, pad],
-        [0, n, -R, 2 * R],
-        [n - 1, 1, R, pad],
-      ])
-        g.drawImage(layer, a, e, b, f, u, q, v, r);
+    // Outside the chart the grid continues over plain water. Stretching
+    // the rim would imply mapped relief beyond the sampled footprint.
+    const n = layer.width;
+    g.drawImage(layer, -R, -R, R * 2, R * 2);
     g.translate(-R, -R);
     g.scale((2 * R) / n, (2 * R) / n);
     chart.map.drawDepths(g, (2 * R) / n);
@@ -256,15 +247,35 @@ export function openSiteMap(
       line(trail, "#a1f6dc", 1.8);
       g.setLineDash([]);
     }
-    const you = project(origin.x, origin.z),
-      guide = project(lead.x, lead.z),
-      vessel = project(...site.boat);
-    const occupied = [you, guide, vessel],
+    const you = project(origin.x, origin.z);
+    const occupied = [you],
       boxes = [{ x: 0, z: 30, width: 260 }];
     const visible = ({ x, z }, margin = 9) =>
       x > margin && z > margin && x < w - margin && z < h - margin;
     const free = (x, z, gap) =>
       occupied.every((a) => Math.hypot(a.x - x, a.z - z) > gap);
+    // At the mooring the three symbols can be at the same coordinate.
+    // Keep the player's arrow exact and link nearby icons to their fixes.
+    function pin(fix, ink) {
+      if (visible(fix, 0) && !free(fix.x, fix.z, 25)) {
+        const bearing = Math.atan2(fix.z - you.z, fix.x - you.x);
+        for (let i = 0; i < 12; i++) {
+          const a =
+            bearing + ((i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI) / 6;
+          const p = {
+            x: fix.x + 30 * Math.cos(a),
+            z: fix.z + 30 * Math.sin(a),
+          };
+          if (!visible(p, 14) || !free(p.x, p.z, 25)) continue;
+          line([fix, p], "#042232", 3);
+          line([fix, p], ink);
+          occupied.push(p);
+          return p;
+        }
+      }
+      occupied.push(fix);
+      return fix;
+    }
     function caption(p, label, color) {
       if (!labels || !visible(p)) return;
       g.font = "700 12px Manrope,sans-serif";
@@ -298,7 +309,11 @@ export function openSiteMap(
       }
     }
     const buoys = lineFoot(site)
-      ? [approach(site), secondaryBuoy(site)].filter(Boolean)
+      ? [
+          approach(site),
+          secondaryBuoy(site),
+          ...extraLineFeet(site).map(buoyTop),
+        ].filter(Boolean)
       : [];
     for (const pt of buoys) {
       const a = project(...pt);
@@ -310,8 +325,33 @@ export function openSiteMap(
       occupied.push(a);
       markers.push({ ...a, hook, index, name: "Hook station " + (index + 1) });
       dot(a.x, a.z, 12, "#152d3a", "#b6deff");
-      text("⚓", a.x, a.z, "#d3eaff", 14);
+      // A vector anchor works across devices without an emoji font.
+      const x = a.x,
+        y = a.z;
+      const ink = "#d3eaff";
+      dot(x, y - 5, 2, "#152d3a", ink);
+      line(
+        [
+          { x, z: y - 3 },
+          { x, z: y + 6 },
+        ],
+        ink,
+        1.7,
+      );
+      line(
+        [
+          { x: x - 4, z: y - 1 },
+          { x: x + 4, z: y - 1 },
+        ],
+        ink,
+        1.7,
+      );
+      g.beginPath();
+      g.arc(x, y, 6, 0.28, Math.PI - 0.28);
+      g.stroke();
     });
+    const guide = pin(project(lead.x, lead.z), "#ffcf59");
+    const vessel = pin(project(...site.boat), "#87edff");
     for (const item of points) {
       const anchor = project(item.x, item.z);
       let { x, z } = anchor;

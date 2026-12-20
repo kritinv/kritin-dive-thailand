@@ -2,9 +2,27 @@ import * as T from "three";
 
 // See docs/gulf-audit.md for the operator reports and limits of these
 // reconstructions. Coordinates use the same metre grid as the terrain.
-export const gulfIds = [14, 19, 37];
+export const gulfIds = [14, 19, 31, 36, 37];
 
 const stacks = {
+  // The southeast headland at Koh Chan has fallen cliff slabs. Keep the
+  // cracked plates tilted and partially buried, with fans on exposed edges.
+  31: [
+    [5, -11, 54, 4.2, 2.8, 4.8, 0.23, 0.27],
+    [12, -9.5, 52, 3.6, 1.8, 3.1, -0.32, 0.09],
+    [18, -12, 50, 3.1, 2.3, 3.8, 0.39, -0.24],
+    [22, -13.5, 56, 5.4, 2.7, 4.1, 0.28, -0.35],
+    [27, -11.9, 52, 3.3, 1.9, 2.8, -0.11, 0.2],
+  ],
+  // Ngam Yai's eastern rockfall frames a low passage. Its footprint and
+  // direction are estimated within the reported 5–7 m eastern shelf.
+  36: [
+    [40.8, -5.1, -5, 2.25, 2.7, 3.8, -0.1, 0.05],
+    [49, -5.3, -5, 2.3, 2.8, 4.1, 0.11, -0.15],
+    [45.2, -2.25, -5, 5.5, 1.1, 2.8, -0.1, 0.19],
+    [48, -5.8, 0, 2.0, 1.7, 2.3, 0.18, 0.15],
+    [41.2, -5.6, -10.4, 1.65, 2.1, 2.2, -0.27, 0.18],
+  ],
   // Green Rock. A canted slab on the east shoulder of the central granite
   // leaves a slot under its western edge. The west gully has a shorter arch.
   14: [
@@ -142,9 +160,10 @@ function timbers(
       }
     }
   }
-  for (let i = 0; i < 8; i++) {
-    const x = 33 + 1.63 * random(),
-      z = 47.5 + 5 * random();
+  // Dispersed fragments extend from the broken keel toward the reef.
+  for (let i = 0; i < 19; i++) {
+    const x = 33 + 1.63 * random() + (i < 8 ? 0 : 3 * Math.sin(i)),
+      z = 47.5 + 5 * random() - (i < 8 ? 0 : (i - 7) * 1.7);
     const a = new T.Vector3(x, floor(x, z), z);
     const b = a
       .clone()

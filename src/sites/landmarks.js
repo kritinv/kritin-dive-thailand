@@ -1,4 +1,9 @@
-import { buoyTop, lineFoot, secondaryLineFoot } from "./approach.js";
+import {
+  buoyTop,
+  extraLineFeet,
+  lineFoot,
+  secondaryLineFoot,
+} from "./approach.js";
 import * as THREE from "three";
 import { generator } from "../environment/terrain.js";
 import { hullColonies } from "./wrecks/growth.js";
@@ -1428,6 +1433,7 @@ import { andamanIds, andamanRelief } from "./andaman-relief.js";
 import { chumphonLandmarks } from "./chumphon.js";
 import { rongNang, twinShips } from "./samae-san.js";
 import { losIslotes, elBajo, elCantil } from "./baja-landmarks.js";
+import { driftLandmarks } from "./drift-landmarks.js";
 
 export function createLandmarks(scene, site, floor, random) {
   const build =
@@ -1449,6 +1455,15 @@ export function createLandmarks(scene, site, floor, random) {
       45: (ctx, bottom) => losIslotes(ctx, bottom, { boulder, fan }),
       46: (ctx, bottom) => elBajo(ctx, bottom, { sponge }),
       47: (ctx, bottom) => elCantil(ctx, bottom, { plateCoral, fan }),
+      ...(site.drift && {
+        [site.index]: (ctx, bottom) =>
+          driftLandmarks(ctx, site, bottom, {
+            boulder,
+            fan,
+            sponge,
+            plateCoral,
+          }),
+      }),
     }[site.index] ??
     (andamanIds.includes(site.index)
       ? (ctx, bottom) =>
@@ -1467,7 +1482,7 @@ export function createLandmarks(scene, site, floor, random) {
   if (!build) {
     if (anchor) {
       const fittings = batch(scene, null);
-      moorings(fittings, null, floor, [anchor]);
+      moorings(fittings, null, floor, [anchor, ...extraLineFeet(site)]);
       fittings.commit();
     }
     return () => {};
@@ -1487,6 +1502,7 @@ export function createLandmarks(scene, site, floor, random) {
     seabedBlock(solid, decor, floor, anchor, site.index === 11 ? 3 : 1);
   const other = second && seabedBlock(solid, decor, floor, second, 1);
   const rocks = solid.commit();
+  scene.userData.landmarkGeometry = rocks.geometry;
   if (second) {
     const marker = batch(scene, null);
     if (site.index === 40)
@@ -1499,7 +1515,12 @@ export function createLandmarks(scene, site, floor, random) {
   }
   if (site.index === 42) rocks.material.userData.caveWall = true;
   if (site.index === 45) rocks.layers.enable(1);
-  if ([3, 6, 7, 14, 19, 21, 23, 24, 41, 43, 45, 46, 47].includes(site.index))
+  if (
+    site.drift ||
+    [3, 6, 7, 14, 19, 21, 23, 24, 31, 36, 41, 43, 45, 46, 47].includes(
+      site.index,
+    )
+  )
     rocks.material.userData.reefWall = true;
   if (cabins) {
     // The same plate material and ambient lighting reach the pipes and
@@ -1516,11 +1537,11 @@ export function createLandmarks(scene, site, floor, random) {
     wreckLight(rocks.material, site.index === 9);
   if (site.index === 9) moorings(decor, rocks, floor, [anchor]);
   if (site.index === 6)
-    moorings(decor, rocks, floor, [anchor, [-20, 3], [14, -47]]);
+    moorings(decor, rocks, floor, [anchor, ...extraLineFeet(site)]);
   if (site.index === 10) {
     patina(rocks.material);
     navalEnsign(scene);
-    moorings(decor, rocks, floor, [[0, -31], anchor]);
+    moorings(decor, rocks, floor, [...extraLineFeet(site), anchor]);
   }
   if (site.index === 40) {
     agedHull(rocks.material);
@@ -1528,11 +1549,12 @@ export function createLandmarks(scene, site, floor, random) {
   }
   if (
     anchor &&
+    !second &&
     (site.index >= 41 ||
       gulfIds.includes(site.index) ||
       andamanIds.includes(site.index))
   )
-    moorings(decor, rocks, floor, [anchor]);
+    moorings(decor, rocks, floor, [anchor, ...extraLineFeet(site)]);
   decor.commit();
   return makeCollider(rocks.geometry);
 }

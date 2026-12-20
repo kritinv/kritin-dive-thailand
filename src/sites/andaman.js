@@ -1,5 +1,7 @@
 // Sources describe broad reef shapes and depth ranges. Individual contours
 // and distances are approximations in metres, with east and south positive.
+import { MathUtils } from "three";
+const { smoothstep } = MathUtils;
 const sea = "Andaman Sea";
 const phiPhi = "Phi Phi Islands";
 const similans = "Similan Islands";
@@ -16,7 +18,13 @@ export const andamanSites = [
     description:
       "Leave the sheltered southern bay for the long finger of reef on the west side. Follow the limestone wall north, then round the island to the shallow eastern plateau.",
     radius: 115,
-    maxDepth: 28,
+    // Shallow southern sand gives way to the deep northern channel.
+    maxDepth: 34,
+    bedDepth(x, z) {
+      const north = smoothstep(-z, 0, 67);
+      const bay = smoothstep(z, 35, 53) * (1 - smoothstep(Math.abs(x), 12, 42));
+      return 27.5 + 5.8 * north - 7.5 * bay;
+    },
     spawn: [-17, 6.6, 46],
     heading: 78,
     pitch: -0.22,
@@ -25,11 +33,11 @@ export const andamanSites = [
       [-5, -10, 35, 48, -21, 7],
       [-19, 20, 16, 21, -6, 6],
       [16, 18, 14, 23, -4, 6],
-      [3, 37, 31, 18, 7, 3],
+      [3, 37, 31, 18, 6.3, 3],
       [-8, 47, 15, 12, 8.4],
       [21, 44, 14, 13, 6],
       [30, -5, 20, 46, 4, 4],
-      [34, 21, 16, 23, 3.5, 5],
+      [34, 21, 16, 23, 3.1, 5],
       [42, -26, 13, 16, 8],
       [46, -1, 15, 18, 10],
       [54, 23, 9, 13, 13],
@@ -42,7 +50,7 @@ export const andamanSites = [
       [-43, -7, 10, 18, 19, 5],
       [-38, -31, 11, 15, 18, 5],
       [-21, -51, 15, 14, 14],
-      [-5, -57, 11, 16, 15],
+      [-5, -57, 11, 14, 15, 6],
       [11, -60, 10, 9, 20],
       [-56, 11, 8, 10, 21],
     ],
@@ -65,7 +73,15 @@ export const andamanSites = [
     description:
       "Trace the island wall from the west to the northeast. Beyond the sandy gap off the southeast corner, Fantasy Reef rises above the deeper shelf.",
     radius: 116,
-    maxDepth: 27,
+    maxDepth: 30,
+    // A tongue of sand between the coastal and offshore reefs.
+    bedDepth(x, z) {
+      return (
+        26.5 +
+        2.8 * smoothstep(-z, 30, 63) -
+        2.8 * smoothstep(x, 16, 49) * smoothstep(z, 5, 36)
+      );
+    },
     spawn: [32, 7, 17],
     heading: 154,
     pitch: -0.21,
@@ -88,12 +104,11 @@ export const andamanSites = [
       [-22, 37, 15, 13, 14],
       [-32, 21, 15, 14, 13],
       [30, 43, 5, 6, 19],
-      [45, 40, 5, 4, 21],
-      [53, 51, 4, 4, 22],
-      [68, 42, 20, 19, 19.5, 3],
-      [65, 39, 11, 12, 15.5, 3.7],
+      [42, 48, 3, 3, 22],
+      [68, 42, 17, 17, 19.5, 3],
+      [65, 39, 11, 12, 14.9, 3.7],
       [73, 49, 11, 9, 17],
-      [81, 36, 7, 8, 21],
+      [81, 36, 7, 8, 22],
       [59, 56, 7, 7, 22],
     ],
     points: [
@@ -116,6 +131,16 @@ export const andamanSites = [
       "A submerged limestone ridge runs north to south. Explore the anemones on the northern crown, then drop over the edge to the fans and the sandy foot of the reef.",
     radius: 83,
     maxDepth: 25,
+    // Cut a sand channel between the spur and a southeast pinnacle.
+    passage(x, z, top) {
+      if (z < 15 || z > 50) return top;
+      const axis = 10.9 + 1.4 * Math.sin(0.19 * z);
+      const cut =
+        smoothstep(z, 15, 24) *
+        (1 - smoothstep(z, 41, 50)) *
+        (1 - smoothstep(Math.abs(x - axis), 1.65, 4.7));
+      return top + cut * Math.min(0, -24.35 - top);
+    },
     spawn: [1, 4, -35],
     heading: 187,
     pitch: -0.2,
@@ -137,6 +162,8 @@ export const andamanSites = [
       [17, -10, 9, 10, 15],
       [15, 11, 9, 13, 16],
       [23, 23, 6, 7, 19],
+      [19, 33, 8, 11, 16.2, 4],
+      [18, 42, 6, 6, 19],
       [33, 4, 6, 5, 20],
       [-27, -12, 5, 7, 20],
     ],
@@ -160,6 +187,15 @@ export const andamanSites = [
       "A tall limestone island divides two very different reefs. The eastern face falls almost vertically to sand, while the west side descends in a series of coral ledges.",
     radius: 117,
     maxDepth: 32,
+    // Lower the sill of the deeper east cavern.
+    passage(x, z, top) {
+      if (x < 31 || x > 44 || Math.abs(z + 2) > 6) return top;
+      const cut =
+        smoothstep(x, 31, 34) *
+        (1 - smoothstep(x, 40, 44)) *
+        (1 - smoothstep(Math.abs(z + 2), 1.8, 6));
+      return top + cut * Math.min(0, -24.5 - top);
+    },
     spawn: [35, 14, 27],
     heading: 338,
     pitch: -0.19,
@@ -208,6 +244,22 @@ export const andamanSites = [
       "At the northwest corner of Island Nine, granite blocks spill down a staircase of sandy channels. Follow the southwest gullies to the deep western edge.",
     radius: 108,
     maxDepth: 40,
+    // Small arch, then triangular tunnel opening into the cross-channel.
+    passage(x, z, top) {
+      if (x < -18 || x > 8 || z < 17 || z > 48) return top;
+      const north = smoothstep(35 - z, 0, 11);
+      const lane =
+        (1 - smoothstep(Math.abs(x), 2.3, 5.4)) *
+        smoothstep(z, 17, 23) *
+        (1 - smoothstep(z, 41, 48));
+      const channel =
+        (1 - smoothstep(Math.abs(z - 23), 1.7, 4.2)) *
+        smoothstep(x, -18, -10) *
+        (1 - smoothstep(x, 1, 8));
+      return (
+        top + Math.max(lane, channel) * Math.min(0, -21.8 - 3.2 * north - top)
+      );
+    },
     spawn: [17, 10, -18],
     heading: 222,
     pitch: -0.2,
@@ -259,6 +311,11 @@ export const andamanSites = [
       "Follow the eastern slope of Island Seven past the northern staghorn beds. A towering coral head stands halfway down the reef, above fans at the edge of the sand.",
     radius: 129,
     maxDepth: 36,
+    // The great coral head stands on a sandy bench above the deep edge.
+    bedDepth(x, z) {
+      const shoulder = 1 - smoothstep(Math.abs(z + 2), 13, 33);
+      return 35.3 - shoulder * (11 - 11 * smoothstep(x, 32, 53));
+    },
     spawn: [15, 9, 11],
     heading: 21,
     pitch: -0.18,
@@ -273,11 +330,11 @@ export const andamanSites = [
       [1, 38, 25, 34, 10],
       [7, 70, 22, 31, 13],
       [-15, 86, 22, 22, 8],
-      [19, 0, 16, 18, 20, 3],
-      [20, -2, 10, 11, 9.4, 4],
-      [28, 9, 9, 10, 17, 4],
+      [19, 0, 12, 13, 20, 3],
+      [20, -2, 8, 9, 12.2, 5],
+      [30, 11, 6, 7, 17, 4],
       [24, -15, 7, 7, 19],
-      [37, 0, 7, 9, 22],
+      [39, 0, 6, 8, 22],
       [44, 14, 7, 9, 26],
       [24, -44, 16, 18, 19],
       [29, -65, 13, 16, 22],
@@ -292,7 +349,7 @@ export const andamanSites = [
     points: [
       ["Northern staghorns", -18, 4.5, -68],
       ["Reef slope", 5, 12, -28],
-      ["Great coral head", 20, 7, -2],
+      ["Great coral head", 20, 9.5, -2],
       ["Sea fan fringe", 49, 24, 55],
       ["South garden", -15, 5.5, 86],
     ],
@@ -309,6 +366,9 @@ export const andamanSites = [
       "Three groups of submerged granite blocks rise from open sand. Enter from the north and cross the broad channels toward the deeper southern towers.",
     radius: 119,
     maxDepth: 40,
+    bedDepth(x, z) {
+      return 35.6 + 3.8 * smoothstep(z + 0.12 * x, -44, 48);
+    },
     spawn: [-6, 15, -43],
     heading: 333,
     pitch: -0.24,
@@ -322,8 +382,7 @@ export const andamanSites = [
       [-32, -51, 8, 8, 24],
       [5, -48, 8, 10, 25, 5],
       [-36, -72, 7, 9, 28],
-      [12, -31, 5, 5, 31],
-      [0, -1, 23, 19, 23, 5],
+      [0, -1, 22, 15, 23, 5],
       [-4, 0, 10, 13, 12.7, 5],
       [8, -8, 8, 9, 17, 5],
       [-16, -8, 8, 10, 16, 5],
@@ -331,9 +390,8 @@ export const andamanSites = [
       [-9, 13, 9, 7, 22],
       [24, -6, 7, 10, 24],
       [-28, 3, 7, 8, 23],
-      [5, 31, 5, 6, 32],
-      [14, 56, 22, 18, 28, 4],
-      [11, 52, 10, 12, 20, 5],
+      [14, 61, 20, 16, 28, 4],
+      [11, 58, 10, 10, 20, 5],
       [23, 59, 9, 11, 23, 5],
       [3, 62, 8, 9, 25, 4],
       [15, 72, 10, 9, 27],
@@ -347,7 +405,7 @@ export const andamanSites = [
       ["Sand channel", -8, 31, -28],
       ["Highest tower", -4, 10, 0],
       ["Eastern steps", 24, 22, -6],
-      ["South blocks", 11, 18, 52],
+      ["South blocks", 11, 18, 58],
     ],
   },
   // https://www.padi.com/dive-site/thailand/south-tip/
@@ -369,12 +427,12 @@ export const andamanSites = [
     reefs: [
       [0, -100, 38, 45, -18, 5],
       [-8, -71, 27, 29, -4, 4],
-      [3, -49, 21, 26, 10],
+      [3, -49, 21, 24, 9.5, 5],
       [1, -6, 33, 69, 27, 3],
       [-3, -28, 16, 20, 14, 4],
       [10, -13, 13, 17, 16, 4],
-      [-7, -5, 14, 19, 13.3, 4],
-      [3, 13, 13, 16, 16, 4],
+      [-7, -5, 14, 19, 12.7, 6],
+      [3, 13, 13, 16, 18.25, 6],
       [-4, 34, 14, 16, 20, 4],
       [5, 52, 12, 16, 24],
       [3, 70, 10, 11, 30],
@@ -409,6 +467,19 @@ export const andamanSites = [
       "Three limestone islands frame a sheltered lagoon. Swim from the shallows at Island Three toward the sandy pass between Islands Two and Four, then explore the outer walls.",
     radius: 122,
     maxDepth: 35,
+    // Expose seabed in the pass to keep the sandbank free of rock and coral.
+    bedDepth(x, z) {
+      const bank =
+        (1 - smoothstep(Math.abs(z - 1), 2.9, 12.8)) * smoothstep(x, 10, 25);
+      return 34.3 - bank * (1 - smoothstep(x, 29, 83)) * 22.3;
+    },
+    passage(x, z, top) {
+      if (x < 15 || x > 83 || Math.abs(z - 1) > 10) return top;
+      const sand =
+        smoothstep(x, 15, 28) * (1 - smoothstep(Math.abs(z - 1), 2.9, 10));
+      const bottom = -12.0 - 22.3 * smoothstep(x, 29, 83);
+      return top + sand * Math.min(0, bottom - top);
+    },
     spawn: [-15, 3.5, 7],
     heading: 48,
     pitch: -0.31,
@@ -437,9 +508,10 @@ export const andamanSites = [
       [31, 17, 10, 11, 9],
       [17, 60, 13, 17, 11],
       [46, 63, 12, 12, 18],
-      [55, 35, 11, 18, 23],
+      [55, 35, 11, 18, 22.2, 5],
+      [68, 36, 13, 22, 27],
+      [77, 40, 10, 17, 31],
       [68, 46, 11, 14, 28],
-      [40, 1, 21, 12, 15],
     ],
     points: [
       ["Island Three shallows", -27, 2.5, -32],
@@ -457,9 +529,14 @@ export const andamanSites = [
     sea,
     habitat: 2,
     description:
-      "Follow the long eastern reef of Koh Rok Nok from the shallow fire coral garden to the deeper line of sea fans. The rocky southern bay ends in a steep drop.",
+      "Follow the long eastern reef at Lak Siam from the shallow fire coral garden to the deeper line of sea fans. The rocky southern bay ends in a steep drop.",
     radius: 142,
     maxDepth: 23,
+    // Gentler upper slope north of the abrupt drop beside the southern bay.
+    bedDepth(x, z) {
+      const edge = smoothstep(x - 1.5 * Math.sin(0.13 * z), 8, 43);
+      return 22.3 - (1 - smoothstep(z, 57, 81)) * (1 - edge) * 8.5;
+    },
     spawn: [0, 6, -3],
     heading: 348,
     pitch: -0.26,
@@ -487,7 +564,7 @@ export const andamanSites = [
       [-28, 78, 14, 19, 5.3],
       [-4, 83, 11, 12, 6.8],
       [12, 93, 12, 14, 7.5],
-      [25, 87, 10, 18, 10, 5],
+      [25, 87, 12, 18, 9.4, 6],
       [35, 97, 7, 9, 17],
       [-20, 110, 11, 12, 12],
       [0, 114, 11, 12, 13],

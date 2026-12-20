@@ -1,6 +1,9 @@
+import { chartRelief } from "./chart-relief.js";
 import { drawIsobaths } from "./bathymetry.js";
 import { routes } from "../sites/routes.js";
 import {
+  extraLineFeet,
+  buoyTop,
   lineFoot,
   approach,
   chartOffset,
@@ -30,7 +33,7 @@ export function drawCompass(angle, site) {
   g.clearRect(0, 0, 620, 118);
   g.save();
   g.translate(310, 8);
-  g.font = "650 18px Manrope,sans-serif";
+  g.font = "700 18px Manrope,sans-serif";
   g.textAlign = "center";
   g.shadowColor = "#001826";
   g.shadowBlur = 6;
@@ -89,116 +92,32 @@ function chartMarkers(site, special, k, eye, lead, offset) {
   return markers;
 }
 
-export function makeChart(site, floor, special, lead, contacts) {
+export function makeChart(site, floor, special, lead, contacts, geometry) {
   const offset = (chartOffset(site) * Math.PI) / 180;
   const layer = document.createElement("canvas"),
     n = 640;
   layer.width = layer.height = n;
   const ctx = layer.getContext("2d");
-  const depths = new Float32Array(n * n);
   const image = ctx.createImageData(n, n);
-  for (let j = 0; j < n; j++)
-    for (let i = 0; i < n; i++) {
-      const x = site.radius * ((i * 2) / n - 1),
-        z = site.radius * ((j * 2) / n - 1);
-      const depth = -floor(x, z);
-      depths[j * n + i] = depth;
-      const light = Math.max(0, 1 - depth / site.maxDepth);
-      const relief = Math.tanh(
-        (floor(x - 0.7, z - 0.7) - floor(x + 0.7, z + 0.7)) * 0.68,
-      );
-      const shade = Math.max(0, Math.min(1, (light + relief * 0.27) * 0.93));
-      const k = (j * n + i) * 4;
-      // Use the simulated waterline and slope to separate exposed limestone,
-      // shallow terraces and sand at the bottom of the chart.
-      const l = depth <= 0;
-      const highlight = Math.pow(shade, 3);
-      image.data[k] = l ? 117 + 49 * relief : 7 + 112 * highlight;
-      image.data[k + 1] = l ? 141 + 49 * relief : 45 + 157 * shade;
-      image.data[k + 2] = l
-        ? 104 + 35 * relief
-        : 70 + 133 * shade - 37 * highlight;
-      image.data[k + 3] = 235;
-    }
+  const { radius, depths, obstruction } = chartRelief(
+    site,
+    floor,
+    geometry,
+    n,
+    image.data,
+  );
   ctx.putImageData(image, 0, 0);
-  ctx.save();
-  ctx.translate(n / 2, n / 2);
-  ctx.scale(n / (2 * site.radius), n / (2 * site.radius));
-  ctx.fillStyle = "#619caa";
-  ctx.strokeStyle = "#d4faff99";
-  ctx.lineWidth = 0.45;
-  if (site.index === 9) {
-    ctx.beginPath();
-    ctx.moveTo(-12, 42);
-    ctx.lineTo(-12, -32);
-    ctx.lineTo(0, -43);
-    ctx.lineTo(12, -32);
-    ctx.lineTo(12, 42);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.strokeRect(-9, -25, 18, 55);
-  }
-  if (site.index === 10 || site.index === 11 || site.index === 40) {
-    const [w, l] =
-      site.index === 10 ? [15, 100] : site.index === 40 ? [6, 68] : [7, 49];
-    ctx.fillRect(-w / 2, -l / 2, w, l);
-    ctx.strokeRect(-w / 2, -l / 2, w, l);
-    ctx.strokeRect(-w * 0.33, -l * 0.36, w * 0.66, l * 0.29);
-  }
-  if (site.index === 3) {
-    for (const [x, z, rx, rz] of [
-      [-13, 0, 11, 18],
-      [12, 6, 9, 13],
-      [28, -6, 6, 12],
-      [0, -15, 14, 5],
-    ]) {
-      ctx.beginPath();
-      ctx.ellipse(x, z, rx, rz, 0.3, 0, TAU);
-      ctx.fill();
-      ctx.stroke();
-    }
-  }
-  if (site.index === 7) ctx.strokeRect(-19, -9, 6, 6);
   if (site.index === 45) {
-    // The bathymetry is the seabed beneath the arch. Trace the exposed
-    // waterlines separately from the two solid meshes at Los Islotes.
+    // The roof masks the submerged passage in the overhead projection.
     ctx.save();
-    ctx.fillStyle = "#946754";
-    ctx.strokeStyle = "#f3d8bd";
-    ctx.beginPath();
-    ctx.moveTo(-76, -6);
-    ctx.lineTo(-58, -9);
-    ctx.lineTo(-48, -7);
-    ctx.lineTo(-37, -8.5);
-    ctx.lineTo(-26, -6.5);
-    ctx.bezierCurveTo(-7, -11, 1, 3, -12, 9.5);
-    ctx.lineTo(-34, 8.5);
-    ctx.lineTo(-48, 6);
-    ctx.lineTo(-59, 9);
-    ctx.lineTo(-76, 3);
-    ctx.closePath();
-    ctx.moveTo(8, -3);
-    ctx.lineTo(11, -7);
-    ctx.lineTo(36, -7.5);
-    ctx.bezierCurveTo(57, -11, 59, -5, 56, 7);
-    ctx.lineTo(38, 8);
-    ctx.lineTo(28, 7);
-    ctx.lineTo(14, 9.5);
-    ctx.lineTo(8, 4);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    // Dashed sides show the submerged passage, closed to boats.
-    ctx.fillStyle = "#174a55";
-    ctx.fillRect(25, -7.3, 6, 14.5);
+    ctx.translate(n / 2, n / 2);
+    ctx.scale(n / (2 * radius), n / (2 * radius));
     ctx.strokeStyle = "#bcfff6";
     ctx.setLineDash([1.4, 1.1]);
+    ctx.lineWidth = 0.45;
     ctx.strokeRect(25, -7.3, 6, 14.5);
     ctx.restore();
   }
-
-  ctx.restore();
   // Preserve the shaded relief separately. The full map draws the contour
   // paths at screen resolution, while the small dial uses a cached bitmap.
   const reliefLayer = document.createElement("canvas");
@@ -231,7 +150,7 @@ export function makeChart(site, floor, special, lead, contacts) {
     circle(g, 0, 0, 136, "#b6fff444");
     g.save();
     g.clip();
-    const chartRadius = (136 * site.radius) / extent;
+    const chartRadius = (136 * radius) / extent;
     g.save();
     g.rotate(offset);
     g.drawImage(
@@ -270,6 +189,10 @@ export function makeChart(site, floor, special, lead, contacts) {
     if (lineFoot(site)) {
       const [x, z] = approach(site);
       circle(g, x * k, z * k, 4.4, "#151f2c", "#ffb26e");
+      for (const foot of extraLineFeet(site)) {
+        const [bx, bz] = buoyTop(foot);
+        circle(g, bx * k, bz * k, 3.6, "#151f2c", "#ffb26e");
+      }
       const second = secondaryBuoy(site);
       if (second)
         circle(g, second[0] * k, second[1] * k, 4.4, "#151f2c", "#ffb26e");
@@ -286,7 +209,7 @@ export function makeChart(site, floor, special, lead, contacts) {
       if (i % 15 !== 0) g.fillRect(-1, -161, 2, i % 5 ? 6 : 12);
       g.restore();
     }
-    g.font = "650 18px Manrope,sans-serif";
+    g.font = "700 18px Manrope,sans-serif";
     for (let i = 0; i < 4; i++) {
       g.fillStyle = i ? "#d5f5f5" : "#fff";
       g.fillText(
@@ -547,6 +470,15 @@ export function makeChart(site, floor, special, lead, contacts) {
     g.restore();
     return markers;
   };
-  chart.map = { site, layer: reliefLayer, drawDepths, special, lead, contacts };
+  chart.map = {
+    site,
+    radius,
+    obstruction,
+    layer: reliefLayer,
+    drawDepths,
+    special,
+    lead,
+    contacts,
+  };
   return chart;
 }

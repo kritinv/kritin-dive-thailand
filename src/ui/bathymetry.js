@@ -47,7 +47,8 @@ export function drawIsobaths(ctx, depths, n, rotation = 0) {
   const segments = new Map();
   contours(depths, n, 2, (h, x, y, u, v) => {
     if (!segments.has(h)) segments.set(h, []);
-    segments.get(h).push(x, y, u, v);
+    // The samples sit at pixel centres in the relief bitmap.
+    segments.get(h).push(x + 0.5, y + 0.5, u + 0.5, v + 0.5);
   });
   ctx.save();
   ctx.lineCap = "round";
@@ -81,7 +82,7 @@ export function drawIsobaths(ctx, depths, n, rotation = 0) {
     ctx.stroke();
     if (best) labels.push(best);
   }
-  ctx.font = "650 18px Manrope, sans-serif";
+  ctx.font = "700 18px Manrope, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineWidth = 5;
@@ -116,7 +117,7 @@ export function drawIsobaths(ctx, depths, n, rotation = 0) {
     g.strokeStyle = "#bdfff7a8";
     g.lineWidth = 1.45 / scale;
     g.stroke(paths[1]);
-    g.font = "650 11px Manrope,sans-serif";
+    g.font = "700 11px Manrope,sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillStyle = "#d7fff6";

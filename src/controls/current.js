@@ -19,8 +19,17 @@ export function diveCurrent(
       Math.abs(diver.x) < 7.5 &&
       Math.abs(diver.z) < 49 &&
       (diver.y < -23 || (diver.y < -14 && diver.z < -18 && diver.z > -42)));
+  // The crescent shelters its inner lagoon under the usual southward
+  // set. The shelter fades when the user sends flow in through the mouth.
+  let exposure = 1;
+  if (site.index === 0 && diver.y < 0) {
+    const lee = Math.exp(-((diver.x / 19) ** 2) - ((diver.z - 6) / 22) ** 2);
+    const belowCrest = Math.min(1, -diver.y / 6);
+    exposure -= 0.69 * lee * belowCrest * Math.max(0, -Math.cos(bearing));
+  }
   const flow =
     settings.current *
+    exposure *
     (site.drift ? driftFactor(site.index, diver, bearing) : 1) *
     (macroMode ? 0.009 : sheltered ? 0.07 : 1) *
     (1 + 0.16 * Math.sin(elapsed * 0.49)) *

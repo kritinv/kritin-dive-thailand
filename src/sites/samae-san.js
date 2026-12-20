@@ -34,6 +34,10 @@ export const samaeSanSites = [
       [-42, -19, 10, 16, 8],
       [21, 3, 7, 7, 17.6, 4],
       [31, 14, 7, 7, 21.1, 4],
+      // A turning lip along the short southern wall. The gap to the
+      // offshore Nudirocks stays sandy. The eastern flank has room for fans.
+      [-15, 35, 11.8, 5.4, 11.8, 7],
+      [-5.7, 32.5, 6.6, 4.7, 12.9, 6],
       [-5, 29, 8, 10, 16, 4],
       [3, -31, 10, 9, 16],
       [9, -13, 9, 10, 15],
@@ -56,7 +60,16 @@ export const samaeSanSites = [
     description:
       "Two former patrol boats stand upright across a sandy channel. Look through the open wheelhouses and follow the stern rails to the numbered bows.",
     radius: 68,
-    maxDepth: 21,
+    maxDepth: 22,
+    // Approximately 20 m below each keel, deepening slightly across
+    // open sand. The conflicting much deeper reports remain unmodeled.
+    bedDepth(x, z) {
+      const offKeel = Math.hypot(
+        Math.abs(x) - 15,
+        Math.max(0, Math.abs(z) - 17),
+      );
+      return 20.2 + 1.55 * (1 - Math.exp(-(offKeel ** 2) / 172));
+    },
     spawn: [-10, 12.8, 8],
     heading: 320,
     pitch: -0.27,
@@ -92,6 +105,7 @@ export const samaeSanRoutes = {
     order: [1, 2, 3, 4, 0],
     note: "Visit both Nudirocks across the sand, then trace the wall back to the shallow fans.",
     sources: [
+      "https://nolimitdive.com/ultimate-guide-to-koh-rong-nang-dive-site-pattaya/",
       "https://www.pattaya-scuba-adventures.com/scuba-diving-pattaya-thailand/pattaya-dive-sites-thailand/koh-rong-nang/",
     ],
     basis:
@@ -102,6 +116,8 @@ export const samaeSanRoutes = {
     note: "Pass T94’s bridge and cross the sand off its stern to the T95 wheelhouse and mast.",
     sources: [
       "https://www.blueculturediving.com/post/t14-t15-new-wrecks-in-samaesan",
+      "https://www.freedomdive.com/th/tip/wreck-t94-t95",
+      "https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/wreck-diving-dive-sites/",
       "https://seafari.co.th/wreck-diving-pattaya/",
       "https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/",
     ],
@@ -118,10 +134,10 @@ export const samaeSanEntries = {
     sources: samaeSanRoutes[43].sources,
   },
   44: {
-    point: null,
-    line: false,
-    basis: "inferred",
-    note: "You descend in open water just off the stern quarter of T94.",
+    point: 1,
+    line: true,
+    basis: "reported",
+    note: "Two lines serve the wrecks. The game places one beside each wheelhouse on the channel side.",
     sources: samaeSanRoutes[44].sources,
   },
 };
@@ -138,6 +154,14 @@ export function rongNang(ctx, floor, graniteGarden) {
         [-6, -30, 2.2],
         [-5, -21, 2.1],
         [-1, -27, 1.9],
+        [1.3, -14, 2.1],
+        [3, -8.2, 2.2],
+        [3.2, -3.3, 1.8],
+        [3.4, 2.4, 1.65],
+        [2.7, 8.6, 2.45],
+        [-16, 37, 2.15],
+        [-12, 36.2, 2.35],
+        [-7, 35.3, 1.9],
         [-4, 24, 2.1],
         [-7, 28, 2.5],
         [-7, 30, 2],

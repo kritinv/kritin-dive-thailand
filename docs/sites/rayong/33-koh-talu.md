@@ -1,6 +1,6 @@
 # Koh Talu
 
-[Rayong](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 33](../../../src/sites/outer-gulf.js#L261)
+[Rayong](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 33](../../../src/sites/outer-gulf.js#L277)
 
 ## Observed on film
 
@@ -18,9 +18,10 @@ The [game preset](../../visibility.md) is **13 m**. The guide gives **5–15 m**
 
 Additional references from the site notes
 
-- [Tourism Authority of Thailand](https://www.tourismthailand.org/Attraction/ko-talu)
+- [Ko Samet diving booklet, printed pp. 11–12](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=7)
+- [Thai Ocean Academy](https://www.thaioceanacademy.com/rayongdive)
 
-The scene code also cites [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8).
+The scene code also cites [tourismthailand.org](https://www.tourismthailand.org/Attraction/ko-talu) · [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=8).
 
 ## Boat and descent
 
@@ -35,9 +36,9 @@ No specific landmark is established for this entry. The references describe the 
 Follow the rocks beneath the cliffs and round the cape toward the eastern coral heads.
 
 1. Northern rocks · 4 m
-2. Hin Saphan · 2.2 m
+2. Hin Saphan · 3.1 m
 3. Cape reef · 4.5 m
-4. Sand terrace · 8 m
+4. Sand terrace · 6 m
 5. Eastern coral heads · 6 m
 
 The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
@@ -46,11 +47,11 @@ The site references provide context for the landmarks. The five-stop order is il
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/33-koh-talu.jpg) · Use **6** for **Shallow shoal**. The rocks of Hin Saphan form a north–south line below the western cliffs. Round the cape to the sandy terraces on the sheltered side of the island.
+[Game preview](../../../assets/previews/33-koh-talu.jpg) · Use **6** for **Shallow shoal**. Follow the rocks below the western cliffs. Hin Saphan curves out from the southern cape toward the sand terraces on the sheltered side.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. A regional sequence shows a loose cloud of tiny fish between rocks.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#rayong) counts **15,735 swimmers**, **105 macro animals** and **7,503 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#rayong) counts **15,599 swimmers**, **94 macro animals** and **7,896 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 33. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

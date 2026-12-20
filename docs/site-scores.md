@@ -31,7 +31,7 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 
 ### Thailand
 
-15 of 45 maps score at least four stars.
+23 of 45 maps score at least four stars.
 
 | Rank | Dive site | Map accuracy | Layout | Depth | Habitat | Wildlife | Main uncertainty |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -48,38 +48,38 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 | 11 | [Elephant Head Rock](sites/north-andaman/03-elephant-head-rock.md) | 4.0 | 4 | 4 | 4 | 4 | Three exposed rocks, the southern channel and its depth range match local accounts. The window position and northern arch remain uncertain. |
 | 12 | [Hardeep · SS Suddhadib](sites/samae-san/40-hardeep-ss-suddhadib.md) | 4.0 | 4 | 4 | 4 | 4 | The 2024 inspection supports the broken mast, exposed machinery and southerly bow. Bottom depths vary by account and game openings are wider. |
 | 13 | [Shark Point](sites/south-andaman/08-shark-point.md) | 4.0 | 4 | 4 | 4 | 4 | The sand crossing and soft coral on the submerged peaks match several guides. Accounts differ on the third summit depth and outlying rocks. |
-| 14 | [Koh Bida Nok](sites/south-andaman/20-koh-bida-nok.md) | 2.3 | 3 | 2 | 2 | 2 | Guides place the south bay and west slope. The projecting ridge and smaller openings remain uncertain. |
-| 15 | [Southwest Pinnacle](sites/koh-tao/12-southwest-pinnacle.md) | 3.0 | 3 | 3 | 3 | 3 | The main crown fits the guide’s depth range. The distance to Secret Pinnacle is an estimate. |
+| 14 | [Koh Bida Nok](sites/south-andaman/20-koh-bida-nok.md) | 4.0 | 4 | 4 | 4 | 4 | The eastern plateau, south bay, deeper northern wall and snapper schools match local guides. The southwest shaft and finger length are estimated. |
+| 15 | [Southwest Pinnacle](sites/koh-tao/12-southwest-pinnacle.md) | 4.0 | 4 | 4 | 4 | 4 | The main shoulder, anemone crown, southeast crossing and schools fit local accounts. Secret Pinnacle’s exact distance is estimated. |
 | 16 | [Losin Northwest](sites/losin/38-losin-northwest.md) | 4.0 | 4 | 4 | 4 | 4 | The western shelf, northern drop and beacon footprint follow surveys. Fish records cover the whole island. The exact spurs are estimated. |
 | 17 | [HTMS Sattakut](sites/koh-tao/11-htms-sattakut.md) | 4.0 | 4 | 4 | 4 | 4 | The guns, main deck and reef depths agree with local accounts. The game estimates the reef bearing and keeps the wreck base level. |
-| 18 | [Koh Haa Lagoon](sites/south-andaman/28-koh-haa-lagoon.md) | 3.3 | 3 | 3 | 4 | 3 | Photos and footage show fans, branching coral and sand. The low opening in a photo remains unlocated. |
-| 19 | [Anemone Reef](sites/south-andaman/22-anemone-reef.md) | 2.3 | 3 | 2 | 2 | 2 | A guide places the northern line. The footage shows a sponge outcrop but little of the anemone bed. |
+| 18 | [Koh Haa Lagoon](sites/south-andaman/28-koh-haa-lagoon.md) | 4.0 | 4 | 4 | 4 | 4 | The lagoon shallows, sandbank and outer wall match the guides and reef photos. The exact spacing of coral heads and a photographed opening are unresolved. |
+| 19 | [Anemone Reef](sites/south-andaman/22-anemone-reef.md) | 4.0 | 4 | 4 | 4 | 4 | Guides place the line over the northern anemones and a channel beside the 16 m southeast rock. The gap width and school sizes are estimated. |
 | 20 | [Ran Ped](sites/chumphon/41-ran-ped.md) | 3.5 | 4 | 3 | 4 | 3 | The west garden, southern black corals and eastern wall follow local photos. The arch dimensions, deep slope and fusilier numbers are estimates. |
-| 21 | [Koh Bida Nai](sites/south-andaman/21-koh-bida-nai.md) | 2.5 | 3 | 2 | 3 | 2 | A film and guide support the triangular arch. Its depth, opening size and distance from the wall are estimates. |
+| 21 | [Koh Bida Nai](sites/south-andaman/21-koh-bida-nai.md) | 3.8 | 4 | 3 | 4 | 4 | The southwest arch and southeastern sand crossing follow local records. Fantasy Reef depths vary by account and the arch width is estimated. |
 | 22 | [King Cruiser Wreck](sites/south-andaman/09-king-cruiser-wreck.md) | 3.8 | 3 | 4 | 4 | 4 | The fallen wheelhouse and exposed stern seating follow wreck reports. The extent of the collapse and interior openings remain uncertain. |
-| 23 | [Christmas Point](sites/north-andaman/24-christmas-point.md) | 2.8 | 2 | 3 | 3 | 3 | The main arch is near its reported depth. A second tunnel and smaller arch are missing. |
-| 24 | [East of Eden](sites/north-andaman/25-east-of-eden.md) | 2.3 | 2 | 2 | 3 | 2 | Branching coral appears on film. The game’s large coral head rises about 3 m higher than the guide describes. |
-| 25 | [Shark Island](sites/koh-tao/16-shark-island.md) | 3.0 | 3 | 3 | 3 | 3 | The sand pocket and ray appear on film. The extent of purple coral across the island is uncertain. |
-| 26 | [Koh Dok Mai](sites/south-andaman/23-koh-dok-mai.md) | 2.8 | 3 | 3 | 3 | 2 | Guides describe two east-wall caverns. Both modeled recesses end before the deeper passages. |
-| 27 | [Racha Noi South Tip](sites/south-andaman/27-racha-noi-south-tip.md) | 2.8 | 3 | 2 | 4 | 2 | A sketch and photos show a chain of peaks and scattered purple growth. The cleaning area is approximate. |
-| 28 | [Twin Ships · T94 & T95](sites/samae-san/44-twin-ships-t94-t95.md) | 2.3 | 3 | 2 | 2 | 2 | Guides agree on the approximate gap but dispute the depths. Footage shows the sinking, leaving interiors uncertain. |
-| 29 | [Green Rock](sites/koh-tao/14-green-rock.md) | 2.5 | 2 | 2 | 3 | 3 | Guides describe passages and a nesting area. The two modeled routes have estimated widths and bearings. |
-| 30 | [Boulder City](sites/north-andaman/26-boulder-city.md) | 2.5 | 3 | 2 | 2 | 3 | The three rock groups follow a guide. Slot widths and the amount of coral across the boulders are uncertain. |
-| 31 | [Laem Thian](sites/koh-tao/19-laem-thian.md) | 2.5 | 2 | 2 | 3 | 3 | Film shows steep rock and pale sand. The links between the northern boulder passages are uncertain. |
-| 32 | [Hin Phloeng](sites/rayong/32-hin-phloeng.md) | 3.0 | 3 | 2 | 4 | 3 | Guides distinguish the eastern anemone bed from the western plates. The two peaks share one modeled base. |
-| 33 | [White Rock](sites/koh-tao/13-white-rock.md) | 3.3 | 3 | 3 | 4 | 3 | The shallow cap matches the guide. The central garden floor is about 2 m deeper in the game. |
-| 34 | [Hin Wong Pinnacle](sites/koh-tao/18-hin-wong-pinnacle.md) | 2.5 | 3 | 2 | 3 | 2 | Footage shows fans and whips. Both the summit and outer bed extend beyond the reported 10–30 m range. |
-| 35 | [Hin Raab South](sites/koh-chang/35-hin-raab-south.md) | 3.3 | 2 | 4 | 4 | 3 | The shallows and wall match a guide’s depth bands. The game omits both reported buoy lines. |
-| 36 | [Japanese Gardens](sites/koh-tao/15-japanese-gardens.md) | 2.8 | 2 | 3 | 3 | 3 | Film shows folded plates beside sand. The game generates the channels and extends the outer bed to 15 m. |
-| 37 | [Koh Ngam Yai](sites/chumphon/36-koh-ngam-yai.md) | 2.3 | 2 | 3 | 2 | 2 | The 16 m limit follows a local listing. The film’s dive order is the only cue tying these ledges to the island. |
-| 38 | [Hin Luk Bat](sites/koh-chang/34-hin-luk-bat.md) | 3.0 | 2 | 3 | 3 | 4 | Site photos and film show plates, fish schools and a whale shark. The extent of vase coral is uncertain. |
-| 39 | [Koh Rong Nang](sites/samae-san/43-koh-rong-nang.md) | 3.3 | 3 | 4 | 3 | 3 | Both Nudirocks match the reported 15 m and 19 m crest depths. Their separation is an estimate. |
-| 40 | [Aow Leuk](sites/koh-tao/17-aow-leuk.md) | 3.0 | 3 | 3 | 3 | 3 | The shore reef and sandy channel fit the reported depth range. The channel width is an estimate. |
-| 41 | [Koh Chan South Point](sites/samae-san/31-koh-chan-south-point.md) | 2.3 | 2 | 3 | 3 | 1 | Guides describe fans and whips on fallen blocks. The shared film cannot place the ray at South Point. |
-| 42 | [Hin Pae](sites/chumphon/37-hin-pae.md) | 2.0 | 2 | 2 | 2 | 2 | Sources disagree on whether the rocks break the surface. The wooden remains are in an estimated position. |
-| 43 | [Shark Fin Rock](sites/samae-san/30-shark-fin-rock.md) | 2.3 | 2 | 2 | 3 | 2 | Photos and film show urchins, rubble and the crest. The wall direction and sand bank are estimates. |
-| 44 | [Lak Siam](sites/south-andaman/29-lak-siam.md) | 2.0 | 2 | 2 | 2 | 2 | A sketch supports the reef outline. Island names conflict and the game uses mixed corals for the fire coral bed. |
-| 45 | [Koh Talu](sites/rayong/33-koh-talu.md) | 1.3 | 2 | 1 | 1 | 1 | The shoreline follows a local account. The underwater footage covers two islands and the 13 m depth is inferred. |
+| 23 | [Christmas Point](sites/north-andaman/24-christmas-point.md) | 3.8 | 4 | 4 | 4 | 3 | The small arch, triangular passage and large arch follow a published sequence. Exact clearances and wildlife inside each passage remain uncertain. |
+| 24 | [East of Eden](sites/north-andaman/25-east-of-eden.md) | 3.5 | 3 | 3 | 4 | 4 | The coral head rises from sand to about 12 m. Local guides put the top between 8 and 12 m. The size and position of each coral bed are estimated. |
+| 25 | [Shark Island](sites/koh-tao/16-shark-island.md) | 4.0 | 4 | 4 | 4 | 4 | Shallow northern boulders, deeper purple corals and the southeast sand fit local reports. Colony boundaries are approximate. |
+| 26 | [Koh Dok Mai](sites/south-andaman/23-koh-dok-mai.md) | 3.3 | 3 | 3 | 4 | 3 | Both east-wall mouths have local support. The limestone column and sill depths are estimates. The inner cave and air pockets are omitted. |
+| 27 | [Racha Noi South Tip](sites/south-andaman/27-racha-noi-south-tip.md) | 3.8 | 3 | 4 | 4 | 4 | The stepped terraces, purple coral and manta visits follow local accounts. Reports differ on the shallowest depth and the cleaning area is inferred. |
+| 28 | [Twin Ships · T94 & T95](sites/samae-san/44-twin-ships-t94-t95.md) | 3.0 | 4 | 2 | 3 | 3 | Reported dimensions, parallel hulls and two descent lines match the scene. Line positions are inferred and accounts of bottom depth disagree. |
+| 29 | [Green Rock](sites/koh-tao/14-green-rock.md) | 3.8 | 4 | 4 | 3 | 4 | The northern nesting pits and deeper northwest base follow site reports. Blue Rock’s height and both passage widths are estimated. |
+| 30 | [Boulder City](sites/north-andaman/26-boulder-city.md) | 3.5 | 3 | 4 | 4 | 3 | Three granite groups rise above deep sand. Local guides agree on fans and whips but differ on the depth of the gaps. Distances are approximate. |
+| 31 | [Laem Thian](sites/koh-tao/19-laem-thian.md) | 3.0 | 3 | 3 | 3 | 3 | The sheltered bay and deeper cave apron fit operator descriptions. The two spans and gully connections remain approximate. |
+| 32 | [Hin Phloeng](sites/rayong/32-hin-phloeng.md) | 3.8 | 4 | 3 | 4 | 4 | The eastern anemones and deeper western base reflect diver accounts. Reports differ on which peak reaches deeper water. |
+| 33 | [White Rock](sites/koh-tao/13-white-rock.md) | 3.8 | 4 | 4 | 4 | 3 | The northern cap, 9 m garden and western drop agree with local guides. Coral head spacing and the fish mix remain uncertain. |
+| 34 | [Hin Wong Pinnacle](sites/koh-tao/18-hin-wong-pinnacle.md) | 4.0 | 4 | 4 | 4 | 4 | The southern tabletop now sits at 10 m. Guides support eastern soft corals, whips and fans. Northern block spacing is estimated. |
+| 35 | [Hin Raab South](sites/koh-chang/35-hin-raab-south.md) | 4.0 | 4 | 4 | 4 | 4 | The lines reach reef at 6 m and sand at 5 m, near the leather coral garden. Their spacing and bearings remain estimates. |
+| 36 | [Japanese Gardens](sites/koh-tao/15-japanese-gardens.md) | 3.5 | 3 | 4 | 4 | 3 | The reef slopes east across sand toward 14 m. Film shows folded plates, but the shape of the channels is estimated. |
+| 37 | [Koh Ngam Yai](sites/chumphon/36-koh-ngam-yai.md) | 3.5 | 3 | 4 | 4 | 3 | The western anemones and eastern cave follow local records. The game covers the southern end and estimates the passage dimensions. |
+| 38 | [Hin Luk Bat](sites/koh-chang/34-hin-luk-bat.md) | 4.0 | 4 | 4 | 4 | 4 | Three spires, the south line, anemone field and deeper southwest reef match diver accounts. Outcrop sizes are estimated. |
+| 39 | [Koh Rong Nang](sites/samae-san/43-koh-rong-nang.md) | 3.8 | 3 | 4 | 4 | 4 | Both Nudirocks, the short southern wall, fans and passing batfish follow site reports. Rock spacing and the extent of the wall are estimates. |
+| 40 | [Aow Leuk](sites/koh-tao/17-aow-leuk.md) | 3.5 | 4 | 4 | 3 | 3 | The two reef arms and sloping channel follow site reports. Guides give different limits for the shallow reef and outer sand. |
+| 41 | [Koh Chan South Point](sites/samae-san/31-koh-chan-south-point.md) | 3.3 | 3 | 3 | 4 | 3 | Local reports support fans and whips on fallen slabs, yellowtail fusiliers and lionfish. The precise rockfall is reconstructed. |
+| 42 | [Hin Pae](sites/chumphon/37-hin-pae.md) | 3.3 | 3 | 3 | 4 | 3 | Four lines and dispersed wreckage follow local reports. Their locations are inferred and sources disagree on summit depth. |
+| 43 | [Shark Fin Rock](sites/samae-san/30-shark-fin-rock.md) | 3.3 | 4 | 4 | 3 | 2 | The southeast wall and eastern sand bank match an operator account. The wall gradient and ray sightings remain uncertain. |
+| 44 | [Lak Siam](sites/south-andaman/29-lak-siam.md) | 3.3 | 3 | 3 | 4 | 3 | The shallow fire coral garden and deeper fan and sponge belt follow local reports. The island label, colony shapes and turtle counts remain uncertain. |
+| 45 | [Koh Talu](sites/rayong/33-koh-talu.md) | 3.3 | 3 | 4 | 3 | 3 | The southern extension and sandy terrace follow Rayong guides. The film covers two islands and the cliff opening remains unverified. |
 
 ### Mexico
 
@@ -89,23 +89,23 @@ Numbers follow **Top dives** within each country. The stars measure support for 
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | 1 | [Los Islotes](sites/baja-california-sur/45-los-islotes.md) | 4.0 | 4 | 4 | 4 | 4 | The sheltered sand, eastern arch and 30 m end slopes match local reports. Island lengths and passage clearance are estimates. |
 | 2 | [El Bajo](sites/baja-california-sur/46-el-bajo.md) | 3.8 | 4 | 4 | 4 | 3 | The northwest to southeast ridge and basalt slopes follow diver surveys. Soundings differ on the summit depth. The game stops at 54 m. |
-| 3 | [El Cantil](sites/baja-california-sur/47-el-cantil.md) | 2.5 | 2 | 3 | 3 | 2 | The canyons cover a short stretch of the real reef. The game adds a deeper channel for passing whales. |
+| 3 | [El Cantil](sites/baja-california-sur/47-el-cantil.md) | 3.3 | 3 | 4 | 4 | 2 | Rock bars, sand lanes and a deeper northern canyon follow local accounts. The game compresses the reef and adds a deeper offshore slope for whales. |
 
 ### Maldives
 
-1 of 3 maps score at least four stars.
+2 of 3 maps score at least four stars.
 
 | Rank | Dive site | Map accuracy | Layout | Depth | Habitat | Wildlife | Main uncertainty |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | [Miyaru Kandu](sites/central-atolls/48-miyaru-kandu.md) | 3.3 | 3 | 3 | 3 | 4 | The channel and soft coral blocks follow local accounts. The game covers the northern approach and omits the deep cave. |
-| 2 | [Kandooma Thila](sites/central-atolls/49-kandooma-thila.md) | 4.0 | 4 | 4 | 4 | 4 | The mapped teardrop, western jacks and 13 m crest match the dive guides. Cleaning block positions are approximate. |
-| 3 | [Hammerhead Point](sites/central-atolls/52-hammerhead-point.md) | 3.5 | 3 | 4 | 3 | 4 | The blue-water descent and nearby Madivaru horseshoe follow local accounts. The route is compressed. The dawn school recreates historical sightings. |
+| 1 | [Miyaru Kandu](sites/central-atolls/48-miyaru-kandu.md) | 4.0 | 4 | 4 | 4 | 4 | The north corner cave, 30–35 m lip and sandy inner channel follow local guides. The game shortens the passage and estimates cave clearance. |
+| 2 | [Kandooma Thila](sites/central-atolls/49-kandooma-thila.md) | 4.0 | 4 | 4 | 4 | 4 | The northwest outcrops, overhangs and Jack Corner match site accounts. Sources disagree on the crest depth and the model shortens the reef. |
+| 3 | [Hammerhead Point](sites/central-atolls/52-hammerhead-point.md) | 3.8 | 3 | 4 | 4 | 4 | The overhangs and central sand patch follow Madivaru accounts. The route compresses two locations. The dawn school recreates historical sightings. |
 
 ### Indonesia
 
-0 of 2 maps score at least four stars.
+2 of 2 maps score at least four stars.
 
 | Rank | Dive site | Map accuracy | Layout | Depth | Habitat | Wildlife | Main uncertainty |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | [The Cauldron](sites/north-komodo/50-the-cauldron.md) | 3.3 | 3 | 3 | 4 | 3 | The glassfish bommie, basin and shallow chute are documented. Descriptions disagree on the depth of the bowl. |
-| 2 | [Castle Rock](sites/north-komodo/51-castle-rock.md) | 3.5 | 3 | 4 | 3 | 4 | The shallow rock and fish at the split follow dive reports. The shape of the towers and current direction are inferred. |
+| 1 | [The Cauldron](sites/north-komodo/50-the-cauldron.md) | 4.0 | 4 | 4 | 4 | 4 | The western sand slope, glassfish bommie, fan walls and exit garden follow local reports. The basin uses the deeper of two published profiles. |
+| 2 | [Castle Rock](sites/north-komodo/51-castle-rock.md) | 4.0 | 4 | 4 | 4 | 4 | The 12 m plateau, fan belt and 23 m current split fit dive reports. Tower positions and the exact path of the current are estimates. |

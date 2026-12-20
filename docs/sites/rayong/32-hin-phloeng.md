@@ -1,6 +1,6 @@
 # Hin Phloeng
 
-[Rayong](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 32](../../../src/sites/outer-gulf.js#L211)
+[Rayong](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 32](../../../src/sites/outer-gulf.js#L223)
 
 ## Observed on film
 
@@ -19,6 +19,7 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **15–30 m*
 Additional references from the site notes
 
 - [Thai Ocean Academy](https://www.thaioceanacademy.com/rayongdive)
+- [FreedomDIVE](https://www.freedomdive.com/th/dive_location/rayong-hin-ploeng-koh-talu)
 
 The scene code also cites [wisatathailand.id](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=9) · [padi.com](https://www.padi.com/dive-site/thailand/alhambra-rock/).
 
@@ -34,10 +35,10 @@ No specific landmark is established for this entry. The references describe the 
 
 Cross the southern saddle between the two slopes and finish above Fire Rock.
 
-1. Eastern wall · 16 m
+1. Eastern wall · 15 m
 2. South saddle · 14 m
 3. Western apron · 17 m
-4. Whip coral crest · 4 m
+4. Whip coral crest · 2.3 m
 5. Fire Rock · 1.6 m
 
 The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
@@ -50,7 +51,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. A wider view shows many small fish above the slope beside whips and fans.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#rayong) counts **18,931 swimmers**, **112 macro animals** and **7,442 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#rayong) counts **18,913 swimmers**, **107 macro animals** and **8,141 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 32. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

@@ -22,6 +22,8 @@ Additional references from the site notes
 
 - [Universidad Autónoma de Baja California Sur, table I, page 30](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30)
 - [the Cabo Pulmo dive guide](https://myscubadivinggearguide.com/scuba-diving-cabo-pulmo-mexico/)
+- [Bucea Cabo Pulmo](https://www.buceacabopulmo.com/sitios-de-buceo/)
+- [East Cape Adventures](https://eastcapeadventurepul.wixsite.com/eastcapeadventures/el-cantil)
 - [Cabo Pulmo Ramsar record](https://conanp.gob.mx/conanp/dominios/ramsar/docs/sitios/FIR_RAMSAR/Baja_California_Sur/Parque%20Nacional%20Cabo%20Pulmo/Mexico%20Parque%20Nacional%20Cabo%20Pulmo%20RIS%20S%202008.pdf#page=9)
 - [NOAA’s humpback account](https://www.fisheries.noaa.gov/species/humpback-whale)
 - [habitat report](https://media.fisheries.noaa.gov/2021-04/Biological%20Report_HWCH_081420_updated_508.pdf#page=14)
@@ -32,29 +34,29 @@ Additional references from the site notes
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/baja.js#L215) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) · [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/)
+[Entry data](../../../src/sites/baja.js#L224) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) · [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) · [buceacabopulmo.com](https://www.buceacabopulmo.com/sitios-de-buceo/) · [eastcapeadventurepul.wixsite.com](https://eastcapeadventurepul.wixsite.com/eastcapeadventures/el-cantil)
 
 ## Chart route
 
 Cross the south bar, follow the canyon north and return to the outer wall.
 
 1. Outer ledge · 9 m
-2. South canyon · 10 m
+2. South canyon · 8 m
 3. Reef crossing · 10 m
 4. North canyon · 10.5 m
 5. Seaward wall · 10 m
 
-Published depth band and canyon descriptions for a section of the reef. The offshore passage and wildlife path are illustrative. The depths are game values. Never use this route for dive planning.
+The south bar rises higher than the north in this short reconstruction. The east slope and passing whale are illustrative. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/baja.js#L176) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) · [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/)
+[Route data](../../../src/sites/baja.js#L183) · [biblio.uabcs.mx](https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30) · [adventuresinbaja.com](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) · [buceacabopulmo.com](https://www.buceacabopulmo.com/sitios-de-buceo/) · [eastcapeadventurepul.wixsite.com](https://eastcapeadventurepul.wixsite.com/eastcapeadventures/el-cantil)
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/47-el-cantil.jpg) · Use **6** for **Whale channel**. Swim along the narrow canyons of Cabo Pulmo. Breaks in the rock and coral bars open onto deeper water east of the reef.
+[Game preview](../../../assets/previews/47-el-cantil.jpg) · Use **6** for **Whale channel**. Cross the shallow southern bar, pass beneath its broken ledges and follow the sand into the deeper north canyon.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. [Adventures in Baja](https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/) describes fish sheltering in two canyons. The game concentrates activity there and leaves more space outside.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#baja-california-sur) counts **9,208 swimmers**, **0 macro animals** and **9,420 reef placements** across the scene. The most common swimmer is scissortail damselfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#baja-california-sur) counts **9,143 swimmers**, **0 macro animals** and **8,311 reef placements** across the scene. The most common swimmer is scissortail damselfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ## Pending checks
 

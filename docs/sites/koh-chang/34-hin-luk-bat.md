@@ -1,6 +1,6 @@
 # Hin Luk Bat
 
-[Koh Chang](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 34](../../../src/sites/outer-gulf.js#L311)
+[Koh Chang](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 34](../../../src/sites/outer-gulf.js#L342)
 
 ## Observed on film
 
@@ -22,15 +22,19 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20 m**
 
 [Regional reef fishes](../../reef-fish.md#10-34-35--koh-chang) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#34--hin-luk-bat) · [Wildlife notes](../../sattakut.md#34--hin-luk-bat) · [Coast and surface landmarks](../../coast.md#10-34-35--koh-chang)
 
+Additional references from the site notes
+
+- [Chang Diving](https://changdiving.com/en/dive-sites/hin-luk-bat/)
+
 The scene code also cites [kohchangdivers.com](https://www.kohchangdivers.com/dive-sites.html) · [kohchangdivers.com](https://www.kohchangdivers.com/divesiteskohchang).
 
 ## Boat and descent
 
-**Inferred game approach.** The approach starts on the south side of the boulder reef.
+**Reported approach.** Descend by the southern line over the anemone field at about 12 m.
 
-No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+The closest game landmark is **Anemone slope**. The selected position is approximate. Actual entries vary with conditions.
 
-[Entry data](../../../src/sites/entries.js) · [thai-scuba.com](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) · [localdivers-koh-chang.com](https://localdivers-koh-chang.com/dive-sites/)
+[Entry data](../../../src/sites/entries.js) · [changdiving.com](https://changdiving.com/en/dive-sites/hin-luk-bat/)
 
 ## Chart route
 
@@ -40,7 +44,7 @@ Circle the northern crown and slip through the west cut toward the anemones.
 2. North crown · 4 m
 3. West cut · 9 m
 4. Boulder garden · 3.3 m
-5. Anemone slope · 3.7 m
+5. Anemone slope · 9 m
 
 The site references provide context for the landmarks. The five-stop order is illustrative. The depths are game values. Never use this route for dive planning.
 
@@ -48,11 +52,11 @@ The site references provide context for the landmarks. The five-stop order is il
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/34-hin-luk-bat.jpg) · Use **6** for **Blue ledge**. Circle the exposed rock and its ring of coral. Narrow cuts between the great boulders lead out through the anemones to the sand.
+[Game preview](../../../assets/previews/34-hin-luk-bat.jpg) · Use **6** for **Blue ledge**. Follow the southern line to the anemones. Three spires rise from a shallow plateau. A separate reef lies across the sand to the southwest.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Site photos show scattered fish over plates. The shared film shows little activity in the channel.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **17,862 swimmers**, **68 macro animals** and **6,451 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-chang) counts **18,204 swimmers**, **76 macro animals** and **7,050 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 34. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

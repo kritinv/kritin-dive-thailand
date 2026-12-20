@@ -34,7 +34,7 @@ Additional references from the site notes
 
 The closest game landmark is **Central plateau**. The selected position is approximate. Actual entries vary with conditions.
 
-[Entry data](../../../src/sites/baja.js#L215) · [cortezclub.com](https://cortezclub.com/dive-sites/) · [advanceddivermagazine.com](https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78) · [escholarship.org](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) · [peerj.com](https://peerj.com/articles/2357/) · [ezcurralab.ucr.edu](https://ezcurralab.ucr.edu/sites/default/files/2020-05/9_marisla.pdf#page=3) · [tos.org](https://tos.org/oceanography/assets/docs/34-3_villalobos.pdf#page=6)
+[Entry data](../../../src/sites/baja.js#L224) · [cortezclub.com](https://cortezclub.com/dive-sites/) · [advanceddivermagazine.com](https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78) · [escholarship.org](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) · [peerj.com](https://peerj.com/articles/2357/) · [ezcurralab.ucr.edu](https://ezcurralab.ucr.edu/sites/default/files/2020-05/9_marisla.pdf#page=3) · [tos.org](https://tos.org/oceanography/assets/docs/34-3_villalobos.pdf#page=6)
 
 ## Chart route
 
@@ -48,7 +48,7 @@ Follow the cleft northwest, then return along the northeast drop to the southeas
 
 The NW–SE ridge follows diver transects. Its central plateau and two flanking peaks use dive reports. Soundings disagree on the summit depth and the exact connecting route is inferred. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/baja.js#L176) · [cortezclub.com](https://cortezclub.com/dive-sites/) · [advanceddivermagazine.com](https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78) · [escholarship.org](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) · [peerj.com](https://peerj.com/articles/2357/) · [ezcurralab.ucr.edu](https://ezcurralab.ucr.edu/sites/default/files/2020-05/9_marisla.pdf#page=3) · [tos.org](https://tos.org/oceanography/assets/docs/34-3_villalobos.pdf#page=6)
+[Route data](../../../src/sites/baja.js#L183) · [cortezclub.com](https://cortezclub.com/dive-sites/) · [advanceddivermagazine.com](https://advanceddivermagazine.com/_PDFORDER/isfg/14hsi/ADM%20ISSUE%2014.pdf#page=78) · [escholarship.org](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) · [peerj.com](https://peerj.com/articles/2357/) · [ezcurralab.ucr.edu](https://ezcurralab.ucr.edu/sites/default/files/2020-05/9_marisla.pdf#page=3) · [tos.org](https://tos.org/oceanography/assets/docs/34-3_villalobos.pdf#page=6)
 
 ## In the simulation
 

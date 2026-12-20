@@ -89,7 +89,18 @@ const anemoneBeds = {
     spacing: 0.81,
     colors: [0xce3e30, 0xb73424, 0xec6d53, 0xbf562c],
   },
-  34: { depth: 8, spacing: 1.08, colors: [0x92b188, 0xaaa376, 0x6f906a] },
+  34: {
+    depth: 14.5,
+    spacing: 0.81,
+    colors: [0x92b188, 0xaaa376, 0x6f906a],
+    zone: (x, z, depth) => z > 22 && Math.abs(x) < 27 && depth > 8,
+  },
+  36: {
+    depth: 7,
+    spacing: 0.69,
+    colors: [0xac9867, 0x9aa76b, 0xb19561],
+    zone: (x, z) => x < -23 && z < 25 && Math.sin(x * 0.31) + Math.cos(z * 0.35) > -0.36,
+  },
   6: {
     depth: 20,
     spacing: 0.62,

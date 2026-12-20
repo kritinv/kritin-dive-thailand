@@ -18,9 +18,9 @@ From the table shelf, the route follows the western apron to a deeper fan garden
 
 ## 39 · Losin South
 
-The southern approach starts among branching colonies above the shallow shoulder. The shelf continues south, with a dense band of staghorn growth at mid-depth and a transition to fans and sediment farther down. The rim stop is now above a bottom of approximately 27 m, about 192 m south of the central rock. East of the rock the bottom already reaches roughly 30 m within 30 m horizontally. The orientation of the low southwest fingers remains illustrative.
+The southern approach starts among branching colonies above the shallow shoulder. The shelf continues south, with a dense band of staghorn growth at mid-depth and a transition to fans and sediment farther down. The rim stop is now above a bottom of approximately 28 m, about 192 m south of the central rock. East of the rock the bottom already reaches roughly 30 m within 30 m horizontally. The orientation of the low southwest fingers remains illustrative.
 
-The [reef generator](../src/marine/reef/coral.js) uses depth and exposure to distribute growth. [Regression tests](../tests/losin.test.js) sample the rendered height field, the beacon footprint, accessible chart stops and generated colonies. The two scenes have different small-scale terrain noise and independent colony layouts.
+The [reef generator](../src/marine/reef/coral.js) uses depth and exposure to distribute growth. [Regression tests](../tests/losin.test.js) sample the rendered height field, the beacon footprint, accessible chart stops and generated colonies. The two scenes share the same fine relief, including the sand and the edges of the reef, after aligning their beacon coordinates. Regression checks compare the depths and rock substrate in both views throughout the overlap. Individual colony layouts still differ.
 
 ## Wildlife observations
 

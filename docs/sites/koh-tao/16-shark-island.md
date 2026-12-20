@@ -1,6 +1,6 @@
 # Shark Island
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 16](../../../src/sites/gulf.js#L208)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 16](../../../src/sites/gulf.js#L239)
 
 ## Observed on film
 
@@ -18,6 +18,8 @@ The [game preset](../../visibility.md) is **16 m**. The guide gives **5–20 m**
 
 Additional references from the site notes
 
+- [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/shark-island/)
+- [Bophut Diving](https://bophutdiving.com/shark-island/)
 - [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/hawksbill-sea-turtle/)
 
 The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/shark-island/) · [kohtaothailand.com](https://kohtaothailand.com/dive-sites/shark-island/).
@@ -50,7 +52,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The wide view shows scattered fish. The ray close-up gives little information on schools.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **15,948 swimmers**, **91 macro animals** and **6,128 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **16,044 swimmers**, **108 macro animals** and **5,930 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 16. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

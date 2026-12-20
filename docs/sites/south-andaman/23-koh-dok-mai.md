@@ -1,6 +1,6 @@
 # Koh Dok Mai
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 23](../../../src/sites/andaman.js#L154)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 23](../../../src/sites/andaman.js#L181)
 
 ## Observed on film
 
@@ -20,8 +20,10 @@ Additional references from the site notes
 
 - [Sharkey Scuba](https://www.sharkeyscuba.com/Articles/trip-reports/Koh-Doc-Mai.htm)
 - [MV Giamani](https://www.mvgiamani.com/thailand-dive-sites/shark-point-king-cruiser-and-koh-doc-mai/koh-doc-mai/)
+- [ACDC](https://www.acdcdivingphuket.com/en/koh-doc-mai)
+- [Sea Bees' dive](https://www.diveplanit.com/dive-site/koh-dok-mai/)
 
-The scene code also cites [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/koh-doc-mai/) · [acdcdivingphuket.com](https://www.acdcdivingphuket.com/en/koh-doc-mai).
+The scene code also cites [kiwidivers.com](https://www.kiwidivers.com/scuba-dive-packages/koh-doc-mai/).
 
 ## Boat and descent
 
@@ -51,7 +53,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **50%** of a very busy day in this scene. Only a few silhouettes appear around the shaded ledge.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **11,397 swimmers**, **114 macro animals** and **8,500 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **11,397 swimmers**, **114 macro animals** and **8,874 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 23. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

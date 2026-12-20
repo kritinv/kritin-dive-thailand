@@ -212,6 +212,23 @@ function shelf(color, x, y, z, ny) {
 }
 
 export function elCantil(ctx, floor, { plateCoral, fan }) {
+  // The lower rim of the shallower bar projects across the canyon wall.
+  // Leave the central sand lane open below the ledges. These are shallow
+  // shelters, with the location of each fissure estimated for the scene.
+  for (const [x, y, z, dip] of [
+    [-15.5, -8.2, 33, -0.08],
+    [-16.2, -7.7, 42, -0.15],
+    [-16.7, -8.6, 53, 0.04],
+    [-16.5, -10.8, -46, -0.05],
+    [-16, -11.2, -36, 0.14],
+  ]) {
+    const ledge = outcrop(ctx, x, y, z, 3.4, 0.85, 4.6, dip, shelf);
+    const top = new T.Vector3().fromBufferAttribute(
+      ledge.attributes.position,
+      0,
+    );
+    plateCoral(ctx, top, 0.74);
+  }
   // Pairs of eroded bars around sand slots running north and south.
   // https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/
   for (const side of [-1, 1]) {

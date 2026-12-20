@@ -165,19 +165,26 @@ export const entries = {
   31: inferred(31, "You start off the bay before rounding the headland."),
   32: inferred(32, "The boat drops you off the saddle between the two peaks."),
   33: inferred(33, "You enter off the western shore near Hin Saphan."),
-  34: inferred(
-    34,
-    "The approach starts on the south side of the boulder reef.",
+  34: reported(
+    0,
+    "Descend by the southern line over the anemone field at about 12 m.",
+    "https://changdiving.com/en/dive-sites/hin-luk-bat/",
   ),
-  35: inferred(
-    35,
-    "The descent begins between the leather corals and the sand fringe.",
+  35: reported(
+    0,
+    "Take the deeper line to the reef beside the leather coral garden. The second buoy hangs over shallow sand.",
+    "https://changdiving.com/en/dive-sites/hin-raab-south/",
   ),
   36: inferred(
     36,
     "You start off the southern boulders below the island cliffs.",
   ),
-  37: inferred(37, "The entry faces the three small rocks from the south."),
+  37: reported(
+    0,
+    "Use the southern line to approach the rocks. The four buoys are shown in estimated positions.",
+    "https://guide.sensuidive.com/en/dive-site-hin-pae/",
+    "https://sensuidive.com/divesites/",
+  ),
   38: inferred(
     38,
     "The boat drops you over the northwest shelf within sight of the reef rock.",

@@ -250,7 +250,8 @@ function stoneBatches(scene, material, items, form, noise) {
 }
 
 export function createFloor(site) {
-  const random = generator(789 + site.index);
+  const frame = site.terrainFrame;
+  const random = generator(789 + (frame?.seed ?? site.index));
   const table = Float32Array.from({ length: 65536 }, () => random() * 2 - 1);
   function noise(x, z) {
     let a = Math.floor(x),
@@ -304,14 +305,19 @@ export function createFloor(site) {
         const basin = site.maxDepth + 0.5 * noise(x * 0.03, z * 0.04);
         depth += apron * (basin - depth);
       }
+      // Reuse the same rock, sand and crevice field in overlapping charts.
+      const east = x + (frame?.east ?? 0);
+      const south = z + (frame?.south ?? 0);
       const seabed =
-        -depth + 0.45 * noise(x * 0.17, z * 0.17) + 0.18 * noise(x, z);
+        -depth +
+        0.45 * noise(east * 0.17, south * 0.17) +
+        0.18 * noise(east, south);
       if (underShip(x, z)) {
         heights[k] = -site.maxDepth;
         continue;
       }
-      const warpX = noise(x * 0.14, z * 0.12) * 1.4,
-        warpZ = noise(z * 0.17, x * 0.13) * 1.3;
+      const warpX = noise(east * 0.14, south * 0.12) * 1.4,
+        warpZ = noise(south * 0.17, east * 0.13) * 1.3;
       let highest = seabed;
       for (const [a, b, rx, rz, d, p = 3] of site.reefs) {
         if (Math.abs(a - x) > rx + 2 || Math.abs(b - z) > rz + 2) continue;
@@ -357,9 +363,9 @@ export function createFloor(site) {
       heights[k] =
         highest +
         strength *
-          (0.83 * noise(x * 0.36, z * 0.39) +
-            0.36 * noise(x * 0.78, z * 0.88) +
-            0.17 * noise(x * 1.62, z * 1.7));
+          (0.83 * noise(east * 0.36, south * 0.39) +
+            0.36 * noise(east * 0.78, south * 0.88) +
+            0.17 * noise(east * 1.62, south * 1.7));
     }
   }
   // Match the renderer's two planar triangles in each cell including steep edges.

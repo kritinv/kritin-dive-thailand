@@ -1,6 +1,6 @@
 # Lak Siam
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 29](../../../src/sites/andaman.js#L454)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 29](../../../src/sites/andaman.js#L526)
 
 ## Observed on film
 
@@ -23,6 +23,11 @@ The [game preset](../../visibility.md) is **17 m**. The guide gives **10–30+ m
 [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-rok/) · Estimate for Lak Siam from the Koh Rok islands.
 
 [Regional reef fishes](../../reef-fish.md#0-1-2-3-4-5-8-9-20-21-22-23-24-25-26-27-28-29--north-and-south-andaman) · [Wildlife notes](../../sattakut.md#29--lak-siam) · [Coast and surface landmarks](../../coast.md#27-29--racha-noi-and-koh-rok) · [Andaman site audit](../../andaman-audit.md#south-andaman)
+
+Additional references from the site notes
+
+- [Dive Atlas](https://diveatlas.sadrobot.eu/en/thailand-krabi-lanta/site/lak-siam-koh-rok)
+- [bladed hydrocoral form](https://www.nmns.edu.tw/en/our-research/featured/Collection-E00214/)
 
 ## Boat and descent
 
@@ -48,11 +53,11 @@ The Koh Rok sketch locates major reef features. The circuit connects the game la
 
 ## In the simulation
 
-[Game preview](../../../assets/previews/29-lak-siam.jpg) · Use **6** for **Shallow garden**. Follow the long eastern reef of Koh Rok Nok from the shallow fire coral garden to the deeper line of sea fans. The rocky southern bay ends in a steep drop.
+[Game preview](../../../assets/previews/29-lak-siam.jpg) · Use **6** for **Shallow garden**. Follow the long eastern reef at Lak Siam from the shallow fire coral garden to the deeper line of sea fans. The rocky southern bay ends in a steep drop.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. The regional film shows a single fish beside coral. The setting uses a mixed reef estimate because the exact site is uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **16,036 swimmers**, **211 macro animals** and **18,826 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,998 swimmers**, **204 macro animals** and **20,570 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 29. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

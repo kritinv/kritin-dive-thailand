@@ -116,25 +116,32 @@ export const bajaSites = [
     region,
     sea,
     description:
-      "Swim along the narrow canyons of Cabo Pulmo. Breaks in the rock and coral bars open onto deeper water east of the reef.",
+      "Cross the shallow southern bar, pass beneath its broken ledges and follow the sand into the deeper north canyon.",
     radius: 115,
     maxDepth: 24,
     spawn: [5, 8, 19],
     heading: 44,
     pitch: -0.02,
     fog: 0.054,
-    // A segment of the much longer bar, with north and south canyon
-    // sections. The extra open-water channel is a scenic extension.
+    // Bucea Cabo Pulmo separates a deeper northern section from the
+    // southern shallows. Sand remains visible in the gullies and at the
+    // foot of the wall. Only the distant water reaches the game limit.
+    bedDepth(x, z) {
+      const south = ramp(z, -18, 29);
+      const inshore = 15.3 - south * (1 - ramp(x, -8, 5)) * 2.7;
+      return inshore + (23.5 - inshore) * ramp(x, 13, 49);
+    },
     reefs: [
-      [-27, 0, 39, 125, 14.6, 6],
-      [-35, -49, 10, 59, 9.2, 5],
+      [-35, -49, 10, 59, 10.7, 5],
       [-32, 45, 12, 62, 8.6, 5],
-      [-19, -42, 8, 51, 7.6, 5],
+      [-20, -42, 7.5, 51, 9.9, 5],
       [-20, 36, 8, 41, 6.6, 5],
       [-23, 77, 9, 24, 9.1, 4],
-      [-4, -66, 7, 33, 7, 4],
-      [-3, -27, 7, 31, 6.2, 5],
-      [-4, 25, 7, 24, 6.5, 5],
+      [-4, -66, 7, 33, 9.6, 4],
+      [-3, -27, 7, 31, 9.9, 5],
+      [-8, -44, 4, 13, 11.9, 4],
+      [-4, 25, 6.3, 24, 6.5, 5],
+      [-7.5, 52, 3.3, 13, 9, 5],
       [-3, 57, 7, 26, 7.1, 5],
       [-7, 83, 8, 21, 8.7, 3],
       [3, -29, 9, 47, 12.3, 5],
@@ -144,7 +151,7 @@ export const bajaSites = [
     ],
     points: [
       ["Outer ledge", 6, 9, 24],
-      ["South canyon", -11.5, 10, 50],
+      ["South canyon", -11.5, 8, 50],
       ["Reef crossing", -11.5, 10, 0],
       ["North canyon", -11, 10.5, -43],
       ["Seaward wall", 7, 10, -55],
@@ -206,9 +213,11 @@ export const bajaRoutes = {
     sources: [
       "https://biblio.uabcs.mx/tesis/tesis/te3637.pdf#page=30",
       "https://adventuresinbaja.com/2021/11/02/cabo-pulmo-dive-sites/",
+      "https://www.buceacabopulmo.com/sitios-de-buceo/",
+      "https://eastcapeadventurepul.wixsite.com/eastcapeadventures/el-cantil",
     ],
     basis:
-      "Published depth band and canyon descriptions for a section of the reef. The offshore passage and wildlife path are illustrative.",
+      "The south bar rises higher than the north in this short reconstruction. The east slope and passing whale are illustrative.",
   },
 };
 

@@ -1,6 +1,6 @@
 # Koh Bida Nok
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 20](../../../src/sites/andaman.js#L11)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 20](../../../src/sites/andaman.js#L13)
 
 ## Observed on film
 
@@ -24,8 +24,8 @@ Additional references from the site notes
 
 - [Phoenix Divers](https://www.phoenixdivers-kohlanta.com/koh-lanta-dive-sites/koh-bida-nok-diving/)
 - [Scuba Cat](https://www.scubacat.com/en/eco_portal/dive_sites/phi_phi/Koh_Bidah_Nok.php)
-
-The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/).
+- [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/koh-bida-diving/)
+- [eastern plateau](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/)
 
 ## Boat and descent
 
@@ -55,7 +55,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. A pair of butterflyfish and smaller reef fish appear in two views with different clarity.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **17,413 swimmers**, **88 macro animals** and **5,213 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea fan. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **17,299 swimmers**, **66 macro animals** and **6,023 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 20. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

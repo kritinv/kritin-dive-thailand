@@ -25,8 +25,8 @@ Additional references from the site notes
 - [Sunrise Divers](https://www.sunrise-divers.com/dive-sites/richelieu-rock/)
 - [Thailand’s marine resources department](https://www.dmcr.go.th/detailAll/14123/nws/16)
 - [DiveRACE](https://diverace.com/dive-with-us-in-the-similan-islands-11-richelieu-rock/)
+- [Indepth Phuket](https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/)
 - [Bubble Vision’s chapter list](https://www.youtube.com/watch?v=l9p_5uUDYKI)
-- [Indepth Dive Centre Phuket](https://www.idcphuket.com/scuba-diving/richelieu-rock-surin/)
 - [Marine Conservation Society account](https://www.mcsuk.org/ocean-learning/wildlife-a-z/harlequin-shrimp/)
 
 ## Boat and descent
@@ -57,7 +57,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **80%** of a very busy day in this scene. Small schooling fish obscure the reef edge in the film. The operator also describes schooling around the rock.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **31,862 swimmers**, **72 macro animals** and **8,689 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **32,013 swimmers**, **68 macro animals** and **8,915 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 0. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

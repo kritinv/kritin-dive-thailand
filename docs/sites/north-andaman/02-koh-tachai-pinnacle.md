@@ -1,6 +1,6 @@
 # Koh Tachai Pinnacle
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L256)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 2](../../../src/sites/sites.js#L261)
 
 ## Observed on film
 

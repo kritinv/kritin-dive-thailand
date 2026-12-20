@@ -1,3 +1,4 @@
+import { fireCoral } from "./forms/fire-coral.js";
 import { blackCoral, southernThicket } from "./forms/black-coral.js";
 import { reefContact } from "../../controls/reef-contact.js";
 import { coralSpecies } from "./coral-species.js";
@@ -450,12 +451,36 @@ function growPatches(site, floor, random, local) {
     if (site.index === 34 && depth < 11 && cos(0.45 * z - x * 0.3) > 0.16)
       return 4;
     if (site.index === 25 && z < -20 && depth < 15 && random() < 0.66) return 2;
-    if (site.index === 29 && depth > 15 && random() < 0.62) return 1;
+    // Differentiate the soft coral on the bommie from hard coral
+    // stairs along the slope. Fans occur near the lower edge.
+    if (site.index === 25) {
+      if (Math.hypot(x - 20, z + 2) < 8 && random() < 0.73)
+        return depth < 15 ? 0 : 1;
+      if (depth > 21 && random() < 0.62) return 1;
+      if (depth > 10 && random() < 0.46) return 4;
+    }
+    if (site.index === 29) {
+      if (depth < 6.5 && z < 58 && random() < 0.77) return 2;
+      if (depth > 15 && random() < 0.79) return random() < 0.71 ? 1 : 3;
+    }
+    if (site.index === 26) {
+      // Keep open granite on the exposed slopes and sparse fans and
+      // whips on their flanks. The upper shelves retain hard corals.
+      if (depth > 17 && sin(x * 0.6) + cos(0.54 * z) > 0.57) return -1;
+      if (depth > 17 && random() < 0.62) return random() < 0.56 ? 1 : 7;
+    }
+    if (site.index === 27 && depth < 15 && random() < 0.42) return 5;
+    if (site.index === 24 && depth < 14 && random() < 0.52) return 2;
+    if (site.index === 21 && x < -15 && random() < 0.62)
+      return random() < 0.55 ? 4 : 8;
+    if (site.index === 23 && x > 0 && random() < 0.62)
+      return random() < 0.54 ? 0 : 3;
     if (site.index === 22 && depth > 14 && random() < 0.64)
       return random() < 0.5 ? 1 : 3;
     if (site.index === 23 && x < 0 && random() < 0.67)
       return random() < 0.5 ? 4 : 8;
-    if (site.index === 20 && x < 0 && random() < 0.37) return 1;
+    if (site.index === 20 && x < 0 && random() < 0.58)
+      return z < -10 ? 0 : random() < 0.69 ? 1 : 3;
     if (site.index === 28 && depth > 11 && random() < 0.72)
       return random() < 0.43 ? 1 : 0;
     return choose(spread);
@@ -490,6 +515,7 @@ function growPatches(site, floor, random, local) {
       !bed &&
       !hardCoralPatch &&
       carpet &&
+      (!carpet.zone || carpet.zone(x, z, depth)) &&
       site.index !== 28 &&
       (site.index !== 32 || (x > 4 && depth < 7)) &&
       floor(x, z) > 3 - carpet.depth &&
@@ -505,7 +531,14 @@ function growPatches(site, floor, random, local) {
       paletteForSite = [0xf2a537, 0xe58a31, 0xeeb552];
     if (speciesIndex === 2 && site.index === 29)
       paletteForSite = [0xe4b447, 0xe1aa58, 0xd28635];
-    const color = choose(pigments[speciesIndex] ?? paletteForSite);
+    // Soft trees grade into violet on the deeper Shark Island boulders
+    // and on the eastern side of Hin Wong, away from the summit whips.
+    let localColors = pigments[speciesIndex] ?? paletteForSite;
+    if (speciesIndex === 0 && site.index === 16 && depth > 12 + 2 * Math.sin(z * 0.27))
+      localColors = [0x85518d, 0xa46299, 0xc795c4];
+    if (speciesIndex === 0 && site.index === 18 && x > 9 + 3 * Math.sin(z * 0.21))
+      localColors = [0x896299, 0xa57bbf, 0xbb90b5];
+    const color = choose(localColors);
     const whipStand = site.index === 18 && speciesIndex === 7;
     const count = whipStand
       ? 4
@@ -613,6 +646,7 @@ function growPatches(site, floor, random, local) {
             Math.cos(px * 0.52 + pz * 0.29) + 0.7 * Math.sin(pz * 0.86) < -0.43)
         )
           continue;
+        if (carpet.zone && !carpet.zone(px, pz, -y)) continue;
         if (y < -carpet.depth || y > -0.6 || !floor.rock(px, pz)) continue;
         if (site.index === 28 && Math.sin(px * 0.39) + Math.cos(pz * 0.32) < 1)
           continue;
@@ -1158,7 +1192,17 @@ function growthForms(site, colonies) {
         ({ depthRange }) =>
           !depthRange || (-p.y >= depthRange[0] && -p.y <= depthRange[1]),
       );
+    // Lak Siam's shallow reef. Keep the branching inventory category,
+    // but never attach a stony coral species name to this hydrozoan.
     if (
+      site.index === 29 &&
+      id === 2 &&
+      p.y > -6.5 &&
+      p.z < 58 &&
+      patch > -0.13
+    ) {
+      variant = fireCoral;
+    } else if (
       candidates?.length &&
       p.y > -24 &&
       variety() <
@@ -1225,6 +1269,7 @@ export function createCoral(scene, site, floor, random) {
     [blackCoral, "Black coral"],
     [seaFan, "Sea fan"],
     [staghorn, "Staghorn coral"],
+    [fireCoral, "Fire coral"],
     [tubeSponge, "Tube sponge"],
     [plateCoral, forest ? "Table coral" : "Plate coral"],
     [anemone, "Anemone"],

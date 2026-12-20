@@ -200,7 +200,12 @@ export const sites = [
       [-26, 32, 9, 9, 12],
       [-8, 4, 8, 9, 15],
       [4, 12, 5, 8, 19],
-      [52, -3, 8, 12, 25],
+      [52, -3, 8, 12, 26.1],
+      [-47, -20, 5, 6, 26.4],
+      [-37, -29, 5.6, 5.2, 26.8],
+      [-19, -40, 6, 5, 25.7],
+      [-9, -45, 5.5, 4, 26.2],
+      [9, -40, 5, 4.4, 26.5],
       [-48, -9, 7, 11, 26],
       [-33, -33, 7, 8, 25],
       [21, -35, 9, 7, 25],
@@ -298,7 +303,13 @@ export const sites = [
     description:
       "Trace the narrow channels between enormous granite boulders. Find a small rock window inside the southern passage and an arch beyond it.",
     radius: 85,
-    maxDepth: 45,
+    maxDepth: 53,
+    // Hold the channel floor at its documented depth and extend the
+    // offshore talus. The exact slope and last boulders are inferred.
+    bedDepth(x, z) {
+      const t = Math.min(1, Math.max(0, (Math.hypot(x, z) - 43) / 32));
+      return 44.3 + 8 * t * t * (3 - 2 * t);
+    },
     spawn: [0, 12, 29],
     heading: 0,
     pitch: -0.24,
@@ -312,6 +323,13 @@ export const sites = [
       [42, -13, 8, 9, 25],
       [3, 44, 11, 11, 28],
       [35, -35, 11, 8, 26],
+      [13, 48, 8, 10, 36.5, 4],
+      [21, 56, 7, 8, 42.3, 4],
+      [15, 65, 5, 7, 46.2, 4],
+      [23, 69, 4.3, 6.2, 48.8, 4],
+      [-47, 30, 8, 7, 37.8, 4],
+      [-56, 35, 5.5, 6.5, 44.3, 4],
+      [-55, 44, 6, 5, 47.4, 4],
     ],
     points: [
       ["South channel", 0, 17, 15],

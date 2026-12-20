@@ -1,6 +1,6 @@
 # Racha Noi South Tip
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 27](../../../src/sites/andaman.js#L356)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 27](../../../src/sites/andaman.js#L414)
 
 ## Observed on film
 
@@ -24,6 +24,9 @@ Additional references from the site notes
 
 - [Local Dive Thailand](https://www.localdivethailand.com/phuket-diving-sites/the-racha-islands/racha-noi-south-tip/)
 - [PADI's Aussie Reef entry](https://www.padi.com/dive-site/thailand/aussie-reef-racha-noi/)
+- [ACDC](https://www.acdcdivingphuket.com/en/racha-noi)
+- [Warm Water Divers](https://www.warmwaterdivers.com/day-trips/racha-noi/)
+- [Aussie Divers](https://www.aussiediversphuket.com/dive-sites/south-tip/)
 
 The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/south-tip/).
 
@@ -55,7 +58,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Fish pass a diver in open water. The precise location relative to the pinnacles is uncertain.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **18,025 swimmers**, **137 macro animals** and **2,827 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **18,025 swimmers**, **132 macro animals** and **3,481 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is sea fan. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 27. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

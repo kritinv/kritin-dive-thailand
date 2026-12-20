@@ -22,67 +22,67 @@ Depths under named stops are rounded samples of the simulated seabed. A chart st
 
 ## 12 · Southwest Pinnacle
 
-[Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/) describes seven granite peaks at 5–30 m. The game uses overlapping spires, 5.7 m under the crown stop and a separate southeastern pinnacle. The distance to this outlier and each summit’s outline need a measured chart.
+[Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/) describes seven peaks over 5–30 m, anemones, fusiliers, chevron barracuda and white-eyed morays. [Black Turtle Dive](https://www.blackturtledive.com/?p=76071) places a detached pinnacle southeast and describes towers rising from about 20 m. The game now drops from the clustered granite shoulder to sand at 29.6 m on that crossing. The crown is at 5.7 m. The exact crossing distance and school sizes remain inferred.
 
 ## 13 · White Rock
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/) describes a northern cap within 2 m of the surface and a central garden around 9 m. The model sets the cap at 1.8 m before surface variation. The bottom under the garden stop is deeper at 11.4 m.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/) reports a cap within 2 m of the surface and a garden near 9 m. [Scuba Guide](https://scuba-guide.com/dive-sites/white-rock-koh-tao/) puts the garden around 10 m. [IDC Koh Tao](https://idckohtao.com/fun-diving-koh-tao/) describes the two north–south groups and a western drop past 20 m. The game now places the northern cap at 1.7 m, the garden at 9.2 m and the outer west sand at 23.5 m. The locations of individual coral heads remain estimates.
 
 ## 14 · Green Rock
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/green-rock/) describes a network of passages and nesting triggerfish. The game marks the nesting area and adds two overhead routes. Split granite looks north through the eastern slot at 12.2 m. A shorter span crosses the western gully. The two spans illustrate the terrain, with no survey of their bearings or widths.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/green-rock/) places triggerfish nests north of the main stack, a shallow 2 m summit and Blue Rock northwest in 26 m of water. [IDC Koh Tao](https://idckohtao.com/fun-diving-koh-tao/) reports a 20 m base and a deeper northwest cluster. The model has a 2.1 m crown, three shallow pits in northern sand around 21 m and 26.8 m of water beyond Blue Rock. Its height above that sand remains uncertain. Both overhead passages are reconstructed from general descriptions. The yellowtail barracuda and two nesting triggerfish species fit both the operator guide and [schooling observations](shoal-records.md).
 
 ## 15 · Japanese Gardens
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) describes a sheltered site rarely deeper than 12 m. All five stops sit over 4.2–10.5 m of water. The model’s outer bed extends toward 15 m. Coral head spacing and the sand channels are procedural.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) puts most diving within 12 m. [PADI](https://www.padi.com/dive-site/thailand/japanese-gardens-2/) describes coral across the bay out to about 14 m. [Hydronauts](https://hydronautsdiving.com/koh-tao-dive-sites/japanese-gardens/) describes massive heads on sloping sand. The sandy floor now descends east from 6.9 m by the inner reef to 14.4 m beyond the outer heads. The five stops remain within 11 m. The model combines the folded plates seen on film with rounded coral heads. Their spacing remains inferred.
 
 ## 16 · Shark Island
 
-[Funky Turtle](https://www.thefunkyturtle.com/koh-tao-fun-diving/shark-island-dive-site/) reports shallow boulders, purple soft coral and sand at 18–25 m. The game slopes from 7.4 m under the north garden stop to 22.9 m under the southeast stop. The extent of purple coral cover is unmeasured.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/shark-island/) describes a high granite islet, sand at 15–18 m, a deeper southeast apron at 26–28 m, rays under rock and yellowtail barracuda overhead. [Bophut Diving](https://bophutdiving.com/shark-island/) describes purple soft coral on deeper boulders. The sheltered reef now grades to sand at 16.4 m in the west and 27.1 m southeast, with violet colonies on deeper rocks. The [filmed ray and sand pocket](references-gulf.md) inform the special view. Patch boundaries and exact outlier positions remain inferred.
 
 ## 17 · Aow Leuk
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/aow-leuk/) describes a shoreline reef down to 15 m. The game separates two reef arms with sand at 14.6 m under the central stop. The width of that channel and the boundaries of the shallow reef are inferred.
+[PADI](https://www.padi.com/dive-site/thailand/aow-leuk/) describes sand between both shores and gives 10 m. [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/aow-leuk/) describes a reef down to 15 m. [Big Blue](https://www.bigbluediving.com/koh-tao-dive-sites/hin-ngam-aow-leuk/) distinguishes the inner reef from offshore sand reaching 18–20 m. The game now grades the channel from 11.9 m at the open sand stop to 18.6 m near its mouth. Its width and slope are approximations.
 
 ## 18 · Hin Wong Pinnacle
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/hin-wong-pinnacle/) places a flat summit at the south end of a north–south ridge and gives 10–30 m. The terrain follows that axis. Its tabletop stop sits over 8.1 m, and the outer bed approaches 40 m. Both extremes need checking.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/hin-wong-pinnacle/) places a flat southern summit on a north–south ridge, purple soft trees to the east and a range of 10–30 m. [PADI](https://www.padi.com/dive-site/thailand/hin-wong/) corroborates the depths and fans and whips seen on [film](references-gulf.md). [Asia Dive Site](https://www.asiadivesite.com/thailand-dive-sites/koh-tao/hin-wong-pinnacle.php) gives 32 m at the deep end. The game now has a 10 m tabletop, violet trees east of the ridge and an outer bed near 30–31 m. The simulated blue-ringed angelfish, sweetlips and triggerfish match local records. The spacing of the outlying blocks is uncertain.
 
 ## 19 · Laem Thian
 
-[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/laem-thian/) distinguishes boulder passages from the reef. The game’s Northern caves view looks south along the north gully at 14.7 m, under two slabs separated by daylight. The exact openings and connections remain undocumented.
+[Black Turtle Dive](https://www.blackturtledive.com/koh-tao-dive-sites/laem-thian/) describes a 5–35 m site split between boulders and reef. [Bophut Diving](https://bophutdiving.com/leam-thian/) distinguishes the bay at 5–15 m from the caves averaging 18–20 m. The southern bay now has 10.4 m under the stop and sand at 14.6 m, with deeper gullies under the two northern slabs and 34.2 m beyond the cape. Cave connections, shelf widths and the deeper limit are uncertain.
 
 ## 30 · Shark Fin Rock
 
-[Underwater Clicks](https://www.underwaterclicks.com/diving-samae-san-sattahip-thailand/) describes a projecting fin, walls and variable current. The scene has an exposed spine and a southeast drop with 17.3 m under its stop. The wall bearing and the profile of the northeast sand bank remain approximate.
+[Pattaya Dive Centre](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/) describes shallow branching coral northwest, a southeast wall dropping about 16 m, and an eastern sand bank below the northeast tower. [Underwater Clicks](https://www.underwaterclicks.com/diving-samae-san-sattahip-thailand/) describes the exposed fin. The modeled wall drops from 1.9 to 17.4 m and the eastern sand slopes from 14.8 to 24.5 m. The exact wall gradient remains inferred. The guide's black-spotted rays lack a confirmed match in the game.
 
 ## 31 · Koh Chan South Point
 
-[Dive Pattaya](https://divepattaya.com/koh-chan-dive-site-samae-san-thailand/) describes fallen cliff blocks, sea fans and whips off the southeast headland, down to 18 m. The game uses an 18 m setting and submerged shelves. Individual fallen slabs and gaps are simplified into the terrain.
+[Dive Pattaya](https://divepattaya.com/koh-chan-dive-site-samae-san-thailand/) describes fallen cliff blocks, sea fans and whips off the southeast headland, down to 18 m. [Pattaya Dive Centre](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/) reports yellowtail fusiliers, lionfish and blue-spotted rays at this headland. All three groups occur in the simulation. The game deepens from the bay toward five tilted, partly buried rock slabs covered in fans and sponges. Slab positions and school sizes are inferred.
 
 ## 32 · Hin Phloeng
 
-[Dive Centre Pattaya](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) describes two peaks starting around 3–5 m with bases near 30 and 22 m. The two game crest stops sit over 3.3 and 6.7 m. Both share a broad outer bed, so the shallower base lacks a distinct depth boundary.
+[Pattaya Dive Centre](https://www.divecentrepattaya.com/News/rayong-pinnacles-dive-trip/) reports twin peaks starting around 3–5 m, bases near 30 and 22 m and yellow fusiliers in the shallows. [FreedomDIVE](https://www.freedomdive.com/th/dive_location/rayong-hin-ploeng-koh-talu) puts the deeper rock west. [Thai Ocean Academy](https://www.thaioceanacademy.com/rayongdive) places red anemones east and plates west but gives maxima of 25 and 24 m respectively. The game separates the bases and uses the first depth account with 3.3 and 5.1 m summits. The east–west depth split is uncertain.
 
 ## 33 · Koh Talu
 
-[Tourism Authority of Thailand](https://www.tourismthailand.org/Attraction/ko-talu) describes the Rayong island’s steep west and sandy south and east shores. The game places a western rock line and sandy southeast terrace accordingly. The 13 m depth setting and exact path of the rock line need local soundings.
+The [Ko Samet diving booklet, printed pp. 11–12](https://www.wisatathailand.id/images/booklet/Diving-Passport-in-Ko-Samet_low.pdf#page=7) describes 3–12 m diving, schooling fish at Hin Saphan and wildlife around Sand Terrace. [Thai Ocean Academy](https://www.thaioceanacademy.com/rayongdive) places a curved submarine extension at the southern tip, giving 13 m there and 14 m around the island. Both report corals and fish. The game now continues the western chain around the south cape and places the eastern terrace on bare sand at 8.3 m. The cliff opening, individual colony positions and species identities in the shared film remain unverified. This is the Rayong island, distinct from Koh Talu in Prachuap Khiri Khan and Chumphon.
 
 ## 34 · Hin Luk Bat
 
-[Thai Scuba’s gallery](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) highlights unusually abundant vase corals. [Local Divers](https://localdivers-koh-chang.com/dive-sites/) reports 17 m. The game combines folded coral forms with boulders and an 18 m depth setting. The amount and sizes of vase coral remain uncalibrated.
+[Chang Diving](https://changdiving.com/en/dive-sites/hin-luk-bat/) describes one emergent spire, two near-surface spires east and southeast, a roughly 5 m plateau, a south-side line at 12 m over anemones, and a reef across 50 m of sand to the southwest at 25 m. The game uses that detailed account where its summary differs. The line reaches 11.7 m. Key **7** looks toward the detached outcrop with sand at 24.5 m beyond it. [Local Divers](https://localdivers-koh-chang.com/dive-sites/) gives 17 m on the main dive and [Thai Scuba](https://thai-scuba.com/wp/project/hin-luk-bat-gallery/) shows extensive vase coral. Its precise extent and the dimensions of the outlying reef remain uncertain.
 
 ## 35 · Hin Raab South
 
-[Chang Diving](https://changdiving.com/en/dive-sites/hin-raab-south/) describes two buoy lines, soft corals, shallows at 4–7 m and an 18 m wall. The game places the leather coral garden over 5.7 m and uses an 18 m setting. Its open-water entry omits the two lines.
+[Chang Diving](https://changdiving.com/en/dive-sites/hin-raab-south/) describes one line at 6–7 m on reef and another in 4–5 m on sand. The game puts the two feet at 6.1 m and 4.8 m, keeps the leather coral garden at 5.7 m and the deeper wall within 18 m. Green turtles, rays and morays occur in the simulation and this operator's report. [Koh Chang Divers](https://www.kohchangdivers.com/dive-sites) reports schools around yellow leather coral. Line spacing and compass bearings are estimates.
 
 ## 36 · Koh Ngam Yai
 
-[Sensui Dive Center’s PADI listing](https://www.padi.com/dive-site/thailand/koh-ngam-yai/) describes limestone cliffs and a 16 m maximum. The game follows those cliffs around the south end with a 16 m setting. The boulders below the cliffs are generated from rounded terrain shapes.
+[Prince of Songkla University, section 7](https://clib.psu.ac.th/southerninfo/content/1/1af5ecc9) describes a western reef ending in sand at 4–5 m, with patches of dense anemones, and an eastern boulder reef at 5–7 m with a small cave. The [Tourism Authority](https://www.tourismthailand.org/Attraction/ko-ngam-yai-and-ko-ngam-noi) also describes an underwater cave, anemones, butterflyfish and turtles. The [field study, table 1](https://ph02.tci-thaijo.org/index.php/RIST/article/download/245765/166825/868370#page=2) gives 4.44 ± 1.42 m for its samples. The game now separates shallow west sand and anemones from eastern blocks with a swimmable opening on a 6–7 m bed. Key **7** faces the passage. Only the southern end of the island is represented. Cave clearance and bearing are estimates.
 
 ## 37 · Hin Pae
 
-[Sensui](https://guide.sensuidive.com/en/dive-site-hin-pae/) describes three exposed rocks, four lines and wooden boat remains on a 12–24 m circuit. The game has three low rocks and a partly buried keel, ribs and planks on sand about 23.5 m deep. Their southeast placement, size and construction are conjectural. The four lines are absent. A [2020 ecological study](https://ph02.tci-thaijo.org/index.php/RIST/article/download/241783/165511/850870#page=2) describes a submerged summit around 2 m, so the exposed profile remains uncertain.
+[Sensui’s chart notes](https://guide.sensuidive.com/en/dive-site-hin-pae/) give four lines. [Their site guide](https://sensuidive.com/divesites/) describes scattered boat remains, sea whips, butterflyfish and barracuda and a 24 m limit. [Prince of Songkla University](https://clib.psu.ac.th/southerninfo/content/1/1af5ecc9) describes surface-level rocks reaching 20–25 m. The [2021 survey, table 1](https://ph02.tci-thaijo.org/index.php/RIST/article/download/245765/166825/868370#page=2) distinguishes Hin Phae from Hin Lak Ngam and reports 18.33 ± 2.89 m at Hin Phae sampling stations. A [2020 study](https://ph02.tci-thaijo.org/index.php/RIST/article/download/241783/165511/850870#page=2) puts the summit underwater. The model uses three barely exposed rocks, four lines in estimated positions and scattered fragments reaching from the 23.5 m sand to the reef. The wreck's exact placement remains unknown.
 
 ## 38 · Losin Northwest
 

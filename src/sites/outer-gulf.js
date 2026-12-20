@@ -1,5 +1,8 @@
 // Horizontal offsets and relief between reported depth bands are approximations.
 // Coordinates are in metres relative to the centre of each playable area.
+import { MathUtils } from "three";
+
+const { smoothstep } = MathUtils;
 const sea = "Gulf of Thailand";
 
 // These are two windows onto the same reef. Local x increases eastward,
@@ -69,7 +72,10 @@ function losin(cx, cz, radius) {
   return relief
     .map(([x, z, ...shape]) => [cx + x, cz + z, ...shape])
     .filter(
-      ([x, z, rx, rz]) => Math.hypot(x, z) < radius + Math.max(rx, rz) + 2,
+      // Include shoulders centred outside the view that still cross a
+      // corner of the square terrain grid (with the 25 m swim margin).
+      ([x, z, rx, rz]) =>
+        Math.abs(x) < radius + rx + 27 && Math.abs(z) < radius + rz + 27,
     );
 }
 
@@ -118,6 +124,13 @@ export const outerSites = [
       "A thin fin of rock marks the shallow northwest garden. The reef falls away sharply to the southeast, with a second outcrop and a sloping sand bank in the northeast.",
     radius: 94,
     maxDepth: 28,
+    // The bank belongs to the sand, not to the coral-covered northeast
+    // outcrop. It reaches 25 m on the east and fades into deeper sand.
+    bedDepth(x, z) {
+      const east =
+        smoothstep(x, 15, 39) * (1 - smoothstep(Math.abs(z + 24), 12, 25));
+      return 27.4 - east * (13.4 - 11 * smoothstep(x, 35, 63));
+    },
     spawn: [-22, 4.4, -10],
     heading: 348,
     pitch: -0.25,
@@ -136,13 +149,11 @@ export const outerSites = [
       [-12, 32, 12, 15, 14],
       [-14, 49, 9, 12, 21],
       [9, 12, 11, 23, 2, 7],
-      [15, 25, 11, 15, 5, 7],
+      [15, 25, 10, 14, 1.5, 12],
       [24, 26, 14, 22, 18, 5],
       [30, 42, 9, 11, 21],
       [28, 5, 13, 12, 14],
-      [26, -20, 12, 18, 7.8, 6],
-      [37, -24, 15, 19, 14, 3],
-      [47, -27, 15, 22, 20],
+      [26, -20, 10, 16, 7.8, 9],
       [49, -8, 9, 13, 22],
       [5, -38, 11, 15, 16],
       [-4, -48, 12, 10, 19],
@@ -166,6 +177,7 @@ export const outerSites = [
       "Follow the reef south from the sheltered bay. Great slabs of fallen cliff lie around the headland, where sea fans and whips face the current.",
     radius: 112,
     maxDepth: 18,
+    bedDepth: (x, z) => 10 + 7.5 * smoothstep(z + 0.15 * (x - 12), -16, 40),
     spawn: [20, 4.3, -20],
     heading: 191,
     pitch: -0.24,
@@ -217,12 +229,16 @@ export const outerSites = [
       "Red anemones give Fire Rock its name. Cross the saddle between the western and eastern peaks, then follow the steep eastern face down to the fans.",
     radius: 101,
     maxDepth: 30,
+    // The east peak carries the anemone bed. The west has the deeper
+    // base in FreedomDIVE's account. Other guides differ by several metres.
+    bedDepth: (x) => 29.5 - 6.5 * smoothstep(x, -13, 15),
     spawn: [8, 4.8, 13],
     heading: 16,
     pitch: -0.17,
     fog: 0.059,
     reefs: [
-      [-3, 2, 56, 41, 17, 4],
+      [-21, 2, 31, 41, 17, 4],
+      [22, 1, 22, 38, 16.7, 4],
       [-18, 0, 25, 25, 8.3, 3.6],
       [17, 2, 16, 27, 5.7, 6],
       [14, -6, 11, 13, 3.4, 4],
@@ -234,7 +250,7 @@ export const outerSites = [
       [32, 30, 10, 13, 21],
       [16, 32, 14, 16, 15],
       [2, 36, 13, 11, 17],
-      [-12, -7, 13, 15, 6],
+      [-12, -7, 13, 15, 4.4],
       [-25, 5, 13, 15, 8],
       [-34, -11, 13, 16, 10],
       [-47, -5, 12, 14, 15],
@@ -249,9 +265,9 @@ export const outerSites = [
     ],
     points: [
       ["Fire Rock", 14, 1.6, -6],
-      ["Eastern wall", 33, 16, -6],
+      ["Eastern wall", 33, 15, -6],
       ["South saddle", 2, 14, 36],
-      ["Whip coral crest", -12, 4, -7],
+      ["Whip coral crest", -12, 2.3, -7],
       ["Western apron", -55, 17, 9],
     ],
   },
@@ -264,9 +280,20 @@ export const outerSites = [
     sea,
     habitat: 1,
     description:
-      "The rocks of Hin Saphan form a north–south line below the western cliffs. Round the cape to the sandy terraces on the sheltered side of the island.",
+      "Follow the rocks below the western cliffs. Hin Saphan curves out from the southern cape toward the sand terraces on the sheltered side.",
     radius: 119,
-    maxDepth: 13,
+    maxDepth: 14,
+    // Sand Terrace lies on a gradual bed. The scattered heads rise out
+    // of the slope and the southern rock line curls away from the cape.
+    bedDepth(x, z) {
+      const east =
+        smoothstep(x, 10, 41) * (1 - smoothstep(Math.abs(z), 59, 88));
+      return (
+        12.5 +
+        smoothstep(x, 66, 98) -
+        east * (5.5 - 4.8 * smoothstep(x, 36, 74))
+      );
+    },
     spawn: [-48, 3.6, 17],
     heading: 355,
     pitch: -0.24,
@@ -283,7 +310,11 @@ export const outerSites = [
       [-46, 23, 9, 13, 5.6],
       [-43, 41, 11, 16, 6],
       [-38, 57, 9, 13, 6.5],
-      [-26, 71, 13, 11, 6.7],
+      [-30, 69, 11, 12, 5.9],
+      [-26, 77, 9, 13, 4.7],
+      [-23, 87, 8, 11, 5.2],
+      [-16, 96, 9, 9, 6.5],
+      [-5, 100, 11, 8, 8.5],
       [-4, 70, 16, 11, 6.5],
       [12, 57, 16, 13, 4.6],
       [30, 67, 17, 11, 6.5],
@@ -298,10 +329,10 @@ export const outerSites = [
       [-1, 88, 14, 7, 9.5],
     ],
     points: [
-      ["Hin Saphan", -50, 2.2, 0],
+      ["Hin Saphan", -23, 3.1, 87],
       ["Northern rocks", -53, 4, -44],
-      ["Cape reef", -26, 4.5, 71],
-      ["Sand terrace", 48, 8, 53],
+      ["Cape reef", -4, 4.5, 70],
+      ["Sand terrace", 48, 6, 53],
       ["Eastern coral heads", 65, 6, 16],
     ],
   },
@@ -314,19 +345,26 @@ export const outerSites = [
     sea,
     habitat: 7,
     description:
-      "Circle the exposed rock and its ring of coral. Narrow cuts between the great boulders lead out through the anemones to the sand.",
-    radius: 89,
-    maxDepth: 18,
+      "Follow the southern line to the anemones. Three spires rise from a shallow plateau. A separate reef lies across the sand to the southwest.",
+    radius: 120,
+    maxDepth: 25,
+    lineBase: [17, 37],
+    // Sand shoals around the main rock. Keep the isolated southwest
+    // outcrop separate from the central 17–18 m circuit.
+    bedDepth: (x, z) => 17.5 + 7.1 * smoothstep((z - x) * 0.707, 46, 94),
     spawn: [12, 4, 24],
     heading: 343,
     pitch: -0.23,
     fog: 0.059,
     reefs: [
       [0, 0, 47, 43, 12.7, 4],
-      [2, 1, 24, 21, 5.7, 4],
-      [0, 0, 9, 10, -1.6, 5],
-      [-7, 7, 7, 8, -0.4, 5],
-      [7, -6, 8, 9, 1.4, 5],
+      [2, 1, 24, 21, 5.1, 5],
+      [-5, -3, 7, 8, -2.1, 3],
+      [9, -3, 5, 6, 1.2, 4],
+      [6, 10, 5, 5, 0.85, 4],
+      [-72, 72, 10, 9, 21, 4],
+      [-77, 68, 6, 5, 19.5],
+      [-69, 78, 5, 4, 22],
       [-15, -11, 9, 12, 5.3, 5],
       [-28, -8, 8, 14, 8.4, 5],
       [-31, 14, 10, 11, 8, 5],
@@ -348,7 +386,7 @@ export const outerSites = [
       [8, -41, 13, 8, 12],
     ],
     points: [
-      ["Anemone slope", 23, 3.7, 17],
+      ["Anemone slope", 14, 9, 37],
       ["Eastern blocks", 37, 9, -23],
       ["North crown", 3, 4, -25],
       ["West cut", -22, 9, 4],
@@ -367,6 +405,11 @@ export const outerSites = [
       "A low rock is surrounded by a broad garden of yellow leather coral. The shallow reef ends in a sandy shelf, with a deeper drop on the southern side.",
     radius: 96,
     maxDepth: 18,
+    lineBase: [-26, -7],
+    extraLines: [[-49, 8]],
+    // Preserve bare sand at the shallow buoy, next to the 6–7 m reef line.
+    bedDepth: (x, z) =>
+      4.55 + 12.9 * smoothstep(Math.hypot(x + 49, (z - 8) * 1.21), 6, 22),
     spawn: [-23, 3, 9],
     heading: 2,
     pitch: -0.21,
@@ -413,9 +456,16 @@ export const outerSites = [
     sea,
     habitat: 7,
     description:
-      "At the south end of a long limestone island, blocks have tumbled from the cliffs into shallow water. Follow the coral-covered boulders out toward the sand.",
+      "Swim from the southern cliffs to the boulder passage on the eastern reef. Across the cape, anemones spread over the shallow western shelf.",
     radius: 112,
     maxDepth: 16,
+    // The western reef ends in sand around 4–5 m, the eastern blocks
+    // around 5–7 m. The southern end opens onto a deeper apron.
+    bedDepth(x, z) {
+      const shelf = 4.75 + 1.8 * smoothstep(x, -12, 17);
+      const edge = Math.max(Math.abs(x) - 55, z - 19);
+      return shelf + (15.5 - shelf) * smoothstep(edge, 1, 32);
+    },
     spawn: [17, 5.4, 34],
     heading: 329,
     pitch: -0.25,
@@ -433,12 +483,12 @@ export const outerSites = [
       [5, 46, 12, 9, 8.6, 4],
       [-17, 46, 12, 10, 8.4, 5],
       [-28, 36, 12, 11, 9.3],
-      [-32, 16, 11, 18, 7.5],
-      [-36, -4, 13, 16, 5.5],
-      [-37, -24, 10, 15, 6],
+      [-32, 16, 11, 18, 3.35],
+      [-36, -4, 13, 16, 2.8],
+      [-37, -24, 10, 15, 3.2],
       [-45, 19, 9, 12, 10.5],
-      [32, -18, 13, 17, 6.3],
-      [33, 4, 11, 14, 5.5],
+      [32, -18, 13, 17, 3.9],
+      [33, 4, 11, 14, 4.5],
       [36, 22, 13, 14, 8.2],
       [43, 44, 11, 13, 11],
       [46, 0, 12, 16, 10],
@@ -447,11 +497,11 @@ export const outerSites = [
       [-34, 56, 8, 9, 11],
     ],
     points: [
-      ["Cliff foot", 33, 3.2, 4],
+      ["Cliff foot", 33, 2.2, 4],
       ["Eastern blocks", 43, 9, 44],
       ["South boulders", 5, 6.3, 46],
       ["Sand edge", -7, 10, 64],
-      ["Western spur", -32, 5, 16],
+      ["Western spur", -32, 1.35, 16],
     ],
   },
   // https://guide.sensuidive.com/en/dive-site-hin-pae/
@@ -466,6 +516,12 @@ export const outerSites = [
       "Three small rocks just break the surface north of Koh Ngam Yai. Circle their submerged base among sea whips, then explore the scattered rocks below the reef.",
     radius: 97,
     maxDepth: 24,
+    lineBase: [10, 30],
+    extraLines: [
+      [-39, 9],
+      [-8, -31],
+      [37, -13],
+    ],
     spawn: [10, 6.2, 25],
     heading: 337,
     pitch: -0.17,
@@ -473,8 +529,8 @@ export const outerSites = [
     reefs: [
       [0, 0, 51, 44, 13.5, 5],
       [1, 2, 32, 21, 6.8, 5],
-      [-17, -2, 7, 9, -0.7, 4],
-      [-1, 4, 9, 8, -1.2, 4],
+      [-17, -2, 7, 9, -0.18, 4],
+      [-1, 4, 9, 8, -0.45, 4],
       [18, -4, 6, 8, -0.4, 4],
       [-22, 10, 13, 17, 5.5],
       [-3, 17, 15, 16, 7.4],
@@ -543,6 +599,8 @@ export const outerSites = [
     heading: 15,
     pitch: -0.25,
     fog: 0.033,
+    // Express the fine relief in the same frame as the northwest dive.
+    terrainFrame: { seed: 38, east: 48, south: 115 },
     reefs: losin(0, -61, 139),
     points: [
       ["Branching coral field", -11, 7.4, 2],

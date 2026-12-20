@@ -1,6 +1,6 @@
 # Shark Fin Rock
 
-[Samae San](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 30](../../../src/sites/outer-gulf.js#L112)
+[Samae San](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 30](../../../src/sites/outer-gulf.js#L118)
 
 ## Observed on film
 
@@ -22,7 +22,11 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **8–15 m**
 
 [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#30--shark-fin-rock) · [Coast and surface landmarks](../../coast.md#30-31-40--samae-san)
 
-The scene code also cites [thaioceanacademy.com](https://www.thaioceanacademy.com/samaesarndive) · [divecentrepattaya.com](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/).
+Additional references from the site notes
+
+- [Pattaya Dive Centre](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/)
+
+The scene code also cites [thaioceanacademy.com](https://www.thaioceanacademy.com/samaesarndive).
 
 ## Boat and descent
 
@@ -52,7 +56,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Fish cluster near plates in a mixed-site film. A site photograph shows fewer fish at the crest.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **15,413 swimmers**, **117 macro animals** and **12,236 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#samae-san) counts **15,195 swimmers**, **117 macro animals** and **10,422 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 30. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

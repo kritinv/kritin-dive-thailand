@@ -1,6 +1,6 @@
 # Koh Haa Lagoon
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 28](../../../src/sites/andaman.js#L403)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 28](../../../src/sites/andaman.js#L461)
 
 ## Observed on film
 
@@ -25,9 +25,7 @@ Additional references from the site notes
 - [opening chapter of Shrimps and Cleaners](https://www.youtube.com/watch?v=P1JMkPi3_oE&t=6s)
 - [species description](https://www.mcsuk.org/ocean-learning/wildlife-a-z/harlequin-shrimp/)
 - [Dive & Relax](https://www.diveandrelax.com/koh-lanta-dive-sites/diving-koh-haa/)
-- [PADI](https://www.padi.com/dive-site/thailand/koh-ha-lagoon/)
-
-The scene code also cites [blueplanetdivers.net](https://blueplanetdivers.net/scuba-diving/our-day-trips/day-trip-shallow-sites/koh-haa/).
+- [Blue Planet](https://blueplanetdivers.net/scuba-diving/our-day-trips/day-trip-shallow-sites/koh-haa/)
 
 ## Boat and descent
 
@@ -57,7 +55,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Small fish appear beside a fan. The second view focuses on coral polyps.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,705 swimmers**, **140 macro animals** and **9,824 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **15,717 swimmers**, **147 macro animals** and **9,917 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 28. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

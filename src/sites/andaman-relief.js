@@ -14,6 +14,16 @@ const stacks = {
     [-30.8, -28.5, 30.8, 4.68, 6, 4.8, -0.6, 0.16],
     [-10.2, -21.2, 39.1, 3.9, 3.1, 4.6, 0.18, -0.34],
   ],
+  // Bida Nok. Three flanks and an undercut outer lip leave a shaft
+  // open to daylight, with a south-facing exit below the shelf.
+  20: [
+    [-51.9, -19.9, 52.2, 3.9, 9.7, 6.3, -0.08, -0.07],
+    [-40.5, -18.1, 51.3, 3.3, 9.2, 6.1, 0.04, 0.05],
+    [-46.2, -19.6, 46.9, 6.1, 10.0, 3.2, -0.17, 0.09],
+    [-46.5, -15.1, 57.4, 6.8, 3.1, 2.5, -0.07, -0.06],
+    [-52.8, -24.3, 59.1, 3.4, 4.5, 4.2, 0.32, -0.2],
+    [-40.2, -23.9, 58.7, 3.4, 5.1, 3.9, -0.36, 0.2],
+  ],
   // The central arch opens through the gully, with a northward bend
   // around the eastern shoulder. The broad cap rests on both shoulders.
   24: [
@@ -24,6 +34,14 @@ const stacks = {
     [-13.9, -23.4, -1.12, 3.5, 4.12, 3.59, 0.43, -0.31],
     [-26.8, -23.41, 3, 4.28, 4.9, 3.46, -0.28, 0.26],
     [-11.9, -21.12, -10.3, 3.07, 4.1, 4.3, 0.33, 0.61],
+    // The southern route passes under the smaller arch, then slopes
+    // down between two inward-leaning slabs to the west-running gully.
+    [-5, -20.7, 39, 3.1, 8.2, 3.3, -0.09, 0.19],
+    [5.8, -20.8, 39.2, 3.5, 7.4, 3.8, 0.1, -0.08],
+    [0, -14.1, 39.1, 6.5, 1.95, 2.9, -0.11, 0.03],
+    [-5.65, -20.7, 29.1, 3.75, 7.3, 4.8, -0.47, 0.05],
+    [5.8, -20.7, 29.1, 3.75, 7.7, 4.9, 0.48, -0.04],
+    [0.3, -15.8, 29.3, 3.3, 1.9, 4.5, 0.03, 0.09],
   ],
   // Boulder City. Split, similarly oriented slabs on the descent from
   // the northern group to the sandy gap. Keep the central lane open.
@@ -40,7 +58,7 @@ const stacks = {
   ],
 };
 
-export const andamanIds = [2, 4, 8, 23, 24, 26];
+export const andamanIds = [2, 4, 8, 20, 23, 24, 26];
 
 // Multiple operators describe a signal marker on the northern rock.
 // The platform height clears the stylised dry cap added by reefCapes.
@@ -178,6 +196,8 @@ export function andamanRelief(
         p.y < -20
       )
         continue;
+      if (site.index === 24 && p.z > 21 && Math.abs(p.x) < 1.65) continue;
+      if (site.index === 20 && Math.abs(p.x + 46) < 2 && p.z > 50) continue;
       if (site.index === 26 && Math.abs(p.x + 8.6) < 2.18) continue;
       if (site.index === 2 && Math.abs(p.x + 21.4) < 1.84) continue;
       const scale = 0.28 + random() ** 2 * (site.index === 24 ? 1.52 : 0.91);
@@ -198,6 +218,11 @@ export function andamanRelief(
   }
   if (site.index === 23) {
     encrust(recess(ctx, 28.3, 40.1, -2, 5.87, -16.45, 12), 165, 1.3);
+    // Limestone column on the right when looking west. The lower,
+    // constricted threshold opens onto a broader inner shelf.
+    encrust(boulder(ctx, 34.7, -20.4, -4.3, 0.85, 5.6, 0.78, -0.03), 24, 1.4);
+    encrust(boulder(ctx, 38.7, -22, 1.5, 1.8, 5.4, 2.0, 0.07), 34, 1.2);
+    encrust(boulder(ctx, 38.3, -22, -5.7, 2, 5.6, 2.0, -0.17), 34, 1.2);
     encrust(recess(ctx, 20.9, 33.4, 39, 7.25, -10.84, 13), 165, 1.3);
     return;
   }

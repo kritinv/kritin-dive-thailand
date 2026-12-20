@@ -1,6 +1,6 @@
 # Anemone Reef
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 22](../../../src/sites/andaman.js#L110)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 22](../../../src/sites/andaman.js#L125)
 
 ## Observed on film
 
@@ -25,8 +25,8 @@ Additional references from the site notes
 - [At 2:32](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=152s)
 - [At 3:04 and 3:06](https://www.youtube.com/watch?v=l9p_5uUDYKI&t=184s)
 - [Kiwi Divers](https://www.kiwidivers.com/scuba-dive-packages/anemone-reef/)
-
-The scene code also cites [sunrise-divers.com](https://www.sunrise-divers.com/dive-sites/anemone-reef-phuket/).
+- [Sunrise Divers](https://www.sunrise-divers.com/dive-sites/anemone-reef-phuket/)
+- [Indepth](https://www.idcphuket.com/scuba-diving/anemone-reef-dive-site/)
 
 ## Boat and descent
 
@@ -56,7 +56,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Dark reef fish occupy the sponge outcrop. The summit is only partly visible.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **18,756 swimmers**, **44 macro animals** and **7,220 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **18,756 swimmers**, **54 macro animals** and **7,298 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 22. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

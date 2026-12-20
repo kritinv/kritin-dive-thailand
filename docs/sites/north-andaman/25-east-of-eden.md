@@ -1,6 +1,6 @@
 # East of Eden
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 25](../../../src/sites/andaman.js#L253)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 25](../../../src/sites/andaman.js#L305)
 
 ## Observed on film
 
@@ -24,6 +24,8 @@ Additional references from the site notes
 
 - [Wicked Diving](https://wickeddiving.com/wd-dive-sites/east-of-eden/)
 - [Aussie Divers](https://www.aussiediversphuket.com/dive-sites/east-of-eden-island-7/)
+- [Dive the World](https://www.divetheworldthailand.com/similan-islands-diving-sites.php)
+- [Similan Diving Tours](https://www.similandivingtours.com/dive-sites/similan-islands/east-of-eden)
 
 The scene code also cites [thailandliveaboards.com](https://thailandliveaboards.com/thailand-dive-sites/similan-islands/east-of-eden/).
 
@@ -41,7 +43,7 @@ Visit the southern fans, then pass the great coral head on the way to the northe
 
 1. Sea fan fringe · 24 m
 2. South garden · 5.5 m
-3. Great coral head · 7 m
+3. Great coral head · 9.5 m
 4. Reef slope · 12 m
 5. Northern staghorns · 4.5 m
 
@@ -55,7 +57,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. Numerous loosely spaced fish pass above branching coral.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,719 swimmers**, **120 macro animals** and **15,067 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **17,719 swimmers**, **93 macro animals** and **12,855 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 25. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

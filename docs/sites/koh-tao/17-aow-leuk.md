@@ -1,6 +1,6 @@
 # Aow Leuk
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 17](../../../src/sites/gulf.js#L258)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 17](../../../src/sites/gulf.js#L290)
 
 ## Observed on film
 
@@ -18,9 +18,9 @@ The [game preset](../../visibility.md) is **10 m**. The guide gives **5–10 m**
 
 Additional references from the site notes
 
+- [PADI](https://www.padi.com/dive-site/thailand/aow-leuk/)
+- [Big Blue](https://www.bigbluediving.com/koh-tao-dive-sites/hin-ngam-aow-leuk/)
 - [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/hawksbill-sea-turtle/)
-
-The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/aow-leuk/).
 
 ## Boat and descent
 
@@ -34,7 +34,7 @@ No specific landmark is established for this entry. Historical records show moor
 
 Cross the sand to Hin Ngam, then follow the opposite arm back into the bay.
 
-1. Open sand · 11 m
+1. Open sand · 9.5 m
 2. Hin Ngam · 5 m
 3. Aow Leuk Point · 6 m
 4. North reef · 2.5 m
@@ -50,7 +50,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. A small mixed reef group contrasts with open sand.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **10,859 swimmers**, **164 macro animals** and **5,878 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **10,967 swimmers**, **146 macro animals** and **5,129 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 17. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

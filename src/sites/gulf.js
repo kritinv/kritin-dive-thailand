@@ -1,5 +1,8 @@
 // Distances and depths in metres. Site guides inform the arrangement and
 // relief. Horizontal offsets and individual boulders are approximations.
+import { MathUtils } from "three";
+
+const { smoothstep } = MathUtils;
 const region = "Koh Tao";
 const sea = "Gulf of Thailand";
 
@@ -15,7 +18,10 @@ export const gulfSites = [
     description:
       "Seven granite summits rise through the blue. Follow the eastern ridge, then cross the open sand to the isolated Secret Pinnacle in the southeast.",
     radius: 137,
-    maxDepth: 31,
+    maxDepth: 30,
+    // The main cluster rises from a shoulder. Let the sand fall away to
+    // the southeast instead of giving all seven towers a common drop.
+    bedDepth: (x, z) => 22 + 7.5 * smoothstep(Math.hypot(x, 0.64 * z), 14, 53),
     spawn: [-6, 7.7, 18],
     heading: 16,
     pitch: -0.16,
@@ -64,6 +70,12 @@ export const gulfSites = [
       "The pale cap of Hin Kao nearly breaks the surface. Swim south through the patchwork of coral gardens and sand to the deeper boulders.",
     radius: 96,
     maxDepth: 24,
+    // The shallow central gardens lie between two distinct rock groups.
+    // On the west the bottom descends past 20 m.
+    bedDepth: (x, z) =>
+      12 +
+      5 * smoothstep(Math.hypot(x, z * 0.65), 14, 43) +
+      6.5 * smoothstep(-x, 16, 44),
     spawn: [-4, 7, 2],
     heading: 352,
     pitch: -0.19,
@@ -81,7 +93,7 @@ export const gulfSites = [
       [-2, -6, 8, 7, 10],
       [10, -7, 6, 6, 12],
       [-18, -2, 7, 6, 13],
-      [5, 10, 10, 8, 11.5],
+      [5, 10, 10, 8, 9.35],
       [-11, 11, 7, 8, 13],
       [22, 2, 7, 11, 14],
       [5, 38, 33, 31, 16, 4],
@@ -97,7 +109,7 @@ export const gulfSites = [
     points: [
       ["Hin Kao cap", -9, 3, -29],
       ["Western boulders", -21, 6, -27],
-      ["Coral garden", 5, 9, 10],
+      ["Coral garden", 5, 7, 10],
       ["South pinnacle", 14, 6, 43],
       ["Deep ledge", 6, 13, 62],
     ],
@@ -114,6 +126,22 @@ export const gulfSites = [
       "Granite blocks form narrow gullies off Koh Nang Yuan. Look north for the sandy triggerfish nesting area and northwest for the deeper Blue Rock.",
     radius: 94,
     maxDepth: 28,
+    // The sand around the central stack is shallower than Blue Rock's
+    // base. Shallow, uneven bowls mark the triggerfish pits to the north.
+    bedDepth(x, z) {
+      const slope = smoothstep(-x - z, 26, 91);
+      const edge = smoothstep(Math.hypot(x, z), 69, 92);
+      const slot = Math.hypot((x - 6) / 8, (z - 10) / 13);
+      let bed =
+        20.2 + 5.9 * slope + 1.4 * edge + 5 * (1 - smoothstep(slot, 0.3, 1));
+      if (z < -23 && z > -35 && Math.abs(x + 4) < 10) {
+        const a = Math.hypot(x + 4, z + 28);
+        const b = Math.hypot((x - 1) * 0.91, z + 29);
+        const c = Math.hypot(x + 7.7, (z + 31.4) * 1.14);
+        bed += 0.85 * (1 - smoothstep(Math.min(a, b, c), 0, 2.2));
+      }
+      return bed;
+    },
     spawn: [5, 7, 21],
     heading: 336,
     pitch: -0.15,
@@ -121,7 +149,7 @@ export const gulfSites = [
     reefs: [
       [1, 3, 27, 24, 17, 5],
       [-4, 0, 9, 10, 5, 5],
-      [-5, -4, 4, 4, 2.6, 4],
+      [-5, -4, 4, 4, 2.35, 4],
       [7, -8, 7, 10, 7, 5],
       [-16, -7, 6, 9, 10, 5],
       [-15, 7, 8, 6, 9, 5],
@@ -145,7 +173,7 @@ export const gulfSites = [
     ],
     points: [
       ["Granite crown", -4, 3, 3],
-      ["Triggerfish pits", -4, 23, -28],
+      ["Triggerfish pits", -4, 18, -28],
       ["Blue Rock", -48, 15, -45],
       ["West gully", -16, 12, 1],
       ["Nang Yuan reef", 26, 7, 25],
@@ -163,6 +191,9 @@ export const gulfSites = [
       "East of the Nang Yuan sandbar, shallow coral heads stand like islands in pale sand. Follow the winding gaps to the deeper eastern fringe.",
     radius: 108,
     maxDepth: 15,
+    // Opposite the sandbar the bottom rises into the protected shallows.
+    // The bare sand between coral heads deepens towards the open east.
+    bedDepth: (x) => 5.5 + 8.7 * smoothstep(x, -47, 75),
     spawn: [-21, 2.5, 9],
     heading: 66,
     pitch: -0.33,
@@ -214,6 +245,7 @@ export const gulfSites = [
       "Circle the granite islet from the shallow coral garden. The southeastern boulders give way to a long sandy slope.",
     radius: 106,
     maxDepth: 28,
+    bedDepth: (x, z) => 16.4 + 11 * smoothstep(x * 0.66 + z * 0.75, 42, 63),
     spawn: [-34, 7, -11],
     heading: 6,
     pitch: -0.25,
@@ -263,7 +295,11 @@ export const gulfSites = [
     description:
       "Swim the two arms of this sheltered bay. A broad stretch of sand separates the shallow north reef from the boulders at Hin Ngam.",
     radius: 122,
-    maxDepth: 15,
+    maxDepth: 19,
+    // Different guides describe the shallow training reef and the deeper
+    // sand farther out. A broad channel joins the two depth bands.
+    bedDepth: (x, z) =>
+      7.5 + 10.9 * smoothstep(x - 0.25 * Math.abs(z - 3), -42, 70),
     spawn: [-22, 2.8, -26],
     heading: 83,
     pitch: -0.32,
@@ -299,7 +335,7 @@ export const gulfSites = [
     points: [
       ["North reef", -9, 2.5, -32],
       ["Aow Leuk Point", 70, 6, -27],
-      ["Open sand", 5, 11, 5],
+      ["Open sand", 5, 9.5, 5],
       ["Hin Ngam", 59, 5, 49],
       ["Inner reef", -31, 1.5, 22],
     ],
@@ -315,14 +351,15 @@ export const gulfSites = [
     description:
       "Start above the flat southern summit. The long ridge splits into rocky fingers in the north, with patches of soft coral on the deeper ledges.",
     radius: 104,
-    maxDepth: 40,
+    maxDepth: 31,
+    bedDepth: (x, z) => 29.5 + 1.0 * smoothstep(Math.hypot(x, z), 46, 82),
     spawn: [-3, 5, 35],
     heading: 3,
     pitch: -0.26,
     fog: 0.052,
     reefs: [
       [0, -4, 31, 60, 23, 4],
-      [-1, 28, 18, 17, 8.5, 7],
+      [-1, 28, 18, 17, 10.4, 7],
       [4, 12, 15, 17, 12, 4],
       [-14, 17, 9, 14, 15, 4],
       [17, 23, 11, 12, 16, 5],
@@ -344,7 +381,7 @@ export const gulfSites = [
       [19, 47, 10, 9, 25],
     ],
     points: [
-      ["Tabletop", -1, 6, 28],
+      ["Tabletop", -1, 8, 28],
       ["Central ridge", 0, 11, -8],
       ["Northern fingers", -13, 16, -40],
       ["Deep coral ledge", 38, 23, -15],
@@ -363,6 +400,18 @@ export const gulfSites = [
       "Cross the maze of granite gullies on the north side of the headland. Round the cape toward the offshore pinnacle and finish in the sheltered southern bay.",
     radius: 120,
     maxDepth: 35,
+    // Separate the sheltered bay, the cave apron and the outer point.
+    bedDepth(x, z) {
+      const shelter = smoothstep(z, 16, 46) * (1 - smoothstep(x, 18, 67));
+      const gully =
+        8 * (1 - smoothstep(Math.hypot((x - 27) / 10, (z + 32) / 18), 0.3, 1));
+      return (
+        21 -
+        shelter * 6.4 +
+        13.5 * smoothstep(Math.hypot(x, z), 63, 112) +
+        gully
+      );
+    },
     spawn: [1, 9, -34],
     heading: 77,
     pitch: -0.23,

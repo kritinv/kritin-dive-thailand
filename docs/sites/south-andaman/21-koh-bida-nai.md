@@ -1,6 +1,6 @@
 # Koh Bida Nai
 
-[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 21](../../../src/sites/andaman.js#L60)
+[South Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 21](../../../src/sites/andaman.js#L68)
 
 ## Observed on film
 
@@ -22,9 +22,10 @@ The [game preset](../../visibility.md) is **14 m**. The guide gives **5–20+ m*
 
 Additional references from the site notes
 
-- [Thai Scuba](https://thai-scuba.com/wp/project/bida-nai-gallery/)
+- [The Adventure Club](https://www.adventureclubthailand.com/bida-nok-and-bida-nai-dive-sites/)
+- [Dive Phuket Today](https://www.divephukettoday.com/phuket-dive-sites/phi-phi-islands/phi-phi-island-bida-nai/)
 
-The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/) · [adventureclubthailand.com](https://www.adventureclubthailand.com/bida-nok-and-bida-nai-dive-sites/).
+The scene code also cites [padi.com](https://www.padi.com/dive-site/thailand/koh-bida-nai-nok-phiphi/).
 
 ## Boat and descent
 
@@ -54,7 +55,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. Small blue fish gather near the wall. The short arch sequence shows little of the wider site.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **16,542 swimmers**, **84 macro animals** and **6,921 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#south-andaman) counts **16,933 swimmers**, **55 macro animals** and **6,393 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 21. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

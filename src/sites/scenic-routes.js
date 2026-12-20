@@ -40,10 +40,10 @@ const after = {
   30: [5],
   31: [2],
   32: [0],
-  33: [2],
-  34: [0],
+  33: [1], // Pass the shoal on the way south to Hin Saphan.
+  34: [0, 4],
   35: [4],
-  36: [1],
+  36: [1, 5],
   37: [5, 1],
   38: [3],
   39: [0], // Look into the forest at entry, then return across its far edge.

@@ -1,6 +1,6 @@
 # Elephant Head Rock
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 3](../../../src/sites/sites.js#L294)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 3](../../../src/sites/sites.js#L299)
 
 ## Observed on film
 
@@ -25,6 +25,7 @@ Additional references from the site notes
 - [Indepth Phuket](https://www.idcphuket.com/scuba-diving/elephant-head-rock-islands-7-8/)
 - [Big Blue](https://www.bigbluedivingkhaolak.com/dive-site/elephant-head-rock-hin-pusa/)
 - [DiveRACE](https://diverace.com/dive-with-us-in-the-similan-islands-4-elephant-head-rock/)
+- [Sanook Scuba](https://sanookscuba.com/elephant-head/)
 - [Similan Diving Tours](https://www.similandivingtours.com/dive-sites/similan-islands/elephant-head-rock)
 
 ## Boat and descent
@@ -55,7 +56,7 @@ The southern approach, window and turn east follow published route descriptions.
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **50%** of a very busy day in this scene. The exposed granite channel has few visible fish. The later close-up follows a single animal.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **11,550 swimmers**, **30 macro animals** and **2,308 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-andaman) counts **11,589 swimmers**, **33 macro animals** and **2,406 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 3. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

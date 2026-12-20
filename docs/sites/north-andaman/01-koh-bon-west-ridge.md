@@ -1,6 +1,6 @@
 # Koh Bon West Ridge
 
-[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 1](../../../src/sites/sites.js#L217)
+[North Andaman](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 1](../../../src/sites/sites.js#L222)
 
 ## Observed on film
 

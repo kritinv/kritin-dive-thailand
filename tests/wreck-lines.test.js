@@ -13,7 +13,7 @@ import { createLandmarks } from "../src/sites/landmarks.js";
 import { sites } from "../src/sites/sites.js";
 import { wreckViews } from "../src/sites/views.js";
 
-for (const id of [11, 40]) {
+for (const id of [11, 40, 44]) {
   const site = sites.find((s) => s.index === id);
   test(
     site.name +
@@ -58,6 +58,9 @@ for (const id of [11, 40]) {
       if (id === 11) {
         assert.deepEqual(lineFoot(site), [-42, 35]);
         assert.deepEqual(secondaryLineFoot(site), [-35, -1]);
+      } else if (id === 44) {
+        assert.deepEqual(lineFoot(site), [-11, 1]);
+        assert.deepEqual(secondaryLineFoot(site), [11, 1]);
       } else {
         const [, x, , z, yaw] = wreckViews[0];
         assert.ok(

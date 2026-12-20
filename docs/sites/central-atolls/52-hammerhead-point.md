@@ -1,6 +1,6 @@
 # Hammerhead Point
 
-[Central Atolls](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 52](../../../src/sites/drift.js#L214)
+[Central Atolls](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 52](../../../src/sites/drift.js#L237)
 
 ## Published description
 
@@ -23,6 +23,7 @@ Additional references from the site notes
 - [Maldives Protected Areas](https://protectedareas.environment.gov.mv/en/protected-areas/aa-rasdhoo-madivaru-area)
 - [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/)
 - [Big Blue Dive Rasdhoo](https://www.bigbluediversmaldives.com/dive-sites.html)
+- [Family Divers Maldives](https://familydiversmaldives.com/dive-sites)
 
 ## Boat and descent
 
@@ -30,7 +31,7 @@ Additional references from the site notes
 
 No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
 
-[Entry data](../../../src/sites/drift.js#L339) · [sharkrayareas.org](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) · [kuramathidiveclub.com](https://kuramathidiveclub.com/dive-sites/) · [protectedareas.environment.gov.mv](https://protectedareas.environment.gov.mv/en/protected-areas/aa-rasdhoo-madivaru-area) · [bigbluediversmaldives.com](https://www.bigbluediversmaldives.com/dive-sites.html) · [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/)
+[Entry data](../../../src/sites/drift.js#L369) · [sharkrayareas.org](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) · [kuramathidiveclub.com](https://kuramathidiveclub.com/dive-sites/) · [protectedareas.environment.gov.mv](https://protectedareas.environment.gov.mv/en/protected-areas/aa-rasdhoo-madivaru-area) · [bigbluediversmaldives.com](https://www.bigbluediversmaldives.com/dive-sites.html) · [familydiversmaldives.com](https://familydiversmaldives.com/dive-sites) · [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/)
 
 ## Chart route
 
@@ -44,7 +45,7 @@ Look east into blue water at dawn. Drift back to the reef edge and cross the rim
 
 Showcase depicts a historical hammerhead aggregation. The route combines the offshore descent and the nearby Madivaru reef in a smaller area. The depths are game values. Never use this route for dive planning.
 
-[Route data](../../../src/sites/drift.js#L279) · [sharkrayareas.org](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) · [kuramathidiveclub.com](https://kuramathidiveclub.com/dive-sites/) · [protectedareas.environment.gov.mv](https://protectedareas.environment.gov.mv/en/protected-areas/aa-rasdhoo-madivaru-area) · [bigbluediversmaldives.com](https://www.bigbluediversmaldives.com/dive-sites.html) · [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/)
+[Route data](../../../src/sites/drift.js#L302) · [sharkrayareas.org](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) · [kuramathidiveclub.com](https://kuramathidiveclub.com/dive-sites/) · [protectedareas.environment.gov.mv](https://protectedareas.environment.gov.mv/en/protected-areas/aa-rasdhoo-madivaru-area) · [bigbluediversmaldives.com](https://www.bigbluediversmaldives.com/dive-sites.html) · [familydiversmaldives.com](https://familydiversmaldives.com/dive-sites) · [floridamuseum.ufl.edu](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/)
 
 ## In the simulation
 
@@ -52,6 +53,6 @@ Showcase depicts a historical hammerhead aggregation. The route combines the off
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. [Rasdhoo assessment](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) · Moderate school size for the return reef. Seasonal separately limits hammerheads.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#central-atolls) counts **14,901 swimmers**, **88 macro animals** and **4,336 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#central-atolls) counts **14,901 swimmers**, **88 macro animals** and **4,566 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

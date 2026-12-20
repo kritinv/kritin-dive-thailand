@@ -146,7 +146,11 @@ export function linkChart(
       distance.toFixed(1) +
       " m away  ·  " +
       point.depth.toFixed(1) +
-      " m deep  ·  Bottom " +
+      " m deep  ·  " +
+      (point.top < point.bed - 0.15
+        ? "Structure " + point.top.toFixed(1) + " m  ·  "
+        : "") +
+      "Bottom " +
       point.bed.toFixed(1) +
       " m";
     if (click) move(point);

@@ -1,6 +1,6 @@
 # Laem Thian
 
-[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 19](../../../src/sites/gulf.js#L357)
+[Koh Tao](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 19](../../../src/sites/gulf.js#L394)
 
 ## Observed on film
 
@@ -20,6 +20,7 @@ Additional references from the site notes
 
 - [Black Turtle Dive](https://www.blackturtledive.com/koh-tao-marine-life/banded-sea-krait/)
 - [a Thai study of _Chrysaora chinensis_](https://doi1.nrct.go.th/ListDoi/Download/621733?Resolve_DOI=10.14456%2Fpmbcrb.2022.4#page=4)
+- [Bophut Diving](https://bophutdiving.com/leam-thian/)
 
 The scene code also cites [kohtaothailand.com](https://kohtaothailand.com/dive-sites/laem-thian/).
 
@@ -51,7 +52,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **55%** of a very busy day in this scene. Pairs and individuals occupy the close reef views.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,280 swimmers**, **162 macro animals** and **3,147 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#koh-tao) counts **14,232 swimmers**, **182 macro animals** and **2,741 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 19. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

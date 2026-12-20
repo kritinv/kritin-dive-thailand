@@ -23,12 +23,12 @@ export const specials = {
   10: ["Tower shoal", 9.3, 10.6, -37.2, -2.27, -0.14],
   11: ["Bow battery", 3.6, 16.5, -20.9, -2.05, -0.48],
   12: ["Summit anemones", 4.253, 3.292, 2.344, -0.75, -0.354],
-  13: ["Brain coral slope", 3.808, 9.927, 15.254, 6.388, -0.354],
+  13: ["Brain coral slope", 3.808, 7.31, 15.254, 6.388, -0.354],
   14: ["Granite crown", 0.568, 3.14, 2.525, 4.416, -0.354],
   15: ["Overlapping plates", -4.12, 3.573, -27.16, 0.977, -0.39],
   16: ["Sand pocket", 42.15, 25.65, 50.25, -0.175, -0.97],
   17: ["Rubble edge", 10.912, 9.262, 26.355, 0.855, -0.354],
-  18: ["Fan and whips", -0.523, 6.106, 31.078, 0.733, -0.354],
+  18: ["Fan and whips", -0.523, 8.1, 31.078, 0.733, -0.354],
   19: ["Bannerfish gully", 7.273, 9.353, -31.623, 0.332, -0.354],
   20: ["Butterflyfish ledge", -8.798, 5.674, 45.152, 1.623, -0.354],
   21: ["Southwest arch", -43, 22.5, 48, 0, -0.16],
@@ -61,6 +61,9 @@ export const wreckViews = [
 ];
 
 const interiorViews = {
+  0: [["Batfish under the lip", -4, 5.4, -2, 0.27, 0.12]],
+  43: [["Eastern fans", 7.3, 8.9, 2, -1.52, -0.29]],
+  44: [["Between the bridges", 0, 11.8, 14, 0, -0.27]],
   2: [["Southern granite", -20.4, 16.9, 31, -3.08, -0.06]],
   4: [
     ["Western overhang", -35, 21, 8, 1.58, 0.36],
@@ -68,12 +71,25 @@ const interiorViews = {
   ],
   14: [["Split granite", 6.3, 12.2, 14.5, 0, 0.02]],
   19: [["Northern caves", 27, 14.7, -37, Math.PI, -0.04]],
+  20: [["Southwest shaft", -46, 10, 52, Math.PI, -1.24]],
+  21: [["Fantasy Reef crossing", 47, 17.2, 39, 1.57, -0.08]],
+  22: [["Southeast channel", 11.1, 16.5, 24, 2.94, -0.32]],
   23: [
     ["Southern cavern", 36, 13.5, 39, -1.571, 0],
     ["East recess", 43, 19, -2, -1.571, 0],
   ],
-  24: [["Granite arch", -20, 23.6, 2, -0.33, 0]],
+  24: [
+    ["Granite arch", -20, 23.6, 2, -0.33, 0],
+    ["Small arch", 0, 18, 44, 0, -0.06],
+    ["Triangular tunnel", 0, 20, 34, 0, -0.18],
+  ],
+  25: [["Coral head from the sand", 32, 21.6, -2, -1.57, 0.46]],
   26: [["Split slabs", -8.7, 20, -46.5, 3.142, -0.47]],
+  27: [["Upper terrace", 5, 7, -43, -0.24, -0.5]],
+  28: [["Sandbank", 46, 14, 1, 1.57, -0.47]],
+  29: [["Southern drop", 45, 17.5, 92, -1.57, 0.35]],
+  34: [["Southwest reef", -66, 19.5, 68, -2.16, -0.3]],
+  36: [["Eastern cave", 45, 4.78, 2.6, 0, -0.02]],
   37: [["Wooden ribs", 33, 19.65, 55.4, 0.56, -0.44]],
   42: [
     ["Cup coral wall", 5.5, 13.4, 14, -0.43, 0.02],
@@ -96,6 +112,11 @@ const interiorViews = {
   45: [["Eastern swim-through", 28, 5.6, 7.4, 0, 0.15]],
   46: [["Between the slabs", -3, 14.6, -12, 0, -0.17]],
   47: [["Inner reef bar", -11.5, 11, 30, 0, -0.12]],
+  48: [["North corner cave", 45.5, 31, -4.7, -0.04, 0.07]],
+  49: [["Jack Corner recess", -46, 23.5, -16.5, Math.PI, 0.17]],
+  50: [["Bowl fans", 7, 19.5, -8.5, 0.29, 0.02]],
+  51: [["Fan belt", -34, 18, 15, 1.1, -0.2]],
+  52: [["Madivaru overhang", 31.8, 27.7, 11, -Math.PI / 2, 0.21]],
 };
 export function extraViews(site) {
   return interiorViews[site.index] ?? [];

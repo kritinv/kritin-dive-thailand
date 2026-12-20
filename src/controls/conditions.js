@@ -8,7 +8,7 @@ import { bajaConditions } from "../sites/baja.js";
 // horizontal range at which object contrast has fallen to about one quarter.
 // [visibility, current m/s, direction of flow, surface colour, sunlight, suspended particles]
 const presets = [
-  [24, 0.25, 205, 0x168bdc, 88, 38],
+  [24, 0.25, 180, 0x168bdc, 88, 38],
   [26, 0.28, 232, 0x19bbd6, 97, 23],
   [24, 0.34, 333, 0x0f99dc, 94, 30],
   [23, 0.22, 162, 0x149cb9, 81, 28],

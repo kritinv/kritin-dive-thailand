@@ -1,6 +1,6 @@
 # Hin Pae
 
-[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 37](../../../src/sites/outer-gulf.js#L460)
+[Chumphon](README.md) · [All regions](../README.md) · [Source register](../../sources.md) · [Scene 37](../../../src/sites/outer-gulf.js#L510)
 
 ## Observed on film
 
@@ -18,18 +18,21 @@ The [game preset](../../visibility.md) is **19 m**. The guide gives **5–30 m**
 
 Additional references from the site notes
 
-- [Sensui](https://guide.sensuidive.com/en/dive-site-hin-pae/)
-- [2020 ecological study](https://ph02.tci-thaijo.org/index.php/RIST/article/download/241783/165511/850870#page=2)
+- [Sensui’s chart notes](https://guide.sensuidive.com/en/dive-site-hin-pae/)
+- [Their site guide](https://sensuidive.com/divesites/)
+- [Prince of Songkla University](https://clib.psu.ac.th/southerninfo/content/1/1af5ecc9)
+- [2021 survey, table 1](https://ph02.tci-thaijo.org/index.php/RIST/article/download/245765/166825/868370#page=2)
+- [2020 study](https://ph02.tci-thaijo.org/index.php/RIST/article/download/241783/165511/850870#page=2)
 
 The scene code also cites [thaioceanacademy.com](https://www.thaioceanacademy.com/chumphon).
 
 ## Boat and descent
 
-**Inferred game approach.** The entry faces the three small rocks from the south.
+**Reported approach.** Use the southern line to approach the rocks. The four buoys are shown in estimated positions.
 
-No specific landmark is established for this entry. The references describe the setting. They do not establish a reliable fixed entry.
+The closest game landmark is **Three rocks**. The selected position is approximate. Actual entries vary with conditions.
 
-[Entry data](../../../src/sites/entries.js) · [divewithfin.com](https://divewithfin.com/sites/thailand/chumphon/hin-pae)
+[Entry data](../../../src/sites/entries.js) · [guide.sensuidive.com](https://guide.sensuidive.com/en/dive-site-hin-pae/) · [sensuidive.com](https://sensuidive.com/divesites/)
 
 ## Chart route
 
@@ -51,7 +54,7 @@ The site references provide context for the landmarks. The five-stop order is il
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. A loose jack school passes over smaller fish. The location follows the film’s dive order.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **20,064 swimmers**, **84 macro animals** and **6,590 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#chumphon) counts **20,064 swimmers**, **92 macro animals** and **6,696 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is anemone. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 37. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

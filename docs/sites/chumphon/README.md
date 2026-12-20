@@ -26,3 +26,4 @@ Regional studies and identification guides inform the model selection. Their cov
 - [FreedomDIVE](https://www.freedomdive.com/en/dive_location/ranped-rankai)
 - [MCOT footage covering both islands](https://www.youtube.com/watch?v=8_O-SIGtPVE)
 - [FreedomDIVE](https://www.freedomdive.com/th/dive_location/ranped-rankai)
+- [FreedomDIVE](https://www.freedomdive.com/th/tip/wreck-t94-t95)

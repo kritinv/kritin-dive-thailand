@@ -24,3 +24,4 @@ Regional studies and identification guides inform the model selection. Their cov
 - [Thai Ocean Academy](https://www.thaioceanacademy.com/samaesarndive)
 - [Pattaya Dive Centre](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/samae-san-islands-dive-sites/)
 - [Royal Thai Navy placement video description](https://www.youtube.com/watch?v=I9NH8cm5kvY)
+- [Pattaya Dive Centre](https://www.divecentrepattaya.com/go-diving-pattaya-thailand/dive-sites/wreck-diving-dive-sites/)
