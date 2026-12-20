@@ -2,6 +2,10 @@
 
 The game generates stereo audio locally in [breathing.js](../src/divers/breathing.js). There are no external samples or network requests. The mix takes the player's perspective in both camera views.
 
+## Scooter and bubble rings
+
+Hold Shift underwater for a low motor tone tied to throttle. Fin noise falls as the motor takes over. A short rising tone marks the release of a ring with the period key. Both sounds are synthesized. The ring expands, drifts and breaks into smaller bubbles. The visual reference is [Vortex ring bubbles in the Journal of Fluid Mechanics](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/vortex-ring-bubbles/D7A750395438407AA8C14E682D4255F8). Travel speed, duration and the response to a push are game settings. The simulation omits contact between the ring and rock.
+
 ## What you hear
 
 The regulator draws air through several resonant filters. Short clicks mark the valve opening and reseating. Airflow builds and then eases off, with small fluctuations in pressure. The draw stays near the centre of the stereo image. The exhaust spreads left and right as large bubbles break into clusters of smaller bubbles.

@@ -53,6 +53,6 @@ The basin, narrowing reef and garden follow published descriptions. The game sho
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **65%** of a very busy day in this scene. [Komodo Dive Center](https://www.komododivecenter.com/diving/dive-sites/) reports glassfish clustered above one bommie on the western approach.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-komodo) counts **16,465 swimmers**, **144 macro animals** and **8,483 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-komodo) counts **16,340 swimmers**, **163 macro animals** and **9,853 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

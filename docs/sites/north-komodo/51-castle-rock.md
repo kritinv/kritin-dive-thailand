@@ -53,6 +53,6 @@ The submerged summit and lee follow operator reports. The split moves with the t
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **80%** of a very busy day in this scene. [Dive Komodo](https://travel.padi.com/dive-site/indonesia/castle-rock/) reports large gatherings of butterflyfish and a more sheltered area with batfish.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#north-komodo) counts **20,321 swimmers**, **90 macro animals** and **4,524 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#north-komodo) counts **20,268 swimmers**, **102 macro animals** and **4,710 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

@@ -53,6 +53,6 @@ Showcase depicts a historical hammerhead aggregation. The route combines the off
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **60%** of a very busy day in this scene. [Rasdhoo assessment](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) · Moderate school size for the return reef. Seasonal separately limits hammerheads.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#central-atolls) counts **14,901 swimmers**, **88 macro animals** and **4,566 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#central-atolls) counts **14,901 swimmers**, **81 macro animals** and **5,413 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

@@ -246,7 +246,10 @@ export function createSoundscape(
         nextCreak = now + 7 + 13 * random();
       }
     }
-    const kick = clamp(speed) * (0.22 + 0.66 * frogPower(stroke.phase));
+    const kick =
+      clamp(speed) *
+      (1 - (stroke.scooter ?? 0)) *
+      (0.22 + 0.66 * frogPower(stroke.phase));
     target(rush.frequency, 310 + 620 * kick);
     target(fins.gain, 0.12 * kick + 0.04 * clamp(current), 0.038);
 

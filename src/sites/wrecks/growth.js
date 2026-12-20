@@ -1,7 +1,7 @@
 import * as T from "three";
+import { crustRelief, forkedRelief } from "./encrustation.js";
 const V = (...p) => new T.Vector3(...p);
-const { sin, cos, PI } = Math;
-const sides = [-1, 1];
+const { abs, PI } = Math;
 
 // Rendering budgets, not organism surveys. Prefer the exposed deck edges
 // and gunwales, leaving some shell growth in the sheltered interior.
@@ -46,11 +46,97 @@ const habitats = {
     beam: 1.73,
     size: 1,
   },
+  44: {
+    crust: 1450,
+    tubeCount: 920,
+    branches: 126,
+    colors: [0xe1c593, 0x9d835a, 0xa8a05d, 0xd48648],
+    surface: -16.7,
+    base: -20.3,
+    beam: 2.12,
+    size: 0.77,
+  },
 };
+
+// Exclusions are in the same world metres as the merged hull triangles.
+// Allow a margin for the crowns, including Sattakut's stern-down trim.
+function clear(site, { x, y, z }) {
+  const side = abs(x);
+  switch (site) {
+    case 9:
+      return (
+        !(side < 5.65 && abs(y + 17.95) < 1.12 && abs(z - 29.24) < 0.87) &&
+        !(
+          abs(side - 10.47) < 0.87 &&
+          abs(y + 20.46) < 1.12 &&
+          abs(z + 21.1) < 5.73
+        )
+      );
+    case 10:
+      if (side > 6.83 && abs(y + 24.62) < 1.23 && abs(z - 32) < 2.32)
+        return false;
+      if (y > -9.6 && abs(z + 30.06) < 3.65) return false;
+      if (abs(y + 23) < 0.55 && Math.hypot(x, z - 6) < 6.1) return false;
+      return abs(x) > 1.08 || y < -27.5 || y > -23.7;
+    case 11: {
+      if (side > 4.6) return false;
+      const level = y + (z + 9) / 32;
+      if (side > 2.95 && abs(level + 24.76) < 1.13 && abs(z + 14) < 2.23)
+        return false;
+      // A row of circular lights along either side of the main hull.
+      if (
+        side > 2.95 &&
+        z > -18 &&
+        z < 22 &&
+        abs(level + 25.34) < 0.77 &&
+        abs(z - Math.round((z - 1) * 0.5) * 2 - 1) < 0.78
+      )
+        return false;
+      return side > 0.75 || level < -26.8 || level > -24.1;
+    }
+    case 40:
+      if (abs(z) > 35 || x < -4 || x > 5.95) return false;
+      // The exposed row of ports faces up on the rolled freighter.
+      return !(x > 0.86 && x < 2.33 && y > -19.76 && abs(z) < 29.5);
+    case 44:
+      if (abs(side - 15) > 3) return false;
+      if (abs(z + 10.9) < 1.29 && abs(y + 17.42) < 1.18) return false;
+      return !(
+        abs(side - 15) < 2.29 &&
+        abs(z - 1) < 1.32 &&
+        y > -16.77 &&
+        y < -14.36
+      );
+  }
+}
 
 // Sample the actual bent steel triangles. The fine growth stays attached
 // to the interrupted railings, rods and inward-facing web frames as well
 // as the broad horizontal plating. It has no effect on collision.
+// Fittings and colonies can be wholly outside the entry camera. Use the
+// hidden loading frame to upload their geometry before the first descent.
+export function preloadWreck(scene, draw) {
+  const { landmarkGeometry } = scene.userData;
+  const hull =
+    landmarkGeometry &&
+    scene.children.find((m) => m.geometry === landmarkGeometry);
+  if (!hull || !scene.children.some((m) => m.userData.hullGrowth))
+    return draw();
+  const hidden = scene.children.filter(
+    (m) =>
+      m.frustumCulled &&
+      (m.userData.hullGrowth ||
+        m.userData.wreckDetails ||
+        m.material === hull.material),
+  );
+  for (const mesh of hidden) mesh.frustumCulled = false;
+  try {
+    return draw();
+  } finally {
+    for (const mesh of hidden) mesh.frustumCulled = true;
+  }
+}
+
 export function hullColonies(scene, geometry, random, site) {
   const {
     crust,
@@ -76,17 +162,22 @@ export function hullColonies(scene, geometry, random, site) {
   let total = 0;
   for (let i = 0; i < ind.length; i += 3) {
     read(i).getMidpoint(p);
-    if (p.y < base || (site === 40 && p.z > 39)) continue;
+    if (p.y < base || (site === 40 && abs(p.z) > 35)) continue;
     const area = tri.getArea();
-    if (area < 0.000004) continue;
+    if (area < 0.00016) continue;
+    const cross =
+      site === 44 ? abs(abs(p.x) - 15) : site === 40 ? p.x : abs(p.x);
     total +=
       Math.pow(area, 0.77) *
       (p.y > surface ? 1.87 : 1) *
-      ((site === 40 ? p.x : Math.abs(p.x)) > beam ? 1.46 : 1);
+      (cross > beam ? 1.82 : 1);
     faces.push(i);
     weights.push(total);
   }
-  function place() {
+  if (!total) return;
+  const edge = V(),
+    corners = [tri.a, tri.b, tri.c];
+  function place(seam) {
     const roll = random() * total;
     let lo = 0,
       hi = weights.length - 1;
@@ -102,125 +193,126 @@ export function hullColonies(scene, geometry, random, site) {
       .multiplyScalar(1 - u)
       .addScaledVector(tri.b, u * (1 - v))
       .addScaledVector(tri.c, u * v);
+    // Bias some roots toward long plate edges. Skip oblique diagonals
+    // and leave a narrow setback for the raised seam.
+    if (seam) {
+      for (let j = 0; j < 3; j++) {
+        const start = corners[j],
+          end = corners[(j + 1) % 3];
+        edge.subVectors(end, start);
+        if (
+          edge.lengthSq() < 0.25 ||
+          Math.max(abs(edge.x), abs(edge.y), abs(edge.z)) < 0.99 * edge.length()
+        )
+          continue;
+        edge.lerpVectors(start, end, u * u);
+        p.lerp(
+          edge,
+          Math.max(
+            0,
+            1 - (0.035 + 0.12 * v) / Math.max(0.001, p.distanceTo(edge)),
+          ),
+        );
+        break;
+      }
+    }
     // Hardeep's rolled hull has patches of reversed winding on the
     // upper shell. Leave the other ships' inside faces inward-facing.
     if (site !== 40) return;
     if (p.y > -18 && n.y < -0.32) n.negate();
     else if (Math.abs(p.x) > 2.45 && p.x * n.x < -0.78) n.negate();
   }
-  function scatter(geo, count, palette, scale) {
-    scale *= size;
-    const m = new T.InstancedMesh(
-      geo,
-      new T.MeshLambertMaterial({
-        vertexColors: !!geo.attributes.color,
-        side: T.DoubleSide,
-      }),
-      count,
-    );
-    m.userData.hullGrowth = true;
-    const anchor = V(),
-      near = V();
-    const matrix = new T.Matrix4(),
-      q = new T.Quaternion(),
-      turn = new T.Quaternion(),
-      tint = new T.Color();
+  // Fixed longitudinal sections let the renderer cull a whole unseen end
+  // of the ship. No camera-distance growth, animated scale or per-frame
+  // resampling. Both patrol vessels have their own bounds.
+  const material = new T.MeshLambertMaterial({
+    vertexColors: true,
+    side: T.DoubleSide,
+  });
+  const matrix = new T.Matrix4(),
+    q = new T.Quaternion(),
+    turn = new T.Quaternion(),
+    tint = new T.Color(),
+    anchor = V(),
+    near = V();
+  function scatter(geo, count, palette, scale, cluster) {
+    const sections = new Map();
     for (let i = 0; i < count; i++) {
-      // Tubes settle in small neighbouring groups. Project each offset
-      // back onto the same steel face without bridging a gap.
-      if (site !== 40 && count === tubeCount && i % 4 !== 0) {
-        near
-          .set(random() - 0.5, random() - 0.5, random() - 0.5)
-          .multiplyScalar(scale * 2.6)
-          .add(anchor);
-        tri.closestPointToPoint(near, p);
-      } else {
-        place();
-        anchor.copy(p);
+      let settled = false;
+      for (let attempt = 0; attempt < 32; attempt++) {
+        if (!attempt && i % cluster) {
+          near
+            .set(random() - 0.5, random() - 0.5, random() - 0.5)
+            .multiplyScalar(scale * size * 3.6)
+            .add(anchor);
+          // Clamping an offset onto a plate can land exactly on a torn
+          // edge. Pull it slightly back onto the same face as its parent.
+          tri.closestPointToPoint(near, p).lerp(anchor, 0.085);
+        } else {
+          place(i % 2 === 0);
+          anchor.copy(p);
+        }
+        if (p.y >= base && clear(site, p)) {
+          settled = true;
+          break;
+        }
       }
-      const size = scale * (0.34 + random() ** 1.7);
+      if (!settled) continue;
+      const width = scale * size * (0.42 + random() ** 1.5);
+      // Keep branching growth on railings, but smaller on narrow strips and
+      // around apertures. Avoid covering a tiny fitting with a huge bush.
+      const spread = Math.min(width, 0.042 + Math.sqrt(tri.getArea()) * 0.56);
       side.set(
-        size * (0.79 + 0.64 * random()),
-        size * (0.6 + 0.69 * random()),
-        size,
+        spread * (0.84 + 0.47 * random()),
+        spread * (0.67 + 0.46 * random()),
+        spread,
       );
       q.setFromUnitVectors(up, n).multiply(
         turn.setFromAxisAngle(up, random() * PI * 2),
       );
       matrix.compose(p, q, side);
-      m.setMatrixAt(i, matrix);
-      m.setColorAt(
-        i,
-        tint
-          .set(palette[Math.floor(random() * palette.length)])
-          .multiplyScalar(0.86 + 0.6 * random()),
-      );
-    }
-    scene.add(m);
-  }
-  // Encrusting orange sponges, calcified tubes with dark centres and small
-  // apricot and lilac colonies. Orient the tubes away from their substrate.
-  const clump = new T.IcosahedronGeometry(1, 0).scale(1, 0.57, 1);
-  scatter(
-    clump,
-    crust,
-    [0x927451, 0xa69172, 0x7c8049, 0xaa5229, 0xba734d, 0x9d7063],
-    0.093,
-  );
-  const tubes = new T.LatheGeometry(
-    [
-      [0.61, -0.13],
-      [0.53, 0.31],
-      [0.33, 0.76],
-      [0.18, 0.74],
-      [0.15, 0.43],
-    ].map(([x, y]) => new T.Vector2(x, y)),
-    6,
-  );
-  const colors = [];
-  for (let i = 0; i < tubes.attributes.position.count; i++) {
-    const light = [0.41, 0.77, 1.43, 1.02, 0.074][i % 5];
-    colors.push(light, light, light);
-  }
-  tubes.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  scatter(tubes, tubeCount, [0xd9b993, 0xc38a61, 0xe0cd9d, 0xdb9b8a], 0.076);
-  // Flattened ribbons form a small branching bush with lighter polyps.
-  const pos = [],
-    rgb = [],
-    indices = [];
-  function stem(a, b, r) {
-    const k = pos.length / 3;
-    for (const [v, c] of [
-      [a, r],
-      [b, 0.48 * r],
-    ]) {
-      for (const sign of sides) {
-        pos.push(v.x + sign * c, v.y, v.z + sign * c * 0.64);
-        rgb.push(0.4 + 0.94 * v.y, 0.33 + 0.87 * v.y, 0.26 + 0.91 * v.y);
+      tint
+        .set(palette[Math.floor(random() * palette.length)])
+        .multiplyScalar(0.8 + 0.54 * random());
+      const section = site === 44 ? Math.sign(p.x) : Math.round(p.z / 23);
+      let bin = sections.get(section);
+      if (!bin) {
+        bin = [];
+        sections.set(section, bin);
       }
+      bin.push(...matrix.elements, tint.r, tint.g, tint.b);
     }
-    indices.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
-  }
-  for (let j = 0; j < 7; j++) {
-    const a = 2.4 * j,
-      r = 0.19 + 0.42 * random();
-    const fork = V(r * cos(a), 0.54 + 0.32 * random(), r * sin(a));
-    const root = V(0.12 * cos(a), 0.33, 0.12 * sin(a));
-    stem(V(0, -0.04, 0), root, 0.089);
-    stem(root, fork, 0.064);
-    for (let k = -2; k <= 2; k++) {
-      const foot = root.clone().lerp(fork, 0.56 + 0.22 * random());
-      const tip = fork
-        .clone()
-        .add(V(k * 0.114, 0.12 + 0.22 * random(), 0.18 * cos(k * 1.83 + a)));
-      stem(foot, tip, 0.031);
-      stem(tip, tip.clone().add(V(0.049, 0.074, -0.036)), 0.019);
+    for (const bin of sections.values()) {
+      const m = new T.InstancedMesh(geo, material, bin.length / 19);
+      m.userData.hullGrowth = true;
+      for (let i = 0; i < m.count; i++) {
+        m.setMatrixAt(i, matrix.fromArray(bin, i * 19));
+        m.setColorAt(i, tint.fromArray(bin, i * 19 + 16));
+      }
+      scene.add(m);
     }
   }
-  const sprout = new T.BufferGeometry();
-  sprout.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-  sprout.setAttribute("color", new T.Float32BufferAttribute(rgb, 3));
-  sprout.setIndex(indices);
-  sprout.computeVertexNormals();
-  scatter(sprout, branches, branchColors, 0.31);
+  scatter(
+    crustRelief(site),
+    crust,
+    [
+      0x927451,
+      0xa69172,
+      0x7c8049,
+      0xaa5229,
+      0xba734d,
+      0x9d7063,
+      ...branchColors,
+    ],
+    0.16,
+    3,
+  );
+  scatter(
+    crustRelief(site, true),
+    tubeCount,
+    [0xd9b993, 0xc38a61, 0xe0cd9d, 0xdb9b8a],
+    0.084,
+    4,
+  );
+  scatter(forkedRelief(site), branches, branchColors, 0.35, 1);
 }

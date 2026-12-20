@@ -64,6 +64,9 @@ class Graph {
       setValueAtTime(value) {
         this.value = value;
       },
+      linearRampToValueAtTime(value) {
+        this.value = value;
+      },
       exponentialRampToValueAtTime(value) {
         this.value = value;
       },
@@ -162,6 +165,10 @@ test("preparing dive audio creates no sources and activation reuses the buffers"
   assert.equal(graph.sources.at(-1).buffer, prepared.buf);
   sound.push();
   assert.equal(graph.sources.at(-1).buffer, prepared.samples.push);
+  sound.ring();
+  const ring = graph.oscillators.at(-1);
+  assert.equal(ring.stopped, graph.currentTime + 0.16);
+  assert.equal(ring.frequency.value, 480);
 });
 
 test("regulator re-enters on the dive clock and dominates the submerged mix", (t) => {

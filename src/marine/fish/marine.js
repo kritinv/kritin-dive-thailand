@@ -426,6 +426,9 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
   const nearbyDivers = [];
   const tendAnemones = addAnemonefish(scene, clock, floor);
   const reef = scene.userData.reefContact;
+  // Den placement runs next and uses this same triangle lookup to check
+  // the space between coral and the larger landmark overhangs.
+  if (reef && collide) reef.landmarkContact = collide;
   function support(x, z, size, habitat) {
     const bed = habitat(x, z);
     return reef?.substrate?.(x, z, bed, size) ?? bed;

@@ -127,6 +127,57 @@ export function route(site, floor, { turtle = false, ordinal, size }) {
   };
 }
 
+// The mouth of a crevice can be clear while the surrounding colonies
+// block every approach. Prefer two open views of the moving neck so the
+// eel can turn without disappearing behind a coral head.
+function denApproach(site, floor, reef, size) {
+  const neck = new THREE.Vector3(),
+    lens = new THREE.Vector3(),
+    probe = new THREE.Vector3();
+  const clearance = new THREE.Vector3();
+  const range = max(1.25, size * 1.06);
+  return (x, y, z, u, v) => {
+    neck.set(x + size * 0.34 * u, y + size * 0.115, z + size * 0.34 * v);
+    let open = 0;
+    for (const a of [1.19, -1.19, 0.78, -0.78, 0.47, -0.47, 0]) {
+      lens.set(
+        neck.x + range * (u * cos(a) - v * sin(a)),
+        neck.y + 0.48,
+        neck.z + range * (v * cos(a) + u * sin(a)),
+      );
+      if (
+        hypot(lens.x, lens.z) > site.radius - 0.55 ||
+        site.coastBlocked?.(lens.x, lens.z, 0.5)
+      )
+        continue;
+      lens.y = max(lens.y, floor(lens.x, lens.z) + 1.12);
+      if (lens.y > -0.6 || lens.y - neck.y > 2.4) continue;
+      const steps = Math.ceil(neck.distanceTo(lens) / 0.16);
+      let clear = true;
+      for (let j = 0; j <= steps; j++) {
+        probe.lerpVectors(lens, neck, j / steps);
+        if (reef?.contains(probe) || probe.y < floor(probe.x, probe.z) + 0.06) {
+          clear = false;
+          break;
+        }
+        if (reef?.landmarkContact) {
+          // Leave room for a diver at the lens. The rest of the sight
+          // line may pass beneath a shelf on its way to the neck.
+          reef.landmarkContact(clearance.copy(probe));
+          if (clearance.distanceToSquared(probe) > (j ? 0.18 : 0.001) ** 2) {
+            clear = false;
+            break;
+          }
+        }
+      }
+      if (!clear || floor.stoneBlocks?.(neck, lens)) continue;
+      open++;
+      if (open === 2) break;
+    }
+    return open;
+  };
+}
+
 // Pick ledges by sampling across the slope. Morays sit just inside a
 // rock face and face downhill. Lionfish hover outside the crevice.
 export function ledge(
@@ -136,8 +187,12 @@ export function ledge(
   { eel = false, ordinal, size, reef, dens },
 ) {
   const [ax, d, az] = anchor;
+  const views = eel && denApproach(site, floor, reef, size);
   let best;
-  for (let k = 0; k < 196; k++) {
+  for (let k = 0; k < 416; k++) {
+    // Extend the search from 11 to 16 m only if the nearest viable
+    // shelter is hidden, as can happen beside a freestanding pinnacle.
+    if (k === 196 && (!eel || !best || best.open)) break;
     const a = k * 2.4 + ordinal,
       r = 0.8 + Math.sqrt(k) * 0.73;
     const x = ax + r * cos(a),
@@ -163,6 +218,7 @@ export function ledge(
     const slope = hypot(dx, dz);
     if (eel && slope < 0.24) continue;
     let score = r + 0.57 * Math.abs(y + d) - min(1.2, slope) * 1.3;
+    let open = 0;
     if (best && score >= best.score) continue;
     if (eel) {
       // Prefer rock backed by a deep crack, with water over the lip.
@@ -189,9 +245,12 @@ export function ledge(
         )
           score += 5;
       }
+      if (best && score >= best.score) continue;
+      open = views(x, y, z, u, v);
+      score += open === 0 ? 10 : open === 1 ? 2 : 0;
     }
     if (!best || score < best.score)
-      best = { x, y, z, angle: Math.atan2(dz, dx), score };
+      best = { x, y, z, angle: Math.atan2(dz, dx), score, open };
   }
   if (!best) return;
   const { x, y, z, angle } = best;

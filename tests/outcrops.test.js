@@ -12,6 +12,7 @@ import {
   Vector3,
 } from "three";
 import { createOutcrops, sampleOutcrops } from "../src/environment/outcrops.js";
+import { bedrock } from "../src/environment/bedrock.js";
 import { outcropShape } from "../src/environment/outcrop-shapes.js";
 import { reefProfile } from "../src/marine/reef/reef-profiles.js";
 import { sites } from "../src/sites/sites.js";
@@ -167,6 +168,74 @@ test("loading primes every reef mesh without leaving a phantom rock behind", () 
     /render failure/,
   );
   assert.ok(meshes.every((m) => !m.visible && m.count === 0));
+});
+
+test("long spurs follow the bedrock folds and stop the diver above the wall", () => {
+  const scene = face();
+  const reef = createOutcrops(scene, 7, {});
+  const camera = new PerspectiveCamera(102, 1, 0.04, 100);
+  camera.position.set(0, -10, 5);
+  camera.updateMatrixWorld();
+  reef.draw(
+    camera,
+    new Frustum().setFromProjectionMatrix(
+      new Matrix4().multiplyMatrices(
+        camera.projectionMatrix,
+        camera.matrixWorldInverse,
+      ),
+    ),
+  );
+  const matrix = new Matrix4(),
+    root = new Vector3(),
+    scale = new Vector3();
+  const tangent = new Vector3(),
+    peak = new Vector3();
+  let low = Infinity,
+    high = 0,
+    slender = 0,
+    aligned = 0,
+    broad = 0;
+  for (const mesh of scene.children) {
+    if (mesh.name !== "Broken ledges") continue;
+    const top = mesh.geometry.boundingBox.max.y;
+    for (let i = 0; i < mesh.count; i++) {
+      mesh.getMatrixAt(i, matrix);
+      root.setFromMatrixPosition(matrix);
+      if (root.z > 0.0001) continue; // Only test roots on the actual wall.
+      scale.setFromMatrixScale(matrix);
+      const height = top * scale.y;
+      low = Math.min(low, height);
+      if (height > high) {
+        high = height;
+        peak.copy(root);
+      }
+      const { x, y } = root;
+      const seam = Math.abs(bedrock(x, y, 0, 7));
+      const aspect = scale.x / scale.z;
+      if (seam > 0.46 && aspect < 1.25) broad++;
+      if (seam > 0.16 || aspect < 2 || height < 0.7) continue;
+      slender++;
+      tangent.setFromMatrixColumn(matrix, 0).normalize();
+      // Measure the slope independently in the reference wall's XY plane.
+      const dx = bedrock(x + 0.08, y, 0, 7) - bedrock(x - 0.08, y, 0, 7);
+      const dy = bedrock(x, y + 0.08, 0, 7) - bedrock(x, y - 0.08, 0, 7);
+      if (Math.abs(dx * tangent.x + dy * tangent.y) < 0.3 * Math.hypot(dx, dy))
+        aligned++;
+    }
+  }
+  assert.ok(high > 1.1 && low < high * 0.18);
+  assert.ok(broad > 50 && slender > 8 && aligned > slender * 0.7);
+  // A lookup restricted to one metre would miss this shoulder entirely.
+  const old = peak.clone();
+  old.z = high + 0.18;
+  const next = peak.clone();
+  next.z = high - 0.3;
+  reef.slide(next, old);
+  assert.ok(next.z > high - 0.16 && next.z <= old.z);
+  const away = next.clone();
+  away.z += 0.06;
+  reef.slide(away, next);
+  assert.ok(away.z >= next.z + 0.0599);
 });
 
 test("formation poses stay fixed throughout approach and both meshes share the transition", () => {

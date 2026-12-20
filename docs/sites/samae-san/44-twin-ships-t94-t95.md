@@ -14,7 +14,7 @@ The [game preset](../../visibility.md) is **12 m**. The guide gives **5–30 m**
 
 [No Limit Dive](https://nolimitdive.com/t94-and-t95-shipwrecks-dive-samae-san/) · Conditions vary with tide and plankton. The surface footage of the sinking provides no underwater visibility measurement.
 
-[Fish and habitat evidence](../../new-fish.md#44--twin-ships) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#44--twin-ships--t94-and-t95) · [Island and wreck notes](../../samae-san.md#44--twin-ships--t94--t95) · [Coast and surface landmarks](../../coast.md#44--twin-ships)
+[Wreck details](../../wrecks.md#44--twin-ships) · [Fish and habitat evidence](../../new-fish.md#44--twin-ships) · [Regional reef fishes](../../reef-fish.md#30-31-40-43-44--samae-san) · [Tuna and large visitors](../../tuna.md#10-30-32-33-34-35-38-39-40-44--eastern-gulf-and-losin) · [Gulf site audit](../../gulf-audit.md#44--twin-ships--t94-and-t95) · [Island and wreck notes](../../samae-san.md#44--twin-ships--t94--t95) · [Coast and surface landmarks](../../coast.md#44--twin-ships)
 
 Additional references from the site notes
 

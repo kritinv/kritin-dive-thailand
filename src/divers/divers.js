@@ -1155,6 +1155,7 @@ function diverRig(scene, accent, name) {
       hand.quaternion.identity();
       if (strength) secure(strength);
     }
+    const gripScooter = reach(V(s * 0.022, -0.224, -0.468), V(0, -0.02, -0.1));
     const graspHigh = reach(V(s * 0.188, -0.36, -0.18), V(0, -0.055, -0.085));
     const graspLow = reach(V(s * 0.188, -0.31, 0.18), V(0, -0.062, -0.084));
     function pullRail(amount, pull) {
@@ -1371,6 +1372,7 @@ function diverRig(scene, accent, name) {
       inflator,
       retrieve,
       secure,
+      gripScooter,
       thigh,
       shin,
       ankle,
@@ -2008,6 +2010,7 @@ export function createDivers(scene, site, floor, collide) {
           inflator,
           retrieve,
           secure,
+          gripScooter,
           thigh,
           shin,
           ankle,
@@ -2051,6 +2054,7 @@ export function createDivers(scene, site, floor, collide) {
           if (player.retrieve > 0) retrieve(player.retrieve);
           if (player.replace > 0) secure(player.replace);
         }
+        if (motion.scooter) gripScooter(motion.scooter);
         if (
           rig === (scene.userData.viewDiver ?? player) &&
           scene.userData.pulse?.stroke

@@ -35,12 +35,89 @@ export function chaseArm(out, chase, heading, trim, aspect, depth) {
     3.6 +
     0.53 * profile +
     submerged * (-0.08 + 0.23 * profile + 1.18 * portrait);
-  const y = 1.04 * Math.cos(chase) - arm * Math.sin(chase);
-  const z = 1.04 * Math.sin(chase) + arm * Math.cos(chase);
+  let y = 1.04 * Math.cos(chase) - arm * Math.sin(chase);
+  let z = 1.04 * Math.sin(chase) + arm * Math.cos(chase);
+  // Swing the lens back along its arc when it meets the surface. Simply
+  // clipping the height puts it at the ankles when the player looks down.
+  if (depth >= 0 && y > depth - 0.13) {
+    const ceiling = depth - 0.13;
+    z = Math.sqrt(Math.max(0, z * z + y * y - ceiling * ceiling));
+    y = ceiling;
+  }
   const c = Math.cos(heading),
     s = Math.sin(heading);
   out.set(shoulder * c - z * s, y, shoulder * s + z * c);
   return shoulder;
+}
+
+// The eye can be well clear of the head and still inside the kick. Use a
+// swept capsule so the view doesn't toggle as individual fins move.
+export function clearsKick(eye, player, pose) {
+  const reach = eye.distanceToSquared(player);
+  if (reach < 1.6 ** 2) return false;
+  if (reach > 3.1 ** 2) return true;
+  const aft =
+    (eye.z - player.z) * Math.cos(pose.heading) -
+    (eye.x - player.x) * Math.sin(pose.heading);
+  const along =
+    aft * Math.cos(pose.pitch) - (eye.y - player.y) * Math.sin(pose.pitch);
+  const closest = MathUtils.clamp(along, 0, 2.05);
+  return reach - closest * (2 * along - closest) > 1.05 ** 2;
+}
+
+// Try a shoulder view along the wall before moving the lens into the
+// diver. Every candidate, including an eased return, follows a tested ray.
+export function createChaseOrbit(blocked) {
+  const point = new Vector3(),
+    offset = new Vector3(),
+    candidate = new Vector3();
+  let swing = 0;
+  function trace(eye, player, arm, angle) {
+    const c = Math.cos(angle),
+      s = Math.sin(angle);
+    offset.set(arm.x * c + arm.z * s, arm.y, arm.z * c - arm.x * s);
+    eye.copy(player);
+    for (let i = 1; i <= 19; i++) {
+      point.copy(player).addScaledVector(offset, i / 19);
+      if (blocked(point)) break;
+      eye.copy(point);
+    }
+    return eye.distanceToSquared(player);
+  }
+  return function orbit(eye, player, arm, pose, dt) {
+    if (!dt || player.y > 0) swing = 0;
+    let best = trace(eye, player, arm, 0),
+      goal = 0;
+    const room = Math.min(3.4 ** 2, arm.lengthSq() * 0.94 ** 2);
+    if (player.y <= 0 && best < room && arm.x ** 2 + arm.z ** 2 > 1) {
+      const side = swing < 0 ? -1 : 1;
+      // In a small alcove a side view can be safe even if it is a
+      // little shorter than the ray straight through the blades.
+      if (!clearsKick(eye, player, pose)) best = 0;
+      for (const step of [0.58, -0.58, 1.13, -1.13]) {
+        const angle = side * step;
+        const reach = trace(candidate, player, arm, angle);
+        if (reach <= best + 1e-5 || !clearsKick(candidate, player, pose))
+          continue;
+        best = reach;
+        goal = angle;
+        eye.copy(candidate);
+        if (best >= room) break;
+      }
+    }
+    if (dt > 0 && goal !== swing) {
+      const angle = MathUtils.damp(swing, goal, 8, dt);
+      if (Math.abs(angle - goal) > 0.002) {
+        trace(candidate, player, arm, angle);
+        if (clearsKick(candidate, player, pose)) {
+          eye.copy(candidate);
+          goal = angle;
+        }
+      }
+    }
+    swing = goal;
+    return swing;
+  };
 }
 
 export function frameFins(target, eye, diver, pose, shoulder, fov) {

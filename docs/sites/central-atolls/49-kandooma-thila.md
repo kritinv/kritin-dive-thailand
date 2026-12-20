@@ -52,6 +52,6 @@ The pinnacle outline follows the DivePoint map. The five stops sample one possib
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. [DivePoint](https://divepoint-maldives.com/wp-content/uploads/2024/01/All-dive-sites-Rannalhi-compressed.pdf#page=36) reports many bigeye trevallies on the western tip.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#central-atolls) counts **20,855 swimmers**, **30 macro animals** and **5,644 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#central-atolls) counts **20,855 swimmers**, **25 macro animals** and **6,107 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is plate or table coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

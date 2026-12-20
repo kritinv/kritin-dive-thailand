@@ -56,7 +56,7 @@ The NW–SE ridge follows diver transects. Its central plateau and two flanking 
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **75%** of a very busy day in this scene. [Cortez Club](https://cortezclub.com/dive-sites/) reports large amberjack and tuna schools. [Fish censuses](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) sampled transects, so they cannot give a whole-scene population.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#baja-california-sur) counts **10,434 swimmers**, **0 macro animals** and **5,032 reef placements** across the scene. The most common swimmer is scissortail damselfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#baja-california-sur) counts **10,436 swimmers**, **0 macro animals** and **5,084 reef placements** across the scene. The most common swimmer is scissortail damselfish and the leading reef category is sea urchin. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 ## Pending checks
 

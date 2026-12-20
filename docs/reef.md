@@ -51,6 +51,12 @@ Both the distant and near meshes sample the same surface. Their transforms and t
 
 The placement, spacing, colours and extent of individual patches are artistic estimates. No survey fixes their exact positions. The regional profile drives growth elsewhere and the shape library is shared. The chart accuracy scores are unchanged.
 
+### Bedrock and the chimney at Sail Rock
+
+[Isla Tortuga Divers](https://islatortugadivers.com/en/dive-sites/sail-rock/) describes a granite pinnacle and a chimney. [Reef Dive Center](https://www.reefdivecenter.com/copy-of-the-dive-site) places the upper plateau around 5 m and the lower opening near 18 m. The current model keeps the route through the shaft and uses a continuous, uneven rim between the outer wall and the throat. The exact shoulders and individual folds are inferred.
+
+Across the charts, [bedrock.js](../src/environment/bedrock.js) gives neighbouring points on a slope a common ridge direction. It affects the terrain mesh, chart and collision heights. Longer outcrops turn with the ridge, and individual profiles split into uneven shoulders. Sand, hook positions and marked landings have less relief. The geometry is fixed during loading. Distant meshes simplify it and dense views have a rendering limit.
+
 ### Contrasts to look for
 
 - **Richelieu Rock and Shark Point.** The [Thai Department of Marine and Coastal Resources handbook, p. 37](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37) describes soft corals and fans on submerged Andaman rocks. [Sampled footage](references-gulf.md) informed Richelieu's pink clusters and peach fans, and Shark Point's orange growth among rounded brown heads.
@@ -126,3 +132,19 @@ The [International Coral Reef Society field comparison, p. 68](https://coralreef
 The [Thai biodiversity inventory](https://chm-thai.onep.go.th/wp-content/uploads/2023/07/File_invertebrate_coral_03_270766.pdf#page=14), [Thailand transboundary diagnostic assessment](https://www.scssap.org/library/publications/900-tha-tda-v20251222-2/file#page=299) and [Gulf coral records](https://www.ais.unwater.org/ais/aiscm/getprojectdoc.php?docid=3513#page=97) provide regional context for the 25 named profiles. See the [profile register](wildlife.md#profile-register) for the site IDs where the renderer places each one. A name identifies the reference for a mesh. Some earlier broad growth forms draw on the same taxa. The number of files cannot be read as a survey of distinct species.
 
 Each [profile](../src/marine/reef/coral-species.js) controls a skeleton. Branches vary in taper, spacing, inclination and secondary growth. Plates vary in overlap, fluting, edge notches and rise. Rounded colonies have different lobe counts, clefts and ridges. The game distributes them in patches within compatible growth categories above 24 m depth. The site lists, colours, dimensions, depth cutoff and patch densities are estimates for the game. Geographic coverage is limited by regional evidence and by the modeled habitat.
+
+## Colony structure and open space
+
+The [placement pass](../src/marine/reef/juvenile-colonies.js) tests nearby rock for smaller colonies of a form already present. It checks the slope and the space around neighbouring roots. Sand, entry areas and hook locations remain clear of these additions. The numbers are a rendering choice. They do not estimate recruitment rates. The reef generator also reserves room around living tips so a tall spur is less likely to hide them.
+
+### 0 · Richelieu Rock
+
+[DivePhotoGuide](https://www.divephotoguide.com/underwater-photography-travel/article/iconic-dive-site-richelieu-rock-thailand) describes pink and purple soft corals, fans and anemones. [DiveRACE](https://diverace.com/dive-with-us-in-the-similan-islands-11-richelieu-rock/) describes fans and whips deeper down. The [soft coral model](../src/marine/reef/forms/soft-coral.js) uses bent stalks, side forks and small cupped sprays, informed by the [illustrated octocoral guide, p. 102](https://www.vliz.be/imisdocs/publications/376279.pdf#page=102). A spray represents a group of polyps. The game makes no species-level identification from colour.
+
+### 6 · Chumphon Pinnacle
+
+[PADI](https://www.padi.com/dive-site/thailand/chumphon-pinnacle/) describes anemones and pink anemonefish on top of the pinnacle, with different growth on the flanks. The model keeps space above anemone discs for the tentacles. The adjacent rock remains visible in the channels.
+
+### 38, 39 · Losin
+
+[Published transects](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) support dense hard coral stands, with differences by exposure. These historical observations cannot predict present-day cover. [Acropora grandis](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/) and [Acropora cytherea](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-cytherea/) inform the contrast between heavy branching forms and thin tables with upright branchlets. The models vary the fork heights and the shape of the table margins. Individual placements are inferred.

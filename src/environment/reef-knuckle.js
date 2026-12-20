@@ -63,6 +63,11 @@ export function reefKnuckle(form, bed, coarse = false) {
   lobe(phase + 1.3, 0.71, 1.58 + random() * 0.24, 0.39 + 0.19 * random());
   lobe(phase + 1.84, 0.5, 1.43, 0.31);
 
+  // Each shoulder grows out of the same closed skin. The asymmetric
+  // fork on its crest carries on past the base rather than repeating
+  // a whole second stone above the first.
+  const side = form % 2 ? 1 : -1;
+  const rise = [0.28, 0.093, 0.19, 0.074, 0.242, 0.14][form];
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i),
       y = pos.getY(i),
@@ -101,21 +106,36 @@ export function reefKnuckle(form, bed, coarse = false) {
       pz = z * span * 0.318;
     // The cluster of cup mouths has a fixed centre in outcropShape.
     // Ease the saddle towards the base of the cups only under that patch.
+    let free = 1;
     if (form >= 2 && y > 0) {
       const d = Math.hypot(
         px - 0.175 * cos(form * 1.54),
         pz - 0.086 * sin(form * 1.54),
       );
+      free = smoothstep(d, 0.19, 0.32);
       h +=
         (Math.max(h, 0.785 + 0.017 * grain) - h) *
         (1 - smoothstep(d, 0.145, 0.23)) *
         smoothstep(y, 0.22, 0.56);
     }
-    pos.setXYZ(i, px, h * height, pz);
+    const axial = x * side + 0.19 * z;
+    const reach = free * smoothstep(y, -0.26, 0.81);
+    const main = smoothstep(0.79 * y + 0.65 * axial + 0.13 * grain, 0.46, 1);
+    const toe = smoothstep(0.75 * y - 0.61 * axial - 0.39 * z, 0.51, 1);
+    const branch = (main + 0.48 * toe) * reach;
+    const notch = 1 - smoothstep(abs(z - 0.25 * x + 0.085 * grain), 0.04, 0.31);
+    const extension = rise * branch * (1 - 0.6 * notch);
+    pos.setXYZ(
+      i,
+      px + side * (0.51 * extension + 0.061 * reach),
+      h * height + extension,
+      pz + (0.25 * z + 0.13 * cos(phase)) * extension,
+    );
     const shade =
       (0.055 + 1.06 * smoothstep(h, 0.01, 0.68)) *
       (1 - 0.52 * joint) *
       (1 - 0.61 * cleft) *
+      (1 - 0.43 * notch * branch) *
       (0.96 + 0.18 * grain + 0.12 * chips);
     pigment
       .copy(stone)

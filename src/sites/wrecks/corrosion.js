@@ -36,47 +36,90 @@ export const corrosion = `
     float footprint=max(length(dFdx(steelUV)),length(dFdy(steelUV)));
     float closeup=1.-smoothstep(.0005,.003,footprint);
     float relief=0.;
-    // Larger colonies of tube worms and barnacles on exposed steel.
-    // Staggered calcified lips are still legible from a few metres.
-    float colonies=1.-smoothstep(.007,.031,footprint);
+    // Runoff follows the plate's long axis on deck and drops down the
+    // sides. Iron scale breaks through in narrow veins inside the stain.
+    vec2 bed=mat2(.87,.49,-.49,.87)*steelUV*12.4;
+    float shellCover=0.;
+    float exposed=1.;
+    float weather=1.-smoothstep(.024,.075,footprint);
+    if(weather>0.){
+      float patchiness=shellPatch(bed*vec2(.25,.16)+grain.bg*.13);
+      vec2 run=steelUV*vec2(8.6,.76)+vec2(.24*patchiness,.55*grain.b);
+      float rust=shellPatch(run);
+      float stain=weather*smoothstep(.51,.84,rust+.12*(.5-grain.g));
+      float iron=stain*smoothstep(.68,.93,rust)*(.48+.7*grain.r);
+      coating*=mix(vec3(1.),vec3(1.06,.61,.41),stain);
+      coating+=vec3(.26,.083,.018)*iron;
+      relief+=.31*iron-.17*stain;
+
+      // Taper fine runners away from the older, wider growth fronts.
+      // Keep the shadow and ivory growing edge attached to the same
+      // warped contour, even as the smallest branches blend away.
+      float resolved=1.-smoothstep(.008,.036,footprint);
+      float runners=shellPatch(bed*vec2(.63,.78)+vec2(.67*rust,.51*patchiness));
+      float root=abs(patchiness-.51+.21*(runners-.5));
+      float reach=1.-smoothstep(.064,.29,root);
+      float fork=abs(runners-.48+.12*(grain.b-.34));
+      float limb=1.-smoothstep(.016,.077+footprint,root);
+      float tips=resolved*reach*(1.-smoothstep(.01,.088*reach+.028,fork));
+      float crust=smoothstep(.53,.76,patchiness+.11*grain.g);
+      float mat=weather*max(crust,.88*max(limb,tips));
+      shellCover=max(smoothstep(.46,.72,patchiness+.14*grain.g),.85*max(limb,tips));
+      exposed-=.63*mat;
+      float rim=resolved*(1.-smoothstep(.012,.054,abs(root-.069)));
+      float shade=resolved*(1.-smoothstep(.014,.067,abs(root-.123)));
+      vec3 mantle=mix(vec3(.57,.79,.51),vec3(1.19,.54,.42),
+                      smoothstep(.31,.7,rust+.19*(grain.g-.5)));
+      coating*=mix(vec3(1.),mantle,mat*.79);
+      coating*=1.-.28*shade*(1.-crust);
+      coating+=vec3(.31,.24,.14)*(rim*.68+tips*.52);
+      relief+=mat*(.43+.38*grain.g)+.23*rim-.14*shade;
+    }
+    // Offset a juvenile against each larger shell. Choose its local
+    // frame before shading the ridged skirt and recessed opening.
+    float colonies=1.-smoothstep(.004,.019,footprint);
     if(colonies>0.){
-      vec2 bed=mat2(.87,.49,-.49,.87)*steelUV*12.4;
-      float patchiness=shellPatch(bed*vec2(.29,.18)+grain.bg*.19);
-      float crust=smoothstep(.48,.73,patchiness+grain.g*.13);
-      float film=colonies*crust;
-      coating*=mix(vec3(1.),vec3(.79,.87,.65),film);
-      relief+=film*(.19+.34*grain.g);
-      bed+=.22*sin(1.38*bed.yx)+.16*sin(.69*bed);
+      bed+=.27*sin(1.38*bed.yx)+.19*sin(.69*bed)+.06*grain.gb;
       vec2 cluster=pitHash(floor(bed));
-      vec2 delta=fract(bed)-.5+.24*(cluster-.5);
-      float scale=.09+.126*cluster.y;
-      // Offset a smaller shell against the larger one's foot. Keep
-      // both inside the cell, including the shadow around each base.
-      vec2 bud=delta-vec2(sign(cluster.x-.5)*.19,(cluster.y-.5)*.31);
-      float d=min(length(delta),length(bud)*1.77);
-      float width=.041+footprint*5.;
-      float lip=1.-smoothstep(.023,.057+width,abs(d-scale));
-      float pore=1.-smoothstep(scale*.27,scale,d);
-      float foot=1.-smoothstep(.018,width,abs(d-scale-.078));
-      float density=film*smoothstep(.04,.6,cluster.x+grain.g*.43);
-      float lime=density*(lip-.96*pore);
-      coating*=1.+.74*lime-.49*density*foot;
-      coating+=density*lip*vec3(.58,.44,.27);
-      relief+=.91*lime;
+      vec2 delta=fract(bed)-.5+.27*(cluster-.5);
+      float scale=.087+.119*cluster.y;
+      vec2 bud=(delta-vec2(sign(cluster.x-.5)*.193,(cluster.y-.5)*.28))*(1.58+.83*cluster.x);
+      vec2 p=cluster.y>.32 && dot(bud,bud)<dot(delta,delta)?bud:delta;
+      p.x+=p.y*(cluster.x-.5)*.48;
+      p.y*=1.+.26*(cluster.y-.5);
+      float radius=length(p);
+      float x=p.x/max(.001,radius);
+      float rib=x*(4.*x*x-3.);
+      rib=rib*rib*(1.-smoothstep(.0014,.005,footprint));
+      float d=radius*(1.+.083*rib+.15*(grain.g-.41));
+      float width=.019+footprint*5.;
+      float lip=1.-smoothstep(.008,.033+width,abs(d-scale*.81));
+      float skirt=1.-smoothstep(scale*.67,scale*1.23+width,d);
+      float pore=1.-smoothstep(scale*.29,scale*.7+width*.6,length(p*vec2(1.,1.35)));
+      float foot=1.-smoothstep(.009,.031+width,abs(d-scale*1.26));
+      float density=colonies*shellCover*smoothstep(.04,.6,cluster.x+grain.g*.43);
+      // Pits in the underlying steel stop at the shell, including the mouth.
+      exposed*=1.-density*skirt;
+      float lime=density*(.62*lip+skirt*(.34+.36*rib)-1.24*pore);
+      coating*=max(.14,1.+.68*lime-.42*density*foot);
+      coating+=density*(lip+.18*skirt)*(1.-pore)*vec3(.76,.65,.45);
+      relief+=1.29*lime-.25*density*foot;
     }
     if(closeup>.0){
       vec2 detailUV=steelUV*136.+grain.bg*.29;
       vec3 pit=hullPores(detailUV);
-      float grit=pitHash(floor(steelUV*3300.)).x-.5;
+      float grit=(pitHash(floor(steelUV*1890.)).x-.5)*
+        (1.-smoothstep(.00023,.00057,footprint));
       float width=.083+119.*footprint;
-      float cavity=1.-smoothstep(.033,.11+width,pit.x);
-      float rim=1.-smoothstep(.024,width,abs(pit.x-.227));
+      float radius=.158+.132*pit.z+.07*(grain.b-.35);
+      float cavity=1.-smoothstep(.03,radius+width*.62,pit.x);
+      float rim=1.-smoothstep(.024,width,abs(pit.x-radius));
       float fissure=1.-smoothstep(.004,width,pit.y);
       float tube=smoothstep(.56,.91,pit.z);
-      float micro=(.17*grit+.29*(pit.z-.5)-.21*fissure-.68*cavity+.51*rim*tube)*closeup;
-      relief+=micro;
+      float micro=(.17*grit+.18*(pit.z-.5)-.21*fissure-.68*cavity+.51*rim*tube)*closeup*exposed;
+      relief+=.42*micro;
       coating*=max(.18,1.+micro);
-      coating=mix(coating,vec3(1.03,.75,.53),.66*tube*rim*closeup);
+      coating=mix(coating,vec3(1.03,.75,.53),.66*tube*rim*closeup*exposed);
     }
     return relief;
   }

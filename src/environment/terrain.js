@@ -1,4 +1,5 @@
 import * as T from "three";
+import { ridgeHeight } from "./bedrock.js";
 import { nearReef } from "./near-reef.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -319,6 +320,32 @@ export function createFloor(site) {
   const heights = new Float32Array(stride ** 2);
   const weights = new Float32Array(stride ** 2);
   const clamp = (t) => Math.max(0, Math.min(1, t));
+  // Gently feather the new folds into chart soundings and attachment
+  // points. The two Losin sectors share one physical chart.
+  const protectedBed = new Float32Array(heights.length);
+  function keepDepth([x, , z]) {
+    const col = Math.round((x + bound) / step);
+    const row = Math.round((z + bound) / step);
+    const range = Math.ceil(2.8 / step);
+    for (let j = Math.max(0, row - range); j <= Math.min(n, row + range); j++) {
+      for (
+        let i = Math.max(0, col - range);
+        i <= Math.min(n, col + range);
+        i++
+      ) {
+        const distance = Math.hypot(i * step - bound - x, j * step - bound - z);
+        const weight = 1 - T.MathUtils.smoothstep(distance, 0.8, 2.8);
+        const k = j * stride + i;
+        protectedBed[k] = Math.max(protectedBed[k], weight);
+      }
+    }
+  }
+  for (const [x, z] of site.reefs) keepDepth([x, 0, z]);
+  if ((frame?.seed ?? site.index) !== 38) {
+    if (site.spawn) keepDepth(site.spawn);
+    for (const [, x, d, z] of site.points ?? []) keepDepth([x, d, z]);
+  }
+  for (const anchor of site.hookPoints ?? []) keepDepth(anchor);
   for (let j = 0, k = 0; j <= n; j++) {
     const z = j * step - bound;
     for (let i = 0; i <= n; i++, k++) {
@@ -357,9 +384,15 @@ export function createFloor(site) {
       for (const [a, b, rx, rz, d, p = 3] of site.reefs) {
         if (Math.abs(a - x) > rx + 2 || Math.abs(b - z) > rz + 2) continue;
         const fixed = site.index === 7 && a === 0 && b === 0;
+        // Keep Sail Rock's shaft separate from the rising pinnacle. A
+        // small break in the waterline interrupts the perfectly oval rim.
+        const beach = fixed
+          ? (0.18 * noise(x * 0.62, z * 0.62) + 0.29 * warpX) *
+            T.MathUtils.smoothstep(x, -12, -9)
+          : 0;
         const q =
-          ((x - a + (fixed ? 0 : warpX)) / rx) ** 2 +
-          ((z - b + (fixed ? 0 : warpZ)) / rz) ** 2;
+          ((x - a + (fixed ? beach : warpX)) / rx) ** 2 +
+          ((z - b + (fixed ? 0.6 * beach : warpZ)) / rz) ** 2;
         if (q < 1)
           highest = Math.max(highest, -d + (seabed + d) * q ** (p * 0.5));
       }
@@ -381,6 +414,7 @@ export function createFloor(site) {
             T.MathUtils.smoothstep(n, 20, 25);
         highest = T.MathUtils.lerp(highest, -slope - cut, edge);
       }
+      const uncut = highest;
       if (site.passage) highest = site.passage(x, z, highest);
       let strength = clamp((highest - seabed) * 0.45);
       // Tachai's two domes are connected by sand. Preserve the saddle
@@ -395,12 +429,33 @@ export function createFloor(site) {
           );
       }
       weights[k] = strength;
+      // Cut ridges into the seabed before anchoring animals and compiling
+      // chart heights. Keep sand, charted passages and the waterline intact.
+      const wave = noise(east * 0.36, south * 0.39);
+      const exposure =
+        uncut === highest
+          ? T.MathUtils.smoothstep(strength, 0.48, 0.96) *
+            T.MathUtils.smoothstep(-highest, 1.75, 4.6) *
+            (1 - protectedBed[k])
+          : 0;
+      // Keep the sandy south channel at Elephant Head level.
+      const guard =
+        site.index === 3 && z > 0
+          ? 1 -
+            (1 - T.MathUtils.smoothstep(Math.abs(x), 3.2, 7)) *
+              T.MathUtils.smoothstep(z, 0, 7) *
+              (1 - T.MathUtils.smoothstep(z, 26, 36))
+          : 1;
+      const ridge =
+        exposure &&
+        ridgeHeight(east, highest, south, frame?.seed ?? site.index, wave);
       heights[k] =
         highest +
         strength *
-          (0.83 * noise(east * 0.36, south * 0.39) +
+          ((0.83 - 0.18 * exposure * guard) * wave +
             0.36 * noise(east * 0.78, south * 0.88) +
-            0.17 * noise(east * 1.62, south * 1.7));
+            0.17 * noise(east * 1.62, south * 1.7)) +
+        exposure * ridge * guard;
     }
   }
   // Match the renderer's two planar triangles in each cell including steep edges.

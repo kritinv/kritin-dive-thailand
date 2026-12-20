@@ -45,6 +45,20 @@ test("inspection picks the nearest visible animal or colony within range", () =>
   assert.equal(look(), null);
 });
 
+test("corals remain selectable when the coarser mesh dominates a transition", () => {
+  const { scene, camera, fish, coral } = dive();
+  fish.count = 0;
+  const coverage = new T.InstancedBufferAttribute(new Float32Array(1), 1);
+  coral.geometry.setAttribute("coverage", coverage);
+  for (const value of [-0.1, -0.5, 0.45, 1, -0.9, 0.1, 0]) {
+    coverage.setX(0, value);
+    const hit = pickLife(scene, camera, 0, 0);
+    if (value >= 0.35 || (value < 0 && value >= -0.65))
+      assert.equal(hit?.form, "Acropora humilis");
+    else assert.equal(hit, null);
+  }
+});
+
 test("a masked fish cannot steal a coral click in the trailing camera", () => {
   const { scene, camera, fish } = dive();
   const chase = { value: true };

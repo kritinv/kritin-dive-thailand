@@ -334,7 +334,7 @@ function graniteContacts(blocks, target) {
 
 // Rounded granite blocks with broad fractured faces and weathered edges.
 function boulder(
-  { solid, random, shade },
+  { solid, random, shade, reliefAt },
   x,
   y,
   z,
@@ -345,7 +345,7 @@ function boulder(
   yaw = 0,
 ) {
   const large = shade && rx + ry + rz > 22;
-  const n = large ? 96 : rx + ry + rz > 15 ? 48 : 36;
+  const n = reliefAt ? 112 : large ? 96 : rx + ry + rz > 15 ? 48 : 36;
   const rock = new THREE.SphereGeometry(1, n, n / 2);
   const a = rock.attributes.position;
   const exponent = 0.66 + 0.21 * random();
@@ -416,6 +416,18 @@ function boulder(
     a.setXYZ(i, u * rx * scale, v * ry * scale, w * rz * scale);
   }
   rock.rotateZ(tilt).rotateY(yaw).translate(x, y, z);
+  if (reliefAt) {
+    // Sample in the same coordinates as the adjoining cliff. Displace along
+    // rays from this block's centre so a steep cut cannot fold the skin.
+    const ray = vec(),
+      centre = vec(x, y, z);
+    for (let i = 0; i < a.count; i++) {
+      ray.fromBufferAttribute(a, i);
+      const offset = reliefAt(ray.x, ray.y, ray.z);
+      ray.sub(centre).normalize().multiplyScalar(offset);
+      a.setXYZ(i, a.getX(i) + ray.x, a.getY(i) + ray.y, a.getZ(i) + ray.z);
+    }
+  }
   rock.computeVertexNormals();
   // Join the two copies of the longitude seam so the hand light can
   // travel across it without catching a hard line.
@@ -551,33 +563,48 @@ function bidaNai({ solid, decor, random }, floor) {
   );
 }
 
-// Build an irregular hollow formation from a set of rings. A cut through
-// the outer and inner walls gets matching reveals around its four edges.
-function passage(solid, rows, radialPoint, opening) {
-  const columns = 40;
+// Preserve the original 40 sectors and half-metre rows for the openings.
+// The skin samples between them, including across the full thickness of
+// each reveal. Geometry, wall colonies and the collider use the same profile.
+function passage(solid, rows, radialPoint, cut) {
+  const columns = 120,
+    depthSteps = 12;
+  rows *= 2;
+  const opening = (j, i) => cut(j / 2, i / 3);
   const points = [],
     tex = [],
     faces = [];
   for (let side = 0; side < 2; side++) {
     for (let j = 0; j <= rows; j++)
       for (let i = 0; i <= columns; i++) {
-        points.push(...radialPoint(j, (i * TAU) / columns, side));
-        tex.push(i / 8, j / 8);
+        points.push(...radialPoint(j / 2, (i * TAU) / columns, side));
+        tex.push(i / 24, j / 16);
       }
   }
   const stride = (rows + 1) * (columns + 1);
   const quad = (a, b, c, d) => faces.push(a, b, c, a, c, d);
-  // Give the rim its own UVs. Reusing the inner wall coordinates on the
-  // outer wall would smear the texture across the entire thickness.
-  const rim = (start, end) => {
-    const offset = points.length / 3;
-    for (const i of [start, start + stride, end + stride, end])
-      points.push(points[3 * i], points[3 * i + 1], points[3 * i + 2]);
-    const u = tex[2 * start] + tex[2 * start + 1];
-    const v = tex[2 * end] + tex[2 * end + 1];
-    tex.push(u, 0, u, 1, v, 1, v, 0);
-    quad(offset, offset + 1, offset + 2, offset + 3);
-  };
+  // Adjacent faces share the whole strip so there are no cracks between
+  // scallops. Split UVs where the lip turns into the bore.
+  const strips = new Map();
+  function strip(index) {
+    if (strips.has(index)) return strips.get(index);
+    const j = Math.floor(index / (columns + 1)),
+      i = index % (columns + 1);
+    const first = points.length / 3;
+    for (let k = 0; k <= depthSteps; k++) {
+      const t = k / depthSteps;
+      points.push(...radialPoint(j / 2, (i * TAU) / columns, t));
+      tex.push(i / 24 + j / 16, t);
+    }
+    strips.set(index, first);
+    return first;
+  }
+  function rim(start, end) {
+    const a = strip(start),
+      b = strip(end);
+    for (let k = 0; k < depthSteps; k++)
+      quad(a + k, a + k + 1, b + k + 1, b + k);
+  }
   for (let j = 0; j < rows; j++)
     for (let i = 0; i < columns; i++) {
       if (opening(j, i)) continue;
@@ -593,36 +620,99 @@ function passage(solid, rows, radialPoint, opening) {
       if (i < columns - 1 && opening(j, i + 1)) rim(b, c);
     }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(points, 3),
-  );
+  const positions = new THREE.Float32BufferAttribute(points, 3);
+  geometry.setAttribute("position", positions);
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(tex, 2));
   geometry.setIndex(faces);
   geometry.computeVertexNormals();
   solid.add(geometry, granite);
+
+  // Sample the actual two triangles of the top rim. A plant rooted on
+  // a smooth interpolation could float over a narrow eroded groove.
+  return (angle, fraction) => {
+    const a = (angle * columns) / TAU,
+      k = fraction * depthSteps;
+    const start = rows * (columns + 1) + Math.floor(a);
+    const left = strips.get(start) + Math.floor(k),
+      right = strips.get(start + 1) + Math.floor(k);
+    const u = a % 1,
+      v = k % 1;
+    const at = (i) => vec().fromBufferAttribute(positions, i);
+    return u + v < 1
+      ? at(left)
+          .multiplyScalar(1 - u - v)
+          .addScaledVector(at(right), u)
+          .addScaledVector(at(left + 1), v)
+      : at(right + 1)
+          .multiplyScalar(u + v - 1)
+          .addScaledVector(at(left + 1), 1 - u)
+          .addScaledVector(at(right), 1 - v);
+  };
 }
 
 function sailRock(ctx, floor) {
   const { solid, random } = ctx;
+  const { sin, cos, abs } = Math;
+  const { smoothstep } = THREE.MathUtils;
+  // Two oblique fracture sets on the same metre scale run through the
+  // northern spur, shaft and southern shoulder. An exposed rib projects
+  // above the neighbouring worn surface and breaks off against a crosscut.
+  function ribs(x, y, z) {
+    const warp =
+      0.25 * sin(0.88 * z + 0.57 * y) +
+      0.11 * cos(1.9 * x - 0.57 * z + 0.34 * y);
+    const u = 0.76 * x - 0.53 * z + 0.18 * y + warp,
+      v = 0.6 * x + 0.74 * z - 0.17 * y;
+    const fault =
+      sin(1.68 * u + 0.42 * cos(1.31 * v)) + 0.39 * cos(3.32 * u + 0.47 * y);
+    const cleft = 1 - smoothstep(abs(fault + 0.26), 0.026, 0.37);
+    const ledge = smoothstep(fault, -0.3, 0.85);
+    const end = sin(1.18 * v + 0.35 * y + 0.32 * sin(1.8 * u));
+    const grain = sin(4.1 * u + 0.7 * y) * cos(3.8 * v - 0.23 * y);
+    return (
+      ledge * (0.58 + 0.36 * end) -
+      0.46 * cleft +
+      0.24 * end +
+      0.115 * grain -
+      0.14
+    );
+  }
+  const shoulder = {
+    ...ctx,
+    reliefAt(x, y, z) {
+      const free = smoothstep(Math.hypot(x + 16, z + 6), 2.55, 4.2);
+      return (
+        free *
+        (1.14 * ribs(x, y, z) + 0.21 * cos(0.86 * z + 0.32 * x + 0.48 * y))
+      );
+    },
+  };
   // The NW chimney has a west-facing slot at 18 m, a smaller window
   // at 12 m and a clear vertical route up through the lip at 6 m.
   function wall(j, theta, side) {
-    const wave =
-      Math.sin(theta * 4 + j * 0.24) + Math.cos(7 * theta - j * 0.15);
-    const r = side
-      ? 4.8 + 0.55 * wave + 0.04 * (28 - j) + 0.15 * Math.cos(j * 1.3)
-      : 2.1 + wave * 0.12 + Math.sin(j * 0.47) * 0.15;
-    return [
-      -16 + Math.cos(theta) * r + 0.45 * Math.sin(j * 0.24),
-      -20 +
-        j * 0.5 +
-        0.21 * Math.sin(theta * 3 + j * 0.25) +
-        0.23 * side * Math.sin(j + theta * 6),
-      -6 + Math.sin(theta) * r + 0.45 * Math.cos(j * 0.28),
-    ];
+    const wave = sin(theta * 4 + j * 0.24) + cos(7 * theta - j * 0.15);
+    const cx = -16 + 0.45 * sin(j * 0.24),
+      cz = -6 + 0.45 * cos(j * 0.28);
+    const y = -20 + j * 0.5 + 0.21 * sin(theta * 3 + j * 0.25);
+    const c = cos(theta),
+      s = sin(theta);
+    const inside = 2.1 + wave * 0.12 + sin(j * 0.47) * 0.15;
+    const outside = 4.8 + 0.55 * wave + 0.04 * (28 - j) + 0.15 * cos(j * 1.3);
+    const bore = inside - 0.18 * ribs(cx + c * inside, y, cz + s * inside);
+    const lip = outside + 0.71 * ribs(cx + c * outside, y, cz + s * outside);
+    const r = THREE.MathUtils.lerp(bore, lip, side);
+    const x = cx + c * r,
+      z = cz + s * r;
+    let h = y + 0.23 * side * sin(j + theta * 6);
+    if (side > 0 && side < 1) {
+      const exposed = ribs(x, h, z);
+      h +=
+        sin(Math.PI * side) *
+        (j === 28 ? 0.155 + 0.5 * exposed : 0.16 * exposed);
+    }
+    return [x, h, z];
   }
-  passage(
+  const crown = passage(
     solid,
     28,
     wall,
@@ -635,19 +725,16 @@ function sailRock(ctx, floor) {
   const bed = floor(-16, -6);
   if (bed < -26) boulder(ctx, -16, bed, -6, 8, -23 - bed, 8);
   for (const sign of [-1, 1]) {
-    boulder(ctx, -12.3, -13, -6 + 5.7 * sign, 4.6, 9, 4.9, sign * 0.08);
+    boulder(shoulder, -12.3, -13, -6 + 5.7 * sign, 4.6, 9, 4.9, sign * 0.08);
     boulder(ctx, -17.5, -20, -6 + 5.6 * sign, 3.4, 6.8, 3, sign * 0.2);
   }
   // Root three groups in the annulus between the chimney walls. Keep
   // the top opening free and the seeded wall decoration reproducible.
   const rim = generator(7006);
-  for (const arc of [0.25, 2.73, 4.55]) {
+  for (const arc of [0.25, 2.73, 4.23]) {
     for (let i = 0; i < 5; i++) {
       const theta = arc + i * 0.155 + rim() * 0.08;
-      const root = vec(...wall(28, theta, 0)).lerp(
-        vec(...wall(28, theta, 1)),
-        0.21 + 0.22 * (i % 2) + rim() * 0.08,
-      );
+      const root = crown(theta, 0.21 + 0.22 * (i % 2) + rim() * 0.08);
       root.y -= 0.06;
       ctx.decor.colony(
         5,
@@ -665,9 +752,8 @@ function sailRock(ctx, floor) {
     if (Math.abs(angle - Math.PI) < 0.48 && row < 21) continue;
     const point = vec(...wall(row, angle, 0));
     if (i < 39) {
-      point.y -= 0.25;
-      point.x += Math.cos(angle) * (0.35 + random() * 1.8);
-      point.z += Math.sin(angle) * 0.65;
+      point.copy(crown(angle, 0.14 + random() * 0.7));
+      point.y -= 0.055;
       if (i % 2) fan(ctx, point, 0.8 + random(), random() * Math.PI);
       else sponge(ctx, point, 0.6 + random());
     } else {
@@ -1683,6 +1769,8 @@ export function createLandmarks(scene, site, floor, random) {
     // The same plate material and ambient lighting reach the pipes and
     // screws. Their tiny details can never trap a diver in a hatch.
     fittings.commit(rocks.material);
+  }
+  if (cabins || site.index === 44) {
     hullColonies(
       scene,
       rocks.geometry,
@@ -1711,7 +1799,9 @@ export function createLandmarks(scene, site, floor, random) {
       andamanIds.includes(site.index))
   )
     moorings(decor, rocks, floor, [anchor, ...extraLineFeet(site)]);
-  decor.commit();
+  const details = decor.commit();
+  if (cabins || site.index === 40 || site.index === 44)
+    details.userData.wreckDetails = true;
   return makeCollider(rocks.geometry);
 }
 

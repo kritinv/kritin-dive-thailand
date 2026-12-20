@@ -322,7 +322,8 @@ export function createSound(prepared = prepareSound(new AudioContext())) {
   };
   const foam = channel(),
     sea = channel(),
-    engine = channel();
+    engine = channel(),
+    motor = channel();
   const surf = context.createBufferSource(),
     low = context.createBiquadFilter();
   low.type = "lowpass";
@@ -348,6 +349,10 @@ export function createSound(prepared = prepareSound(new AudioContext())) {
     osc.start();
     return { osc, ratio };
   });
+  const hum = context.createOscillator();
+  hum.type = "triangle";
+  hum.connect(motor);
+  hum.start();
   const environment = createSoundscape(
     context,
     master,
@@ -360,6 +365,10 @@ export function createSound(prepared = prepareSound(new AudioContext())) {
   function mix(above, rpm = 0, elapsed, regulatorOut = false, surroundings) {
     const now = context.currentTime;
     const drive = ramp(rpm / 3000);
+    const stroke = surroundings?.stroke;
+    const thrust = above ? 0 : (stroke?.scooter ?? 0) * (stroke?.throttle ?? 0);
+    motor.gain.setTargetAtTime(0.026 * thrust, now, 0.095);
+    hum.frequency.setTargetAtTime(65 + 94 * thrust, now, 0.11);
     const surface = above && surroundings && !surroundings.aboard;
     const shallow = ramp(1 + (surroundings?.diver?.y ?? -5) / 5);
     engine.gain.setTargetAtTime(
@@ -408,6 +417,19 @@ export function createSound(prepared = prepareSound(new AudioContext())) {
   return {
     mix,
     push: environment.push,
+    ring() {
+      const now = context.currentTime;
+      const tone = context.createOscillator();
+      const bus = channel();
+      tone.frequency.setValueAtTime(195, now);
+      tone.frequency.exponentialRampToValueAtTime(480, now + 0.13);
+      bus.gain.setValueAtTime(0, now);
+      bus.gain.linearRampToValueAtTime(0.06, now + 0.012);
+      bus.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+      tone.connect(bus);
+      tone.start(now);
+      tone.stop(now + 0.16);
+    },
     hit: environment.hit,
     splash() {
       const hit = context.createBufferSource(),

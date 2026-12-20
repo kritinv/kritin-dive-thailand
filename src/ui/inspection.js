@@ -53,7 +53,12 @@ export function pickLife(scene, camera, x, y, range = 21) {
     const mask = g.attributes.coverage;
     const trailing = m.material?.userData?.chaseCamera?.value;
     for (let i = 0; i < m.count; i++) {
-      if (mask && mask.getX(i) < 0.35) continue;
+      if (mask) {
+        // The coarser reef mesh draws the complement of its partner's
+        // screen-door mask. A value of -0.1 still covers 90% of its pixels.
+        const coverage = mask.getX(i);
+        if ((coverage < 0 ? 1 + coverage : coverage) < 0.35) continue;
+      }
       m.getMatrixAt(i, basis);
       proxy.matrixWorld.multiplyMatrices(m.matrixWorld, basis);
       sphere.copy(g.boundingSphere).applyMatrix4(proxy.matrixWorld);

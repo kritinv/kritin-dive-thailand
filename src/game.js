@@ -3,6 +3,8 @@ import { createHookRig } from "./controls/reef-hook.js";
 import { maskFov, maskImmersion, pupilOffset } from "./controls/mask-view.js";
 import {
   createChaseClearance,
+  createChaseOrbit,
+  clearsKick,
   chaseArm,
   frameFins,
 } from "./controls/diver-contact.js";
@@ -30,6 +32,8 @@ import { createExpedition } from "./divers/expedition.js";
 import { createSilt } from "./divers/silt.js";
 import { showPause } from "./ui/pause.js";
 import { createSurge } from "./divers/surge.js";
+import { createScooter } from "./divers/scooter.js";
+import { createBubbleRings } from "./divers/bubble-rings.js";
 import { specials, extraViews } from "./sites/views.js";
 import { openSiteMap } from "./ui/site-map.js";
 import { linkChart, chartDepth } from "./ui/chart-interaction.js";
@@ -63,6 +67,8 @@ import { createFloor, generator } from "./environment/terrain.js";
 import { createWater } from "./environment/water.js";
 import { createMarineLife } from "./marine/fish/marine.js";
 import { createLandmarks } from "./sites/landmarks.js";
+import { preloadWreck } from "./sites/wrecks/growth.js";
+import { finishWreck } from "./sites/wrecks/encrustation.js";
 import { createOutcrops } from "./environment/outcrops.js";
 import { createCoral } from "./marine/reef/coral.js";
 import { drawCompass, makeChart } from "./ui/instruments.js";
@@ -205,6 +211,8 @@ let bajaAnimals, hookRig;
 let sound, preparedSound, fishTime, divers, boat, extras, settings, animals;
 let lastReefNight, lastReefDensity;
 let surfaceMode = false,
+  scooter,
+  rings,
   surge,
   silt,
   flooded = false,
@@ -257,11 +265,25 @@ $("regulator").onclick = () => {
   regulatorLabel();
   notify(out ? "Regulator out · N to recover" : "Regulator recovered", 2);
 };
+const ringDirection = new T.Vector3();
+$("bubbleRing").onclick = () => {
+  if (aboard || surfaceMode || jumping || panel || loading) return;
+  if (divers.regulatorOut) return notify("Recover your regulator with N", 1.8);
+  if (
+    rings.emit(
+      thirdPerson ? diver : camera.position,
+      camera.getWorldDirection(ringDirection),
+    ) &&
+    audible
+  )
+    sound?.ring();
+};
 let nextSweep = 0;
 $("push").onclick = () => {
   if (aboard || panel || jumping) return;
   if (surge.push(elapsed, diver, heading, pitch)) {
     nextSweep = elapsed + 0.34;
+    rings.push(diver, camera.getWorldDirection(ringDirection));
     if (audible) sound?.push();
   }
 };
@@ -342,6 +364,15 @@ const testPos = new T.Vector3(),
   safeCam = new T.Vector3(),
   probe = new T.Vector3();
 const clearLead = createChaseClearance();
+const placeChase = createChaseOrbit((point) => {
+  probe.copy(point);
+  collide(probe);
+  return (
+    (point.y > -1.96 && nav.underHull(point.x, point.z)) ||
+    point.y < floor(point.x, point.z) + 0.35 ||
+    probe.distanceToSquared(point) > 0.0001
+  );
+});
 const speeds = [1, 2, 4, 8];
 const modes = ["High", "Ultra", "Performance"];
 let quality = "High";
@@ -578,7 +609,9 @@ async function buildScene(next, fromBoat, shared) {
     26,
   );
   collide = createLandmarks(scene, site, floor, generator(911));
-  if (![9, 10, 11, 40, 44].includes(site.index))
+  if ([9, 10, 11, 40, 44].includes(site.index))
+    finishWreck(scene, site.index, surfaces);
+  else
     scene.traverse((o) => {
       if (o.material?.map) cover(o.material, surfaces, false, site.index);
     });
@@ -603,7 +636,12 @@ async function buildScene(next, fromBoat, shared) {
   }
   jellies = createJellies(scene, site, floor);
   await stage("Preparing reef formations", 59);
-  const outcrops = createOutcrops(scene, site.index, surfaces);
+  const outcrops = createOutcrops(
+    scene,
+    site.index,
+    surfaces,
+    site.terrainFrame,
+  );
   scene.userData.outcrops = outcrops;
   macro = createMacro(scene, site, floor, outcrops?.reserve);
   await stage("Preparing the boat", 63);
@@ -617,7 +655,9 @@ async function buildScene(next, fromBoat, shared) {
   pilot = createAutopilot(party, swimmer);
   divers = createDivers(scene, site, floor, collide);
   dress(divers);
+  scooter = createScooter(scene);
   water = createWater(scene, site, renderer);
+  rings = createBubbleRings(scene);
   displayMaterials(scene);
   await stage("Drawing the local chart", 72);
   chart = makeChart(
@@ -705,9 +745,20 @@ async function buildScene(next, fromBoat, shared) {
   bajaAnimals?.(fishTime, camera, settings.fish / 100);
   // Prime the rock meshes even at a deep site where the entry view
   // cannot see the reef. Keep the actual scene for the warm-up draw.
-  const renderEntry = () => drawScene(scene, camera, quality);
+  scooter.update(
+    camera,
+    camera.position,
+    -camera.rotation.y,
+    camera.rotation.x,
+    false,
+    { scooter: 1 },
+    0,
+  );
+  const renderEntry = () =>
+    preloadWreck(scene, () => drawScene(scene, camera, quality));
   if (outcrops) outcrops.preload(renderEntry);
   else renderEntry();
+  scooter.body.visible = false;
   scene.userData.diveLamp.body.visible = false;
   // The downward chase view skipped the refraction pass. Also prepare
   // the first-person view of the hull and shore through the waterline.
@@ -844,8 +895,13 @@ function move(dt) {
     key("KeyQ") -
     key("ArrowDown") -
     key("ControlLeft");
-  const fast = key("ShiftLeft") || key("ShiftRight");
-  const pace = fast ? Math.max(10, multiplier * 2) : multiplier;
+  const powered =
+    !!(key("ShiftLeft") || key("ShiftRight")) &&
+    diver.y < -0.14 &&
+    !jumping &&
+    !macroMode &&
+    !hookRig.attached &&
+    !divers.regulatorOut;
   const old = testPos.copy(diver);
   swimmer.step(
     diver,
@@ -855,17 +911,18 @@ function move(dt) {
     forward,
     side,
     lift,
-    pace,
+    multiplier,
     current,
     settings.buoyancy * 0.01,
     macroMode ? 0.09 : 1,
+    powered,
   );
   hookRig.constrain(diver, velocity);
   party.team.resolveContact(diver, old, swimmer, dt);
   // Ignore the surface cap. It is a waterline, never an impact.
   wanted.copy(diver);
   wanted.y = Math.min(0.22, wanted.y);
-  nav.clearHull(diver, old, dt, pace);
+  nav.clearHull(diver, old, dt, powered ? 1 : multiplier);
   if (
     Math.max(Math.abs(diver.x), Math.abs(diver.z)) > nav.bound + 18 ||
     site.coastBlocked(diver.x, diver.z, 0.5)
@@ -1010,6 +1067,7 @@ $("hook").onclick = () => {
   } else menu("map");
 };
 function board() {
+  scooter.body.visible = false;
   hookRig?.release();
   stopTour();
   surge?.reset();
@@ -1411,6 +1469,7 @@ function anglesAndWater() {
   drawScene(scene, camera, quality);
 }
 function frame(dt, background = false) {
+  rings.update(dt, current);
   if (!background && audible && sound)
     sound.mix(
       aboard || diver.y > 0,
@@ -1444,6 +1503,8 @@ function frame(dt, background = false) {
         "KeyQ",
         "KeyE",
         "ControlLeft",
+        "ShiftLeft",
+        "ShiftRight",
         "ArrowUp",
         "ArrowDown",
       ].some(held))
@@ -1570,20 +1631,9 @@ function frame(dt, background = false) {
         safeCam.z = projection * s + along * c;
       }
     }
-    if (!surfaceMode) safeCam.y = Math.min(safeCam.y, -diver.y - 0.13);
-    else safeCam.y = Math.max(0.78, safeCam.y);
-    for (let i = 1; i <= 19; i++) {
-      testPos.copy(diver).addScaledVector(safeCam, i / 19);
-      probe.copy(testPos);
-      collide(probe);
-      if (
-        (testPos.y > -1.96 && nav.underHull(testPos.x, testPos.z)) ||
-        testPos.y < floor(testPos.x, testPos.z) + 0.35 ||
-        probe.distanceToSquared(testPos) > 0.0001
-      )
-        break;
-      camera.position.copy(testPos);
-    }
+    if (surfaceMode) safeCam.y = Math.max(0.78, safeCam.y);
+    const swing = placeChase(camera.position, diver, safeCam, swimmer, dt);
+    lookAhead -= Math.sin(swing) ** 2;
     if (!surfaceMode)
       clearLead(
         camera.position,
@@ -1592,7 +1642,7 @@ function frame(dt, background = false) {
         party.states[0],
         dt,
       );
-    if (camera.position.distanceTo(diver) < 1.6) {
+    if (!clearsKick(camera.position, diver, swimmer)) {
       camera.position.copy(diver);
       showPlayer = false;
     } else {
@@ -1653,6 +1703,11 @@ function frame(dt, background = false) {
               " m",
       );
     hide("push", jumping > 0);
+    hide("bubbleRing", jumping > 0 || surfaceMode);
+    hide(
+      "scooter",
+      jumping > 0 || surfaceMode || macroMode || hookRig.attached,
+    );
     if (hookRig.points.length && !jumping) {
       const { distance, ready } = hookRig.nearest(diver);
       const hook = $("hook");
@@ -1711,6 +1766,16 @@ function frame(dt, background = false) {
     current,
     camera,
   );
+  scooter.update(
+    camera,
+    diver,
+    swimmer.heading,
+    swimmer.pitch,
+    showPlayer,
+    swimmer.stroke,
+    dt,
+    !jumping && !surfaceMode && !macroMode,
+  );
   if (divers.regulatorOut && surfaceMode) divers.recoverRegulator();
   if (
     $("regulator").getAttribute("aria-pressed") !== String(divers.regulatorOut)
@@ -1729,6 +1794,8 @@ function frame(dt, background = false) {
     macroMode,
     beam ? inspect.aim(camera, floor, macroMode, showPlayer) : null,
   );
+  if (!showPlayer && scooter.body.visible)
+    scene.userData.diveLamp.body.visible = false;
   water(worldTime, camera, beam, settings, drift);
   coral(camera, elapsed, current);
   fishTime += dt;
@@ -2863,6 +2930,7 @@ window.onkeydown = (e) => {
       return;
     }
     if (e.code === "KeyX") $(aboard ? "anchor" : "push").click();
+    if (!aboard && e.code === "Period") $("bubbleRing").click();
     if (!aboard && e.code === "KeyN") $("regulator").click();
     if (!aboard && e.code === "KeyU") $("mask").click();
     if (aboard && e.code === "KeyK") $("dock").click();

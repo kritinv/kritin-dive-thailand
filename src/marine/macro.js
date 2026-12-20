@@ -311,10 +311,14 @@ function populate(scene, site, floor) {
         break;
     }
   }
+  // Young colonies now occupy many of the once-bare pockets. Try more
+  // positions on crowded reefs, keeping the animal budget and all clearance
+  // checks unchanged. This runs once on load, never during a dive.
+  const attempts = scene.userData.colonies?.some((c) => c.juvenile) ? 22 : 12;
   for (const [x, z, rx, rz] of site.reefs) {
     const count = Math.min(18, Math.ceil(rx * rz * 0.046));
     for (let i = 0; i < count; i++) {
-      for (let j = 0; j < 12; j++) {
+      for (let j = 0; j < attempts; j++) {
         const a = tau * rng(),
           r = 0.92 * Math.sqrt(rng());
         if (

@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
     />
-    <title>Kritin Dive · 34</title>
+    <title>Kritin Dive · 35</title>
     <style>
       /* STYLE */
     </style>
@@ -18,18 +18,22 @@
       <div id="maskRim" hidden aria-hidden="true">
         <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
           <defs>
-            <path id="aperture" fill-rule="evenodd" d="
+            <path
+              id="aperture"
+              fill-rule="evenodd"
+              d="
               M -80 -80 H 1680 V 980 H -80 Z
               M 800 4 C 991 -14 1278 -26 1444 14 Q 1567 45 1594 208
               C 1620 373 1612 675 1544 794 Q 1482 907 1271 912
               C 1056 916 970 916 881 863 Q 800 807 719 863
               C 630 916 544 916 329 912 Q 118 907 56 794
               C -12 675 -20 373 6 208 Q 33 45 156 14
-              C 322 -26 609 -14 800 4 Z"/>
+              C 322 -26 609 -14 800 4 Z"
+            />
           </defs>
-          <use href="#aperture" class="maskSeal"/>
-          <use href="#aperture" class="maskLip"/>
-          <use href="#aperture" class="maskEdge"/>
+          <use href="#aperture" class="maskSeal" />
+          <use href="#aperture" class="maskLip" />
+          <use href="#aperture" class="maskEdge" />
         </svg>
       </div>
       <div id="wetLens" hidden aria-hidden="true"></div>
@@ -204,7 +208,21 @@
             <button class="hintRow" id="hintView" title="Switch perspective">
               View <kbd>Space</kbd>
             </button>
-            <span class="hintRow">Boost <kbd>Shift</kbd></span>
+            <button
+              id="scooter"
+              data-key="ShiftLeft"
+              title="Hold to ride the dive scooter. W adds power, S brakes."
+              aria-keyshortcuts="Shift"
+            >
+              Scooter <kbd>Shift</kbd>
+            </button>
+            <button
+              id="bubbleRing"
+              title="Blow a bubble ring. Push through it with X."
+              aria-keyshortcuts="."
+            >
+              Bubble ring <kbd>.</kbd>
+            </button>
             <button
               id="hook"
               hidden

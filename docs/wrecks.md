@@ -4,6 +4,10 @@ The models use metres. The room layouts, openings, levels of decay, fittings and
 
 The film links below point to frames identified in the project's earlier [Gulf](references-gulf.md), [Andaman](references-andaman.md) and [Hardeep](hardeep.md) reviews. They document visual cues. Dimensions and habitat descriptions come from the individual site accounts. The game generates the textures and models locally.
 
+## How marine growth is placed
+
+The game samples each hull's actual triangles at load time. Groups of low crust, hollow tubes and branching colonies follow exposed faces and the edges of plates. Shaded pits, shell openings, streaks and flaking paint add finer relief. The same branching texture extends over hand-placed sponges and fittings. The hull controls collision. Decorative colonies cannot trap a player passing through an opening. Individual organisms, their colours, the plate seams and the degree of decay are visual estimates. None of these changes increases a map rating.
+
 ## 9 · King Cruiser
 
 - [Phuket 101](https://www.phuket101.net/the-king-cruiser-wreck/) describes the ferry's collapse, three exposed toilets near 23 m, car wheels and surviving passenger seating. The model places a broken section of washroom on a shelf near the stern.
@@ -27,3 +31,7 @@ The film links below point to frames identified in the project's earlier [Gulf](
 - [Thai Scuba's reconstruction](https://thai-scuba.com/wp/project/suddhadib-resurrection/) and [survey gallery](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) informed the starboard-side resting position, shaft and exposed frames.
 - [Thai Wreck Diver's photographs](https://thaiwreckdiver.com/hardeep_wreck/) informed the contrast between the dark interior, pale growth on the machinery and the light through the broken hull.
 - [Film, 1:22](https://www.youtube.com/watch?v=xuRB2rVYAqM&t=82s) informed the peach and red growth on supports. See the [dedicated Hardeep notes](hardeep.md) for the buoy, seabed remains, engine-room openings and fish.
+
+## 44 · Twin Ships
+
+[Dream Team Divers](https://www.dreamteamdivers.com/dive-sites/t94%26t95) describes both upright patrol boats, coral growth and encrusting life. The [Samae San notes](samae-san.md) document the shell beds and the limits of the available imagery. The game gives T94 and T95 smaller, sparser colonies than Hardeep and keeps their numbers and bridge openings clear. Those relative densities are artistic estimates.

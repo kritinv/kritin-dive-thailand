@@ -54,6 +54,6 @@ The guides identify a shark-watching corner and a deep north wall. Only the firs
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. [Meridis](https://www.meridis.de/en/diving-gb/cocogiri/dive-spots_dhonveli-gb) describes sharks passing the channel entrance on the incoming tide. The model leaves gaps along the wall.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#central-atolls) counts **16,286 swimmers**, **145 macro animals** and **9,967 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#central-atolls) counts **16,318 swimmers**, **154 macro animals** and **12,010 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is soft coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Guide descriptions cannot establish local abundance, precise geometry or a typical day's visibility.
 
 [Regional studies](README.md#regional-references) · [Open questions](../../review-queue.md) · [How to update this record](../README.md#updating-the-records)

@@ -4854,7 +4854,9 @@ kbd {
   #touch #depthPad :is(#up, #down, #sitesKey, #chartKey, #return) {
     display: none;
   }
-  #touch #depthPad :is(.hintRow, #push, #hintView, #hook) {
+  #touch
+    #depthPad
+    :is(.hintRow, #push, #hintView, #hook, #scooter, #bubbleRing) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -4869,14 +4871,16 @@ kbd {
     height: 33px;
     white-space: nowrap;
   }
-  #touch #depthPad button:is(#push, #hintView, #hook) {
+  #touch #depthPad button:is(#push, #hintView, #hook, #scooter, #bubbleRing) {
     pointer-events: auto;
     cursor: pointer;
   }
-  #touch #depthPad button:is(#push, #hintView, #hook):hover {
+  #touch
+    #depthPad
+    button:is(#push, #hintView, #hook, #scooter, #bubbleRing):hover {
     color: #90ffe7;
   }
-  #touch #depthPad :is(.hintRow, #push, #hook) kbd {
+  #touch #depthPad :is(.hintRow, #push, #hook, #scooter, #bubbleRing) kbd {
     display: inline-flex;
     justify-content: center;
     align-items: center;

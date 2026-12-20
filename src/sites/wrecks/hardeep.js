@@ -633,6 +633,19 @@ function fouling({ decor, solid, random }, { pipe }) {
         r * (0.49 + 0.37 * random()),
         r * (1 + random()),
       );
+    // Break the rounded silhouette into joined lobes. Sample before
+    // rotation so duplicated vertices on adjacent faces stay welded.
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i),
+        y = pos.getY(i),
+        z = pos.getZ(i);
+      const lobe =
+        1 +
+        0.18 * sin((4.4 * x) / r + p.z) * cos((5.1 * z) / r - p.x) +
+        0.105 * cos((5.6 * y) / r + (3 * x) / r);
+      pos.setXYZ(i, x * lobe, y * lobe, z * lobe);
+    }
     g.rotateZ(random() * PI);
     g.rotateY(random() * PI);
     g.translate(p.x, p.y, p.z);

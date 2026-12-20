@@ -111,7 +111,9 @@ Open [the region map](http://127.0.0.1:4179/?scene=regions) or use an exact site
 | Flood and clear the mask | U, then U to drain it |
 | Hardeep descent line, wartime remnants and ray | 7, 8 and 9 |
 | Ran Ped western garden, arch, fan wall and black coral thicket | 6, 7, 8 and 9 |
-| Change speed | R cycles 1×, 2×, 4× and 8×. Hold Shift for 10× travel or 16× at the fastest setting |
+| Change swim speed | R cycles 1×, 2×, 4× and 8× |
+| Dive scooter | Hold Shift underwater to deploy. Steer by looking around, add power with W and brake with S. Release Shift to stow it. |
+| Bubble rings | Press . underwater to blow a ring. Push through it with X to scatter the bubbles. |
 | Share this spot | Y or Copy dive link |
 | Set wildlife, month, density, water clarity, current, buoyancy and light | F |
 | Site selector, map preview and interactive map | M, hold Tab and T |

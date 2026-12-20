@@ -1,3 +1,4 @@
+import { fillReef } from "./juvenile-colonies.js";
 import { magnificentBed } from "./forms/carpet-anemone.js";
 import { fireCoral } from "./forms/fire-coral.js";
 import { blackCoral, southernThicket } from "./forms/black-coral.js";
@@ -734,6 +735,11 @@ function tissue(shader, kind) {
       float raised=smoothstep(.57,.90,cups.r);
       float hollow=1.-smoothstep(.12,.37,cups.r);
       tissueHeight+=.22*raised-.16*hollow+.12*(fine.g-.5);
+      // Broken mineral bands follow the plate instead of a world axis.
+      float bandPhase=phaseUv.y*82.+2.91*clouds.r+1.36*speck.g;
+      float rings=(1.-smoothstep(.48,2.7,fwidth(bandPhase)))*sin(bandPhase);
+      diffuseColor.rgb*=1.+rings*.107;
+      tissueHeight+=.083*rings;
       diffuseColor.rgb*=vec3(1.)+vec3(.18,.23,.21)*raised-.32*hollow;
       `,
       acropora: `
@@ -756,6 +762,14 @@ function tissue(shader, kind) {
       float fringe=smoothstep(.33,.76,speck.r+.31*(clouds.g-.5))*openBud;
       diffuseColor.rgb*=vec3(.73,.69,.72)+.49*flower+.45*(cups.a-.45)+fringe*.29;
       tissueHeight+=.32*flower+.22*(cups.a-.42)+.28*fringe;
+      // Mottled stalks with pale, translucent tips. Keep the colour
+      // variation attached to each moving branch rather than the camera.
+      float blush=smoothstep(.28,.75,.52*clouds.r+.48*speck.b+.23*(colonySeed-.5));
+      diffuseColor.rgb*=mix(vec3(.82,.76,1.09),vec3(1.13,.91,.89),blush);
+      diffuseColor.rgb+=vec3(.081,.063,.051)*(.3+blush)*(1.-openBud);
+      float floret=smoothstep(.25,.73,.62*fine.r+.38*speck.g);
+      tissueHeight+=openBud*(floret-.5)*.19;
+      diffuseColor.rgb*=1.+openBud*(floret-.41)*.56;
       `,
       platygyra: `
       vec3 valley=vec3(.67,1.38,1.04), wall=vec3(1.26,.92,.71);
@@ -895,6 +909,19 @@ function tissue(shader, kind) {
         float rim=1.-smoothstep(.019,edge+.058,abs(dist-rad));
         float pupil=1.-smoothstep(.044,.166+edge,dist);
         float septa=cos(atan(unit.y,unit.x+.00001)*${kind === "soft" ? "8." : "12."})*(1.-smoothstep(.021,.123,footprint));
+        ${
+          kind === "soft"
+            ? `
+        // Eight lobes extend out from each resolved cup. Broader bands
+        // of pigment take over when individual pinnules become subpixel.
+        float rays=.5+.5*septa;
+        float petals=smoothstep(.07,.16,dist)*(1.-smoothstep(.24,.42,dist-.11*rays));
+        float bloom=petals*rays*rays*resolve*openBud;
+        tissueHeight+=bloom*.29;
+        diffuseColor.rgb+=bloom*vec3(.35,.27,.205);
+        `
+            : ""
+        }
         float cup=(rim*(.61+.38*septa)-pupil)*resolve*(.46+.49*edgeStain);
         tissueHeight+=.26*cup;
         diffuseColor.rgb*=1.+.48*cup;
@@ -943,7 +970,8 @@ function tissue(shader, kind) {
       float detT=dot(tx,by);
       float relief=${kind === "acropora" || kind === "stone" ? ".0021" : ".0046"}*tissueHeight+.0004*fine.a;
       vec3 slope=dFdx(relief)*by+dFdy(relief)*bx;
-      normal=normalize(normal-sign(detT)*slope/max(1.e-8,abs(detT)));
+      slope*=sign(detT)/max(1.e-8,abs(detT));
+      normal=normalize(normal-slope*inversesqrt(1.+.64*dot(slope,slope)));
     `,
       );
 }
@@ -1360,6 +1388,7 @@ export function createCoral(scene, site, floor, random) {
     local.finish(colonies[i], true);
   if (site.index === 41)
     southernThicket(floor, colonies, types.push(blackCoral) - 1);
+  fillReef(site, floor, colonies, freeCount, types);
   scene.userData.colonies = colonies;
   scene.userData.anemones = colonies
     .filter((c) => c.speciesIndex === 5 && c.scale > 0.8)
@@ -1568,7 +1597,8 @@ export function createCoral(scene, site, floor, random) {
       .applyMatrix4(c.transform);
     bounds.center.toArray(spheres, i * 5);
     spheres[i * 5 + 3] = bounds.radius;
-    spheres[i * 5 + 4] = 1 / Math.max(c.crust ? 0.09 : 0.48, c.scale * c.scale);
+    spheres[i * 5 + 4] =
+      1 / Math.max(c.crust || c.juvenile ? 0.09 : 0.48, c.scale * c.scale);
   }
   const visible = [];
   function draw(colony, level, coverage) {

@@ -49,6 +49,8 @@ export function createSwimmer(breathOffset = 0) {
     upright: 0,
     vent: 0,
     breath: 0,
+    scooter: 0,
+    throttle: 0,
   };
   let yaw = 0,
     trim = 0,
@@ -78,7 +80,24 @@ export function createSwimmer(breathOffset = 0) {
     current,
     drift = 0,
     breathScale = 1,
+    powered = false,
   ) {
+    // The scooter has its own throttle. Extending the arm takes time,
+    // and releasing the trigger leaves the diver's momentum intact.
+    if (powered || stroke.scooter) {
+      stroke.scooter = lerp(
+        stroke.scooter,
+        powered ? 1 : 0,
+        1 - exp(-dt * (powered ? 4.6 : 5.5)),
+      );
+      if (!powered && stroke.scooter < 0.001) stroke.scooter = 0;
+    }
+    if (powered) pace = 1;
+    const fins = 1 - stroke.scooter;
+    const throttle = powered
+      ? (3.2 + 0.6 * clamp(forward, 0, 1)) * clamp(1 + forward, 0, 1)
+      : 0;
+    stroke.throttle = clamp(throttle / 3.8, 0, 1);
     const error = atan2(sin(heading - yaw), cos(heading - yaw));
     const desired = clamp(4.2 * error, -1.46, 1.46);
     omega = lerp(omega, desired, 1 - exp(-11 * dt));
@@ -87,18 +106,22 @@ export function createSwimmer(breathOffset = 0) {
     const surface = smoothstep(position.y, -0.81, 0.05);
     const a = smoothstep(abs(pitch), 0.11, 0.48) * pitch;
     const incline = pitch > -0.2 ? a * (1 - surface) : a;
-    const vertical = clamp(lift || sin(incline) * forward, -1, 1);
+    const vertical = clamp(
+      lift || sin(incline) * (powered ? throttle : forward),
+      -1,
+      1,
+    );
     const longitudinal = forward * (lift ? 1 : cos(incline));
     const norm = Math.max(1, Math.hypot(longitudinal, side, vertical));
-    const f = longitudinal / norm,
-      s = side / norm,
-      h = vertical / norm;
+    const f = (longitudinal / norm) * fins,
+      s = (side / norm) * fins,
+      h = powered ? vertical * stroke.scooter : vertical / norm;
     const blend = 1 - exp(-dt * 6.5);
     const oldForward = stroke.forward;
     stroke.forward = lerp(stroke.forward, f, blend);
     stroke.side = lerp(stroke.side, s, blend);
     stroke.lift = lerp(stroke.lift, h, blend);
-    stroke.turn = lerp(stroke.turn, omega / 1.46, blend);
+    stroke.turn = lerp(stroke.turn, (omega / 1.46) * fins, blend);
     stroke.look = lerp(stroke.look, clamp(error, -0.68, 0.68), blend);
     const reverse = Math.max(0, -stroke.forward);
     const effort = Math.min(
@@ -125,6 +148,7 @@ export function createSwimmer(breathOffset = 0) {
     // Keep the transition continuous as a diver moves away from the line.
     const strokePlane = Math.hypot(stroke.forward, 0.61 * stroke.side);
     const feetFirst =
+      fins *
       smoothstep(abs(lift), 0.17, 0.64) *
       (1 - smoothstep(strokePlane, 0.16, 0.61));
     const swimmingAngle = clamp(
@@ -153,10 +177,10 @@ export function createSwimmer(breathOffset = 0) {
       clamp(pitch - trim, -0.52 - 0.63 * stroke.upright, 0.53),
       blend,
     );
-    // Shed speed above the ordinary cruising range when boost ends.
-    // Normal braking and gliding below that range stay fin-driven.
+    // Changing swim speed can leave excess velocity. Let the scooter
+    // coast down under drag before reapplying this limit.
     const speed = Math.hypot(velocity.x, velocity.z);
-    if (speed > 1.8 * pace) {
+    if (!stroke.scooter && speed > 1.8 * pace) {
       const drag = (1 - (1.8 * pace) / speed) * (1 - exp(-dt * 9));
       velocity.x *= 1 - drag;
       velocity.z *= 1 - drag;
@@ -171,31 +195,50 @@ export function createSwimmer(breathOffset = 0) {
     stroke.glide = lerp(stroke.glide, glide, 1 - exp(-dt * 7.5));
     const bank = (omega / 1.46) * clamp(along, -1, 1);
     stroke.bank = lerp(stroke.bank, bank, 1 - exp(-dt * 4.4));
-    const power = (frogPower(stroke.phase) * 2) / (releaseAt - catchAt);
-    // Small station-keeping corrections use shorter ankle strokes. A
-    // helicopter turn keeps one blade working while the other recovers.
-    const full = smoothstep(abs(f), 0.12, 0.62) * (1 - 0.68 * steering);
-    const surge = propel(
-      along,
-      f * pace * (f < 0 ? 0.46 : 0.92),
-      lerp(1, power, full * full),
-      lerp(1.46, 0.39, full) * tempo,
-      dt,
-    );
-    const sway = propel(
-      across,
-      s * pace * 0.52,
-      1 + 0.79 * sin(stroke.phase),
-      1.88 * tempo,
-      dt,
-    );
+    let surge, sway;
+    if (powered) {
+      // Steer a little ahead of the shoulders. A sharp look back cannot
+      // turn the thrust through 180 degrees in one frame. S brakes the tow.
+      const aim = clamp(error, -0.26, 0.26);
+      const pull = throttle * stroke.scooter * (lift ? 0.94 : cos(incline));
+      surge = lerp(
+        along,
+        pull * cos(aim),
+        1 - exp(-dt * (forward < 0 ? 4.2 : 1.9)),
+      );
+      sway = lerp(
+        across,
+        pull * sin(aim) + 0.41 * clamp(side, -1, 1),
+        1 - exp(-dt * 3.1),
+      );
+    } else {
+      const power = (frogPower(stroke.phase) * 2) / (releaseAt - catchAt);
+      // Small station-keeping corrections use shorter ankle strokes. A
+      // helicopter turn keeps one blade working while the other recovers.
+      const full = smoothstep(abs(f), 0.12, 0.62) * (1 - 0.68 * steering);
+      surge = propel(
+        along,
+        f * pace * (f < 0 ? 0.46 : 0.92),
+        lerp(1, power, full * full),
+        lerp(1.46, 0.39, full) * tempo,
+        dt,
+      );
+      sway = propel(
+        across,
+        s * pace * 0.52,
+        1 + 0.79 * sin(stroke.phase),
+        1.88 * tempo,
+        dt,
+      );
+    }
     // Limit the resultant acceleration when loading both the side and
     // forward faces during a turn or a sudden reversal.
     const dx = sin(yaw) * surge + cos(yaw) * sway - velocity.x;
     const dz = -cos(yaw) * surge + sin(yaw) * sway - velocity.z;
+    const acceleration = powered && forward < 0 ? 5 : 3.25 * pace * tempo;
     const scale = Math.min(
       1,
-      (dt * (3.25 * pace * tempo)) / Math.max(1e-8, Math.hypot(dx, dz)),
+      (dt * acceleration) / Math.max(1e-8, Math.hypot(dx, dz)),
     );
     velocity.x += dx * scale;
     velocity.z += dz * scale;
