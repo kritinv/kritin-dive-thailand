@@ -1,3 +1,4 @@
+import { magnificentBed } from "./forms/carpet-anemone.js";
 import { fireCoral } from "./forms/fire-coral.js";
 import { blackCoral, southernThicket } from "./forms/black-coral.js";
 import { reefContact } from "../../controls/reef-contact.js";
@@ -949,9 +950,19 @@ function tissue(shader, kind) {
 
 // The roots stay anchored. The current moves the crown, then ripples
 // travel through the tentacles with slight differences between neighbours.
-function addCurrent(material, seconds, flow, kind, lavender = false) {
+function addCurrent(
+  material,
+  seconds,
+  flow,
+  kind,
+  lavender = false,
+  magnificent = false,
+) {
   material.customProgramCacheKey = () =>
-    "reef-" + kind + (lavender ? "-lilac" : "");
+    "reef-" +
+    kind +
+    (lavender ? "-lilac" : "") +
+    (magnificent ? "-magnifica" : "");
   material.onBeforeCompile = (shader) => {
     shader.uniforms.reefTime = seconds;
     shader.uniforms.reefFlow = flow;
@@ -969,7 +980,7 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
     let bend = "";
     if (kind === "anemone") {
       shader.vertexShader =
-        "attribute vec4 strand; varying float rim; varying float filament; varying float ripple;\n" +
+        "attribute vec4 strand; varying float rim; varying float filament; varying float ripple; varying float pigment;\n" +
         shader.vertexShader.replace(
           "#include <beginnormal_vertex>",
           `
@@ -979,6 +990,7 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         // Negative values fade the carpet into the smooth column.
         filament=rim==0. ? smoothstep(.04,.81,normal.y)-1. : 1.;
         ripple=phase;
+        pigment=fract(dot(instanceMatrix[3].xyz,vec3(.717,.13,.427)));
         vec3 offset=vec3(0.);
         if (rim!=0.) {
           float s=.955*min(uv.x,1.);
@@ -1017,7 +1029,7 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         );
       bend = "transformed+=offset;";
       shader.fragmentShader =
-        "varying float rim; varying float filament; varying float ripple;\n" +
+        "varying float rim; varying float filament; varying float ripple; varying float pigment;\n" +
         shader.fragmentShader
           .replace(
             "#include <map_fragment>",
@@ -1029,6 +1041,10 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
             ? vec2(.24*min(vMapUv.x,1.)+.009*dome,vMapUv.y+.009*rim)
             : vMapUv+.014*vec2(sin(ripple+17.*vMapUv.y),cos(ripple-16.*vMapUv.x));
           vec4 fibers=texture2D(map,st);
+          // A whole colony shares its pigment. Fine flecking, translucent
+          // margins and the start of the pale terminal band vary per strand.
+          float lilac=${magnificent ? "smoothstep(.46,.87,pigment)" : lavender ? ".95" : ".0"};
+          float rose=${magnificent ? "1.-smoothstep(.06,.31,pigment)" : ".0"};
           if(filament<.5){
             vec3 column=vec3(.69,.46,.54)*(.94+.18*fibers.r);
             diffuseColor.rgb*=mix(column,vec3(.112+fibers.r*1.95),1.+filament);
@@ -1040,15 +1056,28 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
             `
         #include <color_fragment>
         if(filament>.5){
-          vec3 tip=${lavender ? "vec3(1.48,1.12,2.22)" : "vec3(1.84,1.55,1.21)"};
+          vec3 tip=mix(vec3(1.36,1.19,.92),vec3(1.02,.72,1.54),lilac);
+          tip=mix(tip,vec3(1.43,.68,.68),rose);
           float flush=fract(vMapUv.y*7.83);
-          float cap=smoothstep(.73+.19*flush,1.,vMapUv.x);
+          float band=vMapUv.x-(.77+.165*flush);
+          float cap=smoothstep(-.03,.066,band);
           float glint=max(0.,1.-abs(rim+.34)*3.7);
-          float tipTint=.11+.46*flush;
-          diffuseColor.rgb=mix(diffuseColor.rgb,tip,cap*tipTint);
-          diffuseColor.rgb*=1.09-.36*rim*rim+.25*(fibers.r-.38);
-          diffuseColor.rgb+=tip*(.023+.09*cap)*(glint*glint+.68*fibers.g);
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.84,.69,1.13),lilac*.76);
+          diffuseColor.rgb*=1.-.16*(1.-smoothstep(.0,.064,abs(band+.026)));
+          diffuseColor.rgb=mix(diffuseColor.rgb,tip,cap*(.085+.31*flush));
+          diffuseColor.rgb*=1.05-.29*rim*rim+.29*(fibers.r-.38);
+          diffuseColor.rgb+=tip*(.018+.048*cap)*(glint*glint+.77*fibers.g);
         } else {
+          ${
+            magnificent
+              ? `
+          vec3 skirt=mix(vec3(.26,.078,.041),vec3(.34,.03,.235),lilac);
+          skirt=mix(skirt,vec3(.4,.044,.07),rose);
+          diffuseColor.rgb=mix(diffuseColor.rgb,skirt*(.39+.39*fibers.r+.7*vColor.g),
+            .86*smoothstep(.15,.8,-filament));
+          `
+              : ""
+          }
           diffuseColor.rgb+=vec3(.5,.53,.42)*fibers.g*smoothstep(.21,1.,vColor.g*5.)*(1.+filament);
         }
       `,
@@ -1061,9 +1090,11 @@ function addCurrent(material, seconds, flow, kind, lavender = false) {
         // the ribbon, including the hemisphere at its end.
         vec2 stX=dFdx(st),stY=dFdy(st);
         vec3 dx=-dFdx(vViewPosition),dy=-dFdy(vViewPosition);
+        vec2 seam=vec2(dFdx(rim),dFdy(rim));
         if(filament>.5){
           float edge=1.-sqrt(max(0.,1.-rim*rim-dome*dome));
-          normal=normalize(normal-.52*edge*normalize(vViewPosition));
+          vec2 across=seam*inversesqrt(max(1.e-9,dot(seam,seam)));
+          normal=normalize(normal+.31*rim*vec3(across,0.)-.46*edge*normalize(vViewPosition));
         } else {
           // Convert the disc's UV slopes to view space. Fade out at
           // the column where the short tentacles stop.
@@ -1408,6 +1439,7 @@ export function createCoral(scene, site, floor, random) {
     flow,
     "anemone",
     site.index === 12 || site.index === 18 || site.index === 24,
+    magnificentBed(site.index),
   );
   addCurrent(materials.get(seaWhip), seconds, flow, "whip");
   addCurrent(materials.get(softCoral), seconds, flow, "soft");

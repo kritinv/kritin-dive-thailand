@@ -9,14 +9,17 @@ export const whiteEyedMoray = {
   build: moray,
   bend: morayStroke,
   paint: morayPaint(`
-  float d=length(p.xy-vec2(.431,.061));
-  paint=mix(paint,vec3(.983,.969,.88),mark(.012,d));
-  paint*=1.-.92*mark(.005,d);
+  vec2 lens=(p.xy-vec2(.431,.061))/.0095;
+  float radius=length(lens);
+  paint=mix(vec3(.14,.098,.076),vec3(.954,.954,.907),mark(1.,radius));
+  paint*=.94+.06*sin(38.*atan(lens.y,lens.x));
+  paint*=1.-.951*mark(.429,radius);
+  paint=mix(paint,vec3(1.),mark(.115,length(lens-vec2(.18,.25))));
 `),
   den: true,
   motions(site, floor, anchors, reef) {
     if (site.sea === "Andaman Sea" || site.drift) return [];
-    const eels = crevices(site, floor, anchors, 0.78, reef);
+    const eels = crevices(site, floor, anchors, 0.59, reef);
     if (site.index === 44) {
       // A moray noses out from under the equipment locker aft in T95.
       eels.push((body, t, eye, gesture, i) => {

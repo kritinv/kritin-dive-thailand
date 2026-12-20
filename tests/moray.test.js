@@ -17,6 +17,74 @@ import malabar from "../src/marine/fish/regional/epinephelus-malabaricus.js";
 import { createMarineLife } from "../src/marine/fish/marine.js";
 import { likelihood } from "../src/ui/sightings.js";
 
+import { giantMoray } from "../src/marine/animals/giant-moray.js";
+import { whiteEyedMoray } from "../src/marine/animals/white-eyed-moray.js";
+import { animal } from "../src/marine/animals/shared/body.js";
+
+test("both morays keep their eye domes and jaw parts in one instanced body", () => {
+  for (const species of [giantMoray, whiteEyedMoray]) {
+    const scene = new Scene();
+    const mesh = animal(scene, species, 4);
+    assert.equal(scene.children.length, 1);
+    assert.equal(mesh.count, 4);
+    const { position, normal, limb } = mesh.geometry.attributes;
+    assert.ok(position.count < 4200);
+    assert.ok(position.array.every(Number.isFinite));
+    assert.ok(normal.array.every(Number.isFinite));
+    mesh.geometry.computeBoundingBox();
+    const { min, max } = mesh.geometry.boundingBox;
+    assert.ok(Math.abs(max.x - min.x - 1) < 0.005);
+    const eyes = [];
+    for (let i = 0; i < position.count; i++)
+      if (limb.getX(i) === 5) eyes.push(position.getZ(i));
+    assert.ok(Math.max(...eyes) > 0.037 && Math.min(...eyes) < -0.037);
+    assert.ok(Math.abs(Math.max(...eyes) + Math.min(...eyes)) < 1e-6);
+  }
+});
+
+test("every tooth starts in its own gum and curves back into the mouth", () => {
+  const teeth = (species) => {
+    const jaws = [],
+      heights = [];
+    species.build(
+      (part, axis, rings) => {
+        if (part < 2) jaws[part] = rings;
+        if (part !== 6 && part !== 7) return;
+        assert.equal(axis, "y");
+        const lower = part === 7;
+        const jaw = jaws[lower ? 1 : 0];
+        const [root, , tip] = lower ? rings : [...rings].reverse();
+        for (const [row, embedded] of [
+          [root, true],
+          [tip, false],
+        ]) {
+          const [y, hi, lo, , z] = row;
+          const x = (hi + lo) / 2;
+          const n = jaw.findIndex(([u]) => u >= x);
+          assert.ok(n > 0);
+          const a = jaw[n - 1],
+            b = jaw[n];
+          const t = (x - a[0]) / (b[0] - a[0]);
+          const [, top, bottom, width] = a.map((v, j) => v + (b[j] - v) * t);
+          const inside =
+            ((2 * y - top - bottom) / (top - bottom)) ** 2 + (z / width) ** 2;
+          assert.equal(inside < 1, embedded);
+        }
+        assert.ok(tip[1] + tip[2] < root[1] + root[2]);
+        const height = (tip[0] - root[0]) * (lower ? 1 : -1);
+        assert.ok(height > 0);
+        heights.push(height);
+      },
+      () => {},
+    );
+    return heights;
+  };
+  const cones = teeth(whiteEyedMoray);
+  const canines = teeth(giantMoray);
+  assert.ok(cones.length > canines.length);
+  assert.ok(Math.max(...canines) > Math.max(...cones) * 1.4);
+});
+
 test("Tachai morays occupy separate dens with clear views of the neck and moving jaws", () => {
   const site = sites.find((s) => s.index === 2);
   const scene = new Scene();

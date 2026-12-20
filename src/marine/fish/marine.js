@@ -1,3 +1,4 @@
+import { anemoneHomes } from "./anemone-homes.js";
 import { hammerheadPass } from "./species/scalloped-hammerhead.js";
 import { greyReef } from "./species/grey-reef-shark.js";
 import whitetip from "./guide/triaenodon-obesus.js";
@@ -93,6 +94,7 @@ import {
 } from "./schooling.js";
 import * as THREE from "three";
 import { generator } from "../../environment/terrain.js";
+import { nightHabit, exposedAtNight, findRoost } from "./night.js";
 
 const TAU = Math.PI * 2;
 const { sin, cos, min, max, hypot } = Math;
@@ -113,12 +115,15 @@ function effortBuffer(geometry, count) {
 function addAnemonefish(scene, clock, floor) {
   const tips = scene.userData.anemones;
   if (!tips?.length) return;
+  const homes = anemoneHomes(tips);
+  scene.userData.occupiedAnemones = homes.tips;
   const count = 96;
   const geometry = animalGeometry(anemonefish.build);
-  const beats = Float32Array.from({ length: count * 2 }, (_, i) =>
-    i % 2 ? i * 0.43 : TAU / anemonefish.period,
+  const beat = new THREE.InstancedBufferAttribute(
+    new Float32Array(count * 2),
+    2,
   );
-  geometry.setAttribute("beat", new THREE.InstancedBufferAttribute(beats, 2));
+  geometry.setAttribute("beat", beat.setUsage(THREE.DynamicDrawUsage));
   const effort = effortBuffer(geometry, count);
   const mesh = new THREE.InstancedMesh(
     geometry,
@@ -132,33 +137,77 @@ function addAnemonefish(scene, clock, floor) {
   const pose = new THREE.Object3D();
   return (eye, density) => {
     mesh.count = 0;
-    for (let i = 0; i < tips.length && mesh.count < count; i++) {
-      const tip = tips[i];
-      const range = eye.distanceToSquared(tip);
-      if (range > 95) continue;
-      const emerge = THREE.MathUtils.smoothstep(range, 0.24, 2);
-      for (let side = 0; side < 2; side++) {
-        const t = clock.value * (1.04 + side * 0.05) + i * 2.4 + side * Math.PI;
-        const phase = t + 0.58 * sin(t);
-        const radius = 0.063 + emerge * (0.093 + 0.029 * sin(phase * 2));
-        const x = tip.x + radius * sin(phase),
-          z = tip.z - radius * cos(phase);
-        const y = tip.y - 0.024 + emerge * (0.136 + 0.036 * cos(t * 2.4));
+    if (density <= 0) {
+      mesh.visible = false;
+      return;
+    }
+    const time = clock.value;
+    for (const home of homes.nearest(eye)) {
+      if (mesh.count >= count) break;
+      const { tip, phase } = home;
+      const between = time - home.visited;
+      const dt = between >= 0 && between < 0.25 ? between : 0;
+      const emerge = THREE.MathUtils.smoothstep(
+        eye.distanceToSquared(tip),
+        0.24,
+        2,
+      );
+      const track = (home.track ??= new Float32Array(16));
+      home.visited = time;
+      const c = cos(phase),
+        s = sin(phase);
+      for (let side = 0; side < 2 && mesh.count < count; side++) {
+        // Two territories on opposite flanks. Pause at the edge of cover,
+        // turn across the disc and dart back when a diver comes close.
+        const base = phase + side * 3.19;
+        const t = time * (1.19 + 0.14 * sin(base * 3.4)) + base;
+        const sweep = t + 0.64 * sin(t) + 0.31 * sin(t * 0.61 + base);
+        const reach = 0.038 + 0.127 * emerge;
+        const out =
+          (side ? -1 : 1) * reach * (0.76 + 0.32 * cos(sweep * 1.37 + base));
+        const across = reach * sin(sweep);
+        const x = tip.x + c * out - s * across;
+        const z = tip.z + s * out + c * across;
+        const y =
+          tip.y -
+          0.025 +
+          emerge * (0.152 + 0.037 * cos(2.1 * sweep) + 0.018 * sin(t * 0.79));
         if (y < floor(x, z) + 0.045 || y > -0.18) continue;
         pose.position.set(x, y, z);
+        const rate = (TAU / anemonefish.period) * (side ? 1.1 : 1);
+        const k = side * 8;
+        if (between !== 0) {
+          const dx = (side ? 1 : -1) * 0.438 * sin(sweep * 1.37 + base);
+          const dz = cos(sweep);
+          const yaw = Math.atan2(-s * dx - c * dz, c * dx - s * dz);
+          followVelocity(
+            track,
+            side,
+            pose.position,
+            dt,
+            0.19,
+            yaw,
+            0,
+            0,
+            1 - emerge,
+            0,
+            rate,
+          );
+        }
         pose.rotation.set(
-          0.12 * cos(phase),
-          -phase,
-          -0.13 * sin(t * 2.4),
+          0.062 * cos(t) - 0.18 * track[k + 6],
+          track[k + 3],
+          track[k + 4],
           "YZX",
         );
         pose.scale.setScalar(anemonefish.length * (side ? 0.74 : 1));
         pose.updateMatrix();
-        effort.setXY(mesh.count, 1 - emerge, 0.39 + 0.19 * sin(t));
+        beat.setXY(mesh.count, rate, base);
+        effort.setXYZ(mesh.count, track[k + 5], track[k + 6], track[k + 7]);
         mesh.setMatrixAt(mesh.count++, pose.matrix);
       }
     }
-    effort.needsUpdate = true;
+    beat.needsUpdate = effort.needsUpdate = true;
     mesh.count = Math.round(mesh.count * density);
     mesh.visible = mesh.count > 0;
     mesh.instanceMatrix.needsUpdate = true;
@@ -359,7 +408,7 @@ function writePose(out, i, position, size, bank, yaw, pitch) {
   out[i + 15] = 1;
 }
 
-export function createMarineLife(scene, site, floor, collide) {
+export function createMarineLife(scene, site, floor, collide, settings = {}) {
   const losin = site.index === 38 || site.index === 39;
   const defense = createDefense(floor, collide);
   const pacific = site.sea === "Gulf of California";
@@ -571,6 +620,7 @@ export function createMarineLife(scene, site, floor, collide) {
             ? 0.085
             : 0.17;
     schools.push({
+      nightHabit: nightHabit(species),
       response: reaction(species),
       losses: 0,
       schoolRadius: mesh.boundingSphere.radius,
@@ -2482,7 +2532,19 @@ export function createMarineLife(scene, site, floor, collide) {
         : 0;
     const { fish, visit, losses } = group;
     const remaining = max(0, (visit?.count() ?? fish.length) - losses);
-    return Math.round(remaining * density);
+    if (!settings.night || !group.nightHabit)
+      return Math.round(remaining * density);
+    if (!remaining || density <= 0) return 0;
+    // Solitary patrols fade out route by route instead of every jack
+    // disappearing at the midpoint of the wildlife slider.
+    if (group.nightHabit === "solitary")
+      return fish[0].phase < density * TAU ? 1 : 0;
+    let exposed = exposedAtNight(group.nightHabit, remaining);
+    if (group.nightHabit === "shelter") {
+      group.roost ??= findRoost(group, site, support, collide, reef);
+      exposed = min(exposed, group.roost.length);
+    }
+    return Math.round(exposed * density);
   }
 
   function update(
@@ -2539,6 +2601,13 @@ export function createMarineLife(scene, site, floor, collide) {
         hunting,
       } = group;
       const count = countAt(group, density);
+      const resting = !!(settings.night && group.roost?.length);
+      const solitary = settings.night && group.nightHabit === "solitary";
+      if (group.nightHabit && group.afterDark !== settings.night) {
+        group.afterDark = settings.night;
+        motion.last = null;
+        motion.tracked = 0;
+      }
       mesh.count = count;
       if (batches) {
         batches.close.visible = batches.middle.visible = false;
@@ -2556,8 +2625,8 @@ export function createMarineLife(scene, site, floor, collide) {
       const angle =
         ((travel + glide - delay + (visit?.offset ?? 0)) * speed) / lane.radius;
       const bounds = mesh.boundingSphere;
-      bounds.center.copy(lane.sample(angle));
-      if (species.nearFloor) {
+      bounds.center.copy(resting ? group.roost[0] : lane.sample(angle));
+      if (species.nearFloor && !resting) {
         // Culling and sonar must follow the benthic path, which can be
         // several metres below the free-swimming lane on a steep slope.
         const c = bounds.center;
@@ -2572,7 +2641,11 @@ export function createMarineLife(scene, site, floor, collide) {
             group.schoolRadius,
             bounds.center.distanceTo(defense.actor.position) + length,
           )
-        : group.schoolRadius + (species.nearFloor ? 3 : 0);
+        : resting
+          ? 5
+          : solitary
+            ? length + 2.4
+            : group.schoolRadius + (species.nearFloor ? 3 : 0);
       const reached =
         !large &&
         pulse?.power > 0 &&
@@ -2654,30 +2727,40 @@ export function createMarineLife(scene, site, floor, collide) {
         const t = tick + phase;
         const a =
           angle +
-          along +
-          (f.surge + f.scatterAlong + 0.037 * spread * sin(t)) / lane.radius;
-        const point = lane.sample(a),
+          (solitary ? 0 : along) +
+          (f.surge +
+            f.scatterAlong +
+            0.037 * (solitary ? 1 : spread) * sin(t)) /
+            lane.radius;
+        const point = resting ? group.roost[i] : lane.sample(a),
           b = point.heading;
         const wave = waveTime + 6 * a + 0.64 * up + 0.127 * phase;
         const bend =
           bendGain * sin(wave) + 0.25 * sin(0.68 * wave + motion.seed);
-        const r =
-          side +
-          f.sway +
-          f.scatterSide +
-          spread * (0.18 * bend + 0.094 * motion.wander);
+        const r = resting
+          ? f.scatterSide + 0.034 * sin(t)
+          : solitary
+            ? f.scatterSide + 0.16 * bend + 0.08 * motion.wander
+            : side +
+              f.sway +
+              f.scatterSide +
+              spread * (0.18 * bend + 0.094 * motion.wander);
         const sb = sin(b),
           cb = cos(b);
-        const x = point.x + r * sb,
-          z = point.z - r * cb;
-        const y =
-          point.y +
-          up +
-          f.heave +
-          f.scatterUp +
-          spread * (0.088 * bend + 0.053 * motion.climb);
+        const nudge = resting ? f.scatterAlong + 0.052 * sin(t * 0.71) : 0;
+        const x = point.x + r * sb + nudge * cb,
+          z = point.z - r * cb + nudge * sb;
+        const y = resting
+          ? point.y + f.scatterUp
+          : solitary
+            ? point.y + 0.16 * bend + f.scatterUp
+            : point.y +
+              up +
+              f.heave +
+              f.scatterUp +
+              spread * (0.088 * bend + 0.053 * motion.climb);
         const slope = point.slope;
-        const turnWave = turnGain * cos(wave);
+        const turnWave = resting ? 0 : turnGain * cos(wave);
         // driftSpeed is strictly positive, so no quadrant check is needed.
         const driftYaw =
           Math.atan(
@@ -2780,9 +2863,13 @@ export function createMarineLife(scene, site, floor, collide) {
           );
         // Benthic species track the bottom between refuges instead of
         // drifting a metre above a small patch of sand. Startle still lifts them.
-        if (species.nearFloor) {
+        if (species.nearFloor || resting) {
           const substrate = support(position.x, position.z, size, habitat);
-          const height = species.shape === "sole" ? 0.032 : 0.08 + size * 0.21;
+          const height = resting
+            ? 0.12 + size * 0.36
+            : species.shape === "sole"
+              ? 0.032
+              : 0.08 + size * 0.21;
           position.y = min(
             -0.3 - 0.19 * size,
             substrate +
@@ -2903,7 +2990,10 @@ export function createMarineLife(scene, site, floor, collide) {
           );
           const k = i * 8;
           const distant = target.geometry.drawRange.count === 36;
-          if (distant) {
+          const holding = resting && f.alarm < 0.08;
+          // Small corrections around a refuge need no 180-degree yaw
+          // whenever a few centimetres of forward drift reverse.
+          if (distant || holding) {
             // A far silhouette still beats its tail. Keep the last centre
             // for a seamless return to the animated body.
             track[k] = position.x;
@@ -2939,8 +3029,8 @@ export function createMarineLife(scene, site, floor, collide) {
           }
           target.geometry.attributes.effort.setXYZ(
             slot,
-            distant ? 0 : track[k + 5],
-            distant ? 0 : track[k + 6],
+            holding ? -1 : distant ? 0 : track[k + 5],
+            distant || holding ? 0 : track[k + 6],
             track[k + 7],
           );
         }

@@ -58,8 +58,14 @@ export function findOtherLife(
   const kind = forms.findIndex(([label]) => name === label);
   const fish = name === "Pink anemonefish";
   if (fish && density > 0) {
-    for (const point of scene.userData.anemones ?? [])
-      candidates.push({ point, radius: 0.24 });
+    for (const point of scene.userData.occupiedAnemones ??
+      scene.userData.anemones ??
+      [])
+      // Aim just above the tentacle tips, between the two patrol arcs.
+      candidates.push({
+        point: point.clone().setY(point.y + 0.115),
+        radius: 0.186,
+      });
   } else {
     for (const colony of scene.userData.colonies ?? []) {
       if (colony.speciesIndex !== kind && colony.scientificName !== name)
@@ -86,7 +92,14 @@ export function findOtherLife(
         );
         if (mesh.userData.den) {
           const nose = Math.atan2(pose.elements[0], pose.elements[2]);
-          candidates.push({ point, radius: radius * 0.72, nose, denIndex: i });
+          candidates.push({
+            point,
+            radius: radius * 0.72,
+            nose,
+            denIndex: i,
+            head: new Vector3(0.43, 0.05, 0).applyMatrix4(pose),
+            shoulder: new Vector3(0.14, 0.015, 0).applyMatrix4(pose),
+          });
         } else candidates.push({ point, radius });
       }
     }
@@ -110,9 +123,9 @@ export function findOtherLife(
   const lens = new Vector3(),
     probe = new Vector3(),
     test = new Vector3();
-  function clear(point, den) {
-    const steps = Math.ceil(lens.distanceTo(point) / 0.21);
-    for (let j = 0; j < steps; j++) {
+  function clear(point, den, precise = false) {
+    const steps = Math.ceil(lens.distanceTo(point) / (precise ? 0.09 : 0.21));
+    for (let j = 0; j < steps + Number(precise); j++) {
       probe.lerpVectors(lens, point, j / steps);
       if (probe.y < floor(probe.x, probe.z) + 0.06) return false;
       if (den && scene.userData.reefContact?.contains(probe)) return false;
@@ -124,7 +137,7 @@ export function findOtherLife(
     }
     return true;
   }
-  for (const { point, radius, nose, denIndex } of candidates) {
+  for (const { point, radius, nose, denIndex, head, shoulder } of candidates) {
     // A few shelf colonies extend beyond the playable radius. Aim from
     // inside the boundary, keeping the diver within the permitted area.
     const inset =
@@ -141,6 +154,8 @@ export function findOtherLife(
     const offsets = den
       ? [1.52, -1.52, 1.91, -1.91, 0.99, -0.99, 0.6, -0.6, 0]
       : [0, 1, -1, 2, -2, 3, -3, 4];
+    let best,
+      leastBlocked = Infinity;
     for (const step of offsets) {
       const a = bearing + (step * Math.PI) / 4;
       lens.set(
@@ -161,19 +176,37 @@ export function findOtherLife(
         !clear(point, den)
       )
         continue;
-      if (den)
-        scene.userData.lastDen = { name, index: denIndex, lens: lens.clone() };
-      const angle = 2 * Math.atan2(radius * 1.5, lens.distanceTo(point));
-      return [
-        name,
-        lens.x,
-        -lens.y,
-        lens.z,
-        Math.atan2(point.x - lens.x, lens.z - point.z),
-        Math.atan2(point.y - lens.y, distance),
-        MathUtils.clamp(MathUtils.radToDeg(angle), 19, 58),
-      ];
+      if (!den) {
+        best = lens;
+        break;
+      }
+      // Prefer a clear view across the entire exposed flank. If a
+      // withdrawing eel is partly inside rock, retain a safe neck view
+      // for this den instead of silently skipping it in the cycle.
+      let blocked = 0;
+      for (const target of [head, point, shoulder]) {
+        if (floor.stoneBlocks?.(target, lens)) blocked += 4;
+        else if (!clear(target, true, true)) blocked++;
+      }
+      if (blocked < leastBlocked) {
+        leastBlocked = blocked;
+        best = lens.clone();
+        if (!blocked) break;
+      }
     }
+    if (!best) continue;
+    if (den) scene.userData.lastDen = { name, index: denIndex, lens: best };
+    const angle =
+      2 * Math.atan2(radius * (den ? 1.01 : 1.5), best.distanceTo(point));
+    return [
+      name,
+      best.x,
+      -best.y,
+      best.z,
+      Math.atan2(point.x - best.x, best.z - point.z),
+      Math.atan2(point.y - best.y, distance),
+      MathUtils.clamp(MathUtils.radToDeg(angle), 19, 58),
+    ];
   }
   return null;
 }

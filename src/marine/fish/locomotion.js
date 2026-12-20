@@ -41,6 +41,9 @@ export const fishSwim = `
     // Integrated phase correction preserves the stroke through turns,
     // accelerated kicks and changes in the level of detail.
     phase += effort.z;
+    // A negative fin demand is station holding at a shelter. Let the
+    // pectorals scull while the trunk makes small corrections.
+    amplitude *= 1. - .86 * clamp(-effort.x, 0., 1.);
     float kick = clamp(effort.x, 0., 1.);
     float steer = clamp(effort.y, -1., 1.);
     float x = position.x;

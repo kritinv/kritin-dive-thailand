@@ -73,11 +73,16 @@ export function carpetTexture() {
   return map;
 }
 
+// Local accounts of H. magnifica are listed in docs/anemone-beds.md.
+export function magnificentBed(site) {
+  return [6, 12, 13, 15].includes(site);
+}
+
 export function anemone(detail, ring, branch, tentacle, site = -1) {
   // Vary oral-disc folds and tip inflation, keeping the same attachment
   // point and shelter height used by the little resident fish.
   const bulbous = [14, 32, 42].includes(site);
-  const trailing = [6, 18, 22].includes(site);
+  const trailing = magnificentBed(site) || site === 18 || site === 22;
   const lobes = bulbous ? 5 : trailing ? 4 : 3;
   const turn = site * 1.7;
   const sides = [8, 14, 36][detail];
@@ -159,10 +164,14 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
     );
     const x = radius(a) * r * Math.cos(a),
       z = radius(a) * r * Math.sin(a);
-    const h =
-      (0.126 + 0.128 * random() - 0.046 * r) *
-      (trailing ? 1.23 : bulbous ? 0.88 : 1);
-    const w = [0.014, 0.0094, 0.0063][detail] * (0.75 + 0.65 * random());
+    // Adjacent strands grow in tufts. The long forms have a narrower
+    // spread of lengths and sweep outwards around the rim of the disc.
+    const tuft = Math.sin(16 * x + 5 * z + turn) * Math.cos(12 * z - 5 * x);
+    const h = trailing
+      ? 0.226 + 0.063 * random() - 0.054 * r + 0.024 * tuft
+      : (0.126 + 0.128 * random() - 0.046 * r) * (bulbous ? 0.88 : 1);
+    const w =
+      [0.014, 0.0094, 0.0063][detail] * (0.82 + 0.48 * random() + 0.13 * tuft);
     const curl = random() * TAU,
       bulb = 0.5 + 0.5 * Math.sin(curl * 5.3),
       shade = 0.57 + random() * 0.54;
@@ -170,17 +179,18 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
     for (let j = 0; j <= steps; j++) {
       const t = j / steps;
       const bend =
-        (0.036 + 0.009 * bulb) *
+        (trailing ? 0.019 + 0.009 * tuft : 0.036 + 0.009 * bulb) *
         t *
         Math.sin(t * (trailing ? 5.76 : 4.86) + curl);
-      const spread = 1 + (0.18 + 0.065 * Math.cos(curl)) * t;
+      const spread =
+        1 + ((trailing ? 0.23 * r : 0.18) + 0.065 * Math.cos(curl)) * t;
       const px =
         x * spread + Math.cos(curl) * bend + 0.028 * Math.sin(t * Math.PI);
       const pz =
         z * spread +
         Math.sin(curl) * bend +
-        0.029 * t * Math.cos(4 * t + curl) +
-        0.012 * t * t * Math.sin(7 * t + curl);
+        0.019 * t * Math.cos(4 * t + curl) +
+        0.011 * t * t * Math.sin(7 * t + curl);
       const y = surface(a, r) - 0.037 + h * t;
       const swell = bulbous
         ? (0.74 + bulb) * Math.exp(-72 * (t - 0.81) ** 2)
@@ -188,8 +198,15 @@ export function anemone(detail, ring, branch, tentacle, site = -1) {
       path.push({
         p: point(px, y, pz),
         t,
-        radius: w * (1.22 - 0.48 * Math.sin(t * 2.85) + 0.58 * swell),
-        light: shade * (0.29 + 0.87 * t + 0.49 * t * t),
+        radius:
+          w *
+          (bulbous
+            ? 1.22 - 0.48 * Math.sin(t * 2.85) + 0.58 * swell
+            : 1.17 -
+              (trailing ? 0.54 : 0.39) * t +
+              0.15 * swell +
+              0.052 * Math.sin(8 * t + curl)),
+        light: shade * (0.31 + 0.84 * t + 0.31 * t * t),
       });
     }
     // uv.x above 1 stores the normalized cap height. Keep the tangent

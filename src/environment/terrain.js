@@ -477,6 +477,35 @@ export function createFloor(site) {
           .multiplyScalar(0.55 + random() * 0.6),
       });
     }
+    // The height field excludes loose scree. Test the original transforms
+    // so a den off camera still has the same neighbours after LOD culling.
+    // Only placement and wildlife jumps use this, never the frame loop.
+    const inverse = new T.Matrix4(),
+      local = new T.Vector3(),
+      delta = new T.Vector3();
+    floor.stoneBlocks = (point, lens) => {
+      const reach = lens ? lens.distanceTo(point) : 0;
+      for (const stones of forms) {
+        for (const stone of stones) {
+          if (
+            stone.position.distanceToSquared(point) >
+            (stone.radius + reach) ** 2
+          )
+            continue;
+          inverse.copy(stone.matrix).invert();
+          local.copy(point).applyMatrix4(inverse);
+          if (lens) {
+            // Closest point on the sight line in the stone's unit sphere.
+            delta.copy(lens).applyMatrix4(inverse).sub(local);
+            const t = -local.dot(delta) / Math.max(1e-9, delta.lengthSq());
+            local.addScaledVector(delta, T.MathUtils.clamp(t, 0, 1));
+          }
+          // Allow ten percent for the uneven surface of a sculpted block.
+          if (local.lengthSq() < 1.1 ** 2) return true;
+        }
+      }
+      return false;
+    };
     geometry.setAttribute("color", new T.BufferAttribute(colors, 3));
     geometry.computeVertexNormals();
     const mat = new T.MeshLambertMaterial({ vertexColors: true });

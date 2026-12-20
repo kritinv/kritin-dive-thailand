@@ -181,9 +181,11 @@ export function ledge(
         const px = x + size * (out * u - across * v),
           pz = z + size * (out * v + across * u);
         const py = y + size * (0.036 + 0.09 * out);
+        const probe = { x: px, y: py, z: pz };
         if (
           floor(px, pz) > py - 0.06 * size ||
-          reef?.contains({ x: px, y: py, z: pz })
+          reef?.contains(probe) ||
+          floor.stoneBlocks?.(probe)
         )
           score += 5;
       }
@@ -199,7 +201,7 @@ export function ledge(
     // than turning about the midpoint of the partly hidden animal.
     let last,
       withdrawn = 0;
-    return (pose, t, eye, gesture, i) => {
+    return (pose, t, eye, gesture, i, night = false) => {
       const phase = t * (0.88 + 0.043 * ordinal) + ordinal * 15.1;
       const headroom = hypot(
         eye.x - x - 0.45 * size * cos(angle),
@@ -218,9 +220,22 @@ export function ledge(
         -0.58,
         0.59,
       );
-      const distance = size * (-0.013 + 0.235 * inspect - 0.189 * withdrawn);
+      // After dark the eel scans along the lip. Keep the tail anchored
+      // in the same shelter and let an approaching diver interrupt it.
+      const search = night
+        ? (0.5 + 0.5 * sin(phase * 0.64 + cos(phase * 0.27))) * (1 - withdrawn)
+        : 0;
+      const distance =
+        size *
+        (-0.013 +
+          0.235 * inspect -
+          0.189 * withdrawn +
+          search * (0.28 - 0.108 * inspect));
       const bearing =
-        angle + 0.17 * sin(phase * 0.71) + 0.087 * cos(phase * 0.46);
+        angle +
+        0.17 * sin(phase * 0.71) +
+        0.087 * cos(phase * 0.46) +
+        search * 0.19 * sin(phase * 1.26);
       const tilt =
         0.109 + 0.092 * cos(phase * 0.82) + 0.067 * inspect - 0.037 * withdrawn;
       pose.position.set(

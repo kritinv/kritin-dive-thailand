@@ -4,7 +4,7 @@ The Thai sites have **825 swimming fish profiles** across all regions in Showcas
 
 Across 53 playable scenes, the game uses **868 animal labels**. These include 844 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 40 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
 
-The scenes contain **999,610 swimmers**, **4,414 macro animals** and **320,894 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
+The scenes contain **999,610 swimmers**, **4,420 macro animals** and **320,894 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
 
 Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib. The reef column counts free-standing colonies and those rooted on landmark meshes. Static decorative fittings and small modeled crusts are excluded.
 
@@ -44,7 +44,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 27 | [Racha Noi South Tip](../assets/previews/27-racha-noi-south-tip.jpg) | Silver pass | 18,025 | 132 | 3,481 | Glassfish | Sea fan | Hawksbill turtle |
 | 28 | [Koh Haa Lagoon](../assets/previews/28-koh-haa-lagoon.jpg) | Lagoon fan | 15,717 | 147 | 9,917 | Glassfish | Soft coral | Hawksbill turtle |
 | 29 | [Lak Siam](../assets/previews/29-lak-siam.jpg) | Shallow garden | 15,998 | 204 | 20,570 | Glassfish | Branching coral | Redlip parrotfish |
-| 30 | [Shark Fin Rock](../assets/previews/30-shark-fin-rock.jpg) | Olive shelves | 15,195 | 117 | 10,422 | Glassfish | Anemone | Longfin bannerfish |
+| 30 | [Shark Fin Rock](../assets/previews/30-shark-fin-rock.jpg) | Olive shelves | 15,195 | 119 | 10,422 | Glassfish | Anemone | Longfin bannerfish |
 | 31 | [Koh Chan South Point](../assets/previews/31-koh-chan-south-point.jpg) | Sponge slope | 14,388 | 143 | 5,195 | Glassfish | Soft coral | Hawksbill turtle |
 | 32 | [Hin Phloeng](../assets/previews/32-hin-phloeng.jpg) | Fire Rock crest | 18,913 | 107 | 8,141 | Glassfish | Anemone | Whale shark |
 | 33 | [Koh Talu](../assets/previews/33-koh-talu.jpg) | Shallow shoal | 15,599 | 94 | 7,896 | Glassfish | Branching coral | Orbicular batfish |
@@ -55,7 +55,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 38 | [Losin Northwest](../assets/previews/38-losin-northwest.jpg) | Boulder coral shelf | 21,699 | 121 | 5,142 | Glassfish | Branching coral | Green sea turtle |
 | 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 19,919 | 149 | 14,671 | Glassfish | Branching coral | Blacktip reef shark |
 | 40 | [Hardeep · SS Suddhadib](../assets/previews/40-hardeep-ss-suddhadib.jpg) | Foremast | 12,620 | 34 | 94 | Glassfish | Tube sponge | — |
-| 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Western anemone garden | 24,669 | 61 | 12,968 | Glassfish | Anemone | Bluebarred parrotfish |
+| 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Western anemone garden | 24,669 | 65 | 12,968 | Glassfish | Anemone | Bluebarred parrotfish |
 | 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 27,807 | 68 | 8,292 | Glassfish | Anemone | Bluebarred parrotfish |
 | 43 | [Koh Rong Nang](../assets/previews/43-koh-rong-nang.jpg) | Nudirock garden | 17,225 | 130 | 6,416 | Glassfish | Sea urchin | Bluebarred parrotfish |
 | 44 | [Twin Ships · T94 & T95](../assets/previews/44-twin-ships-t94-t95.jpg) | T94 windows | 16,007 | 42 | 185 | Glassfish | Tube sponge | Yellowtail fusilier |
@@ -151,17 +151,17 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowspotted trevally | 96 | 24 | 108 | 60 | 108 |
 | Yellowtail barracuda | 464 | 290 | 522 | 406 | 1,084 |
 | Yellowtail fusilier | 1,099 | 792 | 306 | 1,733 | 2,700 |
-| Pink anemonefish · entry / slots | 96 / 96 | 28 / 96 | 0 / 96 | 30 / 96 | — |
-| **Macro animals** | **117** | **143** | **34** | **130** | **42** |
-| Banded coral shrimp | 20 | 16 | 1 | 23 | 10 |
+| Pink anemonefish · entry / slots | 88 / 96 | 12 / 96 | 0 / 96 | 20 / 96 | — |
+| **Macro animals** | **119** | **143** | **34** | **130** | **42** |
+| Banded coral shrimp | 21 | 16 | 1 | 23 | 10 |
 | Blue sea star | — | 4 | — | 7 | — |
 | Hypselodoris infucata | 10 | 13 | 6 | 16 | 7 |
 | Hypselodoris tryoni | 10 | 9 | 7 | 15 | 6 |
-| Jorunna funebris | 25 | 28 | 7 | 16 | 3 |
+| Jorunna funebris | 26 | 28 | 7 | 16 | 3 |
 | Phyllidia ocellata | 12 | — | — | 17 | — |
 | Phyllidiella nigra | 12 | 25 | 5 | 13 | 5 |
-| Phyllidiella pustulosa | 12 | 17 | 7 | 11 | 7 |
-| Pteraeolidia semperi | 10 | 17 | — | 5 | — |
+| Phyllidiella pustulosa | 13 | 17 | 7 | 11 | 7 |
+| Pteraeolidia semperi | 9 | 17 | — | 5 | — |
 | Tiled sea star | 6 | 14 | 1 | 7 | 4 |
 | **Reef placements** | **10,422** | **5,195** | **94** | **6,416** | **185** |
 | Soft coral | 536 | 1,598 | 23 | 91 | 33 |
@@ -337,7 +337,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowspotted trevally | 108 | 108 | 108 |
 | Yellowtail barracuda | 1,662 | 522 | 522 |
 | Yellowtail fusilier | 4,473 | — | 1,118 |
-| Pink anemonefish · entry / slots | — | 96 / 96 | 16 / 96 |
+| Pink anemonefish · entry / slots | — | 92 / 96 | 6 / 96 |
 | **Macro animals** | **18** | **76** | **83** |
 | Banded coral shrimp | 3 | 7 | 8 |
 | Blue sea star | — | — | 2 |
@@ -472,24 +472,24 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowtail parrotfish | 3 | — | — | — | — |
 | Yellowtail scad | 9 | — | — | — | — |
 | Yellowtail sergeant | 7 | — | — | — | — |
-| Pink anemonefish · entry / slots | 96 / 96 | 10 / 96 | 74 / 96 | 96 / 96 | 8 / 96 |
-| **Macro animals** | **68** | **72** | **92** | **61** | **68** |
-| Banded coral shrimp | 9 | 5 | 11 | 6 | 11 |
-| Blue sea star | — | 3 | 6 | 3 | 3 |
+| Pink anemonefish · entry / slots | 96 / 96 | 6 / 96 | 40 / 96 | 70 / 96 | 6 / 96 |
+| **Macro animals** | **68** | **72** | **92** | **65** | **68** |
+| Banded coral shrimp | 10 | 5 | 11 | 13 | 11 |
+| Blue sea star | — | 3 | 6 | 2 | 3 |
 | Doriprismatica atromarginata | — | 9 | — | — | — |
 | Goniobranchus fidelis | — | 10 | — | — | — |
 | Goniobranchus sinensis | — | 11 | — | — | — |
-| Hypselodoris cf. kanga | 6 | — | — | — | — |
-| Hypselodoris infucata | — | — | 12 | 4 | 2 |
-| Hypselodoris tryoni | 10 | — | 11 | 5 | 9 |
-| Jorunna funebris | 10 | 12 | 6 | 10 | 9 |
+| Hypselodoris cf. kanga | 5 | — | — | — | — |
+| Hypselodoris infucata | — | — | 12 | 5 | 2 |
+| Hypselodoris tryoni | 9 | — | 11 | 7 | 9 |
+| Jorunna funebris | 11 | 12 | 6 | 12 | 9 |
 | Maxima clam | — | — | 6 | — | — |
 | Phyllidia elegans | — | 4 | — | — | — |
-| Phyllidia ocellata | 7 | — | 7 | 7 | 5 |
-| Phyllidiella nigra | 4 | — | 11 | 5 | 5 |
-| Phyllidiella pustulosa | 10 | 6 | — | 9 | 9 |
-| Pteraeolidia semperi | 8 | — | 11 | 7 | 5 |
-| Tiled sea star | 4 | 12 | 11 | 5 | 10 |
+| Phyllidia ocellata | 6 | — | 7 | 7 | 5 |
+| Phyllidiella nigra | 6 | — | 11 | 6 | 5 |
+| Phyllidiella pustulosa | 9 | 6 | — | 7 | 9 |
+| Pteraeolidia semperi | 8 | — | 11 | 3 | 5 |
+| Tiled sea star | 4 | 12 | 11 | 3 | 10 |
 | **Reef placements** | **7,148** | **3,461** | **6,696** | **12,968** | **8,292** |
 | Soft coral | 294 | 234 | 1,249 | 179 | 172 |
 | Sea fan | 109 | 87 | 1,160 | 475 | 175 |
@@ -658,7 +658,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowtail fusilier | 1,171 | 3,213 | 1,351 | 838 | — | — |
 | Yellowtail sergeant | — | — | 7 | 7 | 7 | 7 |
 | Yellowtail tubelip | — | — | — | 2 | — | 2 |
-| Pink anemonefish · entry / slots | 0 / 96 | 0 / 96 | 96 / 96 | 0 / 96 | 20 / 96 | 4 / 96 |
+| Pink anemonefish · entry / slots | 0 / 96 | 0 / 96 | 96 / 96 | 0 / 96 | 12 / 96 | 2 / 96 |
 | **Macro animals** | **57** | **33** | **64** | **88** | **81** | **59** |
 | Banded coral shrimp | 9 | 7 | 12 | 4 | 8 | 5 |
 | Blue sea star | — | — | — | 7 | 3 | 4 |
@@ -834,7 +834,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Yellowtail scad | 9 | 9 | — | — |
 | Yellowtail sergeant | 7 | 7 | 7 | 7 |
 | Yellowtail tubelip | 2 | 2 | — | — |
-| Pink anemonefish · entry / slots | 48 / 96 | 0 / 96 | 28 / 96 | — |
+| Pink anemonefish · entry / slots | 24 / 96 | 0 / 96 | 16 / 96 | — |
 | **Macro animals** | **108** | **146** | **107** | **182** |
 | Banded coral shrimp | 17 | 12 | 23 | 15 |
 | Blue sea star | 1 | 9 | — | 10 |
@@ -1597,7 +1597,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Zebra moray | 1 | — | — | — | — | — |
 | Zigzag wrasse | — | — | — | 2 | — | — |
 | Zoned dwarfgoby | — | — | — | — | 2 | 2 |
-| Pink anemonefish · entry / slots | 6 / 96 | 0 / 96 | 20 / 96 | — | 2 / 96 | 4 / 96 |
+| Pink anemonefish · entry / slots | 6 / 96 | 0 / 96 | 16 / 96 | — | 2 / 96 | 4 / 96 |
 | **Macro animals** | **68** | **47** | **64** | **33** | **129** | **93** |
 | Banded coral shrimp | 9 | 7 | 8 | 2 | 9 | 10 |
 | Blue sea star | 2 | 1 | 1 | 1 | 2 | 4 |
@@ -2395,7 +2395,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Zebra dwarfgoby | — | 2 | — | — | — | — |
 | Zebra lionfish | 1 | — | 1 | — | — | — |
 | Zigzag wrasse | — | — | 2 | — | — | — |
-| Pink anemonefish · entry / slots | 0 / 96 | — | 4 / 96 | 0 / 96 | 24 / 96 | 8 / 96 |
+| Pink anemonefish · entry / slots | 0 / 96 | — | 4 / 96 | 0 / 96 | 14 / 96 | 8 / 96 |
 | **Macro animals** | **79** | **35** | **39** | **22** | **66** | **55** |
 | Banded coral shrimp | 13 | 5 | 5 | 5 | 5 | 6 |
 | Blue sea star | 1 | 1 | 3 | — | 5 | 2 |
@@ -2923,7 +2923,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Zebra moray | — | 1 | — | — | — |
 | Zigzag wrasse | — | — | — | 2 | — |
 | Zoned dwarfgoby | — | 2 | — | — | — |
-| Pink anemonefish · entry / slots | 96 / 96 | 2 / 96 | 8 / 96 | 96 / 96 | 66 / 96 |
+| Pink anemonefish · entry / slots | 96 / 96 | 2 / 96 | 4 / 96 | 36 / 96 | 34 / 96 |
 | **Macro animals** | **54** | **114** | **132** | **147** | **204** |
 | Banded coral shrimp | 10 | 17 | 12 | 11 | 25 |
 | Blue sea star | — | 2 | 6 | 5 | 14 |

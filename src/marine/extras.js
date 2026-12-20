@@ -26,7 +26,7 @@ const species = [
 const TAU = 2 * Math.PI;
 const { sin, cos } = Math;
 
-export function createExtras(scene, site, floor) {
+export function createExtras(scene, site, floor, settings = {}) {
   if (site.sea === "Gulf of California") return () => {};
   const groups = [];
   const pose = new THREE.Object3D();
@@ -65,6 +65,7 @@ export function createExtras(scene, site, floor) {
           camera.position,
           gesture,
           active,
+          settings.night,
         );
         pose.updateMatrix();
         mesh.setMatrixAt(active++, pose.matrix);

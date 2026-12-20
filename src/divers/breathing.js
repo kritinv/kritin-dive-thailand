@@ -1,5 +1,6 @@
 import * as T from "three";
 import { generator } from "../environment/terrain.js";
+import { bubbleLight, bubbleMaterial } from "./bubbles.js";
 import { createSoundscape } from "./soundscape.js";
 
 const cycle = 5.7;
@@ -17,7 +18,9 @@ export function createBubbles(scene, divers) {
       side: i % 2 ? -1 : 1,
       born: -100,
       offset: j * guideOffset + Math.floor(i / perBreath) * cycle,
-      delay: 2.65 + random() * 1.84,
+      // Packets leave both ports with a short tail of finer beads.
+      // Interleave the odd packet count across left and right.
+      delay: 2.65 + (i % 23) * 0.078 + 0.12 * random() ** 2,
       angle: random() * 6.283,
       radius: 0.0011 + 0.016 * random() ** 3.05,
       originPressure: 1,
@@ -34,52 +37,8 @@ export function createBubbles(scene, divers) {
   geometry.setAttribute("position", new T.BufferAttribute(positions, 3));
   geometry.setAttribute("size", new T.BufferAttribute(sizes, 1));
   geometry.setAttribute("phase", new T.BufferAttribute(phases, 1));
-  const material = new T.ShaderMaterial({
-    uniforms: { sight: { value: 18 }, resolution: { value: 900 } },
-    transparent: true,
-    depthWrite: false,
-    vertexShader: `
-      attribute float size,phase;
-      uniform float sight,resolution;
-      varying vec4 shape;
-      varying float alpha;
-      void main(){
-        vec4 mv=modelViewMatrix*vec4(position,1.);
-        gl_Position=projectionMatrix*mv;
-        float distance=max(.04,-mv.z);
-        float diameter=size*projectionMatrix[1][1]*resolution/distance;
-        gl_PointSize=clamp(diameter,1.6,88.);
-        // Tiny beads stay round. Large air pockets flatten, tilt and wobble.
-        float flattening=smoothstep(.0013,.014,size);
-        float wobble=sin(phase);
-        shape=vec4(flattening*(.32+.17*wobble),flattening*.24*cos(phase*.81),
-                   flattening*.07*sin(phase*1.21),.26*sin(phase*.45));
-        float haze=distance/sight;
-        alpha=smoothstep(.09,.27,distance)*exp(-.66*haze-.53*haze*haze)
-              *smoothstep(.18,1.35,diameter);
-      }`,
-    fragmentShader: `
-      varying float alpha;
-      varying vec4 shape;
-      void main(){
-        vec2 q=(gl_PointCoord*2.-1.)*1.08;
-        q.y=q.y*(1.+shape.x)+q.x*shape.y;
-        q.y+=shape.z*(1.-4.*q.x*q.x);
-        q.x+=shape.z*q.y*q.y;
-        float d=length(q),aa=clamp(fwidth(d),.014,.33);
-        if(d>1.)discard;
-        // Internal reflection begins near the water-to-air critical angle.
-        float edge=smoothstep(.73-aa,.79+aa,d);
-        float arc=1.-smoothstep(.018,.074+aa,abs(d-.85-shape.z));
-        float top=clamp(.40-.56*q.y+shape.w*q.x,0.,1.);
-        float glint=1.-smoothstep(.025,.17+aa,length((q-vec2(-.23+shape.w,-.6))*vec2(.56,1.6)));
-        float bottom=1.-smoothstep(.025,.13+aa,length((q-vec2(.32-shape.w,.66))*vec2(.73,1.6)));
-        float light=clamp(.04+edge*top+arc*(.36+.25*top)+glint+bottom*.79,0.,1.);
-        vec3 rgb=mix(vec3(.012,.08,.12),vec3(.88,.98,1.),light);
-        float opacity=.022+.47*edge+.28*arc+.81*glint+.57*bottom;
-        gl_FragColor=vec4(rgb,alpha*min(1.,opacity)*(1.-smoothstep(1.-aa,1.,d)));
-      }`,
-  });
+  const lighting = bubbleLight(scene);
+  const material = bubbleMaterial(lighting);
   const cloud = new T.Points(geometry, material);
   cloud.frustumCulled = false;
   cloud.renderOrder = 4;
@@ -90,6 +49,7 @@ export function createBubbles(scene, divers) {
   return (time, current, camera) => {
     const dt = Math.min(0.25, Math.max(0, time - previous));
     previous = time;
+    lighting.bind(material);
     material.uniforms.sight.value = scene.fog?.density
       ? 1 / scene.fog.density
       : 18;

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Vector3 } from "three";
+import { anemoneHomes } from "../src/marine/fish/anemone-homes.js";
 import {
   anemone,
   carpetTexture,
@@ -31,6 +32,27 @@ test("short tentacle slopes match the relief across seams and survive site chang
   second.dispose();
 });
 
+test("resident pairs prioritize close hosts across a crowded bed without switching homes", () => {
+  const far = [];
+  for (let i = -6; i <= 6; i++)
+    for (let j = -6; j <= 6; j++) {
+      const r = Math.hypot(i, j) * 1.4;
+      if (r > 4 && r < 9.5) far.push(new Vector3(i * 1.4, -12, j * 1.4));
+    }
+  const close = new Vector3(-0.2, -12, 1);
+  const homes = anemoneHomes([...far, close, new Vector3(0.1, -12, 1)]);
+  assert.equal(homes.tips.length, far.length + 1);
+  const eye = new Vector3(0, -12, 0);
+  const first = homes.nearest(eye);
+  assert.ok(first.length > 48);
+  const host = first[0];
+  assert.equal(host.tip, close);
+  assert.equal(homes.nearest(eye), first);
+  assert.equal(homes.nearest(far[0])[0].tip, far[0]);
+  assert.equal(homes.nearest(eye)[0], host);
+  assert.equal(homes.nearest(new Vector3(50, 0, 0)).length, 0);
+});
+
 test("anemone tips close on a shared tangent after current displacement", () => {
   for (const site of [6, 41, 42]) {
     for (const level of [0, 1, 2]) {
@@ -41,11 +63,14 @@ test("anemone tips close on a shared tangent after current displacement", () => 
         axis = new Vector3(),
         point = new Vector3(),
         direction = new Vector3();
-      let caps = 0;
+      let caps = 0,
+        baseWidth = 0;
       for (let i = 0; i < position.count; i++) {
         if (!strand.getW(i)) continue;
         const t = uv.getX(i);
+        if (t === 0) baseWidth = Math.abs(strand.getW(i));
         if (t === 1) {
+          if (site === 6) assert.ok(Math.abs(strand.getW(i)) < baseWidth * 0.8);
           center.fromBufferAttribute(position, i);
           axis.fromBufferAttribute(strand, i);
         } else if (t > 1) {

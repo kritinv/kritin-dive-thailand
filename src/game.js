@@ -196,6 +196,7 @@ let panel = "",
   swim = 0;
 let bajaAnimals, hookRig;
 let sound, fishTime, divers, boat, extras, settings, animals;
+let lastReefNight, lastReefDensity;
 let surfaceMode = false,
   surge,
   silt,
@@ -579,9 +580,9 @@ async function buildScene(next, fromBoat, shared) {
   coral = createCoral(scene, site, floor, generator(648));
   await stage("Placing marine life", 50);
   const animalStart = scene.children.length;
-  marine = createMarineLife(scene, site, floor, collide);
+  marine = createMarineLife(scene, site, floor, collide, settings);
   site.boat = mooring(site, floor, collide);
-  extras = createExtras(scene, site, floor);
+  extras = createExtras(scene, site, floor, settings);
   bajaAnimals =
     site.sea === "Gulf of California"
       ? createBajaAnimals(scene, site, floor)
@@ -651,7 +652,7 @@ async function buildScene(next, fromBoat, shared) {
   floor.cull(camera.position, settings.visibility, quality !== "Performance");
   water(0, camera, false, settings, drift);
   coral(camera, 0, current);
-  marine(fishTime, camera, diver, current, settings.fish / 100);
+  updateSchools();
   extras(fishTime, camera, settings.fish / 100);
   bajaAnimals?.(fishTime, camera, settings.fish / 100);
   drawScene(scene, camera, quality);
@@ -1293,6 +1294,11 @@ function drive(dt, background) {
   chart(testPos.set(site.boat[0], 0, site.boat[1]), h, found);
   if (worldTime > noticeUntil) $("notice").style.opacity = 0;
 }
+function updateSchools(showPlayer = false) {
+  marine(fishTime, camera, diver, current, settings.fish / 100, showPlayer);
+  lastReefNight = settings.night;
+  lastReefDensity = settings.fish;
+}
 function anglesAndWater() {
   scene.userData.diveLamp.body.visible = false;
   if (divers.regulatorOut && surfaceMode) divers.recoverRegulator();
@@ -1302,6 +1308,12 @@ function anglesAndWater() {
     regulatorLabel();
   scene.userData.updateWreck?.(worldTime, current);
   floor.cull(camera.position, settings.visibility, quality !== "Performance");
+  // The deck normally reuses submerged poses. A conditions change must
+  // also update the schools visible through the water and on the chart.
+  if (lastReefNight !== settings.night || lastReefDensity !== settings.fish) {
+    updateSchools();
+    extras(fishTime, camera, settings.fish / 100);
+  }
   water(worldTime, camera, false, settings, drift);
   drawScene(scene, camera, quality);
 }
@@ -1621,7 +1633,7 @@ function frame(dt, background = false) {
   water(worldTime, camera, beam, settings, drift);
   coral(camera, elapsed, current);
   fishTime += dt;
-  marine(fishTime, camera, diver, current, settings.fish / 100, showPlayer);
+  updateSchools(showPlayer);
   const event = marine.defense?.();
   if (event) {
     if (event.kind === "hit" && audible) sound?.hit();

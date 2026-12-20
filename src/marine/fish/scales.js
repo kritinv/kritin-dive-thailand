@@ -18,6 +18,19 @@ vec3 surfaceAxis(vec2 uv, vec3 dx, vec3 dy){
   vec3 axis=uv.x*dx+uv.y*dy;
   return axis*inversesqrt(max(dot(axis,axis),1e-19));
 }
+// Project a broad overhead source into the iris's own coordinate frame.
+// The reflection moves across the pupil when a fish turns. The original
+// eye helper still filters its footprint and suppresses distant glints.
+vec3 scaleEyeView;
+vec2 scaleCatch(vec2 irisUV, float mask){
+  vec2 s=dFdx(irisUV), t=dFdy(irisUV);
+  vec3 dx=-dFdx(scaleEyeView), dy=-dFdy(scaleEyeView);
+  if(mask<=0.) return vec2(0.);
+  vec3 halfRay=normalize(scaleEyeView)+mat3(viewMatrix)*vec3(.29,.94,-.17);
+  return vec2(-.045,.06)+.31*vec2(
+    dot(halfRay,surfaceAxis(vec2(s.x,t.x),dx,dy)),
+    dot(halfRay,surfaceAxis(vec2(s.y,t.y),dx,dy)));
+}
 `;
 
 // Scale spacing, relief, fin rays and reflectivity are artistic controls.
@@ -54,22 +67,30 @@ export function surfaceTraits(name) {
 // peduncle, and use the local slope of each plate to break up highlights.
 const scaleRows = `
   float lateral=skinPos.y-.057*smoothstep(-.237,.241,skinPos.x);
+  // The plate field and its two existing noise samples move together
+  // in bind space. Each side has its own slightly irregular overlap.
+  vec2 field=skinPos.xy+vec2(.23,.041)*skinPos.z+scaleSeed*vec2(.117,.062);
+  float variation=scaleNoise(field*vec2(30.,85.));
+  float flecks=scaleNoise(field*vec2(127.,253.))*fine;
   vec2 cell=vec2(skinPos.x*48.+lateral*lateral*22.,lateral*68.)*skinTraits.x;
-  cell+=.117*vec2(sin(41.*skinPos.y),sin(19.*skinPos.x));
+  cell+=.117*vec2(sin(41.*field.y),sin(19.*field.x))+
+    vec2(.18,-.11)*variation+vec2(.026,.019)*flecks;
   float v=fract(cell.y)-.5;
-  cell.x+=.5*floor(cell.y)+.89*v*v;
+  cell.x+=.5*floor(cell.y)+(.94+.26*variation)*v*v;
   float u=fract(cell.x);
   float pigment=scaleHash(floor(cell))-.5;
-  float aa=clamp(footprint*41.*skinTraits.x,.036,.36);
+  float frequency=footprint*skinTraits.x;
+  float aa=clamp(frequency*41.,.036,.36);
   float seam=1.-smoothstep(.021,.021+aa,min(u,1.-u));
   float lip=1.-smoothstep(.061,.061+aa,abs(u-.144));
-  float rowMask=1.-smoothstep(.32,.51,abs(v));
-  float relief=plates*rowMask*skinTraits.y;
-  float variation=scaleNoise(skinPos.xy*vec2(30.,85.));
-  float flecks=scaleNoise(skinPos.xy*vec2(127.,253.))*fine;
+  float rowMask=1.-smoothstep(.24,.5,abs(v));
+  // Fade the high-frequency normal and reflected colour together, before
+  // the short axis of a plate falls below two screen pixels.
+  float visible=plates*rowMask*(1.-smoothstep(.003,.0074,frequency));
+  float relief=visible*skinTraits.y;
   // Fine growth rings on the outer field of each plate, with small
   // perforations tracing the sensory canal. Fade before subpixel shimmer.
-  float resolved=1.-smoothstep(.00085,.0038,footprint);
+  float resolved=1.-smoothstep(.00085,.0026,frequency);
   float annulus=cos(24.8*u+16.*v*v+pigment)*resolved;
   float pore=1.-smoothstep(.035,.083+aa,abs(u-.43));
   float canal=(1.-smoothstep(.0011,.0036+footprint,abs(lateral)))*pore;
@@ -82,13 +103,13 @@ const scaleRows = `
   vec3 viewToEye=normalize(vViewPosition);
   vec3 skyLight=normalize(mat3(viewMatrix)*vec3(.12,1.,.27));
   float incidence=dot(reflect(-viewToEye,normal),skyLight);
-  float luster=smoothstep(-.06,.94,incidence+.09*pigment)*skinTraits.w;
+  float luster=smoothstep(-.06,.94,incidence+.13*pigment*visible+.084*variation)*skinTraits.w;
   float silver=smoothstep(.035,.38,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)));
   vec3 opalescence=mix(vec3(.043,.099,.156),vec3(.195,.247,.224),luster);
   // Thin-film colours shift across the reflective flank as the fish banks.
-  float film=dot(normal,viewToEye)*9.+skinPos.y*29.+.3*pigment;
+  float film=dot(normal,viewToEye)*9.+skinPos.y*29.+.3*pigment*visible+.57*variation;
   opalescence*=1.+silver*.21*cos(vec3(0.,2.1,4.2)+film);
-  float fleckLight=1.+.34*variation+.32*lip-.25*seam;
+  float fleckLight=1.+.32*variation+visible*(.32*lip-.25*seam+.23*pigment);
   float gillArc=abs(skinPos.x - .23 - skinPos.y*skinPos.y*2.1);
   float cover=1.-smoothstep(.001,.004+footprint,gillArc);
   float operculum=detail*(1.-smoothstep(.02,.07,abs(skinPos.y+.012)));
@@ -153,7 +174,7 @@ const softSkin = `
   slopeY=.047*mottle*detail;
 `;
 
-function detailShader(extra, pattern) {
+function detailShader(extra, pattern, seed) {
   const position = extra ? "coordinates" : "skinPoint";
   const section = extra ? "part" : "skinSection";
   return `#include <normal_fragment_maps>
@@ -166,7 +187,8 @@ function detailShader(extra, pattern) {
     if(footprint<.034){
       float detail=1.-smoothstep(.006,.034,footprint);
       float fine=1.-smoothstep(.002,.009,footprint);
-      float plates=(1.-smoothstep(.004,.016,footprint))*(1.-smoothstep(.189,.281,skinPos.x));
+      float scaleSeed=${seed};
+      float plates=1.-smoothstep(.189,.281,skinPos.x);
       float slopeX=0.,slopeY=0.;
       ${pattern}
       vec3 tangent=surfaceAxis(vec2(gx.x,gy.x),dx,dy);
@@ -190,16 +212,19 @@ const flankLight = `
     float spec=smoothstep(.53,.98,skinTraits.w);
     float foil=spec*silver;
     float windowLight=smoothstep(.47,.83,bounce.y);
-    float flash=smoothstep(.78,.998,bounce.y);
+    // Keep the wide blue sky window but offset its brighter, warmer
+    // crescent. A bank lights one side first and fades over the shoulder.
+    float flash=smoothstep(.78,.998,dot(bounce,vec3(.29,.94,-.17)));
     float backlight=smoothstep(.06,.89,dot(eyeRay,mat3(viewMatrix)*vec3(0.,-1.,0.)));
     float fin=step(.5,skinSection);
     // Light passes through the thin fin web. Use a low additive term
     // to keep the opaque depth buffer shared by all three geometry levels.
     outgoingLight+=fin*backlight*(vec3(.009,.034,.052)+diffuseColor.rgb*.16);
     outgoingLight*=1.-.18*foil*(1.-windowLight);
-    outgoingLight+=vec3(.66,.89,1.)*(
-      foil*(.104*windowLight+.32*flash*flash)
-      +(.012+.047*windowLight)*grazing*grazing);
+    float returnLight=smoothstep(.004,.23,dot(outgoingLight,vec3(.22,.67,.11)));
+    outgoingLight+=vec3(.55,.83,1.)*(
+      foil*.109*windowLight+(.012+.047*windowLight)*grazing*grazing);
+    outgoingLight+=vec3(.92,1.,.94)*foil*flash*flash*(.077+.25*returnLight);
   }
 `;
 
@@ -220,16 +245,29 @@ export function enhanceFish(material, label) {
     const bony = `if(sectionId>.5 || skinPos.x<-.34){${finRays}}else{${scaleRows}}`;
     const pattern =
       finish === "denticle" ? sharkSkin : finish === "smooth" ? softSkin : bony;
+    const seed = source.includes("varying float hueShift;") ? "hueShift" : "0.";
     shader.fragmentShader =
       textureFunctions +
       source.replace(
         "#include <normal_fragment_maps>",
-        detailShader(extra, pattern),
+        detailShader(extra, pattern, seed),
       );
     if (!extra && finish === "scale")
-      shader.fragmentShader = shader.fragmentShader.replace(
-        "#include <opaque_fragment>",
-        flankLight + "\n#include <opaque_fragment>",
-      );
+      shader.fragmentShader = shader.fragmentShader
+        // Replace only the shared eye's fixed glint and the legacy
+        // crosshatch. Preserve species paint and the fin-ray fallback.
+        .replace(
+          "#include <map_fragment>",
+          "#include <map_fragment>\nscaleEyeView=vViewPosition;",
+        )
+        .replace(
+          "relative-vec2(-.22,.32)",
+          "relative-scaleCatch(relative,closeEye*lid)",
+        )
+        .replace(".048*scales", "0.")
+        .replace(
+          "#include <opaque_fragment>",
+          flankLight + "\n#include <opaque_fragment>",
+        );
   };
 }

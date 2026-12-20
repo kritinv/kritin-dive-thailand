@@ -380,3 +380,54 @@ test("fins raise silt near a soft bottom and the plume disperses", () => {
   for (let i = 3; i < 85; i++) update(i * 0.1, diver, swimmer, current, camera);
   assert.equal(points.geometry.drawRange.count, 0);
 });
+
+test("exhaust, spray and curl use the same live water lighting in both camera modes", async () => {
+  const { createWater } = await import("../src/environment/water.js");
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(70, 1.6, 0.04, 600);
+  camera.position.set(0, -13, 0);
+  const lamp = (scene.userData.diveLamp = {
+    lens: new T.Vector3(0.19, -13, -0.36),
+    axis: new T.Vector3(0, 0, -1),
+  });
+  const player = { mesh: { visible: false }, head: new T.Object3D() };
+  player.head.position.copy(camera.position);
+  player.head.updateMatrixWorld();
+  const flow = new T.Vector3();
+  const exhaust = createBubbles(scene, [player]);
+  const spray = createSurge(scene);
+  const water = createWater(scene, { index: 6, heading: 10, fog: 0.04 });
+  const sea = scene.getObjectByName("Ocean surface").material.uniforms;
+  for (const [i, night, light] of [
+    [0, false, true],
+    [1, true, false],
+    [2, true, true],
+  ]) {
+    player.mesh.visible = i === 1;
+    const t = 3.1 + i * 0.2;
+    spray.push(t - 0.13, camera.position, 0, 0);
+    exhaust(t, flow, camera);
+    spray.update(t, flow);
+    water(
+      t,
+      camera,
+      light,
+      { night, visibility: 18, sun: 68, color: 0x027083, particles: 42 },
+      flow,
+    );
+    for (const name of [
+      "Regulator bubbles",
+      "Water push spray",
+      "Water push ripples",
+    ]) {
+      const material = scene.getObjectByName(name).material;
+      const u = material.uniforms;
+      assert.equal(u.diveNight.value, Number(night));
+      assert.equal(u.torch.value, Number(light));
+      assert.equal(u.beamAxis.value, lamp.axis);
+      assert.equal(u.underwaterSun, sea.underwaterSun);
+      assert.equal(u.lagoon, sea.lagoon);
+      assert.equal(material.depthWrite, false);
+    }
+  }
+});

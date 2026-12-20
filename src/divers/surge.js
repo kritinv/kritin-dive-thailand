@@ -1,10 +1,11 @@
 import * as T from "three";
 import { generator } from "../environment/terrain.js";
+import { bubbleIllumination, bubbleLight, bubbleMaterial } from "./bubbles.js";
 import { createGloves } from "./gloves.js";
 
 // A thin sheet of aerated water curls back at the edge of the jet. Two
 // broken highlights run round the same crest, with a darker trough between.
-function makeCurl() {
+function makeCurl(lighting) {
   const curl = new T.Mesh(
     new T.RingGeometry(0.62, 1.1, 160),
     new T.ShaderMaterial({
@@ -12,11 +13,16 @@ function makeCurl() {
       depthWrite: false,
       side: T.DoubleSide,
       forceSinglePass: true,
-      uniforms: { age: { value: 0 }, strength: { value: 0 } },
+      uniforms: {
+        ...lighting.uniforms,
+        age: { value: 0 },
+        strength: { value: 0 },
+      },
       vertexShader: `
+        ${bubbleIllumination}
         uniform float age;
         varying vec2 sheet;
-        varying float height;
+        varying float height,glow;
         void main(){
           float a=atan(position.y,position.x);
           float r=length(position.xy);
@@ -25,24 +31,30 @@ function makeCurl() {
           p.y*=.84;
           p.z=.22*r+.067*sin(4.*a-2.*age)+fold*.65;
           sheet=position.xy;
-          height=(modelMatrix*vec4(p,1.)).y;
+          vec3 world=(modelMatrix*vec4(p,1.)).xyz;
+          height=world.y;
+          vec2 exposure=illumination(world);
+          glow=min(1.,exposure.x+exposure.y);
           gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
         }`,
       fragmentShader: `
         uniform float age,strength;
         varying vec2 sheet;
-        varying float height;
+        varying float height,glow;
         void main(){
           float a=atan(sheet.y,sheet.x);
           float ripple=.013*sin(a*23.-6.*age)+.008*cos(41.*a+7.*age);
           float edge=length(sheet)-.88+ripple;
-          float foam=.51+.29*sin(8.*a+3.*age)+.21*cos(17.*a-5.*age);
+          // The shear layer rolls up in separate streaks behind each hand.
+          float foam=.39+.27*sin(8.*a+3.*age)+.34*cos(17.*a-5.*age);
+          foam*=.63+.37*cos(5.*a+age*7.);
+          foam=smoothstep(.11,.74,foam);
           float rim=1.-smoothstep(.002,.036,abs(edge));
           float trough=1.-smoothstep(.0,.08,abs(edge+.048));
           float inner=1.-smoothstep(.0,.023,abs(edge+.104+.024*sin(11.*a-age*6.)));
           vec3 light=mix(vec3(.01,.16,.22),vec3(.83,.98,1.),min(1.,rim+inner));
-          float alpha=strength*foam*(.57*rim+.23*trough+.34*inner);
-          gl_FragColor=vec4(light,alpha*(1.-smoothstep(-.13,.04,height)));
+          float alpha=strength*foam*(.44*rim+.17*trough+.22*inner);
+          gl_FragColor=vec4(light*glow,alpha*(1.-smoothstep(-.13,.04,height)));
         }`,
     }),
   );
@@ -63,7 +75,7 @@ export function createSurge(scene) {
   geo.setAttribute("position", pos);
   const sizes = new Float32Array(n);
   const seeds = Array.from({ length: n }, (_, i) => {
-    sizes[i] = 0.004 + rand() ** 2.6 * 0.031;
+    sizes[i] = 0.0019 + rand() ** 2.6 * 0.013;
     const rim = i < n * 0.62;
     return {
       angle: rand() * Math.PI * 2,
@@ -72,40 +84,21 @@ export function createSurge(scene) {
       phase: rand() * Math.PI * 2,
     };
   });
-  geo.setAttribute("diameter", new T.BufferAttribute(sizes, 1));
-  const material = new T.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: { pixels: { value: 900 }, strength: { value: 0 } },
-    vertexShader: `
-      attribute float diameter;
-      uniform float strength,pixels;
-      varying float alpha;
-      void main(){
-        vec4 eye=modelViewMatrix*vec4(position,1.);
-        float depth=max(.08,-eye.z);
-        gl_PointSize=clamp(.5*diameter*projectionMatrix[1][1]*pixels/depth,1.75,39.);
-        gl_Position=projectionMatrix*eye;
-        float height=(modelMatrix*vec4(position,1.)).y;
-        alpha=strength*smoothstep(.13,.54,depth)*(1.-smoothstep(-.09,.09,height));
-      }`,
-    fragmentShader: `
-      varying float alpha;
-      void main(){
-        vec2 p=gl_PointCoord*2.-1.;
-        float d=length(p);
-        float glint=1.-smoothstep(.04,.43,length(p+vec2(.27,.47)));
-        float rim=smoothstep(.39,.72,d);
-        float shine=.26+.53*rim-.26*p.y+.86*glint;
-        gl_FragColor=vec4(mix(vec3(.14,.43,.55),vec3(.93,1.,1.),min(1.,shine)),
-          alpha*(.41+.57*rim+.45*glint)*(1.-smoothstep(.7,1.,d)));
-      }`,
-  });
+  geo.setAttribute("size", new T.BufferAttribute(sizes, 1));
+  geo.setAttribute(
+    "phase",
+    new T.BufferAttribute(
+      Float32Array.from(seeds, (s) => s.phase),
+      1,
+    ),
+  );
+  const lighting = bubbleLight(scene);
+  const material = bubbleMaterial(lighting, true);
   const cloud = new T.Points(geo, material);
   cloud.name = "Water push spray";
   cloud.renderOrder = 4;
   cloud.frustumCulled = false;
-  const curl = makeCurl();
+  const curl = makeCurl(lighting);
   cloud.add(curl);
   scene.add(cloud);
   const gloves = createGloves(scene);
@@ -169,7 +162,12 @@ export function createSurge(scene) {
       cloud.visible = true;
       const fade = (1 - t * t) ** 1.65;
       material.uniforms.strength.value = fade;
-      material.uniforms.pixels.value = scene.userData.viewHeight || 900;
+      lighting.bind(material, curl.material);
+      material.uniforms.age.value = age;
+      material.uniforms.sight.value = scene.fog?.density
+        ? 1 / scene.fog.density
+        : 18;
+      material.uniforms.resolution.value = scene.userData.viewHeight || 900;
       curl.scale.setScalar(pulse.radius);
       curl.material.uniforms.age.value = age;
       curl.material.uniforms.strength.value = fade * Math.min(1, reach * 0.72);
