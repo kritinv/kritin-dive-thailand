@@ -16,7 +16,7 @@ The following numbers are **game settings for presence somewhere on a map**. A s
 | --- | --- |
 | Chumphon Pinnacle box jellyfish | 0.5% in February–June, 2.1% in January and July–September, 4.7% in October–December. Usually one if present. |
 | Chumphon Pinnacle and Sail Rock whale shark | 8.9% in April–May and October–November, 2.5% in other months |
-| Losin whale shark | 9.5% at either sector. The two maps depict one reef. |
+| Losin whale shark | 9.5% chance of a visit in either sector. In 16% of those visits a second shark passes through. Showcase includes both. [Losin dive reports](tuna.md#38--losin-northwest) support simultaneous sightings but give no frequency. |
 | Losin Northwest manta | 0.4% on an offshore route |
 | Koh Bon and Tachai mantas | 16.5% in February–April, 0.9% in June–September, 3.8% otherwise |
 | Koh Tao hawksbill at Sattakut or White Rock | 1.4% |

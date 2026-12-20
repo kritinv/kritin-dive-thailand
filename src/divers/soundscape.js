@@ -57,7 +57,7 @@ export function surroundings({ site, diver, guide, floor, collide }) {
 
 // Generate short samples once. Foot impacts, gear rattles and water strokes
 // can then be scheduled on the audio clock without doing DSP in the frame loop.
-function textures(context) {
+export function renderSoundscape(context) {
   const random = generator(2801);
   const rate = 24000;
   function sample(seconds, synth) {
@@ -128,8 +128,8 @@ export function createSoundscape(
   surf,
   regulator,
   guideOffset,
+  samples,
 ) {
-  const samples = textures(context);
   const random = generator(322);
   const target = (param, value, fade = 0.11) =>
     param.setTargetAtTime(value, context.currentTime, fade);

@@ -116,12 +116,11 @@ export function createOptics(renderer) {
   scene.add(view);
   let target;
   const resolution = new T.Vector2();
-  return (world, camera, quality, savePower = false) => {
+  function prepareTarget(quality, savePower) {
     if (quality === "Performance") {
       target?.dispose();
       target = undefined;
       uniforms.colour.value = uniforms.depths.value = null;
-      renderer.render(world, camera);
       return;
     }
     renderer.getDrawingBufferSize(resolution);
@@ -147,6 +146,14 @@ export function createOptics(renderer) {
       uniforms.depths.value = target.depthTexture;
       uniforms.pixel.value.set(1 / w, 1 / h);
     }
+  }
+  function render(world, camera, quality, savePower = false) {
+    prepareTarget(quality, savePower);
+    if (!target) {
+      renderer.render(world, camera);
+      return;
+    }
+    const { y: h } = resolution;
     uniforms.planes.value.set(camera.near, camera.far);
     uniforms.focalPixels.value = 0.5 * h * camera.projectionMatrix.elements[5];
     uniforms.wet.value = T.MathUtils.smoothstep(-camera.position.y, 0, 1.4);
@@ -175,5 +182,29 @@ export function createOptics(renderer) {
       camera.layers.mask = layers;
       renderer.autoClear = clear;
     }
+  }
+
+  // Three keys programs by output colour space. Compiling against the
+  // canvas misses almost every program used on the linear underwater pass.
+  // Match the actual framebuffer, including the separate spray pass in air.
+  render.prepare = (world, camera, quality, savePower = false) => {
+    prepareTarget(quality, savePower);
+    if (!target) return renderer.compileAsync(world, camera);
+    const previous = renderer.getRenderTarget();
+    const layers = camera.layers.mask;
+    try {
+      renderer.setRenderTarget(target);
+      const wet = renderer.compileAsync(world, camera);
+      renderer.setRenderTarget(null);
+      camera.layers.set(2);
+      const spray = world.getObjectByName("Propeller wash and entry spray");
+      return spray
+        ? Promise.all([wet, renderer.compileAsync(spray, camera, world)])
+        : wet;
+    } finally {
+      camera.layers.mask = layers;
+      renderer.setRenderTarget(previous);
+    }
   };
+  return render;
 }

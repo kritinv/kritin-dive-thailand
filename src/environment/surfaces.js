@@ -709,6 +709,10 @@ export function cover(material, images, ground = false, index) {
         // Even a bright torch cannot fill the deep interior of a crack.
         // Retain the narrow core after mixing in the encrusting organisms.
         float throat=smoothstep(.49,.99,shade);
+        // The substrate showing through ledges is in shade. Leave dry
+        // faces, outlying stones and pale sand at their original exposure.
+        float recess=waterMask*cutFade*slopeMask*(.36+.58*reefCover);
+        diffuseColor.rgb*=mix(vec3(1.),vec3(.23,.32,.38),recess);
         diffuseColor.rgb*=1.-.36*throat;
         // The rim of a bore catches the hand light while the centre
         // retains ambient occlusion. The same texture read supplies both
@@ -720,7 +724,7 @@ export function cover(material, images, ground = false, index) {
         // faces keep their local crust colour, mineral faces stay bare.
         float flush=bio*smoothstep(.08,.39,mouth)*(1.-shade);
         vec3 rimTone=mix(bareStone,crustTone,colonyMask);
-        diffuseColor.rgb*=1.+min(bore,0.)*1.59+max(bore,0.)*.64;
+        diffuseColor.rgb*=1.+min(bore,0.)*1.19+max(bore,0.)*.53;
         diffuseColor.rgb+=max(bore,0.)*(rimTone*.57+
           flush*mix(crustTone,vec3(.98,.53,.19),island*.61)*1.6);
         relief+=bore*(.018+.013*flush);

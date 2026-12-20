@@ -49,7 +49,7 @@ import * as T from "three";
 import { cover, loadSurfaces } from "./environment/surfaces.js";
 import { createDivers } from "./divers/divers.js";
 import { createSwimmer } from "./controls/swimming.js";
-import { createSound } from "./divers/breathing.js";
+import { createSound, prepareSound } from "./divers/breathing.js";
 import {
   logEntry,
   recordInspection,
@@ -63,6 +63,7 @@ import { createFloor, generator } from "./environment/terrain.js";
 import { createWater } from "./environment/water.js";
 import { createMarineLife } from "./marine/fish/marine.js";
 import { createLandmarks } from "./sites/landmarks.js";
+import { createOutcrops } from "./environment/outcrops.js";
 import { createCoral } from "./marine/reef/coral.js";
 import { drawCompass, makeChart } from "./ui/instruments.js";
 
@@ -201,7 +202,7 @@ let panel = "",
   strafe = 0,
   swim = 0;
 let bajaAnimals, hookRig;
-let sound, fishTime, divers, boat, extras, settings, animals;
+let sound, preparedSound, fishTime, divers, boat, extras, settings, animals;
 let lastReefNight, lastReefDensity;
 let surfaceMode = false,
   surge,
@@ -601,7 +602,9 @@ async function buildScene(next, fromBoat, shared) {
     if (!mesh.userData.bajaAnimal) enhanceFish(mesh.material, mesh.name);
   }
   jellies = createJellies(scene, site, floor);
-  macro = createMacro(scene, site, floor);
+  const outcrops = createOutcrops(scene, site.index, surfaces);
+  scene.userData.outcrops = outcrops;
+  macro = createMacro(scene, site, floor, outcrops?.reserve);
   await stage("Preparing the boat", 63);
   site.dock = harbor(site, floor);
   hookRig = createHookRig(scene, site, floor);
@@ -646,22 +649,68 @@ async function buildScene(next, fromBoat, shared) {
   noticeUntil = 0;
   $("notice").textContent = "";
   if (shared?.boat) nav.restoreMoorage(...shared.boat);
-  await stage("Preparing lights and materials", 79);
-  // Compile invisible wildlife and reef variants while the loading
-  // screen is still up, then issue a real draw at the underwater entry.
-  await renderer.compileAsync(scene, camera);
+  await stage("Preparing lights, sound and materials", 79);
+  const programs = renderWater.prepare(scene, camera, quality, batterySaver);
+  if (audible && !sound && !preparedSound) {
+    let context;
+    try {
+      context = new AudioContext();
+      context.suspend();
+      preparedSound = prepareSound(context);
+    } catch {
+      // Some browsers also require a gesture to create the context.
+      context?.close();
+    }
+  }
+  await programs;
   await stage("Rendering the reef", 90);
-  camera.position.copy(diver);
-  camera.rotation.set(pitch, -heading, 0, "YXZ");
+  const enteringFromDeck = !shared || !!shared.deck;
+  const warmChaseShadows = enteringFromDeck && renderer.shadowMap.enabled;
+  if (enteringFromDeck) {
+    // Upload the actual geometry around the stern before the splash. The
+    // deep reef spawn can be facing the opposite way from the giant stride.
+    // The wide lens covers both viewpoints. board() restores the deck lens.
+    const [x, z] = nav.jump();
+    camera.position.set(x, -0.42, z);
+    camera.rotation.set(
+      warmChaseShadows ? -0.25 : -0.17,
+      -nav.yaw - Math.PI,
+      0,
+      "YXZ",
+    );
+    camera.fov = 82;
+    camera.updateProjectionMatrix();
+  } else {
+    camera.position.copy(diver);
+    camera.rotation.set(pitch, -heading, 0, "YXZ");
+  }
   camera.updateMatrixWorld();
   coast(0, camera);
   floor.cull(camera.position, settings.visibility, quality !== "Performance");
-  water(0, camera, false, settings, drift);
+  // The lamp is normally hidden until the exact frame the stride ends.
+  scene.userData.diveLamp.update(
+    true,
+    false,
+    camera.position,
+    -camera.rotation.y,
+    camera.rotation.x,
+    camera,
+    0,
+  );
+  water(0, camera, true, settings, drift);
   coral(camera, 0, current);
   updateSchools();
   extras(fishTime, camera, settings.fish / 100);
   bajaAnimals?.(fishTime, camera, settings.fish / 100);
   drawScene(scene, camera, quality);
+  scene.userData.diveLamp.body.visible = false;
+  // The downward chase view skipped the refraction pass. Also prepare
+  // the first-person view of the hull and shore through the waterline.
+  if (warmChaseShadows) {
+    camera.rotation.x = -0.17;
+    camera.updateMatrixWorld();
+    water(0, camera, false, settings, drift);
+  }
   await stage("Preparing the entry", 96);
   board();
   if (shared) restorePlace(shared);
@@ -829,6 +878,7 @@ function move(dt) {
   }
   diver.y = clamp(diver.y, floor(diver.x, diver.z) + 0.68, 0.22);
   scene.userData.reefContact(diver, old);
+  scene.userData.outcrops?.slide(diver, old);
   collide(diver);
   if (diver.y > 0.24 || diver.y < floor(diver.x, diver.z) + 0.36)
     diver.copy(old);
@@ -2603,12 +2653,13 @@ function renderAudioButton() {
   $("audio").title = audible ? "Mute sound" : "Enable sound";
 }
 renderAudioButton();
-// Wait for a real activation before creating Web Audio. Opening the map,
+// Wait for a real activation before starting playback. Opening the map,
 // touching the stick or starting a tour should all work as a first action.
 function enableAudio() {
   if (!audible) return;
   try {
-    sound ??= createSound();
+    sound ??= createSound(preparedSound);
+    preparedSound = undefined;
     if (!loading && !panel && !document.hidden)
       sound.play(elapsed, aboard || surfaceMode);
     else sound.pause();

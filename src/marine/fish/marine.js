@@ -484,6 +484,35 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
     return floor(x, z);
   }
 
+  // Both sharks can feed over the shelf on the same visit. Keep the visit
+  // roll and timing offset together, but give each animal a separate lane,
+  // spine, pattern, stroke phase and set of escorts.
+  const losinVisit = losin && site.encounters?.group(whale.name, 2);
+  let whaleSlot = 0;
+  function visitFor(species, count) {
+    if (species === whale && losinVisit) {
+      const slot = whaleSlot++;
+      return {
+        count: () => Number(losinVisit.count() > slot),
+        get offset() {
+          return losinVisit.offset;
+        },
+      };
+    }
+    return site.encounters?.group(
+      species.name,
+      count,
+      species.style !== undefined ? "resident" : "school",
+      site.drift && species === greyReef
+        ? 0.38
+        : site.drift && species === whitetip
+          ? 0.24
+          : site.drift && species === eagleRay
+            ? 0.19
+            : species.likelihood,
+    );
+  }
+
   function school(
     species,
     count,
@@ -624,18 +653,7 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
       response: reaction(species),
       losses: 0,
       schoolRadius: mesh.boundingSphere.radius,
-      visit: site.encounters?.group(
-        species.name,
-        count,
-        species.style !== undefined ? "resident" : "school",
-        site.drift && species === greyReef
-          ? 0.38
-          : site.drift && species === whitetip
-            ? 0.24
-            : site.drift && species === eagleRay
-              ? 0.19
-              : species.likelihood,
-      ),
+      visit: visitFor(species, count),
       motion: formSchool(
         fish,
         lane.radius,
@@ -2509,6 +2527,14 @@ export function createMarineLife(scene, site, floor, collide, settings = {}) {
       school(batfish, 15, 34, 5, 1.67, 9, 5, 0.26, 2);
     }
   }
+
+  // A smaller shark crosses in the opposite direction, below the main
+  // visitor in the northwest and above it in the south. Add it last to
+  // preserve every existing school seed.
+  if (site.index === 38)
+    school(whale, 1, -4, 17, 1.55, 8.1, 7.9, 0.81, 20, 4.2);
+  if (site.index === 39)
+    school(whale, 1, -16, -3, -2.55, 3.65, 7.5, -0.84, 16, 4.5);
 
   // Include only schools for which a clear habitat was actually found.
   // Encounter counts can change during a dive as conditions are edited.

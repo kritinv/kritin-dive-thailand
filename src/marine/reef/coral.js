@@ -1614,6 +1614,7 @@ export function createCoral(scene, site, floor, random) {
         camera.matrixWorldInverse,
       ),
     );
+    scene.userData.outcrops?.draw(camera, frustum);
     visible.length = 0;
     for (let i = 0; i < colonies.length; i++) {
       const x = roots[3 * i] - origin.x;

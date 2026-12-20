@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Vector3 } from "three";
-import { createSound, renderRegulator } from "../src/divers/breathing.js";
+import {
+  createSound,
+  prepareSound,
+  renderRegulator,
+} from "../src/divers/breathing.js";
 import { surroundings } from "../src/divers/soundscape.js";
 
 function rms(samples) {
@@ -139,6 +143,26 @@ function recordAudio(t) {
   });
   return graph;
 }
+
+test("preparing dive audio creates no sources and activation reuses the buffers", () => {
+  const graph = new Graph();
+  graph.suspend();
+  const prepared = prepareSound(graph);
+  assert.equal(graph.running, false);
+  assert.equal(graph.sources.length, 0);
+  assert.equal(graph.oscillators.length, 0);
+  graph.createBuffer = () => assert.fail("rebuilding audio during entry");
+  const sound = createSound(prepared);
+  sound.play(0, true);
+  assert.equal(graph.running, true);
+  assert.equal(graph.sources[0].buffer, prepared.noise);
+  sound.splash();
+  assert.equal(graph.sources.at(-1).buffer, prepared.noise);
+  sound.mix(false, 0, 0.84);
+  assert.equal(graph.sources.at(-1).buffer, prepared.buf);
+  sound.push();
+  assert.equal(graph.sources.at(-1).buffer, prepared.samples.push);
+});
 
 test("regulator re-enters on the dive clock and dominates the submerged mix", (t) => {
   const graph = recordAudio(t);

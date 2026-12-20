@@ -39,6 +39,14 @@ Press **0** for the entry view or **6** for the site's highlight. Compare the re
 
 The [placement model](../src/marine/reef/coral.js) groups neighbouring colonies into patches. Depth and slope favour different forms on a shallow crown and a steep face. Open rock interrupts the canopy. A spacing check lets branches interlock and shelves overlap while leaving room for large domes. The wrecks use separate attachment rules. The shapes, colours, spacing and depth transitions are estimates. Camera settings, artificial light and sediment all affect how a reef looks on film.
 
+### Reef faces and overhangs
+
+On every chart the renderer samples the exposed surface area of submerged rock, including the sides and undersides of the landmark meshes. It skips bare sand and wreck plating. The broad ledges and much smaller groups of cups, rust-coloured crust and porous mounds draw at different ranges. The game leaves space around macro subjects. The small forms are decorative and do not increase the species or reef counts.
+
+At Sail Rock the [Black Turtle guide](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/) describes sponges, cup corals, crevices and overhangs. [Simple Life Divers](https://simplelifedivers.com/dive-sail-rock-thailand/) describes shallow Porites, fans and anemones. The broken ledges, dark recesses, patches of pale cups and ochre lobes take visual cues from a player-supplied close-up of the wall. [DIVE Magazine’s Similan account](https://divemagazine.com/print-issues/diving-similan-islands-aggressor-adventures) describes much larger areas of exposed granite at Elephant Head Rock. The granite profile keeps the relief in smaller, more isolated groups.
+
+The placement, spacing, colours and extent of individual patches are artistic estimates. No survey fixes their exact positions. The regional profile drives growth elsewhere and the shape library is shared. The chart accuracy scores are unchanged.
+
 ### Contrasts to look for
 
 - **Richelieu Rock and Shark Point.** The [Thai Department of Marine and Coastal Resources handbook, p. 37](https://www.thephuketnews.com/download/DMCR_Handbook_for_Dive_Controller_-_13-09-2019_English.pdf#page=37) describes soft corals and fans on submerged Andaman rocks. [Sampled footage](references-gulf.md) informed Richelieu's pink clusters and peach fans, and Shark Point's orange growth among rounded brown heads.

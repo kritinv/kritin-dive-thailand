@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 53 scenes. The repository cites **1343 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 53 scenes. The repository cites **1346 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -291,6 +291,7 @@ The game has 53 scenes. The repository cites **1343 distinct links** after combi
 | [divehappy.com](https://divehappy.com/diving-htms-chang-and-alahambra-rock-march-2021/) | See source notes | [Typical school sizes](fish-density.md) · [gulf observations](references-gulf.md) · [Reported schools](shoal-records.md) · [Map and evidence review](site-review.md) · [shoal-records.js](../src/sites/shoal-records.js#L53) · [chang.js](../src/sites/wrecks/chang.js#L5) |
 | [divehappy.com](https://divehappy.com/elephant-head-rock-similan-islands-thailand-dive-sites/) | See source notes | [Granite and reef floor](granite.md) |
 | [divehappy.com](https://divehappy.com/thailand/diving-pattayas-shipwrecks/) | See source notes | [outer-gulf observations](references-outer-gulf.md) |
+| [divemagazine.com](https://divemagazine.com/print-issues/diving-similan-islands-aggressor-adventures) | See source notes | [Macro and reef evidence](reef.md) |
 | [diveoneclub.com](https://diveoneclub.com/en/dive-sites/sail-rock-koh-phangan-thailand) | Code reference | [entries.js](../src/sites/entries.js#L70) |
 | [divepattaya.com](https://divepattaya.com/koh-chan-dive-site-samae-san-thailand/) | See source notes | [Coast and surface references](coast.md) · [Gulf site audit](gulf-audit.md) · [outer-gulf observations](references-outer-gulf.md) · [Reported schools](shoal-records.md) · [Encounter labels](sightings.md) · [shoal-records.js](../src/sites/shoal-records.js#L142) |
 | [divepattaya.com](https://divepattaya.com/ss-suddhadib-hardeep-wreck-dive-site/) | See source notes | [Wreck evidence](hardeep.md) · [Map and evidence review](site-review.md) · [entries.js](../src/sites/entries.js#L201) |
@@ -564,6 +565,7 @@ The game has 53 scenes. The repository cites **1343 distinct links** after combi
 | [news2day.co.kr](https://news2day.co.kr/article/20240520500164?site_preference=mobile) | See source notes | [Map and evidence review](site-review.md) |
 | [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/61707/nws/256) | Code reference | [chumphon.js](../src/sites/chumphon.js#L12) |
 | [newweb.dmcr.go.th](https://newweb.dmcr.go.th/detailAll/77522/nws/258) | See source notes | [Chumphon reef notes](chumphon.md) · [Gulf site audit](gulf-audit.md) · [chumphon.js](../src/sites/chumphon.js#L14) |
+| [ngthai.com](https://ngthai.com/environment/82722/koh-losin-through-lens/) | See source notes | [Tuna and large visitors](tuna.md) |
 | [ngthai.com](https://ngthai.com/environment/82734/koh-losin-through-my-lens/amp/) | See source notes | [Fish reports and indexed captions](fish.md) |
 | [nolimitdive.com](https://nolimitdive.com/explore-the-hardeep-wreck-in-samae-san/) | Code reference | [entries.js](../src/sites/entries.js#L202) |
 | [nolimitdive.com](https://nolimitdive.com/scuba-diving-in-samae-san-islands/) | See source notes | [Wildlife notes](sattakut.md) |
@@ -642,7 +644,7 @@ The game has 53 scenes. The repository cites **1343 distinct links** after combi
 | [sharkrayareas.org](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Eastern-Rasdhoo-Atoll-07WestIndianOcean.pdf#page=7) | See source notes | [Maldives and Komodo drift notes](drift.md) · [Typical school sizes](fish-density.md) · [Encounter labels](sightings.md) · [drift.js](../src/sites/drift.js#L309) · [shoal-records.js](../src/sites/shoal-records.js#L239) · [nature-notes.js](../src/ui/nature-notes.js#L23) |
 | [sharkrayareas.org](https://sharkrayareas.org/wp-content/uploads/isra-factsheets/09Asia/Hin-Muang-and-Hin-Daeng-09Asia.pdf#page=2) | See source notes | [Tuna and large visitors](tuna.md) |
 | [similandivecenter.com](https://similandivecenter.com/info/dive-sites/similan-islands/boulder-city/) | See source notes | [Andaman site audit](andaman-audit.md) · [andaman.js](../src/sites/andaman.js#L357) |
-| [simplelifedivers.com](https://simplelifedivers.com/dive-sail-rock-thailand/) | See source notes | [Map and evidence review](site-review.md) |
+| [simplelifedivers.com](https://simplelifedivers.com/dive-sail-rock-thailand/) | See source notes | [Macro and reef evidence](reef.md) · [Map and evidence review](site-review.md) |
 | [simplelifedivers.com](https://simplelifedivers.com/koh-tao-diving/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L87) |
 | [so05.tci-thaijo.org](https://so05.tci-thaijo.org/index.php/srj/article/view/123676) | See source notes | [Wildlife notes](sattakut.md) |
 | [stars.library.ucf.edu](https://stars.library.ucf.edu/scopus1990/2977/) | See source notes | [Wildlife notes](sattakut.md) |
@@ -656,7 +658,7 @@ The game has 53 scenes. The repository cites **1343 distinct links** after combi
 | [thai-scuba.com](https://thai-scuba.com/wp/project/king-cruiser-ship/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/ko_chang/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-kai-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [chumphon.js](../src/sites/chumphon.js#L214) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [Typical school sizes](fish-density.md) · [Gulf site audit](gulf-audit.md) · [Encounter labels](sightings.md) · [marine.js](../src/marine/fish/marine.js#L1952) · [black-coral.js](../src/marine/reef/forms/black-coral.js#L72) · [chumphon.js](../src/sites/chumphon.js#L16) · [nature-notes.js](../src/ui/nature-notes.js#L18) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/ko-ran-ped-gallery/) | See source notes | [Chumphon reef notes](chumphon.md) · [Typical school sizes](fish-density.md) · [Gulf site audit](gulf-audit.md) · [Encounter labels](sightings.md) · [marine.js](../src/marine/fish/marine.js#L1970) · [black-coral.js](../src/marine/reef/forms/black-coral.js#L72) · [chumphon.js](../src/sites/chumphon.js#L16) · [nature-notes.js](../src/ui/nature-notes.js#L18) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/marine-life-archive/) | See source notes | [guide-fishes observations](guide-fishes.md) · [thailand-habitats observations](thailand-habitats.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/nudibranchs/) | See source notes | [Macro and reef evidence](reef.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/phuket/) | See source notes | [Map and evidence review](site-review.md) |
@@ -741,7 +743,7 @@ The game has 53 scenes. The repository cites **1343 distinct links** after combi
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/htms-sattakut/) | See source notes | [Geography notes](geography.md) · [Gulf site audit](gulf-audit.md) · [Wildlife notes](sattakut.md) · [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) · [entries.js](../src/sites/entries.js#L93) · [routes.js](../src/sites/routes.js#L127) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/japanese-gardens/) | See source notes | [Gulf site audit](gulf-audit.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L163) · [shoal-records.js](../src/sites/shoal-records.js#L74) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/laem-thian/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L392) · [routes.js](../src/sites/routes.js#L196) |
-| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L89) |
+| [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/sail-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [Macro and reef evidence](reef.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L89) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/shark-island/) | See source notes | [Gulf site audit](gulf-audit.md) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-dive-sites/white-rock/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [gulf.js](../src/sites/gulf.js#L61) · [routes.js](../src/sites/routes.js#L146) |
 | [blackturtledive.com](https://www.blackturtledive.com/koh-tao-marine-life/) | See source notes | [Credits and research](credits.md) |
@@ -930,6 +932,7 @@ The game has 53 scenes. The repository cites **1343 distinct links** after combi
 | [divetheworldthailand.com](https://www.divetheworldthailand.com/similan-islands-diving-sites.php) | See source notes | [Andaman site audit](andaman-audit.md) · [sea-fan.js](../src/marine/reef/forms/sea-fan.js#L7) |
 | [diving-thailand-phuket.com](https://www.diving-thailand-phuket.com/koh-bon-island/) | See source notes | [Map and evidence review](site-review.md) |
 | [dmcr.go.th](https://www.dmcr.go.th/detailAll/14123/nws/16) | See source notes | [Map and evidence review](site-review.md) |
+| [dmcr.go.th](https://www.dmcr.go.th/detailAll/16912/nws/16) | See source notes | [Tuna and large visitors](tuna.md) |
 | [dmcr.go.th](https://www.dmcr.go.th/detailAll/53574/nws/22) | See source notes | [Losin underwater surveys](losin-review.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L15) |
 | [dmcr.go.th](https://www.dmcr.go.th/detailAll/77863/nws/) | See source notes | [Losin underwater surveys](losin-review.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L16) |
 | [dmcr.go.th](https://www.dmcr.go.th/detailAll/83817/nws/) | See source notes | [Losin underwater surveys](losin-review.md) · [outer-gulf.js](../src/sites/outer-gulf.js#L17) |
@@ -970,7 +973,7 @@ The game has 53 scenes. The repository cites **1343 distinct links** after combi
 | [fishbase.org](https://www.fishbase.org/summary/1917) | Code reference | [bigeye-trevally.js](../src/marine/fish/species/bigeye-trevally.js#L7) |
 | [fishbase.org](https://www.fishbase.org/summary/7794) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [yellowhead-butterflyfish.js](../src/marine/fish/disc/yellowhead-butterflyfish.js#L5) |
 | [fishbase.org](https://www.fishbase.org/summary/SpeciesSummary.php?id=6439&lang=English) | See source notes | [Andaman reef records](regional-fishes.md) |
-| [fishbase.se](https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=764&id=927) | See source notes | [Chumphon reef notes](chumphon.md) · [marine.js](../src/marine/fish/marine.js#L1953) |
+| [fishbase.se](https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=764&id=927) | See source notes | [Chumphon reef notes](chumphon.md) · [marine.js](../src/marine/fish/marine.js#L1971) |
 | [fishbase.se](https://www.fishbase.se/country/CountrySummary.php?ctry=Myanmar&id=19961&vc_code=104) | See source notes | [thailand-habitats observations](thailand-habitats.md) |
 | [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=144&genusname=Apolemichthys&speciesname=xanthurus) | See source notes | [Disc-shaped reef fishes](disc-fish.md) · [indian-yellowtail-angelfish.js](../src/marine/fish/disc/indian-yellowtail-angelfish.js#L5) |
 | [fishbase.se](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=316&genusname=Siganus&speciesname=punctatus) | See source notes | [Thai fish identification and occurrence](thai-additions.md) |

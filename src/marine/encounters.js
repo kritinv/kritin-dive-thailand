@@ -114,6 +114,10 @@ export function createEncounters(site, settings, random = Math.random) {
       if (settings.showcase) return capacity;
       if (!present()) return 0;
       if (isJelly && capacity > 1) return cluster < 0.09 ? 2 : 1;
+      // Losin reports include simultaneous sightings. Keep the same chance
+      // of a visit, then occasionally add a second animal to that visit.
+      if (name === "Whale shark" && (id === 38 || id === 39) && capacity > 1)
+        return cluster < 0.16 ? 2 : 1;
       if (name === "Blacktip reef shark")
         return Math.min(capacity, cluster < 0.61 ? 1 : cluster < 0.9 ? 2 : 3);
       return capacity;

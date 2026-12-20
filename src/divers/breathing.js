@@ -1,7 +1,7 @@
 import * as T from "three";
 import { generator } from "../environment/terrain.js";
 import { bubbleLight, bubbleMaterial } from "./bubbles.js";
-import { createSoundscape } from "./soundscape.js";
+import { createSoundscape, renderSoundscape } from "./soundscape.js";
 
 const cycle = 5.7;
 const guideOffset = 1.38;
@@ -278,12 +278,33 @@ export function renderRegulator() {
   return { left, right, rate };
 }
 
-export function createSound() {
-  const context = new AudioContext();
+// Preparing the output device and synthesising samples can each take
+// several frames. No sound sources exist until the player activates them.
+export function prepareSound(context) {
   const { left, right } = renderRegulator();
   const buf = context.createBuffer(2, left.length, rate);
   buf.getChannelData(0).set(left);
   buf.getChannelData(1).set(right);
+  const noise = context.createBuffer(2, rate * 7, rate),
+    rand = generator(992);
+  for (let c = 0; c < 2; c++) {
+    const data = noise.getChannelData(c);
+    let wave = 0;
+    for (let i = 0; i < data.length; i++) {
+      const t = i / rate;
+      wave += 0.29 * (rand() * 2 - 1 - wave);
+      data[i] =
+        wave *
+        (0.65 + 0.16 * Math.cos(t * 3.5 + c) + 0.11 * Math.sin(t * 7.9)) *
+        ramp(t / 0.04) *
+        ramp((7 - t) / 0.04);
+    }
+  }
+  return { context, buf, noise, samples: renderSoundscape(context) };
+}
+
+export function createSound(prepared = prepareSound(new AudioContext())) {
+  const { context, buf, noise, samples } = prepared;
   const master = context.createWaveShaper();
   // Unity for ordinary samples, a smooth ceiling for overlapping splashes.
   master.curve = Float32Array.from({ length: 4097 }, (_, i) => {
@@ -302,21 +323,6 @@ export function createSound() {
   const foam = channel(),
     sea = channel(),
     engine = channel();
-  const noise = context.createBuffer(2, rate * 7, rate),
-    rand = generator(992);
-  for (let c = 0; c < 2; c++) {
-    const data = noise.getChannelData(c);
-    let wave = 0;
-    for (let i = 0; i < data.length; i++) {
-      const t = i / rate;
-      wave += 0.29 * (rand() * 2 - 1 - wave);
-      data[i] =
-        wave *
-        (0.65 + 0.16 * Math.cos(t * 3.5 + c) + 0.11 * Math.sin(t * 7.9)) *
-        ramp(t / 0.04) *
-        ramp((7 - t) / 0.04);
-    }
-  }
   const surf = context.createBufferSource(),
     low = context.createBiquadFilter();
   low.type = "lowpass";
@@ -342,7 +348,14 @@ export function createSound() {
     osc.start();
     return { osc, ratio };
   });
-  const environment = createSoundscape(context, master, surf, buf, guideOffset);
+  const environment = createSoundscape(
+    context,
+    master,
+    surf,
+    buf,
+    guideOffset,
+    samples,
+  );
   let voice;
   function mix(above, rpm = 0, elapsed, regulatorOut = false, surroundings) {
     const now = context.currentTime;

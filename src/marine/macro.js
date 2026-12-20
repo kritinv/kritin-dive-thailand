@@ -513,7 +513,7 @@ function contactShadows(scene, batches) {
 }
 
 const models = new Map();
-export function createMacro(scene, site, floor) {
+export function createMacro(scene, site, floor, reserveRock) {
   if (site.sea === "Gulf of California")
     return Object.assign(() => {}, { points: [] });
   const { animals, points } = populate(scene, site, floor);
@@ -523,6 +523,7 @@ export function createMacro(scene, site, floor) {
   const residents = new Map();
   for (const [type, items] of animals) {
     if (!items.length) continue;
+    for (const item of items) reserveRock?.(item.position, 0.31);
     if (!models.has(type)) models.set(type, anatomy(type.build));
     const mesh = new T.InstancedMesh(models.get(type), material, items.length);
     mesh.name = type.name;

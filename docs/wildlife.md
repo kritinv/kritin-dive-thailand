@@ -4,7 +4,7 @@ The Thai sites have **825 swimming fish profiles** across all regions in Showcas
 
 Across 53 playable scenes, the game uses **868 animal labels**. These include 844 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 40 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
 
-The scenes contain **999,610 swimmers**, **4,420 macro animals** and **320,894 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
+The scenes contain **999,633 swimmers**, **4,420 macro animals** and **320,894 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
 
 Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib. The reef column counts free-standing colonies and those rooted on landmark meshes. Static decorative fittings and small modeled crusts are excluded.
 
@@ -52,8 +52,8 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 35 | [Hin Raab South](../assets/previews/35-hin-raab-south.jpg) | Ruffled slope | 17,885 | 83 | 7,630 | Glassfish | Plate or table coral | Green sea turtle |
 | 36 | [Koh Ngam Yai](../assets/previews/36-koh-ngam-yai.jpg) | Yellowtail channel | 16,856 | 72 | 3,461 | Glassfish | Anemone | Hawksbill turtle |
 | 37 | [Hin Pae](../assets/previews/37-hin-pae.jpg) | Trevally ridge | 20,064 | 92 | 6,696 | Glassfish | Anemone | Whale shark |
-| 38 | [Losin Northwest](../assets/previews/38-losin-northwest.jpg) | Boulder coral shelf | 21,699 | 121 | 5,142 | Glassfish | Branching coral | Green sea turtle |
-| 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 19,919 | 149 | 14,671 | Glassfish | Branching coral | Blacktip reef shark |
+| 38 | [Losin Northwest](../assets/previews/38-losin-northwest.jpg) | Boulder coral shelf | 21,710 | 121 | 5,142 | Glassfish | Branching coral | Green sea turtle |
+| 39 | [Losin South](../assets/previews/39-losin-south.jpg) | Staghorn forest | 19,931 | 149 | 14,671 | Glassfish | Branching coral | Blacktip reef shark |
 | 40 | [Hardeep · SS Suddhadib](../assets/previews/40-hardeep-ss-suddhadib.jpg) | Foremast | 12,620 | 34 | 94 | Glassfish | Tube sponge | — |
 | 41 | [Ran Ped](../assets/previews/41-ran-ped.jpg) | Western anemone garden | 24,669 | 65 | 12,968 | Glassfish | Anemone | Bluebarred parrotfish |
 | 42 | [Ran Gai](../assets/previews/42-ran-gai.jpg) | Heart of the Sea | 27,807 | 68 | 8,292 | Glassfish | Anemone | Bluebarred parrotfish |
@@ -868,7 +868,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 
 | Model or measurement | 38 · Losin Northwest | 39 · Losin South |
 | --- | --- | --- |
-| **Swimmers** | **21,699** | **19,919** |
+| **Swimmers** | **21,710** | **19,931** |
 | Bennett’s butterflyfish | 2 | 2 |
 | Bigeye trevally | 192 | 155 |
 | Blackaxil chromis | 14 | 14 |
@@ -905,7 +905,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Giant trevally | 2 | — |
 | Glassfish | 11,466 | 10,632 |
 | Golden damselfish | 7 | 7 |
-| Golden trevally | 7 | 6 |
+| Golden trevally | 12 | 11 |
 | Goldengirdled coralfish | 2 | 2 |
 | Green sea turtle | 1 | 1 |
 | Greenblotch parrotfish | 2 | 2 |
@@ -944,7 +944,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Redbreast Maori wrasse | 1 | 1 |
 | Redcoat squirrelfish | 4 | 4 |
 | Regal demoiselle | 18 | 18 |
-| Remora | 7 | 6 |
+| Remora | 12 | 12 |
 | Reticulate dascyllus | 432 | 475 |
 | Sammara squirrelfish | 4 | 4 |
 | Saw-jawed monocle bream | 2 | 2 |
@@ -972,7 +972,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Vanikoro sweeper | 21 | 21 |
 | Variegated lizardfish | 1 | 1 |
 | Vrolics wrasse | 1 | 1 |
-| Whale shark | 1 | 1 |
+| Whale shark | 2 | 2 |
 | White-eyed moray | 6 | 6 |
 | White-spotted jellyfish | 1 | — |
 | Whitebelly damselfish | 5 | 5 |

@@ -35,11 +35,13 @@ Both models use the [tail-driven propulsion described in this review](https://pm
 
 [FreedomDIVE](https://www.freedomdive.com/en/dive_location/losin) reports regular whale shark visits and sightings of manta rays. A [September 2009 trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks) reports both animals over several dives around Losin. Those reports do not distinguish reef sectors or identify the manta species.
 
-A 6.2 m whale shark passes near the table coral shelf. A single manta with a 4.1 m wingspan follows a much longer route past the western ridge. It spends most of the circuit offshore, beyond normal visibility from the entry. The oceanic manta model represents a possible encounter. Its selection and route are illustrative.
+A [diver writing for National Geographic Thailand](https://ngthai.com/environment/82722/koh-losin-through-lens/) describes seeing two or three whale sharks at once. A [2017 account carried by DMCR](https://www.dmcr.go.th/detailAll/16912/nws/16) also mentions several sharks in the area. The game models a 6.2 m visitor near the table coral shelf and a possible 4.2 m visitor crossing in the other direction, deeper over the reef. Their sizes, tracks and [encounter timing](encounters.md) are illustrative.
+
+A single manta with a 4.1 m wingspan follows a much longer route past the western ridge. It spends most of the circuit offshore, beyond normal visibility from the entry. The oceanic manta model represents a possible encounter. Its selection and route are illustrative.
 
 ## 39 · Losin South
 
-The [whale shark reports](https://www.freedomdive.com/en/dive_location/losin) cover Losin as a whole. The [trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks) describes several close passes over a weekend. One 5.3 m shark crosses near the branching coral field in this scene. The southern map has no manta. The two scenes show separate interpretations of a good day on the same reef. Their totals cannot be added to estimate a local population.
+The [whale shark reports](https://www.freedomdive.com/en/dive_location/losin) cover Losin as a whole. The [trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks) and a [diver’s account](https://ngthai.com/environment/82722/koh-losin-through-lens/) describe multiple sharks. Near the branching coral field a 5.3 m visitor can cross paths with a 4.5 m visitor swimming nearer the surface. Both sizes and routes are estimates. The southern map has no manta. The two scenes show separate interpretations of a good day on the same reef. Their totals cannot be added to estimate a local population.
 
 ## Batfish field marks
 

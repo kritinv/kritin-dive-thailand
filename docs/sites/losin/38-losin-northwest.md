@@ -27,6 +27,8 @@ Additional references from the site notes
 - [Western Pacific field guide](https://ioc-westpac.org/wp-content/uploads/2022/09/Field-Guide-to-the-Jellyfish-of-Western-Pacific.pdf#page=117)
 - [NIWA jellyfish guide](https://webstatic.niwa.co.nz/static/web/MarineIdentificationGuidesandFactSheets/Jiggling_Jellyfish_Version2.1_ESNZ.pdf#page=17)
 - [September 2009 trip description](https://www.youtube.com/watch?v=TE3VWlAo7Ks)
+- [diver writing for National Geographic Thailand](https://ngthai.com/environment/82722/koh-losin-through-lens/)
+- [2017 account carried by DMCR](https://www.dmcr.go.th/detailAll/16912/nws/16)
 
 The scene code also cites [anyflip.com](https://anyflip.com/wrgwc/cfvs/basic) · [projects.dmcr.go.th](https://projects.dmcr.go.th/miniprojects/173/description/48924) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/53574/nws/22) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/77863/nws/) · [dmcr.go.th](https://www.dmcr.go.th/detailAll/83817/nws/) · [thaiscience.info](https://www.thaiscience.info/Journals/Article/WJST/10996804.pdf#page=3).
 
@@ -58,7 +60,7 @@ The survey describes habitats in different reef sectors. The northwest stop orde
 
 The dive starts in Showcase at 100% fish density. The optional [Typical setting](../../fish-density.md) uses **70%** of a very busy day in this scene. The reef film shows jacks and fish crowding coral heads. Both sectors use the same reef-wide estimate.
 
-In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **21,699 swimmers**, **121 macro animals** and **5,142 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
+In Showcase at 100% density the [inventory](../../wildlife.md#losin) counts **21,710 swimmers**, **121 macro animals** and **5,142 reef placements** across the scene. The most common swimmer is glassfish and the leading reef category is branching coral. These are generated totals. [Seasonal encounters](../../encounters.md) vary by dive. Footage cannot establish local abundance, precise geometry or a typical day's visibility.
 
 See the [profile register](../../wildlife.md#profile-register) for fish and coral placements at site 38. Regional records cover [wrasses, parrotfish and groupers](../../labrids.md), [disc-shaped fishes](../../disc-fish.md), [schooling fishes](../../reef-schools.md), [barracudas](../../barracudas.md), [regional fish](../../regional-fishes.md), [hard corals](../../thai-corals.md) and [coral growth](../../reef.md#thai-coral-profiles).
 

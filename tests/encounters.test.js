@@ -85,6 +85,82 @@ test("live Showcase switches keep Chumphon remoras with their whale shark", () =
   assert.equal(remoras.visible, false);
 });
 
+test("Losin pairs share one seasonal visit roll in both sectors", () => {
+  for (const index of [38, 39]) {
+    for (const [roll, cluster, expected] of [
+      [0.096, 0, 0],
+      [0.094, 0.5, 1],
+      [0.094, 0.1, 2],
+    ]) {
+      const settings = { month: 9, showcase: false };
+      const draws = [roll, cluster, 0.42];
+      const encounters = createEncounters({ index }, settings, () =>
+        draws.shift(),
+      );
+      const visit = encounters.group("Whale shark", 2);
+      assert.equal(visit.count(), expected);
+      settings.showcase = true;
+      assert.equal(visit.count(), 2);
+      settings.showcase = false;
+      assert.equal(visit.count(), expected);
+    }
+  }
+});
+
+test("Losin whale sharks pass independently with their own escorts and chart contacts", () => {
+  for (const index of [38, 39]) {
+    const site = { ...sites.find((s) => s.index === index) };
+    const settings = { month: 9, showcase: true };
+    const draws = [0.04, 0.66, 0.5];
+    site.encounters = createEncounters(
+      site,
+      settings,
+      () => draws.shift() ?? 0.99,
+    );
+    const floor = createFloor(site);
+    const scene = new T.Scene();
+    const marine = createMarineLife(scene, site, floor);
+    const camera = new T.PerspectiveCamera();
+    const sharks = (density) =>
+      marine.contacts(density).filter((c) => c.name === "Whale shark");
+    marine(18, camera);
+    const pair = sharks();
+    assert.equal(pair.length, 2);
+    const [larger, smaller] = pair.map((c) => c.group);
+    assert.notEqual(larger.spine, smaller.spine);
+    assert.notEqual(larger.mesh.material, smaller.mesh.material);
+    assert.ok(larger.length > smaller.length);
+    const heading = (group) =>
+      new T.Vector3().fromArray(group.mesh.instanceMatrix.array).normalize();
+    assert.ok(heading(larger).dot(heading(smaller)) < -0.8);
+    // The shorter return path should clear the first even after their
+    // different cruise speeds have carried them out of phase.
+    const track = (group) =>
+      Array.from({ length: 144 }, (_, i) => {
+        const { x, y, z } = group.lane.sample((2 * Math.PI * i) / 144);
+        assert.ok(y < -1 && y > floor(x, z) + 1);
+        return new T.Vector3(x, y, z);
+      });
+    const inner = track(smaller);
+    for (const p of track(larger))
+      assert.ok(inner.every((q) => p.distanceToSquared(q) > 9));
+    for (const [time, showcase, density, count] of [
+      [19, false, 1, 1],
+      [20, true, 0, 0],
+      [21, true, 1, 2],
+    ]) {
+      settings.showcase = showcase;
+      marine(time, camera, camera.position, undefined, density);
+      assert.equal(sharks(density).length, count);
+      for (const [i, { group }] of pair.entries()) {
+        assert.equal(group.mesh.count, Number(i < count));
+        for (const { mesh } of group.companions.members)
+          assert.equal(mesh.visible, i < count);
+      }
+    }
+  }
+});
+
 test("macro markers and animals refresh together even at a stationary camera", () => {
   const { site, settings, scene, floor } = chumphon();
   const update = createMacro(scene, site, floor);

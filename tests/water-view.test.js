@@ -146,6 +146,54 @@ test("only above-water optics reuse the resolved scene for refraction, then rele
   }
 });
 
+test("entry precompiles against the actual underwater buffer and spray layer", async () => {
+  const world = new T.Scene(),
+    camera = new T.PerspectiveCamera();
+  const spray = new T.Points();
+  spray.name = "Propeller wash and entry spray";
+  world.add(spray);
+  const passes = [];
+  let target = null;
+  const renderer = {
+    capabilities: { maxSamples: 4 },
+    getDrawingBufferSize: (v) => v.set(1280, 720),
+    getRenderTarget: () => target,
+    setRenderTarget: (next) => (target = next),
+    compileAsync: async (object, lens) => {
+      passes.push([object, lens.layers.mask, target]);
+    },
+    render: (object, lens) => passes.push([object, lens.layers.mask, target]),
+  };
+  const draw = createOptics(renderer);
+  for (const save of [true, false]) {
+    passes.length = 0;
+    await draw.prepare(world, camera, "High", save);
+    assert.equal(target, null);
+    assert.equal(camera.layers.mask, 1);
+    const wet = passes[0][2];
+    assert.equal(wet.samples, save ? 0 : 4);
+    assert.deepEqual(passes, [
+      [world, 1, wet],
+      [spray, 4, null],
+    ]);
+    draw(world, camera, "High", save);
+    assert.equal(passes[2][2], wet);
+  }
+  passes.length = 0;
+  await draw.prepare(world, camera, "Performance", true);
+  draw(world, camera, "Performance", true);
+  assert.deepEqual(passes, [
+    [world, 1, null],
+    [world, 1, null],
+  ]);
+  renderer.compileAsync = () => {
+    throw new Error("compile failure");
+  };
+  assert.throws(() => draw.prepare(world, camera, "High"), /compile failure/);
+  assert.equal(target, null);
+  assert.equal(camera.layers.mask, 1);
+});
+
 test("night lighting switches the sea, shore and boat in sync and retains the torch setting", async () => {
   const { createWater } = await import("../src/environment/water.js");
   const scene = new T.Scene(),
