@@ -4,6 +4,14 @@ const golden = 2.399963;
 // A profile controls the complete skeleton. Preserve the parent axes and
 // folds at distance and spend the near budget on short secondary growth.
 export function branching(p) {
+  const table = p.height < p.spread * 0.61;
+  const crowded = p.arms * p.forks > 100;
+  const pointed = p.scientificName === "Seriatopora hystrix";
+  // Keep a rounded shoulder on finger-like colonies. A pointed bird's
+  // nest twig and a blunt S. caliendrum tip should read differently.
+  const taper = pointed
+    ? 0.14
+    : Math.max(p.taper, p.scientificName.startsWith("Acropora ") ? 0.31 : 0.64);
   function grow(detail, ring, branch) {
     const root = point(0, -0.055, 0);
     const joint = point(0, p.stem, 0);
@@ -17,57 +25,71 @@ export function branching(p) {
       [4, 7, 11][detail],
     );
     for (let i = 0; i < p.arms; i++) {
-      const phase = i * golden + p.spread,
+      const phase =
+          i * golden + p.spread + 0.19 * sin(i * 7.94 + p.height * 31),
         t = sqrt((i + 0.37) / p.arms);
       const ray = point(cos(phase), 0, sin(phase));
-      const tip = ray.clone().multiplyScalar(t * p.spread);
-      tip.y = p.height * (1 - p.slope * t + 0.055 * sin(phase * 1.72));
+      const tip = ray
+        .clone()
+        .multiplyScalar(t * p.spread * (1 + 0.089 * cos(i * 3.71)));
+      tip.y =
+        p.height *
+        (1 - p.slope * t + (table ? 0.044 : 0.094) * sin(phase * 1.72));
       const base = joint.clone().addScaledVector(ray, p.width * 0.72);
       const w = p.width * (1 + 0.14 * sin(7 * i));
       const stem = branch(
         base,
         tip,
         w,
-        w * p.taper,
+        w * taper,
         0.48,
         1.17,
-        [3, 5, 8][detail],
+        [3, 4, crowded ? 7 : 8][detail],
         "axial",
       );
-      const n = detail === 2 ? p.forks : detail ? Math.ceil(p.forks * 0.51) : 0;
+      const n = detail === 2 ? p.forks : detail ? Math.ceil(p.forks / 2) : 0;
       for (let j = 0; j < n; j++) {
         const u = 0.93 - 0.69 * ((j * 0.61803 + i * 0.12) % 1);
         const origin = stem ? stem(u) : base.clone().lerp(tip, u);
-        const a = phase + golden * j + 0.81;
+        const a = phase + golden * j + 0.81 + 0.36 * sin(i * 3.6 + j * 5.7);
         const v = p.twig * (0.74 + 0.24 * cos(a + i));
         const end = origin
           .clone()
           .add(
             point(v * cos(a) * 0.69, v * (1.11 - 0.28 * u), v * sin(a) * 0.69),
           );
-        if (p.slope < 0.2) end.y = tip.y + v;
+        if (table) end.y = tip.y + v;
         const fork = branch(
           origin,
           end,
           w * 0.59,
-          w * 0.54 * p.taper,
+          w * 0.54 * taper,
           0.66,
           1.45,
-          detail === 2 ? 5 : 3,
+          detail === 2 ? (crowded ? 4 : 5) : 3,
           true,
         );
         if (detail === 2 && j % 2 === 0) {
-          const node = fork ? fork(0.61) : origin.clone().lerp(end, 0.61);
+          const split = 0.57 + 0.15 * cos(i + a);
+          const node = fork ? fork(split) : origin.clone().lerp(end, split);
+          const offset =
+            v * (0.38 + 0.15 * cos(a * 4)) * (sin(i + j) > 0 ? 1 : -1);
           branch(
             node,
             end
               .clone()
-              .add(point(0.41 * v * sin(a), 0.19 * v, -0.41 * v * cos(a))),
+              .add(
+                point(
+                  offset * sin(a),
+                  (0.09 + 0.23 * sin(a)) * v,
+                  -offset * cos(a),
+                ),
+              ),
             w * 0.37,
-            w * 0.22,
+            w * (pointed ? 0.048 : 0.22),
             0.82,
             1.68,
-            4,
+            crowded ? 3 : 4,
             true,
           );
         }

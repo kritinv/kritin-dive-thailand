@@ -1,3 +1,4 @@
+import { bakeBranchShade } from "./branch-shade.js";
 import { cupGeometry, feedCups } from "./forms/orange-cup-coral.js";
 import { plumeSkin, plumeTexture } from "./soft-tissue.js";
 import { fillReef } from "./juvenile-colonies.js";
@@ -751,9 +752,16 @@ function tissue(shader, kind) {
       diffuseColor.rgb*=vec3(1.)+vec3(.18,.23,.21)*raised-.32*hollow;
       `,
       acropora: `
-      float lip=smoothstep(.59,.9,cups.r);
-      tissueHeight+=.19*lip-.23*(1.-smoothstep(.16,.43,cups.r));
-      diffuseColor.rgb*=vec3(1.)+vec3(.26,.32,.4)*lip;
+      // Each branch has a second, coarser scale of flared cups among the
+      // fine skeletal ridges. Their sloping lips, stained grooves and
+      // small recessed centres all follow the same filtered height tile.
+      float lip=smoothstep(.55,.86,cups.r);
+      float socket=1.-smoothstep(.12,.42,grit.r);
+      float flare=smoothstep(.51,.81,grit.r+.095*(grit.b-.5));
+      float wash=smoothstep(.17,.85,.5+.23*wave.x+.14*wave.y+.17*twistPhase.x+.37*(grit.b-.5));
+      tissueHeight+=.14*lip+.31*flare-.23*socket+.14*(grit.b-.5);
+      diffuseColor.rgb*=mix(vec3(.75,.79,.88),vec3(1.16,1.10,.97),wash);
+      diffuseColor.rgb*=1.+.28*lip+.33*flare-.49*socket;
       `,
       sponge: `
       float pit=1.-smoothstep(.17,.43,cups.a);
@@ -792,15 +800,18 @@ function tissue(shader, kind) {
   const varyings =
     "varying float colonySeed; varying float colonyScale; varying float polypLight;\n" +
     (skeleton ? "varying vec3 restPoint; varying vec3 axisWeight;\n" : "") +
+    (kind === "acropora" ? "varying float shelter;\n" : "") +
     (upright ? "varying vec3 sideProjection;\n" : "") +
     (reliefPattern ? "varying vec3 coralLocal;\n" : "");
   shader.vertexShader =
+    (kind === "acropora" ? "attribute float branchShade;\n" : "") +
     varyings +
     shader.vertexShader.replace(
       "#include <begin_vertex>",
       `
       #include <begin_vertex>
       ${skeleton ? "restPoint=position; axisWeight=objectNormal*objectNormal;" : ""}
+      ${kind === "acropora" ? "shelter=branchShade;" : ""}
       ${reliefPattern ? "coralLocal=position;" : ""}
       ${
         upright
@@ -1195,10 +1206,14 @@ function addCurrent(
         "#include <color_fragment>",
         `
         #include <color_fragment>
-        float tip=smoothstep(1.76,2.94,polypLight);
-        diffuseColor.rgb *= vec3(1.31,1.13,.96);
-        vec3 growingEdge=mix(vec3(1.52,1.45,1.32),vec3(1.92,1.58,1.23),colonySeed);
-        diffuseColor.rgb=mix(diffuseColor.rgb,growingEdge*(.67+.57*tissueHeight),tip*.43);
+        float tip=smoothstep(1.52,2.92,polypLight+.23*(wash-.5));
+        float shoulder=smoothstep(.89,1.87,polypLight)*(1.-tip);
+        vec3 growingEdge=mix(vec3(1.26,1.27,1.37),vec3(1.81,1.54,1.13),colonySeed);
+        diffuseColor.rgb*=mix(vec3(.87,1.05,1.13),vec3(1.24,1.14,.95),wash);
+        // Keep the rims visible across the transition to pale tips.
+        diffuseColor.rgb+=growingEdge*(.041*flare+.054*shoulder);
+        diffuseColor.rgb=mix(diffuseColor.rgb,growingEdge*(.61+.63*tissueHeight),tip*.5);
+        diffuseColor.rgb*=1.-shelter*vec3(.88,.80,.68);
         `,
       );
     } else if (
@@ -1567,20 +1582,13 @@ export function createCoral(scene, site, floor, random) {
   materials.set(leather, flexible);
   materials.set(blackCoral, flexible);
   materials.set(scrolls, materials.get(plateCoral));
-  if (!forest) {
-    const branches = material.clone();
-    addCurrent(branches, seconds, flow, "acropora");
-    materials.set(staghorn, branches);
-  }
-  addCurrent(material, seconds, flow, forest ? "acropora" : "stone");
+  const branches = material.clone();
+  addCurrent(branches, seconds, flow, "acropora");
+  materials.set(staghorn, branches);
+  addCurrent(material, seconds, flow, "stone");
   addCurrent(materials.get(tubeSponge), seconds, flow, "sponge");
-  addCurrent(
-    materials.get(plateCoral),
-    seconds,
-    flow,
-    forest ? "acropora" : "sheet",
-  );
-  materials.set(tableAcropora, materials.get(staghorn) ?? material);
+  addCurrent(materials.get(plateCoral), seconds, flow, "sheet");
+  materials.set(tableAcropora, branches);
   addCurrent(fan, seconds, flow, "fan");
   addCurrent(
     tentacles,
@@ -1635,6 +1643,9 @@ export function createCoral(scene, site, floor, random) {
           : boulderCoral;
     materials.set(form, materials.get(base) ?? material);
   }
+  // Only the generic Losin plate becomes an Acropora table. Named
+  // foliose species and scrolls keep their own folded sheet material.
+  if (forest) materials.set(plateCoral, branches);
   // A colony can enter a detail level only once, even during a
   // crossfade. Size the shared buffers to this reef's actual populations.
   const populations = new Uint32Array(types.length);
@@ -1700,6 +1711,10 @@ export function createCoral(scene, site, floor, random) {
       return { mesh, slots: [] };
     }),
   );
+  for (const [index, { mesh }] of batches[2].entries()) {
+    if (mesh.material === branches)
+      bakeBranchShade(batches.map((level) => level[index].mesh.geometry));
+  }
   scene.userData.reefContact = reefContact(colonies, batches[2]);
   // Cull against the crown, not a large sphere around the root. This lets
   // nearby visible polyps keep detail even when swimming low over dense beds.

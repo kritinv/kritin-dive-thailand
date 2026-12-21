@@ -2,7 +2,7 @@
 
 [Browse the sources for each region and dive site](sites/README.md)
 
-The game has 53 scenes. The repository cites **1386 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
+The game has 53 scenes. The repository cites **1387 distinct links** after combining repeated YouTube timestamps for the same film. **54 films** have recorded frame samples. A sample records what was visible at a point in time. It cannot establish population sizes, coordinates or conditions throughout a site.
 
 [Open the review queue](review-queue.md) to see unreviewed material and gaps. The links below lead to the original notes and time codes. Guides, captions and direct observations are distinguished there. A source mentioned only in a code comment has no independent review status.
 
@@ -329,6 +329,7 @@ The game has 53 scenes. The repository cites **1386 distinct links** after combi
 | [en.wikipedia.org](https://en.wikipedia.org/w/api.php?) | Code reference | [species-card.js](../src/ui/species-card.js#L62) |
 | [en.wikipedia.org](https://en.wikipedia.org/wiki/) | Code reference | [species-card.js](../src/ui/species-card.js#L84) |
 | [en.wikipedia.org](https://en.wikipedia.org/wiki/Fromia_monilis) | See source notes | [Supplementary wildlife photos](photo-fallbacks.md) |
+| [era.dpi.qld.gov.au](https://era.dpi.qld.gov.au/id/eprint/4257/) | See source notes | [Macro and reef evidence](reef.md) |
 | [escholarship.org](https://escholarship.org/content/qt8qp5w3f7/qt8qp5w3f7.pdf#page=70) | See source notes | [Baja California Sur site notes](baja.md) · [Typical school sizes](fish-density.md) · [Reported schools](shoal-records.md) · [Visibility guide](visibility.md) · [baja.js](../src/sites/baja.js#L202) |
 | [ezcurralab.ucr.edu](https://ezcurralab.ucr.edu/sites/default/files/2020-05/9_marisla.pdf#page=3) | See source notes | [Baja California Sur site notes](baja.md) · [baja.js](../src/sites/baja.js#L204) |
 | [familydiversmaldives.com](https://familydiversmaldives.com/dive-sites) | See source notes | [Maldives and Komodo drift notes](drift.md) · [drift.js](../src/sites/drift.js#L313) |
@@ -527,7 +528,7 @@ The game has 53 scenes. The repository cites **1386 distinct links** after combi
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/southwest-pinnacles/) | See source notes | [Gulf site audit](gulf-audit.md) · [Visibility guide](visibility.md) · [routes.js](../src/sites/routes.js#L138) |
 | [islatortugadivers.com](https://islatortugadivers.com/en/dive-sites/white-rock/) | Code reference | [gulf.js](../src/sites/gulf.js#L62) |
 | [jan.ucc.nau.edu](https://jan.ucc.nau.edu/acg/publications/Ferry_et_al_2015.pdf#page=9) | See source notes | [Shark movement](shark-motion.md) |
-| [jomtiendivecenter.com](https://jomtiendivecenter.com/hardeep-wreck/) | Code reference | [coral.js](../src/marine/reef/coral.js#L60) |
+| [jomtiendivecenter.com](https://jomtiendivecenter.com/hardeep-wreck/) | Code reference | [coral.js](../src/marine/reef/coral.js#L61) |
 | [jomtiendivecenter.com](https://jomtiendivecenter.com/scuba-diving-in-pattaya/) | See source notes | [Reported schools](shoal-records.md) · [shoal-records.js](../src/sites/shoal-records.js#L138) |
 | [journals.plos.org](https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.0040431) | See source notes | [night-life observations](night-life.md) |
 | [journals.plos.org](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0235342) | See source notes | [Shark movement](shark-motion.md) |
@@ -681,7 +682,7 @@ The game has 53 scenes. The repository cites **1386 distinct links** after combi
 | [thai-scuba.com](https://thai-scuba.com/wp/project/phuket/) | See source notes | [Map and evidence review](site-review.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/sea-stars/) | Code reference | [shapes.js](../src/marine/macro/shapes.js#L455) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/shark-point-gallery/) | See source notes | [Andaman site audit](andaman-audit.md) |
-| [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Wreck notes](wrecks.md) · [coral.js](../src/marine/reef/coral.js#L59) · [outer-gulf.js](../src/sites/outer-gulf.js#L83) · [routes.js](../src/sites/routes.js#L379) |
+| [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-3d-gallery/) | See source notes | [Gulf site audit](gulf-audit.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Wreck notes](wrecks.md) · [coral.js](../src/marine/reef/coral.js#L60) · [outer-gulf.js](../src/sites/outer-gulf.js#L83) · [routes.js](../src/sites/routes.js#L379) |
 | [thai-scuba.com](https://thai-scuba.com/wp/project/suddhadib-resurrection/) | See source notes | [Credits and research](credits.md) · [Wreck evidence](hardeep.md) · [outer-gulf observations](references-outer-gulf.md) · [Map and evidence review](site-review.md) · [Visibility guide](visibility.md) · [Wreck notes](wrecks.md) |
 | [thai-scuba.com](https://thai-scuba.com/wp/wp-content/uploads/2015/07/19.jpg) | See source notes | [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L531) |
 | [thai-scuba.com](https://thai-scuba.com/wp/wp-content/uploads/2015/07/20.jpg) | See source notes | [gulf observations](references-gulf.md) · [chang.js](../src/sites/wrecks/chang.js#L532) |
@@ -923,8 +924,8 @@ The game has 53 scenes. The repository cites **1386 distinct links** after combi
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-rus/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/porites-solida/) | See source notes | [Macro and reef evidence](reef.md) · [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/psammocora-contigua/) | See source notes | [Additional Thai coral records](additional-corals.md) |
-| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/seriatopora-caliendrum/) | See source notes | [Thai coral records](thai-corals.md) |
-| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/seriatopora-hystrix/) | See source notes | [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/seriatopora-caliendrum/) | See source notes | [Macro and reef evidence](reef.md) · [Thai coral records](thai-corals.md) |
+| [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/seriatopora-hystrix/) | See source notes | [Macro and reef evidence](reef.md) · [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/stylophora-pistillata/) | See source notes | [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-frondens/) | See source notes | [Macro and reef evidence](reef.md) · [Thai coral records](thai-corals.md) |
 | [coralsoftheworld.org](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/turbinaria-mesenterina/) | See source notes | [Macro and reef evidence](reef.md) |

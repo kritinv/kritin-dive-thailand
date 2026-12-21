@@ -68,6 +68,68 @@ import { generator } from "./terrain.js";
 import { crustDetail, seabedGrains } from "./seabed-grains.js";
 import { reefShade } from "./reef-shade.js";
 
+// A wave-cut face sheds softer material first. Trace the broken edges
+// through several scales of the same field so the little chips follow
+// centimetre-wide scars instead of scattering all over the rock. Only
+// the signed height survives in alpha alongside the larger bores.
+function weatherStone(bytes, n) {
+  const random = generator(81296);
+  const field = new Float32Array(n * n);
+  const mask = n - 1;
+  for (const [span, amplitude] of [
+    [128, 0.78],
+    [64, 0.66],
+    [32, 0.48],
+    [16, 0.29],
+    [8, 0.16],
+    [4, 0.091],
+    [2, 0.052],
+  ]) {
+    const cells = n / span;
+    const grid = new Float32Array(cells * cells);
+    for (let i = 0; i < grid.length; i++)
+      grid[i] = amplitude * (2 * random() - 1);
+    for (let y = 0; y < n; y++) {
+      const t = (y % span) / span;
+      const v = t * t * (3 - 2 * t);
+      const row = Math.floor(y / span) * cells;
+      const next = (row + cells) % grid.length;
+      for (let i = 0; i < cells; i++) {
+        const j = (i + 1) % cells;
+        const a = grid[row + i] * (1 - v) + grid[next + i] * v;
+        const b = grid[row + j] * (1 - v) + grid[next + j] * v;
+        const start = y * n + i * span;
+        for (let x = 0; x < span; x++) {
+          const u = x / span;
+          field[start + x] += a + (b - a) * u * u * (3 - 2 * u);
+        }
+      }
+    }
+  }
+  // Integer shear wraps both axes seamlessly. The opposite shear
+  // varies the strength of the ledge, breaking the contours into arcs.
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const i = (y * n + x) * 4;
+      const wear = field[y * n + ((x - y) & mask)];
+      if (wear < 0.02 || wear > 0.78) continue;
+      const strength = field[((x + y) & mask) * n + x];
+      const patch = T.MathUtils.smoothstep(strength, -0.51, 0.24);
+      // A wider shaded foot lies just below a broken, pale leading
+      // edge. Leave the depths of the original fractures unobstructed.
+      const low = 1 - T.MathUtils.smoothstep(Math.abs(wear - 0.21), 0.03, 0.19);
+      const high =
+        1 - T.MathUtils.smoothstep(Math.abs(wear - 0.38), 0.01, 0.12);
+      const step =
+        T.MathUtils.smoothstep(wear, 0.31, 0.59) *
+        (1 - T.MathUtils.smoothstep(wear, 0.6, 0.78));
+      const h =
+        patch * (1 - bytes[i] / 255) * (43 * high + 13 * step - 68 * low);
+      if (Math.abs(h) > Math.abs(bytes[i + 3] - 128))
+        bytes[i + 3] = 128 + Math.round(h);
+    }
+}
+
 // Bake a periodic height field once. Long joints change bearing in steps,
 // narrow to pinches and split off shorter hairlines. RGB hold cut depth,
 // light occlusion and the exposed lip. Alpha stores signed pocket relief.
@@ -223,6 +285,7 @@ function fractureMap() {
       }
     }
   }
+  weatherStone(bytes, n);
   const map = new T.DataTexture(bytes, n, n);
   map.wrapS = map.wrapT = T.RepeatWrapping;
   map.magFilter = T.LinearFilter;

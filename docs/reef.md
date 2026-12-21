@@ -184,3 +184,15 @@ A [Richelieu photo report](https://surgeonphoto.com/richelieu-rock-en) describes
 ### 38, 39 · Losin Northwest and Losin South
 
 The [Losin transect study](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) supports branching *Acropora* on these reefs. The [illustrated description of A. intermedia](https://www.vliz.be/imisdocs/publications/245731.pdf#page=65) and the [A. grandis profile](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/) inform the staggered forks and projecting radial cups. The paired cups are a close-view rendering sample. These morphology references provide no new measurements of local cover, colony positions or navigation routes.
+
+### Branch shape and shelter
+
+Look near the foot of a branching colony at Losin South. The stems widen where they join the rock. The stand casts shade across lower forks even at swimming distance. The game estimates shelter from the surface area around and above each point on the close model, then carries that estimate across all three detail levels. [Measurements of light inside branching colonies](https://era.dpi.qld.gov.au/id/eprint/4257/) inform the contrast. It is an artistic approximation of light exposure. The [Losin survey](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) supports the habitat, but individual locations, sizes, colours and cover remain illustrative.
+
+The models use the following distinctions from Corals of the World.
+
+- [Acropora grandis](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/) has longer tubular cups near the tips. [A. hyacinthus](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-hyacinthus/) grows smaller upright branches on broad tables.
+- [Pocillopora verrucosa](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pocillopora-verrucosa/) has uneven bumps along the stems. Its raised bumps have a different outline from the open cups on the Acropora models.
+- [Seriatopora hystrix](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/seriatopora-hystrix/) tapers to fine points. [S. caliendrum](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/seriatopora-caliendrum/) keeps much more of its width near the ends.
+
+These are visual references for the models. They add no site records or map accuracy points.

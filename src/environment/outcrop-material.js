@@ -99,13 +99,14 @@ export function outcropMaterial(images, bed, index) {
       w*=w;
       w/=dot(w,vec3(1.));
       float footprint=max(length(dx),length(dy));
-      // Match the projection on exposed slabs so the seam disappears
-      // where the thin flakes meet the side of the parent boulder.
+      // A changing world-space UV scale pinches metres of texture into
+      // the few centimetres at each foot, especially far from the origin.
+      // Use the parent projection throughout. Blend pigment, never UVs.
       float root=foot*(1.-polyps);
       float slab=max(root,1.-smoothstep(.32,.72,crustCover));
-      vec3 stone=textureAt(lithic,diveWorld*mix(.71,.44,slab),w).rgb;
+      vec3 stone=textureAt(lithic,diveWorld*.44,w).rgb;
       vec3 parent=diveWorld*skinScale+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
-      vec3 skin=textureAt(liveSkin,mix(diveWorld*.61+.015*sin(5.2*diveWorld.zxy),parent,slab),w).rgb;
+      vec3 skin=textureAt(liveSkin,parent,w).rgb;
       vec4 chips=textureAt(pitting,grainCoords(diveWorld),w);
       vec3 p=diveWorld*76.+.12*stone.gbr+.37*sin(35.*diveWorld.zxy+19.*diveWorld.yzx);
       float cells=dot(w,vec3(calyx(p.yz),calyx(p.xz),calyx(p.xy)))-.29;
@@ -145,6 +146,21 @@ export function outcropMaterial(images, bed, index) {
       float buds=(.65*branch+.35*tip)*(.58+.42*coat);
       diffuseColor.rgb*=mix(vec3(.83,.86,.89),vec3(1.52,1.32,1.06),buds);
       float bump=buds*.013+body*.008+pits*.0021+.0031*mouths+.0037*open+slab*mineral*.009;
+      // Follow the same 3D field that displaces the silhouette. The
+      // sheltered foot of a ledge is darker than its chipped shoulder.
+      // Break the contour with local mineral grain, leaving bare patches
+      // and the honeycomb relief untouched.
+      float weather=(1.-polyps)*(1.-root)*(1.-smoothstep(.003,.016,footprint))
+        *(1.-smoothstep(-.65,-.06,diveWorld.y));
+      float edge=branch+.32*tip+.27*body;
+      float undercut=weather*(1.-smoothstep(.03,.24,abs(edge-.23)))*(.91-.57*open);
+      // Broken patches on the ridge, avoiding luminous outlines around
+      // every bump. The mineral itself supplies most of the colour.
+      float exposed=smoothstep(.37,.83,.42*stain+.39*open+.37*tip+.19*chips.g);
+      float shoulder=weather*smoothstep(.29,.62,edge)*exposed;
+      diffuseColor.rgb*=1.-.46*undercut+.31*shoulder;
+      diffuseColor.rgb+=feldspar*.16*shoulder;
+      bump+=.005*shoulder-.008*undercut;
       if(microFade>.001){
         vec3 q=poreCoords(diveWorld);
         vec3 rockDx=dx*4.17,rockDy=dy*4.17;

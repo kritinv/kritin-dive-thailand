@@ -24,6 +24,7 @@ function colonyMesh(grow, detail, siteIndex = -1) {
   const axial = grow === staghorn || grow === antlers || grow === tableAcropora;
   const branching = grow.category === 2;
   const acropora = branching && grow.scientificName.startsWith("Acropora ");
+  const warted = branching && grow.scientificName === "Pocillopora verrucosa";
   const positions = [],
     colors = [],
     uv = [],
@@ -75,13 +76,67 @@ function colonyMesh(grow, detail, siteIndex = -1) {
     return first;
   }
 
+  function branchFlanks(anchor, axis, right, front, phase, base, tip) {
+    // Embedded flanks pick up grazing light. Keep the tips of the
+    // verrucae solid, and hollow only the Acropora radial cups.
+    const count = grow.arms * grow.forks > 100 ? 2 : base > 0.035 ? 7 : 4;
+    const elongated = grow.scientificName === "Acropora grandis";
+    for (let i = 0; i < count; i++) {
+      const t =
+        0.25 + 0.68 * ((i + 0.74 + 0.21 * Math.sin(phase + i * 7)) / count);
+      const angle = phase + i * 2.39996;
+      const radial = right
+        .clone()
+        .multiplyScalar(Math.cos(angle))
+        .addScaledVector(front, Math.sin(angle));
+      const width = base * (1 - t) + tip * t;
+      const size =
+        Math.min(width * 0.41, warted ? 0.013 : 0.007) *
+        (1 + 0.21 * Math.cos(3 * phase + i));
+      const foot = anchor(t).addScaledVector(radial, width * 0.61);
+      const lip = anchor(t)
+        .addScaledVector(radial, width * 1.24 + size)
+        .addScaledVector(axis, size * (elongated && t > 0.68 ? 3.1 : 1.12));
+      const tangent = radial.clone().cross(axis);
+      const normal = lip.clone().sub(foot).normalize();
+      const along = tangent.clone().cross(normal);
+      const cup = (centre, r, light, previous) =>
+        ring(
+          4,
+          previous,
+          (a) => {
+            const v = centre
+              .clone()
+              .addScaledVector(tangent, r * Math.cos(a))
+              .addScaledVector(along, r * Math.sin(a));
+            return [v.x, v.y, v.z, light];
+          },
+          !r,
+        );
+      const baseRing = cup(foot, size * 1.56, 0.52);
+      const rim = cup(
+        lip,
+        size * (warted ? 0.85 : 0.7),
+        1 + 1.18 * t,
+        baseRing,
+      );
+      cup(
+        lip.addScaledVector(normal, size * (warted ? 0.66 : -0.49)),
+        0,
+        warted ? 1.68 : 0.26,
+        rim,
+      );
+    }
+  }
+
   function branch(a, b, base, tip, shade, light, sides = 3, rounded = false) {
     if (detail && axial)
       return acroporaBranch(ring, a, b, base, tip, shade, light, detail);
     const axis = b.clone().sub(a).normalize();
     // Keep the slender axial tips hollow rather than reducing the last
     // few millimetres of a branch to a needle.
-    const crown = acropora && detail === 2 && rounded === "axial";
+    const primary = branching && rounded === "axial";
+    const crown = primary && acropora && detail === 2;
     if (acropora) tip = Math.max(tip, base * 0.28);
     const right = point(0, 0, 0)
       .crossVectors(axis, Math.abs(axis.z) < 0.9 ? point(0, 0, 1) : up)
@@ -89,14 +144,15 @@ function colonyMesh(grow, detail, siteIndex = -1) {
     const front = right.clone().cross(axis);
     let last;
     const phase = b.x * 31 + b.z * 53 + b.y * 19;
-    function section(p, r, value, rim = false) {
+    function section(p, r, value, rim = false, twist = 0) {
       last = ring(
         sides,
         last,
         (angle) => {
           const flute =
             branching && detail === 2 && r
-              ? Math.cos(angle * 3 + phase) + 0.42 * Math.sin(angle * 2 - phase)
+              ? Math.cos(angle * 3 + phase + twist) +
+                0.42 * Math.sin(angle * 2 - phase)
               : 0;
           const radius = r * (1 + 0.105 * flute);
           const v = p
@@ -112,14 +168,44 @@ function colonyMesh(grow, detail, siteIndex = -1) {
     section(a, base, shade);
     const length = a.distanceTo(b);
     let middle;
-    if (detail === 2 && length > 0.13) {
+    // The same elbow is present on both swimming and macro meshes. The
+    // finer rings change the girth but never move the daughter branches.
+    if (
+      primary
+        ? detail > 0
+        : detail === 2 &&
+          length > 0.13 &&
+          (!branching || grow.arms * grow.forks < 80)
+    ) {
       middle = a
         .clone()
         .lerp(b, 0.49)
-        .addScaledVector(right, Math.sin(b.x * 47 + b.y * 7) * length * 0.128)
-        .addScaledVector(front, Math.cos(b.z * 33) * length * 0.108);
+        .addScaledVector(
+          right,
+          Math.sin(b.x * 47 + b.y * 7) * length * (primary ? 0.088 : 0.128),
+        )
+        .addScaledVector(
+          front,
+          Math.cos(b.z * 33) * length * (primary ? 0.067 : 0.108),
+        );
       const radius = (base + tip) * 0.59;
-      section(middle, radius, shade * 0.58 + light * 0.42);
+      if (primary && detail === 2)
+        section(
+          a.clone().lerp(middle, 0.5),
+          (base + radius) * (0.48 + 0.05 * Math.cos(phase)),
+          shade * 0.8 + light * 0.2,
+          false,
+          1.2,
+        );
+      section(middle, radius, shade * 0.58 + light * 0.42, false, 2.5);
+      if (primary && detail === 2)
+        section(
+          middle.clone().lerp(b, 0.5),
+          (radius + tip) * (0.54 + 0.044 * Math.sin(phase)),
+          shade * 0.29 + light * 0.71,
+          false,
+          3.8,
+        );
     }
     section(b, tip, light);
     if (crown) {
@@ -131,15 +217,28 @@ function colonyMesh(grow, detail, siteIndex = -1) {
       );
       section(b.clone().addScaledVector(axis, tip * 0.39), 0, 0.33);
     } else if (rounded) {
+      if (primary && detail === 2 && tip > base * 0.5)
+        section(
+          b.clone().addScaledVector(axis, tip * 0.62),
+          tip * 0.78,
+          light * 1.19,
+          false,
+          0.83,
+        );
       section(b.clone().addScaledVector(axis, tip * 0.96), 0, light * 1.37);
     }
     // Anchor the next generation on the surface mesh's actual axis.
     // A straight chord can leave forks hanging free on curved branches.
-    if (branching && middle)
-      return (t) =>
+    if (branching && middle) {
+      const anchor = (t) =>
         t <= 0.49
           ? a.clone().lerp(middle, t / 0.49)
           : middle.clone().lerp(b, (t - 0.49) / 0.51);
+      if (crown || (warted && primary && detail === 2)) {
+        branchFlanks(anchor, axis, right, front, phase, base, tip);
+      }
+      return anchor;
+    }
   }
 
   // Two vertices per section let hundreds of fine tentacles react to the

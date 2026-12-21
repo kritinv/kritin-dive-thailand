@@ -340,6 +340,13 @@ test("the reef grows once in world space and releases its volume on site change"
     material.onBeforeCompile(shader);
     assert.equal(shader.uniforms.microTile.value, local.get(id));
     assert.match(shader.fragmentShader, /rockSkin\(diffuseColor\.rgb,chips/);
+    // Both projections must stay fixed when the foot meets the wall.
+    // A vertex-varying slab mask here stretches the texture into stripes.
+    assert.match(
+      shader.fragmentShader,
+      /textureAt\(lithic,diveWorld\*\.44,w\)/,
+    );
+    assert.match(shader.fragmentShader, /textureAt\(liveSkin,parent,w\)/);
     assert.doesNotMatch(
       shader.vertexShader,
       /cameraPosition|retract|drawRange/,

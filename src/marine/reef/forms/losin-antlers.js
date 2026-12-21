@@ -6,30 +6,38 @@ import { radialCups } from "./staghorn-coral.js";
 // long axial branches with short, upward-facing daughter branches. All
 // three meshes share the same skeleton, even beyond individual tip range.
 export function antlers(detail, ring, branch) {
-  const n = [5, 12, 28][detail];
+  // A low, scalloped skirt around the stems. Deep runnels continue
+  // down the lip. The finer rings follow this same outline up close.
+  const n = [5, 14, 44][detail];
   let last;
-  for (const [r, y, light] of [
-    [0.43, -0.09, 0.15],
-    [0.49, 0.1, 0.29],
-    [0.27, 0.214, 0.34],
-    [0, 0.286, 0.42],
+  for (const [r, y, light, minDetail] of [
+    [0.35, -0.112, 0.15, 0],
+    [0.409, -0.025, 0.21, 2],
+    [0.404, 0.038, 0.28, 0],
+    [0.345, 0.08, 0.36, 1],
+    [0.196, 0.108, 0.31, 1],
+    [0, 0.132, 0.28, 0],
   ]) {
-    // Beyond branch detail the low foot is almost completely occluded.
-    if (!detail && y === 0.214) continue;
+    if (detail < minDetail) continue;
     last = ring(
       n,
       last,
       (a) => {
+        const angle = a + 0.53 * y;
+        const fluting = Math.sin(8 * angle + 1.3 * Math.cos(3 * a) + 0.6);
         const seam =
-          Math.max(0, Math.cos(3 * a - 1.3 + 0.52 * Math.sin(4 * a))) ** 5;
-        const w =
+          Math.max(0, Math.cos(5 * angle - 1.3 + 0.68 * Math.sin(4 * a))) ** 4;
+        const edge = Math.max(0, (r - 0.19) * 4.6);
+        const width =
           r *
-          (1 + 0.12 * Math.cos(5 * a) + 0.065 * Math.sin(9 * a) - 0.16 * seam);
+          (1 + edge * (0.128 * Math.cos(3 * a) + 0.09 * fluting - 0.21 * seam));
+        const lift =
+          edge * (0.023 * fluting + 0.019 * Math.sin(3 * a) - 0.031 * seam);
         return [
-          w * Math.cos(a),
-          y + 0.06 * Math.sin(3 * a),
-          w * Math.sin(a),
-          light * (1 - 0.37 * seam),
+          width * Math.cos(a),
+          y + lift,
+          width * Math.sin(a),
+          light * (1 + edge * (0.21 * fluting - 0.44 * seam)),
         ];
       },
       r === 0,
@@ -45,7 +53,7 @@ export function antlers(detail, ring, branch) {
     const shoulder = Math.cos(a - 0.84) * Math.sin(2 * a + 0.21);
     const x = Math.cos(a) * r * (1.06 + 0.21 * shoulder),
       z = Math.sin(a) * r * (0.94 - 0.14 * shoulder);
-    const base = point(0.38 * x, 0.01, 0.38 * z);
+    const base = point(0.31 * x, -0.027, 0.31 * z);
     const tip = point(x, height + r * 0.2 * shoulder, z);
     const shade = 0.78 + random() * 0.61;
     const width =
@@ -60,6 +68,30 @@ export function antlers(detail, ring, branch) {
       [3, 4, 5][detail],
       true,
     );
+    // Flare into the actual curved stem. Each ridge merges with the
+    // next at its foot, breaking up the gap between the larger arms.
+    if (detail === 2) {
+      let previous;
+      for (const [t, flare] of [
+        [0.05, 2.8],
+        [0.15, 2.12],
+        [0.235, 1.36],
+        [0.31, 0.55],
+      ]) {
+        const centre = stem(t);
+        previous = ring(7, previous, (angle) => {
+          const rib = Math.cos(3 * angle + a + t * 4);
+          const radius =
+            width * flare * (1 + 0.19 * rib + 0.16 * Math.sin(angle - a));
+          return [
+            centre.x + radius * Math.cos(angle),
+            centre.y + 0.005 * rib,
+            centre.z + radius * Math.sin(angle),
+            (0.16 + t * 1.18) * (0.93 + 0.22 * rib),
+          ];
+        });
+      }
+    }
     const twigs = [i % 5 === 0 ? 1 : 0, i % 4 === 0 ? 3 : 2, 5][detail];
     for (let j = 0; j < 5; j++) {
       const sweep = Math.sin(4.57 * i + 2.21 * j);

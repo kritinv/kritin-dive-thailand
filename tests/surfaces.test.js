@@ -92,6 +92,24 @@ test("53 sites use all 64 terrain images with two bounded detail caches", async 
       openings++;
   }
   assert.ok(openings > 200, "rimmed pockets persist after mip filtering");
+  // Four filtered texels cover about 10 cm on granite. Shallow scars
+  // that size should survive between the smaller, isolated bores.
+  let scars = 0,
+    quiet = 0;
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      let recessed = true,
+        untouched = true;
+      for (let j = 0; j < 4; j++) {
+        const h = filtered[y * size + ((x + j) % size)];
+        recessed &&= h < 114;
+        untouched &&= h === 128;
+      }
+      if (recessed) scars++;
+      if (untouched) quiet++;
+    }
+  assert.ok(scars > 1200, "continuous undercuts");
+  assert.ok(quiet > 6800, "bare areas remain between scars");
   for (const id of [0, 1, 2, 3, 4, 5, 43, 6]) await surfaces.prepare(id);
   assert.equal(loaded.length, 19, "site 43 shares only its coarse tile with 0");
   assert.equal(surfaces.strata.size, 6);
