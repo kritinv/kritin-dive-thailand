@@ -187,6 +187,9 @@ export function reefKnuckle(form, bed, coarse = false) {
   // Each shoulder grows out of the same closed skin. The asymmetric
   // fork on its crest carries on past the base rather than repeating
   // a whole second stone above the first.
+  function spread(v, limit, foot) {
+    return v * (1 + (foot - 1) * (1 - smoothstep(abs(v), 0.32 * limit, limit)));
+  }
   const side = form % 2 ? 1 : -1;
   const rise = [0.28, 0.093, 0.19, 0.074, 0.242, 0.14][form];
   for (let i = 0; i < pos.count; i++) {
@@ -246,11 +249,19 @@ export function reefKnuckle(form, bed, coarse = false) {
     const branch = (main + 0.48 * toe) * reach;
     const notch = 1 - smoothstep(abs(z - 0.25 * x + 0.085 * grain), 0.04, 0.31);
     const extension = rise * branch * (1 - 0.6 * notch);
+    // Merge the shoulder into the supporting stone. A low, broad skirt
+    // intersects the wall even where the underlying face falls away.
+    // Leave the summit under each fixed colony at its original height.
+    const shoulder = free * (1 - smoothstep(y, -0.35, 0.78));
+    const toeDepth = shoulder * (form < 2 ? 0.24 : 0.15);
+    const foot = 1 + shoulder * (0.29 + 0.086 * grain);
+    const ledgeX = px + side * (0.51 * extension + 0.061 * reach);
+    const ledgeZ = pz + (0.25 * z + 0.13 * cos(phase)) * extension;
     pos.setXYZ(
       i,
-      px + side * (0.51 * extension + 0.061 * reach),
-      h * height + extension,
-      pz + (0.25 * z + 0.13 * cos(phase)) * extension,
+      spread(ledgeX, 0.64, foot),
+      (h - toeDepth) * height + extension,
+      spread(ledgeZ, 0.49, foot),
     );
     const shade =
       (0.055 + 1.06 * smoothstep(h, 0.01, 0.68)) *

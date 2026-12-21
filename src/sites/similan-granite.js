@@ -44,7 +44,30 @@ export function weatherGranite(position, site, seed) {
     const branch =
       (1 - smoothstep(abs(spur - 1.67 * dx), 0.06, 0.56)) *
       smoothstep(crag + 0.36 * breadth, 0.24, 0.89);
+    // Erosion varies across a single boulder. Cut connected hollows
+    // into the weaker band, leaving broad convex granite shoulders.
+    // The same folded contour continues along the crest and underside.
+    const roll =
+      0.63 * sin(1.02 * u - 0.56 * y + 0.41 * w + seed) +
+      0.34 * cos(1.66 * w + 0.89 * y + bend);
+    const vein = 0.86 * w + 0.48 * u + 0.24 * y + 0.66 * roll;
+    const fold =
+      0.73 * sin(1.43 * vein + seed) +
+      0.31 * sin(2.63 * vein - 0.72 * y + roll);
+    const weak = smoothstep(fold + 0.36 * bend, -0.42, 0.65);
+    const scallop = smoothstep(roll - 0.29 * fold + 0.18 * grain, -0.53, 0.75);
+    // The inner face below each lip recedes sharply, then slopes out
+    // again along the drainage path. Stop the cut at the next spur.
+    const course = y + 0.34 * w - 0.49 * u + 0.72 * bend + 0.21 * roll;
+    const ledge = sin(1.84 * course + 0.39 * sin(2.3 * u + seed) + seed);
+    const shelf =
+      smoothstep(ledge, -0.97, -0.24) * (1 - smoothstep(ledge, -0.14, 0.33));
+    const throat =
+      weak * shelf * smoothstep(cos(1.84 * course + seed), -0.81, 0.1);
+    const relief =
+      wear * (0.31 * weak * scallop + 0.28 * throat + 0.097 * weak * grain);
     const cut =
+      max(0, relief) +
       0.55 * slot +
       0.23 * flank +
       0.54 * split +
@@ -58,7 +81,8 @@ export function weatherGranite(position, site, seed) {
     const shade = max(slot, split, 0.61 * flank, 0.76 * branch) + 0.37 * pocket;
     shadow[i] =
       (1 - min(0.91, shade * (0.61 + 0.28 * wear))) *
-      (1.15 - 0.41 * crag + 0.13 * grain);
+      (1.15 - 0.41 * crag + 0.13 * grain) *
+      (1 - wear * (0.47 * throat + 0.23 * weak * scallop));
   }
   return shadow;
 }

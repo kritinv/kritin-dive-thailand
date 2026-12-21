@@ -24,7 +24,7 @@ const forms = 6;
 // Scatter by true triangle area, including the undersides of landmark
 // passages. A world-space patch field leaves channels of bare rock between
 // groups. Positions stay fixed when the near-terrain grid moves.
-export function sampleOutcrops(scene, index) {
+export function sampleOutcrops(scene, index, walls) {
   const bed = reefProfile(index),
     bins = new Map(),
     random = generator(296431 + index),
@@ -111,6 +111,10 @@ export function sampleOutcrops(scene, index) {
         if (!bin) {
           bin = [];
           bins.set(id, bin);
+        }
+        if (walls && !mask) {
+          if (!walls.has(id)) walls.set(id, new Set());
+          walls.get(id).add(bin.length);
         }
         bin.push(
           x,
@@ -321,6 +325,7 @@ function bakeRocks(bins, bed, cores, index, frame) {
     }
     const block = {
       bin,
+      rootEnd: roots.length,
       linked,
       matrices,
       bounds,
@@ -334,7 +339,8 @@ function bakeRocks(bins, bed, cores, index, frame) {
 }
 
 export function createOutcrops(scene, index, images, terrainFrame) {
-  const bins = sampleOutcrops(scene, index);
+  let walls = new Map();
+  const bins = sampleOutcrops(scene, index, walls);
   if (!bins.size) return;
   const bed = reefProfile(index);
   const material = outcropMaterial(images, bed, index);
@@ -562,5 +568,30 @@ export function createOutcrops(scene, index, images, terrainFrame) {
       }
     }
   }
-  return { draw, preload, reserve, slide };
+  // Bake only after macro viewpoints have reserved their space. Upper
+  // spurs rest on other rocks and do not touch the wall or seabed.
+  // Reuse the vectors and matrices while visiting the surviving feet.
+  function shadeFeet(shadeFloor, shadeWall) {
+    if (!walls) return;
+    const point = new Vector3(),
+      transform = new Matrix4();
+    for (const [id, { bin, matrices, rootEnd }] of bins) {
+      const wall = walls.get(id);
+      for (let r = 0, i = 0; r < rootEnd; r += stride, i += 16) {
+        const width = bin[r + 7];
+        if (!width) continue;
+        const onWall = wall?.has(r);
+        if (width < (onWall ? 0.16 : 0.34)) continue;
+        const paint = onWall ? shadeWall : shadeFloor;
+        paint?.(
+          point.fromArray(bin, r),
+          width,
+          transform.fromArray(matrices, i),
+          true,
+        );
+      }
+    }
+    walls = null;
+  }
+  return { draw, preload, reserve, slide, shadeFeet };
 }

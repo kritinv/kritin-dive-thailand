@@ -38,8 +38,59 @@ function reef() {
       }
     }
   }
-  return { floor, look, checkBase };
+  return { floor, look, checkBase, tiles };
 }
+
+test("curved rock keeps anchors and stitched margins fixed across tile and patch moves", () => {
+  const { look, tiles } = reef();
+  const blank = tiles[0].attributes.curvature;
+  assert.ok(blank.array.every((v) => v === 0));
+  assert.ok(tiles.every((tile) => tile.attributes.curvature === blank));
+  const mesh = look(-6, -6);
+  const { curvature, position, normal, refine } = mesh.geometry.attributes;
+  assert.ok(curvature.normalized && curvature.array instanceof Int8Array);
+  assert.ok(refine.array.every((v) => v === 1));
+  const side = Math.sqrt(curvature.count),
+    last = side - 1;
+  const shape = new Map();
+  let raised = 0,
+    recessed = 0;
+  for (let k = 0; k < curvature.count; k++) {
+    const x = k % side,
+      z = Math.floor(k / side);
+    const d = curvature.getX(k);
+    if (!x || x === last || !z || z === last || (!(x % 8) && !(z % 8)))
+      assert.equal(d, 0);
+    // Recreate the maximum correction at full weight and close range.
+    const p = new Vector3().fromBufferAttribute(position, k);
+    const q = p
+      .clone()
+      .addScaledVector(
+        new Vector3().fromBufferAttribute(normal, k).normalize(),
+        0.045 * d,
+      );
+    assert.ok(p.distanceTo(q) <= 0.045001);
+    if (d > 0.2) raised++;
+    if (d < -0.2) recessed++;
+    if (x && z && x < last && z < last) shape.set(p.x + ":" + p.z, d);
+  }
+  assert.ok(raised > 100 && recessed > 100);
+  const rev = curvature.version;
+  look(-5.5, -6);
+  assert.equal(curvature.version, rev);
+  look(-4.5, -6);
+  assert.ok(curvature.version > rev);
+  let shared = 0;
+  for (let z = 1; z < last; z++)
+    for (let x = 1; x < last; x++) {
+      const k = z * side + x;
+      const d = shape.get(position.getX(k) + ":" + position.getZ(k));
+      if (d === undefined) continue;
+      shared++;
+      assert.equal(curvature.getX(k), d);
+    }
+  assert.ok(shared > 30000);
+});
 
 test("near reef stitches to the parent cells without folds or rounding off steep ledges", () => {
   const { floor, look, checkBase } = reef();

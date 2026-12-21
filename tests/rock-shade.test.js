@@ -43,6 +43,22 @@ test("a wall root shades its own side, even when the colony grows along the wall
   );
 });
 
+test("a stone under a thin ledge shades only the face its base grows out of", () => {
+  const scene = wall(32, 0);
+  const paint = bakeRockShade(scene, 2);
+  const shade = scene.userData.landmarkGeometry.attributes.rootShade;
+  const centre = 16 * 33 + 16;
+  const root = new Vector3(0, 0, -0.04);
+  paint(
+    root,
+    0.55,
+    new Matrix4().makeRotationX(-Math.PI / 2).setPosition(root),
+    true,
+  );
+  assert.ok(!shade.array.subarray(0, 33 * 33).some(Boolean));
+  assert.ok(shade.getX(centre + 33 * 33) > 0.5);
+});
+
 test("sparse faces don't stretch the footprint over an entire triangle and wrecks are excluded", () => {
   const scene = wall(2);
   bakeRockShade(scene, 2);

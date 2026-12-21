@@ -9,7 +9,12 @@ import {
   fingers,
   lobes,
 } from "../src/marine/reef/colony-models.js";
-import { cauliflower, regionalMesh } from "../src/marine/reef/hard-corals.js";
+import {
+  cauliflower,
+  honeycombDome,
+  regionalMesh,
+} from "../src/marine/reef/hard-corals.js";
+import heliopora from "../src/marine/reef/forms/diploastrea-heliopora.js";
 
 test("knobby and massive corals keep a buried foot and a stable silhouette within each distance budget", () => {
   for (const grow of [boulderCoral, lobes, fingers, cauliflower]) {
@@ -58,6 +63,37 @@ test("cauliflower shoots carry irregular raised verrucae with darker roots on th
   });
   assert.ok(Math.min(...heights) > 0.004 && Math.max(...heights) < 0.06);
   assert.ok(Math.max(...heights) > Math.min(...heights) * 2);
+});
+
+test("dome shoulders keep their uneven profile as closer meshes subdivide the same surface", () => {
+  for (const grow of [honeycombDome, heliopora]) {
+    let previous = new Set();
+    for (const detail of [0, 1, 2]) {
+      const mesh = regionalMesh(grow, detail, { index: 38 });
+      assert.ok(mesh.index.count / 3 <= [160, 1200, 4500][detail]);
+      const { position, normal } = mesh.attributes;
+      const p = new T.Vector3(),
+        n = new T.Vector3();
+      const vertices = new Set();
+      for (let i = 0; i < position.count; i++) {
+        p.fromBufferAttribute(position, i);
+        vertices.add(p.toArray().join());
+        n.fromBufferAttribute(normal, i);
+        // The curved skirt still faces outwards, including at the pole.
+        assert.ok(p.normalize().dot(n) > 0.8);
+      }
+      for (const point of previous) assert.ok(vertices.has(point));
+      previous = vertices;
+      const sides = 12 << detail;
+      const mid = sides * (3 << detail);
+      const shoulder = Array.from({ length: sides }, (_, i) =>
+        position.getY(mid + i),
+      );
+      const rise = Math.max(...shoulder) - Math.min(...shoulder);
+      assert.ok(rise > 0.025 && rise < 0.065);
+      mesh.dispose();
+    }
+  }
 });
 
 for (const index of [13, 38]) {

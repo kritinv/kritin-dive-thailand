@@ -37,3 +37,17 @@ test("Seabed occlusion follows the slope, ignores suspended roots and clears bet
   assert.equal(map.version, 4);
   map.dispose();
 });
+
+test("stone footprints use the supporting triangle normal and clear on a new dive", () => {
+  const { map, bake } = reefShade();
+  const p = new Vector3(1 / 16, -10, 1 / 16);
+  const stamp = bake(60, assert.fail, []);
+  const read = (dx, dz) => map.image.data[(512 + dz) * 1024 + 512 + dx];
+  stamp(p, 1, new Matrix4().makeRotationZ(Math.PI / 2), true);
+  assert.equal(read(0, 0), 0);
+  stamp(p, 1, new Matrix4().makeRotationZ(1.09), true);
+  assert.ok(read(0, 0) > read(0, 3) && read(0, 3) > read(3, 0));
+  bake(60, assert.fail, []);
+  assert.equal(read(0, 0), 0);
+  map.dispose();
+});

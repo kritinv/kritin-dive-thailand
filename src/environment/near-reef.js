@@ -36,6 +36,12 @@ function fineGrid(material) {
     "refine",
     new BufferAttribute(new Uint8Array((width + 1) ** 2).fill(1), 1),
   );
+  geometry.setAttribute(
+    "curvature",
+    new BufferAttribute(new Int8Array((width + 1) ** 2), 1, true).setUsage(
+      DynamicDrawUsage,
+    ),
+  );
   const patch = new Mesh(geometry, material);
   patch.name = "Near reef";
   patch.frustumCulled = false;
@@ -73,6 +79,59 @@ function subdivide(src, dst, x, z, srcStride, start, end, size) {
   }
 }
 
+// A normal turning along an edge predicts its signed bend. Blend the
+// three edge bows with barycentric weights, so a shared edge is independent
+// of either triangle's third vertex. Retain the actual collision positions
+// in the CPU grid. The shader fades the bow and the stone cuts together.
+function contour({ position, normal, curvature }) {
+  const p = position.array,
+    n = normal.array,
+    bend = curvature.array;
+  const row = width + 1,
+    band = row * samples;
+  function edge(i, j) {
+    i *= 3;
+    j *= 3;
+    const turn =
+      (p[j] - p[i]) * (n[j] - n[i]) +
+      (p[j + 1] - p[i + 1]) * (n[j + 1] - n[i + 1]) +
+      (p[j + 2] - p[i + 2]) * (n[j + 2] - n[i + 2]);
+    // Half the edge-normal change times its span, in 45 mm units.
+    // Limit individual edges before blending to soften abrupt cliffs.
+    return Math.max(-3, Math.min(3, turn / 0.09));
+  }
+  for (let z = 0; z < width; z += samples) {
+    for (let x = 0; x < width; x += samples) {
+      const a = z * row + x,
+        b = a + samples,
+        c = a + band,
+        d = b + band;
+      const ab = edge(a, b),
+        ac = edge(a, c),
+        bc = edge(b, c),
+        bd = edge(b, d),
+        cd = edge(c, d);
+      for (let j = 0; j < samples; j++) {
+        const v = j / samples;
+        for (let i = 0; i < samples; i++) {
+          const u = i / samples;
+          const bow =
+            u + v <= 1
+              ? (1 - u - v) * (u * ab + v * ac) + u * v * bc
+              : (u + v - 1) * ((1 - v) * bd + (1 - u) * cd) +
+                (1 - u) * (1 - v) * bc;
+          // The three pairwise products sum to at most 1/3.
+          bend[a + j * row + i] = Math.round(127 * bow);
+        }
+      }
+    }
+  }
+  // Keep unused vertices on the collapsed rim neutral too.
+  bend.fill(0, 0, row);
+  for (let j = 0; j < width; j++) bend[j * row] = 0;
+  curvature.needsUpdate = true;
+}
+
 export function nearReef(
   scene,
   patches,
@@ -85,6 +144,10 @@ export function nearReef(
 ) {
   const columns = Math.ceil(n / chunk);
   const covered = new Map();
+  // All coarse tiles share one zero attribute. Only the fine patch needs
+  // its own byte per vertex, updated when it moves a whole cell.
+  const flat = new BufferAttribute(new Int8Array((chunk + 1) ** 2), 1, true);
+  for (const tile of patches) tile.geometry.setAttribute("curvature", flat);
   let patch, left, top, lastY;
   return function update(eye, enabled = true) {
     const x = Math.round((eye.x + bound) / step) - cells / 2;
@@ -184,6 +247,7 @@ export function nearReef(
         index.needsUpdate = true;
       }
     }
+    contour(target);
     for (const name of attributes) target[name].needsUpdate = true;
     patch.geometry.boundingSphere = null;
   };

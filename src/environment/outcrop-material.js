@@ -20,6 +20,7 @@ export function outcropMaterial(images, bed, index) {
     shader.uniforms.pitting = { value: images.grains };
     shader.uniforms.microTile = { value: images.microAt(index) };
     shader.uniforms.crustTone = { value: new Color(bed.crust) };
+    shader.uniforms.bedTone = { value: new Color(bed.stone) };
     shader.vertexShader =
       `
       uniform highp sampler3D reefField;
@@ -27,6 +28,7 @@ export function outcropMaterial(images, bed, index) {
       attribute float coverage;
       varying float reliefCoverage;
       varying float polyps;
+      varying float foot;
     ` +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
@@ -39,7 +41,8 @@ export function outcropMaterial(images, bed, index) {
       vec3 root=(instanceMatrix*vec4(position,1.)).xyz;
       float ridge=textureLod(reefField,root*.278,1.).r;
       float bud=textureLod(reefField,root.zxy*.713,.65).r;
-      float skin=smoothstep(-.075,.246,position.y);
+      foot=1.-smoothstep(.012,.26,position.y);
+      float skin=smoothstep(.016,.30,position.y);
       transformed.y+=skin*(.187*ridge+.059*bud-.036);
       transformed.xz+=skin*(ridge-.22)*vec2(.091,-.061);
     `,
@@ -50,7 +53,8 @@ export function outcropMaterial(images, bed, index) {
       varying float reliefCoverage;
       uniform highp sampler3D reefField;
       uniform float crustCover, skinScale;
-      uniform vec3 crustTone;
+      uniform vec3 crustTone,bedTone;
+      varying float foot;
       ${crustDetail}
       uniform sampler2D lithic,liveSkin,pitting;
       vec4 textureAt(sampler2D tile,vec3 p,vec3 w){
@@ -97,7 +101,8 @@ export function outcropMaterial(images, bed, index) {
       float footprint=max(length(dx),length(dy));
       // Match the projection on exposed slabs so the seam disappears
       // where the thin flakes meet the side of the parent boulder.
-      float slab=1.-smoothstep(.32,.72,crustCover);
+      float root=foot*(1.-polyps);
+      float slab=max(root,1.-smoothstep(.32,.72,crustCover));
       vec3 stone=textureAt(lithic,diveWorld*mix(.71,.44,slab),w).rgb;
       vec3 parent=diveWorld*skinScale+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
       vec3 skin=textureAt(liveSkin,mix(diveWorld*.61+.015*sin(5.2*diveWorld.zxy),parent,slab),w).rgb;
@@ -128,6 +133,12 @@ export function outcropMaterial(images, bed, index) {
       float wear=smoothstep(.063,.36,dot(vColor.rgb,vec3(.3,.6,.1))+.10);
       diffuseColor.rgb=mix(diffuseColor.rgb,feldspar*(.24+wear*1.47)
           *(.48+1.04*smoothstep(-.75,.75,axis.y)),slab*.80*(1.-polyps));
+      // Match the granite grain and stain at the junction. Keep a dark
+      // recessed seam, then blend into the exposed crust on the shoulder.
+      float stain=smoothstep(.26,.73,.62*bands.g+.38*stone.r);
+      vec3 foundation=mix(bedTone,crustTone,.54*stain*crustCover)*stone*stone*4.5;
+      diffuseColor.rgb=mix(diffuseColor.rgb,foundation*(.34+.53*open),.76*root);
+      diffuseColor.rgb*=1.-root*root*.39;
       // Branchlets meet in denser patches, with dark channels between.
       float branch=texture(reefField,diveWorld.zxy*.713).r;
       float tip=texture(reefField,diveWorld.yzx*1.832).r;

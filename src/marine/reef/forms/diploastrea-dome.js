@@ -1,27 +1,73 @@
-const { cos, sin, sqrt } = Math;
+const { cos, exp, sin, sqrt } = Math;
 
-// Massive, regular dome with a mottled skirt. Most fine structure comes
-// from the low, thick-walled corallites in the material rather than facets.
-export function honeycombDome(detail, ring) {
-  const n = [9, 17, 34][detail],
-    bands = [4, 8, 15][detail];
+// The broad, continuous dome and small, low cups follow the Diploastrea
+// reference in docs/reef.md. Keep the unevenness of the underlying mound
+// shallow. Individual corallites are still resolved by the material.
+export function growDome(detail, ring, profile, base) {
+  const { radius, height, aspect, ridges, relief } = profile;
+  // Each finer mesh inserts samples between the same meridians and
+  // parallels. Even the pole samples the same growth field as its skirt.
+  const n = 12 << detail,
+    bands = 6 << detail;
   let last;
-  for (let j = 0; j < bands; j++) {
+  for (let j = 0; j <= bands; j++) {
     const t = j / bands,
-      angle = t * 1.83 - 0.259;
-    last = ring(n, last, (a) => {
-      const warp = 0.039 * sin(a * 5 + 0.47) + 0.023 * cos(a * 7 + 2.46 * t);
-      const radius = 0.543 * cos(angle) * (1 + warp);
-      const x = cos(a) * radius,
-        z = sin(a) * radius;
-      const y =
-        0.061 +
-        0.489 * sin(angle) +
-        0.018 * sin(x * 14 + z * 3) * cos(z * 11 - x * 4);
-      return [x, y, z, (0.36 + 0.96 * sqrt(t)) * (1 + warp * 0.94)];
-    });
+      angle = (Math.PI / 2 + 0.27) * t - 0.27;
+    const side = j === bands ? 0 : cos(angle);
+    const up = sin(angle);
+    last = ring(
+      n,
+      last,
+      (a) => {
+        const x = cos(a) * side,
+          z = sin(a) * side;
+        // The shoulders run into one another below the crown. Vary their
+        // width with height and fade them continuously at the centre.
+        const shoulder =
+          side *
+          side *
+          (0.039 * sin(3 * a + 1.63 * up) + 0.021 * cos(5 * a - up));
+        const u = radius * x,
+          v = radius * z;
+        const bend = sin(7.8 * v + 1.83 * up) + 0.47 * sin(6.5 * u - 2.4 * up);
+        const flow =
+          sin(0.52 * ridges * u + 1.14 * bend) +
+          0.66 * cos(8.68 * v - 2.7 * u + 2.91 * up);
+        const hollow = exp(-5.7 * flow * flow);
+        const roll =
+          sin(13.1 * u - 5.1 * v + 2.68 * up) * cos(11.2 * v + 0.48 * bend);
+        const growth = Math.min(1, 3.4 * t);
+        const lift =
+          relief * growth * (1.64 * roll + 0.92 * flow - 1.81 * hollow);
+        const r = radius * (1 + shoulder) + lift;
+        const light =
+          (0.36 + 0.96 * sqrt(t)) *
+          (1 + shoulder + growth * (0.079 * roll - 0.176 * hollow));
+        return [
+          x * r,
+          base + up * (height + lift) + growth * (0.016 * x - 0.009 * z),
+          z * r * aspect,
+          light,
+        ];
+      },
+      j === bands,
+    );
   }
-  ring(n, last, () => [0, 0.55, 0, 1.33], true);
+}
+
+export function honeycombDome(detail, ring) {
+  growDome(
+    detail,
+    ring,
+    {
+      radius: 0.543,
+      height: 0.489,
+      aspect: 1,
+      ridges: 16,
+      relief: 0.009,
+    },
+    0.061,
+  );
 }
 
 // Project the shared mipmapped corallite field across the undeformed cap.

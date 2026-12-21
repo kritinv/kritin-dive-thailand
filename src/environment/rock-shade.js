@@ -5,12 +5,7 @@ import { BufferAttribute, Vector3 } from "three";
 // Bake only onto the supporting surface, before the first GPU upload.
 export function bakeRockShade(scene, siteIndex) {
   const { landmarkGeometry: geometry, rockColonies } = scene.userData;
-  if (
-    !geometry ||
-    !rockColonies?.length ||
-    [9, 10, 11, 40, 44].includes(siteIndex)
-  )
-    return;
+  if (!geometry || [9, 10, 11, 40, 44].includes(siteIndex)) return;
   const mesh = scene.children.find((child) => child.geometry === geometry);
   if (!mesh) return;
   const { position, normal } = geometry.attributes;
@@ -47,8 +42,8 @@ export function bakeRockShade(scene, siteIndex) {
     measure(faces[i + 2], faces[i]);
   }
   const candidates = [];
-  for (const { p, scale, transform } of rockColonies) {
-    if (scale < 0.085) continue;
+  function paint(p, scale, transform, stone = false) {
+    if (scale < 0.085) return;
     const width = v.setFromMatrixColumn(transform, 0).length();
     const depth = v.setFromMatrixColumn(transform, 2).length();
     const reach = Math.min(1.15, 0.14 + 0.72 * Math.sqrt(width * depth));
@@ -72,8 +67,9 @@ export function bakeRockShade(scene, siteIndex) {
             }
           }
         }
-    if (nearest < 0) continue;
-    axis.fromBufferAttribute(normal, nearest).normalize();
+    if (nearest < 0) return;
+    if (stone) axis.setFromMatrixColumn(transform, 1).normalize();
+    else axis.fromBufferAttribute(normal, nearest).normalize();
     for (const i of candidates) {
       const facing = axis.dot(v.fromBufferAttribute(normal, i));
       if (facing <= 0) continue;
@@ -82,10 +78,13 @@ export function bakeRockShade(scene, siteIndex) {
       const k = 1 - (delta.lengthSq() + 7 * h * h) / r2;
       if (k <= 0) continue;
       const weight = Math.min(1, scale * 4, (1.6 * r2) / edge[i]);
-      const amount = weight * 0.86 * k * k * facing;
+      const amount = weight * (stone ? 0.58 * k : 0.86 * k * k) * facing;
       shade[i] += Math.round((255 - shade[i]) * amount);
     }
   }
+  for (const { p, scale, transform } of rockColonies ?? [])
+    paint(p, scale, transform);
   geometry.setAttribute("rootShade", new BufferAttribute(shade, 1, true));
   mesh.material.userData.rootShade = true;
+  return paint;
 }

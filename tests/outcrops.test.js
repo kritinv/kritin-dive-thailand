@@ -102,6 +102,37 @@ test("both relief tiers have closed, nondegenerate surfaces inside diver clearan
     }
 });
 
+test("only surviving outcrop bases shade their own terrain or wall", () => {
+  const scene = face();
+  const bottom = face(1, -Math.PI / 2).children[0];
+  scene.add(bottom);
+  const expected = [new Set(), new Set()];
+  const reserved = new Vector3(0, -10, 0);
+  for (const bin of sampleOutcrops(scene, 7).values()) {
+    for (let r = 0; r < bin.length; r += 11) {
+      const wall = Math.abs(bin[r + 5]) > 0.9;
+      if (bin[r + 7] < (wall ? 0.16 : 0.34)) continue;
+      const point = new Vector3().fromArray(bin, r);
+      expected[Number(wall)].add(point.toArray().join());
+      if (wall) reserved.copy(point);
+    }
+  }
+  const relief = createOutcrops(scene, 7, {});
+  relief.reserve(reserved, 0.12);
+  const seen = [0, 0];
+  const sample = (side) => (p, width, matrix, stone) => {
+    assert.ok(stone && width > 0);
+    assert.ok(p.equals(new Vector3().setFromMatrixPosition(matrix)));
+    assert.ok(expected[side].delete(p.toArray().join()));
+    assert.ok(!p.equals(reserved));
+    seen[side]++;
+  };
+  relief.shadeFeet(sample(0), sample(1));
+  assert.ok(seen.every((count) => count > 15));
+  assert.ok(expected[1].has(reserved.toArray().join()));
+  relief.shadeFeet(assert.fail, assert.fail);
+});
+
 test("the same wall roots drive camera culling, macro clearance and sideways contact", () => {
   const scene = face(),
     relief = createOutcrops(scene, 7, {});

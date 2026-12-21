@@ -567,6 +567,7 @@ export function cover(material, images, ground = false, index) {
         `
           attribute float rockAmount;
           attribute float refine;
+          attribute float curvature;
           varying float stoneFactor;
           varying vec3 bedAnchor;
         ` +
@@ -602,7 +603,9 @@ export function cover(material, images, ground = false, index) {
               float lift=.014*edge+.009*cuts.b+.011*rise+.011*chip+.027*(cuts.a-128./255.)
                 -max(.098*crack,max(.071*cuts.r,.075*slot));
               lift=clamp(lift,-.103,.024);
-              transformed+=normalize(normal)*reach*lift*.8;
+              // The signed bend is zero along the stitched rim and at
+              // every parent grid vertex. Limit it to 45 millimetres.
+              transformed+=normalize(normal)*reach*(lift*.8+.045*curvature);
             }
           }
           `,

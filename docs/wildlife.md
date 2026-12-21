@@ -4,7 +4,7 @@ The Thai sites have **825 swimming fish profiles** across all regions in Showcas
 
 Across 53 playable scenes, the game uses **868 animal labels**. These include 844 labels for swimming animal groups, 23 macro labels and a separate pool for pink anemonefish at 40 sites. Names identify game models. Several refer to broad groups, so counting labels cannot establish species richness.
 
-The scenes contain **996,829 swimmers**, **5,191 macro animals** and **383,334 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
+The scenes contain **996,829 swimmers**, **5,192 macro animals** and **383,328 reef placements**. These sums count each scene independently, including both Losin sectors. These are maximum counts in Showcase at 100% density. Seasonal mode varies the visitors and resident species per dive. A diver sees only a portion of each scene at once.
 
 Modeled hull growth attached to the steel includes 5,590 placements at King Cruiser Wreck, 5,544 placements at HTMS Chang, 4,365 placements at HTMS Sattakut, 6,787 placements at Hardeep · SS Suddhadib, 2,496 placements at Twin Ships · T94 & T95. The reef column counts free-standing colonies and those rooted on landmark meshes. Static decorative fittings and small modeled crusts are excluded.
 
@@ -38,7 +38,7 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | 21 | [Koh Bida Nai](../assets/previews/21-koh-bida-nai.jpg) | Southwest arch | 16,933 | 95 | 7,601 | Glassfish | Plate or table coral | Hawksbill turtle |
 | 22 | [Anemone Reef](../assets/previews/22-anemone-reef.jpg) | Sea fan outcrop | 18,756 | 62 | 7,573 | Glassfish | Anemone | Pickhandle barracuda |
 | 23 | [Koh Dok Mai](../assets/previews/23-koh-dok-mai.jpg) | Whip coral wall | 11,397 | 135 | 12,424 | Glassfish | Soft coral | Giant moray |
-| 24 | [Christmas Point](../assets/previews/24-christmas-point.jpg) | Anemone terrace | 15,223 | 153 | 3,321 | Glassfish | Sea fan | Whitetip reef shark |
+| 24 | [Christmas Point](../assets/previews/24-christmas-point.jpg) | Anemone terrace | 15,223 | 154 | 3,315 | Glassfish | Sea fan | Orbicular batfish |
 | 25 | [East of Eden](../assets/previews/25-east-of-eden.jpg) | Pale tip garden | 17,643 | 157 | 16,496 | Glassfish | Branching coral | Giant moray |
 | 26 | [Boulder City](../assets/previews/26-boulder-city.jpg) | Glassfish crevice | 19,308 | 148 | 660 | Glassfish | Sea whip | Bigeye trevally |
 | 27 | [Racha Noi South Tip](../assets/previews/27-racha-noi-south-tip.jpg) | Silver pass | 18,025 | 171 | 3,818 | Glassfish | Soft coral | Hawksbill turtle |
@@ -1604,26 +1604,26 @@ IDs match the game data. Swimmers include fish, sharks, rays, turtles and jellyf
 | Zigzag wrasse | — | — | — | 2 | — | — |
 | Zoned dwarfgoby | — | — | — | — | 2 | 2 |
 | Pink anemonefish · entry / slots | 10 / 96 | 0 / 96 | 4 / 96 | — | 0 / 96 | 6 / 96 |
-| **Macro animals** | **103** | **82** | **89** | **49** | **153** | **157** |
+| **Macro animals** | **103** | **82** | **89** | **49** | **154** | **157** |
 | Banded coral shrimp | 11 | 18 | 16 | 6 | 13 | 12 |
-| Blue sea star | 2 | 2 | 3 | 1 | 4 | 8 |
-| Doriprismatica atromarginata | — | 9 | 11 | 3 | 17 | 19 |
+| Blue sea star | 2 | 2 | 3 | 1 | 5 | 8 |
+| Doriprismatica atromarginata | — | 9 | 11 | 3 | 23 | 19 |
 | Goniobranchus fidelis | 6 | — | — | — | — | — |
-| Goniobranchus geminus | 4 | 6 | 4 | 4 | 24 | 20 |
+| Goniobranchus geminus | 4 | 6 | 4 | 4 | 12 | 20 |
 | Harlequin shrimp | 2 | — | — | — | — | — |
-| Hypselodoris emma | 12 | 9 | 4 | 1 | 8 | 27 |
+| Hypselodoris emma | 12 | 9 | 4 | 1 | 10 | 27 |
 | Hypselodoris infucata | 8 | — | — | — | — | — |
 | Maxima clam | — | — | — | — | — | 4 |
-| Phyllidia coelestis | 8 | 4 | 17 | 6 | 21 | 17 |
+| Phyllidia coelestis | 8 | 4 | 17 | 6 | 14 | 17 |
 | Phyllidia ocellata | 11 | 6 | 9 | — | — | 21 |
-| Phyllidia varicosa | 11 | 13 | 13 | 11 | 21 | 15 |
-| Phyllidiella pustulosa | 6 | 7 | 10 | 9 | 14 | — |
+| Phyllidia varicosa | 11 | 13 | 13 | 11 | 29 | 15 |
+| Phyllidiella pustulosa | 6 | 7 | 10 | 9 | 20 | — |
 | Pteraeolidia semperi | 13 | — | — | — | — | — |
-| Tiled sea star | 9 | 8 | 2 | 8 | 31 | 14 |
-| **Reef placements** | **11,228** | **5,220** | **3,835** | **2,431** | **3,321** | **16,496** |
-| Soft coral | 7,604 | 911 | 729 | 47 | 671 | 1,296 |
-| Sea fan | 790 | 441 | 385 | 341 | 913 | 2,217 |
-| Branching coral | 264 | 1,010 | 1,461 | 72 | 623 | 7,976 |
+| Tiled sea star | 9 | 8 | 2 | 8 | 28 | 14 |
+| **Reef placements** | **11,228** | **5,220** | **3,835** | **2,431** | **3,315** | **16,496** |
+| Soft coral | 7,604 | 911 | 729 | 47 | 665 | 1,296 |
+| Sea fan | 790 | 441 | 385 | 341 | 919 | 2,217 |
+| Branching coral | 264 | 1,010 | 1,461 | 72 | 617 | 7,976 |
 | Tube sponge | 229 | 196 | 136 | 424 | 230 | 243 |
 | Plate or table coral | 221 | 2,094 | 421 | 771 | 492 | 4,098 |
 | Anemone | 1,459 | 354 | 247 | — | 352 | 330 |

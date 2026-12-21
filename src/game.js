@@ -618,8 +618,6 @@ async function buildScene(next, fromBoat, shared) {
     });
   await stage("Growing the reef", 39);
   coral = createCoral(scene, site, floor, generator(648));
-  bakeRockShade(scene, site.index);
-  surfaces.shade.bake(site.radius, floor, scene.userData.colonies);
   await stage("Placing marine life", 50);
   const animalStart = scene.children.length;
   marine = createMarineLife(scene, site, floor, collide, settings);
@@ -646,6 +644,13 @@ async function buildScene(next, fromBoat, shared) {
   );
   scene.userData.outcrops = outcrops;
   macro = createMacro(scene, site, floor, outcrops?.reserve);
+  const shadeFloor = surfaces.shade.bake(
+    site.radius,
+    floor,
+    scene.userData.colonies,
+  );
+  const shadeWall = bakeRockShade(scene, site.index);
+  outcrops?.shadeFeet(shadeFloor, shadeWall);
   await stage("Preparing the boat", 63);
   site.dock = harbor(site, floor);
   hookRig = createHookRig(scene, site, floor);

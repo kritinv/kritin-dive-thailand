@@ -1,7 +1,12 @@
-import { massive } from "../colony-profiles.js";
+import { growDome } from "./diploastrea-dome.js";
+
+function heliopora(detail, ring) {
+  growDome(detail, ring, heliopora, 0.015);
+}
 
 // Broad even honeycomb dome in cream and grey. See docs/additional-corals.md.
-export default massive({
+export default Object.assign(heliopora, {
+  category: 8,
   scientificName: "Diploastrea heliopora",
   tint: 0xb3ae90,
   sites: [1, 2, 6, 7, 12, 13, 16, 18, 19, 20, 25, 32, 36, 37, 38, 39],

@@ -20,6 +20,12 @@ The western shoulder now has weathered seams that taper off across the blocks. T
 
 [Similan Dive Center](https://similandivecenter.com/info/dive-sites/similan-islands/boulder-city/) describes generally smooth boulders with crevices and scattered growth. The northern group has shallower cuts and fewer raised patches than the rock at Tachai. The sandy channel stays open.
 
+## Modeling the rock surfaces
+
+The three sites above use the same carving method with different amounts of wear. I used [Big Blue Diving’s Christmas Point route](https://www.bigbluedivingkhaolak.com/dive-site/christmas-point/) as a reference for the worn shoulders of the arch and the ridges between channels. The cut follows a bending band across each block, with deeper pockets at Christmas Point and shallow indentations at Boulder City. It only removes material inside the boulder. The visible rock, collision surface and coral roots use the resulting geometry.
+
+Small outcrops now widen at the base and shade the surface they grow from. The finer seabed mesh rounds sharp edges between points on the collision grid by up to 4.5 cm. These visual estimates do not change the mapped routes or accuracy ratings.
+
 ## Limits of the reconstruction
 
 The shape, dimensions, erosion, colors, placement of individual colonies and distribution of sediment are artistic estimates. The photos establish broad visual features. They do not establish survey coordinates or justify a higher map accuracy rating. Use the routes only in the game.
