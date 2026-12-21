@@ -328,6 +328,7 @@ test("formation poses stay fixed throughout approach and both meshes share the t
 test("the reef grows once in world space and releases its volume on site change", () => {
   const volume = (id) => {
     const scene = face();
+    scene.userData.polypMap = { id };
     const local = new Map([[id, { id }]]);
     createOutcrops(scene, id, { microAt: (index) => local.get(index) });
     const material = scene.children.find((m) => m.isInstancedMesh).material;
@@ -339,6 +340,7 @@ test("the reef grows once in world space and releases its volume on site change"
     };
     material.onBeforeCompile(shader);
     assert.equal(shader.uniforms.microTile.value, local.get(id));
+    assert.equal(shader.uniforms.tissueTile.value, scene.userData.polypMap);
     assert.match(shader.fragmentShader, /rockSkin\(diffuseColor\.rgb,chips/);
     // Both projections must stay fixed when the foot meets the wall.
     // A vertex-varying slab mask here stretches the texture into stripes.
@@ -369,7 +371,7 @@ test("distant colony crowns keep their close-up surface and pigment", () => {
     const near = outcropShape(form, reefProfile(7), true);
     const far = outcropShape(form, reefProfile(7), true, true);
     assert.ok(far.index.count > 0 && far.index.count < near.index.count / 6);
-    for (const name of ["position", "normal", "color", "honeycomb"]) {
+    for (const name of ["position", "normal", "color", "growth"]) {
       const field = far.attributes[name].array;
       assert.deepEqual(
         field,

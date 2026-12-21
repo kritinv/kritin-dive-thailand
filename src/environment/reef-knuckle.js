@@ -1,8 +1,10 @@
 import {
+  BufferAttribute,
   BufferGeometry,
   Color,
   Float32BufferAttribute,
   IcosahedronGeometry,
+  Int8BufferAttribute,
   MathUtils,
   Triangle,
   Vector3,
@@ -58,7 +60,8 @@ function topology() {
 
 // Preserve the exposed shoulders and deep cuts that would change shape
 // most in the transition. Each split replaces both faces sharing an edge.
-// Only the six index maps are cached. Different reefs keep their pigments.
+// Cache only the indices, once per bed profile and form. A different
+// shoulder can require a different selection of supporting vertices.
 function silhouette(pos) {
   const { faces, edges, axes } = (layout ??= topology());
   const p = axes.map((_, i) => new Vector3().fromBufferAttribute(pos, i));
@@ -123,9 +126,10 @@ function distantSkin(form, fine) {
   const far = new BufferGeometry();
   for (const [name, source] of Object.entries(fine.attributes)) {
     const size = source.itemSize;
-    const attr = new Float32BufferAttribute(
-      new Float32Array(samples.length * size),
+    const attr = new BufferAttribute(
+      source.array.slice(0, samples.length * size),
       size,
+      source.normalized,
     );
     samples.forEach((id, i) => attr.copyAt(i, source, id));
     far.setAttribute(name, attr);
@@ -190,6 +194,10 @@ export function reefKnuckle(form, bed, coarse = false) {
   function spread(v, limit, foot) {
     return v * (1 + (foot - 1) * (1 - smoothstep(abs(v), 0.32 * limit, limit)));
   }
+  // Bare outcrops have a low, swept shoulder. On more heavily covered
+  // walls a second rib rises beside it. Cut the space between them out
+  // of this surface so there is no joint between stacked rocks.
+  const profile = bed.cover < 0.4 ? 0 : bed.cover < 0.72 ? 1 : 2;
   const side = form % 2 ? 1 : -1;
   const rise = [0.28, 0.093, 0.19, 0.074, 0.242, 0.14][form];
   for (let i = 0; i < pos.count; i++) {
@@ -247,20 +255,32 @@ export function reefKnuckle(form, bed, coarse = false) {
     const main = smoothstep(0.79 * y + 0.65 * axial + 0.13 * grain, 0.46, 1);
     const toe = smoothstep(0.75 * y - 0.61 * axial - 0.39 * z, 0.51, 1);
     const branch = (main + 0.48 * toe) * reach;
-    const notch = 1 - smoothstep(abs(z - 0.25 * x + 0.085 * grain), 0.04, 0.31);
-    const extension = rise * branch * (1 - 0.6 * notch);
+    const seamZ = z - 0.25 * x + 0.085 * grain;
+    const notch = 1 - smoothstep(abs(seamZ), 0.04, 0.31);
+    const rib = smoothstep(seamZ * side, -0.24, 0.32);
+    const extension =
+      rise *
+      branch *
+      (1 - 0.6 * notch) *
+      (0.6 + 0.18 * profile + (profile - 1) * 0.29 * rib);
+    // This oblique fissure opens above the toe and fades before the
+    // colony saddle. Carry its depression into both the profile and shade.
+    const line =
+      axial - 0.49 * y + 0.36 * z + 0.077 * grain + 0.14 * sin(phase);
+    const split = reach * (1 - smoothstep(abs(line), 0.038, 0.27));
+    const cut = split * (0.084 + 0.034 * profile);
     // Merge the shoulder into the supporting stone. A low, broad skirt
     // intersects the wall even where the underlying face falls away.
     // Leave the summit under each fixed colony at its original height.
     const shoulder = free * (1 - smoothstep(y, -0.35, 0.78));
     const toeDepth = shoulder * (form < 2 ? 0.24 : 0.15);
     const foot = 1 + shoulder * (0.29 + 0.086 * grain);
-    const ledgeX = px + side * (0.51 * extension + 0.061 * reach);
-    const ledgeZ = pz + (0.25 * z + 0.13 * cos(phase)) * extension;
+    const ledgeX = px * (1 - cut) + side * (0.49 * extension + 0.061 * reach);
+    const ledgeZ = pz * (1 - cut) + (0.25 * z + 0.13 * cos(phase)) * extension;
     pos.setXYZ(
       i,
       spread(ledgeX, 0.64, foot),
-      (h - toeDepth) * height + extension,
+      (h - toeDepth - cut) * height + extension * (1 - 0.48 * split),
       spread(ledgeZ, 0.49, foot),
     );
     const shade =
@@ -268,6 +288,7 @@ export function reefKnuckle(form, bed, coarse = false) {
       (1 - 0.52 * joint) *
       (1 - 0.61 * cleft) *
       (1 - 0.43 * notch * branch) *
+      (1 - 0.55 * split) *
       (0.96 + 0.18 * grain + 0.12 * chips);
     pigment
       .copy(stone)
@@ -277,9 +298,9 @@ export function reefKnuckle(form, bed, coarse = false) {
   }
   geo.setAttribute("color", colors);
   geo.setAttribute(
-    "honeycomb",
-    new Float32BufferAttribute(new Float32Array(pos.count), 1),
+    "growth",
+    new Int8BufferAttribute(new Int8Array(pos.count * 3), 3, true),
   );
   geo.computeVertexNormals();
-  return coarse ? distantSkin(form, geo) : geo;
+  return coarse ? distantSkin(profile * 6 + form, geo) : geo;
 }

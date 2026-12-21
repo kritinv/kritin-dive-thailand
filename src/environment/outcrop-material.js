@@ -4,13 +4,14 @@ import { crustDetail } from "./seabed-grains.js";
 
 // World-space projection keeps millimetre-scale pores the same size on
 // neighbouring colonies of very different sizes, including vertical faces.
-export function outcropMaterial(images, bed, index) {
+export function outcropMaterial(images, bed, index, polypMap) {
   const material = new MeshLambertMaterial({ vertexColors: true });
   const field = growReef(index, bed.cover);
   material.addEventListener("dispose", () => field.dispose());
   material.customProgramCacheKey = () => "outcrop";
   material.onBeforeCompile = (shader) => {
     shader.uniforms.reefField = { value: field };
+    shader.uniforms.tissueTile = { value: polypMap };
     shader.uniforms.skinScale = {
       value: 0.67 + bed.cover * 0.43 + (index % 5) * 0.052,
     };
@@ -24,32 +25,43 @@ export function outcropMaterial(images, bed, index) {
     shader.vertexShader =
       `
       uniform highp sampler3D reefField;
-      attribute float honeycomb;
+      attribute vec3 growth;
       attribute float coverage;
       varying float reliefCoverage;
-      varying float polyps;
+      varying vec3 reefSurface;
+      varying float cupScale;
       varying float foot;
     ` +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
         `
       #include <begin_vertex>
-      polyps=honeycomb;
+      reefSurface=growth;
+      // A whole mound shares its characteristic pore spacing, including
+      // the transition to its distant counterpart.
+      float family=fract(dot(instanceMatrix[3].xyz,vec3(.631,.337,.899)));
+      cupScale=mix(8.2,29.6,smoothstep(.38,.91,family))*(.92+.17*family);
       reliefCoverage=coverage;
       // Fixed world coordinates join neighbouring formations across the
       // original mesh boundaries. Only the outer surface gains relief.
       vec3 root=(instanceMatrix*vec4(position,1.)).xyz;
-      float ridge=textureLod(reefField,root*.278,1.).r;
-      float bud=textureLod(reefField,root.zxy*.713,.65).r;
+      float ridge=textureLod(reefField,root*.278,1.32).r;
+      float bud=textureLod(reefField,root.zxy*.713,1.05).r;
       foot=1.-smoothstep(.012,.26,position.y);
       float skin=smoothstep(.016,.30,position.y);
-      transformed.y+=skin*(.187*ridge+.059*bud-.036);
-      transformed.xz+=skin*(ridge-.22)*vec2(.091,-.061);
+      // Shear each shoulder as one piece, including the encrusting
+      // layer. Fast changes in displacement can pinch small lobes closed.
+      vec2 drift=fract(instanceMatrix[3].xz*vec2(.793,.443))-.5;
+      float reach=skin*max(0.,position.y);
+      transformed.y+=skin*(.127*ridge+.034*bud-.023)+reach*dot(drift,position.xz)*.51;
+      transformed.xz+=skin*(ridge-.22)*vec2(.067,-.043)+reach*drift*.36;
     `,
       );
     shader.fragmentShader =
       `
-      varying float polyps;
+      varying vec3 reefSurface;
+      varying float cupScale;
+      uniform sampler2D tissueTile;
       varying float reliefCoverage;
       uniform highp sampler3D reefField;
       uniform float crustCover, skinScale;
@@ -59,15 +71,6 @@ export function outcropMaterial(images, bed, index) {
       uniform sampler2D lithic,liveSkin,pitting;
       vec4 textureAt(sampler2D tile,vec3 p,vec3 w){
         return texture2D(tile,p.yz)*w.x+texture2D(tile,p.xz)*w.y+texture2D(tile,p.xy)*w.z;
-      }
-      // Offset adjacent rows and vary the centre and diameter of each cup.
-      float calyx(vec2 p){
-        p.x+=.5*mod(floor(p.y),2.);
-        vec2 seed=fract(floor(p)*vec2(.161,.713)+floor(p.yx)*vec2(.737,.533));
-        vec2 v=fract(p)-.5+.27*(seed-.5);
-        float r=length(v)*(.96+.33*seed.x);
-        float lip=smoothstep(.045,.30,r)*(1.-smoothstep(.31,.49,r));
-        return lip*(.85+.29*seed.y)-.23*(1.-smoothstep(.01,.18,r));
       }
     ` +
       shader.fragmentShader
@@ -102,16 +105,33 @@ export function outcropMaterial(images, bed, index) {
       // A changing world-space UV scale pinches metres of texture into
       // the few centimetres at each foot, especially far from the origin.
       // Use the parent projection throughout. Blend pigment, never UVs.
-      float root=foot*(1.-polyps);
+      float surfaceKind=reefSurface.x;
+      float polyps=max(surfaceKind,0.);
+      float tube=max(-surfaceKind,0.);
+      float rock=1.-abs(surfaceKind);
+      float root=foot*rock;
       float slab=max(root,1.-smoothstep(.32,.72,crustCover));
       vec3 stone=textureAt(lithic,diveWorld*.44,w).rgb;
       vec3 parent=diveWorld*skinScale+.095*sin(diveWorld.zxy*1.63+diveWorld.yzx*.64);
       vec3 skin=textureAt(liveSkin,parent,w).rgb;
       vec4 chips=textureAt(pitting,grainCoords(diveWorld),w);
-      vec3 p=diveWorld*76.+.12*stone.gbr+.37*sin(35.*diveWorld.zxy+19.*diveWorld.yzx);
-      float cells=dot(w,vec3(calyx(p.yz),calyx(p.xz),calyx(p.xy)))-.29;
-      float fine=1.-smoothstep(.0015,.007,footprint);
-      float mouths=cells*polyps*fine;
+      // Use the coral material's filtered skeletal relief for the
+      // small embedded domes as well. Open pockets, ridges between
+      // neighbouring polyps and the septa share a single height field.
+      float mouths=0.;
+      float resolve=polyps*(1.-smoothstep(.17,.59,12.*cupScale*footprint));
+      if(resolve>.001){
+        vec3 q=(diveWorld+.006*sin(27.*diveWorld.zxy+9.*diveWorld.yzx))*cupScale;
+        vec3 gx=dx*cupScale,gy=dy*cupScale;
+        vec4 tissue=textureGrad(tissueTile,q.yz,gx.yz,gy.yz)*w.x
+                  +textureGrad(tissueTile,q.xz,gx.xz,gy.xz)*w.y
+                  +textureGrad(tissueTile,q.xy,gx.xy,gy.xy)*w.z;
+        float wall=smoothstep(.52,.87,tissue.g);
+        float well=1.-smoothstep(.1,.44,tissue.r);
+        float ribs=(tissue.r-.51)*.76+(tissue.a-.5)*.21;
+        float ring=1.-smoothstep(.024,.119,abs(tissue.r-.37));
+        mouths=resolve*(.31*wall-.58*well+ribs+.17*ring);
+      }
       // A broad, low-frequency exposure field leaves mineral faces
       // exposed even when there is plenty of encrusting life nearby.
       vec3 bands=texture2D(diveNoise,diveWorld.xz*.151+diveWorld.y*vec2(.096,-.11)).rgb;
@@ -119,9 +139,13 @@ export function outcropMaterial(images, bed, index) {
       vec3 tint=mix(vec3(1.),.22+2.88*skin*skin,coat*(.82-.64*polyps));
       float body=stone.g-.436+coat*.56*(skin.g-.37)+.34*(bands.g-.5);
       float microFade=(1.-smoothstep(1.25,3.7,length(vViewPosition)))*
-        (1.-smoothstep(-.65,-.06,diveWorld.y))*(1.-polyps);
+        (1.-smoothstep(-.65,-.06,diveWorld.y))*rock;
       float pits=(chips.r+.65*chips.g-.32)*(1.-microFade*.72);
-      vec3 pattern=clamp(tint*(1.+2.19*body+.92*pits+1.57*mouths),vec3(.054),vec3(3.6));
+      // A continuous film of pigment remains visible when individual
+      // cups become smaller than a pixel. Keep mineral grit on the rock.
+      float blush=smoothstep(.20,.67,.48*skin.g+.33*bands.b+.19*stone.r);
+      tint=mix(tint,mix(vec3(.61,.73,.77),vec3(1.44,1.12,.74),blush),polyps);
+      vec3 pattern=clamp(tint*(1.+(2.19-.92*polyps)*body+(.92-.63*polyps)*pits+1.13*mouths),vec3(.054),vec3(3.6));
       diffuseColor.rgb*=pattern*(.25+1.29*smoothstep(-.29,.81,axis.y));
       diffuseColor.rgb*=mix(vec3(1.34,1.15,.89),vec3(1.),coat);
       // Algal rims trace irregular islands around darker, bored rock.
@@ -145,12 +169,12 @@ export function outcropMaterial(images, bed, index) {
       float tip=texture(reefField,diveWorld.yzx*1.832).r;
       float buds=(.65*branch+.35*tip)*(.58+.42*coat);
       diffuseColor.rgb*=mix(vec3(.83,.86,.89),vec3(1.52,1.32,1.06),buds);
-      float bump=buds*.013+body*.008+pits*.0021+.0031*mouths+.0037*open+slab*mineral*.009;
+      float bump=(buds*.013+body*.008+pits*.0021+.0037*open+slab*mineral*.009)*(1.-.64*polyps)+.025*mouths/cupScale;
       // Follow the same 3D field that displaces the silhouette. The
       // sheltered foot of a ledge is darker than its chipped shoulder.
       // Break the contour with local mineral grain, leaving bare patches
       // and the honeycomb relief untouched.
-      float weather=(1.-polyps)*(1.-root)*(1.-smoothstep(.003,.016,footprint))
+      float weather=rock*(1.-root)*(1.-smoothstep(.003,.016,footprint))
         *(1.-smoothstep(-.65,-.06,diveWorld.y));
       float edge=branch+.32*tip+.27*body;
       float undercut=weather*(1.-smoothstep(.03,.24,abs(edge-.23)))*(.91-.57*open);
@@ -171,6 +195,21 @@ export function outcropMaterial(images, bed, index) {
         float settlement=.47*bands.g+.23*skin.g+.26*coat+.19*branch;
         float colonies=smoothstep(.47,.80,settlement);
         bump+=rockSkin(diffuseColor.rgb,chips,structure,crustTone,colonies,footprint,microFade);
+      }
+      // The cup mesh carries its own bright lip, fluted side and dark
+      // throat. Keep the much coarser rock grain out of these openings.
+      vec2 local=reefSurface.yz;
+      float span=max(length(dFdx(local)),length(dFdy(local)));
+      if(tube>.5){
+        // Filter by the projected spacing, including the narrowing
+        // inner walls. No polar seam in the derivatives at +/- pi.
+        float radius=length(local);
+        float detail=1.-smoothstep(.057,.22,span/max(.01,radius));
+        float angle=atan(local.y,local.x+.00001);
+        float rays=detail*cos(12.*angle+.6*body)*(.72+.28*cos(6.*angle));
+        vec3 rim=vColor.rgb*(.58+.78*skin.r+.31*chips.g+.42*rays);
+        diffuseColor.rgb=mix(diffuseColor.rgb,rim,.86);
+        bump=.0023*body+.0012*pits+.00046*rays;
       }
       vec3 u=cross(dy,axis),v=cross(axis,dx);
       float area=dot(dx,u);

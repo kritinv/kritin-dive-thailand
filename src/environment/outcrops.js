@@ -139,7 +139,7 @@ export function sampleOutcrops(scene, index, walls) {
 // Generate all rooted transforms while the loading screen is up. Vary
 // depth along broad folds, so adjacent roots form a ridge with protruding
 // crowns and recessed neighbours. All three resolutions share these poses.
-function bakeRocks(bins, bed, cores, index, frame) {
+function bakeRocks(bins, bed, cores, growth, index, frame) {
   // A high point on the actual mesh makes a solid seat for another
   // stone. Keep its foot inside the first shell, even when the axis tilts.
   const summits = cores.map(({ geometry }) => {
@@ -151,9 +151,13 @@ function bakeRocks(bins, bed, cores, index, frame) {
     }
     return summit.multiplyScalar(0.78);
   });
-  const sizes = cores.map(({ geometry }) => {
+  const sizes = cores.map(({ geometry }, form) => {
     geometry.computeBoundingBox();
-    const { min, max } = geometry.boundingBox;
+    // Corals protrude beyond the stone. Keep a single contact envelope
+    // at every distance, even while the small crowns are fading in.
+    const top = growth[form].geometry;
+    top.computeBoundingBox();
+    const { min, max } = geometry.boundingBox.clone().union(top.boundingBox);
     return new Vector3(Math.max(max.x, -min.x), max.y, Math.max(max.z, -min.z));
   });
   const crown = new Vector3(),
@@ -343,7 +347,8 @@ export function createOutcrops(scene, index, images, terrainFrame) {
   const bins = sampleOutcrops(scene, index, walls);
   if (!bins.size) return;
   const bed = reefProfile(index);
-  const material = outcropMaterial(images, bed, index);
+  const material = outcropMaterial(images, bed, index, scene.userData.polypMap);
+  const hosts = [];
   const tiers = [
     ["Reef silhouettes", 1024],
     ["Broken ledges", 480],
@@ -352,7 +357,14 @@ export function createOutcrops(scene, index, images, terrainFrame) {
   ].map(([name, limit], level) =>
     Array.from({ length: forms }, (_, form) => {
       if (level === 3 && form < 2) return null;
-      const g = outcropShape(form, bed, level >= 2, level === 0 || level === 3);
+      const g = outcropShape(
+        form,
+        bed,
+        level >= 2,
+        level === 0 || level === 3,
+        hosts[form],
+      );
+      if (level === 1) hosts[form] = g;
       const coverage = new InstancedBufferAttribute(new Float32Array(limit), 1);
       g.setAttribute("coverage", coverage.setUsage(DynamicDrawUsage));
       const mesh = new InstancedMesh(g, material, limit);
@@ -366,7 +378,14 @@ export function createOutcrops(scene, index, images, terrainFrame) {
       return mesh;
     }),
   );
-  const { blocks, reach } = bakeRocks(bins, bed, tiers[1], index, terrainFrame);
+  const { blocks, reach } = bakeRocks(
+    bins,
+    bed,
+    tiers[1],
+    tiers[2],
+    index,
+    terrainFrame,
+  );
   const meshes = tiers.flat().filter(Boolean);
   const p = new Vector3(),
     n = new Vector3(),

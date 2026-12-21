@@ -15,7 +15,7 @@ test("distant reef geometry samples the same closed skin as the near mesh", () =
       const pos = g.attributes.position;
       const indices = g.index.array;
       assert.ok(indices.length / 3 <= (coarse ? 144 : 850));
-      assert.ok(g.attributes.honeycomb.array.every((v) => v === 0));
+      assert.ok(g.attributes.growth.array.every((v) => v === 0));
       for (const attr of Object.values(g.attributes))
         assert.ok(attr.array.every(Number.isFinite));
       for (let i = 0; i < pos.count; i++) {
@@ -52,6 +52,30 @@ test("distant reef geometry samples the same closed skin as the near mesh", () =
         );
       assert.equal(pos.count - edges.size / 2 + indices.length / 3, 2);
     }
+  }
+});
+
+test("rock profiles change the exposed shoulders and keep their own silhouettes on return", () => {
+  const [granite, limestone, rose] = [3, 8, 7].map(reefProfile);
+  for (let form = 0; form < 6; form++) {
+    const profile = (bed, coarse) => {
+      const mesh = reefKnuckle(form, bed, coarse);
+      const { position, growth } = mesh.attributes;
+      assert.equal(growth.normalized, true);
+      assert.equal(growth.itemSize, 3);
+      const heights = Array.from({ length: position.count }, (_, i) =>
+        position.getY(i),
+      );
+      mesh.dispose();
+      return heights;
+    };
+    const exposed = profile(granite, false);
+    const covered = profile(rose, false);
+    assert.ok(exposed.some((y, i) => Math.abs(y - covered[i]) > 0.05));
+    const first = profile(granite, true);
+    assert.notDeepEqual(first, profile(limestone, true));
+    assert.notDeepEqual(first, profile(rose, true));
+    assert.deepEqual(first, profile(granite, true));
   }
 });
 

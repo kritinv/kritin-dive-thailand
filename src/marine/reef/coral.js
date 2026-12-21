@@ -1525,6 +1525,9 @@ export function createCoral(scene, site, floor, random) {
     color: new THREE.Color(1.44, 1.34, 1.29),
     map: polypTexture(),
   });
+  // Outcrop colonies use this same mip chain. The coral material owns
+  // its lifetime and the scene releases it once on a site change.
+  scene.userData.polypMap = material.map;
   const fan = material.clone();
   fan.map = fanTexture(site.index);
   fan.alphaTest = site.index === 0 ? 0.44 : 0.39;
