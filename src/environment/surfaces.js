@@ -166,23 +166,41 @@ function fractureMap() {
     // In a few patches broad, fluted growth surrounds the narrow bores.
     // Use a wider shoulder on those mouths so it survives minification.
     const fluted = c % 4 === 0;
+    // Where softer grains have broken out of a vein, the scars follow
+    // its strike. Vary the length and truncate one edge into a chipped
+    // shelf instead of embossing another complete ring around every pit.
+    const chipped = !fluted && c % 3 !== 0;
+    const strike = (c % 2 ? 1.94 : 0.42) + slant;
+    const along = Math.cos(strike),
+      across = Math.sin(strike);
     for (let k = 0; k < 7; k++) {
       const u = x + (random() - 0.5) * 55;
       const v = y + (random() - 0.5) * 31;
       const radius = (1.7 + 7 * random() ** 2) * scale * (fluted ? 1.58 : 1);
-      const span = Math.ceil(radius * 1.85);
+      const elongation = chipped ? 1.12 + 0.66 * Math.abs(slant) : 1;
+      const span = Math.ceil(radius * 1.85 * elongation);
       const inv = 1 / radius;
       for (let j = Math.ceil(v - span); j <= v + span; j++) {
         const row = (j & (n - 1)) * n;
         const dy = (j - v) * inv;
         for (let i = Math.ceil(u - span); i <= u + span; i++) {
-          const dx = (i - u) * inv + slant * dy;
-          let r2 = dx * dx + dy * dy * (1.14 + 0.42 * dx);
+          const x0 = (i - u) * inv;
+          const dx = chipped
+            ? (x0 * along + dy * across) / elongation
+            : x0 + slant * dy;
+          const y0 = chipped
+            ? (dy * along - x0 * across) * (1.5 + 0.36 * Math.sin(v))
+            : dy;
+          if (Math.abs(dx) > 1.6 || Math.abs(y0) > 1.85) continue;
+          const face = y0 + 0.34 * dx + 0.11 * dx * dx;
+          let r2 = chipped
+            ? Math.max(dx * dx, face * face, 0.72 * (dx - face) ** 2)
+            : dx * dx + dy * dy * (1.14 + 0.42 * dx);
           if (r2 > 2.25) continue;
           // The rolled rim is thicker upstream and interrupted by fine
           // notches. The central well remains below the surrounding crust.
-          const flute = Math.cos(8 * dx + u) * Math.sin(9 * dy + v);
-          r2 *= 1 + (fluted ? 0.19 : 0.08) * flute;
+          const flute = Math.cos(8 * dx + u) * Math.sin(9 * y0 + v);
+          r2 *= 1 + (chipped ? 0.31 : fluted ? 0.19 : 0.12) * flute;
           const pit =
             1 - T.MathUtils.smoothstep(r2, 0.05, fluted ? 0.58 : 0.81);
           const rim = fluted
@@ -191,7 +209,14 @@ function fractureMap() {
               0.22 * (1 - T.MathUtils.smoothstep(r2, 0.82, 1.78))
             : 1 - T.MathUtils.smoothstep(Math.abs(r2 - 0.86), 0.03, 0.52);
           const index = 4 * (row + (i & (n - 1))) + 3;
-          const bump = Math.min(127, Math.round(96 * rim - 124 * pit));
+          const broken = chipped
+            ? T.MathUtils.smoothstep(face + 0.44 * flute, -0.62, 0.69)
+            : 0.75 + 0.25 * Math.sin(u + 3 * y0 - 2 * dx);
+          const shoulder = fluted ? 0.61 + 0.39 * broken : broken;
+          const bump = Math.min(
+            127,
+            Math.round(96 * rim * shoulder - 124 * pit),
+          );
           if (Math.abs(bump) > Math.abs(bytes[index] - 128))
             bytes[index] = 128 + bump;
         }
@@ -445,8 +470,27 @@ export function cover(material, images, ground = false, index) {
   );
   const loose = material.userData.looseStone;
   material.customProgramCacheKey = () =>
-    ground ? "floor" : loose ? "loose-stone" : "stone";
+    ground
+      ? "floor"
+      : loose
+        ? "loose-stone"
+        : material.userData.rootShade
+          ? "rooted-stone"
+          : "stone";
   material.onBeforeCompile = (shader) => {
+    // The wall field is baked after cover() is registered, when the
+    // final colony transforms are known. Keep the other programs lean.
+    const rooted = material.userData.rootShade;
+    if (rooted) {
+      shader.vertexShader =
+        "attribute float rootShade; varying float wallContact;\n" +
+        shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\nwallContact=rootShade;",
+        );
+      shader.fragmentShader =
+        "varying float wallContact;\n" + shader.fragmentShader;
+    }
     shader.uniforms.bareStone = { value: pigment(bed.stone) };
     shader.uniforms.crustTone = { value: pigment(bed.crust) };
     shader.uniforms.sediment = { value: pigment(bed.sand) };
@@ -767,7 +811,13 @@ export function cover(material, images, ground = false, index) {
         // The rim of a bore catches the hand light while the centre
         // retains ambient occlusion. The same texture read supplies both
         // the metre-scale fracture and this centimetre-scale relief.
+        // Strip the pale lip off a worn face before shading its cavity.
+        // Salt-and-pepper mineral grain shows through denuded walls.
+        float exposurePatch=smoothstep(.30,.66,.47*surfacePatch.b+.32*stone.g+.21*coat.b+.31*mineral.r);
+        float wear=mix(.18,.76,smoothstep(.16,.24,density));
+        float pocketMask=mix(wear,1.,exposurePatch);
         float mouth=cuts.a-128./255.;
+        mouth*=mix(sqrt(pocketMask),pocketMask,smoothstep(-.05,.12,mouth));
         float bore=mouth*waterMask*cutFade*
           (1.-smoothstep(2.5,9.,viewRange))*(.46+.69*colonyMask);
         // Concentrate pigment where growth reaches a lip. Sheltered
@@ -778,6 +828,15 @@ export function cover(material, images, ground = false, index) {
         diffuseColor.rgb+=max(bore,0.)*(rimTone*.57+
           flush*mix(crustTone,vec3(.98,.53,.19),island*.61)*1.6);
         relief+=bore*(.018+.013*flush);
+        // At touching distance the mineral seams split into flecks with
+        // bright fractured facets on one edge and darker grains below.
+        float crisp=closeFade*cutFade*(1.-smoothstep(.0015,.008,pixel));
+        float lattice=1.-pocketMask;
+        float chips=smoothstep(.06,.31,mineral.b-mineral.g+.42*mineral.r);
+        float sockets=smoothstep(.05,.36,mineral.g-mineral.r);
+        float facets=crisp*(.48+.6*lattice)*(chips-.82*sockets);
+        diffuseColor.rgb*=1.+vec3(.49,.52,.56)*facets;
+        relief+=.0031*facets;
       }
       if(closeFade>0.){
         vec3 crystal=reefDetail(stonePhoto,diveWorld.zxy*5.8,rockDx.zxy*7.1,rockDy.zxy*7.1,mixWeights.zxy);
@@ -848,6 +907,7 @@ export function cover(material, images, ground = false, index) {
         }
       `
       }
+      ${rooted ? "diffuseColor.rgb*=1.-vec3(.82,.78,.71)*wallContact;" : ""}
       // The same pits and flecks catch the light. Compute the derivative
       // before branching so distant rock skips the tangent reconstruction.
       vec2 ridges=vec2(dFdx(relief),dFdy(relief));

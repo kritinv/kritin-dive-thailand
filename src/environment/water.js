@@ -3,6 +3,7 @@ import { causticMap } from "./caustics.js";
 import { createSurface, atmosphere } from "./ocean.js";
 import * as T from "three";
 import { generator } from "./terrain.js";
+import { bakeSunShade, sunShadeShader } from "./sun-shade.js";
 
 // Sample the derivatives of a periodic wind wave spectrum once. Integer
 // frequencies tile exactly. Mipmaps then average unresolved ripples toward
@@ -206,7 +207,9 @@ function underwater(material, uniforms) {
   const key = material.customProgramCacheKey();
   const self = !!material.userData.excludeBeam;
   material.customProgramCacheKey = () =>
-    key + (self ? "-water-self" : "-water");
+    key +
+    (self ? "-water-self" : "-water") +
+    (uniforms.sunCover ? "-cover" : "");
   material.onBeforeCompile = (shader, renderer) => {
     original(shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -225,7 +228,8 @@ function underwater(material, uniforms) {
       .replace(
         "#include <fog_pars_fragment>",
         "#include <fog_pars_fragment>\nvarying vec3 diveWorld;\n" +
-          waterFunctions,
+          waterFunctions +
+          (uniforms.sunCover ? sunShadeShader : ""),
       )
       .replace(
         "#include <fog_fragment>",
@@ -277,12 +281,16 @@ function underwater(material, uniforms) {
         // close. The lamp still follows its own shorter optical path.
         vec3 tint=exp(-attenuation*(max(depth-2.,0.)+vec3(1.44,1.04,.98)*range));
         vec3 geometric=cross(dFdx(diveWorld),dFdy(diveWorld));
-        float openness=max(0.,dot(geometric,underwaterSun)/max(1e-12,length(geometric)));
+        vec3 face=geometric/max(1e-12,length(geometric));
+        float openness=max(0.,dot(face,underwaterSun));
+        float skyAccess=1.;
+        ${uniforms.sunCover ? "if(diveNight<.5) skyAccess=daylightAt(diveWorld,face,underwaterSun);" : ""}
         vec2 underHull=mat2(vessel.w,-vessel.z,vessel.z,vessel.w)*(source-vessel.xy);
         float rim=length(max(abs(underHull)-vec2(1.,7.1),0.));
         float shadow=(1.-smoothstep(.73,2.1+depth*.12,rim))*exp(-.06*depth);
         vec3 lit=gl_FragColor.rgb*tint*(.98+.112*openness-.26*shadow+
-          web*(.14+.86*openness)*(1.-shadow));
+          web*(.14+.86*openness)*(1.-shadow)*skyAccess);
+        lit*=mix(vec3(.54,.68,.74),vec3(1.),skyAccess);
         float power=0.;
         lit*=1.09;
         if(diveNight>.5){
@@ -307,27 +315,29 @@ function underwater(material, uniforms) {
           float alignment=dot(emission,beamAxis);
           float spot=smoothstep(.924,.993,alignment);
           float spill=smoothstep(.77,.98,alignment);
-          float incidence=abs(dot(emission,geometric)/max(length(geometric),1.e-12));
-          #if defined(PHONG) || defined(STANDARD) || defined(LAMBERT)
-            vec3 fineNormal=normal*mat3(viewMatrix);
-            incidence=mix(incidence,abs(dot(emission,fineNormal)),.72);
-          #endif
-          float attenuation=exp(-dist*.044)/(1.+dist*dist*.037);
-          float hotspot=smoothstep(.967,.999,alignment);
-          power=(.62*spot+.23*spill+.47*hotspot)*attenuation*(.56+.44*incidence);
-          if(diveNight>.5){
-            power=power*1.37*exp(-.027*dist)+.12*spill*attenuation;
-          }
-          // The short trip from a white light restores reds lost on the
-          // sun-to-reef path. Keep the pigments and dark crevices visible.
+          float incidence=max(0.,-dot(emission,face));
           vec3 tissue=gl_FragColor.rgb;
+          #if defined(PHONG) || defined(STANDARD) || defined(LAMBERT)
+            // Use the same fine surface normal and pigment as the reef
+            // material. Daylight shading is independent of the torch.
+            vec3 fineNormal=normal*mat3(viewMatrix);
+            incidence=mix(incidence,clamp(-dot(emission,fineNormal),0.,1.),.80);
+            vec3 albedo=sRGBTransferOETF(vec4(max(diffuseColor.rgb,vec3(0.)),1.)).rgb;
+            tissue=mix(albedo,tissue,.20);
+          #endif
+          float spread=1./(1.+dist*dist*.038);
+          float hotspot=smoothstep(.967,.999,alignment);
+          // The hotspot is still forming within arm's reach. Control
+          // its peak there, retaining a broad pool of light at night.
+          float gain=mix(.77,1.,smoothstep(.58,2.55,dist))
+            +diveNight*mix(.51,1.04,smoothstep(.85,3.6,dist))+.48*(1.-skyAccess);
+          power=(.62*spot+.23*spill+.40*hotspot)*spread*incidence*gain;
+          // Both legs of the beam travel through the local water. Add
+          // its return in approximate linear light before rolling off peaks.
           float gray=dot(tissue,vec3(.2126,.7152,.0722));
-          vec3 pigment=max(vec3(0.),mix(vec3(gray),tissue,1.27));
-          vec3 reflected=pigment*vec3(1.65,1.35,1.18)*exp(-vec3(.047,.013,.006)*dist);
-          // Bring out nearby texture with a broad shoulder on the highlights.
-          vec3 bounce=(reflected*1.38 + lit*.42) / (1.+reflected*.33);
-          if(diveNight>.5)bounce=reflected*1.92/(1.+reflected*.62);
-          lit=mix(lit,bounce,1.-exp(-power*2.34));
+          vec3 pigment=max(vec3(0.),mix(vec3(gray),tissue,1.125));
+          vec3 reflected=pigment*vec3(1.29,1.17,1.08)*exp(-attenuation*(dist+range));
+          lit=sqrt(lit*lit+reflected*reflected*power);
           // Roll off the brightest part of a close beam without clipping
           // one colour channel before the others on pale limestone.
           float peak=max(lit.r,max(lit.g,lit.b));
@@ -438,7 +448,9 @@ export function createWater(scene, site, renderer) {
     if (o.material)
       for (const m of [].concat(o.material)) if (m.fog) mats.add(m);
   });
-  for (const m of mats) underwater(m, uniforms);
+  const shade = bakeSunShade(renderer, scene, site, underwaterSun);
+  const submerged = { ...uniforms, ...shade?.uniforms };
+  for (const m of mats) underwater(m, submerged);
   const shoreline = distantCoast(site);
   const sky = new T.Mesh(
     new T.SphereGeometry(610, 48, 32),
@@ -475,6 +487,7 @@ export function createWater(scene, site, renderer) {
       }`,
     }),
   );
+  if (shade) sky.material.addEventListener("dispose", shade.dispose);
   sky.material.addEventListener("dispose", () => shoreline.map.dispose());
   sky.renderOrder = 1000;
   sky.material.addEventListener("dispose", () =>

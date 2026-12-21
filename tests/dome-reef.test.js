@@ -1,5 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import * as T from "three";
+import { createCoral } from "../src/marine/reef/coral.js";
+import { createFloor, generator } from "../src/environment/terrain.js";
+import { sites } from "../src/sites/sites.js";
 import {
   boulderCoral,
   fingers,
@@ -55,3 +59,35 @@ test("cauliflower shoots carry irregular raised verrucae with darker roots on th
   assert.ok(Math.min(...heights) > 0.004 && Math.max(...heights) < 0.06);
   assert.ok(Math.max(...heights) > Math.min(...heights) * 2);
 });
+
+for (const index of [13, 38]) {
+  const site = sites.find((s) => s.index === index);
+  test(
+    site.name + " dome cups share the filtered reef tile at all distances",
+    () => {
+      const scene = new T.Scene();
+      createCoral(scene, site, createFloor(site), generator(648));
+      const domes = scene.children.filter((m) =>
+        m.userData.growthForm?.startsWith("Diploastrea"),
+      );
+      // White Rock includes both the regional form and the named species.
+      // Losin uses only the named model and must still load the dome shader.
+      assert.equal(domes.length, index === 13 ? 6 : 3);
+      const material = domes[0].material;
+      assert.ok(domes.every((m) => m.material === material));
+      assert.ok(
+        scene.children.some(
+          (m) => m.material !== material && m.material?.map === material.map,
+        ),
+      );
+      assert.ok(material.map.generateMipmaps);
+      assert.equal(material.map.minFilter, T.LinearMipmapLinearFilter);
+      const shader = { ...T.ShaderLib.lambert, uniforms: {} };
+      material.onBeforeCompile(shader);
+      assert.match(shader.fragmentShader, /domeDetail/);
+      assert.match(shader.fragmentShader, /dFdx\(phaseUv\)/);
+      assert.match(shader.fragmentShader, /dFdy\(phaseUv\)/);
+      assert.ok(shader.fragmentShader.match(/texture2D\(map,/g).length <= 4);
+    },
+  );
+}

@@ -713,6 +713,7 @@ function tissue(shader, kind) {
     }[kind] ?? "cups.r";
   const frequency =
     {
+      dome: 5.23,
       cup: 3.6,
       pavona: 12.7,
       platygyra: 4.14,
@@ -881,7 +882,10 @@ function tissue(shader, kind) {
           ? `// Equal-area cap projection keeps the stippling continuous at
           // the pole. A sphere UV has a separate longitude at every tip.
           vec2 capPoint=coralLocal.xz*inversesqrt(max(.31,.5+coralLocal.y));
-          vec2 phaseUv=capPoint*clamp(colonyScale,.24,4.)*1.53+colonySeed;`
+          vec2 capMetres=capPoint*clamp(colonyScale,.24,4.);
+          vec2 warp=sin(capMetres.yx*vec2(17.,22.)+colonySeed*6.28);
+          vec2 phaseUv=(capMetres+.009*warp
+            +.0024*sin(capMetres*vec2(47.,73.)+warp.yx))*1.53+colonySeed;`
           : `vec2 phaseUv=vMapUv*(.94+colonySeed*.23)+vec2(.2,.73)*colonySeed;`
       }
       vec4 cups=texture2D(map,phaseUv*${frequency.toFixed(2)});

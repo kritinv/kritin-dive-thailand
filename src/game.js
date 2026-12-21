@@ -51,6 +51,7 @@ import { defaults, conditionControls } from "./controls/conditions.js";
 import { enhanceFish } from "./marine/fish/scales.js";
 import * as T from "three";
 import { cover, loadSurfaces } from "./environment/surfaces.js";
+import { bakeRockShade } from "./environment/rock-shade.js";
 import { createDivers } from "./divers/divers.js";
 import { createSwimmer, swimPace } from "./controls/swimming.js";
 import { createSound, prepareSound } from "./divers/breathing.js";
@@ -617,6 +618,7 @@ async function buildScene(next, fromBoat, shared) {
     });
   await stage("Growing the reef", 39);
   coral = createCoral(scene, site, floor, generator(648));
+  bakeRockShade(scene, site.index);
   surfaces.shade.bake(site.radius, floor, scene.userData.colonies);
   await stage("Placing marine life", 50);
   const animalStart = scene.children.length;

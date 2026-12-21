@@ -112,6 +112,19 @@ test("53 sites use all 64 terrain images with two bounded detail caches", async 
     return plane.join();
   });
   assert.equal(new Set(planes).size, sites.length);
+  const wallMaterial = { userData: {} };
+  cover(wallMaterial, surfaces, false, 6);
+  const bareKey = wallMaterial.customProgramCacheKey();
+  wallMaterial.userData.rootShade = true;
+  assert.notEqual(wallMaterial.customProgramCacheKey(), bareKey);
+  const wall = {
+    uniforms: {},
+    vertexShader: "#include <begin_vertex>",
+    fragmentShader: "#include <normal_fragment_maps>",
+  };
+  wallMaterial.onBeforeCompile(wall);
+  assert.match(wall.vertexShader, /wallContact=rootShade/);
+  assert.match(wall.fragmentShader, /\*wallContact/);
   for (const ground of [true, false]) {
     const material = { userData: {} };
     cover(material, surfaces, ground, 6);
@@ -121,6 +134,7 @@ test("53 sites use all 64 terrain images with two bounded detail caches", async 
       fragmentShader: "#include <normal_fragment_maps>",
     };
     material.onBeforeCompile(shader);
+    assert.doesNotMatch(shader.fragmentShader, /wallContact/);
     assert.equal(
       shader.uniforms.microTile.value,
       surfaces.micro.get(microLayer(6)),
