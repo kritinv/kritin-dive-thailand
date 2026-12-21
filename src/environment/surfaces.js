@@ -474,6 +474,11 @@ export function cover(material, images, ground = false, index) {
           ? 0.61
           : 0,
     };
+    shader.uniforms.carvedWall = {
+      value:
+        !!material.userData.graniteWall ||
+        (index === 24 && !!material.userData.reefWall),
+    };
     shader.uniforms.stoneCuts = { value: images.fractures };
     shader.uniforms.windowCrust = {
       value: index === 3 && !ground && !!material.userData.reefWall,
@@ -574,6 +579,7 @@ export function cover(material, images, ground = false, index) {
       uniform sampler2D stoneNormal;
       uniform sampler2D reefCrust;
       uniform float encrusted;
+      uniform bool carvedWall;
       uniform bool windowCrust;
       uniform sampler2D sandPhoto;
       uniform sampler2D bedGrains;
@@ -707,6 +713,15 @@ export function cover(material, images, ground = false, index) {
         float waterMask=1.-smoothstep(-1.35,-.04,diveWorld.y);
         float island=smoothstep(.38,.65,band+.12*(surfacePatch.g-.5));
         float bio=waterMask*cutFade*mix(min(1.,colonyMask*(.24+1.08*island)),.93,max(.0,encrusted*.92));
+        if(carvedWall) {
+          // Keep islands of bare granite. Vary the ragged edges of the
+          // crust at a much smaller scale than the exposed flanks.
+          float settlement=.47*stone.g+.23*stone.r+.22*crustTone.r+.09*mineral.b;
+          float edge=settlement+.071*flank+.06*slopeMask;
+          float patchCover=smoothstep(.355,.534,edge);
+          bio=mix(bio,waterMask*cutFade*patchCover,.52);
+          relief+=cutFade*.003*patchCover;
+        }
         if(bio>.008){
           // Different face scale and exposure at the same viewing distance.
           float tile=growthScale;
@@ -824,6 +839,13 @@ export function cover(material, images, ground = false, index) {
           : `
         // Keep baked contact shade visible through the thin live crust.
         diffuseColor.rgb*=mix(1.,.42+.58*smoothstep(.012,.152,value),encrusted);
+        if(carvedWall){
+          // Read the baked joint darkness before the projected crust
+          // replaces it. The hand light still catches the exposed ridges.
+          float shadeAtJoint=dot(vColor.rgb,vec3(.24,.64,.12));
+          float occlusion=1.-smoothstep(.012,.118,shadeAtJoint);
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.18,.24,.29),occlusion);
+        }
       `
       }
       // The same pits and flecks catch the light. Compute the derivative

@@ -61,6 +61,16 @@ test("steep terrain and overhangs get reproducible, site-dependent relief, avoid
     assert.ok(count(sampleOutcrops(wall, site.index)) > 0, site.name);
 });
 
+test("exposed granite leaves more bare rock at Boulder City than Tachai", () => {
+  const surface = face("graniteWall");
+  const sparse = sampleOutcrops(surface, 26);
+  const mixed = sampleOutcrops(surface, 2);
+  assert.ok(count(sparse) > 0 && count(sparse) < count(mixed));
+  assert.ok(count(mixed) < count(sampleOutcrops(face(), 2)));
+  for (const bin of mixed.values())
+    for (let i = 7; i < bin.length; i += 11) assert.ok(bin[i] < 0.58);
+});
+
 test("both relief tiers have closed, nondegenerate surfaces inside diver clearance", () => {
   const tri = new Triangle();
   for (const fine of [true, false])

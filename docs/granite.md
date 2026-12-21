@@ -10,4 +10,16 @@ The existing [Elephant Head Rock route](sites/north-andaman/03-elephant-head-roc
 
 [Big Blue Diving’s site description](https://www.bigbluedivingkhaolak.com/dive-site/koh-tachai-pinnacle/) informed the contrast between bare boulders, coral and sea fans at [Koh Tachai Pinnacle](sites/north-andaman/02-koh-tachai-pinnacle.md). Where granite blocks meet, approximate contact shading darkens the gaps. Smaller fissures fade with viewing distance. Across sites, a slope-aware shadow under colonies rooted on the floor helps separate them from the surrounding stone and sediment.
 
+The western shoulder now has weathered seams that taper off across the blocks. The rock stays exposed between small patches of growth. Sea fans, sponges and plates take their starting angle from the stone at the attachment point.
+
+## 24 · Christmas Point
+
+[Thailand Dive and Sail](https://thailanddiveandsail.com/diving-similan-islands/christmas-point/) describes unusually worn granite. [Big Blue Diving](https://www.bigbluedivingkhaolak.com/dive-site/christmas-point/) describes the boulder maze, arches and sand channels. Deeper crossing grooves break up the shoulders and bridge stones of the two modeled passages.
+
+## 26 · Boulder City
+
+[Similan Dive Center](https://similandivecenter.com/info/dive-sites/similan-islands/boulder-city/) describes generally smooth boulders with crevices and scattered growth. The northern group has shallower cuts and fewer raised patches than the rock at Tachai. The sandy channel stays open.
+
+## Limits of the reconstruction
+
 The shape, dimensions, erosion, colors, placement of individual colonies and distribution of sediment are artistic estimates. The photos establish broad visual features. They do not establish survey coordinates or justify a higher map accuracy rating. Use the routes only in the game.

@@ -876,7 +876,14 @@ function tissue(shader, kind) {
       vec4 speck=vec4(clouds.bag,cups.g);
       `
           : `
-      vec2 phaseUv=vMapUv*(.94+colonySeed*.23)+vec2(.2,.73)*colonySeed;
+      ${
+        kind === "dome"
+          ? `// Equal-area cap projection keeps the stippling continuous at
+          // the pole. A sphere UV has a separate longitude at every tip.
+          vec2 capPoint=coralLocal.xz*inversesqrt(max(.31,.5+coralLocal.y));
+          vec2 phaseUv=capPoint*clamp(colonyScale,.24,4.)*1.53+colonySeed;`
+          : `vec2 phaseUv=vMapUv*(.94+colonySeed*.23)+vec2(.2,.73)*colonySeed;`
+      }
       vec4 cups=texture2D(map,phaseUv*${frequency.toFixed(2)});
       ${
         upright
@@ -909,7 +916,15 @@ function tissue(shader, kind) {
       float septum=smoothstep(.57,.98,cups.r);
       float pigment=smoothstep(.24,.71,clouds.g+.41*(clouds.a-.5));
       float raisedWall=smoothstep(.47,.83,cups.g);
-      float fleckHeight=.23*raisedWall+.16*septum-.23*recess;
+      // A narrow collar of paler tissue around the mouth catches
+      // grazing light. Filter the collar before it turns into speckle.
+      vec3 cellSpace=pores*12.;
+      float cellPixel=max(length(dFdx(cellSpace)),length(dFdy(cellSpace)));
+      float resolved=1.-smoothstep(.105,.47,cellPixel);
+      float collar=resolved*(1.-smoothstep(.022,.104,abs(cups.r-.372)))*smoothstep(.13,.40,cups.g);
+      float seam=resolved*smoothstep(.66,.91,cups.g)*(1.-septum);
+      float fleckHeight=.23*raisedWall+.16*septum-.23*recess+.156*collar-.092*seam;
+      diffuseColor.rgb*=1.+.27*collar-.22*seam;
       tissueHeight+=fleckHeight+.37*(clouds.g-.47);
       diffuseColor.rgb*=mix(vec3(.69,.77,.78),vec3(1.23,1.12,1.01),pigment);
       diffuseColor.rgb*=1.+.31*raisedWall+.21*septum-.42*recess;
@@ -1577,7 +1592,7 @@ export function createCoral(scene, site, floor, random) {
   addCurrent(materials.get(boulderCoral), seconds, flow, "massive");
   for (const form of coralSpecies) {
     if (!types.includes(form)) continue;
-    // Share the existing maze and fine-pore skins with their named
+    // Share the existing maze, dome and fine-pore skins with their named
     // counterparts even where the generic growth form is absent.
     const genus = form.scientificName.split(" ")[0];
     if (form.category === 8) {
@@ -1586,7 +1601,9 @@ export function createCoral(scene, site, floor, random) {
           ? platygyra
           : genus === "Porites"
             ? poritesHelmet
-            : undefined;
+            : genus === "Diploastrea"
+              ? honeycombDome
+              : undefined;
       if (skin) {
         if (!materials.has(skin)) {
           const variant = material.clone();
@@ -1594,7 +1611,11 @@ export function createCoral(scene, site, floor, random) {
             variant,
             seconds,
             flow,
-            skin === platygyra ? "platygyra" : "porites",
+            skin === platygyra
+              ? "platygyra"
+              : skin === honeycombDome
+                ? "dome"
+                : "porites",
           );
           materials.set(skin, variant);
         }

@@ -172,38 +172,78 @@ export function andamanRelief(
   ctx,
   site,
   floor,
-  { boulder, fan, sponge, plateCoral },
+  { boulder, graniteContacts, fan, sponge, plateCoral },
 ) {
   if (site.index === 8) return sharkPointBeacon(ctx, floor);
   const { random } = ctx;
   // Attach growth directly to selected exposed vertices. Keep the undersides
   // of the arches and the clear central lanes free of large fans.
-  function encrust(surface, count, direction) {
+  function encrust(anchors, count, direction) {
+    const surface = anchors.position ?? anchors;
+    const axis = anchors.normal && new T.Vector3();
+    const occupied = [];
     const p = new T.Vector3();
-    for (let i = 0; i < count; i++) {
-      const k = Math.floor(random() * (surface.count - 1));
+    function clear(k) {
       p.fromBufferAttribute(surface, k);
-      if (p.y < floor(p.x, p.z) + 0.1 || p.y < -30) continue;
+      if (p.y < floor(p.x, p.z) + 0.1 || p.y < -30) return false;
       if (
         site.index === 23 &&
         (p.x < (p.z > 20 ? 30 : 36) ||
           Math.abs(p.z - (p.z > 20 ? 39 : -2)) < 2.5)
       )
-        continue;
+        return false;
       if (
         site.index === 24 &&
         Math.abs(p.x + 22 - 0.28 * (p.z + 4)) < 1.7 &&
         p.y < -20
       )
-        continue;
-      if (site.index === 24 && p.z > 21 && Math.abs(p.x) < 1.65) continue;
-      if (site.index === 20 && Math.abs(p.x + 46) < 2 && p.z > 50) continue;
-      if (site.index === 26 && Math.abs(p.x + 8.6) < 2.18) continue;
-      if (site.index === 2 && Math.abs(p.x + 21.4) < 1.84) continue;
+        return false;
+      if (site.index === 24 && p.z > 21 && Math.abs(p.x) < 1.65) return false;
+      if (site.index === 20 && Math.abs(p.x + 46) < 2 && p.z > 50) return false;
+      if (site.index === 26 && Math.abs(p.x + 8.6) < 2.18) return false;
+      if (site.index === 2 && Math.abs(p.x + 21.4) < 1.84) return false;
+      return true;
+    }
+    const crowded = () =>
+      occupied.some((root) => root.distanceToSquared(p) < 0.034);
+    for (let i = 0; i < count; i++) {
+      let k = Math.floor(random() * (surface.count - 1));
+      if (!clear(k)) continue;
+      if (axis) {
+        // Redistribute overlapping crowns on this same boulder without
+        // consuming random numbers or changing the rest of the dive.
+        if (crowded()) {
+          let moved = false;
+          for (let j = 0; j < 12; j++) {
+            k = (k + 67) % surface.count;
+            if (clear(k) && !crowded()) {
+              moved = true;
+              break;
+            }
+          }
+          if (!moved) continue;
+        }
+        axis.fromBufferAttribute(anchors.normal, k);
+        if (axis.lengthSq() < 0.5) continue;
+        occupied.push(p.clone());
+        // A slight lift keeps the crowns looking up the wall while the
+        // foot grows out of the rock, even on the underside of an arch.
+        axis.y += 0.32;
+        axis.normalize();
+      }
       const scale = 0.28 + random() ** 2 * (site.index === 24 ? 1.52 : 0.91);
-      if (i % 4 === 0) fan(ctx, p, scale, direction + 0.64 * random(), 0.48);
-      else if (i % 4 === 1) sponge(ctx, p, 0.68 * scale);
-      else plateCoral(ctx, p, 0.66 * scale);
+      if (i % 4 === 0)
+        fan(
+          ctx,
+          p,
+          scale,
+          direction + 0.64 * random(),
+          axis ? 0.21 : 0.48,
+          1,
+          axis,
+        );
+      else if (i % 4 === 1) sponge(ctx, p, 0.68 * scale, axis);
+      else plateCoral(ctx, p, 0.66 * scale, axis);
     }
   }
   if (site.index === 4) {
@@ -226,7 +266,20 @@ export function andamanRelief(
     encrust(recess(ctx, 20.9, 33.4, 39, 7.25, -10.84, 13), 165, 1.3);
     return;
   }
-  const surfaces = stacks[site.index].map((args) => boulder(ctx, ...args));
+  const blocks = stacks[site.index];
+  const granite = [2, 24, 26].includes(site.index);
+  const surfaces = blocks.map((args) =>
+    boulder(
+      granite
+        ? {
+            ...ctx,
+            graniteSite: site.index,
+            shade: graniteContacts(blocks, args),
+          }
+        : ctx,
+      ...args,
+    ),
+  );
   for (const surface of surfaces)
     encrust(surface, site.index === 26 ? 12 : 31, Math.PI * random());
 }

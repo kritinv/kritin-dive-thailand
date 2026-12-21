@@ -41,7 +41,7 @@ export function sampleOutcrops(scene, index) {
       mask = attributes?.rockAmount;
     const data = mesh.material?.userData;
     if (
-      (!mask && !data?.reefWall && !data?.caveWall) ||
+      (!mask && !data?.reefWall && !data?.caveWall && !data?.graniteWall) ||
       mesh.isInstancedMesh ||
       !mesh.geometry.index
     )
@@ -64,7 +64,11 @@ export function sampleOutcrops(scene, index) {
       n.divideScalar(2 * area);
       if (n.dot(p.fromBufferAttribute(normal, ia)) < 0) n.negate();
       const cliff = 1 - Math.max(0, n.y) ** 3;
-      budget += area * (1.8 + 4.6 * cliff) * density;
+      const exposed = data?.graniteWall;
+      budget +=
+        area *
+        (1.8 + 4.6 * cliff) *
+        (exposed ? (index === 26 ? 0.075 : 0.18) : density);
       while (budget >= 1) {
         budget--;
         const u = Math.sqrt(random()),
@@ -91,10 +95,11 @@ export function sampleOutcrops(scene, index) {
           0.25 * Math.cos(0.97 * x - 1.84 * y + 0.47 * z + Math.sin(z)) +
           0.18 * Math.sin(x * 3.73 + 3.11 * y - 0.93 * z) +
           0.19 * (sample() - 0.5);
-        if (patch < (granite ? 0.5 : 0.26 - 0.16 * bed.cover)) continue;
+        if (patch < (granite || exposed ? 0.5 : 0.26 - 0.16 * bed.cover))
+          continue;
         const size =
           (0.25 + 0.66 * sample() ** 1.2 + 0.18 * patch) *
-          (granite ? 0.78 : 1) *
+          (exposed ? 0.49 : granite ? 0.78 : 1) *
           (shallow ? 0.48 + 0.52 * MathUtils.smoothstep(-y, 0.03, 0.74) : 1);
         const growth =
           !shallow && patch + 0.41 * sample() > 1.32 - 0.68 * bed.cover;

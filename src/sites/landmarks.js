@@ -6,6 +6,7 @@ import {
 } from "./approach.js";
 import * as THREE from "three";
 import { generator } from "../environment/terrain.js";
+import { weatherGranite } from "./similan-granite.js";
 import { elephantWindow } from "./elephant-window.js";
 import { hullColonies } from "./wrecks/growth.js";
 import { corrosion, paintFlakes } from "./wrecks/corrosion.js";
@@ -146,6 +147,7 @@ function batch(scene, map) {
           position.getY(i),
           position.getZ(i),
           normal.getY(i),
+          i,
         );
       colors.push(paint.r, paint.g, paint.b);
     }
@@ -222,7 +224,15 @@ function variation(random, count) {
   for (let i = 1; i < count; i++) random();
   return v;
 }
-function fan({ decor, random }, origin, width, azimuth, lean = 0, scale = 1) {
+function fan(
+  { decor, random },
+  origin,
+  width,
+  azimuth,
+  lean = 0,
+  scale = 1,
+  axis = UP,
+) {
   const tint = new THREE.Color(
     [0xc74738, 0xf58d46, 0xaf4470, 0xd96c45][Math.floor(random() * 4)],
   );
@@ -230,6 +240,10 @@ function fan({ decor, random }, origin, width, azimuth, lean = 0, scale = 1) {
   const orientation = new THREE.Quaternion().setFromEuler(
     new THREE.Euler(0, -azimuth, -lean, "YXZ"),
   );
+  if (axis !== UP)
+    orientation.premultiply(
+      new THREE.Quaternion().setFromUnitVectors(UP, axis),
+    );
   decor.colony(
     1,
     origin,
@@ -334,7 +348,7 @@ function graniteContacts(blocks, target) {
 
 // Rounded granite blocks with broad fractured faces and weathered edges.
 function boulder(
-  { solid, random, shade, reliefAt },
+  { solid, random, shade, reliefAt, graniteSite },
   x,
   y,
   z,
@@ -344,8 +358,10 @@ function boulder(
   tilt = 0,
   yaw = 0,
 ) {
-  const large = shade && rx + ry + rz > 22;
-  const n = reliefAt ? 112 : large ? 96 : rx + ry + rz > 15 ? 48 : 36;
+  const large = !graniteSite && shade && rx + ry + rz > 22;
+  const base = rx + ry + rz > 15 ? 48 : 36;
+  const resolution = graniteSite ? (graniteSite === 2 ? 3 : 2) : 1;
+  const n = reliefAt ? 112 : large ? 96 : base * resolution;
   const rock = new THREE.SphereGeometry(1, n, n / 2);
   const a = rock.attributes.position;
   const exponent = 0.66 + 0.21 * random();
@@ -415,6 +431,7 @@ function boulder(
     }
     a.setXYZ(i, u * rx * scale, v * ry * scale, w * rz * scale);
   }
+  const shading = graniteSite && weatherGranite(a, graniteSite, seed);
   rock.rotateZ(tilt).rotateY(yaw).translate(x, y, z);
   if (reliefAt) {
     // Sample in the same coordinates as the adjoining cliff. Displace along
@@ -441,24 +458,47 @@ function boulder(
     normals.setXYZ(start, left.x, left.y, left.z);
     normals.setXYZ(start + n, left.x, left.y, left.z);
   }
+  if (graniteSite) {
+    // Every meridian ends at the same point. Share its normal too,
+    // so a fan on a crest never leans into a wedge between faces.
+    for (const start of [0, normals.count - n - 1]) {
+      left.set(0, 0, 0);
+      for (let i = 0; i <= n; i++)
+        left.add(right.fromBufferAttribute(normals, start + i));
+      left.normalize();
+      for (let i = 0; i <= n; i++)
+        normals.setXYZ(start + i, left.x, left.y, left.z);
+    }
+  }
   solid.add(
     rock,
-    shade ?? granite,
+    shading
+      ? (paint, x, y, z, ny, i) => {
+          shade(paint, x, y, z, ny);
+          paint.multiplyScalar(shading[i]);
+        }
+      : (shade ?? granite),
     ((rx + rz) * Math.PI) / 4,
     (ry * Math.PI) / 4,
   );
   // Original grid vertices are a subset of the finer lattice. Keep
   // the authored colony distribution independent of mesh resolution.
-  if (large) {
-    const row = n / 2 + 1;
+  if (large || graniteSite) {
+    const stride = graniteSite ? resolution : 2;
+    const row = n / stride + 1,
+      rows = n / (stride * 2);
     const anchors = new THREE.BufferAttribute(
-      new Float32Array(row * (n / 4 + 1) * 3),
+      new Float32Array(row * (rows + 1) * 3),
       3,
     );
-    for (let j = 0; j <= n / 4; j++)
-      for (let i = 0; i < row; i++)
-        anchors.copyAt(j * row + i, a, 2 * (j * (n + 1) + i));
-    return anchors;
+    const slopes = graniteSite ? anchors.clone() : null;
+    for (let j = 0; j <= rows; j++)
+      for (let i = 0; i < row; i++) {
+        const source = stride * (j * (n + 1) + i);
+        anchors.copyAt(j * row + i, a, source);
+        slopes?.copyAt(j * row + i, normals, source);
+      }
+    return slopes ? { position: anchors, normal: slopes } : anchors;
   }
   return rock.attributes.position;
 }
@@ -1704,7 +1744,13 @@ export function createLandmarks(scene, site, floor, random) {
     }[site.index] ??
     (andamanIds.includes(site.index)
       ? (ctx, bottom) =>
-          andamanRelief(ctx, site, bottom, { boulder, fan, sponge, plateCoral })
+          andamanRelief(ctx, site, bottom, {
+            boulder,
+            graniteContacts,
+            fan,
+            sponge,
+            plateCoral,
+          })
       : gulfIds.includes(site.index)
         ? (ctx, bottom) =>
             gulfRelief(ctx, site, bottom, {
@@ -1757,6 +1803,8 @@ export function createLandmarks(scene, site, floor, random) {
     lines.layers.enable(1);
   }
   if (site.index === 42) rocks.material.userData.caveWall = true;
+  if (site.index === 2 || site.index === 26)
+    rocks.material.userData.graniteWall = true;
   if (site.index === 45) rocks.layers.enable(1);
   if (
     site.drift ||

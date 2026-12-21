@@ -1,14 +1,139 @@
 import {
+  BufferGeometry,
   Color,
   Float32BufferAttribute,
   IcosahedronGeometry,
   MathUtils,
+  Triangle,
+  Vector3,
 } from "three";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { generator } from "./terrain.js";
 
 const { sin, cos, sqrt, abs } = Math;
 const { smoothstep } = MathUtils;
+
+function sphere(detail) {
+  const raw = new IcosahedronGeometry(1, detail);
+  raw.deleteAttribute("normal");
+  raw.deleteAttribute("uv");
+  const geometry = mergeVertices(raw);
+  raw.dispose();
+  return geometry;
+}
+
+// The two subdivisions have two and six segments along each original
+// edge. Match directions before the surface is sculpted, so every coarse
+// edge has two additional samples on the detailed skin.
+let unit, layout;
+const silhouettes = [];
+function topology() {
+  const base = sphere(1);
+  const directions = (mesh) => {
+    const pos = mesh.attributes.position;
+    return Array.from({ length: pos.count }, (_, i) =>
+      new Vector3().fromBufferAttribute(pos, i),
+    );
+  };
+  const axes = directions(unit);
+  const nearest = (d) =>
+    axes.reduce((best, v, i) => (v.dot(d) > axes[best].dot(d) ? i : best), 0);
+  const corners = directions(base).map(nearest);
+  const faces = [],
+    edges = [];
+  const third = (a, b) =>
+    nearest(axes[a].clone().multiplyScalar(2).add(axes[b]));
+  for (let i = 0; i < base.index.count; i += 3) {
+    const face = [0, 1, 2].map((j) => corners[base.index.getX(i + j)]);
+    faces.push(face);
+    for (let j = 0; j < 3; j++) {
+      const a = face[j],
+        b = face[(j + 1) % 3];
+      if (a < b) edges.push([a, b, third(a, b), third(b, a)]);
+    }
+  }
+  base.dispose();
+  return { faces, edges, axes };
+}
+
+// Preserve the exposed shoulders and deep cuts that would change shape
+// most in the transition. Each split replaces both faces sharing an edge.
+// Only the six index maps are cached. Different reefs keep their pigments.
+function silhouette(pos) {
+  const { faces, edges, axes } = (layout ??= topology());
+  const p = axes.map((_, i) => new Vector3().fromBufferAttribute(pos, i));
+  const line = new Vector3(),
+    bend = new Vector3();
+  const ranked = edges.map(([a, b, m, n]) => {
+    line.subVectors(p[b], p[a]).normalize();
+    function score(i) {
+      bend.subVectors(p[i], p[a]);
+      bend.addScaledVector(line, -bend.dot(line));
+      const exposure = 0.085 + Math.max(0, p[i].y);
+      return bend.length() * exposure * (bend.dot(axes[i]) > 0 ? 1.5 : 1);
+    }
+    const left = score(m),
+      right = score(n);
+    return { a, b, mid: left > right ? m : n, error: Math.max(left, right) };
+  });
+  ranked.sort((a, b) => b.error - a.error);
+  const mesh = faces.slice();
+  const tri = new Triangle(),
+    normal = new Vector3(),
+    child = new Vector3();
+  function sound(a, b, c) {
+    tri.set(p[a], p[b], p[c]);
+    const scale =
+      p[a].distanceToSquared(p[b]) +
+      p[b].distanceToSquared(p[c]) +
+      p[c].distanceToSquared(p[a]);
+    return (
+      tri.getArea() > 0.033 * scale && tri.getNormal(child).dot(normal) > 0.12
+    );
+  }
+  for (const { a, b, mid } of ranked) {
+    const pair = [];
+    for (let i = 0; i < mesh.length; i++) {
+      const face = mesh[i];
+      const u = face.indexOf(a),
+        v = face.indexOf(b);
+      if (u < 0 || v < 0) continue;
+      const [s, t] = (u + 1) % 3 === v ? [a, b] : [b, a];
+      const w = face[3 - u - v];
+      tri.set(p[s], p[t], p[w]).getNormal(normal);
+      if (!sound(s, mid, w) || !sound(mid, t, w)) break;
+      pair.push({ i, s, t, w });
+    }
+    if (pair.length !== 2) continue;
+    for (const { i, s, t, w } of pair) {
+      mesh[i] = [s, mid, w];
+      mesh.push([mid, t, w]);
+    }
+    if (mesh.length >= 144) break;
+  }
+  const indices = mesh.flat();
+  const samples = [...new Set(indices)];
+  return { samples, index: indices.map((i) => samples.indexOf(i)) };
+}
+
+function distantSkin(form, fine) {
+  const { samples, index } = (silhouettes[form] ??= silhouette(
+    fine.attributes.position,
+  ));
+  const far = new BufferGeometry();
+  for (const [name, source] of Object.entries(fine.attributes)) {
+    const size = source.itemSize;
+    const attr = new Float32BufferAttribute(
+      new Float32Array(samples.length * size),
+      size,
+    );
+    samples.forEach((id, i) => attr.copyAt(i, source, id));
+    far.setAttribute(name, attr);
+  }
+  far.setIndex(index);
+  fine.dispose();
+  return far;
+}
 
 // All the lobes contain the origin. Each ray therefore crosses the skin
 // exactly once, even under an overhang. Weld the unit sphere before sampling
@@ -17,11 +142,7 @@ export function reefKnuckle(form, bed, coarse = false) {
   const random = generator(16361 + 233 * form);
   // The encrustations in outcropShape are planted relative to this height.
   const height = 0.25 + random() * 0.17;
-  const sphere = new IcosahedronGeometry(1, coarse ? 1 : 5);
-  sphere.deleteAttribute("normal");
-  sphere.deleteAttribute("uv");
-  const geo = mergeVertices(sphere);
-  sphere.dispose();
+  const geo = (unit ??= sphere(5)).clone();
   const pos = geo.attributes.position;
   const colors = new Float32BufferAttribute(new Float32Array(pos.count * 3), 3);
   const pigment = new Color();
@@ -149,5 +270,5 @@ export function reefKnuckle(form, bed, coarse = false) {
     new Float32BufferAttribute(new Float32Array(pos.count), 1),
   );
   geo.computeVertexNormals();
-  return geo;
+  return coarse ? distantSkin(form, geo) : geo;
 }

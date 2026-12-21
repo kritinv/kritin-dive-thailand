@@ -9,12 +9,12 @@ test("distant reef geometry samples the same closed skin as the near mesh", () =
   const bed = reefProfile(7);
   const face = new Triangle();
   for (let form = 0; form < 6; form++) {
-    const samples = new Set();
+    const samples = new Map();
     for (const coarse of [false, true]) {
       const g = reefKnuckle(form, bed, coarse);
       const pos = g.attributes.position;
       const indices = g.index.array;
-      assert.ok(indices.length / 3 <= (coarse ? 160 : 850));
+      assert.ok(indices.length / 3 <= (coarse ? 144 : 850));
       assert.ok(g.attributes.honeycomb.array.every((v) => v === 0));
       for (const attr of Object.values(g.attributes))
         assert.ok(attr.array.every(Number.isFinite));
@@ -24,8 +24,11 @@ test("distant reef geometry samples the same closed skin as the near mesh", () =
           Math.abs(point.x) < 0.65 && Math.abs(point.z) < 0.5 && point.y < 0.84,
         );
         const key = point.toArray().join(",");
-        if (!coarse) samples.add(key);
-        else assert.ok(samples.has(key));
+        const lighting = ["normal", "color"].flatMap((name) =>
+          new Vector3().fromBufferAttribute(g.attributes[name], i).toArray(),
+        );
+        if (!coarse) samples.set(key, lighting);
+        else assert.deepEqual(lighting, samples.get(key));
       }
       const edges = new Set();
       for (let i = 0; i < indices.length; i += 3) {
@@ -49,6 +52,35 @@ test("distant reef geometry samples the same closed skin as the near mesh", () =
         );
       assert.equal(pos.count - edges.size / 2 + indices.length / 3, 2);
     }
+  }
+});
+
+test("far ledges keep the upper silhouette on approach", () => {
+  // Mean vertical misses on this grid for the former 80-triangle shells.
+  // The skin is in local units before scaling and water distortion.
+  const baseline = [0.0716, 0.0493, 0.0615, 0.0551, 0.0664, 0.0519];
+  const ray = new Raycaster(new Vector3(), new Vector3(0, -1, 0));
+  const bed = reefProfile(7);
+  for (const [form, error] of baseline.entries()) {
+    const near = new Mesh(reefKnuckle(form, bed));
+    const far = new Mesh(reefKnuckle(form, bed, true));
+    let count = 0,
+      misses = 0;
+    for (let i = -25; i <= 25; i++)
+      for (let j = -22; j <= 22; j++) {
+        ray.ray.origin.set(i * 0.022, 1, j * 0.022);
+        const y = ray.intersectObject(near)[0]?.point.y;
+        if (y === undefined || y < 0.05) continue;
+        // An absent shoulder exposes the supporting plane at y = 0.
+        const shown = ray.intersectObject(far)[0]?.point.y ?? 0;
+        misses += Math.abs(y - shown);
+        count++;
+      }
+    assert.ok(count > 500);
+    assert.ok(
+      misses / count < error * 0.55,
+      `form ${form} misses by ${misses / count}`,
+    );
   }
 });
 

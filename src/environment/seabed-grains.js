@@ -35,9 +35,15 @@ export const crustDetail = `
     float fresh=smoothstep(-.13,.34,shelf+.24*fine.r-.12*pocket);
     vec3 lip=mix(tint,vec3(.73,.63,.44),.28+.45*fresh);
     vec3 stained=mix(pigment,lip,.15+.42*fresh);
-    pigment=mix(pigment,stained,growth*rim);
-    pigment*=1.-.74*growth*grains.a;
-    return growth*(.006*wall-.0036*grains.a)
+    // Break the calcified rims with the finer stone field. Live edges
+    // catch the lamp while the centre and the undercut remain in shade.
+    float fluting=scale*clamp(fine.b-.9*fine.g,-.33,.33);
+    float ridge=rim*(1.+fluting);
+    float foot=smoothstep(.01,.19,wall)*(1.-smoothstep(.18,.42,wall));
+    float throat=smoothstep(.06,.92,grains.a);
+    pigment=mix(pigment,stained,min(1.,growth*ridge));
+    pigment*=1.+growth*(.24*ridge-.42*foot-.81*throat);
+    return growth*(.006*wall+.003*ridge-.0046*throat-.0012*foot)
       +weight*(.0029*shelf-.0015*notch)
       +scale*(.0021*groove-.00055*pocket);
   }
