@@ -42,7 +42,7 @@ const profiles = [
     16,
     {
       0: [0xf7a58d, 0xdc526b, 0xffc4af, 0xeb7287, 0xb83d66],
-      1: [0xffb491, 0xef856c, 0xffc6a9],
+      1: [0xf79957, 0xe87a52, 0xaf73a4, 0xffae6d],
     },
   ], // Richelieu
   [

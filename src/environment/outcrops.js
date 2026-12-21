@@ -20,6 +20,34 @@ const key = (x, y, z) => x + 256 * y + 65536 * z;
 // aspect ratio and value. Zero width reserves an animal's footprint.
 const stride = 11;
 const forms = 6;
+const bandsPerMetre = 16;
+const maxRange = 42;
+const maxScale = 1.18;
+
+// Find both cuts from the same distribution. Only the rocks entirely
+// inside the high-detail band free a slot on the coarser mesh. This
+// reserves both slots throughout the blend, even on crowded walls.
+function fitBands(counts, bands, high, low, near, far, split) {
+  const count = counts[counts.length - 1];
+  function limit(capacity, end) {
+    if (count <= capacity) return end;
+    let a = 0,
+      b = counts.length;
+    while (a < b) {
+      const mid = (a + b) >>> 1;
+      if (counts[mid] > capacity) b = mid;
+      else a = mid + 1;
+    }
+    return Math.min(end, a / bandsPerMetre);
+  }
+  bands.near = limit(high.instanceMatrix.count, near);
+  bands.full = bands.near * split;
+  const inside = counts[Math.floor(bands.full * bandsPerMetre) - 1] ?? 0;
+  bands.far = low ? limit(inside + low.instanceMatrix.count, far) : 0;
+  // A fast pan can free a whole wall's worth of slots. A broad, linear
+  // fade keeps that budget change from flashing across the centre.
+  bands.fade = Math.max(bands.near, bands.far * 0.55);
+}
 
 // Scatter by true triangle area, including the undersides of landmark
 // passages. A world-space patch field leaves channels of bare rock between
@@ -334,7 +362,7 @@ function bakeRocks(bins, bed, cores, growth, index, frame) {
       matrices,
       bounds,
       sphere: new Sphere(center, radius),
-      distance: 0,
+      ranges: new Float32Array(bin.length / stride),
     };
     bins.set(id, block);
     blocks.push(block);
@@ -349,11 +377,13 @@ export function createOutcrops(scene, index, images, terrainFrame) {
   const bed = reefProfile(index);
   const material = outcropMaterial(images, bed, index, scene.userData.polypMap);
   const hosts = [];
+  // Reserve most slots for silhouettes. At the dense end the cheaper
+  // meshes take over earlier while the nearest ledges keep their detail.
   const tiers = [
-    ["Reef silhouettes", 1024],
-    ["Broken ledges", 480],
-    ["Reef encrustation", 128],
-    ["Reef crowns", 640],
+    ["Reef silhouettes", 1152],
+    ["Broken ledges", 392],
+    ["Reef encrustation", 96],
+    ["Reef crowns", 600],
   ].map(([name, limit], level) =>
     Array.from({ length: forms }, (_, form) => {
       if (level === 3 && form < 2) return null;
@@ -392,6 +422,11 @@ export function createOutcrops(scene, index, images, terrainFrame) {
     offset = new Vector3(),
     sphere = new Sphere(p);
   const visible = [];
+  const profiles = tiers[0].map(() => {
+    // Both layers share the same histogram, accumulated once per draw.
+    const counts = new Uint32Array(maxRange * bandsPerMetre);
+    return { counts, stone: {}, growth: {} };
+  });
 
   // Upload every variant on the hidden entry frame. Some sites have no
   // rock in view at the stern so compiling visible materials alone misses
@@ -521,56 +556,87 @@ export function createOutcrops(scene, index, images, terrainFrame) {
     mesh.geometry.attributes.coverage.setX(index, coverage);
   }
 
-  function draw(camera, frustum) {
+  function layer(bands, high, low, distance, matrices, base, tint) {
+    const mix = MathUtils.smoothstep(distance, bands.full, bands.near);
+    if (mix < 1) queue(high, matrices, base, tint, 1 - mix);
+    if (mix > 0 && distance < bands.far) {
+      const fade =
+        mix < 1
+          ? mix - 1
+          : Math.min(1, (bands.far - distance) / (bands.far - bands.fade));
+      queue(low, matrices, base, tint, fade);
+    }
+  }
+
+  function draw(camera, frustum, visibility = 15) {
     const eye = camera.position;
     for (const mesh of meshes) mesh.count = 0;
+    for (const { counts } of profiles) counts.fill(0);
     visible.length = 0;
-    if (eye.y < 0.45) {
-      for (const block of blocks) {
-        const dist = block.sphere.center.distanceToSquared(eye);
-        if (dist > 34 * 34 || !frustum.intersectsSphere(block.sphere)) continue;
-        block.distance = dist;
-        visible.push(block);
+
+    // Let water obscure the silhouette first. Large overhangs get a
+    // longer reach than narrow chips within the same fixed draw budget.
+    const end = MathUtils.clamp(1.6 * visibility, 28, maxRange);
+    const crowns = MathUtils.clamp(6.5 + 0.53 * visibility, 14.5, 21);
+    for (const block of blocks) {
+      const limit = maxScale * end + block.sphere.radius;
+      if (
+        block.sphere.center.distanceToSquared(eye) > limit * limit ||
+        !frustum.intersectsSphere(block.sphere)
+      )
+        continue;
+      const { bin, bounds, ranges } = block;
+      visible.push(block);
+      ranges.fill(Infinity);
+      for (let r = 0, i = 0; r < bin.length; r += stride, i++) {
+        const width = bin[r + 7];
+        if (!width) continue;
+        p.fromArray(bin, r);
+        const extent = bounds[4 * i + 3];
+        const scale = Math.min(maxScale, 0.65 + 0.3 * width + 0.26 * extent);
+        const range = offset.subVectors(eye, p).length();
+        if (range >= end * scale) continue;
+        sphere.radius = extent + 0.12 + 0.036 * range;
+        if (!frustum.intersectsSphere(sphere)) continue;
+        // Ease the back of a ridge out as the diver rounds it. A
+        // binary normal test can reveal a whole flank in one frame.
+        const facing = n.fromArray(bin, r + 3).dot(offset);
+        const distance = Math.fround(
+          Math.max(range / scale, (-0.02 - facing) * (end / 1.9)),
+        );
+        if (distance >= end) continue;
+        ranges[i] = distance;
+        profiles[bin[r + 6]].counts[Math.floor(distance * bandsPerMetre)]++;
       }
-      // Resolve nearby structure before distant detail in crowded views.
-      visible.sort((a, b) => a.distance - b.distance);
-      for (const { bin, matrices, bounds } of visible) {
-        for (let r = 0, i = 0; r < bin.length; r += stride, i += 16) {
-          const width = bin[r + 7];
-          if (!width) continue;
-          p.fromArray(bin, r);
-          const range = offset.subVectors(eye, p).length();
-          const end = 16 + 12 * width;
-          if (range >= end) continue;
-          n.fromArray(bin, r + 3);
-          if (n.dot(offset) < -0.64) continue;
-          // Allow for the small movements between visibility updates.
-          sphere.radius = bounds[i / 4 + 3] + 0.12 + 0.036 * range;
-          if (!frustum.intersectsSphere(sphere)) continue;
-          const form = bin[r + 6],
-            tint = bin[r + 10];
-          const near = 5.3 + 4.2 * width;
-          const mix = MathUtils.smoothstep(range, near, near + 2.5);
-          if (mix < 1) queue(tiers[1][form], matrices, i, tint, 1 - mix);
-          if (mix > 0) {
-            const mask =
-              mix < 1
-                ? mix - 1
-                : 1 - MathUtils.smoothstep(range, 0.76 * end, end);
-            queue(tiers[0][form], matrices, i, tint, mask);
-          }
-          const fine = 3.6 + 1.65 * width;
-          const crust = MathUtils.smoothstep(range, fine - 1.55, fine);
-          if (crust < 1) queue(tiers[2][form], matrices, i, tint, 1 - crust);
-          const reach = 10 + 7 * width;
-          if (form >= 2 && crust > 0 && range < reach) {
-            const fade =
-              crust < 1
-                ? crust - 1
-                : 1 - MathUtils.smoothstep(range, reach * 0.74, reach);
-            queue(tiers[3][form], matrices, i, tint, fade);
-          }
-        }
+    }
+
+    // When a pool fills, move the detail boundary smoothly toward the
+    // diver. A whole cell can no longer win or lose its place in a sort.
+    for (let f = 0; f < forms; f++) {
+      const { counts, stone, growth } = profiles[f];
+      for (let j = 1; j < counts.length; j++) counts[j] += counts[j - 1];
+      fitBands(counts, stone, tiers[1][f], tiers[0][f], 10.15, end, 0.76);
+      fitBands(counts, growth, tiers[2][f], tiers[3][f], 5.05, crowns, 0.7);
+    }
+    for (const { bin, matrices, ranges } of visible) {
+      for (let r = 0, i = 0; r < bin.length; r += stride, i++) {
+        const d = ranges[i];
+        if (d === Infinity) continue;
+        const form = bin[r + 6],
+          tint = bin[r + 10];
+        const { stone, growth } = profiles[form];
+        if (d >= stone.far) continue;
+        layer(stone, tiers[1][form], tiers[0][form], d, matrices, 16 * i, tint);
+        if (d < growth.near || d < growth.far)
+          layer(
+            growth,
+            tiers[2][form],
+            tiers[3][form],
+            d,
+            matrices,
+            16 * i,
+            tint,
+          );
       }
     }
     for (const mesh of meshes) {

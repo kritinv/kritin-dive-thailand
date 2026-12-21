@@ -643,7 +643,7 @@ export function cover(material, images, ground = false, index) {
           if(refine>.5 && rockAmount>.01){
             // Ease in before the diver reaches the ledge. The moving
             // patch's stitched rim always stays outside the 4.4 m band.
-            float reach=(1.-smoothstep(1.95,4.4,distance(cameraPosition,position)))
+            float reach=(1.-smoothstep(2.95,4.4,distance(cameraPosition,position)))
               *(1.-smoothstep(-.9,-.12,position.y))*rockAmount;
             if(reach>.001){
               vec3 p=faultWarp(position);
@@ -759,8 +759,8 @@ export function cover(material, images, ground = false, index) {
       // A second projection brings out mineral seams, coralline patches and
       // fragments of shell. Vary the orientation between the two scales.
       float viewRange=length(vViewPosition);
-      float closeFade=1.-smoothstep(1.9,4.9,viewRange);
-      float cutFade=blend*(1.-smoothstep(6.,17.,viewRange));
+      float closeFade=1.-smoothstep(2.95,6.7,viewRange);
+      float cutFade=blend*(1.-smoothstep(8.,21.,viewRange));
       float relief=.009*ripple*(1.-blend)*closeFade*smoothstep(.38,.72,coat.b);
       if(cutFade>0.){
         // Stagger joints across adjacent outcrops. Sharper plane weights

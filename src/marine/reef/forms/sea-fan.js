@@ -27,15 +27,25 @@ function ribEnd(column, seed) {
 // ring. Both the shaded texture and the swept skeleton follow this curve.
 function ribU(column, t, seed, fork) {
   const phase = seed + column * 2.37;
-  const arc = 0.013 * Math.sin(11 * t + phase) + 0.024 * t * Math.cos(phase);
+  const arc =
+    0.018 * Math.sin(11 * t + phase) +
+    0.032 * t * Math.cos(phase) +
+    0.008 * Math.cos(24 * t - phase);
   const side = column % 2 ? 1 : -1;
-  return column / 8 + arc + (fork ? side * 0.148 * Math.max(0, t - 0.25) : 0);
+  const split = Math.max(0, t - 0.25);
+  return (
+    column / 8 +
+    arc +
+    (fork ? side * split * (0.166 + 0.044 * Math.cos(17 * t + phase)) : 0)
+  );
 }
 
 // A pleated gorgonian. Fine interlocking branches are baked into its
 // curved membrane so the same delicate silhouette survives at every scale.
 export function fanTexture(siteIndex) {
   const spotted = siteIndex === 18;
+  // Broad fans carry a looser, longer mesh than upright colonies.
+  const longCells = [0, 24, 26, 27].includes(siteIndex);
   const peach = siteIndex === 0;
   const width = 768,
     height = 512;
@@ -48,9 +58,10 @@ export function fanTexture(siteIndex) {
   const { seed, ribs } = habit(siteIndex);
   const random = generator(55 + (siteIndex ?? 0) * 3083);
   const bud = generator(449);
-  // Bake individual polyps on the outer twigs without changing the seeded
-  // branch paths. Each has a pale raised lip and a darker feeding opening.
-  function polyp(x, y, r) {
+  // One filtered tile holds pigment, tissue height, polyp tissue and
+  // coverage. Stamp the polyps last so a later stroke cannot bury them.
+  const buds = [];
+  function polyp(x, y, r, open) {
     x *= 2;
     y *= 2;
     r *= 2;
@@ -58,13 +69,20 @@ export function fanTexture(siteIndex) {
       if (j < 0 || j >= h) continue;
       for (let i = Math.floor(x - r); i <= x + r; i++) {
         if (i < 0 || i >= w) continue;
-        const d = ((i - x) ** 2 + (j - y) ** 2) / (r * r);
+        const u = (i - x) / r,
+          v = (j - y) / r;
+        const d = u * u + v * v;
         if (d > 1) continue;
+        // Eight short lobes surround a recessed centre. On a closed
+        // polyp only the low dome and the circular aperture remain.
+        const rays = open ? 0.5 + 0.5 * Math.cos(8 * Math.atan2(v, u) + x) : 1;
+        if (d > 0.42 + 0.58 * rays) continue;
         const p = (i + j * w) * 4;
-        const rim = 1 - Math.abs(d - 0.42);
-        pixels[p] = 108 + 145 * rim;
-        pixels[p + 1] = 65 + 161 * rim;
-        pixels[p + 2] = 61 + 136 * rim;
+        const rim = Math.max(0, 1 - Math.abs(d - 0.2) * 1.52);
+        const mouth = Math.min(1, d * 18);
+        pixels[p] = 84 + 124 * mouth * (0.55 + 0.45 * rim);
+        pixels[p + 1] = 48 + 203 * mouth * rim;
+        pixels[p + 2] = (open ? 252 : 143) * mouth * (0.46 * rim + 0.54 * rays);
         pixels[p + 3] = 255;
       }
     }
@@ -88,14 +106,16 @@ export function fanTexture(siteIndex) {
         const d = ((i - x - dx * t) ** 2 + (j - y - dy * t) ** 2) / (r * r);
         if (d > 1) continue;
         const n = (j * w + i) * 4;
-        const c = Math.min(
+        // The convex cross section shades the sides of each branch.
+        // At junctions the higher of the two surfaces stays continuous.
+        const round = Math.sqrt(1 - d);
+        const relief = (168 + Math.min(61, 19 * radius)) * round;
+        if (pixels[n + 1] > relief) continue;
+        pixels[n] = Math.min(
           255,
-          (1 - d * 0.67) * brightness + grain() * (spotted ? 5 : 24),
+          brightness * (0.83 + 0.17 * round) + grain() * (spotted ? 6 : 18),
         );
-        if (pixels[n] > c) continue;
-        pixels[n] = c;
-        pixels[n + 1] = c * (spotted ? 0.91 : 0.8 + grain() * 0.2);
-        pixels[n + 2] = c * (spotted ? 1 : peach ? 0.93 : 0.77);
+        pixels[n + 1] = relief;
         pixels[n + 3] = 255;
       }
     }
@@ -121,7 +141,9 @@ export function fanTexture(siteIndex) {
       parent: i % 2 ? i - 1 : i - 2,
       split: age * height,
       end: height * (edge - 1.48 * wound),
-      scale: 0.87 + random() * 0.31,
+      scale: 0.78 + random() * 0.53,
+      tone:
+        0.89 + 0.13 * Math.cos(x * 0.058 + seed) + 0.065 * Math.sin(x * 0.14),
       point: null,
     };
   });
@@ -138,13 +160,21 @@ export function fanTexture(siteIndex) {
         Math.sin(0.036 * x + f * 14 + seed) * 5 +
         Math.cos(35 * f + 0.09 * x) * 2.4;
       const q = [x + lean + random() * 2.8, y + random() * 5.5];
-      const r = ray.scale * (1.01 + 3.7 * (1 - f) ** 3);
-      const value = spotted ? 9 : 120 + f * 60 + random() * 34;
+      const r =
+        ray.scale *
+        (1.02 + 3.4 * (1 - f) ** 3) *
+        (1 + 0.12 * Math.sin(0.05 * x + 19 * f + seed));
+      const value = spotted ? 25 : ray.tone * (151 + f * 37 + random() * 28);
       if (point) stroke(point, q, r, value);
       else if (y === 0) stroke([q[0], 0], q, 16, spotted ? 6 : 128);
       else stroke(rays[ray.parent].point, q, r, value);
 
-      if (previous && point && previous.point && random() < 0.48) {
+      if (
+        previous &&
+        point &&
+        previous.point &&
+        random() < (longCells ? 0.4 : 0.57)
+      ) {
         const backwards = random() < 0.45;
         const start = backwards ? point : previous.point;
         const end = backwards ? previous.next : q;
@@ -155,13 +185,16 @@ export function fanTexture(siteIndex) {
         stroke(start, mid, r * 0.84, value);
         stroke(mid, end, r * 0.79, value);
       }
-      if (f > 0.12 && bud() < (spotted ? 0.21 : 0.47)) {
+      if (f > 0.12 && bud() < (spotted ? 0.36 : 0.64)) {
         const side = bud() < 0.5 ? 1 : -1;
-        polyp(
-          q[0] + side * r * 0.89,
+        const open =
+          bud() < 0.27 + 0.22 * Math.sin(0.04 * x + seed) * Math.cos(19 * f);
+        buds.push([
+          q[0] + side * r * 0.83,
           q[1],
-          spotted ? 1.55 + bud() * 1.5 : 0.85 + bud() * 0.93,
-        );
+          (spotted ? 1.23 : 0.68) + bud() * 0.68 + (open ? 0.81 : 0),
+          open,
+        ]);
       }
       ray.next = q;
       previous = ray;
@@ -178,21 +211,20 @@ export function fanTexture(siteIndex) {
         const t = y / height;
         const q = [ribU(column, t, seed, fork) * width, y];
         const radius = 1.1 + ((fork ? 4.2 : 10.5) * (end - t)) / (end - start);
-        stroke(p, q, radius, spotted ? 11 : 173 + 72 * t);
+        stroke(p, q, radius, spotted ? 31 : 121 + 86 * t);
         p = q;
       }
     }
   }
-  // Preserve open gaps between branchlets. Colour the clear texels so
-  // a distant mip level averages the local pigment instead of black.
+  for (const sample of buds) polyp(...sample);
+  // Extend the pigment into empty pixels before generating mipmaps.
+  // The height field remains zero in open water.
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const n = (y * w + x) * 4;
 
       if (!pixels[n + 3]) {
-        pixels[n] = spotted ? 44 : 183;
-        pixels[n + 1] = spotted ? 43 : 155;
-        pixels[n + 2] = spotted ? 46 : peach ? 170 : 142;
+        pixels[n] = spotted ? 26 : 148;
       }
     }
   }
@@ -204,6 +236,66 @@ export function fanTexture(siteIndex) {
   return texture;
 }
 
+// Light the twigs in view space. The shape under the torch follows the
+// bent fan, including its reverse side. Use the same one texture lookup as
+// a standard diffuse map, taking derivatives before the alpha test.
+export function fanSurface(shader) {
+  // The structural UVs trace each rib centre. Spread the surface sample
+  // around its circumference so one polyp never paints a whole ring.
+  shader.vertexShader =
+    "attribute vec3 ribOffset; varying float fanStem;\n" +
+    shader.vertexShader.replace(
+      "#include <uv_vertex>",
+      `
+      #include <uv_vertex>
+      fanStem=ribOffset.z;
+      vMapUv+=ribOffset.xy*vec2(.014,.009);
+    `,
+    );
+  shader.fragmentShader =
+    "varying float fanStem;\n" +
+    shader.fragmentShader
+      .replace(
+        "#include <map_fragment>",
+        `
+      vec4 fanTile=texture2D(map,vMapUv);
+      vec3 fanDx=dFdx(-vViewPosition), fanDy=dFdy(-vViewPosition);
+      float pixel=max(length(dFdx(vMapUv)),length(dFdy(vMapUv)));
+      float resolved=1.-smoothstep(.0012,.0065,pixel);
+      float fanHeight=fanTile.g*(.0014+.0006*fanTile.b);
+      vec2 fanSlope=vec2(dFdx(fanHeight),dFdy(fanHeight));
+      float crossSection=mix(.91,.36+.99*fanTile.g,resolved);
+      float tissue=fanTile.r*(.32+.68*fanTile.r)*crossSection;
+      // Three-dimensional ribs have their own round normals. Let a
+      // little branch pigment through without cutting holes in the stem.
+      float axial=mix(.033,.62,smoothstep(.13,.44,fanTile.r));
+      tissue=mix(tissue,axial,fanStem*.67);
+      diffuseColor.a*=max(fanTile.a,fanStem);
+      diffuseColor.rgb*=mix(vec3(.71,.47,.39),vec3(1.,.96,.90),smoothstep(.06,.56,vMapUv.y))*tissue;
+    `,
+      )
+      .replace(
+        "#include <color_fragment>",
+        `
+      #include <color_fragment>
+      // Raised feeding openings are paler than the supporting branch.
+      // A darker axis remains visible between adjacent groups of polyps.
+      float bud=fanTile.b*(.51+.49*resolved)*(1.-.59*fanStem);
+      diffuseColor.rgb+=vec3(.68,.55,.43)*bud*bud;
+    `,
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        `
+      #include <normal_fragment_maps>
+      vec3 du=cross(fanDy,normal), dv=cross(normal,fanDx);
+      float det=dot(fanDx,du);
+      vec3 delta=(du*fanSlope.x+dv*fanSlope.y)*sign(det)/max(1.e-12,abs(det));
+      normal=normalize(normal-resolved*(1.-.73*fanStem)*delta*inversesqrt(1.+dot(delta,delta)));
+    `,
+      );
+}
+
 export function seaFan(detail, siteIndex) {
   const { span, width, rise, curl, seed, ribs } = habit(siteIndex);
   const { sin, cos } = Math;
@@ -211,6 +303,7 @@ export function seaFan(detail, siteIndex) {
   const rows = [4, 8, 16][detail];
   const positions = [],
     uv = [],
+    offsets = [],
     colors = [],
     indices = [];
   const { Vector3 } = THREE;
@@ -231,9 +324,10 @@ export function seaFan(detail, siteIndex) {
       (sin(4 * a + 3 * t + seed) + 0.62 * sin(10 * a + t) + t * cos(a - seed));
     return new Vector3(x, y, z);
   }
-  function vertex(p, u, t, shade) {
+  function vertex(p, u, t, shade, du = 0, dv = 0, stem = 0) {
     positions.push(p.x, p.y, p.z);
     uv.push(u, t);
+    offsets.push(Math.round(127 * du), Math.round(127 * dv), 127 * stem);
     if (siteIndex === 18) colors.push(shade * 0.84, shade, shade * 1.13);
     else colors.push(shade * 1.29, shade, shade * 0.91);
   }
@@ -242,7 +336,10 @@ export function seaFan(detail, siteIndex) {
       const u = col / columns,
         t = row / rows;
       const i = row * (columns + 1) + col;
-      vertex(surface(u, t), u, t, 0.35 + 1.94 * t);
+      // The fold in the membrane shelters the base of each branch.
+      const fleck =
+        0.095 * sin(26 * u - seed + 4 * t) + 0.059 * cos(19 * t + 8 * u);
+      vertex(surface(u, t), u, t, (0.52 + 0.81 * t) * (1 + fleck));
       if (row && col) {
         const j = i - columns - 1;
         indices.push(j - 1, j, i, j - 1, i, i - 1);
@@ -287,7 +384,8 @@ export function seaFan(detail, siteIndex) {
             .clone()
             .addScaledVector(side, radius * cos(a))
             .addScaledVector(front, radius * sin(a));
-          vertex(p, u, t, 0.62 + 1.94 * t);
+          const girth = Math.min(1, radius / 0.017);
+          vertex(p, u, t, 0.58 + 0.83 * t, girth * cos(a), girth * sin(a), 1);
           if (row > start) {
             const j = (i + 1) % sides;
             indices.push(
@@ -315,6 +413,10 @@ export function seaFan(detail, siteIndex) {
     new THREE.Float32BufferAttribute(positions, 3),
   );
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setAttribute(
+    "ribOffset",
+    new THREE.Int8BufferAttribute(offsets, 3, true),
+  );
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
   return geometry;

@@ -746,7 +746,7 @@ async function buildScene(next, fromBoat, shared) {
     0,
   );
   water(0, camera, true, settings, drift);
-  coral(camera, 0, current, settings.night);
+  coral(camera, 0, current, settings.night, settings.visibility);
   updateSchools();
   extras(fishTime, camera, settings.fish / 100);
   bajaAnimals?.(fishTime, camera, settings.fish / 100);
@@ -1463,7 +1463,10 @@ function anglesAndWater() {
     regulatorLabel();
   scene.userData.updateWreck?.(worldTime, current);
   floor.cull(camera.position, settings.visibility, quality !== "Performance");
-  // The deck normally reuses submerged poses. A conditions change must
+  // Track the reef through the water as the boat moves. A cached
+  // stern view can otherwise survive until the first underwater frame.
+  coral(camera, elapsed, current, settings.night, settings.visibility);
+  // The deck normally reuses submerged animal poses. A conditions change must
   // also update the schools visible through the water and on the chart.
   if (lastReefNight !== settings.night || lastReefDensity !== settings.fish) {
     updateSchools();
@@ -1801,7 +1804,7 @@ function frame(dt, background = false) {
   if (!showPlayer && scooter.body.visible)
     scene.userData.diveLamp.body.visible = false;
   water(worldTime, camera, beam, settings, drift);
-  coral(camera, elapsed, current, settings.night);
+  coral(camera, elapsed, current, settings.night, settings.visibility);
   fishTime += dt;
   updateSchools(showPlayer);
   const event = marine.defense?.();

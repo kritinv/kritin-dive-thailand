@@ -1,3 +1,4 @@
+import { fanSurface } from "./forms/sea-fan.js";
 import { bakeBranchShade } from "./branch-shade.js";
 import { cupGeometry, feedCups } from "./forms/orange-cup-coral.js";
 import { plumeSkin, plumeTexture } from "./soft-tissue.js";
@@ -1253,36 +1254,21 @@ function addCurrent(
       }
       if (kind === "fan") {
         // Pressure across the sheet twists its free edges in opposite
-        // directions. Use the existing twig texture to round the branches.
+        // directions. A change in reach between sectors breaks up the
+        // outline without pulling the raised ribs off their parent sheet.
         bend += `
           float fanSeed=fract(dot(instanceMatrix[3].xz,vec2(.37,.917)))*6.283;
           float spread=sin(fanSeed)*.146;
+          float sector=sin(uv.x*11.1+fanSeed)+.56*cos(uv.x*19.3-2.*fanSeed);
+          transformed.xy+=position.xy*(.095*sector*uv.y);
           transformed.x+=spread*position.x*uv.y;
           transformed.y+=uv.y*(.078*cos(fanSeed+position.x*3.7)+.05*spread);
           transformed.z+=uv.y*uv.y*(.083*sin(fanSeed+uv.x*17.4)+.11*spread);
-          transformed.z+=uv.y*position.x*(.044*flow.z+.023*force*sin(phase*1.31+position.x*4.));
+          float wave=sin(phase*1.27-3.2*uv.y+5.*uv.x+fanSeed);
+          transformed.z+=uv.y*position.x*(.069*flow.z+.046*force*wave);
+          transformed.z+=uv.y*uv.y*(.027+.057*force)*wave;
         `;
-        shader.fragmentShader = shader.fragmentShader
-          .replace(
-            "#include <map_fragment>",
-            `
-            #include <map_fragment>
-            // Preserve the fine branch network as its alpha mipmaps blend.
-            float clarity=1.-smoothstep(.0015,.008,max(length(dFdx(vMapUv)),length(dFdy(vMapUv))));
-            float branch=sampledDiffuseColor.r;
-            float twig=branch*sampledDiffuseColor.a;
-            diffuseColor.rgb*=.62+.59*branch+.17*clarity;
-            diffuseColor.rgb*=mix(vec3(.73,.61,.59),vec3(1.08,1.12,1.18),smoothstep(.03,.57,vMapUv.y));
-            vec2 twigSlope=vec2(dFdx(twig),dFdy(twig));
-          `,
-          )
-          .replace(
-            "#include <normal_fragment_maps>",
-            `
-            #include <normal_fragment_maps>
-            normal=normalize(normal-vec3(clamp(twigSlope,vec2(-.34),vec2(.34)),0.));
-          `,
-          );
+        fanSurface(shader);
       }
     }
     shader.vertexShader =
@@ -1531,9 +1517,8 @@ export function createCoral(scene, site, floor, random) {
   const fan = material.clone();
   fan.map = fanTexture(site.index);
   fan.alphaTest = site.index === 0 ? 0.44 : 0.39;
-  // Warm, pale tissue catches light even when seen from the shaded side.
-  if (site.index === 0) fan.color.setRGB(3.1, 2.25, 1.98);
-  if (site.index === 18) fan.color.setRGB(1.86, 1.88, 1.87);
+  // Keep pale tips within the same lighting range as the soft corals.
+  fan.color.setRGB(1.09, 1.07, 1.04);
   const seconds = { value: 0 },
     night = { value: 0 };
   const tentacles = material.clone();
@@ -1769,7 +1754,14 @@ export function createCoral(scene, site, floor, random) {
     }
   }
   let previousTime = 0;
-  return function update(camera, time = 0, velocity, dark = false) {
+  let lastVisibility;
+  return function update(
+    camera,
+    time = 0,
+    velocity,
+    dark = false,
+    visibility = 15,
+  ) {
     night.value = dark ? 1 : 0;
     if (velocity) flow.value.copy(velocity);
     // Integrate phase to avoid snapping when the current slider changes.
@@ -1778,11 +1770,13 @@ export function createCoral(scene, site, floor, random) {
       (1.32 + 0.78 * Math.min(1, flow.value.length() * 2));
     previousTime = time;
     if (
+      lastVisibility === visibility &&
       projection.equals(camera.projectionMatrix) &&
       origin.distanceToSquared(camera.position) < 0.004 &&
       orientation.angleTo(camera.quaternion) < 0.035
     )
       return;
+    lastVisibility = visibility;
     projection.copy(camera.projectionMatrix);
     origin.copy(camera.position);
     orientation.copy(camera.quaternion);
@@ -1793,7 +1787,7 @@ export function createCoral(scene, site, floor, random) {
         camera.matrixWorldInverse,
       ),
     );
-    scene.userData.outcrops?.draw(camera, frustum);
+    scene.userData.outcrops?.draw(camera, frustum, visibility);
     visible.length = 0;
     for (let i = 0; i < colonies.length; i++) {
       const x = roots[3 * i] - origin.x;

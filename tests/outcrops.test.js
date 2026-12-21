@@ -16,6 +16,8 @@ import { bedrock } from "../src/environment/bedrock.js";
 import { outcropShape } from "../src/environment/outcrop-shapes.js";
 import { reefProfile } from "../src/marine/reef/reef-profiles.js";
 import { sites } from "../src/sites/sites.js";
+import { createLandmarks } from "../src/sites/landmarks.js";
+import { createFloor, generator } from "../src/environment/terrain.js";
 
 function face(kind = "reefWall", angle = 0) {
   const scene = new Scene();
@@ -187,6 +189,106 @@ test("the same wall roots drive camera culling, macro clearance and sideways con
     }
   }
   assert.equal(draw(-2).length, 0);
+});
+
+test("clear water reveals the wall earlier, including during the stride", () => {
+  const scene = face(),
+    reef = createOutcrops(scene, 7, {});
+  const camera = new PerspectiveCamera(60, 1.78, 0.04, 100);
+  const frustum = new Frustum();
+  function countAt(z, visibility, y) {
+    camera.position.set(0, y, z);
+    camera.lookAt(0, -10, 0);
+    camera.updateMatrixWorld();
+    frustum.setFromProjectionMatrix(
+      new Matrix4().multiplyMatrices(
+        camera.projectionMatrix,
+        camera.matrixWorldInverse,
+      ),
+    );
+    reef.draw(camera, frustum, visibility);
+    return scene.children
+      .filter((m) => m.isInstancedMesh)
+      .reduce((n, m) => n + m.count, 0);
+  }
+  assert.equal(countAt(34, 12, -10), 0);
+  assert.ok(countAt(34, 26, -10) > 30);
+  assert.ok(countAt(12, 26, 1.6) > 30);
+  assert.equal(countAt(34, 12, -10), 0);
+});
+
+test("Sail Rock keeps both sides of the detail blend on approaches and turns", () => {
+  const site = sites.find((s) => s.index === 7);
+  const scene = new Scene(),
+    floor = createFloor(site);
+  floor.render(scene, () => {});
+  createLandmarks(scene, site, floor, generator(911));
+  const reef = createOutcrops(scene, 7, {}, site.terrainFrame);
+  const camera = new PerspectiveCamera(60, 1.78, 0.04, 115);
+  const frustum = new Frustum(),
+    world = new Matrix4(),
+    p = new Vector3();
+  const [x, depth, z] = site.spawn;
+  const heading = (site.heading * Math.PI) / 180;
+  const approach = new Vector3(
+    Math.sin(heading),
+    -0.28,
+    -Math.cos(heading),
+  ).normalize();
+  camera.rotation.set(-0.28, -heading, 0, "YXZ");
+  const shells = scene.children.filter(
+    (m) => m.name === "Reef silhouettes" || m.name === "Broken ledges",
+  );
+  let previous;
+  function sample(metres, yaw = 0) {
+    camera.position.set(x, -depth, z).addScaledVector(approach, metres);
+    camera.rotation.y = -heading - (yaw * Math.PI) / 180;
+    camera.updateMatrixWorld();
+    reef.draw(
+      camera,
+      frustum.setFromProjectionMatrix(
+        world.multiplyMatrices(
+          camera.projectionMatrix,
+          camera.matrixWorldInverse,
+        ),
+      ),
+      25,
+    );
+    const next = new Map();
+    for (const mesh of shells) {
+      assert.ok(mesh.count <= mesh.instanceMatrix.count);
+      for (let i = 0; i < mesh.count; i++) {
+        p.fromArray(mesh.instanceMatrix.array, 16 * i + 12);
+        const key = p.toArray().join(",");
+        const mask = mesh.geometry.attributes.coverage.getX(i);
+        const opacity =
+          (next.get(key)?.opacity ?? 0) + (mask < 0 ? 1 + mask : mask);
+        p.project(camera);
+        const central =
+          Math.abs(p.x) < 0.75 && Math.abs(p.y) < 0.75 && Math.abs(p.z) < 1;
+        next.set(key, { central, opacity });
+      }
+    }
+    if (!yaw) assert.ok(next.size > 4500);
+    if (previous) {
+      // Ignore natural entries through the edges of the view.
+      for (const [key, rock] of next)
+        if (rock.central)
+          assert.ok(
+            Math.abs(rock.opacity - (previous.get(key)?.opacity ?? 0)) < 0.6,
+            key,
+          );
+      for (const [key, rock] of previous)
+        if (rock.central && rock.opacity > 0.6) assert.ok(next.has(key), key);
+    }
+    previous = next;
+  }
+  // Cross a former 4 m cell boundary with nearly full instance pools.
+  for (let step = 68; step <= 73; step++) sample(step * 0.1);
+  // Swing away from the wall and back as the silhouette pools free up.
+  previous = undefined;
+  for (let yaw = 0; yaw <= 45; yaw += 5) sample(7.1, yaw);
+  for (let yaw = 40; yaw >= 0; yaw -= 5) sample(7.1, yaw);
 });
 
 test("loading primes every reef mesh without leaving a phantom rock behind", () => {

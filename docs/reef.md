@@ -69,6 +69,8 @@ At Sail Rock the [Black Turtle guide](https://www.blackturtledive.com/koh-tao-di
 
 The three rock profiles use the chart's existing cover settings. Exposed rock has lower shoulders, while heavily covered walls have taller, split ridges. Both the distant and near meshes sample the same surface. Their transforms and the branching field are prepared once per site. The renderer blends between them using complementary pixels and fades the smallest details into the distance. This keeps swimming speed and camera distance from changing the shape of individual rocks.
 
+The game prepares rock shapes before entry and keeps the reef in view from the deck. In clear water it draws the larger silhouettes farther out. On crowded walls it sets the detail transitions from the apparent sizes of the formations in view. A rock changing detail needs space in both meshes until the change finishes. The [approach test](../tests/outcrops.test.js) checks continuity as the diver moves ten centimetres at a time at Sail Rock and turns away from the wall and back in five-degree steps. It measures the draw list before depth testing.
+
 The placement, spacing, colours and extent of individual patches are artistic estimates. No survey fixes their exact positions. The regional profile drives growth elsewhere and the shape library is shared. The chart accuracy scores are unchanged.
 
 ### Bedrock and the chimney at Sail Rock
@@ -174,6 +176,12 @@ The [placement pass](../src/marine/reef/juvenile-colonies.js) tests nearby rock 
 [Published transects](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00130/full) support dense hard coral stands, with differences by exposure. These historical observations cannot predict present-day cover. [Acropora grandis](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-grandis/) and [Acropora cytherea](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-cytherea/) inform the contrast between heavy branching forms and thin tables with upright branchlets. The models vary the fork heights and the shape of the table margins. Individual placements are inferred.
 
 ## Close views of living branches
+
+### Sea fan branches and polyps
+
+The [DORIS illustrated account of reticulated sea fans](https://doris.ffessm.fr/Especes/Annella-reticulata-Gorgone-reticulee-3778) shows joined cylindrical branches and contrasts the denser polygonal openings of one growth form with the longer gaps of another. The [sea fan model](../src/marine/reef/forms/sea-fan.js) uses this distinction and represents retracted polyps as low domes. The open polyps have eight short lobes, a simplification of the fine tentacles. Their size and spacing are illustrative.
+
+[Itai Grisaru’s photographs from the March 2026 expedition, day seven](https://www.thesmilingseahorse.com/2026/trip-report-1st-8th-march-2026-south-north-andaman-expedition/) include orange and purple fans at Richelieu Rock. The palette reflects those observations. They do not establish colony positions, abundance or species identity. No accuracy scores changed.
 
 ### 0, 4, 5 · Richelieu Rock, Hin Daeng and Hin Muang
 
